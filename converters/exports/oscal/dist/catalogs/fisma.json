@@ -112,6 +112,213 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "fisma-conditional_authorization_max_poam_items",
+      "title": "Implemented by a Rego rule in frameworks/federal/fisma/authority_to_operate.rego (package fisma.ato); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "conditional_authorization_max_poam_items"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "conditional_authorization_max_poam_items"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "fisma.ato"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bd9439df-4044-567d-b7ff-1af6f3dce5a2",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "fisma-conditional_authorization_max_poam_items_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/fisma/authority_to_operate.rego (package fisma.ato); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "fisma-control_implementation_minimum_percent",
+      "title": "Implemented by a Rego rule in frameworks/federal/fisma/authority_to_operate.rego (package fisma.ato); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "control_implementation_minimum_percent"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "control_implementation_minimum_percent"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "fisma.ato"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bd9439df-4044-567d-b7ff-1af6f3dce5a2",
+        "rel": "implementation"
+       },
+       {
+        "href": "#a9ae7de8-fe67-5b9e-b619-ef6b41f35009",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "fisma-control_implementation_minimum_percent_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/fisma/authority_to_operate.rego (package fisma.ato); see the rule body."
+       },
+       {
+        "id": "fisma-control_implementation_minimum_percent_obj.1",
+        "name": "assessment-objective",
+        "prose": "Implemented by a Rego rule in frameworks/federal/fisma/fisma_main.rego (package fisma.main); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "fisma-interim_authorization_critical_items_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/fisma/authority_to_operate.rego (package fisma.ato); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "interim_authorization_critical_items_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "interim_authorization_critical_items_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "fisma.ato"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bd9439df-4044-567d-b7ff-1af6f3dce5a2",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "fisma-interim_authorization_critical_items_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/fisma/authority_to_operate.rego (package fisma.ato); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "fisma-fisma.ato-1",
+      "title": "deficiencies",
+      "props": [
+       {
+        "name": "label",
+        "value": "fisma.ato#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "fisma.ato#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "fisma.ato"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bd9439df-4044-567d-b7ff-1af6f3dce5a2",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "fisma-fisma.ato-1_stmt",
+        "name": "statement",
+        "prose": "deficiencies"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "fisma-fisma.ato-2",
+      "title": "organization parameters",
+      "props": [
+       {
+        "name": "label",
+        "value": "fisma.ato#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "fisma.ato#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "fisma.ato"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bd9439df-4044-567d-b7ff-1af6f3dce5a2",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "fisma-fisma.ato-2_stmt",
+        "name": "statement",
+        "prose": "organization parameters"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "fisma-fisma.ato-3",
+      "title": "parameter notices",
+      "props": [
+       {
+        "name": "label",
+        "value": "fisma.ato#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "fisma.ato#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "fisma.ato"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bd9439df-4044-567d-b7ff-1af6f3dce5a2",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "fisma-fisma.ato-3_stmt",
+        "name": "statement",
+        "prose": "parameter notices"
+       }
+      ],
+      "class": "compliance"
      }
     ]
    },
@@ -137,6 +344,105 @@
      }
     ],
     "controls": [
+     {
+      "id": "fisma-fisma.main-1",
+      "title": "compliance level",
+      "props": [
+       {
+        "name": "label",
+        "value": "fisma.main#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "fisma.main#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "fisma.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a9ae7de8-fe67-5b9e-b619-ef6b41f35009",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "fisma-fisma.main-1_stmt",
+        "name": "statement",
+        "prose": "compliance level"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "fisma-fisma.main-2",
+      "title": "organization parameters",
+      "props": [
+       {
+        "name": "label",
+        "value": "fisma.main#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "fisma.main#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "fisma.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a9ae7de8-fe67-5b9e-b619-ef6b41f35009",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "fisma-fisma.main-2_stmt",
+        "name": "statement",
+        "prose": "organization parameters"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "fisma-fisma.main-3",
+      "title": "parameter notices",
+      "props": [
+       {
+        "name": "label",
+        "value": "fisma.main#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "fisma.main#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "fisma.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a9ae7de8-fe67-5b9e-b619-ef6b41f35009",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "fisma-fisma.main-3_stmt",
+        "name": "statement",
+        "prose": "parameter notices"
+       }
+      ],
+      "class": "compliance"
+     },
      {
       "id": "fisma-FAIL-CLOSED",
       "title": "no report produced for fisma; this is not a passing result",

@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 5.4-5.5: PAM and Password Policies"
+# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 5.4-5.5: PAM and Password Policies"
 # custom:
 #   class: security
 #   framework: cis_ubuntu_20_04
@@ -16,7 +16,9 @@
 #     as_of: v2.6.0
 package cis_ubuntu_20_04.pam
 
-# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 5.4-5.5: PAM and Password Policies
+# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 5.4-5.5: PAM and Password Policies
+# Numbering: the section and recommendation numbers in this file are this module's own, an earlier layout of
+# the benchmark. They do not follow the numbering of v3.0.0 (see cis_ubuntu_20_04_complete.rego).
 #
 # Input contract (value bounds confirmed against the publisher's benchmark text, 2026-12). No new fields.
 #   pam.faillock_deny         number, 1 to 5 (0 and negative values switch the lockout off and fail)

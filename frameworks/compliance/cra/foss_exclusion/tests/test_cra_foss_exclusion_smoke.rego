@@ -15,3 +15,12 @@ test_cra_foss_exclusion_report_wellformed_on_empty_input if {
 	is_object(report)
 	count(report) > 0
 }
+
+test_cra_foss_exclusion_fail_closed_on_empty_input if {
+	data.cra.foss_exclusion.compliance_report.compliant == false with input as {}
+	data.cra.foss_exclusion.compliant == false with input as {}
+}
+
+test_cra_foss_exclusion_violations_on_empty_input if {
+	count(data.cra.foss_exclusion.violation) > 0 with input as {}
+}

@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS Debian 11 - Section 1.1 Filesystem Configuration"
+# title: "Debian 11, derived from the CIS Ubuntu Linux 20.04 LTS Benchmark (provenance: see README) - Section 1.1: Filesystem Configuration"
 # custom:
 #   class: security
 #   framework: cis_debian_11
@@ -16,7 +16,10 @@
 #     as_of: v2.5.0
 package cis_debian_11.filesystem
 
-# CIS Debian 11 - Section 1.1 Filesystem Configuration
+# Debian 11, derived from the CIS Ubuntu Linux 20.04 LTS Benchmark (provenance: see README) - Section 1.1: Filesystem Configuration
+# Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,
+# an earlier layout of the Ubuntu benchmark. They do not follow the numbering of the Ubuntu v3.0.0 text and
+# are not CIS Debian Linux 11 Benchmark numbers (see cis_debian_11_complete.rego).
 # This module implements full validation logic for filesystem partitioning, mount options, and USB storage
 
 import rego.v1

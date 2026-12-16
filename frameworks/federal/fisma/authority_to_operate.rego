@@ -6,14 +6,14 @@
 #   source: nist
 #   domains: [us-federal]
 #   coverage:
-#     checks: 4
-#     cited: 1
-#     density: section
-#     basis: role
+#     checks: 10
+#     cited: 4
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package fisma.ato
 
 import rego.v1
@@ -26,6 +26,8 @@ import rego.v1
 default ato_ready := false
 
 ato_ready if {
+	# a malformed input.org_defined block is a finding (see _op_block_findings)
+	not _op_block_not_object
 	authorization_package_complete
 	risk_assessment_acceptable
 	security_controls_effective
@@ -188,9 +190,70 @@ security_controls_effective if {
 	control_inheritance_validated
 }
 
+# Library values, not figures from FISMA or the NIST Risk Management Framework (threshold review 2026-12-04).
+# SP 800-37 Rev 2 Task I-1 reads "Implement the controls in the security and privacy plans." and states no
+# percentage (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf). The share of
+# controls that must be implemented before this check passes is therefore the organization's:
+# input.org_defined.control_implementation_minimum_percent, a number above 0 and at most 100. When it is absent
+# the library default of 95 applies (the number compared before 2026-12-16). A value that is supplied but is
+# not such a number does not pass.
+_impl_min_default := 95
+
+_impl_min_supplied := object.get(input, ["org_defined", "control_implementation_minimum_percent"], null)
+
+_impl_min := _impl_min_default if _impl_min_supplied == null
+
+_impl_min := _impl_min_supplied if {
+	is_number(_impl_min_supplied)
+	_impl_min_supplied > 0
+	_impl_min_supplied <= 100
+}
+
+default _impl_min_applied := null
+
+_impl_min_applied := _impl_min
+
+_impl_min_basis := "library default, not a figure from FISMA or SP 800-37; set input.org_defined.control_implementation_minimum_percent" if _impl_min_supplied == null
+
+_impl_min_basis := "organization-defined, input.org_defined.control_implementation_minimum_percent" if {
+	_impl_min_supplied != null
+	_impl_min
+}
+
+_impl_min_basis := "not usable: input.org_defined.control_implementation_minimum_percent must be a number above 0 and at most 100" if {
+	_impl_min_supplied != null
+	not _impl_min
+}
+
+# The interim and conditional outcomes of ato_decision_recommendation use two more library values. SP 800-37
+# Rev 2 Task R-4 lists the outputs "Authorization to operate, authorization to use, common control
+# authorization; denial of ..." and states neither figure:
+#   input.org_defined.interim_authorization_critical_items_days   default 90  critical POA&M items close within
+#   input.org_defined.conditional_authorization_max_poam_items    default 10  open POA&M items at most
+# Each must be a number above zero when supplied; a supplied value that is not closes that branch.
+_ato_param_defaults := {
+	"interim_authorization_critical_items_days": 90,
+	"conditional_authorization_max_poam_items": 10,
+}
+
+_ato_param_supplied(name) := object.get(input, ["org_defined", name], null)
+
+_ato_param(name) := _ato_param_defaults[name] if _ato_param_supplied(name) == null
+
+default _ato_param_applied(_) := null
+
+_ato_param_applied(name) := _ato_param(name)
+
+_ato_param(name) := v if {
+	v := _ato_param_supplied(name)
+	is_number(v)
+	v > 0
+}
+
 control_implementation_verified if {
 	is_number(input.ato.controls.implementation.implementation_percentage)
-	input.ato.controls.implementation.implementation_percentage >= 95
+	input.ato.controls.implementation.implementation_percentage >= _impl_min
+	input.ato.controls.implementation.implementation_percentage <= 100
 	input.ato.controls.implementation.evidence_artifacts_available == true
 	input.ato.controls.implementation.configuration_verified == true
 	input.ato.controls.implementation.procedures_documented == true
@@ -304,6 +367,9 @@ ongoing_authorization_considerations if {
 	incident_response_coordination
 }
 
+# False, not undefined, until it holds (audit 2026-12-14 follow-up).
+default continuous_monitoring_ready := false
+
 continuous_monitoring_ready if {
 	input.ato.ongoing.continuous_monitoring.strategy_approved == true
 	input.ato.ongoing.continuous_monitoring.tools_configured == true
@@ -349,12 +415,13 @@ ato_decision_recommendation := "DENY" if {
 	input.ato.risk_assessment.residual_risk.overall_risk_level == "moderate"
 	input.ato.controls.deficiencies.critical_deficiencies_resolved == false
 	is_number(input.ato.poam.timeline.critical_items_timeline)
-	input.ato.poam.timeline.critical_items_timeline <= 90
+	input.ato.poam.timeline.critical_items_timeline > 0
+	input.ato.poam.timeline.critical_items_timeline <= _ato_param("interim_authorization_critical_items_days")
 } else := "AUTHORIZE_WITH_CONDITIONS" if {
 	security_controls_effective
 	input.ato.risk_assessment.residual_risk.overall_risk_level == "moderate"
 	count(input.ato.authorization_package.poam.action_items) > 0
-	count(input.ato.authorization_package.poam.action_items) <= 10
+	count(input.ato.authorization_package.poam.action_items) <= _ato_param("conditional_authorization_max_poam_items")
 } else := "AUTHORIZE" if {
 	ato_ready
 	input.ato.risk_assessment.residual_risk.overall_risk_level in ["low", "moderate"]
@@ -441,14 +508,109 @@ ato_deficiencies := deficiencies if {
 		}
 	]
 
-	deficiencies := array.concat(package_deficiencies, array.concat(risk_deficiencies, array.concat(control_deficiencies, array.concat(poam_deficiencies, array.concat(ao_deficiencies, ongoing_deficiencies)))))
+	area_deficiencies := array.concat(package_deficiencies, array.concat(risk_deficiencies, array.concat(control_deficiencies, array.concat(poam_deficiencies, array.concat(ao_deficiencies, ongoing_deficiencies)))))
+	deficiencies := array.concat(_op_block_findings, area_deficiencies)
 }
 
 # ATO Assessment Report
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# A parameter block that is present must be an object: a string or an array used to be ignored without a word.
+# Every parameter this module applies is listed in the report (organization_parameters) with the value applied,
+# this library's default and where the value came from. Each value looser than the default (a larger "max"
+# limit, a smaller "min" limit) gets a notice, also listed in parameter_notices. A notice is information: it
+# does not change which values pass.
+_op_path := "input.org_defined"
+
+_op_spec := {
+	"conditional_authorization_max_poam_items": {"default": 10, "limit": "max"},
+	"control_implementation_minimum_percent": {"default": 95, "limit": "min"},
+	"interim_authorization_critical_items_days": {"default": 90, "limit": "max"},
+}
+
+_op_block_not_object := type_name(block) if {
+	block := object.get(input, ["org_defined"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["org_defined", name], null)
+
+default _op_applied(_) := null
+
+_op_applied("control_implementation_minimum_percent") := _impl_min
+
+_op_applied(name) := _ato_param(name) if name in object.keys(_ato_param_defaults)
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+_op_block_findings := [finding |
+	t := _op_block_not_object
+	finding := {
+		"area": "Organization-defined parameters",
+		"severity": "high",
+		"description": sprintf("input.org_defined is not an object (got %s); this library's defaults apply", [t]),
+		"remediation": "Send input.org_defined as an object of named values, or leave it out to use the library defaults",
+	}
+]
+
 ato_assessment := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"ato_ready": ato_ready == true,
 	"readiness_score": ato_readiness_score,
 	"decision_recommendation": ato_decision_recommendation,
+	"decision_recommendation_basis": "library heuristic; SP 800-37 Rev 2 leaves the decision to the authorizing official and states no item count, day count or implementation percentage",
+	"organization_defined": {
+		"control_implementation_minimum_percent": {"applied": _impl_min_applied, "basis": _impl_min_basis},
+		"interim_authorization_critical_items_days": _ato_param_applied("interim_authorization_critical_items_days"),
+		"conditional_authorization_max_poam_items": _ato_param_applied("conditional_authorization_max_poam_items"),
+	},
 	"assessment_areas": [
 		{
 			"area": "Authorization Package",

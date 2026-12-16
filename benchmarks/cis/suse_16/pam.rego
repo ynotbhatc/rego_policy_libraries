@@ -212,6 +212,12 @@ unlock_ok(v) if num(v) >= 900
 
 root_unlock_short if num(conf_last(input.pam.faillock_conf_raw, "root_unlock_time")) < 60
 
+# a root_unlock_time that is set to something other than a whole number is not shown to be 60 or more
+root_unlock_short if {
+	v := conf_last(input.pam.faillock_conf_raw, "root_unlock_time")
+	not regex.match(`^\s*[0-9]+\s*$`, sprintf("%v", [v]))
+}
+
 # 5.3.1.1 (Automated; Level 1 - Server, Level 1 - Workstation)
 # latest version of pam must be present
 default e_5_3_1_1 := false

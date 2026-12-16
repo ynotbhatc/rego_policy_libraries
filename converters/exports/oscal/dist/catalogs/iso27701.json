@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "4fa92c91-980c-5523-bcf6-f91be428bb55",
   "metadata": {
-   "title": "Rego Policy Libraries — iso27701 (Iso27701 Main)",
+   "title": "Rego Policy Libraries — iso27701 (ISO/IEC 27701:2025 (second edition, 2025-10): Privacy Information Management System as a STANDALONE management)",
    "last-modified": "2026-12-09T00:00:00Z",
    "version": "2.7.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "iso27701-iso27701_main",
     "class": "rego-module",
-    "title": "Iso27701 Main",
+    "title": "ISO/IEC 27701:2025 (second edition, 2025-10): Privacy Information Management System as a STANDALONE management",
     "props": [
      {
       "name": "rego-package",
@@ -3628,6 +3628,72 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "iso27701-backup_max_age_days",
+      "title": "Implemented by a Rego rule in frameworks/privacy/iso27701/iso27701_main.rego (package iso27701.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "backup_max_age_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "backup_max_age_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iso27701.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#981407e9-004a-5dcc-b2ff-57f71f626b6d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iso27701-backup_max_age_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/privacy/iso27701/iso27701_main.rego (package iso27701.main); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "iso27701-tls_min_version",
+      "title": "Implemented by a Rego rule in frameworks/privacy/iso27701/iso27701_main.rego (package iso27701.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "tls_min_version"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "tls_min_version"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iso27701.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#981407e9-004a-5dcc-b2ff-57f71f626b6d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iso27701-tls_min_version_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/privacy/iso27701/iso27701_main.rego (package iso27701.main); see the rule body."
+       }
+      ],
+      "class": "compliance"
      }
     ]
    }
@@ -3636,7 +3702,7 @@
    "resources": [
     {
      "uuid": "981407e9-004a-5dcc-b2ff-57f71f626b6d",
-     "title": "Iso27701 Main",
+     "title": "ISO/IEC 27701:2025 (second edition, 2025-10): Privacy Information Management System as a STANDALONE management",
      "props": [
       {
        "name": "rego-package",

@@ -43,7 +43,7 @@ collected"; config absence checks require input.config.lines to be a non-empty l
 """
 import difflib, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen_k8s import MAIN_TMPL, deep_merge, esc   # noqa: E402  (shared machinery; not edited)
+from gen_k8s import MAIN_TMPL, deep_merge, esc, key_main, key_main_tests   # noqa: E402  (shared machinery; not edited)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
@@ -867,7 +867,7 @@ def emit(key, P):
          "\trep.compliant == false", "\trep.facts_supplied == false", f"\trep.failed_controls == {len(rules)}", "}", "",
          "test_main_on_green_fixture if {", f"\trep := data.stig.{pkg}.main.compliance_report with input as green_fixture",
          f"\trep.compliant == {'false' if green_open else 'true'}", f"\trep.violation_count == {len(green_open)}",
-         f"\tcount(rep.rule_results) == {len(rules)}", "}", "",
+         f"\tcount(rep.rule_results) == {len(rules)}", "}", ""] + key_main_tests(key, len(green_open)) + [
          "test_main_partial_input_is_not_compliant if {",
          f'\trep := data.stig.{pkg}.main.compliance_report with input as {{"declared": {{}}}}',
          "\trep.compliant == false", "\trep.facts_supplied == true", "}", ""] + nohost + tests
@@ -876,6 +876,7 @@ def emit(key, P):
     mmeta = "\n".join(meta[:1] + [f'# title: "Wrapper exposing the {P["platform"]} STIG compliance report at the package path"'] + meta[2:])
     open(os.path.join(outdir, f"stig_{key}_main.rego"), "w").write(
         MAIN_TMPL.format(name=P["platform"], pkg=pkg, meta=mmeta).replace("gen_k8s.py", "gen_cisco.py"))
+    open(os.path.join(outdir, f"stig_{key}_key_main.rego"), "w").write(key_main(meta, key, pkg, "gen_cisco.py"))
     subprocess.run(["opa", "fmt", "-w", outdir], check=True)
     print(f"{key}: {len(rules)} of {len(cat['rules'])} rules ({cat1} CAT I): {n_mac} machine, {n_mix} machine+attestation, "
           f"{n_att} attestation-only, {n_na} with an N/A clause; {ver} {cat['release_date']}")

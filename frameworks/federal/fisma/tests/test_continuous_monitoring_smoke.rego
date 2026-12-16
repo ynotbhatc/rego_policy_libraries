@@ -9,3 +9,13 @@ test_continuous_monitoring_loads_on_empty_input if {
 	m := data.fisma.continuous_monitoring with input as {}
 	is_object(m)
 }
+
+test_continuous_monitoring_fail_closed_on_empty_input if {
+	data.fisma.continuous_monitoring.continuous_monitoring_assessment.continuous_monitoring_compliant == false with input as {}
+	data.fisma.continuous_monitoring.continuous_monitoring_compliant == false with input as {}
+	data.fisma.continuous_monitoring.regulatory_reporting_compliant == false with input as {}
+}
+
+test_continuous_monitoring_violations_on_empty_input if {
+	count(data.fisma.continuous_monitoring.continuous_monitoring_gaps) > 0 with input as {}
+}

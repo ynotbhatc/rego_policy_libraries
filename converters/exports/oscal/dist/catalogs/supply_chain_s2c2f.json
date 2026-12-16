@@ -1,0 +1,126 @@
+{
+ "catalog": {
+  "uuid": "40b04308-92a0-582d-b65a-5c9f4fcd83de",
+  "metadata": {
+   "title": "Rego Policy Libraries — supply_chain_s2c2f (OpenSSF Secure Supply Chain Consumption Framework (S2C2F) mapped onto the)",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "supply_chain_s2c2f"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "supply_chain_s2c2f-s2c2f",
+    "class": "rego-module",
+    "title": "OpenSSF Secure Supply Chain Consumption Framework (S2C2F) mapped onto the",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "supply_chain.s2c2f"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/supply_chain/s2c2f/s2c2f.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "supply_chain_s2c2f-OpenSSF-S2C2F-v1.1",
+      "title": "supply-chain theme '%s' not satisfied (%s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "OpenSSF S2C2F v1.1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "OpenSSF S2C2F v1.1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.s2c2f"
+       }
+      ],
+      "links": [
+       {
+        "href": "#390a3e54-085b-55ca-8b17-43fe8dd2ba1d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "supply_chain_s2c2f-OpenSSF-S2C2F-v1.1_stmt",
+        "name": "statement",
+        "prose": "supply-chain theme '%s' not satisfied (%s)"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "390a3e54-085b-55ca-8b17-43fe8dd2ba1d",
+     "title": "OpenSSF Secure Supply Chain Consumption Framework (S2C2F) mapped onto the",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "supply_chain.s2c2f"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/supply_chain/s2c2f/s2c2f.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

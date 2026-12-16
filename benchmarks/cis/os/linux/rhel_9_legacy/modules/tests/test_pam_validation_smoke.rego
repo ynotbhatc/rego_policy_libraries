@@ -9,3 +9,8 @@ test_pam_validation_loads_on_empty_input if {
 	m := data.cis_rhel9.pam_validation with input as {}
 	is_object(m)
 }
+
+test_pam_validation_violations_on_empty_input if {
+	count(data.cis_rhel9.pam_validation.pam_violations) > 0 with input as {}
+	count(data.cis_rhel9.pam_validation.violations) > 0 with input as {}
+}

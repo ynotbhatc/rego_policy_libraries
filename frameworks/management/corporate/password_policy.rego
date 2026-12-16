@@ -41,6 +41,20 @@ default history_requirements_met := false
 
 default age_requirements_met := false
 
+# Not compliant until every part below holds: without the default the verdict was undefined on empty input, and
+# an undefined verdict is not a failed one to a consumer that reads it (audit 2026-12-14 carry-over, smoke tests).
+default password_compliant := false
+
+# False, not undefined, until it holds: an undefined verdict is not a failed one to a consumer that reads it, and it
+# left a score or report that embeds it undefined (audit 2026-12-14 follow-up).
+default service_account_compliant := false
+
+default temporary_password_compliant := false
+
+default sox_password_compliant := false
+
+default pci_dss_password_compliant := false
+
 # Main password policy evaluation
 password_compliant if {
 	length_requirements_met
@@ -123,6 +137,11 @@ age_requirements_met if {
 	# The age must be knowable: a missing or unparseable last_password_change is
 	# not a pass (days_since_last_change would be undefined, so "not expired").
 	days_since_last_change
+
+	# a change dated later than the evaluation time is not a change that happened. It already failed, as
+	# "changed too recently"; the guard states the reason here
+	is_number(days_since_last_change)
+	days_since_last_change >= 0
 	not password_expired
 	not changed_too_recently
 }
@@ -296,6 +315,9 @@ temporary_password_compliant if {
 
 temporary_password_not_expired if {
 	temp_age_days := (time.now_ns() - date_ns(input.password.created_date)) / (((24 * 60) * 60) * 1000000000)
+
+	# a creation date later than the evaluation time gave a negative age and passed until 2026-12-16
+	temp_age_days >= 0
 	temp_age_days <= 7 # Temporary passwords expire in 7 days
 }
 
@@ -346,7 +368,7 @@ password_violations := violations if {
 			{"check": "length", "passed": length_requirements_met, "requirement": length_requirement_text},
 			{"check": "complexity", "passed": complexity_requirements_met, "requirement": "At least 3 character classes"},
 			{"check": "history", "passed": history_requirements_met, "requirement": "Cannot reuse last 12 passwords"},
-			{"check": "age", "passed": age_requirements_met, "requirement": sprintf("Must change every %d days", [maximum_password_age])},
+			{"check": "age", "passed": age_requirements_met, "requirement": sprintf("Must change every %d days%s", [maximum_password_age, age_evidence_note])},
 			{"check": "forbidden_patterns", "passed": no_forbidden_patterns, "requirement": "No personal info or common patterns"},
 		]
 		check = checks[_]
@@ -359,6 +381,13 @@ password_violations := violations if {
 		}
 	]
 }
+
+# The date of the last change is evidence. When it is missing, not a date (RFC 3339 or epoch ns) or later than the
+# evaluation time, the age check cannot pass and the finding names the fact instead of reading as "expired".
+age_evidence_note := "" if {
+	is_number(days_since_last_change)
+	days_since_last_change >= 0
+} else := " [evidence missing: input.user.last_password_change not collected, not a date, or later than the evaluation time]"
 
 get_remediation("length") := "Increase password length to meet role requirements"
 get_remediation("complexity") := "Add uppercase, lowercase, numbers, or special characters"

@@ -511,6 +511,16 @@
        {
         "id": "cmmc-CMMC-AC.L2-3.1.10_obj.2",
         "name": "assessment-objective",
+        "prose": "Session lock timeout is %v minutes; zero or less means the session never locks, so session lock after a period of inactivity is not shown."
+       },
+       {
+        "id": "cmmc-CMMC-AC.L2-3.1.10_obj.3",
+        "name": "assessment-objective",
+        "prose": "input.org_defined.session_lock_minutes is %v; the organisation-defined period of inactivity (NIST SP 800-171A 3.1.10[a]) must be above zero."
+       },
+       {
+        "id": "cmmc-CMMC-AC.L2-3.1.10_obj.4",
+        "name": "assessment-objective",
         "prose": "Session lock timeout is %v minutes, beyond the organisation-defined %v minutes of inactivity."
        }
       ],
@@ -1751,6 +1761,72 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "cmmc-session_lock_minutes",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_access_control.rego (package cmmc.access_control); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "session_lock_minutes"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "session_lock_minutes"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d3f65853-de33-5df2-9b8b-265dc8446e73",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-session_lock_minutes_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_access_control.rego (package cmmc.access_control); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc.access_control-28",
+      "title": "CMMC AC input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc.access_control#28"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc.access_control#28"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d3f65853-de33-5df2-9b8b-265dc8446e73",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc.access_control-28_stmt",
+        "name": "statement",
+        "prose": "CMMC AC input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it"
+       }
+      ],
+      "class": "compliance"
      }
     ]
    },
@@ -1809,7 +1885,7 @@
        {
         "id": "cmmc-3.3.1_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.audit_log_retention_days (organisation-defined value, NIST SP 800-171A 3.3.1[e]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.audit_log_retention_days (organisation-defined value, NIST SP 800-171A 3.3.1[e]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.3.1_obj.2",
@@ -1915,7 +1991,7 @@
        {
         "id": "cmmc-3.3.3_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.audit_event_review_interval_days (organisation-defined value, NIST SP 800-171A 3.3.3[a]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.audit_event_review_interval_days (organisation-defined value, NIST SP 800-171A 3.3.3[a]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.3.3_obj.2",
@@ -1925,10 +2001,15 @@
        {
         "id": "cmmc-3.3.3_obj.3",
         "name": "assessment-objective",
-        "prose": "logged event types last reviewed %v days ago, beyond the organisation-defined review interval of %v days"
+        "prose": "input.audit.last_review_days_ago is %v; a negative number of days is not a measurement and does not pass"
        },
        {
         "id": "cmmc-3.3.3_obj.4",
+        "name": "assessment-objective",
+        "prose": "logged event types last reviewed %v days ago, beyond the organisation-defined review interval of %v days"
+       },
+       {
+        "id": "cmmc-3.3.3_obj.5",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }
@@ -2217,6 +2298,138 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "cmmc-audit_event_review_interval_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_audit_accountability.rego (package cmmc.audit_accountability); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "audit_event_review_interval_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "audit_event_review_interval_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.audit_accountability"
+       }
+      ],
+      "links": [
+       {
+        "href": "#10da6ff6-8be5-59d4-b5a5-f2c4ff3e333b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-audit_event_review_interval_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_audit_accountability.rego (package cmmc.audit_accountability); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-audit_log_retention_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_audit_accountability.rego (package cmmc.audit_accountability); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "audit_log_retention_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "audit_log_retention_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.audit_accountability"
+       }
+      ],
+      "links": [
+       {
+        "href": "#10da6ff6-8be5-59d4-b5a5-f2c4ff3e333b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-audit_log_retention_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_audit_accountability.rego (package cmmc.audit_accountability); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-audit_logging_managers",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_audit_accountability.rego (package cmmc.audit_accountability); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "audit_logging_managers"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "audit_logging_managers"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.audit_accountability"
+       }
+      ],
+      "links": [
+       {
+        "href": "#10da6ff6-8be5-59d4-b5a5-f2c4ff3e333b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-audit_logging_managers_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_audit_accountability.rego (package cmmc.audit_accountability); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc.audit_accountability-1",
+      "title": "CMMC AU input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc.audit_accountability#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc.audit_accountability#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.audit_accountability"
+       }
+      ],
+      "links": [
+       {
+        "href": "#10da6ff6-8be5-59d4-b5a5-f2c4ff3e333b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc.audit_accountability-1_stmt",
+        "name": "statement",
+        "prose": "CMMC AU input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it"
+       }
+      ],
+      "class": "compliance"
      }
     ]
    },
@@ -2280,7 +2493,7 @@
        {
         "id": "cmmc-3.2.1_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.awareness_training_interval_days (organisation-defined value, NIST SP 800-171A (R2 3.2.1 names no period)) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.awareness_training_interval_days (organisation-defined value, NIST SP 800-171A (R2 3.2.1 names no period)) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.2.1_obj.3",
@@ -2290,10 +2503,15 @@
        {
         "id": "cmmc-3.2.1_obj.4",
         "name": "assessment-objective",
-        "prose": "security awareness delivered every %v days, beyond the organisation-defined interval of %v days"
+        "prose": "input.training.training_frequency_days is %v; zero or less means never or disabled, not a period, and does not pass"
        },
        {
         "id": "cmmc-3.2.1_obj.5",
+        "name": "assessment-objective",
+        "prose": "security awareness delivered every %v days, beyond the organisation-defined interval of %v days"
+       },
+       {
+        "id": "cmmc-3.2.1_obj.6",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }
@@ -2392,6 +2610,72 @@
         "id": "cmmc-3.2.3_obj.3",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-awareness_training_interval_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_awareness_training.rego (package cmmc.awareness_training); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "awareness_training_interval_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "awareness_training_interval_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.awareness_training"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bb41ac7f-7e12-5b6c-bc15-b5f2380ca154",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-awareness_training_interval_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_awareness_training.rego (package cmmc.awareness_training); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc.awareness_training-1",
+      "title": "CMMC AT input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc.awareness_training#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc.awareness_training#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.awareness_training"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bb41ac7f-7e12-5b6c-bc15-b5f2380ca154",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc.awareness_training-1_stmt",
+        "name": "statement",
+        "prose": "CMMC AT input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it"
        }
       ],
       "class": "compliance"
@@ -3352,7 +3636,7 @@
        {
         "id": "cmmc-3.5.5_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.identifier_reuse_period_days (organisation-defined value, NIST SP 800-171A 3.5.5[a]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.identifier_reuse_period_days (organisation-defined value, NIST SP 800-171A 3.5.5[a]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.5.5_obj.2",
@@ -3410,7 +3694,7 @@
        {
         "id": "cmmc-3.5.6_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.identifier_inactivity_days (organisation-defined value, NIST SP 800-171A 3.5.6[a]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.identifier_inactivity_days (organisation-defined value, NIST SP 800-171A 3.5.6[a]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.5.6_obj.3",
@@ -3420,10 +3704,15 @@
        {
         "id": "cmmc-3.5.6_obj.4",
         "name": "assessment-objective",
-        "prose": "identifiers disabled after %v days of inactivity, beyond the organisation-defined period of %v days"
+        "prose": "input.identity.inactive_account_disable_days is %v; zero or less means never or disabled, not a period, and does not pass"
        },
        {
         "id": "cmmc-3.5.6_obj.5",
+        "name": "assessment-objective",
+        "prose": "identifiers disabled after %v days of inactivity, beyond the organisation-defined period of %v days"
+       },
+       {
+        "id": "cmmc-3.5.6_obj.6",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }
@@ -3432,7 +3721,7 @@
      },
      {
       "id": "cmmc-3.5.7",
-      "title": "evidence missing - input.org_defined.password_min_length (organisation-defined value, NIST SP 800-171A 3.5.7[a]) not supplied or not a number",
+      "title": "evidence missing - input.org_defined.password_min_length (organisation-defined value, NIST SP 800-171A 3.5.7[a]) not supplied or not a number above zero",
       "props": [
        {
         "name": "label",
@@ -3458,7 +3747,7 @@
        {
         "id": "cmmc-3.5.7_stmt",
         "name": "statement",
-        "prose": "evidence missing - input.org_defined.password_min_length (organisation-defined value, NIST SP 800-171A 3.5.7[a]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.password_min_length (organisation-defined value, NIST SP 800-171A 3.5.7[a]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.5.7_obj.1",
@@ -3495,7 +3784,7 @@
      },
      {
       "id": "cmmc-3.5.8",
-      "title": "evidence missing - input.org_defined.password_history_generations (organisation-defined value, NIST SP 800-171A 3.5.8[a]) not supplied or not a number",
+      "title": "evidence missing - input.org_defined.password_history_generations (organisation-defined value, NIST SP 800-171A 3.5.8[a]) not supplied or not a number above zero",
       "props": [
        {
         "name": "label",
@@ -3521,7 +3810,7 @@
        {
         "id": "cmmc-3.5.8_stmt",
         "name": "statement",
-        "prose": "evidence missing - input.org_defined.password_history_generations (organisation-defined value, NIST SP 800-171A 3.5.8[a]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.password_history_generations (organisation-defined value, NIST SP 800-171A 3.5.8[a]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.5.8_obj.1",
@@ -3674,6 +3963,171 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "cmmc-identifier_inactivity_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_identification_authentication.rego (package cmmc.identification_authentication); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "identifier_inactivity_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "identifier_inactivity_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.identification_authentication"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d21365db-ab2c-5450-9517-f8f00d28be88",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-identifier_inactivity_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_identification_authentication.rego (package cmmc.identification_authentication); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-identifier_reuse_period_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_identification_authentication.rego (package cmmc.identification_authentication); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "identifier_reuse_period_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "identifier_reuse_period_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.identification_authentication"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d21365db-ab2c-5450-9517-f8f00d28be88",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-identifier_reuse_period_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_identification_authentication.rego (package cmmc.identification_authentication); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-password_history_generations",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_identification_authentication.rego (package cmmc.identification_authentication); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "password_history_generations"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "password_history_generations"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.identification_authentication"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d21365db-ab2c-5450-9517-f8f00d28be88",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-password_history_generations_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_identification_authentication.rego (package cmmc.identification_authentication); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-password_min_length",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_identification_authentication.rego (package cmmc.identification_authentication); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "password_min_length"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "password_min_length"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.identification_authentication"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d21365db-ab2c-5450-9517-f8f00d28be88",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-password_min_length_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_identification_authentication.rego (package cmmc.identification_authentication); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc.identification_authentication-1",
+      "title": "CMMC IA input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc.identification_authentication#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc.identification_authentication#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.identification_authentication"
+       }
+      ],
+      "links": [
+       {
+        "href": "#d21365db-ab2c-5450-9517-f8f00d28be88",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc.identification_authentication-1_stmt",
+        "name": "statement",
+        "prose": "CMMC IA input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it"
+       }
+      ],
+      "class": "compliance"
      }
     ]
    },
@@ -3732,12 +4186,17 @@
        {
         "id": "cmmc-CMMC-IR.L2-3.6.1_obj.1",
         "name": "assessment-objective",
-        "prose": "Incident response plan has not been tested. Plans must be exercised at least annually."
+        "prose": "Incident response plan has not been tested. An operational incident-handling capability is not shown without an exercised plan (3.6.1 names no interval; the testing practice is IR.L2-3.6.3)."
        },
        {
         "id": "cmmc-CMMC-IR.L2-3.6.1_obj.2",
         "name": "assessment-objective",
-        "prose": "Incident response plan is not shown reviewed within 365 days (input.incident_response.plan_age_days is %s). Plans must be reviewed and updated annually."
+        "prose": "Incident response plan is not shown reviewed within %v days (input.incident_response.plan_age_days is %s). The %v-day review interval is the organisation's value (%s); practice 3.6.1 names no interval."
+       },
+       {
+        "id": "cmmc-CMMC-IR.L2-3.6.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing - input.org_defined.incident_response_plan_review_days is %s; the organisation-defined review interval must be a number above zero (leave it out to use the library default of %v days)."
        }
       ],
       "class": "compliance"
@@ -3775,7 +4234,7 @@
        {
         "id": "cmmc-CMMC-IR.L2-3.6.2_obj.1",
         "name": "assessment-objective",
-        "prose": "DoD incident reporting procedure not defined. CUI incidents must be reported to appropriate authorities within 72 hours."
+        "prose": "DoD incident reporting procedure not defined. CUI incidents must be reported to designated officials and authorities. Practice 3.6.2 names no time; the 72-hour period is DFARS 252.204-7012 (rapidly report), which applies where that clause is in the contract."
        }
       ],
       "class": "compliance"
@@ -4007,6 +4466,72 @@
         "id": "cmmc-cmmc.incident_response-6_stmt",
         "name": "statement",
         "prose": "CMMC IR.L2-%v: evidence missing - input.incident_response not supplied (or not an object); this practice cannot be evaluated"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-incident_response_plan_review_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_incident_response.rego (package cmmc.incident_response); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "incident_response_plan_review_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "incident_response_plan_review_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.incident_response"
+       }
+      ],
+      "links": [
+       {
+        "href": "#73fb8fd9-6378-559a-8167-f211072febd5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-incident_response_plan_review_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_incident_response.rego (package cmmc.incident_response); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc.incident_response-7",
+      "title": "CMMC IR input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it and the library default applies",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc.incident_response#7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc.incident_response#7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.incident_response"
+       }
+      ],
+      "links": [
+       {
+        "href": "#73fb8fd9-6378-559a-8167-f211072febd5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc.incident_response-7_stmt",
+        "name": "statement",
+        "prose": "CMMC IR input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it and the library default applies"
        }
       ],
       "class": "compliance"
@@ -6951,7 +7476,7 @@
        {
         "id": "cmmc-3.10.4_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.physical_access_log_retention_days (organisation-defined value, NIST SP 800-171A (R2 3.10.4 names no period)) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.physical_access_log_retention_days (organisation-defined value, NIST SP 800-171A (R2 3.10.4 names no period)) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.10.4_obj.2",
@@ -7071,6 +7596,72 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "cmmc-physical_access_log_retention_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_physical_protection.rego (package cmmc.physical_protection); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "physical_access_log_retention_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "physical_access_log_retention_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.physical_protection"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0c66f502-0188-51cd-9231-5f52857d2b24",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-physical_access_log_retention_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_physical_protection.rego (package cmmc.physical_protection); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc.physical_protection-1",
+      "title": "CMMC PE input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc.physical_protection#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc.physical_protection#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.physical_protection"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0c66f502-0188-51cd-9231-5f52857d2b24",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc.physical_protection-1_stmt",
+        "name": "statement",
+        "prose": "CMMC PE input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it"
+       }
+      ],
+      "class": "compliance"
      }
     ]
    },
@@ -7129,7 +7720,7 @@
        {
         "id": "cmmc-3.11.1_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.risk_assessment_interval_days (organisation-defined value, NIST SP 800-171A 3.11.1[a]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.risk_assessment_interval_days (organisation-defined value, NIST SP 800-171A 3.11.1[a]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.11.1_obj.2",
@@ -7139,20 +7730,25 @@
        {
         "id": "cmmc-3.11.1_obj.3",
         "name": "assessment-objective",
-        "prose": "risk assessed every %v days, beyond the organisation-defined interval of %v days"
+        "prose": "input.risk.risk_assessment_frequency_days is %v; zero or less means never or disabled, not a period, and does not pass"
        },
        {
         "id": "cmmc-3.11.1_obj.4",
         "name": "assessment-objective",
-        "prose": "the organisation-defined interval of %v days exceeds one year; 32 CFR 170.14(d) limits a periodic interval to one year"
+        "prose": "risk assessed every %v days, beyond the organisation-defined interval of %v days"
        },
        {
         "id": "cmmc-3.11.1_obj.5",
         "name": "assessment-objective",
-        "prose": "Risk assessment results are not documented"
+        "prose": "the organisation-defined interval of %v days exceeds one year; 32 CFR 170.14(d) limits a periodic interval to one year"
        },
        {
         "id": "cmmc-3.11.1_obj.6",
+        "name": "assessment-objective",
+        "prose": "Risk assessment results are not documented"
+       },
+       {
+        "id": "cmmc-3.11.1_obj.7",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }
@@ -7192,7 +7788,7 @@
        {
         "id": "cmmc-3.11.2_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.vulnerability_scan_interval_days (organisation-defined value, NIST SP 800-171A 3.11.2[a]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.vulnerability_scan_interval_days (organisation-defined value, NIST SP 800-171A 3.11.2[a]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.11.2_obj.2",
@@ -7202,25 +7798,30 @@
        {
         "id": "cmmc-3.11.2_obj.3",
         "name": "assessment-objective",
-        "prose": "vulnerability scans run every %v days, beyond the organisation-defined interval of %v days"
+        "prose": "input.risk.scan_frequency_days is %v; zero or less means never or disabled, not a period, and does not pass"
        },
        {
         "id": "cmmc-3.11.2_obj.4",
         "name": "assessment-objective",
-        "prose": "the organisation-defined interval of %v days exceeds one year; 32 CFR 170.14(d) limits a periodic interval to one year"
+        "prose": "vulnerability scans run every %v days, beyond the organisation-defined interval of %v days"
        },
        {
         "id": "cmmc-3.11.2_obj.5",
         "name": "assessment-objective",
-        "prose": "Vulnerability scan results are not reviewed and acted upon"
+        "prose": "the organisation-defined interval of %v days exceeds one year; 32 CFR 170.14(d) limits a periodic interval to one year"
        },
        {
         "id": "cmmc-3.11.2_obj.6",
         "name": "assessment-objective",
-        "prose": "New vulnerability disclosures do not trigger additional scans"
+        "prose": "Vulnerability scan results are not reviewed and acted upon"
        },
        {
         "id": "cmmc-3.11.2_obj.7",
+        "name": "assessment-objective",
+        "prose": "New vulnerability disclosures do not trigger additional scans"
+       },
+       {
+        "id": "cmmc-3.11.2_obj.8",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }
@@ -7260,7 +7861,7 @@
        {
         "id": "cmmc-3.11.3_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.critical_vulnerability_remediation_days (organisation-defined value, NIST SP 800-171A (R2 3.11.3: in accordance with risk assessments)) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.critical_vulnerability_remediation_days (organisation-defined value, NIST SP 800-171A (R2 3.11.3: in accordance with risk assessments)) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.11.3_obj.2",
@@ -7270,32 +7871,207 @@
        {
         "id": "cmmc-3.11.3_obj.3",
         "name": "assessment-objective",
-        "prose": "critical vulnerabilities remediated within %v days, beyond the organisation's risk-based %v days"
+        "prose": "input.risk.critical_vuln_remediation_days is %v; a negative number of days is not a measurement and does not pass"
        },
        {
         "id": "cmmc-3.11.3_obj.4",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.high_vulnerability_remediation_days (organisation-defined value, NIST SP 800-171A (R2 3.11.3: in accordance with risk assessments)) not supplied or not a number"
+        "prose": "critical vulnerabilities remediated within %v days, beyond the organisation's risk-based %v days"
        },
        {
         "id": "cmmc-3.11.3_obj.5",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.risk.high_vuln_remediation_days not collected or not a number"
+        "prose": "evidence missing - input.org_defined.high_vulnerability_remediation_days (organisation-defined value, NIST SP 800-171A (R2 3.11.3: in accordance with risk assessments)) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.11.3_obj.6",
         "name": "assessment-objective",
-        "prose": "high vulnerabilities remediated within %v days, beyond the organisation's risk-based %v days"
+        "prose": "evidence missing - input.risk.high_vuln_remediation_days not collected or not a number"
        },
        {
         "id": "cmmc-3.11.3_obj.7",
         "name": "assessment-objective",
-        "prose": "Vulnerability remediation status is not tracked to closure"
+        "prose": "input.risk.high_vuln_remediation_days is %v; a negative number of days is not a measurement and does not pass"
        },
        {
         "id": "cmmc-3.11.3_obj.8",
         "name": "assessment-objective",
+        "prose": "high vulnerabilities remediated within %v days, beyond the organisation's risk-based %v days"
+       },
+       {
+        "id": "cmmc-3.11.3_obj.9",
+        "name": "assessment-objective",
+        "prose": "Vulnerability remediation status is not tracked to closure"
+       },
+       {
+        "id": "cmmc-3.11.3_obj.10",
+        "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-critical_vulnerability_remediation_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_risk_assessment.rego (package cmmc.risk_assessment); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "critical_vulnerability_remediation_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "critical_vulnerability_remediation_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.risk_assessment"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a712494f-9882-5a76-841e-d0674b720ed9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-critical_vulnerability_remediation_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_risk_assessment.rego (package cmmc.risk_assessment); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-high_vulnerability_remediation_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_risk_assessment.rego (package cmmc.risk_assessment); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "high_vulnerability_remediation_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "high_vulnerability_remediation_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.risk_assessment"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a712494f-9882-5a76-841e-d0674b720ed9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-high_vulnerability_remediation_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_risk_assessment.rego (package cmmc.risk_assessment); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-risk_assessment_interval_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_risk_assessment.rego (package cmmc.risk_assessment); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "risk_assessment_interval_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "risk_assessment_interval_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.risk_assessment"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a712494f-9882-5a76-841e-d0674b720ed9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-risk_assessment_interval_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_risk_assessment.rego (package cmmc.risk_assessment); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-vulnerability_scan_interval_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_risk_assessment.rego (package cmmc.risk_assessment); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "vulnerability_scan_interval_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "vulnerability_scan_interval_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.risk_assessment"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a712494f-9882-5a76-841e-d0674b720ed9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-vulnerability_scan_interval_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_risk_assessment.rego (package cmmc.risk_assessment); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc.risk_assessment-1",
+      "title": "CMMC RA input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc.risk_assessment#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc.risk_assessment#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.risk_assessment"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a712494f-9882-5a76-841e-d0674b720ed9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc.risk_assessment-1_stmt",
+        "name": "statement",
+        "prose": "CMMC RA input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it"
        }
       ],
       "class": "compliance"
@@ -7357,7 +8133,7 @@
        {
         "id": "cmmc-3.12.1_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.control_assessment_interval_days (organisation-defined value, NIST SP 800-171A 3.12.1[a]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.control_assessment_interval_days (organisation-defined value, NIST SP 800-171A 3.12.1[a]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.12.1_obj.2",
@@ -7367,20 +8143,25 @@
        {
         "id": "cmmc-3.12.1_obj.3",
         "name": "assessment-objective",
-        "prose": "security controls assessed every %v days, beyond the organisation-defined interval of %v days"
+        "prose": "input.assessment.assessment_frequency_days is %v; zero or less means never or disabled, not a period, and does not pass"
        },
        {
         "id": "cmmc-3.12.1_obj.4",
         "name": "assessment-objective",
-        "prose": "the organisation-defined interval of %v days exceeds one year; 32 CFR 170.14(d) limits a periodic interval to one year"
+        "prose": "security controls assessed every %v days, beyond the organisation-defined interval of %v days"
        },
        {
         "id": "cmmc-3.12.1_obj.5",
         "name": "assessment-objective",
-        "prose": "Security control assessment results are not documented"
+        "prose": "the organisation-defined interval of %v days exceeds one year; 32 CFR 170.14(d) limits a periodic interval to one year"
        },
        {
         "id": "cmmc-3.12.1_obj.6",
+        "name": "assessment-objective",
+        "prose": "Security control assessment results are not documented"
+       },
+       {
+        "id": "cmmc-3.12.1_obj.7",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }
@@ -7532,6 +8313,72 @@
         "id": "cmmc-3.12.4_obj.4",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-control_assessment_interval_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_security_assessment.rego (package cmmc.security_assessment); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "control_assessment_interval_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "control_assessment_interval_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.security_assessment"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7653bc4d-0769-5195-a52d-ff8f6727799f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-control_assessment_interval_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_security_assessment.rego (package cmmc.security_assessment); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc.security_assessment-1",
+      "title": "CMMC CA input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc.security_assessment#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc.security_assessment#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.security_assessment"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7653bc4d-0769-5195-a52d-ff8f6727799f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc.security_assessment-1_stmt",
+        "name": "statement",
+        "prose": "CMMC CA input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it"
        }
       ],
       "class": "compliance"
@@ -7967,7 +8814,7 @@
        {
         "id": "cmmc-3.13.9_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.network_session_inactivity_minutes (organisation-defined value, NIST SP 800-171A 3.13.9[a]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.network_session_inactivity_minutes (organisation-defined value, NIST SP 800-171A 3.13.9[a]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.13.9_obj.2",
@@ -7977,10 +8824,15 @@
        {
         "id": "cmmc-3.13.9_obj.3",
         "name": "assessment-objective",
-        "prose": "network connections terminated after %v minutes of inactivity, beyond the organisation-defined %v minutes"
+        "prose": "input.scp.network_session_timeout_minutes is %v; zero or less means never or disabled, not a period, and does not pass"
        },
        {
         "id": "cmmc-3.13.9_obj.4",
+        "name": "assessment-objective",
+        "prose": "network connections terminated after %v minutes of inactivity, beyond the organisation-defined %v minutes"
+       },
+       {
+        "id": "cmmc-3.13.9_obj.5",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }
@@ -8317,6 +9169,72 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "cmmc-network_session_inactivity_minutes",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_system_communications_protection.rego (package cmmc.system_communications_protection); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "network_session_inactivity_minutes"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "network_session_inactivity_minutes"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.system_communications_protection"
+       }
+      ],
+      "links": [
+       {
+        "href": "#77ad0f4f-9cac-5aab-9da3-346ce67ac69b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-network_session_inactivity_minutes_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_system_communications_protection.rego (package cmmc.system_communications_protection); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc.system_communications_protection-1",
+      "title": "CMMC SC input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc.system_communications_protection#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc.system_communications_protection#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.system_communications_protection"
+       }
+      ],
+      "links": [
+       {
+        "href": "#77ad0f4f-9cac-5aab-9da3-346ce67ac69b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc.system_communications_protection-1_stmt",
+        "name": "statement",
+        "prose": "CMMC SC input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it"
+       }
+      ],
+      "class": "compliance"
      }
     ]
    },
@@ -8380,7 +9298,7 @@
        {
         "id": "cmmc-3.14.1_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.flaw_correction_days (organisation-defined value, NIST SP 800-171A 3.14.1[e]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.flaw_correction_days (organisation-defined value, NIST SP 800-171A 3.14.1[e]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.14.1_obj.3",
@@ -8390,10 +9308,15 @@
        {
         "id": "cmmc-3.14.1_obj.4",
         "name": "assessment-objective",
-        "prose": "system flaws corrected within %v days, beyond the organisation-specified %v days"
+        "prose": "input.integrity.critical_patch_days is %v; a negative number of days is not a measurement and does not pass"
        },
        {
         "id": "cmmc-3.14.1_obj.5",
+        "name": "assessment-objective",
+        "prose": "system flaws corrected within %v days, beyond the organisation-specified %v days"
+       },
+       {
+        "id": "cmmc-3.14.1_obj.6",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }
@@ -8567,7 +9490,7 @@
        {
         "id": "cmmc-3.14.5_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.org_defined.malware_scan_interval_days (organisation-defined value, NIST SP 800-171A 3.14.5[a]) not supplied or not a number"
+        "prose": "evidence missing - input.org_defined.malware_scan_interval_days (organisation-defined value, NIST SP 800-171A 3.14.5[a]) not supplied or not a number above zero"
        },
        {
         "id": "cmmc-3.14.5_obj.2",
@@ -8577,25 +9500,30 @@
        {
         "id": "cmmc-3.14.5_obj.3",
         "name": "assessment-objective",
-        "prose": "periodic malicious code scans run every %v days, beyond the organisation-defined interval of %v days"
+        "prose": "input.integrity.scan_frequency_days is %v; zero or less means never or disabled, not a period, and does not pass"
        },
        {
         "id": "cmmc-3.14.5_obj.4",
         "name": "assessment-objective",
-        "prose": "the organisation-defined interval of %v days exceeds one year; 32 CFR 170.14(d) limits a periodic interval to one year"
+        "prose": "periodic malicious code scans run every %v days, beyond the organisation-defined interval of %v days"
        },
        {
         "id": "cmmc-3.14.5_obj.5",
         "name": "assessment-objective",
-        "prose": "Real-time scanning of files is not performed when files are opened or executed"
+        "prose": "the organisation-defined interval of %v days exceeds one year; 32 CFR 170.14(d) limits a periodic interval to one year"
        },
        {
         "id": "cmmc-3.14.5_obj.6",
         "name": "assessment-objective",
-        "prose": "Files downloaded from external sources are not scanned before use"
+        "prose": "Real-time scanning of files is not performed when files are opened or executed"
        },
        {
         "id": "cmmc-3.14.5_obj.7",
+        "name": "assessment-objective",
+        "prose": "Files downloaded from external sources are not scanned before use"
+       },
+       {
+        "id": "cmmc-3.14.5_obj.8",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }
@@ -8704,6 +9632,105 @@
         "id": "cmmc-3.14.7_obj.4",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-flaw_correction_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_system_information_integrity.rego (package cmmc.system_information_integrity); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "flaw_correction_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "flaw_correction_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.system_information_integrity"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0d7faedc-19bc-51d6-a93b-5a4bd5edb501",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-flaw_correction_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_system_information_integrity.rego (package cmmc.system_information_integrity); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-malware_scan_interval_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_system_information_integrity.rego (package cmmc.system_information_integrity); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "malware_scan_interval_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "malware_scan_interval_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.system_information_integrity"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0d7faedc-19bc-51d6-a93b-5a4bd5edb501",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-malware_scan_interval_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/cmmc/cmmc_system_information_integrity.rego (package cmmc.system_information_integrity); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cmmc-cmmc.system_information_integrity-1",
+      "title": "CMMC SI input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it",
+      "props": [
+       {
+        "name": "label",
+        "value": "cmmc.system_information_integrity#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cmmc.system_information_integrity#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cmmc.system_information_integrity"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0d7faedc-19bc-51d6-a93b-5a4bd5edb501",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cmmc-cmmc.system_information_integrity-1_stmt",
+        "name": "statement",
+        "prose": "CMMC SI input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it"
        }
       ],
       "class": "compliance"

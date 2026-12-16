@@ -1493,6 +1493,18 @@
     }
    }
   },
+  "org_defined": {
+   "description": "Read in authority_to_operate.rego, fisma_main.rego.",
+   "properties": {
+    "control_implementation_minimum_percent": {
+     "description": "Read in authority_to_operate.rego, fisma_main.rego."
+    }
+   },
+   "additionalProperties": {
+    "description": "Read in authority_to_operate.rego, fisma_main.rego."
+   },
+   "x-variable-key": "<name>"
+  },
   "ssp": {
    "description": "Read in system_security_plan.rego.",
    "properties": {
@@ -2267,6 +2279,8 @@
   "fisma.select.tailoring",
   "fisma.select.tailoring.tailored_controls",
   "fisma.select.tailoring.tailoring_applied",
+  "org_defined",
+  "org_defined.control_implementation_minimum_percent",
   "ssp",
   "ssp.categorization",
   "ssp.categorization.availability",

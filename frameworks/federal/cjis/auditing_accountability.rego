@@ -19,6 +19,9 @@ package cjis.auditing_accountability
 import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 4: Auditing and Accountability. AAC operationalization (CJIS maps to NIST 800-53 AU family).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
+# and was not verified against one (see cjis_main.rego).
 
 requirements := {
 	"AA-1": {"area": 4, "title": "Auditable events are defined and logged (successful/failed logons, access to CJI)"},

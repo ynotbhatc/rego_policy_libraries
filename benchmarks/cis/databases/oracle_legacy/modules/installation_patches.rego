@@ -11,7 +11,7 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
 #     as_of: v2.5.0
 package cis_oracle.installation_patches
@@ -40,7 +40,7 @@ _bool_problem(obj, field) := "" if {
 # The whole input, or {} when there is none, so the report is defined on any input.
 default _doc := {}
 
-_doc := input
+_doc := input if is_object(input)
 
 default _missing_patches := []
 
@@ -215,3 +215,33 @@ risk_level := "critical" if {
 } else := "medium" if {
 	count(_missing_patches) > 0
 } else := "low"
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus the control counts the
+# product reads. One control is one recommendation id this module files findings under (every finding starts
+# "CIS <id>:"); a control fails when a finding carries its id. total_violations stays the finding count: one
+# recommendation can yield several findings. With no facts supplied every control fails, and a report that is not
+# compliant never states zero failed controls.
+_control_ids := {"1.1"}
+
+total_controls := count(_control_ids)
+
+_failed_ids contains id if {
+	some v in violations
+	m := regex.find_all_string_submatch_n(`^CIS ([0-9.]+):`, v, 1)
+	count(m) == 1
+	id := m[0][1]
+}
+
+# A control is passed only when its own facts were collected and none of its findings fired: every control whose
+# fact is absent has an evidence-missing finding under its own id (above), so the failed controls are the ids the
+# findings carry. Until 2026-12-16 any non-empty input counted every control without a finding as passed, so
+# {"x": 1} reported controls passed that had never been looked at.
+default failed_controls := 0
+
+failed_controls := max([count(_failed_ids & _control_ids), 1]) if not compliant
+
+compliance_report := object.union(report, {
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+})

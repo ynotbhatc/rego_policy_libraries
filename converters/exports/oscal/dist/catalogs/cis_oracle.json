@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "f77c407d-e272-5956-ad2c-6ffed442804f",
   "metadata": {
-   "title": "Rego Policy Libraries — cis_oracle (CIS Oracle Database 19c Benchmark v2.0.0)",
+   "title": "Rego Policy Libraries — cis_oracle (CIS Oracle Database 19c Benchmark v2.0.0 (module numbering))",
    "last-modified": "2026-12-09T00:00:00Z",
    "version": "2.7.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "cis_oracle-cis_oracle_19c",
     "class": "rego-module",
-    "title": "CIS Oracle Database 19c Benchmark v2.0.0",
+    "title": "CIS Oracle Database 19c Benchmark v2.0.0 (module numbering)",
     "props": [
      {
       "name": "rego-package",
@@ -6078,7 +6078,7 @@
    "resources": [
     {
      "uuid": "b5cfc62c-9ac0-506d-b890-8f6703e02891",
-     "title": "CIS Oracle Database 19c Benchmark v2.0.0",
+     "title": "CIS Oracle Database 19c Benchmark v2.0.0 (module numbering)",
      "props": [
       {
        "name": "rego-package",

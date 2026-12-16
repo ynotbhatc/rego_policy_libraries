@@ -6,14 +6,14 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 34
-#     cited: 18
+#     checks: 35
+#     cited: 19
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package nerc_cip.cip_007
 
 import rego.v1
@@ -26,6 +26,8 @@ default login_attempt_limiting := false
 default malicious_code_prevention_implemented := false
 
 default malicious_code_response_documented := false
+
+default password_change_interval_met := false
 
 default password_policy_enforced := false
 
@@ -349,11 +351,28 @@ access_controls_adequate(system) if {
 # R5.5 - Password length (5.5.1) and complexity (5.5.2) for password-only
 # authentication; the same record carries Part 5.6 (password change) and Part 5.7
 # (limit or alert on unsuccessful attempts)
+#
+# Part 5.6 (CIP-007-6 Table R5): "either technically or procedurally enforce password changes or an obligation
+# to change the password at least once every 15 calendar months."
+# (https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-007-6.pdf). Until 2026-12-16 the check read only
+# the yes/no fact expiration_configured, so a five-year password expiry passed. It now also reads
+#   password_policy.maximum_age_days   the enforced, or obliged, maximum password age in days
+# which must be a number from 1 to 455 (15 calendar months, counted as 455 days as elsewhere in these modules).
+# 0 or less is "never expires" and does not pass.
+password_max_age_days_limit := 455
+
+password_change_interval_met if {
+	input.password_policy.expiration_configured == true
+	is_number(input.password_policy.maximum_age_days)
+	input.password_policy.maximum_age_days >= 1
+	input.password_policy.maximum_age_days <= password_max_age_days_limit
+}
+
 password_policy_enforced if {
 	is_number(input.password_policy.minimum_length)
 	input.password_policy.minimum_length >= 8
 	input.password_policy.complexity_required == true
-	input.password_policy.expiration_configured == true
+	password_change_interval_met
 	input.password_policy.account_lockout_configured == true
 	is_number(input.password_policy.lockout_threshold)
 
@@ -479,13 +498,28 @@ violations contains v if {
 }
 
 violations contains v if {
+	input.password_policy.expiration_configured == true
+	not password_change_interval_met
+	v := {
+		"standard": "CIP-007",
+		# Table R5 numbers the change interval Part 5.6 (Part 5.5 is length and complexity); this finding carried
+		# "R5.5" until 2026-12-16. The gate is unchanged: the fact is still read by password_policy_enforced,
+		# whose own finding covers Parts 5.5 to 5.7 and stays filed under R5.5.
+		"requirement": "R5.6",
+		"severity": "high",
+		"description": sprintf("Part 5.6: password change interval not shown to be at most 15 calendar months: password_policy.maximum_age_days is %v (a number from 1 to 455 is required)", [json.marshal(object.get(input, ["password_policy", "maximum_age_days"], null))]),
+		"remediation": "Enforce, technically or by procedure, a password change at least once every 15 calendar months and report the maximum password age in days",
+	}
+}
+
+violations contains v if {
 	not password_policy_enforced
 	v := {
 		"standard": "CIP-007",
 		"requirement": "R5.5",
 		"severity": "high",
 		"description": "Password policy does not meet minimum requirements (Parts 5.5-5.7)",
-		"remediation": "Enforce password policy with minimum length, complexity, expiration, and lockout requirements",
+		"remediation": "Enforce password policy with minimum length, complexity, a password change at least once every 15 calendar months (maximum_age_days from 1 to 455), and lockout requirements",
 	}
 }
 
@@ -655,3 +689,43 @@ report := {
 	"violations": violations,
 	"violation_count": count(violations),
 }
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus the control counts the
+# product reads. One control is one entry of report.requirements, the requirement checks this module makes; a
+# control fails when its check is not true. An entry whose key says "advisory" is reported and not scored (it
+# does not feed `compliant`), so it is not a control. violation_count stays the finding count: a per-item rule yields one
+# finding per person, system or link, so findings are not controls. With no facts supplied every control fails
+# (a per-item check over an empty list is true on its own), and a report that is not compliant never states zero
+# failed controls.
+default _facts_supplied := false
+
+_facts_supplied if {
+	is_object(input)
+	count(object.keys(input)) > 0
+}
+
+_scored_requirements := {k: ok | some k, ok in report.requirements; not contains(k, "advisory")}
+
+total_controls := count(_scored_requirements)
+
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+
+default failed_controls := 0
+
+failed_controls := total_controls if not _facts_supplied
+
+failed_controls := _requirements_not_met if {
+	_facts_supplied
+	compliant
+}
+
+failed_controls := max([_requirements_not_met, 1]) if {
+	_facts_supplied
+	not compliant
+}
+
+compliance_report := object.union(report, {
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+})

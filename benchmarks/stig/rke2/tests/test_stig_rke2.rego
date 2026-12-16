@@ -260,6 +260,20 @@ test_main_compliant_on_green_fixture if {
 	rep.violation_count == 0
 }
 
+test_key_main_fail_closed_on_empty_input if {
+	rep := data.stig_rke2.main.compliance_report with input as {}
+	rep.compliant == false
+	rep.facts_supplied == false
+	rep.framework_key == "stig_rke2"
+}
+
+test_key_main_compliant_on_green_fixture if {
+	rep := data.stig_rke2.main.compliance_report with input as green_fixture
+	rep.compliant == true
+	rep.violation_count == 0
+	rep.facts_supplied == true
+}
+
 test_main_partial_input_is_not_compliant if {
 	rep := data.stig.rke2.main.compliance_report with input as {"cluster": {"version": "v1.30.2"}}
 	rep.compliant == false

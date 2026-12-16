@@ -6,14 +6,14 @@
 #   source: iec
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 30
-#     cited: 10
+#     checks: 33
+#     cited: 12
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package iec_62443.fr3
 
 import rego.v1
@@ -67,6 +67,34 @@ _input := input if is_object(input)
 # =============================================================================
 
 default compliant := false
+
+# ── Organization-defined limits ──────────────────────────────────────────────
+# The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
+# of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
+# quote them from the standard. Each is read from input.iec_62443_parameters.<name> when that is a number above
+# 0, and otherwise is the default written at the check, which is the number the check always used. A parameter
+# that is present and is not a number above 0 is reported and the default applies.
+_org_value_names := {"critical_patch_delay_days_max"}
+
+_org_value(name, fallback) := v if {
+	v := input.iec_62443_parameters[name]
+	is_number(v)
+	v > 0
+} else := fallback
+
+_org_note(name, fallback) := sprintf(" Limit: %v (iec_62443_parameters.%s, the organization's value; %v is this library's default and is not a number quoted from IEC 62443).", [_org_value(name, fallback), name, fallback])
+
+_org_positive_number(v) if {
+	is_number(v)
+	v > 0
+}
+
+violations contains msg if {
+	some name, v in input.iec_62443_parameters
+	name in _org_value_names
+	not _org_positive_number(v)
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters.%s is %s, not a number above 0; this library's default applies", [name, json.marshal(v)])
+}
 
 # A missing patch delay fails closed: an undocumented delay is not within the limit.
 # A value that is not a number does not meet the limit (null and strings do not compare as numbers).
@@ -203,11 +231,12 @@ violations contains msg if {
 
 violations contains msg if {
 	input.patch_management.process_documented == true
-	not patch_delay_within(90)
-	msg := sprintf(
-		"IEC 62443 SR 3.4 (SI): Critical IACS patches are delayed up to %v days. Critical security patches must be evaluated within 30 days and applied within 90 days.",
+	not patch_delay_within(_org_value("critical_patch_delay_days_max", 90))
+	finding := sprintf(
+		"IEC 62443 SR 3.4 (SI): Critical IACS patches are delayed up to %v days. This is above the limit for applying critical security patches.",
 		[object.get(input.patch_management, "max_patch_delay_days", "not set")],
 	)
+	msg := concat("", [finding, _org_note("critical_patch_delay_days_max", 90)])
 }
 
 # SR 3.4 RE 1 (SL 2+): Automated integrity checking
@@ -397,7 +426,86 @@ fr3_passing_srs := count([sr |
 	sr == true
 ])
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# A parameter block that is present must be an object: a string or an array used to be ignored without a word.
+# Every parameter this module applies is listed in the report (organization_parameters) with the value applied,
+# this library's default and where the value came from. Each value looser than the default (a larger "max"
+# limit, a smaller "min" limit) gets a notice, also listed in parameter_notices. A notice is information: it
+# does not change which values pass.
+_op_path := "iec_62443_parameters"
+
+_op_spec := {
+	"critical_patch_delay_days_max": {"default": 90, "limit": "max"},
+}
+
+_op_block_not_object := type_name(block) if {
+	block := object.get(input, ["iec_62443_parameters"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["iec_62443_parameters", name], null)
+
+default _op_applied(_) := null
+
+_op_applied(name) := _org_value(name, _op_spec[name].default)
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+violations contains msg if {
+	t := _op_block_not_object
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters is not an object (got %s); this library's defaults apply", [t])
+}
+
 compliance_report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"foundational_requirement": "FR 3",
 	"title": "System Integrity (SI)",
 	"standard": "IEC 62443-3-3",

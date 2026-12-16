@@ -18,7 +18,8 @@ package cis_windows_server_2022_legacy
 
 # CIS Microsoft Windows Server 2022 Benchmark v5.0.0
 # Center for Internet Security (CIS) Benchmark for Windows Server 2022
-# This policy implements comprehensive CIS controls for Windows Server 2022 systems
+# This legacy policy implements a small subset of the benchmark's recommendations
+# (the custom.coverage block above holds the measured count).
 
 import rego.v1
 

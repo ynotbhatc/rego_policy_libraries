@@ -19,6 +19,9 @@ package cjis.systems_communications_protection
 import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 10: Systems and Communications Protection and Information Integrity. AAC operationalization (maps to NIST 800-53 SC and SI families).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
+# and was not verified against one (see cjis_main.rego).
 
 requirements := {
 	"SC-1": {"area": 10, "title": "CJI in transit is encrypted with FIPS 140-2/140-3 validated cryptography (minimum 128-bit)"},

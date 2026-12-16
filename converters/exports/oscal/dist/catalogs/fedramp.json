@@ -141,10 +141,15 @@
        {
         "id": "fedramp-FedRAMP-CA-6_obj.3",
         "name": "assessment-objective",
-        "prose": "ATO/P-ATO expires in %v days. Initiate renewal at least 90 days before expiration."
+        "prose": "ATO/P-ATO expires in %v days, inside the %v-day renewal lead time (%s). FedRAMP's CA-6 parameter names no lead time."
        },
        {
         "id": "fedramp-FedRAMP-CA-6_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — input.authorization.renewal_lead_days must be a number above zero (got %s); leave it out to use the library default of %v days"
+       },
+       {
+        "id": "fedramp-FedRAMP-CA-6_obj.5",
         "name": "assessment-objective",
         "prose": "evidence invalid — input.authorization.ato_expiry_days is not a number (got %s)"
        }
@@ -449,40 +454,45 @@
        {
         "id": "fedramp-FedRAMP-RA-5_obj.2",
         "name": "assessment-objective",
-        "prose": "Last vulnerability scan was %v days ago. FedRAMP requires monthly scanning."
+        "prose": "Last vulnerability scan was %v days ago. FedRAMP's RA-5 parameter requires monthly scanning (checked as at most %v days, the longest calendar month)."
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.3",
         "name": "assessment-objective",
-        "prose": "%v = %v days. FedRAMP's RA-5 parameter requires mitigation within %v days of discovery for this risk tier (critical held to the high-risk tier)."
+        "prose": "evidence invalid — input.continuous_monitoring.last_vulnerability_scan_days is %v; a negative number of days is not a measurement"
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.4",
         "name": "assessment-objective",
-        "prose": "evidence missing — due_date not collected for KEV finding %v"
+        "prose": "%v = %v days. FedRAMP's RA-5 parameter requires mitigation within %v days of discovery for this risk tier (critical held to the high-risk tier)."
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.5",
         "name": "assessment-objective",
-        "prose": "evidence invalid — due_date %v of KEV finding %v is not a YYYY-MM-DD date"
+        "prose": "evidence missing — due_date not collected for KEV finding %v"
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.6",
         "name": "assessment-objective",
-        "prose": "evidence invalid — input.continuous_monitoring.kev_findings[%d] is not an object (got %s)"
+        "prose": "evidence invalid — due_date %v of KEV finding %v is not a YYYY-MM-DD date"
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.7",
         "name": "assessment-objective",
-        "prose": "evidence invalid — remediated of KEV finding %v is not a boolean (got %s)"
+        "prose": "evidence invalid — input.continuous_monitoring.kev_findings[%d] is not an object (got %s)"
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.8",
         "name": "assessment-objective",
-        "prose": "evidence invalid — input.assessment_date %v is not a YYYY-MM-DD date, so KEV due dates cannot be compared with it"
+        "prose": "evidence invalid — remediated of KEV finding %v is not a boolean (got %s)"
        },
        {
         "id": "fedramp-FedRAMP-RA-5_obj.9",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — input.assessment_date %v is not a YYYY-MM-DD date, so KEV due dates cannot be compared with it"
+       },
+       {
+        "id": "fedramp-FedRAMP-RA-5_obj.10",
         "name": "assessment-objective",
         "prose": "KEV-listed %v is unremediated past its CISA KEV due date %v. KEV due dates take precedence over the 30-day parameter."
        }
@@ -990,6 +1000,39 @@
         "id": "fedramp-fedramp-10_stmt",
         "name": "statement",
         "prose": "third party assessment"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "fedramp-renewal_lead_days",
+      "title": "Implemented by a Rego rule in frameworks/federal/fedramp/fedramp_main.rego (package fedramp); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "renewal_lead_days"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "renewal_lead_days"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "fedramp"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ee6c7586-cd5d-5a3d-aaa4-823d892edc0d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "fedramp-renewal_lead_days_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/federal/fedramp/fedramp_main.rego (package fedramp); see the rule body."
        }
       ],
       "class": "compliance"

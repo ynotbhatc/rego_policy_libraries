@@ -14,7 +14,9 @@ derived from the rule bodies, so it cannot drift from them by hand:
                                       always an applicability gate here (in_scope, service_provider, in_use ...)
                     "ge" / "le"       the number bound of _num_ge / _num_le
                     "within"          _within_defined: a number not above the number at the argument path
-                    "str_ge"          a string compared with >= (TLS versions)
+                    "str_ge"          a string compared with >=
+                    "tls_ge"          _tls_at_least_1_2: a TLS version (string or number) read as a version and
+                                      at least the argument ("1.2"); requirement 4
                     "inventory"       _crypto_inventory_listed: a non-empty array whose rows each state asset,
                                       algorithm and usage (requirement 12.3.3)
                     "date_within_12m" _reviewed_within_12_months: a YYYY-MM-DD date on or before the date at the
@@ -94,6 +96,8 @@ def term(expr, rules, where):
         return [[[m[1], "within", m[2]]]]
     if m := re.fullmatch(PATH + r' >= "([0-9.]+)"', expr):
         return [[[m[1], "str_ge", m[2]]]]
+    if m := re.fullmatch(r"_tls_at_least_1_2\(" + PATH + r"\)", expr):
+        return [[[m[1], "tls_ge", "1.2"]]]
     if m := re.fullmatch(r"_crypto_inventory_listed\(" + PATH + r"\)", expr):
         return [[[m[1], "inventory"]]]
     if m := re.fullmatch(r"_reviewed_within_12_months\(" + PATH + ", " + PATH + r"\)", expr):

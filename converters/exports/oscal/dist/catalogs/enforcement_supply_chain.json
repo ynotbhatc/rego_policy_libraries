@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "92bae4f4-abfe-50af-8802-e11d842921c5",
   "metadata": {
-   "title": "Rego Policy Libraries — enforcement_supply_chain (enforcement_supply_chain)",
+   "title": "Rego Policy Libraries — enforcement_supply_chain (SLSA v1.2 and supply-chain governance gate (provenance, signing, SBOM, dependencies))",
    "last-modified": "2026-12-09T00:00:00Z",
    "version": "2.7.0",
    "oscal-version": "1.2.3",
@@ -46,36 +46,74 @@
    {
     "id": "enforcement_supply_chain-slsa_governance",
     "class": "rego-module",
-    "title": "Software Supply Chain Security — SLSA Framework Governance",
+    "title": "SLSA v1.2 and supply-chain governance gate (provenance, signing, SBOM, dependencies)",
     "props": [
      {
       "name": "rego-package",
       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-      "value": "supply_chain.slsa"
+      "value": "supply_chain.slsa_governance"
      },
      {
       "name": "rego-file",
       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
       "value": "enforcement/supply_chain/slsa_governance.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "enforcement"
      }
     ],
     "controls": [
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-1",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-1",
+      "title": "SLSA Level: input.policy.required_slsa_level is %v, below SLSA level 1; the default of 2 applies",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-1_stmt",
+        "name": "statement",
+        "prose": "SLSA Level: input.policy.required_slsa_level is %v, below SLSA level 1; the default of 2 applies"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-2",
       "title": "SLSA Level: evidence missing - input.policy.required_slsa_level is not a number",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#1"
+        "value": "supply_chain.slsa_governance#2"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#1"
+        "value": "supply_chain.slsa_governance#2"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -86,28 +124,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-1_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-2_stmt",
         "name": "statement",
         "prose": "SLSA Level: evidence missing - input.policy.required_slsa_level is not a number"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-2",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-3",
       "title": "SLSA: evidence invalid - input.%s is not a boolean (got %s)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#2"
+        "value": "supply_chain.slsa_governance#3"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#2"
+        "value": "supply_chain.slsa_governance#3"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -118,28 +157,128 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-2_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-3_stmt",
         "name": "statement",
         "prose": "SLSA: evidence invalid - input.%s is not a boolean (got %s)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-3",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-4",
+      "title": "SLSA: evidence invalid - input.%s was renamed input.%s",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-4_stmt",
+        "name": "statement",
+        "prose": "SLSA: evidence invalid - input.%s was renamed input.%s"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-5",
+      "title": "SLSA: evidence invalid - input.dependencies[] was renamed input.dependencies.packages[]",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-5_stmt",
+        "name": "statement",
+        "prose": "SLSA: evidence invalid - input.dependencies[] was renamed input.dependencies.packages[]"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-6",
+      "title": "Dependencies: evidence invalid - input.dependencies.packages is not an array (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-6_stmt",
+        "name": "statement",
+        "prose": "Dependencies: evidence invalid - input.dependencies.packages is not an array (got %s)"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-7",
       "title": "License: evidence invalid - input.sbom.components[%d].license_exemption_approved is not a boolean (got %s)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#3"
+        "value": "supply_chain.slsa_governance#7"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#3"
+        "value": "supply_chain.slsa_governance#7"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -150,28 +289,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-3_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-7_stmt",
         "name": "statement",
         "prose": "License: evidence invalid - input.sbom.components[%d].license_exemption_approved is not a boolean (got %s)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-4",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-8",
       "title": "SLSA: Build provenance attestation is missing",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#4"
+        "value": "supply_chain.slsa_governance#8"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#4"
+        "value": "supply_chain.slsa_governance#8"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -182,11 +322,12 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-4_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-8_stmt",
         "name": "statement",
         "prose": "SLSA: Build provenance attestation is missing"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-SLSA-Level-1",
@@ -203,7 +344,7 @@
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -218,24 +359,25 @@
         "name": "statement",
         "prose": "Build process is not scripted (manual build steps detected)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-5",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-9",
       "title": "SLSA Level %d: Required minimum SLSA level not met (current: %d)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#5"
+        "value": "supply_chain.slsa_governance#9"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#5"
+        "value": "supply_chain.slsa_governance#9"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -246,11 +388,12 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-5_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-9_stmt",
         "name": "statement",
         "prose": "SLSA Level %d: Required minimum SLSA level not met (current: %d)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-SLSA-Level-2",
@@ -267,7 +410,7 @@
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -285,9 +428,81 @@
        {
         "id": "enforcement_supply_chain-SLSA-Level-2_obj.1",
         "name": "assessment-objective",
-        "prose": "Source code not in a version control system"
+        "prose": "Provenance is not signed, or its signature was not verified (Provenance is Authentic)"
+       },
+       {
+        "id": "enforcement_supply_chain-SLSA-Level-2_obj.2",
+        "name": "assessment-objective",
+        "prose": "Build did not run on a hosted build platform (Hosted)"
        }
-      ]
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-10",
+      "title": "SLSA Source track: Source code not in a version control system (Source Level 1: Version controlled)",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-10_stmt",
+        "name": "statement",
+        "prose": "SLSA Source track: Source code not in a version control system (Source Level 1: Version controlled)"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-11",
+      "title": "SLSA Source track: Source history is not verified (Source Level 2: History & Provenance)",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-11_stmt",
+        "name": "statement",
+        "prose": "SLSA Source track: Source history is not verified (Source Level 2: History & Provenance)"
+       }
+      ],
+      "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-SLSA-Level-3",
@@ -304,7 +519,7 @@
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -322,26 +537,32 @@
        {
         "id": "enforcement_supply_chain-SLSA-Level-3_obj.1",
         "name": "assessment-objective",
-        "prose": "Build environment is not isolated (hermetic builds required)"
+        "prose": "Build environment is not isolated (Isolated)"
+       },
+       {
+        "id": "enforcement_supply_chain-SLSA-Level-3_obj.2",
+        "name": "assessment-objective",
+        "prose": "Provenance is not unforgeable (Provenance is Unforgeable)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-6",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-12",
       "title": "Signing: Artifact is not signed (Cosign/Sigstore signature missing)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#6"
+        "value": "supply_chain.slsa_governance#12"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#6"
+        "value": "supply_chain.slsa_governance#12"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -352,28 +573,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-6_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-12_stmt",
         "name": "statement",
         "prose": "Signing: Artifact is not signed (Cosign/Sigstore signature missing)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-7",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-13",
       "title": "Signing: Artifact signature verification failed",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#7"
+        "value": "supply_chain.slsa_governance#13"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#7"
+        "value": "supply_chain.slsa_governance#13"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -384,28 +606,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-7_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-13_stmt",
         "name": "statement",
         "prose": "Signing: Artifact signature verification failed"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-8",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-14",
       "title": "Signing: Signing identity not from an approved OIDC provider",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#8"
+        "value": "supply_chain.slsa_governance#14"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#8"
+        "value": "supply_chain.slsa_governance#14"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -416,28 +639,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-8_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-14_stmt",
         "name": "statement",
         "prose": "Signing: Signing identity not from an approved OIDC provider"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-9",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-15",
       "title": "SBOM: No SBOM attached to artifact (SPDX or CycloneDX required)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#9"
+        "value": "supply_chain.slsa_governance#15"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#9"
+        "value": "supply_chain.slsa_governance#15"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -448,28 +672,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-9_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-15_stmt",
         "name": "statement",
         "prose": "SBOM: No SBOM attached to artifact (SPDX or CycloneDX required)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-10",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-16",
       "title": "SBOM: SBOM format not recognized (expected SPDX-2.x or CycloneDX-1.x)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#10"
+        "value": "supply_chain.slsa_governance#16"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#10"
+        "value": "supply_chain.slsa_governance#16"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -480,28 +705,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-10_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-16_stmt",
         "name": "statement",
         "prose": "SBOM: SBOM format not recognized (expected SPDX-2.x or CycloneDX-1.x)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-11",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-17",
       "title": "SBOM: SBOM contains no components (empty bill of materials)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#11"
+        "value": "supply_chain.slsa_governance#17"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#11"
+        "value": "supply_chain.slsa_governance#17"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -512,28 +738,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-11_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-17_stmt",
         "name": "statement",
         "prose": "SBOM: SBOM contains no components (empty bill of materials)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-12",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-18",
       "title": "SBOM: SBOM missing required field 'document_namespace'",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#12"
+        "value": "supply_chain.slsa_governance#18"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#12"
+        "value": "supply_chain.slsa_governance#18"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -544,28 +771,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-12_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-18_stmt",
         "name": "statement",
         "prose": "SBOM: SBOM missing required field 'document_namespace'"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-13",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-19",
       "title": "SBOM: SBOM missing required field 'creation_timestamp'",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#13"
+        "value": "supply_chain.slsa_governance#19"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#13"
+        "value": "supply_chain.slsa_governance#19"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -576,28 +804,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-13_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-19_stmt",
         "name": "statement",
         "prose": "SBOM: SBOM missing required field 'creation_timestamp'"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-14",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-20",
       "title": "SBOM: SBOM components are missing PURL (Package URL) identifiers",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#14"
+        "value": "supply_chain.slsa_governance#20"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#14"
+        "value": "supply_chain.slsa_governance#20"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -608,28 +837,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-14_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-20_stmt",
         "name": "statement",
         "prose": "SBOM: SBOM components are missing PURL (Package URL) identifiers"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-15",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-21",
       "title": "SBOM: SBOM components missing license declarations",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#15"
+        "value": "supply_chain.slsa_governance#21"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#15"
+        "value": "supply_chain.slsa_governance#21"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -640,28 +870,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-15_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-21_stmt",
         "name": "statement",
         "prose": "SBOM: SBOM components missing license declarations"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-16",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-22",
       "title": "Dependencies: Floating version constraint '%s' found in %s (pin to exact version)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#16"
+        "value": "supply_chain.slsa_governance#22"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#16"
+        "value": "supply_chain.slsa_governance#22"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -672,28 +903,62 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-16_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-22_stmt",
         "name": "statement",
         "prose": "Dependencies: Floating version constraint '%s' found in %s (pin to exact version)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-17",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-23",
+      "title": "Dependencies: evidence missing - input.dependencies.packages not collected (send an empty list when there is none); version pinning and known vulnerabilities could not be judged",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#23"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#23"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-23_stmt",
+        "name": "statement",
+        "prose": "Dependencies: evidence missing - input.dependencies.packages not collected (send an empty list when there is none); version pinning and known vulnerabilities could not be judged"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-24",
       "title": "Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#17"
+        "value": "supply_chain.slsa_governance#24"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#17"
+        "value": "supply_chain.slsa_governance#24"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -704,28 +969,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-17_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-24_stmt",
         "name": "statement",
         "prose": "Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-18",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-25",
       "title": "Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#18"
+        "value": "supply_chain.slsa_governance#25"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#18"
+        "value": "supply_chain.slsa_governance#25"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -736,28 +1002,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-18_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-25_stmt",
         "name": "statement",
         "prose": "Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-19",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-26",
       "title": "Dependencies: %s@%s has critical CVE %s with no exemption",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#19"
+        "value": "supply_chain.slsa_governance#26"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#19"
+        "value": "supply_chain.slsa_governance#26"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -768,28 +1035,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-19_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-26_stmt",
         "name": "statement",
         "prose": "Dependencies: %s@%s has critical CVE %s with no exemption"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-20",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-27",
       "title": "License: %s uses %s (strong copyleft — legal review required for commercial distribution)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#20"
+        "value": "supply_chain.slsa_governance#27"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#20"
+        "value": "supply_chain.slsa_governance#27"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -800,28 +1068,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-20_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-27_stmt",
         "name": "statement",
         "prose": "License: %s uses %s (strong copyleft — legal review required for commercial distribution)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-21",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-28",
       "title": "License: %s has no license declaration (unknown license risk)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#21"
+        "value": "supply_chain.slsa_governance#28"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#21"
+        "value": "supply_chain.slsa_governance#28"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -832,28 +1101,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-21_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-28_stmt",
         "name": "statement",
         "prose": "License: %s has no license declaration (unknown license risk)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-22",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-29",
       "title": "Provenance: Build source URI missing from provenance (cannot verify repository)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#22"
+        "value": "supply_chain.slsa_governance#29"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#22"
+        "value": "supply_chain.slsa_governance#29"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -864,28 +1134,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-22_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-29_stmt",
         "name": "statement",
         "prose": "Provenance: Build source URI missing from provenance (cannot verify repository)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-23",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-30",
       "title": "Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#23"
+        "value": "supply_chain.slsa_governance#30"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#23"
+        "value": "supply_chain.slsa_governance#30"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -896,28 +1167,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-23_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-30_stmt",
         "name": "statement",
         "prose": "Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-24",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-31",
       "title": "Provenance: Build source URI does not match expected repository",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#24"
+        "value": "supply_chain.slsa_governance#31"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#24"
+        "value": "supply_chain.slsa_governance#31"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -928,28 +1200,95 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-24_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-31_stmt",
         "name": "statement",
         "prose": "Provenance: Build source URI does not match expected repository"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-25",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-32",
+      "title": "Provenance: evidence invalid - input.policy.expected_source_uri_prefix is %s: it must be an https:// URL (optionally git+https://) that names at least an owner below the host, with no '..', '.', empty",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#32"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#32"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-32_stmt",
+        "name": "statement",
+        "prose": "Provenance: evidence invalid - input.policy.expected_source_uri_prefix is %s: it must be an https:// URL (optionally git+https://) that names at least an owner below the host, with no '..', '.', empty path segment, '%%', '?' or '#'; no source URI matches it and no builder is trusted by default"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-33",
+      "title": "Provenance: evidence invalid - %s is %s, which holds a '..' or '.' segment, an empty path segment, '%%', '?', '#', a backslash or white space; it is not compared and matches nothing",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#33"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#33"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-33_stmt",
+        "name": "statement",
+        "prose": "Provenance: evidence invalid - %s is %s, which holds a '..' or '.' segment, an empty path segment, '%%', '?', '#', a backslash or white space; it is not compared and matches nothing"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-34",
       "title": "Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#25"
+        "value": "supply_chain.slsa_governance#34"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#25"
+        "value": "supply_chain.slsa_governance#34"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -960,28 +1299,29 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-25_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-34_stmt",
         "name": "statement",
         "prose": "Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-26",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-35",
       "title": "Provenance: Provenance predicate type not SLSA v1.0",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#26"
+        "value": "supply_chain.slsa_governance#35"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#26"
+        "value": "supply_chain.slsa_governance#35"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -992,28 +1332,95 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-26_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-35_stmt",
         "name": "statement",
         "prose": "Provenance: Provenance predicate type not SLSA v1.0"
        }
-      ]
+      ],
+      "class": "enforcement"
      },
      {
-      "id": "enforcement_supply_chain-supply_chain.slsa-27",
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-36",
+      "title": "Provenance: predicate v0.2 is not supported (https://slsa.dev/provenance/v0.2, as slsa-github-generator emits it); send SLSA provenance v1 (https://slsa.dev/provenance/v1)",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#36"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#36"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-36_stmt",
+        "name": "statement",
+        "prose": "Provenance: predicate v0.2 is not supported (https://slsa.dev/provenance/v0.2, as slsa-github-generator emits it); send SLSA provenance v1 (https://slsa.dev/provenance/v1)"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-37",
+      "title": "Provenance: builder id %s is the runner-kind id that GitHub artifact attestations carried from February to June 2024 (@actions/attest before 1.3.0); it names a kind of runner, not a workflow, so it is",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#37"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#37"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-37_stmt",
+        "name": "statement",
+        "prose": "Provenance: builder id %s is the runner-kind id that GitHub artifact attestations carried from February to June 2024 (@actions/attest before 1.3.0); it names a kind of runner, not a workflow, so it is not trusted by default. Re-attest with a current actions/attest-build-provenance, or list the id in policy.trusted_builder_ids"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-38",
       "title": "Provenance: Builder identity not in approved builder registry",
       "props": [
        {
         "name": "label",
-        "value": "supply_chain.slsa#27"
+        "value": "supply_chain.slsa_governance#38"
        },
        {
         "name": "alt-identifier",
-        "value": "supply_chain.slsa#27"
+        "value": "supply_chain.slsa_governance#38"
        },
        {
         "name": "rego-package",
         "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "supply_chain.slsa"
+        "value": "supply_chain.slsa_governance"
        }
       ],
       "links": [
@@ -1024,11 +1431,111 @@
       ],
       "parts": [
        {
-        "id": "enforcement_supply_chain-supply_chain.slsa-27_stmt",
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-38_stmt",
         "name": "statement",
         "prose": "Provenance: Builder identity not in approved builder registry"
        }
-      ]
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-39",
+      "title": "Provenance: evidence invalid - input.policy.%s is not an array of strings; no builder is trusted through it",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#39"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#39"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-39_stmt",
+        "name": "statement",
+        "prose": "Provenance: evidence invalid - input.policy.%s is not an array of strings; no builder is trusted through it"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-40",
+      "title": "Provenance: evidence invalid - input.policy.trusted_builder_prefixes entry %v is not an https:// URL ending in '/'; it is ignored",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#40"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#40"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-40_stmt",
+        "name": "statement",
+        "prose": "Provenance: evidence invalid - input.policy.trusted_builder_prefixes entry %v is not an https:// URL ending in '/'; it is ignored"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-source_track",
+      "title": "Implemented by a Rego rule in enforcement/supply_chain/slsa_governance.rego (package supply_chain.slsa_governance); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "source_track"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "source_track"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#4d253517-9d56-5fb8-bacd-2cc2db70fae9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-source_track_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/supply_chain/slsa_governance.rego (package supply_chain.slsa_governance); see the rule body."
+       }
+      ],
+      "class": "enforcement"
      }
     ]
    }
@@ -1037,12 +1544,12 @@
    "resources": [
     {
      "uuid": "4d253517-9d56-5fb8-bacd-2cc2db70fae9",
-     "title": "Software Supply Chain Security — SLSA Framework Governance",
+     "title": "SLSA v1.2 and supply-chain governance gate (provenance, signing, SBOM, dependencies)",
      "props": [
       {
        "name": "rego-package",
        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-       "value": "supply_chain.slsa"
+       "value": "supply_chain.slsa_governance"
       }
      ],
      "rlinks": [

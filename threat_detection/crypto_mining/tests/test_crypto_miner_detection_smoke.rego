@@ -9,3 +9,12 @@ test_crypto_miner_detection_loads_on_empty_input if {
 	m := data.security.crypto_miner_detection with input as {}
 	is_object(m)
 }
+
+test_crypto_miner_detection_fail_closed_on_empty_input if {
+	data.security.crypto_miner_detection.compliance_assessment.compliant == false with input as {}
+	data.security.crypto_miner_detection.compliant == false with input as {}
+}
+
+test_crypto_miner_detection_violations_on_empty_input if {
+	count(data.security.crypto_miner_detection.violations) > 0 with input as {}
+}

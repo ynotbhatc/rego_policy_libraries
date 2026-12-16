@@ -165,13 +165,22 @@ network_siem_integration if {
 # NETWORK ENCRYPTION AND VPN
 # =================================================================
 
-# TLS version as a number. Accepts 1.2 / "1.2" / "TLSv1.2" / "TLS 1.3"; a plain `>= 1.2` would
+# TLS version as a number. Accepts 1.2 / "1.2" / "TLSv1.2" / "TLS 1.3" / "TLSv1_2"; a plain `>= 1.2` would
 # let any string through because OPA orders strings above numbers. Undefined when unparsable.
-tls_version_number(v) := v if is_number(v)
+# Only a TLS 1.x version is read (threshold review 2026-12-04): the first decimal found anywhere in the
+# string used to be taken, so "SSLv3.0" and "SSL 2.0" read as 3.0 and 2.0 and passed `>= 1.2`. The whole
+# string must now be a TLS 1.x version, and a bare number must be 1.x; "SSLv3.0", "3.0", 3 and
+# "DTLS 1.2 or SSLv3" are undefined and do not pass.
+tls_version_number(v) := v if {
+	is_number(v)
+	v >= 1
+	v < 2
+}
 
-tls_version_number(v) := to_number(m[0][1]) if {
+tls_version_number(v) := to_number(sprintf("%s.%s", [m[0][1], m[0][2]])) if {
 	is_string(v)
-	m := regex.find_all_string_submatch_n(`(\d+\.\d+)`, v, 1)
+	m := regex.find_all_string_submatch_n(`^\s*(?i:tls)?[ _-]?[vV]?[ ]?(1)[._]([0-9])\s*$`, v, 1)
+	count(m) == 1
 }
 
 tls_at_least_1_2(v) if tls_version_number(v) >= 1.2

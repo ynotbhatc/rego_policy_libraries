@@ -82,6 +82,7 @@ all_pass := {
 		"minimum_length": 8,
 		"complexity_required": true,
 		"expiration_configured": true,
+		"maximum_age_days": 455,
 		"account_lockout_configured": true,
 		"lockout_threshold": 5,
 	},
@@ -270,13 +271,25 @@ test_each_date_fact_passes_on_the_boundary if {
 numeric_facts := {
 	"/password_policy/minimum_length": {"part": "R5_5_password_policy", "ok": [8, 12], "bad": [7, 0, -8]},
 	"/password_policy/lockout_threshold": {"part": "R5_5_password_policy", "ok": [5, 1], "bad": [6, 0, -1]},
+	# Part 5.6: a password change at least once every 15 calendar months (455 days). Before 2026-12-16 only the
+	# yes/no fact expiration_configured was read, so 456 days, five years (1825) and "never" (0) all passed.
+	# The fact is read by the R5_5_password_policy part of the report; its own finding is labelled R5.6 (the part
+	# of Table R5 for the change interval), next to the R5.5 finding for the password record.
+	"/password_policy/maximum_age_days": {"part": "R5_5_password_policy", "also_labelled": {"R5.6"}, "ok": [455, 90, 1], "bad": [456, 1825, 0, -1]},
 	"/security_monitoring/S1/log_retention_days": {"part": "R4_1_security_event_logging", "ok": [90, 365], "bad": [89, 0]},
 }
 
 numeric_failures contains [path, value] if {
 	some path, f in numeric_facts
 	some value in array.concat(f.bad, ["8", "5", "90", null, true, "<absent>"])
-	not mutation_right(rep(set_leaf(all_pass, path, value)), {f.part})
+	not numeric_mutation_right(rep(set_leaf(all_pass, path, value)), f)
+}
+
+# the part fails alone, and the findings carry exactly its label plus the labels the fact's own finding adds
+numeric_mutation_right(r, f) if {
+	failed_parts(r) == {f.part}
+	r.compliant == false
+	labels(r) == {label[f.part]} | object.get(f, "also_labelled", set())
 }
 
 numeric_boundary_failures contains [path, value] if {
@@ -376,4 +389,48 @@ test_medium_system_without_records_fails if {
 test_system_with_undeclared_impact_is_out_of_scope_today if {
 	doc := json.patch(all_pass, [{"op": "add", "path": "/bes_cyber_systems/-", "value": {"system_id": "S4"}}])
 	rep(doc).compliant == true
+}
+
+# Part 5.6 has its own finding, which names the value that was sent.
+test_r5_6_password_age_over_15_months_has_its_own_finding if {
+	i := json.patch(all_pass, [{"op": "replace", "path": "/password_policy/maximum_age_days", "value": 1825}])
+	v := c.violations with input as i
+	some f in v
+	startswith(f.description, "Part 5.6: ")
+	contains(f.description, "1825")
+	not c.password_change_interval_met with input as i
+	not c.compliant with input as i
+}
+
+test_r5_6_password_age_within_15_months_has_no_finding if {
+	v := c.violations with input as all_pass
+	count([f | some f in v; startswith(f.description, "Part 5.6: ")]) == 0
+	c.password_change_interval_met with input as all_pass
+}
+
+test_r5_6_password_age_missing_or_mistyped_fails if {
+	every bad in [null, "455", true, 0, -5] {
+		i := json.patch(all_pass, [{"op": "replace", "path": "/password_policy/maximum_age_days", "value": bad}])
+		not c.password_change_interval_met with input as i
+		not c.password_policy_enforced with input as i
+	}
+	gone := json.patch(all_pass, [{"op": "remove", "path": "/password_policy/maximum_age_days"}])
+	not c.password_policy_enforced with input as gone
+	some f in c.violations with input as gone
+	startswith(f.description, "Part 5.6: ")
+}
+
+# The Part 5.6 finding is labelled with its own part of Table R5 (it carried "R5.5", the part for password length
+# and complexity, until 2026-12-16). The finding for the whole password record keeps R5.5.
+test_r5_6_finding_is_labelled_r5_6 if {
+	i := json.patch(all_pass, [{"op": "replace", "path": "/password_policy/maximum_age_days", "value": 1825}])
+	v := c.violations with input as i
+	{f.requirement | some f in v; startswith(f.description, "Part 5.6: ")} == {"R5.6"}
+	{f.requirement | some f in v; startswith(f.description, "Password policy does not meet")} == {"R5.5"}
+}
+
+test_r5_5_length_failure_has_no_r5_6_finding if {
+	i := json.patch(all_pass, [{"op": "replace", "path": "/password_policy/minimum_length", "value": 6}])
+	v := c.violations with input as i
+	{f.requirement | some f in v} == {"R5.5"}
 }

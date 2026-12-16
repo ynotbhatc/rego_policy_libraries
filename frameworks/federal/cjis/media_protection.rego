@@ -20,6 +20,9 @@ import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 8: Media Protection.
 # Requirements are AAC's operationalization of the policy area (CJIS maps to NIST 800-53).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
+# and was not verified against one (see cjis_main.rego).
 requirements := {
 	"MP-1": {"area": 8, "title": "Access to digital and physical media containing CJI is restricted to authorized users"},
 	"MP-2": {"area": 8, "title": "Digital and physical media containing CJI is securely stored within physically secure or controlled areas"},

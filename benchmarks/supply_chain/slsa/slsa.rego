@@ -12,14 +12,25 @@
 # other frameworks also use. `reuses_substrate` names the shared rules — the
 # overlap that makes the collapse visible.
 #
-#   L1  Provenance exists                 -> provenance present
-#   L2  Signed by a hosted build platform -> substrate.provenance_ok + signing_ok
-#   L3  Hardened, isolated builds         -> + substrate.build_hardening_ok
+# Build track requirements by the specification's own names
+# (https://slsa.dev/spec/v1.2/build-track-basics, https://slsa.dev/spec/v1.2/build-requirements):
+#
+#   L1  "Provenance Exists"                        -> provenance.present
+#   L2  "Provenance is Authentic" and "Hosted"     -> substrate.provenance_ok (present, signed) + build.hosted
+#   L3  "Provenance is Unforgeable" and "Isolated" -> + substrate.build_hardening_ok (hardened, isolated)
+#                                                     + provenance.unforgeable
+#
+# Artifact signing does not decide a Build level (changed 2026-12-16): Build L2 asks for signed provenance, not
+# for a signed artifact. The signing theme stays in reuses_substrate, so it is still one of the controls of
+# compliance_report below, beside the level.
+#
+# "Hosted" and "Provenance is Unforgeable" have no substrate theme, so this file reads build.hosted and
+# provenance.unforgeable itself, under the names the governance gate uses.
 
-# This package is intentionally shared with enforcement/supply_chain/slsa_governance.rego, which is also
-# `package supply_chain.slsa`; loaded together, their rules merge into one package. No rule name is defined in
-# both files, and enforcement/supply_chain/tests/test_slsa_bool_facts.rego requires the two to report the same
-# build level, so keep it that way: do not rename the package or add a rule that exists in the other file.
+# This package is the overlay only. The governance gate is `package supply_chain.slsa_governance`
+# (enforcement/supply_chain/slsa_governance.rego). Both read the same fact names and define the three Build
+# levels over the same facts, so they report the same Build level for any document;
+# enforcement/supply_chain/tests/test_slsa_levels_agree.rego holds that, on partial documents too.
 
 # METADATA
 # title: "SLSA v1.2 (build track) mapped onto the supply-chain substrate"
@@ -29,14 +40,14 @@
 #   source: openssf
 #   domains: [supply-chain, cicd]
 #   coverage:
-#     checks: 0
-#     cited: 0
+#     checks: 4
+#     cited: 3
 #     density: overlay
 #     basis: role
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.7.0
 package supply_chain.slsa
 
 import rego.v1
@@ -46,13 +57,15 @@ import data.supply_chain.substrate
 build_l1 if input.provenance.present == true
 
 build_l2 if {
+	build_l1
 	substrate.provenance_ok
-	substrate.signing_ok
+	input.build.hosted == true
 }
 
 build_l3 if {
 	build_l2
 	substrate.build_hardening_ok
+	input.provenance.unforgeable == true
 }
 
 level := 3 if build_l3
@@ -70,3 +83,55 @@ report := {
 	"build_level": level,
 	"reuses_substrate": reuses_substrate,
 }
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus a verdict over what this
+# overlay maps. A control is a substrate theme named in reuses_substrate, which fails when
+# data.supply_chain.substrate does not report it satisfied, or one of the two Build-track facts no theme holds
+# (level_facts), which fails unless it is the boolean true. Every one defaults to not satisfied, so empty input
+# fails every control. compliant is true only at build_level 3 with the signing theme satisfied as well;
+# build_level states the level reached.
+violations contains msg if {
+	some k in reuses_substrate
+	not substrate.theme_status[k] == true
+	msg := sprintf("SLSA v1.2 Build track: supply-chain theme '%s' not satisfied (%s)", [k, _theme_label(k)])
+}
+
+level_facts := [
+	{"path": ["build", "hosted"], "requirement": "Hosted, Build L2"},
+	{"path": ["provenance", "unforgeable"], "requirement": "Provenance is Unforgeable, Build L3"},
+]
+
+# read through _input: object.get on an input that is not an object (none at all, null, a list) is undefined,
+# and both findings were lost there (passed_controls 2 with no input, until 2026-12-16)
+default _input := {}
+
+_input := input if is_object(input)
+
+violations contains msg if {
+	some f in level_facts
+	not object.get(_input, f.path, null) == true
+	msg := sprintf("SLSA v1.2 Build track: input.%s is not true (%s)", [concat(".", f.path), f.requirement])
+}
+
+# A theme the substrate does not know (or a substrate that is not loaded) is still a finding, never a silent pass.
+_theme_label(k) := sprintf("%s, 800-53 %v", [substrate.themes[k].title, substrate.themes[k].families]) if {
+	substrate.themes[k]
+} else := "theme not known to the loaded substrate"
+
+total_controls := count(reuses_substrate) + count(level_facts)
+
+default compliant := false
+
+compliant if count(violations) == 0
+
+failed_controls := count(violations)
+
+compliance_report := object.union(report, {
+	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+	"violations": violations,
+	"violation_count": count(violations),
+	"coverage_note": "Substrate overlay: the controls are the shared supply-chain themes this framework maps onto (reuses_substrate) and the two Build-track facts no theme holds (level_facts). compliant means those are satisfied; it is not an assessment of every requirement of the framework.",
+})

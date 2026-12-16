@@ -9,3 +9,22 @@ test_network_infrastructure_loads_on_empty_input if {
 	m := data.soc2.infrastructure.network with input as {}
 	is_object(m)
 }
+
+test_network_infrastructure_fail_closed_on_empty_input if {
+	data.soc2.infrastructure.network.cloud_network_compliant == false with input as {}
+	data.soc2.infrastructure.network.firewall_controls_compliant == false with input as {}
+	data.soc2.infrastructure.network.network_architecture_compliant == false with input as {}
+	data.soc2.infrastructure.network.network_encryption_compliant == false with input as {}
+	data.soc2.infrastructure.network.network_forensics_ready == false with input as {}
+	data.soc2.infrastructure.network.network_monitoring_compliant == false with input as {}
+	data.soc2.infrastructure.network.network_resilience_compliant == false with input as {}
+	data.soc2.infrastructure.network.network_security_compliant == false with input as {}
+	data.soc2.infrastructure.network.network_segmentation_compliant == false with input as {}
+	data.soc2.infrastructure.network.openshift_network_compliant == false with input as {}
+	data.soc2.infrastructure.network.overall_network_infrastructure_compliant == false with input as {}
+	data.soc2.infrastructure.network.wireless_security_compliant == false with input as {}
+}
+
+test_network_infrastructure_violations_on_empty_input if {
+	count(data.soc2.infrastructure.network.network_infrastructure_findings) > 0 with input as {}
+}

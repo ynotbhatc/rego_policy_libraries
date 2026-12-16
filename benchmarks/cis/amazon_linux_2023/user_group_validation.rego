@@ -240,6 +240,12 @@ root_lockout_on if conf_last(input.pam.faillock_conf_raw, "root_unlock_time")
 
 root_unlock_short if num(conf_last(input.pam.faillock_conf_raw, "root_unlock_time")) < 60
 
+# a root_unlock_time that is set to something other than a whole number is not shown to be 60 or more
+root_unlock_short if {
+	v := conf_last(input.pam.faillock_conf_raw, "root_unlock_time")
+	not regex.match(`^\s*[0-9]+\s*$`, sprintf("%v", [v]))
+}
+
 # rpm version-release at least min ("1.5.1-14.el9" >= "1.5.1-14"): numeric fields compared in order
 rpm_version_ge(v, min) if {
 	a := [to_number(m[0]) | some m in regex.find_all_string_submatch_n(`[0-9]+`, v, -1)]
@@ -274,10 +280,24 @@ umask_values(text) := [m[1] |
 # at least as restrictive as 027 (027 octal = 23)
 umask_ok(u) if bits.and(octal(u), 23) == 23
 
+# a symbolic umask names the permissions each class keeps. As in the benchmark's audit script, only
+# "who=perms" clauses are evaluated: a relative clause (+ or -) depends on the mask in force before it and is
+# not accepted, and a class no clause names keeps every permission, so group and other must both be named.
+# The last clause that names a class decides it. 027: group keeps no write, other keeps nothing.
 umask_ok(u) if {
-	regex.match(`^([ugoa]+[=+-][rwx]*,?)+$`, u)
-	not regex.match(`g=[rx]*w`, u)
-	not regex.match(`o=[rwx]+`, u)
+	regex.match(`^[ugoa]+=[rwx]*(,[ugoa]+=[rwx]*)*$`, u)
+	g := umask_symbolic_keeps(u, "g")
+	not contains(g, "w")
+	umask_symbolic_keeps(u, "o") == ""
+}
+
+umask_symbolic_keeps(u, class) := kept[count(kept) - 1] if {
+	kept := [parts[1] |
+		some clause in split(u, ",")
+		parts := split(clause, "=")
+		regex.match(sprintf("[a%s]", [class]), parts[0])
+	]
+	count(kept) > 0
 }
 
 # 6.2.11: .forward / .rhost must not exist; .netrc and .bash_history 0600, other dot files 0644; owned by the

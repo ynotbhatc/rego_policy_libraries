@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [database, oracle]
 #   coverage:
-#     checks: 17
+#     checks: 20
 #     cited: 8
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cis_oracle.listener_configuration
 
 # CIS Oracle Database 19c Benchmark - Section 2.1
@@ -50,7 +50,7 @@ _name(listener) := object.get(listener, "name", "unknown")
 # The whole input, or {} when there is none, so the report is defined on any input.
 default _doc := {}
 
-_doc := input
+_doc := input if is_object(input)
 
 default _listener_ora := {}
 
@@ -70,6 +70,28 @@ listeners_present if count(input.listeners) > 0
 listener_violations contains violation if {
 	not listeners_present
 	violation := "CIS 2.1: evidence missing — listeners not collected"
+}
+
+# 2.1.1 to 2.1.6 are judged listener by listener. With no listener row none of them was looked at, so each has
+# its own evidence-missing finding and is a failed control (until 2026-12-16 they counted as passed whenever the
+# input held anything at all).
+listener_violations contains violation if {
+	not listeners_present
+	some id in ["2.1.1", "2.1.2", "2.1.3", "2.1.4", "2.1.5", "2.1.6"]
+	violation := sprintf("CIS %s: evidence missing — listeners not collected", [id])
+}
+
+# 2.1.1 reads each listener's services and listener.ora's contains_extproc; a listener without its service list,
+# or a listener.ora without the flag, was read as "no extproc".
+listener_violations contains violation if {
+	some listener in _listeners
+	not is_array(object.get(listener, "services", null))
+	violation := sprintf("CIS 2.1.1: Listener '%v' evidence missing — services not collected", [_name(listener)])
+}
+
+listener_violations contains violation if {
+	not is_boolean(object.get(_listener_ora, "contains_extproc", null))
+	violation := sprintf("CIS 2.1.1: evidence missing — listener_ora.contains_extproc is not a boolean (got %s)", [type_name(object.get(_listener_ora, "contains_extproc", null))])
 }
 
 # =============================================================================
@@ -247,3 +269,33 @@ risk_level := "critical" if {
 } else := "medium" if {
 	count(violations) > 0
 } else := "low"
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus the control counts the
+# product reads. One control is one recommendation id this module files findings under (every finding starts
+# "CIS <id>:"); a control fails when a finding carries its id. total_violations stays the finding count: one
+# recommendation can yield several findings. With no facts supplied every control fails, and a report that is not
+# compliant never states zero failed controls.
+_control_ids := {"2.1", "2.1.1", "2.1.2", "2.1.3", "2.1.4", "2.1.5", "2.1.6"}
+
+total_controls := count(_control_ids)
+
+_failed_ids contains id if {
+	some v in violations
+	m := regex.find_all_string_submatch_n(`^CIS ([0-9.]+):`, v, 1)
+	count(m) == 1
+	id := m[0][1]
+}
+
+# A control is passed only when its own facts were collected and none of its findings fired: every control whose
+# fact is absent has an evidence-missing finding under its own id (above), so the failed controls are the ids the
+# findings carry. Until 2026-12-16 any non-empty input counted every control without a finding as passed, so
+# {"x": 1} reported controls passed that had never been looked at.
+default failed_controls := 0
+
+failed_controls := max([count(_failed_ids & _control_ids), 1]) if not compliant
+
+compliance_report := object.union(report, {
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+})

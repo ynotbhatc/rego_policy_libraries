@@ -59,7 +59,6 @@ frameworks/management/as9100d/as9100d_performance.rego	_gaps	neg-call	not is_arr
 frameworks/management/as9100d/as9100d_performance.rego	_gaps	neg-partial-fn	not _within_past_year(_kpi(k, "period_end"))
 frameworks/management/as9100d/as9100d_performance.rego	_gaps	neg-partial-fn	not is_number(_kpi(k, "target"))
 frameworks/management/as9100d/as9100d_performance.rego	_gaps	neg-partial-fn	not is_number(_kpi(k, "value"))
-frameworks/management/corporate/access_control.rego	suspicious_activity_alerting	cmp	alert_rule.response_time_minutes <= alert_response_time(alert_rule.severity)
 frameworks/management/iso27001/cryptography/cryptography.rego	unapproved_algorithms_in_use	neg-partial-fn	not _norm_alg(a) in {_norm_alg(b) | some b in input.cryptography.approved_algorithms}
 frameworks/management/soc2/criteria/soc2_criteria.rego	_missing_paths	neg-call	not _commitment(f.commitment)
 frameworks/management/soc2/criteria/soc2_criteria.rego	input_notes	neg-var	not is_object(a)
@@ -68,11 +67,9 @@ frameworks/management/soc2/security/access_controls.rego	evidence_findings	neg-c
 # reason: held back: the file belongs to another round-3 agent (or is the protected enforcement/git path); not reviewed or changed here. The integrator keeps or deletes this entry when that agent's change lands (r3-notf-frameworks.md, 'hits in files I did not touch')
 frameworks/critical_infrastructure/tsa_pipeline/sd02_network_segmentation.rego	violations	get-default	object.get(facts, ["network_segmentation", "ot_services_traversing_it", "occurs"], false) == true
 frameworks/federal/fedramp/fedramp_main.rego	_today_ns	neg-call	not _date_ns(input.assessment_date)
-frameworks/federal/fedramp/fedramp_main.rego	violation_authorization	cmp	_auth.ato_expiry_days < 90
 frameworks/federal/fedramp/fedramp_main.rego	violation_authorization	neg-in	not _auth.authorization_type in {"ATO", "P-ATO"}
 frameworks/federal/fedramp/fedramp_main.rego	violation_authorization	neg-var	not is_boolean(value)
 frameworks/federal/fedramp/fedramp_main.rego	violation_authorization	neg-var	not is_number(value)
-frameworks/federal/fedramp/fedramp_main.rego	violation_conmon	cmp	_cm.last_vulnerability_scan_days > 30
 frameworks/federal/fedramp/fedramp_main.rego	violation_conmon	neg-var	not _date_ns(value)
 frameworks/federal/fedramp/fedramp_main.rego	violation_crypto	neg-partial-fn	not _algo_usage(algo) in (_sha1_allowed_usages | {"signature_generation"})
 frameworks/federal/fedramp/fedramp_main.rego	violation_crypto	neg-var	not is_boolean(value)

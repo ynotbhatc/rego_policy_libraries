@@ -9,3 +9,14 @@ test_it_general_controls_loads_on_empty_input if {
 	m := data.sox.itgc with input as {}
 	is_object(m)
 }
+
+test_it_general_controls_fail_closed_on_empty_input if {
+	data.sox.itgc.access_controls_compliant == false with input as {}
+	data.sox.itgc.backup_recovery_compliant == false with input as {}
+	data.sox.itgc.change_management_compliant == false with input as {}
+	data.sox.itgc.computer_operations_compliant == false with input as {}
+	data.sox.itgc.data_center_operations_compliant == false with input as {}
+	data.sox.itgc.financial_application_itgc_compliant == false with input as {}
+	data.sox.itgc.itgc_compliant == false with input as {}
+	data.sox.itgc.system_development_compliant == false with input as {}
+}

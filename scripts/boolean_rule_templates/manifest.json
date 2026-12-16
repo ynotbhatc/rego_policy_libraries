@@ -1437,7 +1437,7 @@
   "frameworks/financial/pci_dss/pci_dss_main.rego": [
    {
     "root": "_typed",
-    "variant": "typed__pci_dss_main_f3faca"
+    "variant": "typed__pci_dss_main_aa3707"
    }
   ],
   "frameworks/financial/sec_cyber/sec_cyber_main.rego": [
@@ -2348,6 +2348,11 @@
    "description": "first registered from frameworks/financial/pci_dss/pci_dss_main.rego",
    "root": "_typed",
    "template": "typed__pci_dss_main.rego.tmpl"
+  },
+  "typed__pci_dss_main_aa3707": {
+   "description": "first registered from frameworks/financial/pci_dss/pci_dss_main.rego",
+   "root": "_typed",
+   "template": "typed__pci_dss_main_aa3707.rego.tmpl"
   },
   "typed__pci_dss_main_f3faca": {
    "description": "first registered from frameworks/financial/pci_dss/pci_dss_main.rego",

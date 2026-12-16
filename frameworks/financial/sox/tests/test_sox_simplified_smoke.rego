@@ -9,3 +9,19 @@ test_sox_simplified_loads_on_empty_input if {
 	m := data.sox.simplified with input as {}
 	is_object(m)
 }
+
+test_sox_simplified_fail_closed_on_empty_input if {
+	data.sox.simplified.itgc_compliant == false with input as {}
+	data.sox.simplified.section_302_compliant == false with input as {}
+	data.sox.simplified.section_404_compliant == false with input as {}
+	data.sox.simplified.section_409_compliant == false with input as {}
+	data.sox.simplified.sox_compliant == false with input as {}
+}
+
+test_sox_simplified_violations_on_empty_input if {
+	count(data.sox.simplified.itgc_findings) > 0 with input as {}
+	count(data.sox.simplified.section_302_findings) > 0 with input as {}
+	count(data.sox.simplified.section_404_findings) > 0 with input as {}
+	count(data.sox.simplified.section_409_findings) > 0 with input as {}
+	count(data.sox.simplified.sox_detailed_findings) > 0 with input as {}
+}

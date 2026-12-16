@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**1049 of 1236 policy files have tests (85%).** 1840 test files, 187 policies still uncovered.
+**1051 of 1253 policy files have tests (84%).** 1930 test files, 202 policies still uncovered.
 
 ## How far each framework has been validated
 
@@ -14,7 +14,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
   covers a subset of the benchmark; the evidence column says what is missing.
 - **experimental**: generated or new, not yet run on real evidence. Treat its results as unverified.
 
-**261 framework keys: 4 validated, 6 partial, 251 experimental.**
+**277 framework keys: 4 validated, 6 partial, 267 experimental.**
 
 | framework key | label | modules | evidence |
 |---|---|---|---|
@@ -69,6 +69,7 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `cis_pfsense` | experimental |  |  |
 | `cis_postgresql` | experimental |  |  |
 | `cis_postgresql_16` | experimental |  |  |
+| `cis_postgresql_17` | experimental |  |  |
 | `cis_postgresql_18` | experimental |  |  |
 | `cis_rhel10` | experimental |  |  |
 | `cis_rhel8` | experimental |  |  |
@@ -237,19 +238,30 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `stig.windows_server_2022` | experimental |  |  |
 | `stig.windows_server_2025` | experimental |  |  |
 | `stig.windows_server_dns` | experimental |  |  |
+| `stig_active_directory_domain` | experimental |  |  |
+| `stig_active_directory_forest` | experimental |  |  |
 | `stig_amazon_linux_2023` | experimental |  |  |
 | `stig_ansible_automation_controller_as` | experimental |  |  |
 | `stig_ansible_automation_controller_ws` | experimental |  |  |
 | `stig_apache_2_4` | experimental |  |  |
 | `stig_apache_tomcat_9` | experimental |  |  |
 | `stig_apple_macos_26` | experimental |  |  |
+| `stig_cisco_asa_firewall` | experimental |  |  |
+| `stig_cisco_asa_ips` | experimental |  |  |
+| `stig_cisco_asa_ndm` | experimental |  |  |
+| `stig_cisco_asa_vpn` | experimental |  |  |
 | `stig_cisco_ios_xe_router` | experimental |  |  |
+| `stig_cisco_nx_os_switch_l2s` | experimental |  |  |
+| `stig_cisco_nx_os_switch_ndm` | experimental |  |  |
+| `stig_cisco_nx_os_switch_rtr` | experimental |  |  |
 | `stig_f5_big_ip_tmos_alg` | experimental |  |  |
 | `stig_f5_big_ip_tmos_dns` | experimental |  |  |
 | `stig_f5_big_ip_tmos_fw` | experimental |  |  |
 | `stig_f5_big_ip_tmos_ndm` | experimental |  |  |
 | `stig_f5_big_ip_tmos_vpn` | experimental |  |  |
 | `stig_google_chrome` | experimental |  |  |
+| `stig_iis_10_server` | experimental |  |  |
+| `stig_iis_10_site` | experimental |  |  |
 | `stig_jboss_eap_6_3` | experimental |  |  |
 | `stig_juniper_ex_switches_l2s` | experimental |  |  |
 | `stig_juniper_ex_switches_ndm` | experimental |  |  |
@@ -261,18 +273,22 @@ collector sends. Every framework key carries one label, kept in `scripts/coverag
 | `stig_juniper_srx_sg_ndm` | experimental |  |  |
 | `stig_juniper_srx_sg_vpn` | experimental |  |  |
 | `stig_kubernetes` | experimental |  |  |
+| `stig_mariadb_enterprise_10` | experimental |  |  |
 | `stig_microsoft_edge` | experimental |  |  |
+| `stig_mongodb_enterprise_7` | experimental |  |  |
 | `stig_ms_sql_2016` | experimental |  |  |
 | `stig_office_365_proplus` | experimental |  |  |
 | `stig_openshift_4` | experimental |  |  |
 | `stig_postgresql_16` | experimental |  |  |
 | `stig_rhel8` | experimental |  |  |
+| `stig_rke2` | experimental |  |  |
 | `stig_sles_15` | experimental |  |  |
 | `stig_ubuntu_2204` | experimental |  |  |
 | `stig_vsphere_8_esxi` | experimental |  |  |
 | `stig_windows_11` | experimental |  |  |
 | `stig_windows_server_2022` | experimental |  |  |
 | `stig_windows_server_2025` | experimental |  |  |
+| `stig_windows_server_dns` | experimental |  |  |
 | `swift_csp` | experimental |  |  |
 | `tisax` | experimental |  |  |
 | `tsa_pipeline` | experimental |  |  |
@@ -299,7 +315,7 @@ took so two people do not write the same test.
 
 | area | policies without tests |
 |---|---|
-| `benchmarks/stig` | 124 |
+| `benchmarks/stig` | 139 |
 | `benchmarks/cis` | 35 |
 | `frameworks/federal` | 8 |
 | `benchmarks/sap` | 4 |
@@ -507,16 +523,18 @@ took so two people do not write the same test.
 
 </details>
 
-<details><summary><code>benchmarks/stig/active_directory_domain</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/active_directory_domain</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_active_directory_domain_key_main.rego`
 - `stig_active_directory_domain_main.rego`
 
 </details>
 
-<details><summary><code>benchmarks/stig/active_directory_forest</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/active_directory_forest</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_active_directory_forest_key_main.rego`
 - `stig_active_directory_forest_main.rego`
 
 </details>
@@ -580,30 +598,34 @@ took so two people do not write the same test.
 
 </details>
 
-<details><summary><code>benchmarks/stig/cisco_asa_firewall</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/cisco_asa_firewall</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_cisco_asa_firewall_key_main.rego`
 - `stig_cisco_asa_firewall_main.rego`
 
 </details>
 
-<details><summary><code>benchmarks/stig/cisco_asa_ips</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/cisco_asa_ips</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_cisco_asa_ips_key_main.rego`
 - `stig_cisco_asa_ips_main.rego`
 
 </details>
 
-<details><summary><code>benchmarks/stig/cisco_asa_ndm</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/cisco_asa_ndm</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_cisco_asa_ndm_key_main.rego`
 - `stig_cisco_asa_ndm_main.rego`
 
 </details>
 
-<details><summary><code>benchmarks/stig/cisco_asa_vpn</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/cisco_asa_vpn</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_cisco_asa_vpn_key_main.rego`
 - `stig_cisco_asa_vpn_main.rego`
 
 </details>
@@ -614,23 +636,26 @@ took so two people do not write the same test.
 
 </details>
 
-<details><summary><code>benchmarks/stig/cisco_nx_os_switch_l2s</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/cisco_nx_os_switch_l2s</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_cisco_nx_os_switch_l2s_key_main.rego`
 - `stig_cisco_nx_os_switch_l2s_main.rego`
 
 </details>
 
-<details><summary><code>benchmarks/stig/cisco_nx_os_switch_ndm</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/cisco_nx_os_switch_ndm</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_cisco_nx_os_switch_ndm_key_main.rego`
 - `stig_cisco_nx_os_switch_ndm_main.rego`
 
 </details>
 
-<details><summary><code>benchmarks/stig/cisco_nx_os_switch_rtr</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/cisco_nx_os_switch_rtr</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_cisco_nx_os_switch_rtr_key_main.rego`
 - `stig_cisco_nx_os_switch_rtr_main.rego`
 
 </details>
@@ -683,16 +708,18 @@ took so two people do not write the same test.
 
 </details>
 
-<details><summary><code>benchmarks/stig/iis_10_server</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/iis_10_server</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_iis_10_server_key_main.rego`
 - `stig_iis_10_server_main.rego`
 
 </details>
 
-<details><summary><code>benchmarks/stig/iis_10_site</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/iis_10_site</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_iis_10_site_key_main.rego`
 - `stig_iis_10_site_main.rego`
 
 </details>
@@ -783,9 +810,10 @@ took so two people do not write the same test.
 
 </details>
 
-<details><summary><code>benchmarks/stig/mariadb_enterprise_10</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/mariadb_enterprise_10</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_mariadb_enterprise_10_key_main.rego`
 - `stig_mariadb_enterprise_10_main.rego`
 
 </details>
@@ -798,9 +826,10 @@ took so two people do not write the same test.
 
 </details>
 
-<details><summary><code>benchmarks/stig/mongodb_enterprise_7</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/mongodb_enterprise_7</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_mongodb_enterprise_7_key_main.rego`
 - `stig_mongodb_enterprise_7_main.rego`
 
 </details>
@@ -863,6 +892,12 @@ took so two people do not write the same test.
 
 </details>
 
+<details><summary><code>benchmarks/stig/rke2</code> — 1 file(s)</summary>
+
+- `stig_rke2_key_main.rego`
+
+</details>
+
 <details><summary><code>benchmarks/stig/sles_15</code> — 1 file(s)</summary>
 
 - `stig_sles_15_key_main.rego`
@@ -899,9 +934,10 @@ took so two people do not write the same test.
 
 </details>
 
-<details><summary><code>benchmarks/stig/windows_server_dns</code> — 2 file(s)</summary>
+<details><summary><code>benchmarks/stig/windows_server_dns</code> — 3 file(s)</summary>
 
 - `core.rego`
+- `stig_windows_server_dns_key_main.rego`
 - `stig_windows_server_dns_main.rego`
 
 </details>

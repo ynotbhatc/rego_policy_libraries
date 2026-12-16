@@ -13,13 +13,13 @@
  "granularity-note": "stig-cci maps to base controls only; an enhancement counts as covered only on an exact enhancement mapping",
  "excluded_topic_rows": 66,
  "mapping": {
-  "label_is_800_53_controls": 75,
+  "label_is_800_53_controls": 122,
   "nist_module_controls_mapped": 546,
-  "stig_catalog_controls": 4230,
+  "stig_catalog_controls": 4231,
   "stig_catalog_controls_not_in_map": 452,
-  "stig_controls_mapped": 3778,
+  "stig_controls_mapped": 3779,
   "stig_map_rules": 6803,
-  "stig_map_rules_without_catalog_control": 3034,
+  "stig_map_rules_without_catalog_control": 3033,
   "nist_ids_with_a_check": 548
  },
  "baselines": {

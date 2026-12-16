@@ -9,3 +9,6 @@ test_action_classification_loads_on_empty_input if {
 	m := data.ai_governance.classification with input as {}
 	is_object(m)
 }
+
+# NO VERDICT (gen_tests.py --strengthen): on empty input the package exposes no verdict rule and no findings
+# collection, so there is nothing to assert beyond `loads`.

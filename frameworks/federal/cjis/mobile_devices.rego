@@ -20,6 +20,9 @@ import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 13: Mobile Devices.
 # Requirements are AAC's operationalization of the policy area (CJIS maps to NIST 800-53).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
+# and was not verified against one (see cjis_main.rego).
 requirements := {
 	"MD-1": {"area": 13, "title": "Mobile devices that access, process, or store CJI are enrolled in centralized mobile device management (MDM)"},
 	"MD-2": {"area": 13, "title": "Data at rest and CJI on mobile devices is protected with FIPS 140-validated encryption"},

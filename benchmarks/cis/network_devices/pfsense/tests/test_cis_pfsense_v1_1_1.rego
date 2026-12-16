@@ -519,3 +519,19 @@ test_6_1_evidence_missing if missing("6.1", json.remove(good_input, ["syslogd"])
 
 # The collector default {"rule": []} is not evidence.
 test_4_1_1_empty_rule_list_is_missing if missing("4.1.1", json.patch(good_input, [{"op": "replace", "path": "/filter", "value": {"rule": []}}]))
+
+# Review of 2026-12-16: sshd accepts "Banner=value" and "Banner = value". A first "Banner=none" was not read
+# as a Banner directive, so a later banner file passed 1.1.
+test_1_1_fail_first_banner_with_equals if {
+	inp := json.patch(good_input, [{"op": "replace", "path": "/sshd_config", "value": "Banner=none\nBanner /etc/issue.net\n"}])
+	fails("1.1", inp)
+	inp2 := json.patch(good_input, [{"op": "replace", "path": "/sshd_config", "value": "banner = NONE\nBanner /etc/issue.net\n"}])
+	fails("1.1", inp2)
+}
+
+test_1_1_pass_banner_with_equals if {
+	inp := json.patch(good_input, [{"op": "replace", "path": "/sshd_config", "value": "BANNER=/etc/issue.net\n"}])
+	not fails("1.1", inp)
+	inp2 := json.patch(good_input, [{"op": "replace", "path": "/sshd_config", "value": "Banner = /etc/issue.net\nBanner none\n"}])
+	not fails("1.1", inp2)
+}

@@ -3,7 +3,7 @@ package cra_all_pass_fixture_test
 import rego.v1
 
 # An all-pass input for cra.main: every control the module evaluates is met. It carries the facts of every
-# sub-module, the supply_chain.slsa input the CRA bridge re-frames, and the ISO 27001 cryptography facts the
+# sub-module, the supply_chain.slsa_governance input the CRA bridge re-frames, and the ISO 27001 cryptography facts the
 # crypto bridge reads. The bad-input harness and `make check-boolean-rule` find it by evaluation and mutate it
 # (a boolean as "true", "false", "no", null or removed). Facts that count against the manufacturer (delegation, a pending takedown order) are false here; the authorised-representative, open-source-exclusion and steward
 # modules are declared not applicable; counts and clocks are numbers.
@@ -18,11 +18,6 @@ fx := {
 	},
 	"artifact": {
 		"is_release": true,
-		"signature_verified": true,
-		"signed": true,
-		"signing_identity": {
-			"issuer": "https://token.actions.githubusercontent.com",
-		},
 	},
 	"assessment_date": "2026-11-27",
 	"authorised_representative": {
@@ -37,10 +32,9 @@ fx := {
 		},
 	},
 	"build": {
-		"build_service_used": true,
-		"hardened_platform": true,
-		"isolated_environment": true,
-		"non_falsifiable_provenance": true,
+		"hardened": true,
+		"hosted": true,
+		"isolated": true,
 		"scripted": true,
 		"service_generated_provenance": true,
 	},
@@ -168,13 +162,15 @@ fx := {
 		},
 		"statement_of_sole_responsibility": true,
 	},
-	"dependencies": [
-		{
-			"name": "a",
-			"version": "1.0.0",
-			"vulnerabilities": [],
-		},
-	],
+	"dependencies": {
+		"packages": [
+			{
+				"name": "a",
+				"version": "1.0.0",
+				"vulnerabilities": [],
+			},
+		],
+	},
 	"digital_signatures": {
 		"code_signing": true,
 		"document_signing": true,
@@ -517,13 +513,15 @@ fx := {
 				"source_uri": "https://github.com/org/repo",
 			},
 		},
-		"exists": true,
 		"predicate_type": "https://slsa.dev/provenance/v1",
+		"present": true,
 		"run_details": {
 			"builder": {
-				"id": "https://github.com/actions/runner",
+				"id": "https://github.com/org/repo/.github/workflows/release.yml@refs/tags/v1.0.0",
 			},
 		},
+		"signed": true,
+		"unforgeable": true,
 	},
 	"sbom": {
 		"components": [
@@ -538,6 +536,13 @@ fx := {
 		"document_namespace": "https://example.org/spdx/a",
 		"format": "SPDX-2.3",
 		"present": true,
+	},
+	"signing": {
+		"artifacts_signed": true,
+		"identity": {
+			"issuer": "https://token.actions.githubusercontent.com",
+		},
+		"signature_verified": true,
 	},
 	"source": {
 		"verified_history": true,

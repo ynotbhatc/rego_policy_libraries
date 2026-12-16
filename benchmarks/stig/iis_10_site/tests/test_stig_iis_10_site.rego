@@ -381,6 +381,20 @@ test_main_compliant_on_green_fixture if {
 	rep.violation_count == 0
 }
 
+test_key_main_fail_closed_on_empty_input if {
+	rep := data.stig_iis_10_site.main.compliance_report with input as {}
+	rep.compliant == false
+	rep.facts_supplied == false
+	rep.framework_key == "stig_iis_10_site"
+}
+
+test_key_main_compliant_on_green_fixture if {
+	rep := data.stig_iis_10_site.main.compliance_report with input as green_fixture
+	rep.compliant == true
+	rep.violation_count == 0
+	rep.facts_supplied == true
+}
+
 test_main_partial_input_is_not_compliant if {
 	rep := data.stig.iis_10_site.main.compliance_report with input as {"system_info": {"hostname": "host.example.com"}}
 	rep.compliant == false

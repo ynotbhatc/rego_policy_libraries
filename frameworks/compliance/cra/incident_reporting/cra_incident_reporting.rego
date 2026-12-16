@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 22
-#     cited: 11
+#     checks: 20
+#     cited: 9
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cra.incident_reporting
 
 import rego.v1
@@ -48,9 +48,15 @@ import rego.v1
 #   hours_since_aware_of_vuln / hours_since_aware_of_incident  (number)
 #   days_since_corrective_measure_available  (number — the 14(2)(c) clock)
 #   days_since_incident_notification         (number — the 14(4)(c) clock)
+#   incident_notification_date               ("YYYY-MM-DD", optional — sets the length of the 14(4)(c) month)
 #   plus the boolean facts referenced below.
 
 default compliant := false
+
+# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+default good_practice_met := false
+
+good_practice_met if count(good_practice) == 0
 
 # ── Art. 14(2) — actively exploited vulnerability ──────────────────────────
 
@@ -104,12 +110,44 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# The final-report clock starts at the Art. 14(4)(b) notification.
+# The final-report clock starts at the Art. 14(4)(b) notification. Art.14(4)(c): "a final report, within one month
+# after the submission of the incident notification under point (b)" (Regulation (EU) 2024/2847,
+# http://data.europa.eu/eli/reg/2024/2847/oj). One month is not 30 days: it runs to the same day of the next
+# month, or to that month's last day when it has no such day, which is 28 to 31 days. Until 2026-12-16 the limit
+# was 30 days, so a report 29 or 30 days after a February notification passed.
+#   incident_notification_date ("YYYY-MM-DD", optional) gives the exact number of days in that month.
+#   Without it only the day count is known, and the limit is 28 days, the shortest month: a longer count
+#   cannot be shown to be within one month.
+_day_ns := 86400000000000
+
+_notification_date_ns := ns if {
+	is_string(input.incident_reporting.incident_notification_date)
+	regex.match(`^\d{4}-\d{2}-\d{2}$`, input.incident_reporting.incident_notification_date)
+	ns := time.parse_ns("2006-01-02", input.incident_reporting.incident_notification_date)
+}
+
+_one_month_days := days if {
+	[y, m, d] := time.date(_notification_date_ns)
+	first := time.parse_ns("2006-01-02", sprintf("%04d-%02d-01", [y, m]))
+	next_first := time.add_date(first, 0, 1, 0)
+	this_month := (next_first - first) / _day_ns
+	next_month := (time.add_date(first, 0, 2, 0) - next_first) / _day_ns
+	days := (this_month - d) + min([d, next_month])
+} else := 28
+
+_notification_date_supplied if "incident_notification_date" in object.keys(object.get(_root, ["incident_reporting"], {}))
+
+violation contains msg if {
+	_notification_date_supplied
+	not _notification_date_ns
+	msg := "CRA Art.14(4)(c): evidence invalid: incident_reporting.incident_notification_date is not a YYYY-MM-DD date; the one-month limit is taken as 28 days"
+}
+
 violation contains msg if {
 	input.incident_reporting.severe_incident_occurred == true
 	input.incident_reporting.incident_notification_sent == true
 	is_number(input.incident_reporting.days_since_incident_notification)
-	input.incident_reporting.days_since_incident_notification > 30
+	input.incident_reporting.days_since_incident_notification > _one_month_days
 	note := _unmet(_root, ["incident_reporting", "incident_final_report_sent"])
 	text := "CRA Art.14(4)(c): final incident report not submitted within 1 month of the incident notification"
 	msg := concat("", [text, note])
@@ -176,23 +214,23 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# ── Reporting readiness (practice checks, anchored to Art. 14(1)/(7)) ──────
+# ── Reporting readiness (good practice: Article 14 obliges the notifications, not these preparations) ──────
 
-violation contains msg if {
+good_practice contains msg if {
 	note := _unmet(_root, ["incident_reporting", "csirt_coordinator_identified"])
-	text := "CRA Art.14(1)/(7) readiness: the CSIRT designated as coordinator that would receive notifications has not been identified in advance"
+	text := "Good practice (not a requirement of the regulation): the CSIRT designated as coordinator that would receive notifications has not been identified in advance"
 	msg := concat("", [text, note])
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	note := _unmet(_root, ["incident_reporting", "process_documented"])
-	text := "CRA Art.14 readiness: documented reporting process (recipients, timelines, content per notification stage) not in place"
+	text := "Good practice (not a requirement of the regulation): documented reporting process (recipients, timelines, content per notification stage) not in place"
 	msg := concat("", [text, note])
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	note := _unmet(_root, ["incident_reporting", "process_tested_annually"])
-	text := "CRA Art.14 readiness (practice, not a CRA clause): reporting process not exercised at least annually"
+	text := "Good practice (not a requirement of the regulation): reporting process not exercised at least annually"
 	msg := concat("", [text, note])
 }
 
@@ -222,13 +260,20 @@ compliant if {
 	count(violation) == 0
 }
 
+# Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
+# is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
+# `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
 compliance_report := {
 	"family": "Article 14",
 	"name": "Reporting obligations of manufacturers",
 	"applies_from": "2026-09-11 (Art.71(2) — ahead of the general 2027-12-11 date)",
-	"controls_evaluated": 12,
+	"controls_evaluated": 9,
 	"violations": violation,
 	"violation_count": count(violation),
+	"good_practice_evaluated": 3,
+	"good_practice": good_practice,
+	"good_practice_count": count(good_practice),
+	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 }
 

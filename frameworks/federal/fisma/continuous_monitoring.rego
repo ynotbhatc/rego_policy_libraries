@@ -259,6 +259,9 @@ management_reporting_current if {
 	input.continuous_monitoring.reporting.management.risk_posture_reported == true
 }
 
+# False, not undefined, until it holds (audit 2026-12-14 follow-up).
+default regulatory_reporting_compliant := false
+
 regulatory_reporting_compliant if {
 	input.continuous_monitoring.reporting.regulatory.fisma_reporting_current == true
 	input.continuous_monitoring.reporting.regulatory.omb_reporting_compliant == true
@@ -281,6 +284,9 @@ performance_metrics_tracked if {
 }
 
 # Continuous Monitoring Maturity Assessment
+# The 40 / 60 / 80 / 95 bands are this library's reporting scale and are not taken from FISMA, SP 800-137 or
+# the IG FISMA metrics; the label decides nothing
+# (continuous_monitoring_compliant does).
 continuous_monitoring_maturity_level := "LEVEL_1_INITIAL" if {
 	is_number(continuous_monitoring_score)
 	continuous_monitoring_score >= 0
@@ -397,6 +403,7 @@ continuous_monitoring_gaps := gaps if {
 continuous_monitoring_assessment := {
 	"continuous_monitoring_compliant": continuous_monitoring_compliant == true,
 	"maturity_level": continuous_monitoring_maturity_level,
+	"maturity_level_basis": "library reporting scale (40 / 60 / 80 / 95); not taken from FISMA, SP 800-137 or the IG FISMA metrics",
 	"monitoring_score": continuous_monitoring_score,
 	"program_areas": [
 		{

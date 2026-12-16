@@ -112,6 +112,9 @@ default password_policy_max_age := false
 
 password_policy_max_age if {
 	is_number(input.iam_password_policy.max_password_age)
+
+	# MaxPasswordAge 0 means passwords never expire (the IAM default), so a ceiling alone let it pass
+	input.iam_password_policy.max_password_age > 0
 	input.iam_password_policy.max_password_age <= 90
 }
 

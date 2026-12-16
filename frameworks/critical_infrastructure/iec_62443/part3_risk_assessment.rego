@@ -6,14 +6,14 @@
 #   source: iec
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 22
-#     cited: 8
+#     checks: 26
+#     cited: 10
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package iec_62443.part3_2
 
 import rego.v1
@@ -77,6 +77,34 @@ _input := input if is_object(input)
 # =============================================================================
 
 default compliant := false
+
+# ── Organization-defined limits ──────────────────────────────────────────────
+# The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
+# of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
+# quote them from the standard. Each is read from input.iec_62443_parameters.<name> when that is a number above
+# 0, and otherwise is the default written at the check, which is the number the check always used. A parameter
+# that is present and is not a number above 0 is reported and the default applies.
+_org_value_names := {"risk_assessment_review_months_max"}
+
+_org_value(name, fallback) := v if {
+	v := input.iec_62443_parameters[name]
+	is_number(v)
+	v > 0
+} else := fallback
+
+_org_note(name, fallback) := sprintf(" Limit: %v (iec_62443_parameters.%s, the organization's value; %v is this library's default and is not a number quoted from IEC 62443).", [_org_value(name, fallback), name, fallback])
+
+_org_positive_number(v) if {
+	is_number(v)
+	v > 0
+}
+
+violations contains msg if {
+	some name, v in input.iec_62443_parameters
+	name in _org_value_names
+	not _org_positive_number(v)
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters.%s is %s, not a number above 0; this library's default applies", [name, json.marshal(v)])
+}
 
 # ---------------------------------------------------------------------------
 # Identify the System under Consideration (ZCR 1) and Initial Risk Assessment (ZCR 2)
@@ -238,11 +266,20 @@ violations contains msg if {
 violations contains msg if {
 	input.risk_assessment.conducted == true
 	is_number(input.risk_assessment.review_frequency_months)
-	input.risk_assessment.review_frequency_months > 24
-	msg := sprintf(
-		"IEC 62443-3-2: Risk assessment review cycle is %v months. IACS risk assessments must be reviewed at least every 24 months and after significant changes (new systems, topology changes, incident).",
+	input.risk_assessment.review_frequency_months > _org_value("risk_assessment_review_months_max", 24)
+	finding := sprintf(
+		"IEC 62443-3-2: Risk assessment review cycle is %v months. This is longer than the review interval limit; review also after significant changes (new systems, topology changes, incident).",
 		[input.risk_assessment.review_frequency_months],
 	)
+	msg := concat("", [finding, _org_note("risk_assessment_review_months_max", 24)])
+}
+
+# 0 or less is no interval at all, and it passed the limit until 2026-12-16.
+violations contains msg if {
+	input.risk_assessment.conducted == true
+	is_number(input.risk_assessment.review_frequency_months)
+	input.risk_assessment.review_frequency_months <= 0
+	msg := sprintf("IEC 62443-3-2: evidence invalid - input.risk_assessment.review_frequency_months is %v; it must be above 0", [input.risk_assessment.review_frequency_months])
 }
 
 violations contains "IEC 62443-3-2: evidence missing - input.risk_assessment.review_frequency_months is not a number" if {
@@ -277,7 +314,86 @@ violations contains "IEC 62443-3-2: evidence missing - input.target_sl not provi
 
 compliant if count(violations) == 0
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# A parameter block that is present must be an object: a string or an array used to be ignored without a word.
+# Every parameter this module applies is listed in the report (organization_parameters) with the value applied,
+# this library's default and where the value came from. Each value looser than the default (a larger "max"
+# limit, a smaller "min" limit) gets a notice, also listed in parameter_notices. A notice is information: it
+# does not change which values pass.
+_op_path := "iec_62443_parameters"
+
+_op_spec := {
+	"risk_assessment_review_months_max": {"default": 24, "limit": "max"},
+}
+
+_op_block_not_object := type_name(block) if {
+	block := object.get(input, ["iec_62443_parameters"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["iec_62443_parameters", name], null)
+
+default _op_applied(_) := null
+
+_op_applied(name) := _org_value(name, _op_spec[name].default)
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+violations contains msg if {
+	t := _op_block_not_object
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters is not an object (got %s); this library's defaults apply", [t])
+}
+
 compliance_report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"part": "IEC 62443-3-2",
 	"title": "Security Risk Assessment for System Design",
 	"standard": "IEC 62443-3-2",

@@ -1,7 +1,7 @@
 ---
 title: EU Cyber Resilience Act (CRA) — Policy Coverage
-version: v0.7
-date: 2026-12-07
+version: v0.9
+date: 2026-12-16
 authors:
   - Tim Coulter
   - Claude (Anthropic)
@@ -20,11 +20,17 @@ authors:
 
 This library implements **17 policy modules** across the major CRA chapters covering all five categories of economic operator (manufacturer, authorised representative, importer, distributor, online marketplace) plus the new "open-source software steward" category, the Article 23 FOSS exclusion boundary, the deepest annex content checks (Annex I, II, IV, VII), and **two evidence-integration bridges** that re-frame existing SLSA supply-chain + ISO 27001 cryptography findings as CRA citations — no double-attestation required.
 
-**Total**: **242 control checks** across 17 modules (sum of per-module `controls_evaluated`), plus 3 advisory checks reported in `advisories` that take no part in the verdict, surfaced at a single endpoint:
+**Total**: **194 checks of the regulation** across 17 modules (`total_controls`), plus **49 good-practice checks** reported in `good_practice` that take no part in the verdict, surfaced at a single endpoint:
 
 ```
 POST <opa>/v1/data/cra/main/compliance_report
 ```
+
+A good-practice check is one with no provision behind it in Regulation (EU) 2024/2847. It keeps its logic, its finding starts "Good practice (not a requirement of the regulation):" and names no article or annex, and it is left out of `compliant`, `violations`, `total_controls` and `failed_controls`. Until 2026-12-16 the report counted 46 of the 49 in the verdict, in a total of 242; the other three were the advisory checks of 2026-12-07. `advisories` and `advisory_count` remain as aliases of `good_practice` and `good_practice_count`.
+
+How the checks are counted. A check is one requirement tested: a yes/no fact, or a threshold with its branches (the support period of Art.13(8), five years or the expected use time when that is shorter, is one check). A finding that says "evidence missing", "evidence invalid" or "applicability not determined" belongs to the check it stands for and is not counted again. Each module states its own numbers in `controls_evaluated` and `good_practice_evaluated`, and a test fails when `total_controls` or `good_practice_total` is not their sum. The first total read 196 until 2026-12-16: `cra.essential_requirements` declared 21 for its 20 checks, and `cra.vulnerability_handling` counted the support period twice.
+
+A good-practice check that cannot be decided, because the fact that switches it on was not stated as true or false, is reported in `good_practice_applicability` as a note. A note is not a finding of a check, so `good_practice_count` never exceeds `good_practice_total` on its account. `good_practice_met` is true only when every module that holds good-practice checks could decide them and none raised a finding; on an empty document it is false in every module.
 
 Returns the standard AAC contract shape `{framework, compliant, total_controls, violations, violation_count, module_summary}` so it's interchangeable with every other framework in the library.
 
@@ -69,7 +75,7 @@ A continuously-evaluable, evidence-producing CRA compliance signal. Not a checkl
 
 ## What the framework identifies (risk categories)
 
-The 242 control checks group into **eight risk categories**, listed roughly in descending order of typical enforcement priority. The right-hand column lists the modules that produce findings in each.
+The 194 regulation checks and 49 good-practice checks group into **eight risk categories**, listed roughly in descending order of typical enforcement priority. The right-hand column lists the modules that produce findings in each.
 
 | Risk category | What it catches | Modules |
 |---|---|---|
@@ -140,25 +146,25 @@ Scope — the framework is a self-assessment tool, not a magic compliance machin
 
 ## Module-by-module coverage
 
-| # | Module | CRA basis | Controls | Notes |
+| # | Module | CRA basis | Checks (regulation + good practice) | Notes |
 |---|---|---|---|---|
-| 1 | `cra.essential_requirements` | Annex I Part I | 21 | Core "security by design" — secure default config, vuln protection, MFA / IAM, encryption (at rest + in transit), code signing, data minimisation, DoS protection, attack-surface reduction, exploitation mitigation, security event logging, secure data deletion |
-| 2 | `cra.vulnerability_handling` | Annex I Part II (1)-(8) + Art.13(8) | 17 | SBOM (machine-readable, top-level deps), remediation without delay, **support period: 5-year floor with the shorter expected-use carve-out**, regular testing, post-patch disclosure, CVD policy, contact address, secure+timely update distribution, free dissemination (tailor-made exception) |
-| 3 | `cra.incident_reporting` | Article 14 (**applies from 2026-09-11**) | 12 | **24h / 72h** vulnerability cascade + final report 14d after a corrective measure is available; **24h / 72h** severe-incident cascade + final report 1 month after the notification; simultaneous CSIRT-coordinator + ENISA recipients via the Art.16 platform; user notification incl. machine-readable where appropriate; CSIRT-coordinator identified in advance |
+| 1 | `cra.essential_requirements` | Annex I Part I | 20 | Core "security by design" — secure default config, vuln protection, MFA / IAM, encryption (at rest + in transit), code signing, data minimisation, DoS protection, attack-surface reduction, exploitation mitigation, security event logging, secure data deletion |
+| 2 | `cra.vulnerability_handling` | Annex I Part II (1)-(8) + Art.13(8) | 15 + 1 | SBOM (machine-readable, top-level deps), remediation without delay, **support period: 5-year floor with the shorter expected-use carve-out**, regular testing, post-patch disclosure, CVD policy, contact address, secure+timely update distribution, free dissemination (tailor-made exception) |
+| 3 | `cra.incident_reporting` | Article 14 (**applies from 2026-09-11**) | 9 + 3 | **24h / 72h** vulnerability cascade + final report 14d after a corrective measure is available; **24h / 72h** severe-incident cascade + final report 1 month after the notification; simultaneous CSIRT-coordinator + ENISA recipients via the Art.16 platform; user notification incl. machine-readable where appropriate; CSIRT-coordinator identified in advance |
 | 4 | `cra.technical_documentation` | Article 31 + Annex VII | 15 | Product description, risk assessment, design/architecture, cybersecurity control mapping, vuln-handling process documentation, SBOM inclusion, test results, third-party assessment evidence (for Important Class II / Critical), 10-year retention, availability to authorities |
 | 5 | `cra.conformity_assessment` | Article 32 + Annex VIII | 11 | Conformity procedure selection; **Module A insufficient for Important Class II**; Critical products require European cybersecurity certification scheme; notified body engagement + ID; CE marking (affixed, visible, legible, indelible); notified body number after the CE marking (Module H, Art.30(4)); reassessment on modification |
-| 6 | `cra.manufacturer_obligations` | Article 13 | 14 | Risk assessment performed + documented; vuln handling lifetime coverage; third-party component due diligence + monitoring; ENISA reporting process; 5-year support period; user information; market surveillance cooperation; end-of-support notification where technically feasible (Art.13(19)); PSIRT lead (library practice, not a CRA clause) |
-| 7 | `cra.authorised_representative` | Article 18 | 13 | Written mandate; non-EU manufacturer must appoint EU rep; retention of Declaration + Tech Doc for 10 years; cooperation with authorities; mandate termination + authority notification if manufacturer breaches CRA; **non-delegation** of essential requirements + conformity assessment; contact details in user info |
-| 8 | `cra.importer_obligations` | Article 19 | 14 | Verify manufacturer conformity assessment + technical documentation + CE marking + Declaration; importer identification on product; storage/transport preserves compliance; risk awareness reporting; 10-year doc retention; corrective action + withdrawal/recall; **Art.21 escalation** to manufacturer role if rebranding |
-| 9 | `cra.distributor_obligations` | Article 20 | 15 | Pre-availability verification; suspend availability on suspected non-conformity; storage handling; market-surveillance notification; cooperation; corrective action; **Art.21 escalation** to manufacturer if product modified or sold under own brand |
-| 10 | `cra.oss_steward` | Article 24 | 13 | **Threshold-gated** on the full Art.3(14) definition (legal person, not the manufacturer of the product, systematic+sustained, ensures viability, product intended for commercial activities); policy documented verifiably (vuln handling, secure dev, voluntary Art.15 reporting + info sharing, CVD, reporting channel); Art.24(2) cooperation incl. policy-on-reasoned-request; **Art.24(3) conditional reporting** (14(1) only if involved in development; 14(3)/(8) only for incidents affecting steward-provided infrastructure), "without undue delay" to CSIRT coordinator + ENISA; CSIRT identified in advance; Art.52(3) corrective-action capability. Fines never apply (64(10)(b)) |
+| 6 | `cra.manufacturer_obligations` | Article 13 | 12 + 2 | Risk assessment performed + documented; vuln handling lifetime coverage; third-party component due diligence + monitoring; ENISA reporting process; 5-year support period; user information; market surveillance cooperation; end-of-support notification where technically feasible (Art.13(19)); PSIRT lead (library practice, not a CRA clause) |
+| 7 | `cra.authorised_representative` | Article 18 | 8 + 5 | Written mandate; non-EU manufacturer must appoint EU rep; retention of Declaration + Tech Doc for 10 years; cooperation with authorities; mandate termination + authority notification if manufacturer breaches CRA; **non-delegation** of essential requirements + conformity assessment; contact details in user info |
+| 8 | `cra.importer_obligations` | Article 19 | 13 + 1 | Verify manufacturer conformity assessment + technical documentation + CE marking + Declaration; importer identification on product; storage/transport preserves compliance; risk awareness reporting; 10-year doc retention; corrective action + withdrawal/recall; **Art.21 escalation** to manufacturer role if rebranding |
+| 9 | `cra.distributor_obligations` | Article 20 | 14 + 1 | Pre-availability verification; suspend availability on suspected non-conformity; storage handling; market-surveillance notification; cooperation; corrective action; **Art.21 escalation** to manufacturer if product modified or sold under own brand |
+| 10 | `cra.oss_steward` | Article 24 | 12 + 1 | **Threshold-gated** on the full Art.3(14) definition (legal person, not the manufacturer of the product, systematic+sustained, ensures viability, product intended for commercial activities); policy documented verifiably (vuln handling, secure dev, voluntary Art.15 reporting + info sharing, CVD, reporting channel); Art.24(2) cooperation incl. policy-on-reasoned-request; **Art.24(3) conditional reporting** (14(1) only if involved in development; 14(3)/(8) only for incidents affecting steward-provided infrastructure), "without undue delay" to CSIRT coordinator + ENISA; CSIRT identified in advance; Art.52(3) corrective-action capability. Fines never apply (64(10)(b)) |
 | 11 | `cra.user_information` | Annex II | 20 | Manufacturer + auth-rep contact details; product type/batch/version; intended purpose + security environment; cybersecurity properties; use-case threats; SBOM access; support period + end-of-support date; security update access + install instructions; secure decommissioning; Member State languages; readability appropriate for users |
-| 12 | `cra.declaration_of_conformity` | Annex V | 20 | Product model + serial/batch identifier; manufacturer details; authorised representative details (when applicable); statement of sole responsibility; object description sufficient for traceability; explicit conformity-with-CRA statement; harmonised standards referenced **with dates/versions**; notified body name + ID + certificate ref (when applicable); declared support period; signature with name + function + place + date; translation into Member State languages |
-| 13 | `cra.substantial_modification` | Article 22 (def. Art.3(30)) | 13 | Documented + published assessment criteria; conformity reassessment after substantial mod; modifier assumes Art.13 obligations; risk assessment update on new connectivity / cryptographic-primitive change / SBOM change; technical documentation update; Declaration reissued; user notification of security-relevant changes; support period recommitment; annual review of assessment criteria |
-| 14 | `cra.online_marketplace` | **Non-CRA adjunct** (recital 78; DSA/GPSR-derived) | 13 | **Threshold-gated** (marketplace provider + offers PDE products); single point of contact for authorities + end users; cooperation; **48h authority takedown order action**; trader identity verification + CRA attestation; random checks (≥ 1% sample); manufacturer notification + listing removal on non-compliance; affected-buyer notification; consumer reporting channel; documented CRA process |
-| 15 | `cra.foss_exclusion` | Art.3(22) + recitals 15/18 | 7 | **Boundary check** — returns `exempt = true` for non-commercial OSS, zero violations. Mis-claims: beyond-cost-recovery paid support / price for the product / monetised platform / personal-data conditioning / claimant integrating into its own commercial product. How development is financed (donations) is NOT a factor (recital 18). Hygiene checks labeled as practice, not CRA duties |
-| 16 | `cra.supply_chain_evidence` | **Evidence bridge** — re-uses `data.supply_chain.slsa` | 14 | Consumes SLSA findings (SBOM completeness, machine-readable format, signing, CVE policy, provenance) and re-frames them in CRA citation form. The same evidence powers both an SLSA report and a CRA report — no double-attestation. Connects: Annex I Part I (2)(f) (integrity), Annex I Part II (1) (SBOM), Annex I Part II (4) (disclosure), Art.13(6) (third-party diligence), Art.22 (substantial-modification SBOM refresh), Annex VII(2)(c) (provenance in technical documentation) |
-| 17 | `cra.crypto_evidence` | **Evidence bridge** — re-uses `data.iso27001.cryptography` | 13 | Consumes ISO 27001 A.10 crypto findings (policy, key management, generation, distribution, usage, destruction) and re-frames them as CRA Annex I Part I (2)(e) / (2)(f) / (2)(d) citations. Adds CRA-specific weak-cipher + deprecated-protocol + anti-rollback + hardware-backed-key-storage rules that ISO 27001 leaves implicit |
+| 12 | `cra.declaration_of_conformity` | Annex V | 19 + 1 | Product model + serial/batch identifier; manufacturer details; authorised representative details (when applicable); statement of sole responsibility; object description sufficient for traceability; explicit conformity-with-CRA statement; harmonised standards referenced **with dates/versions**; notified body name + ID + certificate ref (when applicable); declared support period; signature with name + function + place + date; translation into Member State languages |
+| 13 | `cra.substantial_modification` | Article 22 (def. Art.3(30)) | 9 + 4 | Documented + published assessment criteria; conformity reassessment after substantial mod; modifier assumes Art.13 obligations; risk assessment update on new connectivity / cryptographic-primitive change / SBOM change; technical documentation update; Declaration reissued; user notification of security-relevant changes; support period recommitment; annual review of assessment criteria |
+| 14 | `cra.online_marketplace` | **Non-CRA adjunct** (recital 78; DSA/GPSR-derived) | 0 + 13 | **Threshold-gated** (marketplace provider + offers PDE products); single point of contact for authorities + end users; cooperation; **48h authority takedown order action**; trader identity verification + CRA attestation; random checks (≥ 1% sample); manufacturer notification + listing removal on non-compliance; affected-buyer notification; consumer reporting channel; documented CRA process. All 13 checks are good practice: findings are in `good_practice` only, `violation` is empty, and the module's verdict on marketplace due diligence is `good_practice_met` |
+| 15 | `cra.foss_exclusion` | Art.3(22) + recitals 15/18 | 5 + 2 | **Boundary check** — returns `exempt = true` for non-commercial OSS, zero violations. Mis-claims: beyond-cost-recovery paid support / price for the product / monetised platform / personal-data conditioning / claimant integrating into its own commercial product. How development is financed (donations) is NOT a factor (recital 18). Hygiene checks labeled as practice, not CRA duties |
+| 16 | `cra.supply_chain_evidence` | **Evidence bridge** — re-uses `data.supply_chain.slsa_governance` | 10 + 4 | Consumes SLSA findings (SBOM completeness, machine-readable format, signing, CVE policy, provenance) and re-frames them in CRA citation form. The same evidence powers both an SLSA report and a CRA report — no double-attestation. Connects: Annex I Part I (2)(f) (integrity), Annex I Part II (1) (SBOM), Annex I Part II (4) (disclosure), Art.13(6) (third-party diligence), Art.22 (substantial-modification SBOM refresh), Annex VII(2)(c) (provenance in technical documentation) |
+| 17 | `cra.crypto_evidence` | **Evidence bridge** — re-uses `data.iso27001.cryptography` | 2 + 11 | Consumes ISO 27001 A.10 crypto findings (policy, key management, generation, distribution, usage, destruction) and re-frames them as CRA Annex I Part I (2)(e) / (2)(f) / (2)(d) citations. Adds CRA-specific weak-cipher + deprecated-protocol + anti-rollback + hardware-backed-key-storage rules that ISO 27001 leaves implicit. The two checks of the regulation read `cryptography.protocols_in_use` and `cryptography.ciphers_in_use`: names are normalised ("TLSv1.0", "TLS 1.0" and "tls1_0" are one protocol), a weak algorithm is found as a token inside a suite name ("DES-CBC3-SHA"), TLS 1.2 / 1.3, DTLS 1.2 / 1.3 and AEAD suites (AES-GCM, AES-CCM, ChaCha20-Poly1305, in the IANA or OpenSSL spelling) pass, and any other name is "evidence invalid" and does not pass |
 
 ---
 
@@ -217,19 +223,27 @@ Worked example fixtures will land in `examples/` alongside this doc.
   "in_force":        "2024-11",
   "mandatory_from":  "2027-12",
   "compliant":       false,
-  "total_controls":  242,
+  "total_controls":  194,
+  "good_practice_total": 49,
+  "good_practice_count": 22,
+  "good_practice":   ["Good practice (not a requirement of the regulation): ...", ...],
+  "good_practice_applicability": ["Good practice (not a requirement of the regulation): applicability not determined — ...", ...],
+  "good_practice_met": false,
   "violation_count": 142,
-  "violations":      ["CRA Annex I Part I (1): ...", "CRA Art.14(2)(b): ...", ...],
+  "failed_controls": 142,
+  "violations":      ["CRA Annex I Part I (1): ...", "CRA Art.14(1): applicability not determined — ...", ...],
   "module_summary": {
     "essential_requirements":     {"violations": 20, "compliant": false},
-    "vulnerability_handling":     {"violations": 14, "compliant": false},
+    "vulnerability_handling":     {"violations": 15, "compliant": false, "good_practice": 1},
     ...
-    "foss_exclusion":             {"violations":  0, "compliant": true, "exempt": false}
+    "foss_exclusion":             {"violations":  1, "compliant": false, "good_practice": 0, "exempt": false}
   }
 }
 ```
 
-The `compliant` field is a strict AND across all 242 controls. The `module_summary` exposes per-module pass/fail for finer dashboards.
+The figures above are the response to an empty document (`{}`): 142 findings, 22 good-practice findings and three notes.
+
+The `compliant` field is a strict AND across the 194 regulation checks; the 49 good-practice checks are reported beside it (`good_practice`, `good_practice_met`) and never change it. The `module_summary` exposes per-module pass/fail for finer dashboards.
 
 ### Worked operational scenarios
 
@@ -412,5 +426,7 @@ The unconditional rules (the majority of essential_requirements, vuln_handling, 
 | v0.4 | 2026-06-26 | Added Business case, "What it identifies" risk-category framing, Penalty exposure table with Tier 1/2/3 fines, Worked operational scenarios A–E, explicit "what the framework does NOT do" scoping |
 | v0.5 | 2026-06-26 | Added evidence-bridge modules (`cra.supply_chain_evidence` re-uses SLSA findings → 14 CRA citations; `cra.crypto_evidence` re-uses ISO 27001 A.10 findings → 13 CRA citations); Cross-framework mapping section (ISO 27001 / NIST CSF 2.0 / NIST 800-53 / NIS2 / DORA per CRA Annex + Article); cleaned up misleading CRA mention in `digital_sovereignty/cyber_resilience_sovereignty.rego` header |
 | v0.7 | 2026-12-07 | Citations re-read against the Official Journal text: end of support is Art.13(19) with no advance-notice period (was Art.13(14), 12 months); Annex I Part I (2)(d)/(e)/(f) for the bridge modules (was Annex I.4/I.5/I.6); Annex VII(2)(c) for provenance; Annex V(5) for the conformity statement; checks the regulation does not contain are labelled "(practice, not a CRA clause)" |
+| v0.8 | 2026-12-16 | Checks with no provision behind them in the regulation are good practice: reported in `good_practice`, outside the verdict and outside `total_controls` (196 checks of the regulation and 49 good-practice checks, from one total of 242) |
+| v0.9 | 2026-12-16 | Counts corrected to what is evaluated: 194 checks of the regulation (`cra.essential_requirements` 20, not 21; the support period is one check in `cra.vulnerability_handling`, 15, as in `cra.manufacturer_obligations`). `cra.online_marketplace` reports its findings in `good_practice` only. Protocol and cipher names are normalised in `cra.crypto_evidence`, and an unrecognised name does not pass. "Applicability not determined" notes on good-practice checks moved to `good_practice_applicability`; `good_practice_met` is false where nothing was assessed. An unscored CVE reaches the Art.13(6) finding through the SLSA bridge |
 
 This document tracks the current state of the framework. When the CRA gets implementing acts (delegated regulations under Art.6, Art.27, Art.39), or when standardisation bodies publish harmonised standards under Art.27, those will land as additional rules in the relevant modules and trigger version bumps here.

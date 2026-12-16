@@ -373,12 +373,17 @@ violations contains msg if {
 	msg := sprintf("16 CFR 314.4(i)(1)-(2): Annual board report does not cover overall program status, risk assessment, testing results, and security events with management responses%s", [_evidence(facts)])
 }
 
-# ── 314.4(j) / §314.5 — FTC Breach Notification (2024 amendment) ─────────────
+# ── 314.4(j) — FTC Breach Notification (2024 amendment) ──────────────────────
+# 16 CFR 314.4(j)(1): "if the notification event involves the information of at least 500 consumers, you must
+# notify the Federal Trade Commission as soon as possible, and no later than 30 days after discovery of the
+# event." 16 CFR 314.5 is only the effective date ("Section 314.4(j) is effective as of May 13, 2024.");
+# the finding was keyed to 314.5 until 2026-12-16 (threshold review 2026-12-04). Text: eCFR,
+# https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314/section-314.4
 
 violations contains msg if {
 	facts := [["breach_notification", "ftc_process_within_30_days"]]
 	_unmet(facts)
-	msg := sprintf("16 CFR 314.5: Process not established to notify the FTC within 30 days of discovering a security breach involving unencrypted customer information of 500 or more consumers%s", [_evidence(facts)])
+	msg := sprintf("16 CFR 314.4(j): Process not established to notify the FTC within 30 days of discovering a security breach involving unencrypted customer information of 500 or more consumers%s", [_evidence(facts)])
 }
 
 # ── Compliance Report ────────────────────────────────────────────────────────

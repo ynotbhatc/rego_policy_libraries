@@ -38,12 +38,45 @@ _row_or_failure(i, id) := _pass_row(i) if i != id
 
 # The all-pass fixtures: the 800-53 module's all-pass input (every control GovRAMP selects is one that module
 # evaluates) plus the programme facts of the declared level and status.
-_facts(level, status, extra) := object.union(fully_compliant_input, object.union({
-	"impact_level": level,
-	"verification_status": status,
-	"verification": {"status_valid_days_remaining": 200},
-	"continuous_monitoring": {"reports_submitted_on_schedule": true},
-}, extra))
+# The 800-53 fixture supplies organisation parameter values that suit that module and are weaker than GovRAMP's in six
+# places; the GovRAMP fixtures hold them (and the observed values they bound) at GovRAMP's values.
+_govramp_fully_compliant_input := json.patch(fully_compliant_input, [
+	{"op": "replace", "path": "/pe_controls/visitor_access_records/review/odp/frequency_days", "value": 31},
+	{"op": "replace", "path": "/ps_controls/termination/odp/disable_within_hours", "value": 4},
+	{"op": "replace", "path": "/ps_controls/termination/max_hours_to_disable", "value": 2},
+	{"op": "replace", "path": "/ps_controls/transfer/odp/initiate_within_days", "value": 1},
+	{"op": "replace", "path": "/ps_controls/transfer/max_days_to_initiate", "value": 1},
+	{"op": "replace", "path": "/ps_controls/transfer/odp/notify_within_hours", "value": 24},
+	{"op": "replace", "path": "/ps_controls/transfer/max_hours_to_notify", "value": 20},
+	{"op": "replace", "path": "/ps_controls/external_personnel/odp/notify_within_hours", "value": 24},
+	{"op": "replace", "path": "/ps_controls/external_personnel/max_hours_to_notify", "value": 20},
+	{"op": "replace", "path": "/ps_controls/sanctions/odp/notify_within_hours", "value": 24},
+	{"op": "replace", "path": "/ps_controls/sanctions/max_hours_to_notify", "value": 20},
+	{"op": "replace", "path": "/sc_controls/boundary_protection/external_telecom/exception_review/odp/frequency_days", "value": 180},
+])
+
+# The 800-53 fixture holds the facts of every control that module evaluates. No GovRAMP level selects a control of
+# the PM or PT family (scripts/govramp_baselines.json), nor AT-3(5), PL-7, SI-18 or SI-19, so the GovRAMP fixtures
+# leave those facts out: a fixture holds only facts its level reads (CONTRIBUTING.md, "Bad input never passes";
+# the harness reported their organisation parameters as inert).
+_govramp_scoped_input := json.remove(_govramp_fully_compliant_input, [
+	"/pm_controls",
+	"/pt_controls",
+	"/at_controls/role_based_training/pii_processing",
+	"/pl_controls/conops",
+	"/si_controls/information_refresh",
+	"/si_controls/pii_quality",
+])
+
+_facts(level, status, extra) := object.union(_govramp_scoped_input, object.union(
+	{
+		"impact_level": level,
+		"verification_status": status,
+		"verification": {"status_valid_days_remaining": 200},
+		"continuous_monitoring": {"reports_submitted_on_schedule": true},
+	},
+	extra,
+))
 
 _third_party := {"verification": {"third_party_assessment_completed": true, "status_valid_days_remaining": 200}}
 
@@ -63,7 +96,7 @@ good_high_authorized := _facts("high", "authorized", _third_party_sponsor)
 _with(inp, key, val) := object.union(object.remove(inp, [key]), {key: val})
 
 _empty_scope(r) if {
-	r.passed_controls + r.failed_controls + r.not_applicable_controls == r.total_controls
+	(r.passed_controls + r.failed_controls) + r.not_applicable_controls == r.total_controls
 }
 
 # --- empty input and the selectors ---------------------------------------------------------------------------------
@@ -215,6 +248,7 @@ test_core_needs_the_pmo_assessment_and_no_3pao if {
 	missing := _report(_with(good_moderate_core, "verification", {"status_valid_days_remaining": 200}))
 	missing.compliant == false
 	_finding_names(missing, "input.verification.pmo_assessment_completed is not true")
+
 	# a 3PAO fact on a Core status is not asked for
 	r := _report(good_moderate_core)
 	not _finding_names(r, "3PAO")

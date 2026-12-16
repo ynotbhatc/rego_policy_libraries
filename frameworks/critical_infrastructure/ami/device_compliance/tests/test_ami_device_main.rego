@@ -2,13 +2,17 @@ package ami_device.main_test
 
 import rego.v1
 
+# A rotation or review dated yesterday. The fixture used a date in the year 2100 or 2200 to stay "current" for
+# ever; since 2026-12-16 a date later than the evaluation time is not evidence.
+_yesterday := time.format([time.now_ns() - 86400000000000, "UTC", "2006-01-02T15:04:05Z07:00"])
+
 import data.ami_device.main as m
 
 good_device := {
 	"device_id": "M1",
 	"firmware": {"version": "2.1.0", "signature_valid": true, "signature_algorithm": "ECDSA-P256", "ota_update_signing_required": true, "unsigned_updates_blocked": true, "rollback_protection": true},
 	"certificate": {"expiry_date": "2200-01-01T00:00:00Z", "algorithm": "ECDSA-P256"},
-	"key_management": {"last_rotation_date": "2200-01-01T00:00:00Z", "secure_storage": "TPM"},
+	"key_management": {"last_rotation_date": _yesterday, "secure_storage": "TPM"},
 	"communications": {"encrypted": true, "encryption_mode": "AES-256-GCM", "mutual_authentication": true, "encryption_algorithms": ["AES-256"]},
 	"security": {"tamper_status": "ok", "tamper_detection_enabled": true, "tamper_detection_status": "operational", "secure_boot": true},
 }

@@ -15,3 +15,12 @@ test_cra_oss_steward_report_wellformed_on_empty_input if {
 	is_object(report)
 	count(report) > 0
 }
+
+test_cra_oss_steward_fail_closed_on_empty_input if {
+	data.cra.oss_steward.compliance_report.compliant == false with input as {}
+	data.cra.oss_steward.compliant == false with input as {}
+}
+
+test_cra_oss_steward_violations_on_empty_input if {
+	count(data.cra.oss_steward.violation) > 0 with input as {}
+}

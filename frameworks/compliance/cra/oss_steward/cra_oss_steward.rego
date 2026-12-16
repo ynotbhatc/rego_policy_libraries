@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 15
-#     cited: 8
+#     checks: 14
+#     cited: 7
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cra.oss_steward
 
 import rego.v1
@@ -61,6 +61,21 @@ import rego.v1
 #   Policy / cooperation / reporting facts: see the rules below.
 
 default compliant := false
+
+# true when the good-practice check was decided and raised no finding; it is reported beside `compliant` and
+# never feeds it. The check applies to a steward, so it is decided only when the Art. 3(14) classification is
+# (all five threshold facts stated, or one of them stated false). Until 2026-12-16 it was true on an empty
+# document, where nothing had been assessed.
+default good_practice_met := false
+
+good_practice_met if {
+	_classification_determined
+	count(good_practice) == 0
+}
+
+_classification_determined if count(undeclared_elements) == 0
+
+_classification_determined if declared_false
 
 # Threshold — Art. 3(14). A steward classification applies only if ALL
 # definition elements hold; entities below the threshold have no
@@ -200,10 +215,10 @@ violation contains msg if {
 # Art. 14(1)/(7): the notification goes to the CSIRT designated as
 # coordinator of the relevant Member State; identify it in advance
 # (ORC WG practice: name it in SECURITY.md).
-violation contains msg if {
+good_practice contains msg if {
 	applies_to_entity
 	note := _unmet(_root, ["oss_steward", "csirt_coordinator_identified"])
-	text := "CRA Art.14(1)/(7) readiness: OSS steward has not identified the CSIRT designated as coordinator that would receive its notifications"
+	text := "Good practice (not a requirement of the regulation): OSS steward has not identified the CSIRT designated as coordinator that would receive its notifications"
 	msg := concat("", [text, note])
 }
 
@@ -242,13 +257,20 @@ compliant if {
 	count(violation) == 0
 }
 
+# Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
+# is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
+# `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
 compliance_report := {
 	"family": "Article 24",
 	"name": "Open-source software steward obligations",
-	"controls_evaluated": 13,
+	"controls_evaluated": 12,
 	"fines_note": "Art.64(10)(b): administrative fines do not apply to infringements by open-source software stewards",
 	"violations": violation,
 	"violation_count": count(violation),
+	"good_practice_evaluated": 1,
+	"good_practice": good_practice,
+	"good_practice_count": count(good_practice),
+	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 }
 

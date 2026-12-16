@@ -6,14 +6,14 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 63
-#     cited: 22
+#     checks: 67
+#     cited: 23
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cmmc.access_control
 
 import rego.v1
@@ -248,6 +248,31 @@ violation_l2_ac_1_10 contains msg if {
 	msg := "CMMC AC.L2-3.1.10: evidence missing - input.org_defined.session_lock_minutes (organisation-defined period of inactivity, NIST SP 800-171A 3.1.10[a]) not supplied or not a number."
 }
 
+# A lock timeout of zero or less means "never lock" on most platforms, and an
+# organisation-defined period of zero or less is not a period: neither passes
+# (threshold review 2026-12-04: the comparison below had no lower bound).
+violation_l2_ac_1_10 contains msg if {
+	is_number(input.cmmc_level)
+	input.cmmc_level >= 2
+	is_number(input.session.lock_timeout_minutes)
+	input.session.lock_timeout_minutes <= 0
+	msg := sprintf(
+		"CMMC AC.L2-3.1.10: Session lock timeout is %v minutes; zero or less means the session never locks, so session lock after a period of inactivity is not shown.",
+		[input.session.lock_timeout_minutes],
+	)
+}
+
+violation_l2_ac_1_10 contains msg if {
+	is_number(input.cmmc_level)
+	input.cmmc_level >= 2
+	is_number(input.org_defined.session_lock_minutes)
+	input.org_defined.session_lock_minutes <= 0
+	msg := sprintf(
+		"CMMC AC.L2-3.1.10: input.org_defined.session_lock_minutes is %v; the organisation-defined period of inactivity (NIST SP 800-171A 3.1.10[a]) must be above zero.",
+		[input.org_defined.session_lock_minutes],
+	)
+}
+
 violation_l2_ac_1_10 contains msg if {
 	is_number(input.cmmc_level)
 	input.cmmc_level >= 2
@@ -449,7 +474,91 @@ _decided(_) if input.cmmc_level >= 2
 
 failing_practices := {p.id | some p in practices; p.compliant == false}
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# input.org_defined, when present, must be an object: a string or an array used to be read as "no value
+# supplied" without a word about the block itself. Every organisation-defined parameter this module reads is
+# listed in the report (organization_parameters) with the value applied and where it came from. This module
+# has no library default for them (library_default is null), so no value can be looser than a default and
+# parameter_notices stays empty; a parameter with a library default gets a notice when the organisation's
+# value is looser (a larger "max" limit, a smaller "min" limit). A notice does not change which values pass.
+_op_path := "input.org_defined"
+
+_op_spec := {
+	"session_lock_minutes": {"default": null, "limit": "max"},
+}
+
+_op_block_not_object := type_name(block) if {
+	block := object.get(input, ["org_defined"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["org_defined", name], null)
+
+default _op_applied(_) := null
+
+_op_applied(name) := v if {
+	v := _op_raw(name)
+	is_number(v)
+	v > 0
+}
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+violations contains msg if {
+	t := _op_block_not_object
+	msg := sprintf("CMMC AC input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it", [t])
+}
+
 compliance_report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"domain": "Access Control (AC)",
 	"cmmc_level": object.get(_facts, "cmmc_level", 0),
 	"compliant": compliant,

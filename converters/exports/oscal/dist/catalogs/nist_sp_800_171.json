@@ -1024,7 +1024,7 @@
      },
      {
       "id": "nist_sp_800_171-NIST-SP-800-171-03.01.08",
-      "title": "fact check failed — Limit unsuccessful logon attempts",
+      "title": "fact check failed — Limit unsuccessful logon attempts. The limit is organization-defined (03.01.08.a): this check needs a limit above zero and at most %s consecutive invalid attempts, lockout implemen",
       "props": [
        {
         "name": "label",
@@ -1050,7 +1050,7 @@
        {
         "id": "nist_sp_800_171-NIST-SP-800-171-03.01.08_stmt",
         "name": "statement",
-        "prose": "fact check failed — Limit unsuccessful logon attempts"
+        "prose": "fact check failed — Limit unsuccessful logon attempts. The limit is organization-defined (03.01.08.a): this check needs a limit above zero and at most %s consecutive invalid attempts, lockout implemented, and a lockout of at least %s minutes"
        }
       ],
       "class": "compliance"
@@ -1090,7 +1090,7 @@
      },
      {
       "id": "nist_sp_800_171-NIST-SP-800-171-03.01.10",
-      "title": "fact check failed — Use session lock with pattern-hiding displays to prevent access and viewing of data after a period of inactivity",
+      "title": "fact check failed — Use session lock with pattern-hiding displays to prevent access and viewing of data after a period of inactivity. The period is organization-defined (03.01.10.a): this check needs ",
       "props": [
        {
         "name": "label",
@@ -1116,7 +1116,7 @@
        {
         "id": "nist_sp_800_171-NIST-SP-800-171-03.01.10_stmt",
         "name": "statement",
-        "prose": "fact check failed — Use session lock with pattern-hiding displays to prevent access and viewing of data after a period of inactivity"
+        "prose": "fact check failed — Use session lock with pattern-hiding displays to prevent access and viewing of data after a period of inactivity. The period is organization-defined (03.01.10.a): this check needs an inactivity timeout above zero and at most %s seconds"
        }
       ],
       "class": "compliance"
@@ -1480,6 +1480,75 @@
         "id": "nist_sp_800_171-NIST-SP-800-171-03.01.22_stmt",
         "name": "statement",
         "prose": "fact check failed — Control CUI posted or processed on publicly accessible systems"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "nist_sp_800_171-NIST-SP-800-171-organization-defined-parameters",
+      "title": "input.nist_800_171.org_defined is not an object (got %s); this library's defaults apply",
+      "props": [
+       {
+        "name": "label",
+        "value": "NIST SP 800-171 organization-defined parameters"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "NIST SP 800-171 organization-defined parameters"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nist.sp800_171.access_control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#5ba9801e-f181-5f92-a515-c54169dbfe3d",
+        "rel": "implementation"
+       },
+       {
+        "href": "#3942f052-5d1e-5a15-aa10-d8aea81991a1",
+        "rel": "implementation"
+       },
+       {
+        "href": "#bc7c3267-ab54-5c12-8cae-d17a49cad949",
+        "rel": "implementation"
+       },
+       {
+        "href": "#bf33aa5e-edc3-5dff-b572-845e4815b580",
+        "rel": "implementation"
+       },
+       {
+        "href": "#85798659-b8af-5697-8155-75756db17216",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nist_sp_800_171-NIST-SP-800-171-organization-defined-parameters_stmt",
+        "name": "statement",
+        "prose": "input.nist_800_171.org_defined is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "nist_sp_800_171-NIST-SP-800-171-organization-defined-parameters_obj.1",
+        "name": "assessment-objective",
+        "prose": "input.nist_800_171.org_defined is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "nist_sp_800_171-NIST-SP-800-171-organization-defined-parameters_obj.2",
+        "name": "assessment-objective",
+        "prose": "input.nist_800_171.org_defined is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "nist_sp_800_171-NIST-SP-800-171-organization-defined-parameters_obj.3",
+        "name": "assessment-objective",
+        "prose": "input.nist_800_171.org_defined is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "nist_sp_800_171-NIST-SP-800-171-organization-defined-parameters_obj.4",
+        "name": "assessment-objective",
+        "prose": "input.nist_800_171.org_defined is not an object (got %s); this library's defaults apply"
        }
       ],
       "class": "compliance"
@@ -2269,7 +2338,7 @@
      },
      {
       "id": "nist_sp_800_171-NIST-SP-800-171-03.03.03",
-      "title": "fact check failed — Generate audit records for the selected event types and audit record content on every system; retain audit records for a time period consistent with the records retention policy (t",
+      "title": "fact check failed — Generate audit records for the selected event types and audit record content on every system; retain audit records for a time period consistent with the records retention policy (0",
       "props": [
        {
         "name": "label",
@@ -2295,7 +2364,7 @@
        {
         "id": "nist_sp_800_171-NIST-SP-800-171-03.03.03_stmt",
         "name": "statement",
-        "prose": "fact check failed — Generate audit records for the selected event types and audit record content on every system; retain audit records for a time period consistent with the records retention policy (this check requires at least 90 days)"
+        "prose": "fact check failed — Generate audit records for the selected event types and audit record content on every system; retain audit records for a time period consistent with the records retention policy (03.03.03.b names no number; this check requires at least %s days)"
        }
       ],
       "class": "compliance"
@@ -3793,7 +3862,7 @@
      },
      {
       "id": "nist_sp_800_171-NIST-SP-800-171-03.05.07",
-      "title": "Password complexity must be enforced including minimum length of 12 characters and defined change requirements",
+      "title": "Password composition and complexity rules must be enforced. The rules are organization-defined (03.05.07.f names no length): this check needs a minimum length of at least %s characters, complexity enf",
       "props": [
        {
         "name": "label",
@@ -3819,7 +3888,7 @@
        {
         "id": "nist_sp_800_171-NIST-SP-800-171-03.05.07_stmt",
         "name": "statement",
-        "prose": "Password complexity must be enforced including minimum length of 12 characters and defined change requirements"
+        "prose": "Password composition and complexity rules must be enforced. The rules are organization-defined (03.05.07.f names no length): this check needs a minimum length of at least %s characters, complexity enforced and change requirements defined"
        }
       ],
       "class": "compliance"
@@ -4444,7 +4513,7 @@
      },
      {
       "id": "nist_sp_800_171-NIST-SP-800-171-03.06.03",
-      "title": "Incident response capability must be tested at least annually with results reviewed and lessons incorporated",
+      "title": "Incident response capability must be tested at the organization-defined frequency (03.06.03 names no interval), with results reviewed and lessons incorporated",
       "props": [
        {
         "name": "label",
@@ -4470,7 +4539,7 @@
        {
         "id": "nist_sp_800_171-NIST-SP-800-171-03.06.03_stmt",
         "name": "statement",
-        "prose": "Incident response capability must be tested at least annually with results reviewed and lessons incorporated"
+        "prose": "Incident response capability must be tested at the organization-defined frequency (03.06.03 names no interval), with results reviewed and lessons incorporated"
        }
       ],
       "class": "compliance"
@@ -7978,7 +8047,7 @@
      },
      {
       "id": "nist_sp_800_171-nist.sp800_171.physical_protection-2",
-      "title": "NIST SP 800-171 03.10.07 (Rev 2 3.10.4, withdrawn in Rev 3: Incorporated into 03.10.07.): Audit logs of physical access must be maintained for all entry points, retained at least 90 days, and reviewed",
+      "title": "NIST SP 800-171 03.10.07 (Rev 2 3.10.4, withdrawn in Rev 3: Incorporated into 03.10.07.): Audit logs of physical access must be maintained for all entry points and reviewed periodically. 03.10.07.b na",
       "props": [
        {
         "name": "label",
@@ -8004,7 +8073,7 @@
        {
         "id": "nist_sp_800_171-nist.sp800_171.physical_protection-2_stmt",
         "name": "statement",
-        "prose": "NIST SP 800-171 03.10.07 (Rev 2 3.10.4, withdrawn in Rev 3: Incorporated into 03.10.07.): Audit logs of physical access must be maintained for all entry points, retained at least 90 days, and reviewed periodically"
+        "prose": "NIST SP 800-171 03.10.07 (Rev 2 3.10.4, withdrawn in Rev 3: Incorporated into 03.10.07.): Audit logs of physical access must be maintained for all entry points and reviewed periodically. 03.10.07.b names no retention period: this check needs logs retained at least %s days"
        }
       ],
       "class": "compliance"
@@ -8299,7 +8368,7 @@
     "controls": [
      {
       "id": "nist_sp_800_171-NIST-SP-800-171-03.11.01",
-      "title": "Risk assessments must be performed at least annually covering operations, assets, individuals, and CUI handling",
+      "title": "Risk assessments must be performed and updated at the organization-defined frequency (03.11.01.b names no interval), covering operations, assets, individuals, and CUI handling",
       "props": [
        {
         "name": "label",
@@ -8325,7 +8394,7 @@
        {
         "id": "nist_sp_800_171-NIST-SP-800-171-03.11.01_stmt",
         "name": "statement",
-        "prose": "Risk assessments must be performed at least annually covering operations, assets, individuals, and CUI handling"
+        "prose": "Risk assessments must be performed and updated at the organization-defined frequency (03.11.01.b names no interval), covering operations, assets, individuals, and CUI handling"
        }
       ],
       "class": "compliance"
@@ -8365,7 +8434,7 @@
      },
      {
       "id": "nist_sp_800_171-nist.sp800_171.risk_assessment-1",
-      "title": "NIST SP 800-171 03.11.02 (Rev 2 3.11.3, withdrawn in Rev 3: Incorporated into 03.11.02.): Vulnerabilities must be remediated per risk assessment priority: critical within 15 days, high within 30 days",
+      "title": "NIST SP 800-171 03.11.02 (Rev 2 3.11.3, withdrawn in Rev 3: Incorporated into 03.11.02.): Vulnerabilities must be remediated within the organization-defined response times (03.11.02.b names no number)",
       "props": [
        {
         "name": "label",
@@ -8391,7 +8460,7 @@
        {
         "id": "nist_sp_800_171-nist.sp800_171.risk_assessment-1_stmt",
         "name": "statement",
-        "prose": "NIST SP 800-171 03.11.02 (Rev 2 3.11.3, withdrawn in Rev 3: Incorporated into 03.11.02.): Vulnerabilities must be remediated per risk assessment priority: critical within 15 days, high within 30 days"
+        "prose": "NIST SP 800-171 03.11.02 (Rev 2 3.11.3, withdrawn in Rev 3: Incorporated into 03.11.02.): Vulnerabilities must be remediated within the organization-defined response times (03.11.02.b names no number): this check needs critical within %s days and high within %s days"
        }
       ],
       "class": "compliance"

@@ -68,18 +68,51 @@ import rego.v1
 # PILLAR I: ICT RISK MANAGEMENT
 # =============================================================================
 
+# Yearly ceilings. The entity supplies its own review and test frequencies (`*_frequency_days`); until
+# 2026-12-16 nothing bounded them, so an entity that declared 3650 days passed with a ten-year-old review, and a
+# date in the future gave a negative age and passed as well. Regulation (EU) 2022/2554
+# (http://data.europa.eu/eli/reg/2022/2554/oj) sets the outer limit:
+#   Art. 6(5)   "The ICT risk management framework shall be documented and reviewed at least once a year, or
+#               periodically in the case of microenterprises"
+#   Art. 8(1)   "review as needed, and at least yearly, the adequacy of this classification and of any relevant
+#               documentation"
+#   Art. 11(6)(a) "test the ICT business continuity plans ... at least yearly"
+#   Art. 24(6)  "Financial entities, other than microenterprises, shall ensure, at least yearly, that appropriate
+#               tests are conducted"
+# A declared frequency longer than a year is read as a year (366 days). For Art. 6(5) and Art. 24(6) a
+# microenterprise (input.dora.is_microenterprise == true) keeps its own frequency. The frequency must be a
+# number above 0 and the date must not be later than the evaluation time.
+_dora_yearly_days := 366
+
+_dora_day_ns := 86400000000000
+
+_dora_window_days(freq, true) := min([freq, _dora_yearly_days])
+
+_dora_window_days(freq, false) := freq
+
+_dora_microenterprise if input.dora.is_microenterprise == true
+
+_dora_capped_unless_micro := false if _dora_microenterprise
+
+else := true
+
+_dora_current(date, freq, capped) if {
+	is_number(freq)
+	freq > 0
+	ns := time.parse_rfc3339_ns(date)
+	now_ns := time.now_ns()
+	ns <= now_ns
+	ns >= now_ns - (_dora_window_days(freq, capped) * _dora_day_ns)
+}
+
 ict_risk_framework_documented if {
 	input.dora.ict_risk_management_framework_documented == true
-	reviewed_ns := time.parse_rfc3339_ns(input.dora.ict_risk_framework_reviewed_date)
-	max_age_ns := ((input.dora.ict_risk_framework_review_frequency_days * 24) * 3600) * 1000000000
-	reviewed_ns >= time.now_ns() - max_age_ns
+	_dora_current(input.dora.ict_risk_framework_reviewed_date, input.dora.ict_risk_framework_review_frequency_days, _dora_capped_unless_micro)
 }
 
 ict_asset_register_current if {
 	input.dora.ict_asset_register_maintained == true
-	reviewed_ns := time.parse_rfc3339_ns(input.dora.ict_asset_register_reviewed_date)
-	max_age_ns := ((input.dora.ict_asset_register_review_frequency_days * 24) * 3600) * 1000000000
-	reviewed_ns >= time.now_ns() - max_age_ns
+	_dora_current(input.dora.ict_asset_register_reviewed_date, input.dora.ict_asset_register_review_frequency_days, true)
 }
 
 rto_rpo_defined if {
@@ -89,9 +122,7 @@ rto_rpo_defined if {
 
 business_continuity_current if {
 	input.dora.business_continuity_plan_documented == true
-	tested_ns := time.parse_rfc3339_ns(input.dora.business_continuity_tested_date)
-	max_age_ns := ((input.dora.business_continuity_test_frequency_days * 24) * 3600) * 1000000000
-	tested_ns >= time.now_ns() - max_age_ns
+	_dora_current(input.dora.business_continuity_tested_date, input.dora.business_continuity_test_frequency_days, true)
 }
 
 # =============================================================================
@@ -102,15 +133,37 @@ major_incident_criteria_defined if {
 	input.dora.major_incident_classification_defined == true
 }
 
-# Art. 19.3(a): initial notification within 4 hours of classification
+# Initial notification (DORA Art. 19(4)(a)). The hours are not in Article 19: they are in Commission Delegated
+# Regulation (EU) 2025/301, Art. 5(1)(a) (http://data.europa.eu/eli/reg_del/2025/301/oj): "within four hours
+# from the classification of the ICT-related incident as a major ICT-related incident and no later than 24 hours
+# from the moment the financial entity has become aware of the ICT-related incident". Art. 5(2): where the
+# incident was not classified as major within 24 hours of awareness and is classified later, the four hours from
+# classification apply alone. Until 2026-12-16 only the four hours were read, so a notification four hours after
+# a classification made on day three of a known incident passed, and the finding cited "Art. 19.3(a)".
+#   initial_notification_timeline_hours                    hours from classification to the initial notification
+#   initial_notification_hours_from_awareness              hours from awareness to the initial notification
+#   major_classification_later_than_24h_after_awareness    true when Art. 5(2) applies (stated, never inferred)
 initial_notification_compliant if {
 	# JSON null sorts below every number in OPA, so an unknown timeline would
 	# pass a bare `<=`; the value must be a real number.
 	is_number(input.dora.initial_notification_timeline_hours)
+	input.dora.initial_notification_timeline_hours >= 0
 	input.dora.initial_notification_timeline_hours <= 4
+	initial_notification_within_24h_of_awareness
 }
 
-# Art. 19.3(b): intermediate report within 72 hours
+default initial_notification_within_24h_of_awareness := false
+
+initial_notification_within_24h_of_awareness if {
+	is_number(input.dora.initial_notification_hours_from_awareness)
+	input.dora.initial_notification_hours_from_awareness >= 0
+	input.dora.initial_notification_hours_from_awareness <= 24
+}
+
+initial_notification_within_24h_of_awareness if input.dora.major_classification_later_than_24h_after_awareness == true
+
+# Art. 19(4)(b); Delegated Regulation (EU) 2025/301 Art. 5(1)(b): intermediate report "at the latest within 72
+# hours from the submission of the initial notification"
 intermediate_report_compliant if {
 	is_number(input.dora.intermediate_report_timeline_hours)
 	input.dora.intermediate_report_timeline_hours <= 72
@@ -122,9 +175,7 @@ intermediate_report_compliant if {
 
 digital_resilience_testing_current if {
 	input.dora.digital_resilience_testing_conducted == true
-	tested_ns := time.parse_rfc3339_ns(input.dora.digital_resilience_test_date)
-	max_age_ns := ((input.dora.digital_resilience_test_frequency_days * 24) * 3600) * 1000000000
-	tested_ns >= time.now_ns() - max_age_ns
+	_dora_current(input.dora.digital_resilience_test_date, input.dora.digital_resilience_test_frequency_days, _dora_capped_unless_micro)
 }
 
 # Art. 26: TLPT required for significant entities — check only if applicable
@@ -269,6 +320,21 @@ violations contains v if {
 }
 
 violations contains v if {
+	not initial_notification_within_24h_of_awareness
+	v := {
+		"domain": "dora_sovereignty",
+		"control": "DORA-006",
+		"severity": "critical",
+		"description": concat("", [
+			"Initial major incident notification later than 24 hours from awareness, or the time from awareness is unknown: ",
+			sprintf("%v", [object.get(object.get(input, "dora", {}), "initial_notification_hours_from_awareness", "not recorded")]),
+			"h (Delegated Regulation (EU) 2025/301 Art. 5(1)(a) requires the initial notification no later than 24h from awareness, unless Art. 5(2) applies)",
+		]),
+		"remediation": "Notify within 24 hours of becoming aware of the incident and record the hours from awareness; where the incident was classified as major more than 24 hours after awareness, state major_classification_later_than_24h_after_awareness",
+	}
+}
+
+violations contains v if {
 	not initial_notification_compliant
 	v := {
 		"domain": "dora_sovereignty",
@@ -277,7 +343,7 @@ violations contains v if {
 		"description": concat("", [
 			"Initial major incident notification timeline exceeds 4 hours or is unknown: ",
 			sprintf("%v", [object.get(object.get(input, "dora", {}), "initial_notification_timeline_hours", "not recorded")]),
-			"h (DORA Art. 19.3(a) requires ≤4h)",
+			"h (Delegated Regulation (EU) 2025/301 Art. 5(1)(a), under DORA Art. 19(4)(a), requires ≤4h from classification)",
 		]),
 		"remediation": "Implement automated alerting to competent authority within 4 hours of major incident classification; test via tabletop exercises",
 	}
@@ -292,7 +358,7 @@ violations contains v if {
 		"description": concat("", [
 			"Intermediate incident report timeline exceeds 72 hours or is unknown: ",
 			sprintf("%v", [object.get(object.get(input, "dora", {}), "intermediate_report_timeline_hours", "not recorded")]),
-			"h (DORA Art. 19.3(b) requires ≤72h)",
+			"h (Delegated Regulation (EU) 2025/301 Art. 5(1)(b), under DORA Art. 19(4)(b), requires ≤72h from the initial notification)",
 		]),
 		"remediation": "Establish incident reporting workflow with intermediate report SLA of 72 hours including cause analysis and containment status",
 	}

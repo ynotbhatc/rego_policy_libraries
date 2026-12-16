@@ -50,7 +50,9 @@ default ssh_hardened := false
 
 ssh_hardened if {
 	some line in ssh_config_lines
-	regex.match(`(?i)^(allowusers|allowgroups|denyusers|denygroups) +\S`, line)
+
+	# sshd accepts "Keyword value", "Keyword=value" and "Keyword = value"; the keyword is case-insensitive
+	regex.match(`(?i)^(allowusers|allowgroups|denyusers|denygroups)(?:\s*=\s*|\s+)[^\s=]`, line)
 }
 
 ssh_config_lines := [norm |

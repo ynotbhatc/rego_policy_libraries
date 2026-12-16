@@ -6,14 +6,14 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 27
+#     checks: 31
 #     cited: 9
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package nerc_cip.cip_014
 
 import rego.v1
@@ -26,6 +26,8 @@ default physical_security_plan_third_party_reviewed := false
 default physical_security_plans_developed := false
 
 default physical_threat_assessments_performed := false
+
+default plan_development_timely := false
 
 default plan_implementation_timely := false
 
@@ -233,6 +235,7 @@ no_applicable_stations if {
 station_physical_security_plans if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not station_has_security_plan(station)
@@ -257,6 +260,7 @@ station_has_security_plan(station) if {
 physical_security_plans_developed if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not physical_security_plan_adequate(station)
@@ -280,6 +284,7 @@ physical_security_plan_adequate(station) if {
 physical_threat_assessments_performed if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not threat_assessment_adequate(station)
@@ -295,11 +300,53 @@ threat_assessment_adequate(station) if {
 	plan.threat_assessment.attack_vectors_assessed == true
 }
 
-# R5 - Plan executed according to its timeline (Part 5.3), read here as within
-# 12 months of completing R2
+# R5 - Plan developed within 120 calendar days of completing R2. CIP-014-3 R5: "The physical security plan(s)
+# shall be developed within 120 calendar days following the completion of Requirement R2 and executed according
+# to the timeline specified in the physical security plan(s)."
+# (https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-014-3.pdf). Until 2026-12-16 no rule read the
+# 120 days: the only limit was 12 months to implementation, so a plan developed 121 to 360 days after R2 passed.
+#   station_security_plans[id].development_date   the date the plan was developed (RFC 3339 or epoch ns)
+plan_development_timely if {
+	no_applicable_stations
+} else if {
+	count(_stations) > 0
+	late := [station |
+		some station in input.applicable_transmission_stations
+		not plan_developed_timely(station)
+	]
+	count(late) == 0
+}
+
+plan_developed_timely(station) if {
+	plan := input.station_security_plans[station.station_id]
+
+	# A development date before the R2 verification, or after the evaluation time, is not within the 120 days
+	days := days_between(input.transmission_risk_assessment.third_party_verification.last_verification_date, plan.development_date)
+	is_number(days)
+	days >= 0
+	days <= 120
+}
+
+# R5 - Plan executed according to the timeline specified in the plan (Part 5.3: "A timeline for executing the
+# physical security enhancements and modifications specified in the physical security plan"). The standard sets
+# no number for that timeline: it is the entity's own. The check reads it from
+#   station_security_plans[id].execution_timeline_months   the plan's own timeline, in months from completing R2
+# and, when the plan does not state one, uses 12 months, a default of this library and not of CIP-014-3 (it was
+# described as the standard's reading until 2026-12-16).
+default_execution_timeline_months := 12
+
+execution_timeline_months(plan) := plan.execution_timeline_months if {
+	is_number(plan.execution_timeline_months)
+	plan.execution_timeline_months > 0
+}
+
+# absent: the library default. A value that is present and is not a number above 0 gives no timeline at all.
+execution_timeline_months(plan) := default_execution_timeline_months if not "execution_timeline_months" in object.keys(plan)
+
 plan_implementation_timely if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not plan_implemented_timely(station)
@@ -312,7 +359,7 @@ plan_implemented_timely(station) if {
 	plan.implementation_completed == true
 
 	# An implementation dated after the evaluation time has not been completed.
-	days_between(input.transmission_risk_assessment.third_party_verification.last_verification_date, plan.implementation_date) / 30 <= 12
+	days_between(input.transmission_risk_assessment.third_party_verification.last_verification_date, plan.implementation_date) / 30 <= execution_timeline_months(plan)
 }
 
 # =============================================================================
@@ -326,6 +373,7 @@ plan_implemented_timely(station) if {
 security_plans_reviewed if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not plan_review_current(station)
@@ -357,6 +405,7 @@ plan_updated_after_topology_changes if {
 physical_security_plan_third_party_reviewed if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not plan_third_party_reviewed(station)
@@ -394,6 +443,14 @@ dated_evidence contains {
 	"requirement": "R5",
 	"path": sprintf("station_security_plans[%v].last_review_date", [station.station_id]),
 	"value": object.get(input, ["station_security_plans", station.station_id, "last_review_date"], null),
+} if {
+	some station in input.applicable_transmission_stations
+}
+
+dated_evidence contains {
+	"requirement": "R5",
+	"path": sprintf("station_security_plans[%v].development_date", [station.station_id]),
+	"value": object.get(input, ["station_security_plans", station.station_id, "development_date"], null),
 } if {
 	some station in input.applicable_transmission_stations
 }
@@ -492,6 +549,28 @@ violations contains v if {
 }
 
 violations contains v if {
+	not plan_development_timely
+	v := {
+		"standard": "CIP-014",
+		"requirement": "R5",
+		"severity": "high",
+		"description": "Physical security plan not developed within 120 calendar days following the completion of Requirement R2 for one or more applicable stations",
+		"remediation": "Develop the physical security plan within 120 calendar days of the R2 third-party verification and record its development date",
+	}
+}
+
+violations contains v if {
+	not plan_implementation_timely
+	v := {
+		"standard": "CIP-014",
+		"requirement": "R5",
+		"severity": "high",
+		"description": "Physical security plan not executed according to the timeline specified in the plan for one or more applicable stations (the timeline is the entity's own, Part 5.3; where the plan states none, this library uses 12 months from completing R2, which is not a CIP-014-3 number)",
+		"remediation": "Complete the enhancements and modifications within the plan's own timeline and record the implementation date; state the timeline in execution_timeline_months",
+	}
+}
+
+violations contains v if {
 	not security_plans_reviewed
 	v := {
 		"standard": "CIP-014",
@@ -573,13 +652,83 @@ compliant if {
 	station_physical_security_plans
 	physical_security_plans_developed
 	physical_threat_assessments_performed
+	plan_development_timely
 	plan_implementation_timely
 	security_plans_reviewed
 	plan_updated_after_topology_changes
 	physical_security_plan_third_party_reviewed
 }
 
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_stations) == 0
+	not no_applicable_stations
+	v := {
+		"standard": "CIP-014",
+		"requirement": "R1",
+		"severity": "high",
+		"description": "evidence missing — input.applicable_transmission_stations not collected, not a list or empty; no station could be judged under R4, R5 or R6 (when the risk assessment identified none, set transmission_risk_assessment.no_applicable_stations_documented to true and send an empty list)",
+		"remediation": "Collect the applicable Transmission stations the R1 risk assessment identified, or document that there are none",
+	}
+}
+
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# The execution timeline is stated per plan (station_security_plans[id].execution_timeline_months), so the report
+# lists it once for each applicable station that has a plan: the value applied, this library's default and where
+# the value came from. A timeline longer than the default gets a notice, also listed in parameter_notices. A
+# notice is information: the plan's own timeline still decides R5, as before.
+_op_plan_ids := sort([s.station_id |
+	some s in _stations
+	is_object(object.get(input, ["station_security_plans", s.station_id], null))
+])
+
+_op_raw(id) := object.get(input, ["station_security_plans", id, "execution_timeline_months"], null)
+
+default _op_applied(_) := null
+
+_op_applied(id) := execution_timeline_months(input.station_security_plans[id])
+
+# A value that is present and is not a number above 0 (null included) gives no timeline: "not usable".
+_op_source(id) := "not usable" if {
+	_op_applied(id) == null
+} else := "organization" if {
+	_op_applied(id) == _op_raw(id)
+} else := "library default"
+
+_op_looser(id) if {
+	_op_source(id) == "organization"
+	_op_applied(id) > default_execution_timeline_months
+}
+
+_op_notice(id) := sprintf("station_security_plans[%v].execution_timeline_months is %v, looser than this library's default of %v; the organization set it", [id, _op_applied(id), default_execution_timeline_months])
+
+_op_notice_part(id) := {"looser_than_default": true, "notice": _op_notice(id)} if {
+	_op_looser(id)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": "execution_timeline_months",
+		"path": sprintf("station_security_plans[%v].execution_timeline_months", [id]),
+		"value": _op_applied(id),
+		"library_default": default_execution_timeline_months,
+		"source": _op_source(id),
+		"limit": "max",
+	},
+	_op_notice_part(id),
+) |
+	some id in _op_plan_ids
+]
+
+parameter_notices := [_op_notice(id) |
+	some id in _op_plan_ids
+	_op_looser(id)
+]
+
 report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"standard": "CIP-014-3",
 	"title": "Physical Security of Transmission Stations and Substations",
 	"compliant": compliant,
@@ -595,6 +744,7 @@ report := {
 		"R4_threat_assessments": physical_threat_assessments_performed,
 		"R5_security_plans_in_place": station_physical_security_plans,
 		"R5_security_plans_adequate": physical_security_plans_developed,
+		"R5_development_timely": plan_development_timely,
 		"R5_implementation_timely": plan_implementation_timely,
 		"R5_supporting_plans_reviewed": security_plans_reviewed,
 		"R5_supporting_updated_after_changes": plan_updated_after_topology_changes,
@@ -607,3 +757,43 @@ report := {
 	"violations": violations,
 	"violation_count": count(violations),
 }
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus the control counts the
+# product reads. One control is one entry of report.requirements, the requirement checks this module makes; a
+# control fails when its check is not true. An entry whose key says "advisory" is reported and not scored (it
+# does not feed `compliant`), so it is not a control. violation_count stays the finding count: a per-item rule yields one
+# finding per person, system or link, so findings are not controls. With no facts supplied every control fails
+# (a per-item check over an empty list is true on its own), and a report that is not compliant never states zero
+# failed controls.
+default _facts_supplied := false
+
+_facts_supplied if {
+	is_object(input)
+	count(object.keys(input)) > 0
+}
+
+_scored_requirements := {k: ok | some k, ok in report.requirements; not contains(k, "advisory")}
+
+total_controls := count(_scored_requirements)
+
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+
+default failed_controls := 0
+
+failed_controls := total_controls if not _facts_supplied
+
+failed_controls := _requirements_not_met if {
+	_facts_supplied
+	compliant
+}
+
+failed_controls := max([_requirements_not_met, 1]) if {
+	_facts_supplied
+	not compliant
+}
+
+compliance_report := object.union(report, {
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+})

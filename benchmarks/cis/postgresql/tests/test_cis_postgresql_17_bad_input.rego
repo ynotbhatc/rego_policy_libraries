@@ -11,7 +11,7 @@ import rego.v1
 green := data.cis.postgresql_17_test.green
 
 report(inp) := r if {
-	r := data.cis_postgresql.main.compliance_report with input as inp
+	r := data.cis_postgresql_17.main.compliance_report with input as inp
 }
 
 passed(inp) := p if {

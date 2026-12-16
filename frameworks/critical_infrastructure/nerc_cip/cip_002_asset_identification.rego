@@ -6,14 +6,14 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 22
+#     checks: 23
 #     cited: 8
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package nerc_cip.cip_002
 
 import rego.v1
@@ -124,8 +124,9 @@ all_bes_cyber_systems_identified if {
 
 # R1 - Each BES Cyber System must be categorized per Attachment 1
 all_bes_cyber_systems_categorized if {
+	count(_systems) > 0
 	violations := [system |
-		system := input.bes_cyber_systems[_]
+		some system in _systems
 		not valid_impact_categorization(object.get(system, "impact_categorization", null))
 	]
 	count(violations) == 0
@@ -433,6 +434,19 @@ compliant if {
 	review_triggered_by_changes
 }
 
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_systems) == 0
+	v := {
+		"standard": "CIP-002",
+		"requirement": "R1",
+		"severity": "critical",
+		"description": "evidence missing — input.bes_cyber_systems not collected, not a list or empty; no BES Cyber System could be categorized",
+		"remediation": "Collect the BES Cyber System inventory with an impact categorization for every system",
+	}
+}
+
 report := {
 	"standard": "CIP-002-5.1a",
 	"title": "BES Cyber System Categorization",
@@ -458,3 +472,43 @@ report := {
 	"violations": violations,
 	"violation_count": count(violations),
 }
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus the control counts the
+# product reads. One control is one entry of report.requirements, the requirement checks this module makes; a
+# control fails when its check is not true. An entry whose key says "advisory" is reported and not scored (it
+# does not feed `compliant`), so it is not a control. violation_count stays the finding count: a per-item rule yields one
+# finding per person, system or link, so findings are not controls. With no facts supplied every control fails
+# (a per-item check over an empty list is true on its own), and a report that is not compliant never states zero
+# failed controls.
+default _facts_supplied := false
+
+_facts_supplied if {
+	is_object(input)
+	count(object.keys(input)) > 0
+}
+
+_scored_requirements := {k: ok | some k, ok in report.requirements; not contains(k, "advisory")}
+
+total_controls := count(_scored_requirements)
+
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+
+default failed_controls := 0
+
+failed_controls := total_controls if not _facts_supplied
+
+failed_controls := _requirements_not_met if {
+	_facts_supplied
+	compliant
+}
+
+failed_controls := max([_requirements_not_met, 1]) if {
+	_facts_supplied
+	not compliant
+}
+
+compliance_report := object.union(report, {
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+})

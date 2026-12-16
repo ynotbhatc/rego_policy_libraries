@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS Debian 11 Benchmark - Complete Compliance Assessment"
+# title: "Debian 11 policy set derived from the CIS Ubuntu Linux 20.04 LTS Benchmark (not the CIS Debian Linux 11 Benchmark) - roll-up"
 # custom:
 #   class: security
 #   framework: cis_debian_11
@@ -16,9 +16,16 @@
 #     as_of: v2.4.2
 package cis_debian_11
 
-# CIS Debian 11 Benchmark - Complete Compliance Assessment
+# Debian 11 policy set derived from the CIS Ubuntu Linux 20.04 LTS Benchmark - roll-up
 # Master orchestrator that aggregates all modular validation policies
 # Benchmark Version: DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README)
+#
+# Provenance: these controls are the controls of benchmarks/cis/ubuntu_20_04, applied to Debian 11. No CIS
+# Debian Linux 11 Benchmark text was used to write them, so this is not an implementation of that benchmark.
+# Numbering: the section and recommendation numbers are those of the ubuntu_20_04 tree, an earlier layout of
+# the Ubuntu benchmark; they do not follow the numbering of the Ubuntu v3.0.0 text (see the header of
+# benchmarks/cis/ubuntu_20_04/cis_ubuntu_20_04_complete.rego for the measured difference) and are not Debian
+# benchmark numbers.
 
 import rego.v1
 

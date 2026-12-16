@@ -9,3 +9,8 @@ test_master_node_loads_on_empty_input if {
 	m := data.cis.kubernetes.master with input as {}
 	is_object(m)
 }
+
+test_master_node_fail_closed_on_empty_input if {
+	data.cis.kubernetes.master.kubernetes_master_compliance.overall_compliant == false with input as {}
+	data.cis.kubernetes.master.kubernetes_master_compliant == false with input as {}
+}

@@ -20,6 +20,9 @@ import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 7: Configuration Management.
 # Requirements are AAC's operationalization of the policy area (CJIS maps to NIST 800-53).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
+# and was not verified against one (see cjis_main.rego).
 requirements := {
 	"CM-1": {"area": 7, "title": "A documented, current baseline configuration is maintained for information systems that store, process, or transmit CJI"},
 	"CM-2": {"area": 7, "title": "The principle of least functionality is enforced — only essential ports, protocols, services, and capabilities are enabled"},

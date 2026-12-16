@@ -66,3 +66,53 @@ test_iso_implementation_within_12_months if {
 	}
 	c.plan_implementation_timely with input as with_station(i)
 }
+
+# R5: "developed within 120 calendar days following the completion of Requirement R2" (CIP-014-3). Before
+# 2026-12-16 no rule read the 120 days; a plan developed 121 days after R2 raised nothing.
+r5(dev, impl, extra) := with_station({
+	"transmission_risk_assessment": {"third_party_verification": {"last_verification_date": "2026-01-01T00:00:00Z"}},
+	"station_security_plans": {"s1": object.union({"development_date": dev, "implementation_completed": true, "implementation_date": impl}, extra)},
+})
+
+_late_development(v) := [f | some f in v; contains(f.description, "120 calendar days")]
+
+test_r5_plan_developed_121_days_after_r2_fails if {
+	i := r5("2026-05-02T00:00:00Z", "2026-06-01T00:00:00Z", {})
+	not c.plan_development_timely with input as i
+	count(_late_development(c.violations)) == 1 with input as i
+	c.report.requirements.R5_development_timely == false with input as i
+}
+
+test_r5_plan_developed_120_days_after_r2_passes if {
+	i := r5("2026-05-01T00:00:00Z", "2026-06-01T00:00:00Z", {})
+	c.plan_development_timely with input as i
+	count(_late_development(c.violations)) == 0 with input as i
+}
+
+test_r5_development_date_missing_mistyped_early_or_future_fails if {
+	every bad in [null, "soon", true, "2025-12-01T00:00:00Z", "2999-01-01T00:00:00Z"] {
+		not c.plan_development_timely with input as r5(bad, "2026-06-01T00:00:00Z", {})
+	}
+	gone := json.remove(r5("x", "2026-06-01T00:00:00Z", {}), ["/station_security_plans/s1/development_date"])
+	not c.plan_development_timely with input as gone
+	some f in c.violations with input as gone
+	contains(f.description, "station_security_plans[s1].development_date")
+}
+
+# Part 5.3: the timeline is the plan's own. 12 months is this library's default when the plan states none.
+test_r5_execution_uses_the_plans_own_timeline if {
+	late := r5("2026-02-01T00:00:00Z", "2026-11-01T00:00:00Z", {"execution_timeline_months": 6})
+	not c.plan_implementation_timely with input as late
+	some f in c.violations with input as late
+	contains(f.description, "not executed according to the timeline specified in the plan")
+	contains(f.description, "not a CIP-014-3 number")
+	longer := r5("2026-02-01T00:00:00Z", "2026-11-01T00:00:00Z", {"execution_timeline_months": 18})
+	c.plan_implementation_timely with input as longer
+	c.plan_implementation_timely with input as r5("2026-02-01T00:00:00Z", "2026-11-01T00:00:00Z", {})
+}
+
+test_r5_execution_timeline_bad_value_fails if {
+	every bad in [0, -6, "12", null, true] {
+		not c.plan_implementation_timely with input as r5("2026-02-01T00:00:00Z", "2026-03-01T00:00:00Z", {"execution_timeline_months": bad})
+	}
+}

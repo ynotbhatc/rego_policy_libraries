@@ -1349,7 +1349,7 @@
    }
   },
   "org_defined": {
-   "description": "Read in cmmc_access_control.rego, cmmc_audit_accountability.rego, cmmc_awareness_training.rego, cmmc_identification_authentication.rego and 5 more.",
+   "description": "Read in cmmc_access_control.rego, cmmc_audit_accountability.rego, cmmc_awareness_training.rego, cmmc_identification_authentication.rego and 6 more.",
    "type": "object",
    "properties": {
     "audit_event_review_interval_days": {
@@ -1444,6 +1444,9 @@
       365
      ]
     },
+    "incident_response_plan_review_days": {
+     "description": "Read in cmmc_incident_response.rego."
+    },
     "malware_scan_interval_days": {
      "description": "Read in cmmc_system_information_integrity.rego.",
      "type": "number",
@@ -1510,7 +1513,7 @@
     }
    },
    "additionalProperties": {
-    "description": "Read in cmmc_audit_accountability.rego, cmmc_awareness_training.rego, cmmc_identification_authentication.rego, cmmc_physical_protection.rego and 4 more."
+    "description": "Read in cmmc_access_control.rego, cmmc_audit_accountability.rego, cmmc_awareness_training.rego, cmmc_identification_authentication.rego and 6 more."
    },
    "x-variable-key": "<name>"
   },
@@ -2606,6 +2609,7 @@
   "org_defined.high_vulnerability_remediation_days",
   "org_defined.identifier_inactivity_days",
   "org_defined.identifier_reuse_period_days",
+  "org_defined.incident_response_plan_review_days",
   "org_defined.malware_scan_interval_days",
   "org_defined.network_session_inactivity_minutes",
   "org_defined.password_history_generations",

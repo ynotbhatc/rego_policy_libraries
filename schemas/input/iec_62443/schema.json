@@ -879,6 +879,13 @@
     }
    }
   },
+  "iec_62443_parameters": {
+   "description": "Read in fr1_identification_authentication.rego, fr2_use_control.rego, fr3_system_integrity.rego, fr6_timely_response.rego and 5 more.",
+   "additionalProperties": {
+    "description": "Read in fr1_identification_authentication.rego, fr2_use_control.rego, fr3_system_integrity.rego, fr6_timely_response.rego and 5 more."
+   },
+   "x-variable-key": "<name>"
+  },
   "is_iacs_service_provider": {
    "description": "Read in part2_service_provider.rego.",
    "type": "boolean",
@@ -1809,6 +1816,7 @@
   "ics_systems[].wireless_encrypted",
   "ics_systems[].wireless_monitored",
   "ics_systems[].wireless_use_authorized",
+  "iec_62443_parameters",
   "is_iacs_service_provider",
   "monitoring",
   "monitoring.anomaly_detection_enabled",

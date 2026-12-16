@@ -1566,6 +1566,39 @@
       "class": "compliance"
      },
      {
+      "id": "gdpr-consent_record_retention_months",
+      "title": "Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_cookies_tracking.rego (package gdpr.cookies_tracking); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "consent_record_retention_months"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "consent_record_retention_months"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "gdpr.cookies_tracking"
+       }
+      ],
+      "links": [
+       {
+        "href": "#29910eb6-df35-5a1b-9ddd-26a2291aea56",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "gdpr-consent_record_retention_months_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/privacy/gdpr/gdpr_cookies_tracking.rego (package gdpr.cookies_tracking); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
       "id": "gdpr-gdpr.cookies_tracking-1",
       "title": "mechanism",
       "props": [

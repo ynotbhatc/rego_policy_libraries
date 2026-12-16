@@ -6,34 +6,63 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 15
-#     cited: 6
+#     checks: 13
+#     cited: 5
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.7.0
 package cra.supply_chain_evidence
 
-import data.supply_chain.slsa
+import data.supply_chain.slsa_governance as slsa
 import rego.v1
 
 # CRA — Supply-chain evidence integration.
 #
 # Re-uses findings from the SLSA supply-chain governance module
-# (data.supply_chain.slsa) and re-frames them as CRA Annex I, Annex VII + Art.13
+# (data.supply_chain.slsa_governance) and re-frames them as CRA Annex I, Annex VII + Art.13
 # violations. This avoids redefining SBOM / signing / provenance rules
 # in CRA-native form; instead it consumes the SLSA evidence the
 # organisation is already producing and emits CRA-language findings
-# alongside SLSA's own output.
+# alongside SLSA's own output. Four findings name things the regulation does not (PURL identifiers, license
+# fields, an OIDC signing identity, pinned dependency versions): they are good practice and are reported in
+# `good_practice` (owner decision 2026-12-16).
 #
-# Input shape: the SAME input the supply_chain.slsa module consumes
+# Input shape: the SAME input the supply_chain.slsa_governance module consumes
 # (artifact metadata, provenance attestation, SBOM, dependencies,
 # licenses, signing). This module performs no input reads of its
 # own — only translation of upstream findings.
 
 default compliant := false
+
+# true when the good-practice checks were decided and none raised a finding; it is reported beside `compliant`
+# and never feeds it. The four checks re-frame SLSA findings on the components of an SBOM, on the identity of a
+# verified signature and on the dependency list, so they are decided only when the SLSA package is loaded and
+# those facts were sent. Until 2026-12-16 it was true on an empty document, where nothing had been assessed.
+default good_practice_met := false
+
+good_practice_met if {
+	_slsa_loaded
+	_good_practice_facts_present
+	count(good_practice) == 0
+}
+
+_good_practice_facts_present if {
+	object.get(_document, ["sbom", "present"], null) == true
+	components := object.get(_document, ["sbom", "components"], null)
+	is_array(components)
+	count(components) > 0
+	object.get(_document, ["signing", "artifacts_signed"], null) == true
+	object.get(_document, ["signing", "signature_verified"], null) == true
+	is_array(object.get(_document, ["dependencies", "packages"], null))
+}
+
+# The input document itself may be absent or not an object: every fact then reads as not sent.
+default _document := {}
+
+_document := input if is_object(input)
 
 # Helper — predicate over SLSA's violation set
 slsa_finding(substr) if {
@@ -53,14 +82,14 @@ violation contains msg if {
 	msg := "CRA Annex I Part II (1) (via SLSA): SBOM not in a machine-readable format (SPDX-2.x or CycloneDX-1.x required)"
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	slsa_finding("SBOM components are missing PURL")
-	msg := "CRA Annex I Part II (1) (via SLSA): SBOM components missing PURL (Package URL) identifiers — top-level dependencies not unambiguously documented"
+	msg := "Good practice (not a requirement of the regulation): SBOM components missing PURL (Package URL) identifiers (SLSA finding)"
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	slsa_finding("SBOM components missing license")
-	msg := "CRA Annex I Part II (1) (via SLSA): SBOM components missing license declarations — the component record that third-party due diligence (Art.13(5)) relies on is incomplete"
+	msg := "Good practice (not a requirement of the regulation): SBOM components missing license declarations (SLSA finding)"
 }
 
 violation contains msg if {
@@ -80,9 +109,9 @@ violation contains msg if {
 	msg := "CRA Annex I Part I (2)(f) (via SLSA): Artifact signature verification failed — distributed artifact integrity is broken"
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	slsa_finding("Signing: Signing identity not from an approved OIDC provider")
-	msg := "CRA Annex I Part I (2)(f) (via SLSA): Signing identity not from an approved OIDC provider — tamper detection chain of trust is weakened"
+	msg := "Good practice (not a requirement of the regulation): Signing identity not from an approved OIDC provider (SLSA finding)"
 }
 
 # ── Third-party component due diligence (CRA Art.13(5), 13(6)) ─────────────────
@@ -93,6 +122,23 @@ violation contains msg if {
 	msg := "CRA Art.13(6) (via SLSA): Third-party component has a known CVE — the duty to report it to the component's maintainer and to remediate it applies"
 }
 
+# A CVE without a numeric CVSS score cannot be ruled below the SLSA gate's threshold; the gate reports it as
+# "has no numeric CVSS score ... treat as high until scored". It is the same Art.13(6) check as the finding above
+# (a vulnerability identified in a component), reached through missing evidence. Until 2026-12-16 the bridge
+# matched none of that finding's words, so an unscored CVE never reached the CRA report.
+# The same check again, reached through a dependency list that was not collected at all: the SLSA gate says
+# "Dependencies: evidence missing - input.dependencies.packages not collected", and nothing about the components
+# and their known vulnerabilities was judged.
+violation contains msg if {
+	slsa_finding("Dependencies: evidence missing")
+	msg := "CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the list of third-party components (dependencies.packages) was not collected, so due diligence on components and their known vulnerabilities could not be judged; send an empty list when there is none"
+}
+
+violation contains msg if {
+	slsa_finding("has no numeric CVSS score")
+	msg := "CRA Art.13(6) (via SLSA): Third-party component has a CVE with no numeric CVSS score: it is treated as a known vulnerability until it is scored, and the duty to report it to the component's maintainer and to remediate it applies"
+}
+
 violation contains msg if {
 	slsa_finding("Dependencies:")
 	slsa_finding("has critical CVE")
@@ -100,9 +146,9 @@ violation contains msg if {
 	msg := "CRA Art.13(6) + Annex I Part II (2) (via SLSA): Critical CVE in third-party component with no documented exemption — remediation process obligation triggered"
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	slsa_finding("Dependencies: Floating version constraint")
-	msg := "CRA Art.13(5) (via SLSA): Floating version constraint in dependencies — third-party component due diligence requires reproducible builds"
+	msg := "Good practice (not a requirement of the regulation): Floating version constraint in dependencies: builds are not reproducible (SLSA finding)"
 }
 
 # ── Provenance mapping (CRA Art.31 + Annex VII technical documentation) ──
@@ -128,12 +174,12 @@ violation contains msg if {
 }
 
 # ── Upstream not loaded ─────────────────────────────────────────────────
-# Every finding above is read from data.supply_chain.slsa. When that package is not loaded, `slsa.violations` is
+# Every finding above is read from data.supply_chain.slsa_governance. When that package is not loaded, `slsa.violations` is
 # undefined and none of the rules above can fire; the bridge would report zero findings and the CRA would read
 # "supply chain: compliant". No evidence is not evidence of compliance: say so.
 _slsa_loaded if is_set(slsa.violations)
 
-violation contains "CRA Annex I Part II (1), Art.13(6) (via SLSA): supply-chain evidence not evaluated — data.supply_chain.slsa is not loaded, so no SBOM, signing, provenance or dependency finding could be produced" if {
+violation contains "CRA Annex I Part II (1), Art.13(6) (via SLSA): supply-chain evidence not evaluated — data.supply_chain.slsa_governance is not loaded, so no SBOM, signing, provenance or dependency finding could be produced" if {
 	not _slsa_loaded
 }
 
@@ -145,15 +191,22 @@ compliant if count(violation) == 0
 slsa_violations := slsa.violations
 slsa_compliant := slsa.compliant
 
+# Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
+# is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
+# `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
 compliance_report := {
 	"family": "Supply-chain evidence integration",
 	"name": "CRA × SLSA findings bridge",
-	"controls_evaluated": 14,
+	"controls_evaluated": 10,
 	"violations": violation,
 	"violation_count": count(violation),
+	"good_practice_evaluated": 4,
+	"good_practice": good_practice,
+	"good_practice_count": count(good_practice),
+	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 	"upstream": {
-		"module": "data.supply_chain.slsa",
+		"module": "data.supply_chain.slsa_governance",
 		"slsa_violation_count": count(slsa.violations),
 		"slsa_compliant": slsa.compliant,
 	},

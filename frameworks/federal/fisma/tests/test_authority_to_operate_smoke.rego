@@ -9,3 +9,14 @@ test_authority_to_operate_loads_on_empty_input if {
 	m := data.fisma.ato with input as {}
 	is_object(m)
 }
+
+test_authority_to_operate_fail_closed_on_empty_input if {
+	data.fisma.ato.ato_assessment.ato_ready == false with input as {}
+	data.fisma.ato.ato_ready == false with input as {}
+	data.fisma.ato.continuous_monitoring_ready == false with input as {}
+}
+
+test_authority_to_operate_violations_on_empty_input if {
+	count(data.fisma.ato.ato_deficiencies) > 0 with input as {}
+	count(data.fisma.ato.poam_evidence_findings) > 0 with input as {}
+}

@@ -9,3 +9,11 @@ test_core_loads_on_empty_input if {
 	m := data.stig.apache_2_4_unix.core with input as {}
 	is_object(m)
 }
+
+test_core_fail_closed_on_empty_input if {
+	data.stig.apache_2_4_unix.core.compliant == false with input as {}
+}
+
+test_core_violations_on_empty_input if {
+	count(data.stig.apache_2_4_unix.core.findings) > 0 with input as {}
+}

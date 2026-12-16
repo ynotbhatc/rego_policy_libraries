@@ -414,10 +414,19 @@
     "ict_risk_management_framework_documented": {
      "description": "Read in dora_sovereignty.rego."
     },
+    "initial_notification_hours_from_awareness": {
+     "description": "Read in dora_sovereignty.rego."
+    },
     "initial_notification_timeline_hours": {
      "description": "Read in dora_sovereignty.rego."
     },
     "intermediate_report_timeline_hours": {
+     "description": "Read in dora_sovereignty.rego."
+    },
+    "is_microenterprise": {
+     "description": "Read in dora_sovereignty.rego."
+    },
+    "major_classification_later_than_24h_after_awareness": {
      "description": "Read in dora_sovereignty.rego."
     },
     "major_incident_classification_defined": {
@@ -1028,8 +1037,11 @@
   "dora.ict_risk_framework_review_frequency_days",
   "dora.ict_risk_framework_reviewed_date",
   "dora.ict_risk_management_framework_documented",
+  "dora.initial_notification_hours_from_awareness",
   "dora.initial_notification_timeline_hours",
   "dora.intermediate_report_timeline_hours",
+  "dora.is_microenterprise",
+  "dora.major_classification_later_than_24h_after_awareness",
   "dora.major_incident_classification_defined",
   "dora.rpo_defined",
   "dora.rto_defined",

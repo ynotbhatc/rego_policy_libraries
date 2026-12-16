@@ -9,3 +9,11 @@ test_nist_ir7628_complete_loads_on_empty_input if {
 	m := data.ami.nist_ir7628.complete with input as {}
 	is_object(m)
 }
+
+test_nist_ir7628_complete_fail_closed_on_empty_input if {
+	data.ami.nist_ir7628.complete.compliant == false with input as {}
+}
+
+test_nist_ir7628_complete_violations_on_empty_input if {
+	count(data.ami.nist_ir7628.complete.all_violations) > 0 with input as {}
+}

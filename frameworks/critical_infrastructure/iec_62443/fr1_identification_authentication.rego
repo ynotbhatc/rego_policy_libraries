@@ -6,14 +6,14 @@
 #   source: iec
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 39
-#     cited: 14
+#     checks: 45
+#     cited: 19
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package iec_62443.fr1
 
 import rego.v1
@@ -69,6 +69,34 @@ _input := input if is_object(input)
 # =============================================================================
 
 default compliant := false
+
+# ── Organization-defined limits ──────────────────────────────────────────────
+# The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
+# of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
+# quote them from the standard. Each is read from input.iec_62443_parameters.<name> when that is a number above
+# 0, and otherwise is the default written at the check, which is the number the check always used. A parameter
+# that is present and is not a number above 0 is reported and the default applies.
+_org_value_names := {"lockout_threshold_max", "lockout_threshold_sl2_max", "password_min_length_min", "password_min_length_sl2_min"}
+
+_org_value(name, fallback) := v if {
+	v := input.iec_62443_parameters[name]
+	is_number(v)
+	v > 0
+} else := fallback
+
+_org_note(name, fallback) := sprintf(" Limit: %v (iec_62443_parameters.%s, the organization's value; %v is this library's default and is not a number quoted from IEC 62443).", [_org_value(name, fallback), name, fallback])
+
+_org_positive_number(v) if {
+	is_number(v)
+	v > 0
+}
+
+violations contains msg if {
+	some name, v in input.iec_62443_parameters
+	name in _org_value_names
+	not _org_positive_number(v)
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters.%s is %s, not a number above 0; this library's default applies", [name, json.marshal(v)])
+}
 
 # A missing value fails closed: absent password length/lockout/feedback is a violation.
 min_value_at_least(system, key, n) if {
@@ -206,7 +234,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not input.authentication.identifier_reuse_prevented == true
-	finding := "IEC 62443 SR 1.4 (IAC): IACS does not prevent identifier reuse for a defined period. Deactivated identifiers must not be reassigned for at least 90 days."
+	finding := "IEC 62443 SR 1.4 (IAC): IACS does not prevent identifier reuse for a defined period. Deactivated identifiers must not be reassigned for a period the organization defines."
 	msg := concat("", [finding, _ev_input("authentication.identifier_reuse_prevented")])
 }
 
@@ -271,22 +299,24 @@ violations contains msg if {
 
 violations contains msg if {
 	some system in input.ics_systems
-	not min_value_at_least(system, "password_min_length", 8)
-	msg := sprintf(
-		"IEC 62443 SR 1.7 (IAC): ICS system '%v' has minimum password length of %v characters. Minimum 8 characters required (12+ recommended for SL 2+).",
+	not min_value_at_least(system, "password_min_length", _org_value("password_min_length_min", 8))
+	finding := sprintf(
+		"IEC 62443 SR 1.7 (IAC): ICS system '%v' has minimum password length of %v characters. This is below the minimum length.",
 		[system.name, object.get(system, "password_min_length", "not set")],
 	)
+	msg := concat("", [finding, _org_note("password_min_length_min", 8)])
 }
 
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
 	some system in input.ics_systems
-	not min_value_at_least(system, "password_min_length", 12)
-	msg := sprintf(
-		"IEC 62443 SR 1.7 RE 1 SL%v (IAC): ICS system '%v' has minimum password length of %v. Minimum 12 characters required at Security Level 2+.",
+	not min_value_at_least(system, "password_min_length", _org_value("password_min_length_sl2_min", 12))
+	finding := sprintf(
+		"IEC 62443 SR 1.7 RE 1 SL%v (IAC): ICS system '%v' has minimum password length of %v. This is below the minimum length at Security Level 2+.",
 		[input.target_sl, system.name, object.get(system, "password_min_length", "not set")],
 	)
+	msg := concat("", [finding, _org_note("password_min_length_sl2_min", 12)])
 }
 
 violations contains msg if {
@@ -355,22 +385,24 @@ violations contains msg if {
 
 violations contains msg if {
 	some system in input.ics_systems
-	not lockout_within(system, 10)
-	msg := sprintf(
-		"IEC 62443 SR 1.11 (IAC): ICS system '%v' allows %v failed login attempts before lockout. Threshold must be 10 or fewer.",
+	not lockout_within(system, _org_value("lockout_threshold_max", 10))
+	finding := sprintf(
+		"IEC 62443 SR 1.11 (IAC): ICS system '%v' allows %v failed login attempts before lockout. This is above the lockout threshold limit, or lockout is off.",
 		[system.name, object.get(system, "account_lockout_threshold", "not set")],
 	)
+	msg := concat("", [finding, _org_note("lockout_threshold_max", 10)])
 }
 
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
 	some system in input.ics_systems
-	not lockout_within(system, 5)
-	msg := sprintf(
-		"IEC 62443 SR 1.11 RE 1 SL%v (IAC): ICS system '%v' allows %v failed login attempts. Threshold must be 5 or fewer at Security Level 2+.",
+	not lockout_within(system, _org_value("lockout_threshold_sl2_max", 5))
+	finding := sprintf(
+		"IEC 62443 SR 1.11 RE 1 SL%v (IAC): ICS system '%v' allows %v failed login attempts. This is above the lockout threshold limit at Security Level 2+, or lockout is off.",
 		[input.target_sl, system.name, object.get(system, "account_lockout_threshold", "not set")],
 	)
+	msg := concat("", [finding, _org_note("lockout_threshold_sl2_max", 5)])
 }
 
 violations contains msg if {
@@ -493,7 +525,89 @@ fr1_passing_srs := count([sr |
 	sr == true
 ])
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# A parameter block that is present must be an object: a string or an array used to be ignored without a word.
+# Every parameter this module applies is listed in the report (organization_parameters) with the value applied,
+# this library's default and where the value came from. Each value looser than the default (a larger "max"
+# limit, a smaller "min" limit) gets a notice, also listed in parameter_notices. A notice is information: it
+# does not change which values pass.
+_op_path := "iec_62443_parameters"
+
+_op_spec := {
+	"lockout_threshold_max": {"default": 10, "limit": "max"},
+	"lockout_threshold_sl2_max": {"default": 5, "limit": "max"},
+	"password_min_length_min": {"default": 8, "limit": "min"},
+	"password_min_length_sl2_min": {"default": 12, "limit": "min"},
+}
+
+_op_block_not_object := type_name(block) if {
+	block := object.get(input, ["iec_62443_parameters"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["iec_62443_parameters", name], null)
+
+default _op_applied(_) := null
+
+_op_applied(name) := _org_value(name, _op_spec[name].default)
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+violations contains msg if {
+	t := _op_block_not_object
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters is not an object (got %s); this library's defaults apply", [t])
+}
+
 compliance_report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"foundational_requirement": "FR 1",
 	"title": "Identification and Authentication Control (IAC)",
 	"standard": "IEC 62443-3-3",

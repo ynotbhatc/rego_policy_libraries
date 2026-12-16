@@ -20,6 +20,9 @@ import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 1: Information Exchange Agreements.
 # Requirements are AAC's operationalization of the policy area (CJIS maps to NIST 800-53).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
+# and was not verified against one (see cjis_main.rego).
 requirements := {
 	"IEA-1": {"area": 1, "title": "A signed information exchange agreement governs sharing of CJI between agencies"},
 	"IEA-2": {"area": 1, "title": "A management control agreement is in place where another agency administers CJI systems on the agency's behalf"},

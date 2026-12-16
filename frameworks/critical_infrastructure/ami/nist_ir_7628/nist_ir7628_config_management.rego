@@ -33,7 +33,10 @@ baseline_config_exists if {
 # SG.CM-2: Baseline must be current (reviewed within 1 year)
 baseline_config_current if {
 	last_review_ns := time.parse_rfc3339_ns(input.config_management.baseline.last_review_date)
+
+	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
 	age_days := (time.now_ns() - last_review_ns) / (((24 * 60) * 60) * 1000000000)
+	age_days >= 0
 	age_days <= 365
 }
 
@@ -68,7 +71,10 @@ least_functionality_enforced if {
 component_inventory_current if {
 	count(input.config_management.inventory.components) > 0
 	last_update_ns := time.parse_rfc3339_ns(input.config_management.inventory.last_updated)
+
+	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
 	age_days := (time.now_ns() - last_update_ns) / (((24 * 60) * 60) * 1000000000)
+	age_days >= 0
 	age_days <= 30
 }
 

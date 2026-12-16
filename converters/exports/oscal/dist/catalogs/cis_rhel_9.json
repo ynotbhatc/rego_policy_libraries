@@ -2292,16 +2292,16 @@
     ],
     "controls": [
      {
-      "id": "cis_rhel_9-STIG-RHEL-09-255045",
+      "id": "cis_rhel_9-CIS-5.1-extension",
       "title": "%v has permissions %v — group/world writable allows unauthorized key injection",
       "props": [
        {
         "name": "label",
-        "value": "STIG RHEL-09-255045"
+        "value": "CIS 5.1 (extension)"
        },
        {
         "name": "alt-identifier",
-        "value": "STIG RHEL-09-255045"
+        "value": "CIS 5.1 (extension)"
        },
        {
         "name": "rego-package",
@@ -2317,100 +2317,54 @@
       ],
       "parts": [
        {
-        "id": "cis_rhel_9-STIG-RHEL-09-255045_stmt",
+        "id": "cis_rhel_9-CIS-5.1-extension_stmt",
         "name": "statement",
         "prose": "%v has permissions %v — group/world writable allows unauthorized key injection"
        },
        {
-        "id": "cis_rhel_9-STIG-RHEL-09-255045_obj.1",
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.1",
         "name": "assessment-objective",
         "prose": "%v has unparsable mode %v — cannot verify it is not group/world writable"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_rhel_9-STIG-RHEL-09-255050",
-      "title": "%v owned by '%v', expected '%v' — ownership mismatch allows key substitution",
-      "props": [
-       {
-        "name": "label",
-        "value": "STIG RHEL-09-255050"
        },
        {
-        "name": "alt-identifier",
-        "value": "STIG RHEL-09-255050"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_rhel9.authorized_keys"
-       }
-      ],
-      "links": [
-       {
-        "href": "#30c25e47-c72e-5b0a-b629-ba7612d8c1b7",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_rhel_9-STIG-RHEL-09-255050_stmt",
-        "name": "statement",
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.2",
+        "name": "assessment-objective",
         "prose": "%v owned by '%v', expected '%v' — ownership mismatch allows key substitution"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_rhel_9-CIS-5.2",
-      "title": ".ssh directory %v has mode %v — must be 700 (owner read/write/execute only)",
-      "props": [
-       {
-        "name": "label",
-        "value": "CIS 5.2"
        },
        {
-        "name": "alt-identifier",
-        "value": "CIS 5.2"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_rhel9.authorized_keys"
-       }
-      ],
-      "links": [
-       {
-        "href": "#30c25e47-c72e-5b0a-b629-ba7612d8c1b7",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_rhel_9-CIS-5.2_stmt",
-        "name": "statement",
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.3",
+        "name": "assessment-objective",
         "prose": ".ssh directory %v has mode %v — must be 700 (owner read/write/execute only)"
        },
        {
-        "id": "cis_rhel_9-CIS-5.2_obj.1",
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.4",
+        "name": "assessment-objective",
+        "prose": "Key %v in %v (user: %v) is not in the approved fingerprint list"
+       },
+       {
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.5",
         "name": "assessment-objective",
         "prose": "root authorized_keys at %v has %v key(s) — disable direct root SSH key authentication"
        },
        {
-        "id": "cis_rhel_9-CIS-5.2_obj.2",
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.6",
         "name": "assessment-objective",
         "prose": "evidence missing — authorized_keys is not an object (got %s)"
        },
        {
-        "id": "cis_rhel_9-CIS-5.2_obj.3",
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.7",
         "name": "assessment-objective",
         "prose": "evidence missing — authorized_keys.files not collected"
        },
        {
-        "id": "cis_rhel_9-CIS-5.2_obj.4",
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.8",
         "name": "assessment-objective",
         "prose": "evidence missing — authorized_keys.ssh_dirs not collected"
+       },
+       {
+        "id": "cis_rhel_9-CIS-5.1-extension_obj.9",
+        "name": "assessment-objective",
+        "prose": "evidence missing — authorized_keys.approved_fingerprints is not a list (got %s)"
        }
       ],
       "class": "security"
@@ -2540,44 +2494,6 @@
         "id": "cis_rhel_9-NIST-IA-3_obj.3",
         "name": "assessment-objective",
         "prose": "evidence missing — authorized_keys.recent_key_threshold_minutes is not a number (got %s)"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_rhel_9-STIG-RHEL-09-255060",
-      "title": "Key %v in %v (user: %v) is not in the approved fingerprint list",
-      "props": [
-       {
-        "name": "label",
-        "value": "STIG RHEL-09-255060"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "STIG RHEL-09-255060"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_rhel9.authorized_keys"
-       }
-      ],
-      "links": [
-       {
-        "href": "#30c25e47-c72e-5b0a-b629-ba7612d8c1b7",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_rhel_9-STIG-RHEL-09-255060_stmt",
-        "name": "statement",
-        "prose": "Key %v in %v (user: %v) is not in the approved fingerprint list"
-       },
-       {
-        "id": "cis_rhel_9-STIG-RHEL-09-255060_obj.1",
-        "name": "assessment-objective",
-        "prose": "evidence missing — authorized_keys.approved_fingerprints is not a list (got %s)"
        }
       ],
       "class": "security"
@@ -14400,16 +14316,16 @@
     ],
     "controls": [
      {
-      "id": "cis_rhel_9-STIG-RHEL-09-672010",
+      "id": "cis_rhel_9-STIG-RHEL-09-671010",
       "title": "FIPS 140-2/140-3 mode is not enabled (/proc/sys/crypto/fips_enabled != 1)",
       "props": [
        {
         "name": "label",
-        "value": "STIG RHEL-09-672010"
+        "value": "STIG RHEL-09-671010"
        },
        {
         "name": "alt-identifier",
-        "value": "STIG RHEL-09-672010"
+        "value": "STIG RHEL-09-671010"
        },
        {
         "name": "rego-package",
@@ -14425,27 +14341,17 @@
       ],
       "parts": [
        {
-        "id": "cis_rhel_9-STIG-RHEL-09-672010_stmt",
+        "id": "cis_rhel_9-STIG-RHEL-09-671010_stmt",
         "name": "statement",
         "prose": "FIPS 140-2/140-3 mode is not enabled (/proc/sys/crypto/fips_enabled != 1)"
        },
        {
-        "id": "cis_rhel_9-STIG-RHEL-09-672010_obj.1",
-        "name": "assessment-objective",
-        "prose": "FAIL-CLOSED - facts 'input.storage_encryption' were not supplied; this module cannot be evaluated and is reported non-compliant"
-       },
-       {
-        "id": "cis_rhel_9-STIG-RHEL-09-672010_obj.2",
-        "name": "assessment-objective",
-        "prose": "evidence missing — storage_encryption.%s not collected"
-       },
-       {
-        "id": "cis_rhel_9-STIG-RHEL-09-672010_obj.3",
+        "id": "cis_rhel_9-STIG-RHEL-09-671010_obj.1",
         "name": "assessment-objective",
         "prose": "evidence missing — storage_encryption.fips_enabled not collected"
        },
        {
-        "id": "cis_rhel_9-STIG-RHEL-09-672010_obj.4",
+        "id": "cis_rhel_9-STIG-RHEL-09-671010_obj.2",
         "name": "assessment-objective",
         "prose": "evidence invalid — storage_encryption.fips_enabled must be a boolean or the number 0 or 1 (got %s %v); FIPS mode is not shown to be enabled"
        }
@@ -14453,16 +14359,16 @@
       "class": "security"
      },
      {
-      "id": "cis_rhel_9-STIG-RHEL-09-672020",
-      "title": "Crypto policy '%v' does not meet FIPS requirements — use FIPS or FUTURE",
+      "id": "cis_rhel_9-STIG-RHEL-09-215105",
+      "title": "Crypto policy '%v' does not meet FIPS requirements: the policy must be FIPS (subpolicies such as FIPS:OSPP are accepted; FUTURE is not the FIPS policy)",
       "props": [
        {
         "name": "label",
-        "value": "STIG RHEL-09-672020"
+        "value": "STIG RHEL-09-215105"
        },
        {
         "name": "alt-identifier",
-        "value": "STIG RHEL-09-672020"
+        "value": "STIG RHEL-09-215105"
        },
        {
         "name": "rego-package",
@@ -14478,12 +14384,12 @@
       ],
       "parts": [
        {
-        "id": "cis_rhel_9-STIG-RHEL-09-672020_stmt",
+        "id": "cis_rhel_9-STIG-RHEL-09-215105_stmt",
         "name": "statement",
-        "prose": "Crypto policy '%v' does not meet FIPS requirements — use FIPS or FUTURE"
+        "prose": "Crypto policy '%v' does not meet FIPS requirements: the policy must be FIPS (subpolicies such as FIPS:OSPP are accepted; FUTURE is not the FIPS policy)"
        },
        {
-        "id": "cis_rhel_9-STIG-RHEL-09-672020_obj.1",
+        "id": "cis_rhel_9-STIG-RHEL-09-215105_obj.1",
         "name": "assessment-objective",
         "prose": "evidence missing — storage_encryption.crypto_policy not collected"
        }
@@ -14491,16 +14397,16 @@
       "class": "security"
      },
      {
-      "id": "cis_rhel_9-STIG-RHEL-09-231010",
+      "id": "cis_rhel_9-STIG-RHEL-09-231190",
       "title": "Data partition %v is not LUKS-encrypted",
       "props": [
        {
         "name": "label",
-        "value": "STIG RHEL-09-231010"
+        "value": "STIG RHEL-09-231190"
        },
        {
         "name": "alt-identifier",
-        "value": "STIG RHEL-09-231010"
+        "value": "STIG RHEL-09-231190"
        },
        {
         "name": "rego-package",
@@ -14516,14 +14422,24 @@
       ],
       "parts": [
        {
-        "id": "cis_rhel_9-STIG-RHEL-09-231010_stmt",
+        "id": "cis_rhel_9-STIG-RHEL-09-231190_stmt",
         "name": "statement",
         "prose": "Data partition %v is not LUKS-encrypted"
        },
        {
-        "id": "cis_rhel_9-STIG-RHEL-09-231010_obj.1",
+        "id": "cis_rhel_9-STIG-RHEL-09-231190_obj.1",
+        "name": "assessment-objective",
+        "prose": "fstab mount %v at %v holds data but is not backed by a LUKS device"
+       },
+       {
+        "id": "cis_rhel_9-STIG-RHEL-09-231190_obj.2",
         "name": "assessment-objective",
         "prose": "evidence missing — storage_encryption.%s not collected"
+       },
+       {
+        "id": "cis_rhel_9-STIG-RHEL-09-231190_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — storage_encryption.fstab_entries not collected"
        }
       ],
       "class": "security"
@@ -14566,116 +14482,32 @@
        {
         "id": "cis_rhel_9-NIST-SC-28_obj.2",
         "name": "assessment-objective",
-        "prose": "/etc/crypttab entry '%v' uses 'plain' mode (unencrypted dm device) — use LUKS"
+        "prose": "/etc/crypttab entry '%v' references missing device %v"
        },
        {
         "id": "cis_rhel_9-NIST-SC-28_obj.3",
         "name": "assessment-objective",
-        "prose": "Sensitive mountpoint %v is on an unencrypted partition%s"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_rhel_9-STIG-RHEL-09-231020",
-      "title": "/etc/crypttab entry '%v' references missing device %v",
-      "props": [
-       {
-        "name": "label",
-        "value": "STIG RHEL-09-231020"
+        "prose": "/etc/crypttab entry '%v' uses 'plain' mode (unencrypted dm device) — use LUKS"
        },
        {
-        "name": "alt-identifier",
-        "value": "STIG RHEL-09-231020"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_rhel9.storage_encryption"
-       }
-      ],
-      "links": [
-       {
-        "href": "#684322e4-afa2-500a-8edd-4a8324b6bc64",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_rhel_9-STIG-RHEL-09-231020_stmt",
-        "name": "statement",
-        "prose": "/etc/crypttab entry '%v' references missing device %v"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_rhel_9-STIG-RHEL-09-231030",
-      "title": "fstab mount %v at %v holds data but is not backed by a LUKS device",
-      "props": [
-       {
-        "name": "label",
-        "value": "STIG RHEL-09-231030"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "STIG RHEL-09-231030"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_rhel9.storage_encryption"
-       }
-      ],
-      "links": [
-       {
-        "href": "#684322e4-afa2-500a-8edd-4a8324b6bc64",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_rhel_9-STIG-RHEL-09-231030_stmt",
-        "name": "statement",
-        "prose": "fstab mount %v at %v holds data but is not backed by a LUKS device"
-       },
-       {
-        "id": "cis_rhel_9-STIG-RHEL-09-231030_obj.1",
+        "id": "cis_rhel_9-NIST-SC-28_obj.4",
         "name": "assessment-objective",
-        "prose": "evidence missing — storage_encryption.fstab_entries not collected"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_rhel_9-STIG-RHEL-09-231040",
-      "title": "Swap is not encrypted — sensitive in-memory data may persist at rest%s",
-      "props": [
-       {
-        "name": "label",
-        "value": "STIG RHEL-09-231040"
+        "prose": "Sensitive mountpoint %v is on an unencrypted partition%s"
        },
        {
-        "name": "alt-identifier",
-        "value": "STIG RHEL-09-231040"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_rhel9.storage_encryption"
-       }
-      ],
-      "links": [
-       {
-        "href": "#684322e4-afa2-500a-8edd-4a8324b6bc64",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_rhel_9-STIG-RHEL-09-231040_stmt",
-        "name": "statement",
+        "id": "cis_rhel_9-NIST-SC-28_obj.5",
+        "name": "assessment-objective",
         "prose": "Swap is not encrypted — sensitive in-memory data may persist at rest%s"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-28_obj.6",
+        "name": "assessment-objective",
+        "prose": "FAIL-CLOSED - facts 'input.storage_encryption' were not supplied; this module cannot be evaluated and is reported non-compliant"
+       },
+       {
+        "id": "cis_rhel_9-NIST-SC-28_obj.7",
+        "name": "assessment-objective",
+        "prose": "evidence missing — storage_encryption.%s not collected"
        }
       ],
       "class": "security"
