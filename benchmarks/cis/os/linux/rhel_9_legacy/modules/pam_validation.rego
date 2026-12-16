@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS RHEL 9 Benchmark v2.0.0 - Section 5.2: PAM (Pluggable Authentication Modules)"
+# title: "CIS RHEL 9 Benchmark v2.0.0 (legacy tree, label not verified) - Section 5.2: PAM (Pluggable Authentication Modules)"
 # custom:
 #   class: security
 #   framework: cis_os
@@ -29,6 +29,12 @@ violations contains {
 
 # CIS RHEL 9 Benchmark v2.0.0 - Section 5.2: PAM (Pluggable Authentication Modules)
 # Validates PAM configuration for secure authentication
+#
+# Version label: this legacy module carries the label "CIS RHEL 9 Benchmark v2.0.0". No v2.0.0 workbook was
+# available to check it against, so the label is not verified. The module for the current benchmark is
+# benchmarks/cis/rhel_9 (v3.0.0).
+# Its control numbers are 5.2.x. In v3.0.0 section 5.2 is privilege escalation and PAM is section 5.3, so
+# these numbers do not follow v3.0.0. They were not renumbered.
 
 # Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
 octal(s) := n if {

@@ -25,6 +25,10 @@ import rego.v1
 # Customer Security Controls Framework (CSCF) v2026, document dated 01 July 2025
 # (attestations July to December 2026; v2027 exists and is not modelled here).
 #
+# Two reported v2026 changes are not reflected here and were not verified against the CSCF v2026 text: the scope
+# wording of control 6.1 (the checks here read anti-malware on in-scope Windows systems) and a deepfake example
+# under control 7.2 (the awareness checks here name phishing and social engineering; none names deepfakes).
+#
 # 32 controls: 26 mandatory, 6 advisory (document p.8). Control ids carry an "A" suffix when advisory.
 # Which controls apply, and whether they are mandatory or advisory, depends on the architecture type
 # (A1, A2, A3, A4 or B; document pp.18-24 and the summary table on p.28):

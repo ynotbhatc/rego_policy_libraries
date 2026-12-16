@@ -1,5 +1,5 @@
 # METADATA
-# title: "IRS Publication 1075 (Rev. 11-2021) — Section 10: Data Incident Response"
+# title: "IRS Publication 1075 (Rev. 11-2021) — Data Incident Response (library area 10; sections 1.8 and 4.8 of the publication)"
 # custom:
 #   class: compliance
 #   framework: irs_1075
@@ -18,7 +18,10 @@ package irs_1075.incident_response
 
 import rego.v1
 
-# IRS Publication 1075 (Rev. 11-2021) — Section 10: Data Incident Response.
+# IRS Publication 1075 (Rev. 11-2021) — Data Incident Response (library area 10).
+# Area number: "10" is the library's own area label and follows an earlier layout of the publication
+# (sections 3 to 10). Rev. 11-2021 is laid out as 2.A to 2.F, 3.0 and 4.0 and has this material in
+# sections 1.8 and 4.8. The label and the requirement ids were not renumbered.
 # Covers unauthorized access, inspection, or disclosure of FTI (UNAX).
 # Requirements are AAC's operationalization of the section.
 requirements := {

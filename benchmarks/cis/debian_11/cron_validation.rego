@@ -17,6 +17,9 @@
 package cis_debian_11.cron
 
 # DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README) - Section 5.1: Configure time-based job schedulers
+# Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,
+# an earlier layout of the Ubuntu benchmark. They do not follow the numbering of the Ubuntu v3.0.0 text and
+# are not CIS Debian Linux 11 Benchmark numbers (see cis_debian_11_complete.rego).
 #
 # Input contract (value bounds confirmed against the publisher's benchmark text, 2026-12). No new fields.
 #   cron.cron_allow_mode, cron.at_allow_mode  octal mode, 0640 or more restrictive (was 0600)

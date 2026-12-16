@@ -19,6 +19,10 @@ package cjis.access_control
 import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 5: Access Control. AAC operationalization (CJIS maps to NIST 800-53 AC family).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids ("AC-3" here is session lock; NIST AC-3 is Access
+# Enforcement). The module names no edition of the CJIS Security Policy and was not verified against one
+# (see cjis_main.rego).
 
 requirements := {
 	"AC-1": {"area": 5, "title": "Access to CJI is granted on least-privilege and need-to-know basis"},

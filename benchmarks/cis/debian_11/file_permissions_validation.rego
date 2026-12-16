@@ -17,6 +17,9 @@
 package cis_debian_11.file_permissions
 
 # DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README) - Section 6.1: System File Permissions
+# Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,
+# an earlier layout of the Ubuntu benchmark. They do not follow the numbering of the Ubuntu v3.0.0 text and
+# are not CIS Debian Linux 11 Benchmark numbers (see cis_debian_11_complete.rego).
 
 import rego.v1
 

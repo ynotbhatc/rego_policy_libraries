@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.1: Configure time-based job schedulers"
+# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 5.1: Configure time-based job schedulers"
 # custom:
 #   class: security
 #   framework: cis_ubuntu_20_04
@@ -16,7 +16,9 @@
 #     as_of: v2.4.2
 package cis_ubuntu_20_04.cron
 
-# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.1: Configure time-based job schedulers
+# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 5.1: Configure time-based job schedulers
+# Numbering: the section and recommendation numbers in this file are this module's own, an earlier layout of
+# the benchmark. They do not follow the numbering of v3.0.0 (see cis_ubuntu_20_04_complete.rego).
 #
 # Input contract (value bounds confirmed against the publisher's benchmark text, 2026-12). No new fields.
 #   cron.cron_allow_mode, cron.at_allow_mode  octal mode, 0640 or more restrictive (was 0600)

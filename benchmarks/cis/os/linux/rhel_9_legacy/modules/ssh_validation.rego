@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS RHEL 9 Benchmark v2.0.0 - Section 5.1: SSH Server Configuration"
+# title: "CIS RHEL 9 Benchmark v2.0.0 (legacy tree, label not verified) - Section 5.1: SSH Server Configuration"
 # custom:
 #   class: security
 #   framework: cis_os
@@ -20,6 +20,12 @@ import rego.v1
 
 # CIS RHEL 9 Benchmark v2.0.0 - Section 5.1: SSH Server Configuration
 # Validates SSH daemon configuration for secure remote access
+#
+# Version label: this legacy module carries the label "CIS RHEL 9 Benchmark v2.0.0". No v2.0.0 workbook was
+# available to check it against, so the label is not verified. The module for the current benchmark is
+# benchmarks/cis/rhel_9 (v3.0.0).
+# Its 21 control numbers all exist as recommendation numbers in v3.0.0 (section 5.1, Configure SSH Server),
+# and the MaxStartups check follows v3.0.0 5.1.18. The other checks were not compared with the v3.0.0 text.
 
 # =============================================================================
 # CIS 5.1.1 - owner, group, and mode of /etc/ssh/sshd_config must be tightened

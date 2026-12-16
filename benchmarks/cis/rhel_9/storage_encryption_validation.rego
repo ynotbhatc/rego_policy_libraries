@@ -24,13 +24,12 @@ import rego.v1
 #                unauthorized disclosure or modification of all information that requires at rest protection."
 #              RHEL-09-671010 "RHEL 9 must enable FIPS mode."
 #              RHEL-09-215105 "RHEL 9 must implement a FIPS 140-3-compliant systemwide cryptographic policy."
-#            Labels corrected 2026-12-16 against the XCCDF
-#            (https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip). The ids carried
-#            before named other rules: RHEL-09-231010 (separate file system for home directories), 231020
-#            (separate /var), 231030 (separate audit data path), 231040 (automounter disabled) and 672020
-#            (cryptographic policy must not be overridden); RHEL-09-671010 is not in the STIG. The crypttab
-#            and swap checks have no rule of their own in the STIG (RHEL-09-231190 reads persistent
-#            filesystems) and are labelled NIST SC-28.
+#            Source: the XCCDF of that release
+#            (https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip).
+#            The crypttab and swap checks have no rule of their own in the STIG (RHEL-09-231190 reads
+#            persistent filesystems) and are labelled NIST SC-28. RHEL-09-231010 to 231040 (separate file
+#            systems, automounter) and RHEL-09-672020 (cryptographic policy must not be overridden) are other
+#            rules and are not what this module tests; there is no RHEL-09-672010 in that release.
 #            NIST SP 800-53 SC-28 (Protection of Information at Rest)
 #            NIST SP 800-53 SC-13 (Cryptographic Protection)
 # Use case: Batch compliance assessment + EDA real-time drift detection

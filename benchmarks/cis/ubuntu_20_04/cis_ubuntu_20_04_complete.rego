@@ -18,7 +18,16 @@ package cis_ubuntu_20_04
 
 # CIS Ubuntu 20.04 LTS Benchmark - Complete Compliance Assessment
 # Master orchestrator that aggregates all modular validation policies
-# Benchmark Version: CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0
+# Benchmark named: CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0
+#
+# Numbering: this policy set does not follow the numbering of v3.0.0. Its section and recommendation numbers
+# are an earlier layout of the benchmark (SSH server under 5.2, sudo under 5.3, auditd under 4.1, file
+# permissions under 6.1), where v3.0.0 has the SSH server under 5.1, logging and auditing under 6 and system
+# maintenance under 7. Measured against the v3.0.0 contents on 2026-12-16: of the 163 numbers this directory
+# cites, 44 are recommendation numbers in v3.0.0 and 119 are not; v3.0.0 lists 304 recommendations. An equal
+# number is not evidence of the same recommendation. The ids were not renumbered; value bounds that were
+# checked against the v3.0.0 text say so in the file that holds them. The reports still print "v3.0.0" as the
+# benchmark version.
 
 import rego.v1
 

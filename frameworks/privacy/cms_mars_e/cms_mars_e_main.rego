@@ -2,6 +2,8 @@
 # Acceptable Risk Security and Privacy Controls for Exchanges, Version 2.0, November 10, 2015.
 # An overlay of NIST SP 800-53 Rev 4 for ACA Administering Entities (Exchanges/Marketplaces, state Medicaid and
 # CHIP agencies, Basic Health Program agencies). One attested row per control / enhancement table in Volume III.
+# Superseded: CMS replaced MARS-E with ARC-AMPE 1.0, whose compliance date was 2026-03-04 (STATUS below). The
+# controls here are the SP 800-53 Rev 4 controls of MARS-E 2.0; nothing in this module follows Rev 5 or ARC-AMPE.
 #
 # Source (Volume III, the catalog):
 #   https://www.cms.gov/CCIIO/Resources/Regulations-and-Guidance/Downloads/3-MARS-E-v2-0-Catalog-of-Security-and-Privacy-Controls-11102015.pdf
@@ -77,7 +79,7 @@
 # Query: POST /v1/data/cms_mars_e/main/compliance_report
 
 # METADATA
-# title: "CMS MARS-E 2.0 (2015, superseded by ARC-AMPE) — 352 security and privacy controls, attested"
+# title: "CMS MARS-E 2.0 (2015, NIST SP 800-53 Rev 4; superseded by ARC-AMPE 1.0) — 352 security and privacy controls, attested"
 # custom:
 #   class: compliance
 #   framework: cms_mars_e
