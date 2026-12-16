@@ -38,7 +38,24 @@ _row_or_failure(i, id) := _pass_row(i) if i != id
 
 # The all-pass fixtures: the 800-53 module's all-pass input (every control GovRAMP selects is one that module
 # evaluates) plus the programme facts of the declared level and status.
-_facts(level, status, extra) := object.union(fully_compliant_input, object.union({
+# The 800-53 fixture supplies organisation parameter values that suit that module and are weaker than GovRAMP's in six
+# places; the GovRAMP fixtures hold them (and the observed values they bound) at GovRAMP's values.
+_govramp_fully_compliant_input := json.patch(fully_compliant_input, [
+	{"op": "replace", "path": "/pe_controls/visitor_access_records/review/odp/frequency_days", "value": 31},
+	{"op": "replace", "path": "/ps_controls/termination/odp/disable_within_hours", "value": 4},
+	{"op": "replace", "path": "/ps_controls/termination/max_hours_to_disable", "value": 2},
+	{"op": "replace", "path": "/ps_controls/transfer/odp/initiate_within_days", "value": 1},
+	{"op": "replace", "path": "/ps_controls/transfer/max_days_to_initiate", "value": 1},
+	{"op": "replace", "path": "/ps_controls/transfer/odp/notify_within_hours", "value": 24},
+	{"op": "replace", "path": "/ps_controls/transfer/max_hours_to_notify", "value": 20},
+	{"op": "replace", "path": "/ps_controls/external_personnel/odp/notify_within_hours", "value": 24},
+	{"op": "replace", "path": "/ps_controls/external_personnel/max_hours_to_notify", "value": 20},
+	{"op": "replace", "path": "/ps_controls/sanctions/odp/notify_within_hours", "value": 24},
+	{"op": "replace", "path": "/ps_controls/sanctions/max_hours_to_notify", "value": 20},
+	{"op": "replace", "path": "/sc_controls/boundary_protection/external_telecom/exception_review/odp/frequency_days", "value": 180},
+])
+
+_facts(level, status, extra) := object.union(_govramp_fully_compliant_input, object.union({
 	"impact_level": level,
 	"verification_status": status,
 	"verification": {"status_valid_days_remaining": 200},
