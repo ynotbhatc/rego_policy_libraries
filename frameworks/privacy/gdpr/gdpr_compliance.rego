@@ -114,7 +114,9 @@ _fact_text(name) := sprintf("got %v", [json.marshal(_stated[name])]) if {
 	_stated[name] != null
 } else := "not collected"
 
-evidence_missing := [finding |
+evidence_missing := array.concat(_gate_evidence_missing, _renamed_fact_findings)
+
+_gate_evidence_missing := [finding |
 	some name in sort(object.keys(_conditional))
 	applicability[name] == "evidence_missing"
 	gate := _conditional[name]
@@ -169,17 +171,26 @@ special_category_data if {
 # period may be extended by two further months where necessary, taking into account the complexity and number
 # of the requests." (Regulation (EU) 2016/679, http://publications.europa.eu/resource/celex/32016R0679)
 # The period is one month, not 30 days (threshold review 2026-12-04): the fact is
-# data_subject_rights.access.response_within_one_month. The earlier name response_within_30_days is still read
-# when the new fact is absent; when both are sent the new one decides. Neither one true does not pass.
-_access_response_fact := v if {
-	v := object.get(input, ["gdpr", "data_subject_rights", "access", "response_within_one_month"], null)
-	v != null
-}
+# data_subject_rights.access.response_within_one_month. The earlier name response_within_30_days is no longer
+# read (2026-12-16): a response within 30 days is not the same statement as a response within one month, so the
+# earlier fact never satisfies the check. An input that still sends it without the new fact does not pass and
+# gets a finding under evidence_missing that names the rename.
+_access_response_fact := object.get(input, ["gdpr", "data_subject_rights", "access", "response_within_one_month"], null)
 
-_access_response_fact := v if {
-	object.get(input, ["gdpr", "data_subject_rights", "access", "response_within_one_month"], null) == null
-	v := object.get(input, ["gdpr", "data_subject_rights", "access", "response_within_30_days"], null)
-}
+_access_facts := object.get(input, ["gdpr", "data_subject_rights", "access"], {})
+
+_renamed_fact_findings := [finding |
+	is_object(_access_facts)
+	"response_within_30_days" in object.keys(_access_facts)
+	_access_response_fact == null
+	finding := {
+		"control": "right_of_access",
+		"article": "Art. 12(3)",
+		"status": "evidence_missing",
+		"path": "input.gdpr.data_subject_rights.access.response_within_one_month",
+		"title": "GDPR Art. 12(3) (right_of_access): evidence missing — the fact response_within_30_days was renamed to response_within_one_month and is no longer read (one month under Art. 12(3) is not 30 days); send input.gdpr.data_subject_rights.access.response_within_one_month as true or false",
+	}
+]
 
 right_of_access if {
 	input.gdpr.data_subject_rights.access.process_defined == true

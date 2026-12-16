@@ -38,7 +38,7 @@ full_input := {"gdpr": {
 	"data_subject_rights": {
 		"access": {
 			"process_defined": true,
-			"response_within_30_days": true,
+			"response_within_one_month": true,
 			"identity_verification": true,
 			"free_of_charge": true,
 		},

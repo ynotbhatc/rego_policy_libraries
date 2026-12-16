@@ -1,8 +1,8 @@
 package gdpr.periods_test
 
 # Threshold review of 2026-12-04.
-#   Art. 12(3) gives "one month", not 30 days: the fact is response_within_one_month; the earlier name is read
-#   only when the new fact is absent.
+#   Art. 12(3) gives "one month", not 30 days: the fact is response_within_one_month; the earlier name
+#   response_within_30_days is not read, and sending it alone gets a finding that names the rename.
 #   The 24-month consent record retention is not in the GDPR or the ePrivacy Directive: it is the
 #   organization's value (library default 24).
 
@@ -12,30 +12,60 @@ import data.gdpr.compliance_test.full_input as full
 
 _access(patch) := json.patch(full, patch)
 
-test_fixture_with_the_earlier_fact_still_passes if {
+test_fixture_with_the_one_month_fact_passes if {
 	data.gdpr.compliance.right_of_access with input as full
+	data.gdpr.compliance.evidence_missing == [] with input as full
 }
 
-test_one_month_fact_passes_without_the_earlier_name if {
-	inp := _access([
-		{"op": "remove", "path": "/gdpr/data_subject_rights/access/response_within_30_days"},
-		{"op": "add", "path": "/gdpr/data_subject_rights/access/response_within_one_month", "value": true},
-	])
-	data.gdpr.compliance.right_of_access with input as inp
+_only_old_name(v) := _access([
+	{"op": "remove", "path": "/gdpr/data_subject_rights/access/response_within_one_month"},
+	{"op": "add", "path": "/gdpr/data_subject_rights/access/response_within_30_days", "value": v},
+])
+
+# Clean break (2026-12-16): before, the earlier name passed the control when the new fact was absent.
+test_earlier_name_alone_never_passes if {
+	every v in [true, false, "true", 1, null] {
+		not data.gdpr.compliance.right_of_access with input as _only_old_name(v)
+		not data.gdpr.compliance.compliant with input as _only_old_name(v)
+	}
+}
+
+test_earlier_name_alone_gets_the_rename_finding if {
+	found := [f | some f in data.gdpr.compliance.evidence_missing with input as _only_old_name(true); f.control == "right_of_access"]
+	count(found) == 1
+	found[0].status == "evidence_missing"
+	found[0].article == "Art. 12(3)"
+	found[0].path == "input.gdpr.data_subject_rights.access.response_within_one_month"
+	contains(found[0].title, "response_within_30_days was renamed to response_within_one_month")
+	contains(found[0].title, "one month under Art. 12(3) is not 30 days")
+	r := data.gdpr.compliance.report with input as _only_old_name(true)
+	r.data_subject_rights.right_of_access == false
+	found[0] in r.evidence_missing
+}
+
+test_rename_finding_reaches_the_framework_report if {
+	some f in data.gdpr.main.evidence_missing with input as _only_old_name(true)
+	f.control == "right_of_access"
+	f.module == "core_gdpr"
 }
 
 test_one_month_fact_decides_when_both_are_sent if {
+	both := _access([{"op": "add", "path": "/gdpr/data_subject_rights/access/response_within_30_days", "value": true}])
+	data.gdpr.compliance.right_of_access with input as both
+	data.gdpr.compliance.evidence_missing == [] with input as both
 	every bad in [false, "true", 1] {
-		inp := _access([{"op": "add", "path": "/gdpr/data_subject_rights/access/response_within_one_month", "value": bad}])
+		inp := json.patch(both, [{"op": "replace", "path": "/gdpr/data_subject_rights/access/response_within_one_month", "value": bad}])
 		not data.gdpr.compliance.right_of_access with input as inp
+		data.gdpr.compliance.evidence_missing == [] with input as inp
 	}
 }
 
 test_neither_fact_does_not_pass if {
-	inp := _access([{"op": "remove", "path": "/gdpr/data_subject_rights/access/response_within_30_days"}])
+	inp := _access([{"op": "remove", "path": "/gdpr/data_subject_rights/access/response_within_one_month"}])
 	not data.gdpr.compliance.right_of_access with input as inp
+	data.gdpr.compliance.evidence_missing == [] with input as inp
 	every bad in [false, "true", null] {
-		not data.gdpr.compliance.right_of_access with input as _access([{"op": "replace", "path": "/gdpr/data_subject_rights/access/response_within_30_days", "value": bad}])
+		not data.gdpr.compliance.right_of_access with input as _access([{"op": "replace", "path": "/gdpr/data_subject_rights/access/response_within_one_month", "value": bad}])
 	}
 }
 
