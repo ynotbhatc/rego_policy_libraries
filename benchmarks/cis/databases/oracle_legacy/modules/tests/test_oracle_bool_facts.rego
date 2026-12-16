@@ -70,7 +70,7 @@ good_listener := {
 	"valid_node_checking_enabled": true,
 }
 
-lc_base := {"listeners": [good_listener], "listener_ora": {"admin_restrictions_enabled": true, "file_permissions": "640", "owner": "oracle"}}
+lc_base := {"listeners": [good_listener], "listener_ora": {"admin_restrictions_enabled": true, "contains_extproc": false, "file_permissions": "640", "owner": "oracle"}}
 
 lc_set(ptr, v) := json.patch(lc_base, [{"op": "replace", "path": ptr, "value": v}])
 

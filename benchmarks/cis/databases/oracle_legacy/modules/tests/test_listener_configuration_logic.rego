@@ -17,7 +17,7 @@ good_listener := {
 	"valid_node_checking_enabled": true,
 }
 
-good_ora := {"admin_restrictions_enabled": true, "file_permissions": "640", "owner": "oracle"}
+good_ora := {"admin_restrictions_enabled": true, "contains_extproc": false, "file_permissions": "640", "owner": "oracle"}
 
 inp(l) := {"listeners": [l], "listener_ora": good_ora}
 

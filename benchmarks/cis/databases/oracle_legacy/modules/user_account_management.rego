@@ -64,6 +64,8 @@ _doc := input if is_object(input)
 _collections := [
 	["default_accounts", "3.1"],
 	["all_accounts", "3.1"],
+	# 3.5 (the ANONYMOUS account) is read from all_accounts as well: without it 3.5 was not looked at
+	["all_accounts", "3.5"],
 	["password_profiles", "3.2"],
 	["privileged_accounts", "3.3"],
 	["dba_users", "3.3"],
@@ -500,26 +502,13 @@ _failed_ids contains id if {
 	id := m[0][1]
 }
 
-default _facts_supplied := false
-
-_facts_supplied if {
-	is_object(input)
-	count(object.keys(input)) > 0
-}
-
+# A control is passed only when its own facts were collected and none of its findings fired: every control whose
+# fact is absent has an evidence-missing finding under its own id (above), so the failed controls are the ids the
+# findings carry. Until 2026-12-16 any non-empty input counted every control without a finding as passed, so
+# {"x": 1} reported controls passed that had never been looked at.
 default failed_controls := 0
 
-failed_controls := total_controls if not _facts_supplied
-
-failed_controls := count(_failed_ids) if {
-	_facts_supplied
-	compliant
-}
-
-failed_controls := max([count(_failed_ids), 1]) if {
-	_facts_supplied
-	not compliant
-}
+failed_controls := max([count(_failed_ids & _control_ids), 1]) if not compliant
 
 compliance_report := object.union(report, {
 	"total_controls": total_controls,

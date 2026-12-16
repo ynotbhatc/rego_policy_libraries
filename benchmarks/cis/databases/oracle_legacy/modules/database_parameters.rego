@@ -87,8 +87,40 @@ parameter_violations contains violation if {
 parameter_violations contains violation if {
 	parameters_present
 	some key in required_parameters
+	not key in object.keys(_parameter_control)
 	not key in object.keys(input.parameters)
 	violation := sprintf("CIS 2.2: evidence missing — parameter %s not collected", [key])
+}
+
+# The parameter each recommendation reads. A recommendation whose parameter was not collected has an
+# evidence-missing finding under its own id, so it is a failed control and never a passed one. Until 2026-12-16
+# a missing parameter was filed under "CIS 2.2", REMOTE_LISTENER (2.2.5) and SEC_MAX_FAILED_LOGIN_ATTEMPTS
+# (2.2.10) were not required at all, and with no parameters there was one finding for thirteen recommendations.
+# A parameter that is collected and unset is sent with its value (REMOTE_LISTENER as "" or null).
+_parameter_control := {
+	"AUDIT_SYS_OPERATIONS": "2.2.1",
+	"AUDIT_TRAIL": "2.2.2",
+	"GLOBAL_NAMES": "2.2.3",
+	"OS_ROLES": "2.2.4",
+	"REMOTE_LISTENER": "2.2.5",
+	"REMOTE_LOGIN_PASSWORDFILE": "2.2.6",
+	"REMOTE_OS_AUTHENT": "2.2.7",
+	"REMOTE_OS_ROLES": "2.2.8",
+	"SEC_CASE_SENSITIVE_LOGON": "2.2.9",
+	"SEC_MAX_FAILED_LOGIN_ATTEMPTS": "2.2.10",
+	"SEC_RETURN_SERVER_RELEASE_BANNER": "2.2.11",
+	"SQL92_SECURITY": "2.2.12",
+	"O7_DICTIONARY_ACCESSIBILITY": "2.2.13",
+}
+
+default _parameters := {}
+
+_parameters := input.parameters if is_object(input.parameters)
+
+parameter_violations contains violation if {
+	some key, id in _parameter_control
+	not key in object.keys(_parameters)
+	violation := sprintf("CIS %s: evidence missing — parameter %s not collected", [id, key])
 }
 
 version_present if is_number(input.oracle_version.major)
@@ -365,26 +397,13 @@ _failed_ids contains id if {
 	id := m[0][1]
 }
 
-default _facts_supplied := false
-
-_facts_supplied if {
-	is_object(input)
-	count(object.keys(input)) > 0
-}
-
+# A control is passed only when its own facts were collected and none of its findings fired: every control whose
+# fact is absent has an evidence-missing finding under its own id (above), so the failed controls are the ids the
+# findings carry. Until 2026-12-16 any non-empty input counted every control without a finding as passed, so
+# {"x": 1} reported controls passed that had never been looked at.
 default failed_controls := 0
 
-failed_controls := total_controls if not _facts_supplied
-
-failed_controls := count(_failed_ids) if {
-	_facts_supplied
-	compliant
-}
-
-failed_controls := max([count(_failed_ids), 1]) if {
-	_facts_supplied
-	not compliant
-}
+failed_controls := max([count(_failed_ids & _control_ids), 1]) if not compliant
 
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
