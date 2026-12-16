@@ -217,10 +217,19 @@ test_annual_coverage_below_one_third_violates if {
 	violation_matching(violations, "III.G.2.d: The assessment schedule covers 32 percent")
 }
 
-test_annual_coverage_of_one_third_is_compliant if {
+# Threshold review 2026-12-04, G5: 33 percent is below one-third (33.33...) and passed `< 33`; the finding has
+# always said "at least one-third must be assessed annually".
+test_annual_coverage_of_33_percent_is_below_one_third if {
 	violations := data.tsa_pipeline.sd02_assessment_plan.violations with input as {"assessment_plan": {"schedule": {"annual_coverage_percent": 33, "three_year_coverage_percent": 100}}}
-	not violation_matching(violations, "III.G.2.d: The assessment schedule covers")
-	not violation_matching(violations, "III.G.2.d: The assessment schedule reaches")
+	violation_matching(violations, "III.G.2.d: The assessment schedule covers 33 percent")
+}
+
+test_annual_coverage_of_one_third_is_compliant if {
+	every ok in [33.34, 34, 100 / 3] {
+		violations := data.tsa_pipeline.sd02_assessment_plan.violations with input as {"assessment_plan": {"schedule": {"annual_coverage_percent": ok, "three_year_coverage_percent": 100}}}
+		not violation_matching(violations, "III.G.2.d: The assessment schedule covers")
+		not violation_matching(violations, "III.G.2.d: The assessment schedule reaches")
+	}
 }
 
 test_three_year_coverage_below_100_violates if {
@@ -319,6 +328,7 @@ test_requirements_are_the_112_subparagraphs_and_checks_are_counted_apart if {
 	r := data.tsa_pipeline.main.compliance_report with input as {}
 	r.total_requirements_evaluated == 112
 	r.total_checks == 175
+
 	# round 3: a control is a section (12); the 175 checks are reported apart as total_checks
 	r.total_controls == 12
 	r.failed_controls == 12

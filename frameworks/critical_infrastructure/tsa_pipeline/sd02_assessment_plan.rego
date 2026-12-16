@@ -177,7 +177,10 @@ violations contains msg if {
 
 violations contains msg if {
 	coverage := cap_number(["schedule", "annual_coverage_percent"], 0)
-	coverage < 33
+
+	# one-third is 33.33... percent: the comparison was `< 33` until 2026-12-16, so 33 percent passed, and three
+	# years at 33 percent is 99 percent, short of the 100 percent the same section asks for over three years
+	coverage * 3 < 100
 	msg := sprintf("TSA SD Pipeline-2021-02G III.G.2.d: The assessment schedule covers %v percent of the policies, procedures, measures, and capabilities in the TSA-approved Cybersecurity Implementation Plan each year — at least one-third must be assessed annually", [coverage])
 }
 

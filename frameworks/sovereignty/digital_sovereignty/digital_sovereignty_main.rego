@@ -238,7 +238,7 @@ report := {
 		"IRAP Protected (Australia)",
 		"GDPR Chapter V (Data Transfers)",
 		"GDPR Art. 33 (Breach Notification)",
-		"NIS2 Art. 20 (Incident Reporting)",
+		"NIS2 Art. 23 (Incident Reporting)",
 		"EU AI Act §4.2 (Bias and Fairness)",
 		"CLOUD Act / FISA 702 Response",
 	],
