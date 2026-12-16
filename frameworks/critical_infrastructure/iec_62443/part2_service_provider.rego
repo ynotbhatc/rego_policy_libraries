@@ -66,6 +66,34 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# ── Organization-defined limits ──────────────────────────────────────────────
+# The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
+# of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
+# quote them from the standard. Each is read from input.iec_62443_parameters.<name> when that is a number above
+# 0, and otherwise is the default written at the check, which is the number the check always used. A parameter
+# that is present and is not a number above 0 is reported and the default applies.
+_org_value_names := {"incident_notification_sla_hours_max"}
+
+_org_value(name, fallback) := v if {
+	v := input.iec_62443_parameters[name]
+	is_number(v)
+	v > 0
+} else := fallback
+
+_org_note(name, fallback) := sprintf(" Limit: %v (iec_62443_parameters.%s, the organization's value; %v is this library's default and is not a number quoted from IEC 62443).", [_org_value(name, fallback), name, fallback])
+
+_org_positive_number(v) if {
+	is_number(v)
+	v > 0
+}
+
+violations contains msg if {
+	some name, v in input.iec_62443_parameters
+	name in _org_value_names
+	not _org_positive_number(v)
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters.%s is %s, not a number above 0; this library's default applies", [name, json.marshal(v)])
+}
+
 # Only evaluate if this is an IACS service provider context
 # (Asset owners may include this as a vendor assessment checklist)
 
@@ -206,11 +234,12 @@ violations contains msg if {
 	input.is_iacs_service_provider == true
 	input.service_provider.security_event_notification == true
 	is_number(input.service_provider.incident_notification_sla_hours)
-	input.service_provider.incident_notification_sla_hours > 24
-	msg := sprintf(
-		"IEC 62443-2-4 SP.09: Security event notification SLA is %v hours. Service providers must notify asset owners of critical security events within 24 hours; immediately for active incidents.",
+	input.service_provider.incident_notification_sla_hours > _org_value("incident_notification_sla_hours_max", 24)
+	finding := sprintf(
+		"IEC 62443-2-4 SP.09: Security event notification SLA is %v hours. This is above the notification limit for critical security events; active incidents are notified immediately.",
 		[input.service_provider.incident_notification_sla_hours],
 	)
+	msg := concat("", [finding, _org_note("incident_notification_sla_hours_max", 24)])
 }
 
 violations contains "IEC 62443-2-4 SP.09: evidence missing - input.service_provider.incident_notification_sla_hours is not a number" if {

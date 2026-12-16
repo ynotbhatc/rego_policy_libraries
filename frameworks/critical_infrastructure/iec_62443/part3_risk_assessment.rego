@@ -78,6 +78,34 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# ── Organization-defined limits ──────────────────────────────────────────────
+# The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
+# of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
+# quote them from the standard. Each is read from input.iec_62443_parameters.<name> when that is a number above
+# 0, and otherwise is the default written at the check, which is the number the check always used. A parameter
+# that is present and is not a number above 0 is reported and the default applies.
+_org_value_names := {"risk_assessment_review_months_max"}
+
+_org_value(name, fallback) := v if {
+	v := input.iec_62443_parameters[name]
+	is_number(v)
+	v > 0
+} else := fallback
+
+_org_note(name, fallback) := sprintf(" Limit: %v (iec_62443_parameters.%s, the organization's value; %v is this library's default and is not a number quoted from IEC 62443).", [_org_value(name, fallback), name, fallback])
+
+_org_positive_number(v) if {
+	is_number(v)
+	v > 0
+}
+
+violations contains msg if {
+	some name, v in input.iec_62443_parameters
+	name in _org_value_names
+	not _org_positive_number(v)
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters.%s is %s, not a number above 0; this library's default applies", [name, json.marshal(v)])
+}
+
 # ---------------------------------------------------------------------------
 # Identify the System under Consideration (ZCR 1) and Initial Risk Assessment (ZCR 2)
 # ---------------------------------------------------------------------------
@@ -238,11 +266,12 @@ violations contains msg if {
 violations contains msg if {
 	input.risk_assessment.conducted == true
 	is_number(input.risk_assessment.review_frequency_months)
-	input.risk_assessment.review_frequency_months > 24
-	msg := sprintf(
-		"IEC 62443-3-2: Risk assessment review cycle is %v months. IACS risk assessments must be reviewed at least every 24 months and after significant changes (new systems, topology changes, incident).",
+	input.risk_assessment.review_frequency_months > _org_value("risk_assessment_review_months_max", 24)
+	finding := sprintf(
+		"IEC 62443-3-2: Risk assessment review cycle is %v months. This is longer than the review interval limit; review also after significant changes (new systems, topology changes, incident).",
 		[input.risk_assessment.review_frequency_months],
 	)
+	msg := concat("", [finding, _org_note("risk_assessment_review_months_max", 24)])
 }
 
 violations contains "IEC 62443-3-2: evidence missing - input.risk_assessment.review_frequency_months is not a number" if {

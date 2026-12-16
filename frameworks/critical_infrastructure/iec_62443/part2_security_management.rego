@@ -56,6 +56,34 @@ import rego.v1
 
 default compliant := false
 
+# ── Organization-defined limits ──────────────────────────────────────────────
+# The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
+# of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
+# quote them from the standard. Each is read from input.iec_62443_parameters.<name> when that is a number above
+# 0, and otherwise is the default written at the check, which is the number the check always used. A parameter
+# that is present and is not a number above 0 is reported and the default applies.
+_org_value_names := {"csms_audit_frequency_months_max", "policy_review_cycle_months_max", "risk_assessment_review_months_max", "training_frequency_months_max"}
+
+_org_value(name, fallback) := v if {
+	v := input.iec_62443_parameters[name]
+	is_number(v)
+	v > 0
+} else := fallback
+
+_org_note(name, fallback) := sprintf(" Limit: %v (iec_62443_parameters.%s, the organization's value; %v is this library's default and is not a number quoted from IEC 62443).", [_org_value(name, fallback), name, fallback])
+
+_org_positive_number(v) if {
+	is_number(v)
+	v > 0
+}
+
+violations contains msg if {
+	some name, v in input.iec_62443_parameters
+	name in _org_value_names
+	not _org_positive_number(v)
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters.%s is %s, not a number above 0; this library's default applies", [name, json.marshal(v)])
+}
+
 # ---------------------------------------------------------------------------
 # Security Policy and Organization
 # ---------------------------------------------------------------------------
@@ -75,11 +103,12 @@ violations contains msg if {
 violations contains msg if {
 	input.security_management.policy_approved == true
 	is_number(input.security_management.policy_review_cycle_months)
-	input.security_management.policy_review_cycle_months > 12
-	msg := sprintf(
-		"IEC 62443-2-1 (CSMS): IACS security policy is reviewed every %v months. Policy must be reviewed at least annually and after any significant incident or organizational change.",
+	input.security_management.policy_review_cycle_months > _org_value("policy_review_cycle_months_max", 12)
+	finding := sprintf(
+		"IEC 62443-2-1 (CSMS): IACS security policy is reviewed every %v months. This is longer than the review interval limit; review also after any significant incident or organizational change.",
 		[input.security_management.policy_review_cycle_months],
 	)
+	msg := concat("", [finding, _org_note("policy_review_cycle_months_max", 12)])
 }
 
 violations contains "IEC 62443-2-1 (CSMS): evidence missing - input.security_management.policy_review_cycle_months is not a number" if {
@@ -112,11 +141,12 @@ violations contains msg if {
 violations contains msg if {
 	input.risk_assessment.conducted == true
 	is_number(input.risk_assessment.review_frequency_months)
-	input.risk_assessment.review_frequency_months > 24
-	msg := sprintf(
-		"IEC 62443-2-1 (CSMS): IACS risk assessment is reviewed every %v months. Risk assessments must be reviewed at least every 24 months or after significant system changes.",
+	input.risk_assessment.review_frequency_months > _org_value("risk_assessment_review_months_max", 24)
+	finding := sprintf(
+		"IEC 62443-2-1 (CSMS): IACS risk assessment is reviewed every %v months. This is longer than the review interval limit; review also after significant system changes.",
 		[input.risk_assessment.review_frequency_months],
 	)
+	msg := concat("", [finding, _org_note("risk_assessment_review_months_max", 24)])
 }
 
 violations contains "IEC 62443-2-1 (CSMS): evidence missing - input.risk_assessment.review_frequency_months is not a number" if {
@@ -155,11 +185,12 @@ violations contains msg if {
 violations contains msg if {
 	input.security_management.security_awareness_training == true
 	is_number(input.security_management.training_frequency_months)
-	input.security_management.training_frequency_months > 12
-	msg := sprintf(
-		"IEC 62443-2-1 (CSMS): IACS security training is conducted every %v months. Training must be conducted at least annually.",
+	input.security_management.training_frequency_months > _org_value("training_frequency_months_max", 12)
+	finding := sprintf(
+		"IEC 62443-2-1 (CSMS): IACS security training is conducted every %v months. This is longer than the training interval limit.",
 		[input.security_management.training_frequency_months],
 	)
+	msg := concat("", [finding, _org_note("training_frequency_months_max", 12)])
 }
 
 violations contains "IEC 62443-2-1 (CSMS): evidence missing - input.security_management.training_frequency_months is not a number" if {
@@ -212,11 +243,12 @@ violations contains msg if {
 violations contains msg if {
 	input.security_management.csms_audit_conducted == true
 	is_number(input.security_management.csms_audit_frequency_months)
-	input.security_management.csms_audit_frequency_months > 24
-	msg := sprintf(
-		"IEC 62443-2-1 (CSMS): CSMS audits are conducted every %v months. Audits must be conducted at least every 24 months.",
+	input.security_management.csms_audit_frequency_months > _org_value("csms_audit_frequency_months_max", 24)
+	finding := sprintf(
+		"IEC 62443-2-1 (CSMS): CSMS audits are conducted every %v months. This is longer than the audit interval limit.",
 		[input.security_management.csms_audit_frequency_months],
 	)
+	msg := concat("", [finding, _org_note("csms_audit_frequency_months_max", 24)])
 }
 
 violations contains "IEC 62443-2-1 (CSMS): evidence missing - input.security_management.csms_audit_frequency_months is not a number" if {
