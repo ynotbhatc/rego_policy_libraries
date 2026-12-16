@@ -147,3 +147,67 @@ test_first_occurrence_compliant_passes if {
 	data.cis.access_control.ssh_maxauthtries_limited with input as i
 	data.cis.access_control.ssh_root_login_disabled with input as i
 }
+
+# Review of 2026-12-16 (defect 13): sshd reads keywords without regard to case and accepts "Keyword=value".
+# A first line written "permitrootlogin yes" or "PermitRootLogin=yes" was not seen, so the later compliant
+# line decided and the checks passed.
+ssh_review_input := {"ssh_config": "permitrootlogin yes\nPermitRootLogin no\nmaxauthtries 100\nMaxAuthTries 4\nLOGINGRACETIME 0\nLoginGraceTime 60\nmaxstartups 100:100:100\nMaxStartups 10:30:60"}
+
+test_first_occurrence_in_any_case_decides if {
+	not data.cis.access_control.ssh_root_login_disabled with input as ssh_review_input
+	not data.cis.access_control.ssh_maxauthtries_limited with input as ssh_review_input
+	not data.cis.access_control.ssh_login_grace_time_limited with input as ssh_review_input
+	not data.cis.access_control.ssh_max_startups_configured with input as ssh_review_input
+}
+
+test_first_occurrence_with_equals_decides if {
+	not data.cis.access_control.ssh_root_login_disabled with input as {"ssh_config": "PermitRootLogin=yes\nPermitRootLogin no"}
+	not data.cis.access_control.ssh_root_login_disabled with input as ssh_with(["PermitRootLogin = yes"])
+	not data.cis.access_control.ssh_root_login_disabled with input as ssh_with(["PERMITROOTLOGIN\t=\tyes"])
+	not data.cis.access_control.ssh_maxauthtries_limited with input as ssh_with(["MaxAuthTries=10"])
+	not data.cis.access_control.ssh_max_startups_configured with input as ssh_with(["MAXSTARTUPS=100:100:100"])
+	not data.cis.access_control.ssh_max_sessions_limited with input as ssh_with(["maxsessions = 99"])
+	not data.cis.access_control.ssh_idle_timeout_configured with input as ssh_with(["clientalivecountmax=0"])
+	not data.cis.access_control.ssh_x11_forwarding_disabled with input as ssh_with(["x11forwarding yes"])
+	not data.cis.access_control.ssh_banner_configured with input as ssh_with(["banner=NONE"])
+}
+
+# the compliant settings pass in lower case, in upper case and with "="
+ssh_good_other_forms := [
+	"allowusers admin",
+	"LOGLEVEL=INFO",
+	"x11forwarding = no",
+	"maxauthtries=4",
+	"IGNORERHOSTS yes",
+	"hostbasedauthentication\tno",
+	"permitrootlogin=no",
+	"PERMITEMPTYPASSWORDS no",
+	"permituserenvironment no",
+	"clientaliveinterval = 300",
+	"CLIENTALIVECOUNTMAX=3",
+	"logingracetime 60",
+	"banner=/etc/issue.net",
+	"usepam yes",
+	"ALLOWTCPFORWARDING no",
+	"maxstartups=10:30:60",
+	"MAXSESSIONS 10",
+]
+
+test_compliant_settings_pass_in_any_case_and_with_equals if {
+	i := object.union(good, {"ssh_config": ssh_good_other_forms})
+	data.cis.access_control.access_control_compliant with input as i
+	j := object.union(good, {"ssh_config": concat("\n", ssh_good_other_forms)})
+	data.cis.access_control.access_control_compliant with input as j
+}
+
+# a value keeps its case: only the keyword is case-insensitive in this check
+test_value_is_not_lower_cased if {
+	not data.cis.access_control.ssh_root_login_disabled with input as ssh_set("PermitRootLogin", "NO")
+	data.cis.access_control.ssh_root_login_disabled with input as ssh_set("PermitRootLogin", "no")
+}
+
+# the first Banner line decides: a later banner file does not undo "Banner none"
+test_first_banner_line_decides if {
+	not data.cis.access_control.ssh_banner_configured with input as ssh_with(["Banner none"])
+	data.cis.access_control.ssh_banner_configured with input as good
+}

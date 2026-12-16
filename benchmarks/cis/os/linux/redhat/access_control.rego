@@ -33,13 +33,16 @@ octal(s) := n if {
 # true when mode grants nothing beyond max (both octal strings)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
 
-# SSH configuration as normalized lines (whitespace collapsed, comments dropped).
+# SSH configuration as normalized lines: comments dropped, the keyword lower-cased, one space between the
+# keyword and its value, whitespace in the value collapsed. sshd reads keywords without regard to case and
+# accepts "Keyword value", "Keyword=value" and "Keyword = value" (sshd_config(5)), so "permitrootlogin yes",
+# "PermitRootLogin=yes" and "PermitRootLogin yes" are the same setting here. The value keeps its case.
 # The fact may be an array of lines or the raw file text.
 ssh_config_lines := lines if {
 	is_array(input.ssh_config)
 	lines := [norm |
 		some raw in input.ssh_config
-		norm := regex.replace(trim_space(raw), `\s+`, " ")
+		norm := ssh_normal_line(raw)
 		not startswith(norm, "#")
 		norm != ""
 	]
@@ -47,22 +50,39 @@ ssh_config_lines := lines if {
 	is_string(input.ssh_config)
 	lines := [norm |
 		some raw in split(input.ssh_config, "\n")
-		norm := regex.replace(trim_space(raw), `\s+`, " ")
+		norm := ssh_normal_line(raw)
 		not startswith(norm, "#")
 		norm != ""
 	]
 }
 
+# keyword and value of one line; a line with a keyword only is the lower-cased keyword
+ssh_normal_line(raw) := norm if {
+	m := regex.find_all_string_submatch_n(`^([^\s=#]+)(?:\s*=\s*|\s+)(\S.*)$`, trim_space(raw), 1)
+	count(m) > 0
+	norm := concat(" ", [lower(m[0][1]), regex.replace(m[0][2], `\s+`, " ")])
+} else := lower(trim_right(trim_space(raw), "= \t"))
+
 # sshd keeps the first value it reads for a keyword, which CIS RHEL 8 v4.0.0 notes under 5.1.9, 5.1.15 and
 # 5.1.20 (the first occurrence of an option wins). A later line with the required value does not undo
-# an earlier one, so every keyword below is judged on its first line. (Keywords are matched as written and
-# Match blocks are not interpreted: the effective `sshd -T` output is what the per-release modules read.)
+# an earlier one, so every keyword below is judged on its first line, whatever case it is written in.
+# (Match blocks are not interpreted: the effective `sshd -T` output is what the per-release modules read.)
 ssh_first_line(keyword) := ssh_config_lines[idx[0]] if {
-	idx := [i | some i, l in ssh_config_lines; startswith(l, concat("", [keyword, " "]))]
+	key := lower(keyword)
+	idx := [i | some i, l in ssh_config_lines; ssh_line_keyword(l) == key]
 	count(idx) > 0
 }
 
-ssh_setting_is(line) if ssh_first_line(split(line, " ")[0]) == line
+ssh_line_keyword(line) := split(line, " ")[0]
+
+# the value of the first line of a keyword ("" when the line has the keyword only)
+ssh_first_value(keyword) := trim_prefix(ssh_first_line(keyword), concat("", [lower(keyword), " "]))
+
+# "Keyword value": the first line of the keyword carries exactly this value
+ssh_setting_is(line) if {
+	parts := split(line, " ")
+	ssh_first_line(parts[0]) == concat(" ", [lower(parts[0]), concat(" ", array.slice(parts, 1, count(parts)))])
+}
 
 # CIS 5.1.1 - cron daemon must be turned on
 default cron_enabled := false
@@ -130,19 +150,19 @@ default ssh_access_limited := false
 
 ssh_access_limited if {
 	# Check if AllowUsers, AllowGroups, DenyUsers, or DenyGroups are configured
-	count([x | x := ssh_config_lines[_]; startswith(x, "AllowUsers")]) > 0
+	count([x | x := ssh_config_lines[_]; startswith(x, "allowusers ")]) > 0
 }
 
 ssh_access_limited if {
-	count([x | x := ssh_config_lines[_]; startswith(x, "AllowGroups")]) > 0
+	count([x | x := ssh_config_lines[_]; startswith(x, "allowgroups ")]) > 0
 }
 
 ssh_access_limited if {
-	count([x | x := ssh_config_lines[_]; startswith(x, "DenyUsers")]) > 0
+	count([x | x := ssh_config_lines[_]; startswith(x, "denyusers ")]) > 0
 }
 
 ssh_access_limited if {
-	count([x | x := ssh_config_lines[_]; startswith(x, "DenyGroups")]) > 0
+	count([x | x := ssh_config_lines[_]; startswith(x, "denygroups ")]) > 0
 }
 
 # CIS 5.2.3 - owner, group, and mode of SSH private host key files must be tightened
@@ -191,7 +211,7 @@ ssh_x11_forwarding_disabled if {
 default ssh_maxauthtries_limited := false
 
 ssh_maxauthtries_limited if {
-	auth_tries := to_number(split(ssh_first_line("MaxAuthTries"), " ")[1])
+	auth_tries := to_number(ssh_first_value("MaxAuthTries"))
 	auth_tries <= 4
 }
 
@@ -234,8 +254,8 @@ ssh_user_environment_disabled if {
 default ssh_idle_timeout_configured := false
 
 ssh_idle_timeout_configured if {
-	interval := to_number(split(ssh_first_line("ClientAliveInterval"), " ")[1])
-	count_max := to_number(split(ssh_first_line("ClientAliveCountMax"), " ")[1])
+	interval := to_number(ssh_first_value("ClientAliveInterval"))
+	count_max := to_number(ssh_first_value("ClientAliveCountMax"))
 	interval > 0
 	interval <= 300
 
@@ -249,7 +269,7 @@ ssh_idle_timeout_configured if {
 default ssh_login_grace_time_limited := false
 
 ssh_login_grace_time_limited if {
-	grace_time := to_number(split(ssh_first_line("LoginGraceTime"), " ")[1])
+	grace_time := to_number(ssh_first_value("LoginGraceTime"))
 
 	# 1 to 60 seconds (CIS RHEL 8 v4.0.0 5.1.15); 0 is no limit in sshd
 	grace_time > 0
@@ -260,10 +280,10 @@ ssh_login_grace_time_limited if {
 default ssh_banner_configured := false
 
 ssh_banner_configured if {
-	some i
-	line := ssh_config_lines[i]
-	startswith(line, "Banner ")
-	split(line, " ")[1] != "none"
+	# the first Banner line decides, as for every other keyword; "none" in any case is no banner
+	value := ssh_first_value("Banner")
+	value != ""
+	lower(value) != "none"
 }
 
 # CIS 5.2.16 - SSH PAM must be turned on
@@ -287,7 +307,7 @@ ssh_max_startups_configured if {
 	line := ssh_first_line("MaxStartups")
 
 	# CIS: 10:30:60 or more restrictive (start:rate:full), or a bare start count of 10 or less
-	m := regex.find_all_string_submatch_n(`^MaxStartups (\d+):(\d+):(\d+)$`, line, 1)
+	m := regex.find_all_string_submatch_n(`^maxstartups (\d+):(\d+):(\d+)$`, line, 1)
 	to_number(m[0][1]) <= 10
 	to_number(m[0][2]) <= 30
 	to_number(m[0][3]) <= 60
@@ -295,7 +315,7 @@ ssh_max_startups_configured if {
 
 ssh_max_startups_configured if {
 	line := ssh_first_line("MaxStartups")
-	m := regex.find_all_string_submatch_n(`^MaxStartups (\d+)$`, line, 1)
+	m := regex.find_all_string_submatch_n(`^maxstartups (\d+)$`, line, 1)
 	to_number(m[0][1]) <= 10
 }
 
@@ -303,7 +323,7 @@ ssh_max_startups_configured if {
 default ssh_max_sessions_limited := false
 
 ssh_max_sessions_limited if {
-	sessions := to_number(split(ssh_first_line("MaxSessions"), " ")[1])
+	sessions := to_number(ssh_first_value("MaxSessions"))
 	sessions <= 10
 }
 

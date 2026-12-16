@@ -87,10 +87,12 @@ global_end := min(array.concat(match_positions, [count(cfg_lines)]))
 global_lines := array.slice(cfg_lines, 0, global_end)
 
 # value of a directive (lower-cased, quotes stripped); undefined when not set
+# ("Keyword value", "Keyword=value" and "Keyword = value" are the same setting: the "=" form is tried first, so
+# the "=" is never read as part of the value)
 directive(key) := v if {
 	vals := [m[1] |
 		some l in global_lines
-		m := regex.find_all_string_submatch_n(sprintf(`(?i)^%s(?:\s+|\s*=\s*)(\S.*)$`, [key]), l, 1)[0]
+		m := regex.find_all_string_submatch_n(sprintf(`(?i)^%s(?:\s*=\s*|\s+)(\S.*)$`, [key]), l, 1)[0]
 	]
 	count(vals) > 0
 	v := lower(trim(trim_space(vals[0]), "\""))

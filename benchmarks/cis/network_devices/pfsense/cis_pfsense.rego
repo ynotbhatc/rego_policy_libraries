@@ -202,19 +202,20 @@ syslog_collected if syslog_section
 
 # ── Section 1: General Setting Policy ─────────────────────────────────────────────────
 
-# 1.1: the first non-comment Banner directive in sshd_config names a file (not "none").
+# 1.1: the first non-comment Banner directive in sshd_config names a file (not "none"). sshd also accepts
+# "Banner=value" and "Banner = value", so those forms count as Banner directives.
 banner_lines := [t |
 	some l in split(input.sshd_config, "\n")
 	t := trim_space(l)
 	not startswith(t, "#")
-	regex.match(`(?i)^Banner\s+\S+`, t)
+	regex.match(`(?i)^Banner(?:\s*=\s*|\s+)[^\s=]+`, t)
 ]
 
 default ok_1_1 := false
 
 ok_1_1 if {
 	count(banner_lines) > 0
-	m := regex.find_all_string_submatch_n(`(?i)^Banner\s+(\S+)`, banner_lines[0], 1)
+	m := regex.find_all_string_submatch_n(`(?i)^Banner(?:\s*=\s*|\s+)([^\s=]+)`, banner_lines[0], 1)
 	lower(m[0][1]) != "none"
 }
 

@@ -119,3 +119,32 @@ test_logingracetime_sixty_not_flagged_as_zero if {
 		not contains(x, "LoginGraceTime is 0")
 	}
 }
+
+# Review of 2026-12-16 (defect 13): "Keyword = value" was read with "= value" as the value, so
+# "PermitEmptyPasswords = yes" was not seen as "yes" and passed 5.2.9.
+test_equals_with_spaces_is_read_as_the_separator if {
+	v := data.cis_debian_11.ssh.violations with input as with_conf(concat("\n", ["PermitEmptyPasswords = yes", conf]))
+	"CIS 5.2.9: SSH PermitEmptyPasswords is enabled" in v
+	w := data.cis_debian_11.ssh.violations with input as with_conf(concat("\n", ["PERMITEMPTYPASSWORDS\t=\tyes", conf]))
+	"CIS 5.2.9: SSH PermitEmptyPasswords is enabled" in w
+	x := data.cis_debian_11.ssh.violations with input as with_conf(concat("\n", ["permitemptypasswords=yes", conf]))
+	"CIS 5.2.9: SSH PermitEmptyPasswords is enabled" in x
+}
+
+test_compliant_settings_with_equals_pass if {
+	c := concat("\n", [
+		"allowusers = admin",
+		"LOGLEVEL=VERBOSE",
+		"PermitRootLogin = no",
+		"banner=/etc/issue.net",
+		"MaxAuthTries\t=\t4",
+		"maxstartups = 10:30:60",
+		"MaxSessions=10",
+		"LoginGraceTime = 1m",
+		"ClientAliveInterval=300",
+		"clientalivecountmax = 3",
+		"Ciphers = aes256-gcm@openssh.com,chacha20-poly1305@openssh.com",
+		"",
+	])
+	data.cis_debian_11.ssh.compliant with input as with_conf(c)
+}
