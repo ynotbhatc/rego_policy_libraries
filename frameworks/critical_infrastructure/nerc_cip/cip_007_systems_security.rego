@@ -6,14 +6,14 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 34
+#     checks: 35
 #     cited: 18
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package nerc_cip.cip_007
 
 import rego.v1
@@ -502,8 +502,10 @@ violations contains v if {
 	not password_change_interval_met
 	v := {
 		"standard": "CIP-007",
-		# filed under R5.5 with the rest of the password record (Parts 5.5 to 5.7), as the gate is
-		"requirement": "R5.5",
+		# Table R5 numbers the change interval Part 5.6 (Part 5.5 is length and complexity); this finding carried
+		# "R5.5" until 2026-12-16. The gate is unchanged: the fact is still read by password_policy_enforced,
+		# whose own finding covers Parts 5.5 to 5.7 and stays filed under R5.5.
+		"requirement": "R5.6",
 		"severity": "high",
 		"description": sprintf("Part 5.6: password change interval not shown to be at most 15 calendar months: password_policy.maximum_age_days is %v (a number from 1 to 455 is required)", [json.marshal(object.get(input, ["password_policy", "maximum_age_days"], null))]),
 		"remediation": "Enforce, technically or by procedure, a password change at least once every 15 calendar months and report the maximum password age in days",
