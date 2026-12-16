@@ -128,6 +128,12 @@ REGISTRY_OVERRIDES = {
     "18.10.10.1.1": ("reg_absent", None, None),   # REG_SZ that must be blank or unset
     "18.10.16.7": ("reg", EQ, 0),            # the audit text gives no value; the title says Disabled
     "18.10.17.1": ("reg", NE, 3),            # anything other than 3 (Internet peering)
+    # "or less" / "or fewer" bounds that 0 does not meet, as the Server generators hold them: 0 is the default
+    # for 18.5.12 and means no warning event is generated (the workbook's Default Value: "0%. (No warning event
+    # is generated.)"); 18.9.26.6 accepts 1-365 days (the Microsoft LAPS policy reference the workbook cites),
+    # so 0 is not a configured age
+    "18.5.12": ("reg", LE_NOT0, 90),
+    "18.9.26.6": ("reg", LE_NOT0, 30),
 }
 
 # Numbered values under one key: every listed string must be among them.
@@ -138,6 +144,8 @@ KEY_VALUES = {
 # A keyword of the title for every hand-written entry: the generic derivation would also accept these ids under
 # another meaning, so a renumbered workbook aborts the run instead of mislabelling a check.
 TITLE_WORDS = {
+    "18.5.12": "(WarningLevel)",
+    "18.9.26.6": "Password Age (Days)",
     "1.1.1": "password history",
     "1.1.2": "Maximum password age",
     "1.1.3": "Minimum password age",
