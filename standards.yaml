@@ -146,6 +146,11 @@ frameworks:
       - {standard: CIS PostgreSQL 14 Benchmark, version: v1.3.0, publisher: CIS, literal: "CIS PostgreSQL 14 Benchmark v1.3.0", check: {family: cis}}
       - {standard: CIS PostgreSQL 15 Benchmark, version: v1.2.0, publisher: CIS, literal: "CIS PostgreSQL 15 Benchmark v1.2.0", check: {family: cis}}
       - {standard: CIS PostgreSQL 17 Benchmark, version: v1.1.0, publisher: CIS, literal: "CIS PostgreSQL 17 Benchmark v1.1.0", check: {family: cis}}
+      # the version-agnostic key resolves to the latest version carried (cis_postgresql_main.rego imports it)
+      - {standard: CIS PostgreSQL 18 Benchmark, version: v1.0.0, publisher: CIS, literal: "CIS PostgreSQL 18 Benchmark v1.0.0", check: {family: cis}}
+  cis_postgresql_17:
+    standards:
+      - {standard: CIS PostgreSQL 17 Benchmark, version: v1.1.0, publisher: CIS, literal: "CIS PostgreSQL 17 Benchmark v1.1.0", check: {family: cis}}
   cis_postgresql_16:
     standards:
       - {standard: CIS PostgreSQL 16 Benchmark, version: v1.1.0, publisher: CIS, literal: "CIS PostgreSQL 16 Benchmark v1.1.0", check: {family: cis}}

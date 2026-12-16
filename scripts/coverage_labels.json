@@ -140,6 +140,9 @@
    "cis_postgresql_16": {
     "label": "experimental"
    },
+   "cis_postgresql_17": {
+    "label": "experimental"
+   },
    "cis_postgresql_18": {
     "label": "experimental"
    },
