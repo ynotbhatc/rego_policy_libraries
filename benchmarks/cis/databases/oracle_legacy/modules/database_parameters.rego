@@ -191,16 +191,20 @@ parameter_violations contains violation if {
 # CIS 2.2.10 - SEC_MAX_FAILED_LOGIN_ATTEMPTS
 # =============================================================================
 
+# 3 or less. The limit here was 10, the value of an older Oracle edition's benchmark, so 4 to 10 passed. The
+# current modules of this library hold 3: cis/oracle/cis_oracle_19c.rego (19c v2.0.1 2.3.7, corrected in
+# #399) and cis_oracle_26ai.rego, whose workbook (CIS Oracle Database 26ai v1.0.0, 2.3.8) is titled
+# "Ensure 'SEC_MAX_FAILED_LOGIN_ATTEMPTS' Is Set To '3' Or Less".
 parameter_violations contains violation if {
 	input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS
-	to_number(input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS) > 10
-	violation := sprintf("CIS 2.2.10: SEC_MAX_FAILED_LOGIN_ATTEMPTS is %s (should be 10 or less)", [input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS])
+	to_number(input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS) > 3
+	violation := sprintf("CIS 2.2.10: SEC_MAX_FAILED_LOGIN_ATTEMPTS is %v (should be 3 or less)", [input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS])
 }
 
 parameter_violations contains violation if {
 	input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS
-	to_number(input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS) == 0
-	violation := "CIS 2.2.10: SEC_MAX_FAILED_LOGIN_ATTEMPTS is 0 (unlimited login attempts allowed)"
+	to_number(input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS) <= 0
+	violation := sprintf("CIS 2.2.10: SEC_MAX_FAILED_LOGIN_ATTEMPTS is %v (no limit on failed login attempts; should be 1 to 3)", [input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS])
 }
 
 # A value that is present and not a whole number cannot be compared: evidence invalid, not a pass.

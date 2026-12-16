@@ -50,3 +50,27 @@ test_network_encryption_without_checksumming_is_a_finding if {
 	v := data.cis_oracle.database_parameters.violations with input as {"network_encryption": {"enabled": true}}
 	"CIS 2.2: evidence missing — network_encryption.crypto_checksumming not collected" in v
 }
+
+# Threshold review of 2026-12-04: SEC_MAX_FAILED_LOGIN_ATTEMPTS passed at 4 to 10 (the limit is 3).
+sec_max(v) := [x |
+	some x in data.cis_oracle.database_parameters.parameter_violations with input as {"parameters": object.union(good_params, {"SEC_MAX_FAILED_LOGIN_ATTEMPTS": v})}
+	startswith(x, "CIS 2.2.10:")
+]
+
+test_sec_max_failed_login_attempts_three_or_less_passes if {
+	every v in [1, 2, 3, "3"] {
+		count(sec_max(v)) == 0
+	}
+}
+
+test_sec_max_failed_login_attempts_over_three_fails if {
+	every v in [4, 5, 10, "10", 11] {
+		count(sec_max(v)) == 1
+	}
+}
+
+test_sec_max_failed_login_attempts_zero_or_negative_fails if {
+	every v in [0, "0", -1] {
+		count(sec_max(v)) == 1
+	}
+}
