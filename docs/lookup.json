@@ -2789,9 +2789,19 @@
     "frameworks/privacy/cms_mars_e"
    ],
    "paths": [
+    "crosswalk/correlation.rego",
+    "crosswalk/editorial_800_53",
+    "crosswalk/framework_maps",
+    "crosswalk/framework_overlay.rego",
+    "crosswalk/stig_800_53",
     "frameworks/privacy/cms_mars_e"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "crosswalk",
+    "crosswalk/editorial_800_53",
+    "crosswalk/framework_maps",
+    "crosswalk/stig_800_53"
+   ],
    "entrypoints": [
     "data.cms_mars_e.main.compliance_report"
    ],
@@ -4314,9 +4324,19 @@
     "frameworks/federal/irs_1075"
    ],
    "paths": [
+    "crosswalk/correlation.rego",
+    "crosswalk/editorial_800_53",
+    "crosswalk/framework_maps",
+    "crosswalk/framework_overlay.rego",
+    "crosswalk/stig_800_53",
     "frameworks/federal/irs_1075"
    ],
-   "depends_on": [],
+   "depends_on": [
+    "crosswalk",
+    "crosswalk/editorial_800_53",
+    "crosswalk/framework_maps",
+    "crosswalk/stig_800_53"
+   ],
    "entrypoints": [
     "data.irs_1075.main.compliance_report"
    ],

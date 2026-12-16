@@ -183,6 +183,8 @@ check-generated: check-no-data check-standards
 	@python3 scripts/gen_fedramp_framework_maps.py --check
 	@OPA=$(OPA) python3 scripts/gen_govramp_framework_maps.py --check
 	@OPA=$(OPA) python3 scripts/gen_txramp_framework_maps.py --check
+	@python3 scripts/gen_irs_1075_framework_map.py --check
+	@python3 scripts/gen_mars_e_framework_map.py --check
 	@OPA=$(OPA) python3 scripts/gen_owasp_asvs_index.py --check
 	@OPA=$(OPA) python3 scripts/gen_ens_index.py --check
 	@OPA=$(OPA) python3 scripts/gen_iso_cloud_index.py --check

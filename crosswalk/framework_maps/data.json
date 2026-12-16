@@ -12813,6 +12813,4768 @@
 "reason": "NIST withdrew SP 800-171 Rev 2 3.13.14 in Rev 3 (Technology-specific.) and names no Rev 3 requirement that carries it, so there is no Rev 3 requirement and no source control to join; benchmark results never reach this practice"
 }
 }
+},
+"irs_1075_2021": {
+"name": "IRS Publication 1075 (Rev. 11-2021), Section 4.0 controls (376 controls: 186 base controls, 190 enhancements)",
+"source": "IRS Publication 1075 (Rev. 11-2021), Tax Information Security Guidelines for Federal, State and Local Agencies, Catalog Number 46937O, Section 4.0 'NIST 800-53 Security and Privacy Controls', 4.1 Access Control to 4.20 Supply Chain Risk Management, printed pages 88 to 187 (https://www.irs.gov/pub/irs-pdf/p1075.pdf, sha256 3aca5e1a4ab86b106a22e614e9305c6e76fddda12963b06dd2923ecfe3a45e28, retrieved 2026-12-16). Control ids only; the publication's control text and IRS-defined values are not reproduced. Id list: scripts/irs_1075_controls.json",
+"status": "authoritative",
+"granularity": "identity: each control or enhancement Section 4.0 prints maps to the same NIST SP 800-53 Rev 5 id. The STIG -> 800-53 spine is at base-control granularity, so an enhancement never gets a verdict through it",
+"generated_by": "scripts/gen_irs_1075_framework_map.py",
+"meta": {
+"publisher": "Internal Revenue Service (IRS), Office of Safeguards",
+"source_title": "IRS Publication 1075 (Rev. 11-2021), Tax Information Security Guidelines for Federal, State and Local Agencies, Catalog Number 46937O",
+"source_section": "Section 4.0 'NIST 800-53 Security and Privacy Controls', 4.1 Access Control to 4.20 Supply Chain Risk Management, printed pages 88 to 187",
+"source_url": "https://www.irs.gov/pub/irs-pdf/p1075.pdf",
+"source_sha256": "3aca5e1a4ab86b106a22e614e9305c6e76fddda12963b06dd2923ecfe3a45e28",
+"publication_date": "2021-11",
+"retrieved": "2026-12-16",
+"licence": "Work of the US government (IRS); not subject to copyright in the United States (17 U.S.C. 105)",
+"relationship": "selection: Section 4.0 lists the NIST SP 800-53 Rev 5 controls and enhancements an agency must implement to protect federal tax information, with IRS-defined values. An entry of Section 4.0 is the 800-53 control of the same id as the IRS tailors it; it is not the whole of Pub 1075, whose Sections 1.0 to 3.0 and the exhibits state requirements with no control id",
+"publisher_statement": "Section 4.0 (page 88): 'Selected controls are based on the moderate security baseline defined by NIST and have been tailored based on the integration of privacy control requirements and those controls required to protect the confidentiality of FTI.' and 'NIST control enhancements are identified with a CE designation. IRS and Treasury defined requirements are identified as IRS-Defined.' Section 2.B.2 (page 45): 'Additional controls have been integrated into this document that map to NIST Special Publication (SP) 800-53 Revision 5. These are identified in Section 4.0, NIST 800-53 Security and Privacy Controls.'",
+"reference_800_53_version": "Rev 5 (the publication's own words); every id carried is an active id of the 5.2.0 catalog",
+"not_in_the_map": "Requirements of Pub 1075 for which the publication states no 800-53 control: Sections 1.0 to 3.0 (1.0 federal tax information, reviews and other requirements; 2.0, the IRC 6103(p)(4) safeguards 2.A recordkeeping to 2.F disposal; 3.0 cybersecurity requirements, with the technology-specific requirements of 3.3) and the exhibits. They carry no control id in the publication and are not joined. IRS-Defined requirements printed under a Section 4.0 control have no id of their own",
+"withdrawn_references_not_carried": [],
+"counts": {
+"controls": 376,
+"base_controls": 186,
+"enhancements": 190,
+"families": 20,
+"per_family": {
+"AC": 49,
+"AT": 9,
+"AU": 24,
+"CA": 12,
+"CM": 27,
+"CP": 12,
+"IA": 29,
+"IR": 22,
+"MA": 16,
+"MP": 9,
+"PE": 11,
+"PL": 6,
+"PM": 15,
+"PS": 10,
+"PT": 2,
+"RA": 9,
+"SA": 31,
+"SC": 42,
+"SI": 30,
+"SR": 11
+},
+"pairs": 376,
+"references_to_withdrawn_controls_not_carried": 0
+},
+"map_sha256": "571d3fd12ac3e59244c1e054571a184f7b3c2a9a2d0d2291486092ba068f071b"
+},
+"map": {
+"AC-1": [
+"AC-1"
+],
+"AC-2": [
+"AC-2"
+],
+"AC-2(1)": [
+"AC-2(1)"
+],
+"AC-2(2)": [
+"AC-2(2)"
+],
+"AC-2(3)": [
+"AC-2(3)"
+],
+"AC-2(4)": [
+"AC-2(4)"
+],
+"AC-2(7)": [
+"AC-2(7)"
+],
+"AC-2(9)": [
+"AC-2(9)"
+],
+"AC-2(12)": [
+"AC-2(12)"
+],
+"AC-2(13)": [
+"AC-2(13)"
+],
+"AC-3": [
+"AC-3"
+],
+"AC-3(9)": [
+"AC-3(9)"
+],
+"AC-3(11)": [
+"AC-3(11)"
+],
+"AC-4": [
+"AC-4"
+],
+"AC-5": [
+"AC-5"
+],
+"AC-6": [
+"AC-6"
+],
+"AC-6(1)": [
+"AC-6(1)"
+],
+"AC-6(2)": [
+"AC-6(2)"
+],
+"AC-6(6)": [
+"AC-6(6)"
+],
+"AC-6(7)": [
+"AC-6(7)"
+],
+"AC-6(8)": [
+"AC-6(8)"
+],
+"AC-6(9)": [
+"AC-6(9)"
+],
+"AC-6(10)": [
+"AC-6(10)"
+],
+"AC-7": [
+"AC-7"
+],
+"AC-7(2)": [
+"AC-7(2)"
+],
+"AC-8": [
+"AC-8"
+],
+"AC-11": [
+"AC-11"
+],
+"AC-11(1)": [
+"AC-11(1)"
+],
+"AC-12": [
+"AC-12"
+],
+"AC-12(1)": [
+"AC-12(1)"
+],
+"AC-14": [
+"AC-14"
+],
+"AC-17": [
+"AC-17"
+],
+"AC-17(1)": [
+"AC-17(1)"
+],
+"AC-17(2)": [
+"AC-17(2)"
+],
+"AC-17(3)": [
+"AC-17(3)"
+],
+"AC-17(4)": [
+"AC-17(4)"
+],
+"AC-17(9)": [
+"AC-17(9)"
+],
+"AC-18": [
+"AC-18"
+],
+"AC-18(1)": [
+"AC-18(1)"
+],
+"AC-18(3)": [
+"AC-18(3)"
+],
+"AC-19": [
+"AC-19"
+],
+"AC-19(5)": [
+"AC-19(5)"
+],
+"AC-20": [
+"AC-20"
+],
+"AC-20(2)": [
+"AC-20(2)"
+],
+"AC-20(3)": [
+"AC-20(3)"
+],
+"AC-20(5)": [
+"AC-20(5)"
+],
+"AC-21": [
+"AC-21"
+],
+"AC-22": [
+"AC-22"
+],
+"AC-23": [
+"AC-23"
+],
+"AT-1": [
+"AT-1"
+],
+"AT-2": [
+"AT-2"
+],
+"AT-2(1)": [
+"AT-2(1)"
+],
+"AT-2(2)": [
+"AT-2(2)"
+],
+"AT-2(3)": [
+"AT-2(3)"
+],
+"AT-2(4)": [
+"AT-2(4)"
+],
+"AT-3": [
+"AT-3"
+],
+"AT-4": [
+"AT-4"
+],
+"AT-6": [
+"AT-6"
+],
+"AU-1": [
+"AU-1"
+],
+"AU-2": [
+"AU-2"
+],
+"AU-3": [
+"AU-3"
+],
+"AU-3(1)": [
+"AU-3(1)"
+],
+"AU-3(3)": [
+"AU-3(3)"
+],
+"AU-4": [
+"AU-4"
+],
+"AU-5": [
+"AU-5"
+],
+"AU-5(1)": [
+"AU-5(1)"
+],
+"AU-6": [
+"AU-6"
+],
+"AU-6(1)": [
+"AU-6(1)"
+],
+"AU-6(3)": [
+"AU-6(3)"
+],
+"AU-6(7)": [
+"AU-6(7)"
+],
+"AU-6(9)": [
+"AU-6(9)"
+],
+"AU-7": [
+"AU-7"
+],
+"AU-7(1)": [
+"AU-7(1)"
+],
+"AU-8": [
+"AU-8"
+],
+"AU-9": [
+"AU-9"
+],
+"AU-9(4)": [
+"AU-9(4)"
+],
+"AU-11": [
+"AU-11"
+],
+"AU-12": [
+"AU-12"
+],
+"AU-12(1)": [
+"AU-12(1)"
+],
+"AU-16": [
+"AU-16"
+],
+"AU-16(1)": [
+"AU-16(1)"
+],
+"AU-16(2)": [
+"AU-16(2)"
+],
+"CA-1": [
+"CA-1"
+],
+"CA-2": [
+"CA-2"
+],
+"CA-2(1)": [
+"CA-2(1)"
+],
+"CA-3": [
+"CA-3"
+],
+"CA-5": [
+"CA-5"
+],
+"CA-6": [
+"CA-6"
+],
+"CA-7": [
+"CA-7"
+],
+"CA-7(1)": [
+"CA-7(1)"
+],
+"CA-7(4)": [
+"CA-7(4)"
+],
+"CA-8": [
+"CA-8"
+],
+"CA-9": [
+"CA-9"
+],
+"CA-9(1)": [
+"CA-9(1)"
+],
+"CM-1": [
+"CM-1"
+],
+"CM-2": [
+"CM-2"
+],
+"CM-2(2)": [
+"CM-2(2)"
+],
+"CM-2(3)": [
+"CM-2(3)"
+],
+"CM-2(7)": [
+"CM-2(7)"
+],
+"CM-3": [
+"CM-3"
+],
+"CM-3(2)": [
+"CM-3(2)"
+],
+"CM-3(4)": [
+"CM-3(4)"
+],
+"CM-4": [
+"CM-4"
+],
+"CM-4(2)": [
+"CM-4(2)"
+],
+"CM-5": [
+"CM-5"
+],
+"CM-5(5)": [
+"CM-5(5)"
+],
+"CM-6": [
+"CM-6"
+],
+"CM-7": [
+"CM-7"
+],
+"CM-7(1)": [
+"CM-7(1)"
+],
+"CM-7(5)": [
+"CM-7(5)"
+],
+"CM-7(9)": [
+"CM-7(9)"
+],
+"CM-8": [
+"CM-8"
+],
+"CM-8(1)": [
+"CM-8(1)"
+],
+"CM-8(3)": [
+"CM-8(3)"
+],
+"CM-9": [
+"CM-9"
+],
+"CM-10": [
+"CM-10"
+],
+"CM-11": [
+"CM-11"
+],
+"CM-12": [
+"CM-12"
+],
+"CM-12(1)": [
+"CM-12(1)"
+],
+"CM-13": [
+"CM-13"
+],
+"CM-14": [
+"CM-14"
+],
+"CP-1": [
+"CP-1"
+],
+"CP-2": [
+"CP-2"
+],
+"CP-2(1)": [
+"CP-2(1)"
+],
+"CP-2(3)": [
+"CP-2(3)"
+],
+"CP-2(8)": [
+"CP-2(8)"
+],
+"CP-3": [
+"CP-3"
+],
+"CP-4": [
+"CP-4"
+],
+"CP-4(1)": [
+"CP-4(1)"
+],
+"CP-9": [
+"CP-9"
+],
+"CP-9(8)": [
+"CP-9(8)"
+],
+"CP-10": [
+"CP-10"
+],
+"CP-10(2)": [
+"CP-10(2)"
+],
+"IA-1": [
+"IA-1"
+],
+"IA-2": [
+"IA-2"
+],
+"IA-2(1)": [
+"IA-2(1)"
+],
+"IA-2(2)": [
+"IA-2(2)"
+],
+"IA-2(6)": [
+"IA-2(6)"
+],
+"IA-2(8)": [
+"IA-2(8)"
+],
+"IA-3": [
+"IA-3"
+],
+"IA-3(1)": [
+"IA-3(1)"
+],
+"IA-4": [
+"IA-4"
+],
+"IA-4(4)": [
+"IA-4(4)"
+],
+"IA-5": [
+"IA-5"
+],
+"IA-5(1)": [
+"IA-5(1)"
+],
+"IA-5(2)": [
+"IA-5(2)"
+],
+"IA-5(5)": [
+"IA-5(5)"
+],
+"IA-5(6)": [
+"IA-5(6)"
+],
+"IA-5(7)": [
+"IA-5(7)"
+],
+"IA-5(12)": [
+"IA-5(12)"
+],
+"IA-6": [
+"IA-6"
+],
+"IA-7": [
+"IA-7"
+],
+"IA-8": [
+"IA-8"
+],
+"IA-8(2)": [
+"IA-8(2)"
+],
+"IA-8(4)": [
+"IA-8(4)"
+],
+"IA-9": [
+"IA-9"
+],
+"IA-11": [
+"IA-11"
+],
+"IA-12": [
+"IA-12"
+],
+"IA-12(1)": [
+"IA-12(1)"
+],
+"IA-12(2)": [
+"IA-12(2)"
+],
+"IA-12(3)": [
+"IA-12(3)"
+],
+"IA-12(5)": [
+"IA-12(5)"
+],
+"IR-1": [
+"IR-1"
+],
+"IR-2": [
+"IR-2"
+],
+"IR-2(1)": [
+"IR-2(1)"
+],
+"IR-2(3)": [
+"IR-2(3)"
+],
+"IR-3": [
+"IR-3"
+],
+"IR-3(2)": [
+"IR-3(2)"
+],
+"IR-3(3)": [
+"IR-3(3)"
+],
+"IR-4": [
+"IR-4"
+],
+"IR-4(1)": [
+"IR-4(1)"
+],
+"IR-4(6)": [
+"IR-4(6)"
+],
+"IR-4(8)": [
+"IR-4(8)"
+],
+"IR-5": [
+"IR-5"
+],
+"IR-6": [
+"IR-6"
+],
+"IR-6(1)": [
+"IR-6(1)"
+],
+"IR-6(2)": [
+"IR-6(2)"
+],
+"IR-6(3)": [
+"IR-6(3)"
+],
+"IR-7": [
+"IR-7"
+],
+"IR-7(1)": [
+"IR-7(1)"
+],
+"IR-7(2)": [
+"IR-7(2)"
+],
+"IR-8": [
+"IR-8"
+],
+"IR-8(1)": [
+"IR-8(1)"
+],
+"IR-9": [
+"IR-9"
+],
+"MA-1": [
+"MA-1"
+],
+"MA-2": [
+"MA-2"
+],
+"MA-3": [
+"MA-3"
+],
+"MA-3(1)": [
+"MA-3(1)"
+],
+"MA-3(2)": [
+"MA-3(2)"
+],
+"MA-3(3)": [
+"MA-3(3)"
+],
+"MA-3(4)": [
+"MA-3(4)"
+],
+"MA-3(5)": [
+"MA-3(5)"
+],
+"MA-4": [
+"MA-4"
+],
+"MA-4(1)": [
+"MA-4(1)"
+],
+"MA-4(4)": [
+"MA-4(4)"
+],
+"MA-4(6)": [
+"MA-4(6)"
+],
+"MA-4(7)": [
+"MA-4(7)"
+],
+"MA-5": [
+"MA-5"
+],
+"MA-5(5)": [
+"MA-5(5)"
+],
+"MA-6": [
+"MA-6"
+],
+"MP-1": [
+"MP-1"
+],
+"MP-2": [
+"MP-2"
+],
+"MP-3": [
+"MP-3"
+],
+"MP-4": [
+"MP-4"
+],
+"MP-5": [
+"MP-5"
+],
+"MP-5(3)": [
+"MP-5(3)"
+],
+"MP-6": [
+"MP-6"
+],
+"MP-6(1)": [
+"MP-6(1)"
+],
+"MP-7": [
+"MP-7"
+],
+"PE-1": [
+"PE-1"
+],
+"PE-2": [
+"PE-2"
+],
+"PE-3": [
+"PE-3"
+],
+"PE-3(2)": [
+"PE-3(2)"
+],
+"PE-4": [
+"PE-4"
+],
+"PE-5": [
+"PE-5"
+],
+"PE-6": [
+"PE-6"
+],
+"PE-6(1)": [
+"PE-6(1)"
+],
+"PE-8": [
+"PE-8"
+],
+"PE-16": [
+"PE-16"
+],
+"PE-17": [
+"PE-17"
+],
+"PL-1": [
+"PL-1"
+],
+"PL-2": [
+"PL-2"
+],
+"PL-4": [
+"PL-4"
+],
+"PL-4(1)": [
+"PL-4(1)"
+],
+"PL-8": [
+"PL-8"
+],
+"PL-8(1)": [
+"PL-8(1)"
+],
+"PM-1": [
+"PM-1"
+],
+"PM-2": [
+"PM-2"
+],
+"PM-3": [
+"PM-3"
+],
+"PM-4": [
+"PM-4"
+],
+"PM-5": [
+"PM-5"
+],
+"PM-5(1)": [
+"PM-5(1)"
+],
+"PM-7": [
+"PM-7"
+],
+"PM-9": [
+"PM-9"
+],
+"PM-10": [
+"PM-10"
+],
+"PM-12": [
+"PM-12"
+],
+"PM-14": [
+"PM-14"
+],
+"PM-18": [
+"PM-18"
+],
+"PM-19": [
+"PM-19"
+],
+"PM-21": [
+"PM-21"
+],
+"PM-29": [
+"PM-29"
+],
+"PS-1": [
+"PS-1"
+],
+"PS-2": [
+"PS-2"
+],
+"PS-3": [
+"PS-3"
+],
+"PS-4": [
+"PS-4"
+],
+"PS-5": [
+"PS-5"
+],
+"PS-6": [
+"PS-6"
+],
+"PS-6(3)": [
+"PS-6(3)"
+],
+"PS-7": [
+"PS-7"
+],
+"PS-8": [
+"PS-8"
+],
+"PS-9": [
+"PS-9"
+],
+"PT-1": [
+"PT-1"
+],
+"PT-2": [
+"PT-2"
+],
+"RA-1": [
+"RA-1"
+],
+"RA-3": [
+"RA-3"
+],
+"RA-3(1)": [
+"RA-3(1)"
+],
+"RA-5": [
+"RA-5"
+],
+"RA-5(2)": [
+"RA-5(2)"
+],
+"RA-5(4)": [
+"RA-5(4)"
+],
+"RA-5(5)": [
+"RA-5(5)"
+],
+"RA-7": [
+"RA-7"
+],
+"RA-8": [
+"RA-8"
+],
+"SA-1": [
+"SA-1"
+],
+"SA-2": [
+"SA-2"
+],
+"SA-3": [
+"SA-3"
+],
+"SA-3(2)": [
+"SA-3(2)"
+],
+"SA-4": [
+"SA-4"
+],
+"SA-4(1)": [
+"SA-4(1)"
+],
+"SA-4(2)": [
+"SA-4(2)"
+],
+"SA-4(8)": [
+"SA-4(8)"
+],
+"SA-4(9)": [
+"SA-4(9)"
+],
+"SA-4(12)": [
+"SA-4(12)"
+],
+"SA-5": [
+"SA-5"
+],
+"SA-8": [
+"SA-8"
+],
+"SA-9": [
+"SA-9"
+],
+"SA-9(1)": [
+"SA-9(1)"
+],
+"SA-9(2)": [
+"SA-9(2)"
+],
+"SA-9(3)": [
+"SA-9(3)"
+],
+"SA-9(5)": [
+"SA-9(5)"
+],
+"SA-9(6)": [
+"SA-9(6)"
+],
+"SA-9(8)": [
+"SA-9(8)"
+],
+"SA-10": [
+"SA-10"
+],
+"SA-10(1)": [
+"SA-10(1)"
+],
+"SA-10(3)": [
+"SA-10(3)"
+],
+"SA-10(7)": [
+"SA-10(7)"
+],
+"SA-11": [
+"SA-11"
+],
+"SA-11(1)": [
+"SA-11(1)"
+],
+"SA-11(4)": [
+"SA-11(4)"
+],
+"SA-11(5)": [
+"SA-11(5)"
+],
+"SA-11(6)": [
+"SA-11(6)"
+],
+"SA-15": [
+"SA-15"
+],
+"SA-15(3)": [
+"SA-15(3)"
+],
+"SA-22": [
+"SA-22"
+],
+"SC-1": [
+"SC-1"
+],
+"SC-2": [
+"SC-2"
+],
+"SC-2(1)": [
+"SC-2(1)"
+],
+"SC-4": [
+"SC-4"
+],
+"SC-7": [
+"SC-7"
+],
+"SC-7(3)": [
+"SC-7(3)"
+],
+"SC-7(4)": [
+"SC-7(4)"
+],
+"SC-7(5)": [
+"SC-7(5)"
+],
+"SC-7(7)": [
+"SC-7(7)"
+],
+"SC-7(8)": [
+"SC-7(8)"
+],
+"SC-7(9)": [
+"SC-7(9)"
+],
+"SC-7(10)": [
+"SC-7(10)"
+],
+"SC-7(11)": [
+"SC-7(11)"
+],
+"SC-7(12)": [
+"SC-7(12)"
+],
+"SC-7(15)": [
+"SC-7(15)"
+],
+"SC-7(17)": [
+"SC-7(17)"
+],
+"SC-7(18)": [
+"SC-7(18)"
+],
+"SC-8": [
+"SC-8"
+],
+"SC-8(1)": [
+"SC-8(1)"
+],
+"SC-10": [
+"SC-10"
+],
+"SC-12": [
+"SC-12"
+],
+"SC-13": [
+"SC-13"
+],
+"SC-15": [
+"SC-15"
+],
+"SC-15(4)": [
+"SC-15(4)"
+],
+"SC-17": [
+"SC-17"
+],
+"SC-18": [
+"SC-18"
+],
+"SC-18(1)": [
+"SC-18(1)"
+],
+"SC-18(2)": [
+"SC-18(2)"
+],
+"SC-20": [
+"SC-20"
+],
+"SC-20(2)": [
+"SC-20(2)"
+],
+"SC-21": [
+"SC-21"
+],
+"SC-22": [
+"SC-22"
+],
+"SC-23": [
+"SC-23"
+],
+"SC-23(1)": [
+"SC-23(1)"
+],
+"SC-23(3)": [
+"SC-23(3)"
+],
+"SC-23(5)": [
+"SC-23(5)"
+],
+"SC-28": [
+"SC-28"
+],
+"SC-28(1)": [
+"SC-28(1)"
+],
+"SC-35": [
+"SC-35"
+],
+"SC-39": [
+"SC-39"
+],
+"SC-45": [
+"SC-45"
+],
+"SC-45(1)": [
+"SC-45(1)"
+],
+"SI-1": [
+"SI-1"
+],
+"SI-2": [
+"SI-2"
+],
+"SI-2(2)": [
+"SI-2(2)"
+],
+"SI-2(3)": [
+"SI-2(3)"
+],
+"SI-2(4)": [
+"SI-2(4)"
+],
+"SI-2(5)": [
+"SI-2(5)"
+],
+"SI-2(6)": [
+"SI-2(6)"
+],
+"SI-3": [
+"SI-3"
+],
+"SI-4": [
+"SI-4"
+],
+"SI-4(1)": [
+"SI-4(1)"
+],
+"SI-4(2)": [
+"SI-4(2)"
+],
+"SI-4(4)": [
+"SI-4(4)"
+],
+"SI-4(5)": [
+"SI-4(5)"
+],
+"SI-4(10)": [
+"SI-4(10)"
+],
+"SI-4(11)": [
+"SI-4(11)"
+],
+"SI-4(12)": [
+"SI-4(12)"
+],
+"SI-4(18)": [
+"SI-4(18)"
+],
+"SI-4(24)": [
+"SI-4(24)"
+],
+"SI-5": [
+"SI-5"
+],
+"SI-7": [
+"SI-7"
+],
+"SI-7(1)": [
+"SI-7(1)"
+],
+"SI-7(7)": [
+"SI-7(7)"
+],
+"SI-7(10)": [
+"SI-7(10)"
+],
+"SI-8": [
+"SI-8"
+],
+"SI-8(2)": [
+"SI-8(2)"
+],
+"SI-10": [
+"SI-10"
+],
+"SI-11": [
+"SI-11"
+],
+"SI-12": [
+"SI-12"
+],
+"SI-12(2)": [
+"SI-12(2)"
+],
+"SI-16": [
+"SI-16"
+],
+"SR-1": [
+"SR-1"
+],
+"SR-2": [
+"SR-2"
+],
+"SR-2(1)": [
+"SR-2(1)"
+],
+"SR-3": [
+"SR-3"
+],
+"SR-3(2)": [
+"SR-3(2)"
+],
+"SR-3(3)": [
+"SR-3(3)"
+],
+"SR-6": [
+"SR-6"
+],
+"SR-10": [
+"SR-10"
+],
+"SR-11": [
+"SR-11"
+],
+"SR-11(1)": [
+"SR-11(1)"
+],
+"SR-11(2)": [
+"SR-11(2)"
+]
+}
+},
+"cms_mars_e_2_0_via_r4_r5": {
+"name": "CMS MARS-E 2.0 control (NIST SP 800-53 Rev 4 id) -> NIST SP 800-53 Rev 5, through NIST's Rev 4 to Rev 5 comparison (337 of 352 rows joined)",
+"source": "Two files NIST publishes with SP 800-53 Rev 5 (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final), retrieved 2026-12-16: (1) Analysis of updates between 800-53 Rev. 5 and Rev. 4, by MITRE Corp. for ODNI (xlsx), sheet 'Rev4 Rev5 Compared': https://csrc.nist.gov/files/pubs/sp/800/53/r5/upd1/final/docs/sp800-53r4-to-r5-comparison-workbook.xlsx (sha256 94465ffc5584e0c968342cfe0492f1c31b2854bed8b61914bf517651a5664570); (2) Mapping: Appendix J Privacy Controls (Rev. 4) to Rev. 5 (xlsx), sheet 'SP 800-53 Rev 4 App J to Rev 5': https://csrc.nist.gov/files/pubs/sp/800/53/r5/upd1/final/docs/sp800-53r4-appj-to-r5-comparison.xlsx (sha256 d6307e5ca1e74863efb0c3fc086f757d431157de76c6e6e664cdf50754f3bf75). The MARS-E row ids are those of CMS MARS-E 2.0 Volume III as the cms_mars_e module carries them. Tables: scripts/nist_800_53_r4_to_r5.json",
+"status": "authoritative",
+"granularity": "MARS-E 2.0 row (a Rev 4 control or enhancement id, written 'AC-2 (1)') -> the Rev 5 controls and enhancements NIST's comparison gives for it. The STIG -> 800-53 spine is at base-control granularity, so a mapped enhancement never gets a verdict through it and a row that maps to one is never 'satisfied' on benchmark results alone",
+"generated_by": "scripts/gen_mars_e_framework_map.py",
+"meta": {
+"publisher": "National Institute of Standards and Technology (NIST); the comparison workbook was prepared by MITRE Corp. for ODNI and is served by NIST",
+"source_title": "Analysis of updates between 800-53 Rev. 5 and Rev. 4, by MITRE Corp. for ODNI (xlsx), sheet 'Rev4 Rev5 Compared'",
+"source_url": "https://csrc.nist.gov/files/pubs/sp/800/53/r5/upd1/final/docs/sp800-53r4-to-r5-comparison-workbook.xlsx",
+"source_sha256": "94465ffc5584e0c968342cfe0492f1c31b2854bed8b61914bf517651a5664570",
+"second_source": {
+"source_title": "Mapping: Appendix J Privacy Controls (Rev. 4) to Rev. 5 (xlsx), sheet 'SP 800-53 Rev 4 App J to Rev 5'",
+"source_url": "https://csrc.nist.gov/files/pubs/sp/800/53/r5/upd1/final/docs/sp800-53r4-appj-to-r5-comparison.xlsx",
+"source_sha256": "d6307e5ca1e74863efb0c3fc086f757d431157de76c6e6e664cdf50754f3bf75"
+},
+"publication_date": "2020-09 (SP 800-53 Rev 5); the files are supplemental material of the publication",
+"retrieved": "2026-12-16",
+"licence": "Served by NIST as supplemental material of SP 800-53 Rev 5; works of the US government are not subject to copyright in the United States (17 U.S.C. 105). The comparison workbook names MITRE contributors",
+"catalog_page": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+"framework": "CMS MARS-E 2.0, Volume III: Catalog of Minimum Acceptable Risk Security and Privacy Controls for Exchanges, Version 2.0, 10 November 2015 (an overlay of NIST SP 800-53 Rev 4). Superseded: the CMS Regulations and Guidance page (https://www.cms.gov/marketplace/resources/regulations-guidance, read 2026-12-16) lists only ARC-AMPE Version 1.0 (release date March 4, 2025, compliance date March 4, 2026) and no MARS-E document",
+"composition": "one hop per row, a NIST statement: the MARS-E 2.0 row is a Rev 4 control; NIST's comparison says what became of that control in Rev 5 (carried under the same id, withdrawn and incorporated into or moved to named controls, or, for Appendix J, the Rev 5 controls NIST points to). CMS states the Rev 4 control (the row id); CMS does not state a Rev 5 control",
+"relationship": "NIST's statement per row is on maps.cms_mars_e_2_0_via_r4_r5.chain. A Rev 5 control is not the Rev 4 control MARS-E tailors: NIST marks most carried controls as changed, and a control a withdrawn one was incorporated into is broader. The Rev 5 controls relate to the row; they are not its equivalent",
+"appendix_j_caution": [
+"NIST SP 800-53, Revision 4 (Appendix J) Privacy Controls Comparison to Revision 5",
+"This document is intended to support organizations who have been using the privacy controls in Appendix J in NIST Special Publication (SP) 800-53, Security and Privacy Controls for Information Systems and Organizations, Revision 4, to transition to the integrated control catalog in Revision 5. The Revision 5 column indicates the controls that in NIST's determination most directly address the elements of Appendix J controls. Very few of the Appendix J controls were transferred to Revision 5 in their entirety. In most cases, elements of Appendix J controls were distributed among multiple Revision 5 controls to improve the integration and the text was changed to conform to the standardized control format or to enable the controls to be more usable within a risk management program. Organizations can use the Related Controls section for each Revision 5 control to identify other controls that may also support the transition.",
+"Note: This document is only intended to provide pointers to how Appendix J controls evolved in the integrated catalog of security and privacy controls for Revision 5. It is not intended to provide an example of a complete control selection plan for a privacy program. More information on selecting controls can be found in NIST SP 800-37, Risk Management Framework for Information Systems and Organizations: A System Life Cycle Approach for Security and Privacy; SP 800-53; and SP 800-53B, Control Baselines for Information Systems and Organizations."
+],
+"counts": {
+"rows": 352,
+"rows_joined": 337,
+"rows_not_joined": 15,
+"relationships": {
+"Appendix J enhancement, not joined": 10,
+"Appendix J, no Rev 5 control named": 1,
+"Appendix J, pointed to Rev 5 controls": 25,
+"CMS-defined, not joined": 3,
+"carried under the same id": 293,
+"withdrawn in Rev 5, no successor": 1,
+"withdrawn in Rev 5, successor named": 19
+},
+"framework_ids": 337,
+"pairs": 368,
+"distinct_800_53_ids": 326,
+"distinct_800_53_base_controls": 202,
+"framework_ids_with_a_base_control": 217
+},
+"map_sha256": "ea9714359707891df46c47936a057618e85961cbb81ccf3993e5f5f3e39a7ce1",
+"chain_sha256": "f97d7d15a14b0d5769f1513b2a143dec4ad423c87c8a177fe17eb4152a258433"
+},
+"map": {
+"AC-1": [
+"AC-1"
+],
+"AC-2": [
+"AC-2"
+],
+"AC-2 (1)": [
+"AC-2(1)"
+],
+"AC-2 (2)": [
+"AC-2(2)"
+],
+"AC-2 (3)": [
+"AC-2(3)"
+],
+"AC-2 (4)": [
+"AC-2(4)"
+],
+"AC-2 (7)": [
+"AC-2(7)"
+],
+"AC-3": [
+"AC-3"
+],
+"AC-3 (9)": [
+"AC-3(9)"
+],
+"AC-4": [
+"AC-4"
+],
+"AC-5": [
+"AC-5"
+],
+"AC-6": [
+"AC-6"
+],
+"AC-6 (1)": [
+"AC-6(1)"
+],
+"AC-6 (2)": [
+"AC-6(2)"
+],
+"AC-6 (5)": [
+"AC-6(5)"
+],
+"AC-6 (9)": [
+"AC-6(9)"
+],
+"AC-6 (10)": [
+"AC-6(10)"
+],
+"AC-7": [
+"AC-7"
+],
+"AC-8": [
+"AC-8"
+],
+"AC-10": [
+"AC-10"
+],
+"AC-11": [
+"AC-11"
+],
+"AC-11 (1)": [
+"AC-11(1)"
+],
+"AC-12": [
+"AC-12"
+],
+"AC-14": [
+"AC-14"
+],
+"AC-17": [
+"AC-17"
+],
+"AC-17 (1)": [
+"AC-17(1)"
+],
+"AC-17 (2)": [
+"AC-17(2)"
+],
+"AC-17 (3)": [
+"AC-17(3)"
+],
+"AC-17 (4)": [
+"AC-17(4)"
+],
+"AC-18": [
+"AC-18"
+],
+"AC-18 (1)": [
+"AC-18(1)"
+],
+"AC-19": [
+"AC-19"
+],
+"AC-19 (5)": [
+"AC-19(5)"
+],
+"AC-20": [
+"AC-20"
+],
+"AC-20 (1)": [
+"AC-20(1)"
+],
+"AC-20 (2)": [
+"AC-20(2)"
+],
+"AC-21": [
+"AC-21"
+],
+"AC-22": [
+"AC-22"
+],
+"AT-1": [
+"AT-1"
+],
+"AT-2": [
+"AT-2"
+],
+"AT-2 (2)": [
+"AT-2(2)"
+],
+"AT-3": [
+"AT-3"
+],
+"AT-4": [
+"AT-4"
+],
+"AU-1": [
+"AU-1"
+],
+"AU-2": [
+"AU-2"
+],
+"AU-2 (3)": [
+"AU-2"
+],
+"AU-3": [
+"AU-3"
+],
+"AU-3 (1)": [
+"AU-3(1)"
+],
+"AU-4": [
+"AU-4"
+],
+"AU-5": [
+"AU-5"
+],
+"AU-5 (1)": [
+"AU-5(1)"
+],
+"AU-6": [
+"AU-6"
+],
+"AU-6 (1)": [
+"AU-6(1)"
+],
+"AU-6 (3)": [
+"AU-6(3)"
+],
+"AU-7": [
+"AU-7"
+],
+"AU-7 (1)": [
+"AU-7(1)"
+],
+"AU-8": [
+"AU-8"
+],
+"AU-8 (1)": [
+"SC-45(1)"
+],
+"AU-9": [
+"AU-9"
+],
+"AU-9 (4)": [
+"AU-9(4)"
+],
+"AU-10": [
+"AU-10"
+],
+"AU-11": [
+"AU-11"
+],
+"AU-12": [
+"AU-12"
+],
+"AU-12 (1)": [
+"AU-12(1)"
+],
+"AU-16": [
+"AU-16"
+],
+"CA-1": [
+"CA-1"
+],
+"CA-2": [
+"CA-2"
+],
+"CA-2 (1)": [
+"CA-2(1)"
+],
+"CA-3": [
+"CA-3"
+],
+"CA-3 (5)": [
+"SC-7(5)"
+],
+"CA-5": [
+"CA-5"
+],
+"CA-5 (1)": [
+"CA-5(1)"
+],
+"CA-6": [
+"CA-6"
+],
+"CA-7": [
+"CA-7"
+],
+"CA-7 (1)": [
+"CA-7(1)"
+],
+"CA-9": [
+"CA-9"
+],
+"CM-1": [
+"CM-1"
+],
+"CM-2": [
+"CM-2"
+],
+"CM-2 (1)": [
+"CM-2"
+],
+"CM-2 (3)": [
+"CM-2(3)"
+],
+"CM-3": [
+"CM-3"
+],
+"CM-3 (2)": [
+"CM-3(2)"
+],
+"CM-4": [
+"CM-4"
+],
+"CM-4 (1)": [
+"CM-4(1)"
+],
+"CM-4 (2)": [
+"CM-4(2)"
+],
+"CM-5": [
+"CM-5"
+],
+"CM-5 (1)": [
+"CM-5(1)"
+],
+"CM-5 (5)": [
+"CM-5(5)"
+],
+"CM-6": [
+"CM-6"
+],
+"CM-6 (1)": [
+"CM-6(1)"
+],
+"CM-7": [
+"CM-7"
+],
+"CM-7 (1)": [
+"CM-7(1)"
+],
+"CM-7 (2)": [
+"CM-7(2)"
+],
+"CM-7 (4)": [
+"CM-7(4)"
+],
+"CM-8": [
+"CM-8"
+],
+"CM-8 (1)": [
+"CM-8(1)"
+],
+"CM-8 (3)": [
+"CM-8(3)"
+],
+"CM-8 (5)": [
+"CM-8"
+],
+"CM-9": [
+"CM-9"
+],
+"CM-10": [
+"CM-10"
+],
+"CM-10 (1)": [
+"CM-10(1)"
+],
+"CM-11": [
+"CM-11"
+],
+"CP-1": [
+"CP-1"
+],
+"CP-2": [
+"CP-2"
+],
+"CP-2 (1)": [
+"CP-2(1)"
+],
+"CP-2 (2)": [
+"CP-2(2)"
+],
+"CP-2 (3)": [
+"CP-2(3)"
+],
+"CP-2 (8)": [
+"CP-2(8)"
+],
+"CP-3": [
+"CP-3"
+],
+"CP-4": [
+"CP-4"
+],
+"CP-4 (1)": [
+"CP-4(1)"
+],
+"CP-6": [
+"CP-6"
+],
+"CP-6 (1)": [
+"CP-6(1)"
+],
+"CP-6 (3)": [
+"CP-6(3)"
+],
+"CP-7": [
+"CP-7"
+],
+"CP-7 (1)": [
+"CP-7(1)"
+],
+"CP-7 (2)": [
+"CP-7(2)"
+],
+"CP-7 (3)": [
+"CP-7(3)"
+],
+"CP-8": [
+"CP-8"
+],
+"CP-8 (1)": [
+"CP-8(1)"
+],
+"CP-8 (2)": [
+"CP-8(2)"
+],
+"CP-9": [
+"CP-9"
+],
+"CP-9 (1)": [
+"CP-9(1)"
+],
+"CP-10": [
+"CP-10"
+],
+"CP-10 (2)": [
+"CP-10(2)"
+],
+"IA-1": [
+"IA-1"
+],
+"IA-2": [
+"IA-2"
+],
+"IA-2 (1)": [
+"IA-2(1)"
+],
+"IA-2 (2)": [
+"IA-2(2)"
+],
+"IA-2 (3)": [
+"IA-2(1)"
+],
+"IA-2 (8)": [
+"IA-2(8)"
+],
+"IA-2 (11)": [
+"IA-2(6)"
+],
+"IA-3": [
+"IA-3"
+],
+"IA-4": [
+"IA-4"
+],
+"IA-5": [
+"IA-5"
+],
+"IA-5 (1)": [
+"IA-5(1)"
+],
+"IA-5 (2)": [
+"IA-5(2)"
+],
+"IA-5 (3)": [
+"IA-12(4)"
+],
+"IA-5 (7)": [
+"IA-5(7)"
+],
+"IA-5 (11)": [
+"IA-2(1)",
+"IA-2(2)"
+],
+"IA-6": [
+"IA-6"
+],
+"IA-7": [
+"IA-7"
+],
+"IA-8": [
+"IA-8"
+],
+"IR-1": [
+"IR-1"
+],
+"IR-2": [
+"IR-2"
+],
+"IR-3": [
+"IR-3"
+],
+"IR-3 (2)": [
+"IR-3(2)"
+],
+"IR-4": [
+"IR-4"
+],
+"IR-4 (1)": [
+"IR-4(1)"
+],
+"IR-5": [
+"IR-5"
+],
+"IR-6": [
+"IR-6"
+],
+"IR-6 (1)": [
+"IR-6(1)"
+],
+"IR-7": [
+"IR-7"
+],
+"IR-7 (1)": [
+"IR-7(1)"
+],
+"IR-8": [
+"IR-8"
+],
+"IR-9": [
+"IR-9"
+],
+"MA-1": [
+"MA-1"
+],
+"MA-2": [
+"MA-2"
+],
+"MA-3": [
+"MA-3"
+],
+"MA-3 (1)": [
+"MA-3(1)"
+],
+"MA-3 (2)": [
+"MA-3(2)"
+],
+"MA-3 (3)": [
+"MA-3(3)"
+],
+"MA-4": [
+"MA-4"
+],
+"MA-4 (1)": [
+"MA-4(1)"
+],
+"MA-4 (2)": [
+"MA-1",
+"MA-4"
+],
+"MA-4 (3)": [
+"MA-4(3)"
+],
+"MA-5": [
+"MA-5"
+],
+"MA-6": [
+"MA-6"
+],
+"MP-1": [
+"MP-1"
+],
+"MP-2": [
+"MP-2"
+],
+"MP-3": [
+"MP-3"
+],
+"MP-4": [
+"MP-4"
+],
+"MP-5": [
+"MP-5"
+],
+"MP-5 (4)": [
+"SC-28(1)"
+],
+"MP-6": [
+"MP-6"
+],
+"MP-6 (1)": [
+"MP-6(1)"
+],
+"MP-6 (2)": [
+"MP-6(2)"
+],
+"MP-7": [
+"MP-7"
+],
+"MP-7 (1)": [
+"MP-7"
+],
+"PE-1": [
+"PE-1"
+],
+"PE-2": [
+"PE-2"
+],
+"PE-2 (1)": [
+"PE-2(1)"
+],
+"PE-3": [
+"PE-3"
+],
+"PE-4": [
+"PE-4"
+],
+"PE-5": [
+"PE-5"
+],
+"PE-6": [
+"PE-6"
+],
+"PE-6 (1)": [
+"PE-6(1)"
+],
+"PE-8": [
+"PE-8"
+],
+"PE-9": [
+"PE-9"
+],
+"PE-10": [
+"PE-10"
+],
+"PE-11": [
+"PE-11"
+],
+"PE-12": [
+"PE-12"
+],
+"PE-13": [
+"PE-13"
+],
+"PE-13 (1)": [
+"PE-13(1)"
+],
+"PE-13 (2)": [
+"PE-13(2)"
+],
+"PE-13 (3)": [
+"PE-13(2)"
+],
+"PE-14": [
+"PE-14"
+],
+"PE-15": [
+"PE-15"
+],
+"PE-16": [
+"PE-16"
+],
+"PE-17": [
+"PE-17"
+],
+"PE-18": [
+"PE-18"
+],
+"PL-1": [
+"PL-1"
+],
+"PL-2": [
+"PL-2"
+],
+"PL-2 (3)": [
+"PL-2"
+],
+"PL-4": [
+"PL-4"
+],
+"PL-4 (1)": [
+"PL-4(1)"
+],
+"PL-8": [
+"PL-8"
+],
+"PS-1": [
+"PS-1"
+],
+"PS-2": [
+"PS-2"
+],
+"PS-3": [
+"PS-3"
+],
+"PS-4": [
+"PS-4"
+],
+"PS-5": [
+"PS-5"
+],
+"PS-6": [
+"PS-6"
+],
+"PS-7": [
+"PS-7"
+],
+"PS-8": [
+"PS-8"
+],
+"RA-1": [
+"RA-1"
+],
+"RA-2": [
+"RA-2"
+],
+"RA-3": [
+"RA-3"
+],
+"RA-5": [
+"RA-5"
+],
+"RA-5 (1)": [
+"RA-5"
+],
+"RA-5 (2)": [
+"RA-5(2)"
+],
+"RA-5 (3)": [
+"RA-5(3)"
+],
+"RA-5 (5)": [
+"RA-5(5)"
+],
+"SA-1": [
+"SA-1"
+],
+"SA-2": [
+"SA-2"
+],
+"SA-3": [
+"SA-3"
+],
+"SA-4": [
+"SA-4"
+],
+"SA-4 (1)": [
+"SA-4(1)"
+],
+"SA-4 (2)": [
+"SA-4(2)"
+],
+"SA-4 (9)": [
+"SA-4(9)"
+],
+"SA-5": [
+"SA-5"
+],
+"SA-8": [
+"SA-8"
+],
+"SA-9": [
+"SA-9"
+],
+"SA-9 (1)": [
+"SA-9(1)"
+],
+"SA-9 (2)": [
+"SA-9(2)"
+],
+"SA-9 (5)": [
+"SA-9(5)"
+],
+"SA-10": [
+"SA-10"
+],
+"SA-11": [
+"SA-11"
+],
+"SA-11 (1)": [
+"SA-11(1)"
+],
+"SA-22": [
+"SA-22"
+],
+"SC-1": [
+"SC-1"
+],
+"SC-2": [
+"SC-2"
+],
+"SC-4": [
+"SC-4"
+],
+"SC-5": [
+"SC-5"
+],
+"SC-6": [
+"SC-6"
+],
+"SC-7": [
+"SC-7"
+],
+"SC-7 (3)": [
+"SC-7(3)"
+],
+"SC-7 (4)": [
+"SC-7(4)"
+],
+"SC-7 (5)": [
+"SC-7(5)"
+],
+"SC-7 (7)": [
+"SC-7(7)"
+],
+"SC-7 (8)": [
+"SC-7(8)"
+],
+"SC-7 (12)": [
+"SC-7(12)"
+],
+"SC-7 (13)": [
+"SC-7(13)"
+],
+"SC-7 (18)": [
+"SC-7(18)"
+],
+"SC-8": [
+"SC-8"
+],
+"SC-8 (1)": [
+"SC-8(1)"
+],
+"SC-8 (2)": [
+"SC-8(2)"
+],
+"SC-10": [
+"SC-10"
+],
+"SC-12": [
+"SC-12"
+],
+"SC-12 (2)": [
+"SC-12(2)"
+],
+"SC-13": [
+"SC-13"
+],
+"SC-15": [
+"SC-15"
+],
+"SC-17": [
+"SC-17"
+],
+"SC-18": [
+"SC-18"
+],
+"SC-20": [
+"SC-20"
+],
+"SC-21": [
+"SC-21"
+],
+"SC-22": [
+"SC-22"
+],
+"SC-23": [
+"SC-23"
+],
+"SC-28": [
+"SC-28"
+],
+"SC-32": [
+"SC-32"
+],
+"SC-39": [
+"SC-39"
+],
+"SI-1": [
+"SI-1"
+],
+"SI-2": [
+"SI-2"
+],
+"SI-2 (1)": [
+"PL-9"
+],
+"SI-2 (2)": [
+"SI-2(2)"
+],
+"SI-3": [
+"SI-3"
+],
+"SI-3 (1)": [
+"PL-9"
+],
+"SI-3 (2)": [
+"SI-3"
+],
+"SI-4": [
+"SI-4"
+],
+"SI-4 (1)": [
+"SI-4(1)"
+],
+"SI-4 (2)": [
+"SI-4(2)"
+],
+"SI-4 (4)": [
+"SI-4(4)"
+],
+"SI-4 (5)": [
+"SI-4(5)"
+],
+"SI-4 (14)": [
+"SI-4(14)"
+],
+"SI-5": [
+"SI-5"
+],
+"SI-6": [
+"SI-6"
+],
+"SI-7": [
+"SI-7"
+],
+"SI-7 (1)": [
+"SI-7(1)"
+],
+"SI-7 (7)": [
+"SI-7(7)"
+],
+"SI-8": [
+"SI-8"
+],
+"SI-8 (1)": [
+"PL-9"
+],
+"SI-8 (2)": [
+"SI-8(2)"
+],
+"SI-10": [
+"SI-10"
+],
+"SI-11": [
+"SI-11"
+],
+"SI-12": [
+"SI-12"
+],
+"SI-16": [
+"SI-16"
+],
+"PM-1": [
+"PM-1"
+],
+"PM-2": [
+"PM-2"
+],
+"PM-3": [
+"PM-3"
+],
+"PM-4": [
+"PM-4"
+],
+"PM-5": [
+"PM-5"
+],
+"PM-6": [
+"PM-6"
+],
+"PM-7": [
+"PM-7"
+],
+"PM-8": [
+"PM-8"
+],
+"PM-9": [
+"PM-9"
+],
+"PM-10": [
+"PM-10"
+],
+"PM-11": [
+"PM-11"
+],
+"PM-12": [
+"PM-12"
+],
+"PM-13": [
+"PM-13"
+],
+"PM-14": [
+"PM-14"
+],
+"PM-15": [
+"PM-15"
+],
+"PM-16": [
+"PM-16"
+],
+"AP-1": [
+"PT-2"
+],
+"AP-2": [
+"PT-3"
+],
+"AR-1": [
+"PM-3",
+"PM-18",
+"PM-19"
+],
+"AR-2": [
+"RA-3",
+"RA-8"
+],
+"AR-3": [
+"SA-1",
+"SA-4",
+"SA-9"
+],
+"AR-4": [
+"CA-2"
+],
+"AR-5": [
+"AT-1",
+"AT-2",
+"AT-3",
+"PL-4"
+],
+"AR-6": [
+"PM-27"
+],
+"AR-8": [
+"PM-21"
+],
+"DI-1": [
+"PM-22",
+"SI-18"
+],
+"DI-2": [
+"PM-24",
+"SI-1"
+],
+"DM-1": [
+"PM-5(1)",
+"SA-8(33)",
+"SI-12(1)"
+],
+"DM-2": [
+"MP-6",
+"SI-12",
+"SI-12(3)"
+],
+"DM-3": [
+"PM-25",
+"SI-12(2)"
+],
+"IP-1": [
+"PT-4"
+],
+"IP-2": [
+"AC-1",
+"AC-3(14)",
+"PM-20",
+"PT-5",
+"PT-6"
+],
+"IP-3": [
+"PM-22",
+"SI-18",
+"SI-18(4)",
+"SI-18(5)"
+],
+"IP-4": [
+"PM-26"
+],
+"SE-1": [
+"PM-5(1)"
+],
+"SE-2": [
+"IR-8",
+"IR-8(1)"
+],
+"TR-1": [
+"PT-5",
+"PT-5(1)"
+],
+"TR-2": [
+"PT-5(2)",
+"PT-6"
+],
+"TR-3": [
+"PM-20"
+],
+"UL-1": [
+"PT-3"
+],
+"UL-2": [
+"AC-21",
+"AT-3(5)",
+"AU-2",
+"PT-2",
+"PT-3"
+]
+},
+"chain": {
+"AC-1": {
+"r4": "AC-1",
+"r5": [
+"AC-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-2": {
+"r4": "AC-2",
+"r5": [
+"AC-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-2 (1)": {
+"r4": "AC-2(1)",
+"r5": [
+"AC-2(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-2 (2)": {
+"r4": "AC-2(2)",
+"r5": [
+"AC-2(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-2 (3)": {
+"r4": "AC-2(3)",
+"r5": [
+"AC-2(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-2 (4)": {
+"r4": "AC-2(4)",
+"r5": [
+"AC-2(4)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-2 (7)": {
+"r4": "AC-2(7)",
+"r5": [
+"AC-2(7)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-3": {
+"r4": "AC-3",
+"r5": [
+"AC-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-3 (9)": {
+"r4": "AC-3(9)",
+"r5": [
+"AC-3(9)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-4": {
+"r4": "AC-4",
+"r5": [
+"AC-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-5": {
+"r4": "AC-5",
+"r5": [
+"AC-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-6": {
+"r4": "AC-6",
+"r5": [
+"AC-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-6 (1)": {
+"r4": "AC-6(1)",
+"r5": [
+"AC-6(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-6 (2)": {
+"r4": "AC-6(2)",
+"r5": [
+"AC-6(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-6 (5)": {
+"r4": "AC-6(5)",
+"r5": [
+"AC-6(5)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-6 (9)": {
+"r4": "AC-6(9)",
+"r5": [
+"AC-6(9)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-6 (10)": {
+"r4": "AC-6(10)",
+"r5": [
+"AC-6(10)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-7": {
+"r4": "AC-7",
+"r5": [
+"AC-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-8": {
+"r4": "AC-8",
+"r5": [
+"AC-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-10": {
+"r4": "AC-10",
+"r5": [
+"AC-10"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-11": {
+"r4": "AC-11",
+"r5": [
+"AC-11"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-11 (1)": {
+"r4": "AC-11(1)",
+"r5": [
+"AC-11(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-12": {
+"r4": "AC-12",
+"r5": [
+"AC-12"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-14": {
+"r4": "AC-14",
+"r5": [
+"AC-14"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-17": {
+"r4": "AC-17",
+"r5": [
+"AC-17"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-17 (1)": {
+"r4": "AC-17(1)",
+"r5": [
+"AC-17(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-17 (2)": {
+"r4": "AC-17(2)",
+"r5": [
+"AC-17(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-17 (3)": {
+"r4": "AC-17(3)",
+"r5": [
+"AC-17(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-17 (4)": {
+"r4": "AC-17(4)",
+"r5": [
+"AC-17(4)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-18": {
+"r4": "AC-18",
+"r5": [
+"AC-18"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-18 (1)": {
+"r4": "AC-18(1)",
+"r5": [
+"AC-18(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AC-19": {
+"r4": "AC-19",
+"r5": [
+"AC-19"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-19 (5)": {
+"r4": "AC-19(5)",
+"r5": [
+"AC-19(5)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-20": {
+"r4": "AC-20",
+"r5": [
+"AC-20"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-20 (1)": {
+"r4": "AC-20(1)",
+"r5": [
+"AC-20(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-20 (2)": {
+"r4": "AC-20(2)",
+"r5": [
+"AC-20(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-21": {
+"r4": "AC-21",
+"r5": [
+"AC-21"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AC-22": {
+"r4": "AC-22",
+"r5": [
+"AC-22"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AT-1": {
+"r4": "AT-1",
+"r5": [
+"AT-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AT-2": {
+"r4": "AT-2",
+"r5": [
+"AT-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AT-2 (2)": {
+"r4": "AT-2(2)",
+"r5": [
+"AT-2(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AT-3": {
+"r4": "AT-3",
+"r5": [
+"AT-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AT-4": {
+"r4": "AT-4",
+"r5": [
+"AT-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AU-1": {
+"r4": "AU-1",
+"r5": [
+"AU-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AU-2": {
+"r4": "AU-2",
+"r5": [
+"AU-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AU-2 (3)": {
+"r4": "AU-2(3)",
+"r5": [
+"AU-2"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into AU-2"
+},
+"AU-3": {
+"r4": "AU-3",
+"r5": [
+"AU-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AU-3 (1)": {
+"r4": "AU-3(1)",
+"r5": [
+"AU-3(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AU-4": {
+"r4": "AU-4",
+"r5": [
+"AU-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AU-5": {
+"r4": "AU-5",
+"r5": [
+"AU-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AU-5 (1)": {
+"r4": "AU-5(1)",
+"r5": [
+"AU-5(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AU-6": {
+"r4": "AU-6",
+"r5": [
+"AU-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AU-6 (1)": {
+"r4": "AU-6(1)",
+"r5": [
+"AU-6(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AU-6 (3)": {
+"r4": "AU-6(3)",
+"r5": [
+"AU-6(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AU-7": {
+"r4": "AU-7",
+"r5": [
+"AU-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AU-7 (1)": {
+"r4": "AU-7(1)",
+"r5": [
+"AU-7(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AU-8": {
+"r4": "AU-8",
+"r5": [
+"AU-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AU-8 (1)": {
+"r4": "AU-8(1)",
+"r5": [
+"SC-45(1)"
+],
+"relationship": "Withdrawn in Rev 5: Moved to SC-45(1)"
+},
+"AU-9": {
+"r4": "AU-9",
+"r5": [
+"AU-9"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"AU-9 (4)": {
+"r4": "AU-9(4)",
+"r5": [
+"AU-9(4)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AU-10": {
+"r4": "AU-10",
+"r5": [
+"AU-10"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AU-11": {
+"r4": "AU-11",
+"r5": [
+"AU-11"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AU-12": {
+"r4": "AU-12",
+"r5": [
+"AU-12"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AU-12 (1)": {
+"r4": "AU-12(1)",
+"r5": [
+"AU-12(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AU-16": {
+"r4": "AU-16",
+"r5": [
+"AU-16"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CA-1": {
+"r4": "CA-1",
+"r5": [
+"CA-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CA-2": {
+"r4": "CA-2",
+"r5": [
+"CA-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CA-2 (1)": {
+"r4": "CA-2(1)",
+"r5": [
+"CA-2(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CA-3": {
+"r4": "CA-3",
+"r5": [
+"CA-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CA-3 (5)": {
+"r4": "CA-3(5)",
+"r5": [
+"SC-7(5)"
+],
+"relationship": "Withdrawn in Rev 5: Moved to SC-7(5)"
+},
+"CA-5": {
+"r4": "CA-5",
+"r5": [
+"CA-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CA-5 (1)": {
+"r4": "CA-5(1)",
+"r5": [
+"CA-5(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CA-6": {
+"r4": "CA-6",
+"r5": [
+"CA-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CA-7": {
+"r4": "CA-7",
+"r5": [
+"CA-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CA-7 (1)": {
+"r4": "CA-7(1)",
+"r5": [
+"CA-7(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CA-9": {
+"r4": "CA-9",
+"r5": [
+"CA-9"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-1": {
+"r4": "CM-1",
+"r5": [
+"CM-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-2": {
+"r4": "CM-2",
+"r5": [
+"CM-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-2 (1)": {
+"r4": "CM-2(1)",
+"r5": [
+"CM-2"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into CM-2"
+},
+"CM-2 (3)": {
+"r4": "CM-2(3)",
+"r5": [
+"CM-2(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-3": {
+"r4": "CM-3",
+"r5": [
+"CM-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CM-3 (2)": {
+"r4": "CM-3(2)",
+"r5": [
+"CM-3(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CM-4": {
+"r4": "CM-4",
+"r5": [
+"CM-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-4 (1)": {
+"r4": "CM-4(1)",
+"r5": [
+"CM-4(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-4 (2)": {
+"r4": "CM-4(2)",
+"r5": [
+"CM-4(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-5": {
+"r4": "CM-5",
+"r5": [
+"CM-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CM-5 (1)": {
+"r4": "CM-5(1)",
+"r5": [
+"CM-5(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-5 (5)": {
+"r4": "CM-5(5)",
+"r5": [
+"CM-5(5)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CM-6": {
+"r4": "CM-6",
+"r5": [
+"CM-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-6 (1)": {
+"r4": "CM-6(1)",
+"r5": [
+"CM-6(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-7": {
+"r4": "CM-7",
+"r5": [
+"CM-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-7 (1)": {
+"r4": "CM-7(1)",
+"r5": [
+"CM-7(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-7 (2)": {
+"r4": "CM-7(2)",
+"r5": [
+"CM-7(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-7 (4)": {
+"r4": "CM-7(4)",
+"r5": [
+"CM-7(4)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CM-8": {
+"r4": "CM-8",
+"r5": [
+"CM-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-8 (1)": {
+"r4": "CM-8(1)",
+"r5": [
+"CM-8(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CM-8 (3)": {
+"r4": "CM-8(3)",
+"r5": [
+"CM-8(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-8 (5)": {
+"r4": "CM-8(5)",
+"r5": [
+"CM-8"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into CM-8"
+},
+"CM-9": {
+"r4": "CM-9",
+"r5": [
+"CM-9"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CM-10": {
+"r4": "CM-10",
+"r5": [
+"CM-10"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CM-10 (1)": {
+"r4": "CM-10(1)",
+"r5": [
+"CM-10(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CM-11": {
+"r4": "CM-11",
+"r5": [
+"CM-11"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-1": {
+"r4": "CP-1",
+"r5": [
+"CP-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CP-2": {
+"r4": "CP-2",
+"r5": [
+"CP-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CP-2 (1)": {
+"r4": "CP-2(1)",
+"r5": [
+"CP-2(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-2 (2)": {
+"r4": "CP-2(2)",
+"r5": [
+"CP-2(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-2 (3)": {
+"r4": "CP-2(3)",
+"r5": [
+"CP-2(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-2 (8)": {
+"r4": "CP-2(8)",
+"r5": [
+"CP-2(8)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CP-3": {
+"r4": "CP-3",
+"r5": [
+"CP-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CP-4": {
+"r4": "CP-4",
+"r5": [
+"CP-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-4 (1)": {
+"r4": "CP-4(1)",
+"r5": [
+"CP-4(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-6": {
+"r4": "CP-6",
+"r5": [
+"CP-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-6 (1)": {
+"r4": "CP-6(1)",
+"r5": [
+"CP-6(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-6 (3)": {
+"r4": "CP-6(3)",
+"r5": [
+"CP-6(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-7": {
+"r4": "CP-7",
+"r5": [
+"CP-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CP-7 (1)": {
+"r4": "CP-7(1)",
+"r5": [
+"CP-7(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-7 (2)": {
+"r4": "CP-7(2)",
+"r5": [
+"CP-7(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-7 (3)": {
+"r4": "CP-7(3)",
+"r5": [
+"CP-7(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-8": {
+"r4": "CP-8",
+"r5": [
+"CP-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-8 (1)": {
+"r4": "CP-8(1)",
+"r5": [
+"CP-8(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-8 (2)": {
+"r4": "CP-8(2)",
+"r5": [
+"CP-8(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-9": {
+"r4": "CP-9",
+"r5": [
+"CP-9"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CP-9 (1)": {
+"r4": "CP-9(1)",
+"r5": [
+"CP-9(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"CP-10": {
+"r4": "CP-10",
+"r5": [
+"CP-10"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"CP-10 (2)": {
+"r4": "CP-10(2)",
+"r5": [
+"CP-10(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"IA-1": {
+"r4": "IA-1",
+"r5": [
+"IA-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IA-2": {
+"r4": "IA-2",
+"r5": [
+"IA-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"IA-2 (1)": {
+"r4": "IA-2(1)",
+"r5": [
+"IA-2(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IA-2 (2)": {
+"r4": "IA-2(2)",
+"r5": [
+"IA-2(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IA-2 (3)": {
+"r4": "IA-2(3)",
+"r5": [
+"IA-2(1)"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into IA-2(1)"
+},
+"IA-2 (8)": {
+"r4": "IA-2(8)",
+"r5": [
+"IA-2(8)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IA-2 (11)": {
+"r4": "IA-2(11)",
+"r5": [
+"IA-2(6)"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into IA-2(6)"
+},
+"IA-3": {
+"r4": "IA-3",
+"r5": [
+"IA-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"IA-4": {
+"r4": "IA-4",
+"r5": [
+"IA-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IA-5": {
+"r4": "IA-5",
+"r5": [
+"IA-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IA-5 (1)": {
+"r4": "IA-5(1)",
+"r5": [
+"IA-5(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IA-5 (2)": {
+"r4": "IA-5(2)",
+"r5": [
+"IA-5(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"IA-5 (3)": {
+"r4": "IA-5(3)",
+"r5": [
+"IA-12(4)"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into IA-12(4)"
+},
+"IA-5 (7)": {
+"r4": "IA-5(7)",
+"r5": [
+"IA-5(7)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"IA-5 (11)": {
+"r4": "IA-5(11)",
+"r5": [
+"IA-2(1)",
+"IA-2(2)"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into IA-2(1) and IA-2(2)"
+},
+"IA-6": {
+"r4": "IA-6",
+"r5": [
+"IA-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"IA-7": {
+"r4": "IA-7",
+"r5": [
+"IA-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"IA-8": {
+"r4": "IA-8",
+"r5": [
+"IA-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"IR-1": {
+"r4": "IR-1",
+"r5": [
+"IR-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IR-2": {
+"r4": "IR-2",
+"r5": [
+"IR-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IR-3": {
+"r4": "IR-3",
+"r5": [
+"IR-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"IR-3 (2)": {
+"r4": "IR-3(2)",
+"r5": [
+"IR-3(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"IR-4": {
+"r4": "IR-4",
+"r5": [
+"IR-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IR-4 (1)": {
+"r4": "IR-4(1)",
+"r5": [
+"IR-4(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IR-5": {
+"r4": "IR-5",
+"r5": [
+"IR-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IR-6": {
+"r4": "IR-6",
+"r5": [
+"IR-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IR-6 (1)": {
+"r4": "IR-6(1)",
+"r5": [
+"IR-6(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IR-7": {
+"r4": "IR-7",
+"r5": [
+"IR-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IR-7 (1)": {
+"r4": "IR-7(1)",
+"r5": [
+"IR-7(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IR-8": {
+"r4": "IR-8",
+"r5": [
+"IR-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"IR-9": {
+"r4": "IR-9",
+"r5": [
+"IR-9"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"MA-1": {
+"r4": "MA-1",
+"r5": [
+"MA-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"MA-2": {
+"r4": "MA-2",
+"r5": [
+"MA-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"MA-3": {
+"r4": "MA-3",
+"r5": [
+"MA-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"MA-3 (1)": {
+"r4": "MA-3(1)",
+"r5": [
+"MA-3(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MA-3 (2)": {
+"r4": "MA-3(2)",
+"r5": [
+"MA-3(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MA-3 (3)": {
+"r4": "MA-3(3)",
+"r5": [
+"MA-3(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MA-4": {
+"r4": "MA-4",
+"r5": [
+"MA-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MA-4 (1)": {
+"r4": "MA-4(1)",
+"r5": [
+"MA-4(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"MA-4 (2)": {
+"r4": "MA-4(2)",
+"r5": [
+"MA-1",
+"MA-4"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into MA-1 and MA-4"
+},
+"MA-4 (3)": {
+"r4": "MA-4(3)",
+"r5": [
+"MA-4(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MA-5": {
+"r4": "MA-5",
+"r5": [
+"MA-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MA-6": {
+"r4": "MA-6",
+"r5": [
+"MA-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MP-1": {
+"r4": "MP-1",
+"r5": [
+"MP-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"MP-2": {
+"r4": "MP-2",
+"r5": [
+"MP-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MP-3": {
+"r4": "MP-3",
+"r5": [
+"MP-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MP-4": {
+"r4": "MP-4",
+"r5": [
+"MP-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MP-5": {
+"r4": "MP-5",
+"r5": [
+"MP-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MP-5 (4)": {
+"r4": "MP-5(4)",
+"r5": [
+"SC-28(1)"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into SC-28(1)."
+},
+"MP-6": {
+"r4": "MP-6",
+"r5": [
+"MP-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"MP-6 (1)": {
+"r4": "MP-6(1)",
+"r5": [
+"MP-6(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MP-6 (2)": {
+"r4": "MP-6(2)",
+"r5": [
+"MP-6(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"MP-7": {
+"r4": "MP-7",
+"r5": [
+"MP-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"MP-7 (1)": {
+"r4": "MP-7(1)",
+"r5": [
+"MP-7"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into MP-7"
+},
+"PE-1": {
+"r4": "PE-1",
+"r5": [
+"PE-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PE-2": {
+"r4": "PE-2",
+"r5": [
+"PE-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PE-2 (1)": {
+"r4": "PE-2(1)",
+"r5": [
+"PE-2(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PE-3": {
+"r4": "PE-3",
+"r5": [
+"PE-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PE-4": {
+"r4": "PE-4",
+"r5": [
+"PE-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PE-5": {
+"r4": "PE-5",
+"r5": [
+"PE-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PE-6": {
+"r4": "PE-6",
+"r5": [
+"PE-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PE-6 (1)": {
+"r4": "PE-6(1)",
+"r5": [
+"PE-6(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PE-8": {
+"r4": "PE-8",
+"r5": [
+"PE-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PE-9": {
+"r4": "PE-9",
+"r5": [
+"PE-9"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PE-10": {
+"r4": "PE-10",
+"r5": [
+"PE-10"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PE-11": {
+"r4": "PE-11",
+"r5": [
+"PE-11"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PE-12": {
+"r4": "PE-12",
+"r5": [
+"PE-12"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PE-13": {
+"r4": "PE-13",
+"r5": [
+"PE-13"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PE-13 (1)": {
+"r4": "PE-13(1)",
+"r5": [
+"PE-13(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PE-13 (2)": {
+"r4": "PE-13(2)",
+"r5": [
+"PE-13(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PE-13 (3)": {
+"r4": "PE-13(3)",
+"r5": [
+"PE-13(2)"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into PE-13(2)"
+},
+"PE-14": {
+"r4": "PE-14",
+"r5": [
+"PE-14"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PE-15": {
+"r4": "PE-15",
+"r5": [
+"PE-15"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PE-16": {
+"r4": "PE-16",
+"r5": [
+"PE-16"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PE-17": {
+"r4": "PE-17",
+"r5": [
+"PE-17"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PE-18": {
+"r4": "PE-18",
+"r5": [
+"PE-18"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PL-1": {
+"r4": "PL-1",
+"r5": [
+"PL-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PL-2": {
+"r4": "PL-2",
+"r5": [
+"PL-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PL-2 (3)": {
+"r4": "PL-2(3)",
+"r5": [
+"PL-2"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into PL-2"
+},
+"PL-4": {
+"r4": "PL-4",
+"r5": [
+"PL-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PL-4 (1)": {
+"r4": "PL-4(1)",
+"r5": [
+"PL-4(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PL-8": {
+"r4": "PL-8",
+"r5": [
+"PL-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PS-1": {
+"r4": "PS-1",
+"r5": [
+"PS-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PS-2": {
+"r4": "PS-2",
+"r5": [
+"PS-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PS-3": {
+"r4": "PS-3",
+"r5": [
+"PS-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PS-4": {
+"r4": "PS-4",
+"r5": [
+"PS-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PS-5": {
+"r4": "PS-5",
+"r5": [
+"PS-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PS-6": {
+"r4": "PS-6",
+"r5": [
+"PS-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PS-7": {
+"r4": "PS-7",
+"r5": [
+"PS-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PS-8": {
+"r4": "PS-8",
+"r5": [
+"PS-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"RA-1": {
+"r4": "RA-1",
+"r5": [
+"RA-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"RA-2": {
+"r4": "RA-2",
+"r5": [
+"RA-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"RA-3": {
+"r4": "RA-3",
+"r5": [
+"RA-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"RA-5": {
+"r4": "RA-5",
+"r5": [
+"RA-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"RA-5 (1)": {
+"r4": "RA-5(1)",
+"r5": [
+"RA-5"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into RA-5"
+},
+"RA-5 (2)": {
+"r4": "RA-5(2)",
+"r5": [
+"RA-5(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"RA-5 (3)": {
+"r4": "RA-5(3)",
+"r5": [
+"RA-5(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"RA-5 (5)": {
+"r4": "RA-5(5)",
+"r5": [
+"RA-5(5)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SA-1": {
+"r4": "SA-1",
+"r5": [
+"SA-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SA-2": {
+"r4": "SA-2",
+"r5": [
+"SA-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SA-3": {
+"r4": "SA-3",
+"r5": [
+"SA-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SA-4": {
+"r4": "SA-4",
+"r5": [
+"SA-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SA-4 (1)": {
+"r4": "SA-4(1)",
+"r5": [
+"SA-4(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SA-4 (2)": {
+"r4": "SA-4(2)",
+"r5": [
+"SA-4(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SA-4 (9)": {
+"r4": "SA-4(9)",
+"r5": [
+"SA-4(9)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SA-5": {
+"r4": "SA-5",
+"r5": [
+"SA-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SA-8": {
+"r4": "SA-8",
+"r5": [
+"SA-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SA-9": {
+"r4": "SA-9",
+"r5": [
+"SA-9"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SA-9 (1)": {
+"r4": "SA-9(1)",
+"r5": [
+"SA-9(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SA-9 (2)": {
+"r4": "SA-9(2)",
+"r5": [
+"SA-9(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SA-9 (5)": {
+"r4": "SA-9(5)",
+"r5": [
+"SA-9(5)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SA-10": {
+"r4": "SA-10",
+"r5": [
+"SA-10"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SA-11": {
+"r4": "SA-11",
+"r5": [
+"SA-11"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SA-11 (1)": {
+"r4": "SA-11(1)",
+"r5": [
+"SA-11(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SA-22": {
+"r4": "SA-22",
+"r5": [
+"SA-22"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-1": {
+"r4": "SC-1",
+"r5": [
+"SC-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-2": {
+"r4": "SC-2",
+"r5": [
+"SC-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-4": {
+"r4": "SC-4",
+"r5": [
+"SC-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-5": {
+"r4": "SC-5",
+"r5": [
+"SC-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-6": {
+"r4": "SC-6",
+"r5": [
+"SC-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-7": {
+"r4": "SC-7",
+"r5": [
+"SC-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-7 (3)": {
+"r4": "SC-7(3)",
+"r5": [
+"SC-7(3)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-7 (4)": {
+"r4": "SC-7(4)",
+"r5": [
+"SC-7(4)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-7 (5)": {
+"r4": "SC-7(5)",
+"r5": [
+"SC-7(5)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-7 (7)": {
+"r4": "SC-7(7)",
+"r5": [
+"SC-7(7)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-7 (8)": {
+"r4": "SC-7(8)",
+"r5": [
+"SC-7(8)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-7 (12)": {
+"r4": "SC-7(12)",
+"r5": [
+"SC-7(12)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-7 (13)": {
+"r4": "SC-7(13)",
+"r5": [
+"SC-7(13)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-7 (18)": {
+"r4": "SC-7(18)",
+"r5": [
+"SC-7(18)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-8": {
+"r4": "SC-8",
+"r5": [
+"SC-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-8 (1)": {
+"r4": "SC-8(1)",
+"r5": [
+"SC-8(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-8 (2)": {
+"r4": "SC-8(2)",
+"r5": [
+"SC-8(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-10": {
+"r4": "SC-10",
+"r5": [
+"SC-10"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-12": {
+"r4": "SC-12",
+"r5": [
+"SC-12"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-12 (2)": {
+"r4": "SC-12(2)",
+"r5": [
+"SC-12(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-13": {
+"r4": "SC-13",
+"r5": [
+"SC-13"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-15": {
+"r4": "SC-15",
+"r5": [
+"SC-15"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-17": {
+"r4": "SC-17",
+"r5": [
+"SC-17"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-18": {
+"r4": "SC-18",
+"r5": [
+"SC-18"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-20": {
+"r4": "SC-20",
+"r5": [
+"SC-20"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-21": {
+"r4": "SC-21",
+"r5": [
+"SC-21"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-22": {
+"r4": "SC-22",
+"r5": [
+"SC-22"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-23": {
+"r4": "SC-23",
+"r5": [
+"SC-23"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-28": {
+"r4": "SC-28",
+"r5": [
+"SC-28"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SC-32": {
+"r4": "SC-32",
+"r5": [
+"SC-32"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SC-39": {
+"r4": "SC-39",
+"r5": [
+"SC-39"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SI-1": {
+"r4": "SI-1",
+"r5": [
+"SI-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SI-2": {
+"r4": "SI-2",
+"r5": [
+"SI-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SI-2 (1)": {
+"r4": "SI-2(1)",
+"r5": [
+"PL-9"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into PL-9"
+},
+"SI-2 (2)": {
+"r4": "SI-2(2)",
+"r5": [
+"SI-2(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SI-3": {
+"r4": "SI-3",
+"r5": [
+"SI-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SI-3 (1)": {
+"r4": "SI-3(1)",
+"r5": [
+"PL-9"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into PL-9"
+},
+"SI-3 (2)": {
+"r4": "SI-3(2)",
+"r5": [
+"SI-3"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into SI-3"
+},
+"SI-4": {
+"r4": "SI-4",
+"r5": [
+"SI-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SI-4 (1)": {
+"r4": "SI-4(1)",
+"r5": [
+"SI-4(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SI-4 (2)": {
+"r4": "SI-4(2)",
+"r5": [
+"SI-4(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SI-4 (4)": {
+"r4": "SI-4(4)",
+"r5": [
+"SI-4(4)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SI-4 (5)": {
+"r4": "SI-4(5)",
+"r5": [
+"SI-4(5)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SI-4 (14)": {
+"r4": "SI-4(14)",
+"r5": [
+"SI-4(14)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SI-5": {
+"r4": "SI-5",
+"r5": [
+"SI-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SI-6": {
+"r4": "SI-6",
+"r5": [
+"SI-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SI-7": {
+"r4": "SI-7",
+"r5": [
+"SI-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SI-7 (1)": {
+"r4": "SI-7(1)",
+"r5": [
+"SI-7(1)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SI-7 (7)": {
+"r4": "SI-7(7)",
+"r5": [
+"SI-7(7)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SI-8": {
+"r4": "SI-8",
+"r5": [
+"SI-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SI-8 (1)": {
+"r4": "SI-8(1)",
+"r5": [
+"PL-9"
+],
+"relationship": "Withdrawn in Rev 5: Incorporated into PL-9"
+},
+"SI-8 (2)": {
+"r4": "SI-8(2)",
+"r5": [
+"SI-8(2)"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SI-10": {
+"r4": "SI-10",
+"r5": [
+"SI-10"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SI-11": {
+"r4": "SI-11",
+"r5": [
+"SI-11"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"SI-12": {
+"r4": "SI-12",
+"r5": [
+"SI-12"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"SI-16": {
+"r4": "SI-16",
+"r5": [
+"SI-16"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PM-1": {
+"r4": "PM-1",
+"r5": [
+"PM-1"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PM-2": {
+"r4": "PM-2",
+"r5": [
+"PM-2"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PM-3": {
+"r4": "PM-3",
+"r5": [
+"PM-3"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PM-4": {
+"r4": "PM-4",
+"r5": [
+"PM-4"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PM-5": {
+"r4": "PM-5",
+"r5": [
+"PM-5"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PM-6": {
+"r4": "PM-6",
+"r5": [
+"PM-6"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PM-7": {
+"r4": "PM-7",
+"r5": [
+"PM-7"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PM-8": {
+"r4": "PM-8",
+"r5": [
+"PM-8"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PM-9": {
+"r4": "PM-9",
+"r5": [
+"PM-9"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PM-10": {
+"r4": "PM-10",
+"r5": [
+"PM-10"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PM-11": {
+"r4": "PM-11",
+"r5": [
+"PM-11"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PM-12": {
+"r4": "PM-12",
+"r5": [
+"PM-12"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PM-13": {
+"r4": "PM-13",
+"r5": [
+"PM-13"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks more than an editorial or administrative change"
+},
+"PM-14": {
+"r4": "PM-14",
+"r5": [
+"PM-14"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PM-15": {
+"r4": "PM-15",
+"r5": [
+"PM-15"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"PM-16": {
+"r4": "PM-16",
+"r5": [
+"PM-16"
+],
+"relationship": "carried into Rev 5 under the same id; NIST marks no more than an editorial or administrative change"
+},
+"AP-1": {
+"r4": "AP-1",
+"r5": [
+"PT-2"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PT-2"
+},
+"AP-2": {
+"r4": "AP-2",
+"r5": [
+"PT-3"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PT-3"
+},
+"AR-1": {
+"r4": "AR-1",
+"r5": [
+"PM-3",
+"PM-18",
+"PM-19"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PM-3, PM-18, PM-19"
+},
+"AR-2": {
+"r4": "AR-2",
+"r5": [
+"RA-3",
+"RA-8"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: RA-3, RA-8"
+},
+"AR-3": {
+"r4": "AR-3",
+"r5": [
+"SA-1",
+"SA-4",
+"SA-9"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: SA-1, SA-4, SA-9"
+},
+"AR-4": {
+"r4": "AR-4",
+"r5": [
+"CA-2"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: CA-2"
+},
+"AR-5": {
+"r4": "AR-5",
+"r5": [
+"AT-1",
+"AT-2",
+"AT-3",
+"PL-4"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: AT-1, AT-2, AT-3, PL-4"
+},
+"AR-6": {
+"r4": "AR-6",
+"r5": [
+"PM-27"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PM-27"
+},
+"AR-8": {
+"r4": "AR-8",
+"r5": [
+"PM-21"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PM-21"
+},
+"DI-1": {
+"r4": "DI-1",
+"r5": [
+"PM-22",
+"SI-18"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PM-22, SI-18"
+},
+"DI-2": {
+"r4": "DI-2",
+"r5": [
+"PM-24",
+"SI-1"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PM-24, SI-1"
+},
+"DM-1": {
+"r4": "DM-1",
+"r5": [
+"PM-5(1)",
+"SA-8(33)",
+"SI-12(1)"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: SA-8(33), PM-5(1), SI-12(1)"
+},
+"DM-2": {
+"r4": "DM-2",
+"r5": [
+"MP-6",
+"SI-12",
+"SI-12(3)"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: MP-6, SI-12, SI-12(3)"
+},
+"DM-3": {
+"r4": "DM-3",
+"r5": [
+"PM-25",
+"SI-12(2)"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PM-25, SI-12(2)"
+},
+"IP-1": {
+"r4": "IP-1",
+"r5": [
+"PT-4"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PT-4"
+},
+"IP-2": {
+"r4": "IP-2",
+"r5": [
+"AC-1",
+"AC-3(14)",
+"PM-20",
+"PT-5",
+"PT-6"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: AC-1, AC-3(14), PM-20, PT-5, PT-6"
+},
+"IP-3": {
+"r4": "IP-3",
+"r5": [
+"PM-22",
+"SI-18",
+"SI-18(4)",
+"SI-18(5)"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PM-22, SI-18, SI-18(4), SI-18(5)"
+},
+"IP-4": {
+"r4": "IP-4",
+"r5": [
+"PM-26"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PM-26"
+},
+"SE-1": {
+"r4": "SE-1",
+"r5": [
+"PM-5(1)"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PM-5(1)"
+},
+"SE-2": {
+"r4": "SE-2",
+"r5": [
+"IR-8",
+"IR-8(1)"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: IR-8, IR-8(1)"
+},
+"TR-1": {
+"r4": "TR-1",
+"r5": [
+"PT-5",
+"PT-5(1)"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PT-5, PT-5(1)"
+},
+"TR-2": {
+"r4": "TR-2",
+"r5": [
+"PT-5(2)",
+"PT-6"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PT-5(2), PT-6"
+},
+"TR-3": {
+"r4": "TR-3",
+"r5": [
+"PM-20"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PM-20"
+},
+"UL-1": {
+"r4": "UL-1",
+"r5": [
+"PT-3"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: PT-3"
+},
+"UL-2": {
+"r4": "UL-2",
+"r5": [
+"AC-21",
+"AT-3(5)",
+"AU-2",
+"PT-2",
+"PT-3"
+],
+"relationship": "Rev 4 Appendix J privacy control; NIST's Appendix J to Rev 5 mapping points to: AC-21, AT-3(5), AU-2, PT-2, PT-3"
+}
+},
+"not_joined": {
+"MP-CMS-1": {
+"r4": "MP-CMS-1",
+"r5": [],
+"relationship": "CMS-defined control; not a NIST SP 800-53 control",
+"reason": "MP-CMS-1 is defined by CMS, not by NIST SP 800-53; neither NIST file has a row for it, so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"SC-19": {
+"r4": "SC-19",
+"r5": [],
+"relationship": "Withdrawn in Rev 5: Technology-specific; addressed as any other technology or protocol",
+"reason": "NIST withdrew SC-19 in Rev 5 (Technology-specific; addressed as any other technology or protocol) and names no Rev 5 control that carries it, so benchmark results never reach this row"
+},
+"SC-ACA-1": {
+"r4": "SC-ACA-1",
+"r5": [],
+"relationship": "CMS-defined control; not a NIST SP 800-53 control",
+"reason": "SC-ACA-1 is defined by CMS, not by NIST SP 800-53; neither NIST file has a row for it, so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"SC-ACA-2": {
+"r4": "SC-ACA-2",
+"r5": [],
+"relationship": "CMS-defined control; not a NIST SP 800-53 control",
+"reason": "SC-ACA-2 is defined by CMS, not by NIST SP 800-53; neither NIST file has a row for it, so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"AR-7": {
+"r4": "AR-7",
+"r5": [],
+"relationship": "Rev 4 Appendix J control; NIST: No specific control reflects AR-7, but there are discretionary control enhancements that relate to automation.",
+"reason": "NIST's Appendix J to Rev 5 mapping names no Rev 5 control for AR-7 (No specific control reflects AR-7, but there are discretionary control enhancements that relate to automation.), so benchmark results never reach this row"
+},
+"DI-1 (1)": {
+"r4": "DI-1(1)",
+"r5": [],
+"relationship": "Rev 4 Appendix J control enhancement; NIST's Appendix J mapping has no row for it",
+"reason": "NIST's Appendix J to Rev 5 mapping lists base controls only and has no row for DI-1(1), so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"DI-1 (2)": {
+"r4": "DI-1(2)",
+"r5": [],
+"relationship": "Rev 4 Appendix J control enhancement; NIST's Appendix J mapping has no row for it",
+"reason": "NIST's Appendix J to Rev 5 mapping lists base controls only and has no row for DI-1(2), so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"DI-2 (1)": {
+"r4": "DI-2(1)",
+"r5": [],
+"relationship": "Rev 4 Appendix J control enhancement; NIST's Appendix J mapping has no row for it",
+"reason": "NIST's Appendix J to Rev 5 mapping lists base controls only and has no row for DI-2(1), so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"DM-1 (1)": {
+"r4": "DM-1(1)",
+"r5": [],
+"relationship": "Rev 4 Appendix J control enhancement; NIST's Appendix J mapping has no row for it",
+"reason": "NIST's Appendix J to Rev 5 mapping lists base controls only and has no row for DM-1(1), so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"DM-2 (1)": {
+"r4": "DM-2(1)",
+"r5": [],
+"relationship": "Rev 4 Appendix J control enhancement; NIST's Appendix J mapping has no row for it",
+"reason": "NIST's Appendix J to Rev 5 mapping lists base controls only and has no row for DM-2(1), so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"DM-3 (1)": {
+"r4": "DM-3(1)",
+"r5": [],
+"relationship": "Rev 4 Appendix J control enhancement; NIST's Appendix J mapping has no row for it",
+"reason": "NIST's Appendix J to Rev 5 mapping lists base controls only and has no row for DM-3(1), so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"IP-1 (1)": {
+"r4": "IP-1(1)",
+"r5": [],
+"relationship": "Rev 4 Appendix J control enhancement; NIST's Appendix J mapping has no row for it",
+"reason": "NIST's Appendix J to Rev 5 mapping lists base controls only and has no row for IP-1(1), so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"IP-4 (1)": {
+"r4": "IP-4(1)",
+"r5": [],
+"relationship": "Rev 4 Appendix J control enhancement; NIST's Appendix J mapping has no row for it",
+"reason": "NIST's Appendix J to Rev 5 mapping lists base controls only and has no row for IP-4(1), so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"TR-1 (1)": {
+"r4": "TR-1(1)",
+"r5": [],
+"relationship": "Rev 4 Appendix J control enhancement; NIST's Appendix J mapping has no row for it",
+"reason": "NIST's Appendix J to Rev 5 mapping lists base controls only and has no row for TR-1(1), so no Rev 5 control is stated and benchmark results never reach this row"
+},
+"TR-2 (1)": {
+"r4": "TR-2(1)",
+"r5": [],
+"relationship": "Rev 4 Appendix J control enhancement; NIST's Appendix J mapping has no row for it",
+"reason": "NIST's Appendix J to Rev 5 mapping lists base controls only and has no row for TR-2(1), so no Rev 5 control is stated and benchmark results never reach this row"
+}
+}
 }
 },
 "catalog_800_53": {

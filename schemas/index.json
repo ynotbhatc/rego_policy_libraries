@@ -5,8 +5,8 @@
  "by_derivation": {
   "table": 6,
   "manifest": 8,
-  "static-scan+fixture": 212,
-  "paths-only": 51
+  "static-scan+fixture": 213,
+  "paths-only": 50
  },
  "schemas": {
   "aca_155_260": {
@@ -676,9 +676,9 @@
    ]
   },
   "cms_mars_e": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cms_mars_e/schema.json",
-   "known_paths": 2,
+   "known_paths": 356,
    "required_paths": 0,
    "source": [
     "frameworks/privacy/cms_mars_e/"
@@ -948,7 +948,7 @@
   "irs_1075": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/irs_1075/schema.json",
-   "known_paths": 75,
+   "known_paths": 77,
    "required_paths": 0,
    "source": [
     "frameworks/federal/irs_1075/"
