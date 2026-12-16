@@ -747,6 +747,11 @@ frameworks:
   supply_chain_slsa:
     standards:
       - {standard: SLSA build track, version: v1.2, publisher: OpenSSF, literal: "SLSA v1.2", check: {method: page_regex, url: "https://slsa.dev/spec/", pattern: 'SLSA (?:specification )?v(\d+\.\d+)'}}
+  # the governance gate of enforcement/supply_chain/ (package supply_chain.slsa_governance): its own framework
+  # key since it left the overlay's package, tracked against the same SLSA release as supply_chain_slsa
+  enforcement_supply_chain:
+    standards:
+      - {standard: SLSA build track, version: v1.2, publisher: OpenSSF, literal: "SLSA v1.2", check: {method: page_regex, url: "https://slsa.dev/spec/", pattern: 'SLSA (?:specification )?v(\d+\.\d+)'}}
   supply_chain_s2c2f:
     standards:
       - {standard: OpenSSF S2C2F, version: v1.1, publisher: OpenSSF, literal: "S2C2F v1.1", check: {method: github_release, repo: ossf/s2c2f}}
@@ -861,5 +866,5 @@ registry_rows:
   "CIS Controls": [cis_controls_v8]
   "SAE AS9100D (aerospace QMS)": [as9100d]
   "SAP Security Baseline Template": [sap_abap_baseline]
-  "SLSA": [supply_chain_slsa]
+  "SLSA": [supply_chain_slsa, enforcement_supply_chain]
   "OpenSSF S2C2F": [supply_chain_s2c2f]
