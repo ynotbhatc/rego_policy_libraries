@@ -37,9 +37,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - name: Install OPA 1.10.0
+      - name: Install OPA 1.23.2
         env:
-          OPA_VERSION: "1.10.0"
+          OPA_VERSION: "1.23.2"
         run: |
           curl -L -o opa_linux_amd64_static \
             "https://github.com/open-policy-agent/opa/releases/download/v${OPA_VERSION}/opa_linux_amd64_static"

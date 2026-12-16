@@ -8,6 +8,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added — sign-up for backlog items
+- Comment `/claim` on an open issue labelled `good first issue` or `help wanted` to have it assigned to you, `/release` to give it back (`.github/workflows/sign-up.yml`). Two items at a time; a reminder after 7 quiet days; back on the list after 14.
+
+### Changed — one OPA version for everything that is built
+- The GHCR bundle and the exports check are built with OPA 1.23.2, the version the pull-request suite and the release assets already use. OPA 1.10.0 stays as the compatibility test leg. A bundle built with 1.23.2 loads and evaluates on 1.10.0.
+
 ### Changed — the newest tested OPA is 1.23.2
 - CI, the release bundle build and `make dev` move from OPA 1.23.0 to 1.23.2, which carries the fix for GHSA-3286-9922-cjp3. The oldest supported version stays 1.10.0.
 
