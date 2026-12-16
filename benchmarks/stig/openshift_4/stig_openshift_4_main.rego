@@ -1,12 +1,13 @@
-# Wrapper exposing the OpenShift 4 STIG compliance report at the package path
-# of the conventional framework-key entrypoint:
+# Wrapper exposing the OpenShift 4 STIG compliance report at the package path stig.openshift_4.main:
 #
-#   /v1/data/stig_openshift_4/main/compliance_report
+#   /v1/data/stig/openshift_4/main/compliance_report
 #
-# All policy logic lives in stig_openshift_4_complete.rego under
-# `package stig.openshift_4`. This file is a thin alias so framework-key-based
-# routing (`framework: stig_openshift_4` → URL `/v1/data/stig_openshift_4/main`)
-# resolves cleanly without renaming the canonical package.
+# The framework-key path /v1/data/stig_openshift_4/main/compliance_report is a different package
+# (stig_openshift_4.main). This file does not define it; it is served only where this directory also holds a
+# *_key_main.rego bridge.
+#
+# All policy logic lives in stig_openshift_4_complete.rego under `package stig.openshift_4`. Framework-key routing
+# (`framework: stig_openshift_4` to URL `/v1/data/stig_openshift_4/main`) is answered by stig_openshift_4_key_main.rego.
 
 # METADATA
 # title: "Wrapper exposing the OpenShift 4 STIG compliance report at the package path"

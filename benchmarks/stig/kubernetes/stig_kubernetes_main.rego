@@ -1,12 +1,13 @@
-# Wrapper exposing the Kubernetes STIG compliance report at the package path
-# of the conventional framework-key entrypoint:
+# Wrapper exposing the Kubernetes STIG compliance report at the package path stig.kubernetes.main:
 #
-#   /v1/data/stig_kubernetes/main/compliance_report
+#   /v1/data/stig/kubernetes/main/compliance_report
 #
-# All policy logic lives in stig_kubernetes_complete.rego under
-# `package stig.kubernetes`. This file is a thin alias so framework-key-based
-# routing (`framework: stig_kubernetes` → URL `/v1/data/stig_kubernetes/main`)
-# resolves cleanly without renaming the canonical package.
+# The framework-key path /v1/data/stig_kubernetes/main/compliance_report is a different package
+# (stig_kubernetes.main). This file does not define it; it is served only where this directory also holds a
+# *_key_main.rego bridge.
+#
+# All policy logic lives in stig_kubernetes_complete.rego under `package stig.kubernetes`. Framework-key routing
+# (`framework: stig_kubernetes` to URL `/v1/data/stig_kubernetes/main`) is answered by stig_kubernetes_key_main.rego.
 
 # METADATA
 # title: "Wrapper exposing the Kubernetes STIG compliance report at the package path"
