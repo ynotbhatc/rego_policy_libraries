@@ -40,7 +40,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 1.10.0 is the oldest supported OPA and the version the published bundle is built with.
+        # 1.10.0 is the oldest supported OPA: the compatibility leg. Everything that is built or published
+        # (the GHCR bundle, the exports, the release assets) uses the newest pinned version below.
         # 1.23.2 is the newest stable release as of 2026-12-09. On a new OPA release, replace the
         # version everywhere it appears in this file (the matrix, the Regal step's `if`, and the
         # wasm step's OPA_LEG test), in README.md, the Makefile header and docs/ENGINE_COMPATIBILITY.md.
