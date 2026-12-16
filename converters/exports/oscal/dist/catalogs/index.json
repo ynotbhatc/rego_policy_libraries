@@ -1,8 +1,8 @@
 {
  "version": "2.7.0",
  "oscal-version": "1.2.3",
- "frameworks": 234,
- "controls": 27687,
+ "frameworks": 239,
+ "controls": 27891,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -154,7 +154,7 @@
   {
    "framework": "cis_databases",
    "file": "catalogs/cis_databases.json",
-   "controls": 42,
+   "controls": 57,
    "modules": 5,
    "uuid": "7aaefe64-4394-5d83-aef8-8a11cb664d8c"
   },
@@ -329,7 +329,7 @@
   {
    "framework": "cis_rhel_9",
    "file": "catalogs/cis_rhel_9.json",
-   "controls": 395,
+   "controls": 389,
    "modules": 20,
    "uuid": "f2a4fad7-79db-5a00-a8e0-bb0fb1e579e8"
   },
@@ -497,7 +497,7 @@
   {
    "framework": "cmmc",
    "file": "catalogs/cmmc.json",
-   "controls": 214,
+   "controls": 243,
    "modules": 15,
    "uuid": "7d66c1ae-0f94-5021-9cef-08f4c4912bca"
   },
@@ -525,15 +525,15 @@
   {
    "framework": "corporate",
    "file": "catalogs/corporate.json",
-   "controls": 3,
-   "modules": 1,
+   "controls": 98,
+   "modules": 4,
    "uuid": "3e2ca60b-8137-54fe-b92b-f53644ef62f4"
   },
   {
    "framework": "cra",
    "file": "catalogs/cra.json",
-   "controls": 181,
-   "modules": 17,
+   "controls": 138,
+   "modules": 16,
    "uuid": "24ac4259-a9d5-5246-9e7f-75086e6abe1a"
   },
   {
@@ -595,7 +595,7 @@
   {
    "framework": "enforcement_aap",
    "file": "catalogs/enforcement_aap.json",
-   "controls": 9,
+   "controls": 10,
    "modules": 2,
    "uuid": "dc2047b2-5276-585c-ab84-e7f057d09d2f"
   },
@@ -651,7 +651,7 @@
   {
    "framework": "enforcement_supply_chain",
    "file": "catalogs/enforcement_supply_chain.json",
-   "controls": 30,
+   "controls": 44,
    "modules": 1,
    "uuid": "92bae4f4-abfe-50af-8802-e11d842921c5"
   },
@@ -693,7 +693,7 @@
   {
    "framework": "eu_ai_act",
    "file": "catalogs/eu_ai_act.json",
-   "controls": 67,
+   "controls": 68,
    "modules": 6,
    "uuid": "2ddca9ae-678e-5687-b994-76f7f761b4a1"
   },
@@ -714,7 +714,7 @@
   {
    "framework": "fedramp",
    "file": "catalogs/fedramp.json",
-   "controls": 23,
+   "controls": 24,
    "modules": 1,
    "uuid": "a2b83d71-4314-52fa-b7db-e00cbac71716"
   },
@@ -735,14 +735,14 @@
   {
    "framework": "finops",
    "file": "catalogs/finops.json",
-   "controls": 27,
+   "controls": 29,
    "modules": 1,
    "uuid": "6150e1b1-85ec-59b0-8a33-247d3cfb778d"
   },
   {
    "framework": "fisma",
    "file": "catalogs/fisma.json",
-   "controls": 9,
+   "controls": 18,
    "modules": 3,
    "uuid": "9518f9c0-6199-586d-bfc8-caa8ac1c6d4d"
   },
@@ -756,7 +756,7 @@
   {
    "framework": "gdpr",
    "file": "catalogs/gdpr.json",
-   "controls": 76,
+   "controls": 77,
    "modules": 5,
    "uuid": "7ad51efd-ca16-5e48-a4f1-7750810de850"
   },
@@ -777,8 +777,8 @@
   {
    "framework": "govramp",
    "file": "catalogs/govramp.json",
-   "controls": 420,
-   "modules": 2,
+   "controls": 470,
+   "modules": 3,
    "uuid": "c93af324-9d51-5dca-919f-15cefc973eec"
   },
   {
@@ -805,7 +805,7 @@
   {
    "framework": "iec_62443",
    "file": "catalogs/iec_62443.json",
-   "controls": 146,
+   "controls": 165,
    "modules": 12,
    "uuid": "84a6d964-f0c4-52ce-a62f-8dd6bf03ec34"
   },
@@ -826,7 +826,7 @@
   {
    "framework": "iso27701",
    "file": "catalogs/iso27701.json",
-   "controls": 108,
+   "controls": 110,
    "modules": 1,
    "uuid": "4fa92c91-980c-5523-bcf6-f91be428bb55"
   },
@@ -903,7 +903,7 @@
   {
    "framework": "nerc_cip",
    "file": "catalogs/nerc_cip.json",
-   "controls": 243,
+   "controls": 245,
    "modules": 15,
    "uuid": "66b25a86-6f17-584f-abdb-8dbf0fbdadea"
   },
@@ -973,7 +973,7 @@
   {
    "framework": "nist_sp_800_171",
    "file": "catalogs/nist_sp_800_171.json",
-   "controls": 290,
+   "controls": 291,
    "modules": 15,
    "uuid": "9137881c-3be2-5695-89bb-a3f032deddc2"
   },
@@ -1470,7 +1470,7 @@
   {
    "framework": "stig_rhel_8",
    "file": "catalogs/stig_rhel_8.json",
-   "controls": 66,
+   "controls": 67,
    "modules": 8,
    "uuid": "4a05ea1f-7f02-518d-a6a5-0b2822651b98"
   },
@@ -1573,11 +1573,46 @@
    "uuid": "cda94b5e-fb8e-5022-8b7e-839f26ecc4c0"
   },
   {
-   "framework": "supply_chain_scrm_800_161",
-   "file": "catalogs/supply_chain_scrm_800_161.json",
+   "framework": "supply_chain_coverage",
+   "file": "catalogs/supply_chain_coverage.json",
+   "controls": 3,
+   "modules": 1,
+   "uuid": "ff18224f-7223-55f5-94a1-ffe0bcf4fc68"
+  },
+  {
+   "framework": "supply_chain_s2c2f",
+   "file": "catalogs/supply_chain_s2c2f.json",
    "controls": 1,
    "modules": 1,
+   "uuid": "40b04308-92a0-582d-b65a-5c9f4fcd83de"
+  },
+  {
+   "framework": "supply_chain_scrm_800_161",
+   "file": "catalogs/supply_chain_scrm_800_161.json",
+   "controls": 2,
+   "modules": 1,
    "uuid": "97046464-a793-5ba0-a01f-fed21ae2a752"
+  },
+  {
+   "framework": "supply_chain_slsa",
+   "file": "catalogs/supply_chain_slsa.json",
+   "controls": 3,
+   "modules": 1,
+   "uuid": "14cabf50-33ac-540c-a1c3-f8e2d80d39e6"
+  },
+  {
+   "framework": "supply_chain_ssdf",
+   "file": "catalogs/supply_chain_ssdf.json",
+   "controls": 1,
+   "modules": 1,
+   "uuid": "65ffd688-996b-5f0f-9eb1-5f04c8229d2d"
+  },
+  {
+   "framework": "supply_chain_ssdf_genai",
+   "file": "catalogs/supply_chain_ssdf_genai.json",
+   "controls": 1,
+   "modules": 1,
+   "uuid": "c29c8a34-2b27-556b-b1cf-3e9ced77eb94"
   },
   {
    "framework": "supply_chain_substrate",

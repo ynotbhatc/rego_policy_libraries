@@ -964,16 +964,16 @@
       "class": "compliance"
      },
      {
-      "id": "glba-16-CFR-314.5",
+      "id": "glba-16-CFR-314.4-j",
       "title": "Process not established to notify the FTC within 30 days of discovering a security breach involving unencrypted customer information of 500 or more consumers%s",
       "props": [
        {
         "name": "label",
-        "value": "16 CFR 314.5"
+        "value": "16 CFR 314.4(j)"
        },
        {
         "name": "alt-identifier",
-        "value": "16 CFR 314.5"
+        "value": "16 CFR 314.4(j)"
        },
        {
         "name": "rego-package",
@@ -989,7 +989,7 @@
       ],
       "parts": [
        {
-        "id": "glba-16-CFR-314.5_stmt",
+        "id": "glba-16-CFR-314.4-j_stmt",
         "name": "statement",
         "prose": "Process not established to notify the FTC within 30 days of discovering a security breach involving unencrypted customer information of 500 or more consumers%s"
        }

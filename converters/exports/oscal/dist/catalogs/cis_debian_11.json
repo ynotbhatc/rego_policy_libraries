@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "0d15eac2-d1de-5d80-a590-38262bca0b79",
   "metadata": {
-   "title": "Rego Policy Libraries — cis_debian_11 (Ubuntu uses AppArmor instead of SELinux)",
+   "title": "Rego Policy Libraries — cis_debian_11 (Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,)",
    "last-modified": "2026-12-09T00:00:00Z",
    "version": "2.7.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "cis_debian_11-apparmor_validation",
     "class": "rego-module",
-    "title": "Ubuntu uses AppArmor instead of SELinux",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -357,7 +357,7 @@
    {
     "id": "cis_debian_11-auditd_validation",
     "class": "rego-module",
-    "title": "CIS 4.1.1.1: audit must be present",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -936,7 +936,7 @@
    {
     "id": "cis_debian_11-boot_security_validation",
     "class": "rego-module",
-    "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -1623,7 +1623,7 @@
    {
     "id": "cis_debian_11-cis_debian_11_complete",
     "class": "rego-module",
-    "title": "CIS Debian 11 Benchmark - Complete Compliance Assessment",
+    "title": "Debian 11 policy set derived from the CIS Ubuntu Linux 20.04 LTS Benchmark - roll-up",
     "props": [
      {
       "name": "rego-package",
@@ -1713,7 +1713,7 @@
    {
     "id": "cis_debian_11-cron_validation",
     "class": "rego-module",
-    "title": "CIS 5.1.1: cron daemon must be turned on and running",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -2235,7 +2235,7 @@
    {
     "id": "cis_debian_11-file_permissions_validation",
     "class": "rego-module",
-    "title": "CIS 6.1.x: Critical system file permissions",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -3009,7 +3009,7 @@
    {
     "id": "cis_debian_11-filesystem_validation",
     "class": "rego-module",
-    "title": "CIS Debian 11 - Section 1.1 Filesystem Configuration",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -3276,7 +3276,7 @@
    {
     "id": "cis_debian_11-initial_setup_validation",
     "class": "rego-module",
-    "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -3959,7 +3959,7 @@
    {
     "id": "cis_debian_11-logging_validation",
     "class": "rego-module",
-    "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -4612,7 +4612,7 @@
    {
     "id": "cis_debian_11-network_validation",
     "class": "rego-module",
-    "title": "CIS 3.x: Kernel sysctl parameters",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -5414,7 +5414,7 @@
    {
     "id": "cis_debian_11-pam_validation",
     "class": "rego-module",
-    "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -6208,7 +6208,7 @@
    {
     "id": "cis_debian_11-services_validation",
     "class": "rego-module",
-    "title": "CIS 2.1.x: Disable automounting",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -6840,7 +6840,7 @@
    {
     "id": "cis_debian_11-ssh_validation",
     "class": "rego-module",
-    "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -7789,7 +7789,7 @@
    {
     "id": "cis_debian_11-sudo_validation",
     "class": "rego-module",
-    "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -8196,7 +8196,7 @@
    {
     "id": "cis_debian_11-user_group_validation",
     "class": "rego-module",
-    "title": "CIS 6.2.1: password hashes must be stored outside /etc/passwd",
+    "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
     "props": [
      {
       "name": "rego-package",
@@ -8828,7 +8828,7 @@
    "resources": [
     {
      "uuid": "f6028369-941f-5549-a8ef-ba62a90cb32b",
-     "title": "Ubuntu uses AppArmor instead of SELinux",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -8845,7 +8845,7 @@
     },
     {
      "uuid": "81b1f5f9-09ae-5d09-9f72-80cad0cd8748",
-     "title": "CIS 4.1.1.1: audit must be present",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -8862,7 +8862,7 @@
     },
     {
      "uuid": "6e778ecc-6e46-5fb5-aa55-a3155c41457c",
-     "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -8879,7 +8879,7 @@
     },
     {
      "uuid": "3819bc9e-dd29-5057-9daf-64968273235d",
-     "title": "CIS Debian 11 Benchmark - Complete Compliance Assessment",
+     "title": "Debian 11 policy set derived from the CIS Ubuntu Linux 20.04 LTS Benchmark - roll-up",
      "props": [
       {
        "name": "rego-package",
@@ -8896,7 +8896,7 @@
     },
     {
      "uuid": "e59e491c-9149-5b37-ac9d-dccf5f385459",
-     "title": "CIS 5.1.1: cron daemon must be turned on and running",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -8913,7 +8913,7 @@
     },
     {
      "uuid": "ee65fd29-4bec-506f-ba4a-97712e15c657",
-     "title": "CIS 6.1.x: Critical system file permissions",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -8930,7 +8930,7 @@
     },
     {
      "uuid": "0d3735fa-f571-55e6-9030-6cb8ef6ae8d9",
-     "title": "CIS Debian 11 - Section 1.1 Filesystem Configuration",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -8947,7 +8947,7 @@
     },
     {
      "uuid": "fbfeb82d-ff80-5348-8f8a-9da8866147bb",
-     "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -8964,7 +8964,7 @@
     },
     {
      "uuid": "51c2fae4-d35c-56ff-8587-8d8a2eb207b4",
-     "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -8981,7 +8981,7 @@
     },
     {
      "uuid": "d32d12f6-ff59-59e9-a893-49c59ea2a5a5",
-     "title": "CIS 3.x: Kernel sysctl parameters",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -8998,7 +8998,7 @@
     },
     {
      "uuid": "a6baf9bd-2344-5c4c-a876-b98640f8d2b6",
-     "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -9015,7 +9015,7 @@
     },
     {
      "uuid": "c9f1abe4-3e87-5124-820f-646ff9a7f79d",
-     "title": "CIS 2.1.x: Disable automounting",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -9032,7 +9032,7 @@
     },
     {
      "uuid": "889a40df-3f0b-5e11-85ac-da7a4dc22aa6",
-     "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -9049,7 +9049,7 @@
     },
     {
      "uuid": "472a9d81-cd69-567d-ada5-e4c2d8c658b7",
-     "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",
@@ -9066,7 +9066,7 @@
     },
     {
      "uuid": "1756cc49-dc89-5dee-aa3f-dd8db1a0f8cb",
-     "title": "CIS 6.2.1: password hashes must be stored outside /etc/passwd",
+     "title": "Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,",
      "props": [
       {
        "name": "rego-package",

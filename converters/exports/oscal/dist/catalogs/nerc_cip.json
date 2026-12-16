@@ -158,107 +158,122 @@
        {
         "id": "nerc_cip-R1_obj.5",
         "name": "assessment-objective",
-        "prose": "Cybersecurity policies not established or not approved by CIP Senior Manager"
+        "prose": "evidence missing — input.bes_cyber_systems not collected, not a list or empty; no BES Cyber System could be categorized"
        },
        {
         "id": "nerc_cip-R1_obj.6",
         "name": "assessment-objective",
-        "prose": "Cybersecurity policies not reviewed within 15 calendar months"
+        "prose": "Cybersecurity policies not established or not approved by CIP Senior Manager"
        },
        {
         "id": "nerc_cip-R1_obj.7",
         "name": "assessment-objective",
-        "prose": "CIP-005 R1: unused ports disabled requirement not met (supporting check; the control itself is CIP-007-6 R1)"
+        "prose": "Cybersecurity policies not reviewed within 15 calendar months"
        },
        {
         "id": "nerc_cip-R1_obj.8",
         "name": "assessment-objective",
-        "prose": "CIP-005 R1: access attempt logging requirement not met (supporting check, not a numbered part of CIP-005-7)"
+        "prose": "CIP-005 R1: unused ports disabled requirement not met (supporting check; the control itself is CIP-007-6 R1)"
        },
        {
         "id": "nerc_cip-R1_obj.9",
         "name": "assessment-objective",
-        "prose": "Physical Security Plan not documented or approved"
+        "prose": "CIP-005 R1: access attempt logging requirement not met (supporting check, not a numbered part of CIP-005-7)"
        },
        {
         "id": "nerc_cip-R1_obj.10",
         "name": "assessment-objective",
-        "prose": "Physical Security Plan not reviewed within 15 calendar months (R1 supporting check: CIP-006-6 sets no review interval)"
+        "prose": "Physical Security Plan not documented or approved"
        },
        {
         "id": "nerc_cip-R1_obj.11",
         "name": "assessment-objective",
-        "prose": "Physical Security Perimeters not defined for all High/Medium Impact BES Cyber Systems"
+        "prose": "Physical Security Plan not reviewed within 15 calendar months (R1 supporting check: CIP-006-6 sets no review interval)"
        },
        {
         "id": "nerc_cip-R1_obj.12",
         "name": "assessment-objective",
-        "prose": "CIP-007 R1: ports and services policy requirement not met"
+        "prose": "Physical Security Perimeters not defined for all High/Medium Impact BES Cyber Systems"
        },
        {
         "id": "nerc_cip-R1_obj.13",
         "name": "assessment-objective",
-        "prose": "Cyber Security Incident Response Plan not documented or approved"
+        "prose": "evidence missing — input.bes_cyber_systems not collected, not a list or empty; no BES Cyber System could be matched to a Physical Security Perimeter"
        },
        {
         "id": "nerc_cip-R1_obj.14",
         "name": "assessment-objective",
-        "prose": "One or more incident response team members lack current training (R1 supporting check; the training requirement is CIP-004-7 R2)"
+        "prose": "CIP-007 R1: ports and services policy requirement not met"
        },
        {
         "id": "nerc_cip-R1_obj.15",
         "name": "assessment-objective",
-        "prose": "Recovery plans not documented for one or more High/Medium Impact BES Cyber Systems"
+        "prose": "Cyber Security Incident Response Plan not documented or approved"
        },
        {
         "id": "nerc_cip-R1_obj.16",
         "name": "assessment-objective",
-        "prose": "CIP-009 R1: network reconnection process requirement not met"
+        "prose": "One or more incident response team members lack current training (R1 supporting check; the training requirement is CIP-004-7 R2)"
        },
        {
         "id": "nerc_cip-R1_obj.17",
         "name": "assessment-objective",
-        "prose": "Configuration change management process not documented"
+        "prose": "Recovery plans not documented for one or more High/Medium Impact BES Cyber Systems"
        },
        {
         "id": "nerc_cip-R1_obj.18",
         "name": "assessment-objective",
-        "prose": "Data types on communication links not classified (real-time assessment vs monitoring)"
+        "prose": "CIP-009 R1: network reconnection process requirement not met"
        },
        {
         "id": "nerc_cip-R1_obj.19",
         "name": "assessment-objective",
-        "prose": "Communication link monitoring not enabled or alerting not configured (R1 supporting check: implementation evidence, not a numbered part of CIP-012-2)"
+        "prose": "Configuration change management process not documented"
        },
        {
         "id": "nerc_cip-R1_obj.20",
         "name": "assessment-objective",
-        "prose": "Communication link logs not reviewed within 35 days (R1 supporting check: implementation evidence, not a numbered part of CIP-012-2)"
+        "prose": "Data types on communication links not classified (real-time assessment vs monitoring)"
        },
        {
         "id": "nerc_cip-R1_obj.21",
         "name": "assessment-objective",
-        "prose": "Communication security plan not reviewed within 15 calendar months (R1 supporting check: implementation evidence, not a numbered part of CIP-012-2)"
+        "prose": "Communication link monitoring not enabled or alerting not configured (R1 supporting check: implementation evidence, not a numbered part of CIP-012-2)"
        },
        {
         "id": "nerc_cip-R1_obj.22",
         "name": "assessment-objective",
-        "prose": "CIP-012 R1: communication protection tested requirement not met (supporting check: implementation evidence, not a numbered part of CIP-012-2)"
+        "prose": "Communication link logs not reviewed within 35 days (R1 supporting check: implementation evidence, not a numbered part of CIP-012-2)"
        },
        {
         "id": "nerc_cip-R1_obj.23",
         "name": "assessment-objective",
-        "prose": "Supply chain cyber security risk management plan not documented or not CIP Senior Manager approved"
+        "prose": "Communication security plan not reviewed within 15 calendar months (R1 supporting check: implementation evidence, not a numbered part of CIP-012-2)"
        },
        {
         "id": "nerc_cip-R1_obj.24",
         "name": "assessment-objective",
-        "prose": "Transmission station risk assessment not performed or not documented"
+        "prose": "CIP-012 R1: communication protection tested requirement not met (supporting check: implementation evidence, not a numbered part of CIP-012-2)"
        },
        {
         "id": "nerc_cip-R1_obj.25",
         "name": "assessment-objective",
+        "prose": "Supply chain cyber security risk management plan not documented or not CIP Senior Manager approved"
+       },
+       {
+        "id": "nerc_cip-R1_obj.26",
+        "name": "assessment-objective",
+        "prose": "Transmission station risk assessment not performed or not documented"
+       },
+       {
+        "id": "nerc_cip-R1_obj.27",
+        "name": "assessment-objective",
         "prose": "Transmission risk assessment not updated within 60 days of a qualifying topology change (R1 supporting check, not a part of CIP-014-3)"
+       },
+       {
+        "id": "nerc_cip-R1_obj.28",
+        "name": "assessment-objective",
+        "prose": "evidence missing — input.applicable_transmission_stations not collected, not a list or empty; no station could be judged under R4, R5 or R6 (when the risk assessment identified none, set transmission_risk_assessment.no_applicable_stations_documented to true and send an empty list)"
        }
       ],
       "class": "ot"
@@ -462,65 +477,70 @@
        {
         "id": "nerc_cip-R1.1_obj.4",
         "name": "assessment-objective",
-        "prose": "Standalone (non-networked) high/medium BES Cyber Assets lack documented physical protection"
+        "prose": "evidence missing — input.bes_cyber_systems not collected, not a list or empty; no BES Cyber System could be placed in an Electronic Security Perimeter"
        },
        {
         "id": "nerc_cip-R1.1_obj.5",
         "name": "assessment-objective",
-        "prose": "Unnecessary ports or services enabled on one or more BES Cyber Systems"
+        "prose": "Standalone (non-networked) high/medium BES Cyber Assets lack documented physical protection"
        },
        {
         "id": "nerc_cip-R1.1_obj.6",
         "name": "assessment-objective",
-        "prose": "Recovery plan activation criteria not documented"
+        "prose": "Unnecessary ports or services enabled on one or more BES Cyber Systems"
        },
        {
         "id": "nerc_cip-R1.1_obj.7",
         "name": "assessment-objective",
-        "prose": "Baseline configurations not established for one or more High/Medium Impact BES Cyber Systems"
+        "prose": "Recovery plan activation criteria not documented"
        },
        {
         "id": "nerc_cip-R1.1_obj.8",
         "name": "assessment-objective",
-        "prose": "BES Cyber System Information not identified or classified"
+        "prose": "Baseline configurations not established for one or more High/Medium Impact BES Cyber Systems"
        },
        {
         "id": "nerc_cip-R1.1_obj.9",
         "name": "assessment-objective",
-        "prose": "CIP-011 R1.1: bcsi categories addressed requirement not met"
+        "prose": "BES Cyber System Information not identified or classified"
        },
        {
         "id": "nerc_cip-R1.1_obj.10",
         "name": "assessment-objective",
-        "prose": "One or more Control Center communication links lack adequate encryption and integrity protection"
+        "prose": "CIP-011 R1.1: bcsi categories addressed requirement not met"
        },
        {
         "id": "nerc_cip-R1.1_obj.11",
         "name": "assessment-objective",
-        "prose": "CIP-012 R1.1: communication encryption requirement not met"
+        "prose": "One or more Control Center communication links lack adequate encryption and integrity protection"
        },
        {
         "id": "nerc_cip-R1.1_obj.12",
         "name": "assessment-objective",
-        "prose": "CIP-012 R1.1: communication authentication requirement not met"
+        "prose": "CIP-012 R1.1: communication encryption requirement not met"
        },
        {
         "id": "nerc_cip-R1.1_obj.13",
         "name": "assessment-objective",
-        "prose": "CIP-012 R1.1: backup communication protected requirement not met"
+        "prose": "CIP-012 R1.1: communication authentication requirement not met"
        },
        {
         "id": "nerc_cip-R1.1_obj.14",
         "name": "assessment-objective",
-        "prose": "Vendor risk assessments not current for one or more high/medium criticality vendors"
+        "prose": "CIP-012 R1.1: backup communication protected requirement not met"
        },
        {
         "id": "nerc_cip-R1.1_obj.15",
         "name": "assessment-objective",
-        "prose": "Vendor risk assessment does not cover vulnerability disclosure, incident response, software development practices and third-party dependencies for every high/medium vendor"
+        "prose": "Vendor risk assessments not current for one or more high/medium criticality vendors"
        },
        {
         "id": "nerc_cip-R1.1_obj.16",
+        "name": "assessment-objective",
+        "prose": "Vendor risk assessment does not cover vulnerability disclosure, incident response, software development practices and third-party dependencies for every high/medium vendor"
+       },
+       {
+        "id": "nerc_cip-R1.1_obj.17",
         "name": "assessment-objective",
         "prose": "Transmission risk assessment not updated within 30 calendar months"
        }
@@ -617,85 +637,90 @@
        {
         "id": "nerc_cip-R1.2_obj.6",
         "name": "assessment-objective",
-        "prose": "CIP-007 R1.2: physical io ports protected requirement not met"
+        "prose": "evidence missing — input.physical_access_controls not collected, not a list or empty; no physical access control could be judged"
        },
        {
         "id": "nerc_cip-R1.2_obj.7",
         "name": "assessment-objective",
-        "prose": "Process for reporting Cyber Security Incidents to NERC E-ISAC not documented"
+        "prose": "CIP-007 R1.2: physical io ports protected requirement not met"
        },
        {
         "id": "nerc_cip-R1.2_obj.8",
         "name": "assessment-objective",
-        "prose": "CIP-008 R1.2: incident classification process requirement not met"
+        "prose": "Process for reporting Cyber Security Incidents to NERC E-ISAC not documented"
        },
        {
         "id": "nerc_cip-R1.2_obj.9",
         "name": "assessment-objective",
-        "prose": "CIP-008 R1.2: reportable incident identification requirement not met"
+        "prose": "CIP-008 R1.2: incident classification process requirement not met"
        },
        {
         "id": "nerc_cip-R1.2_obj.10",
         "name": "assessment-objective",
-        "prose": "CIP-009 R1.2: recovery plan roles defined requirement not met"
+        "prose": "CIP-008 R1.2: reportable incident identification requirement not met"
        },
        {
         "id": "nerc_cip-R1.2_obj.11",
         "name": "assessment-objective",
-        "prose": "Unauthorized configuration changes detected or change control process inadequate"
+        "prose": "CIP-009 R1.2: recovery plan roles defined requirement not met"
        },
        {
         "id": "nerc_cip-R1.2_obj.12",
         "name": "assessment-objective",
-        "prose": "Information protection program not documented or inadequate"
+        "prose": "Unauthorized configuration changes detected or change control process inadequate"
        },
        {
         "id": "nerc_cip-R1.2_obj.13",
         "name": "assessment-objective",
-        "prose": "Access controls for BCSI inadequate or unauthorized access possible"
+        "prose": "Information protection program not documented or inadequate"
        },
        {
         "id": "nerc_cip-R1.2_obj.14",
         "name": "assessment-objective",
-        "prose": "BCSI access authorization not reviewed within 15 calendar months (R1.2 supporting check; the verification itself is CIP-004-7 R6.2)"
+        "prose": "Access controls for BCSI inadequate or unauthorized access possible"
        },
        {
         "id": "nerc_cip-R1.2_obj.15",
         "name": "assessment-objective",
-        "prose": "BCSI in storage not adequately protected (encryption, access controls, physical protection)"
+        "prose": "BCSI access authorization not reviewed within 15 calendar months (R1.2 supporting check; the verification itself is CIP-004-7 R6.2)"
        },
        {
         "id": "nerc_cip-R1.2_obj.16",
         "name": "assessment-objective",
-        "prose": "BCSI transmitted outside ESP is not encrypted or recipient not authorized"
+        "prose": "BCSI in storage not adequately protected (encryption, access controls, physical protection)"
        },
        {
         "id": "nerc_cip-R1.2_obj.17",
         "name": "assessment-objective",
-        "prose": "BCSI shared with a third party without an agreement, security requirements, documented need and sharing log (or bcsi_third_party_sharing not declared)"
+        "prose": "BCSI transmitted outside ESP is not encrypted or recipient not authorized"
        },
        {
         "id": "nerc_cip-R1.2_obj.18",
         "name": "assessment-objective",
-        "prose": "CIP-011 R1.2: bcsi access need to know requirement not met"
+        "prose": "BCSI shared with a third party without an agreement, security requirements, documented need and sharing log (or bcsi_third_party_sharing not declared)"
        },
        {
         "id": "nerc_cip-R1.2_obj.19",
         "name": "assessment-objective",
-        "prose": "CIP-011 R1.2: bcsi electronic access controlled requirement not met"
+        "prose": "CIP-011 R1.2: bcsi access need to know requirement not met"
        },
        {
         "id": "nerc_cip-R1.2_obj.20",
         "name": "assessment-objective",
-        "prose": "CIP-011 R1.2: bcsi physical access controlled requirement not met"
+        "prose": "CIP-011 R1.2: bcsi electronic access controlled requirement not met"
        },
        {
         "id": "nerc_cip-R1.2_obj.21",
         "name": "assessment-objective",
-        "prose": "Communication contingency plans not documented or backup communications not established"
+        "prose": "CIP-011 R1.2: bcsi physical access controlled requirement not met"
        },
        {
         "id": "nerc_cip-R1.2_obj.22",
+        "name": "assessment-objective",
+        "prose": "Communication contingency plans not documented or backup communications not established"
+       },
+       {
+        "id": "nerc_cip-R1.2_obj.23",
         "name": "assessment-objective",
         "prose": "One or more Control Center communication links have no identified method against the loss of the ability to communicate (availability)"
        }
@@ -3313,15 +3338,20 @@
        {
         "id": "nerc_cip-R1.3_obj.2",
         "name": "assessment-objective",
-        "prose": "Incident response roles and responsibilities not clearly defined"
+        "prose": "evidence missing — input.electronic_access_points not collected, not a list or empty; no Electronic Access Point could be judged"
        },
        {
         "id": "nerc_cip-R1.3_obj.3",
         "name": "assessment-objective",
-        "prose": "Backup procedures not documented or missing required elements for some systems"
+        "prose": "Incident response roles and responsibilities not clearly defined"
        },
        {
         "id": "nerc_cip-R1.3_obj.4",
+        "name": "assessment-objective",
+        "prose": "Backup procedures not documented or missing required elements for some systems"
+       },
+       {
+        "id": "nerc_cip-R1.3_obj.5",
         "name": "assessment-objective",
         "prose": "Methods to initiate the recovery of communication links between Control Centers not identified"
        }
@@ -3373,15 +3403,20 @@
        {
         "id": "nerc_cip-R1.5_obj.1",
         "name": "assessment-objective",
-        "prose": "Physical access alerting (unauthorized attempts, after-hours) not configured"
+        "prose": "evidence missing — input.electronic_security_perimeter_ids not collected, not a list or empty; no Electronic Security Perimeter could be judged"
        },
        {
         "id": "nerc_cip-R1.5_obj.2",
         "name": "assessment-objective",
-        "prose": "CIP-009 R1.5: log preservation process requirement not met"
+        "prose": "Physical access alerting (unauthorized attempts, after-hours) not configured"
        },
        {
         "id": "nerc_cip-R1.5_obj.3",
+        "name": "assessment-objective",
+        "prose": "CIP-009 R1.5: log preservation process requirement not met"
+       },
+       {
+        "id": "nerc_cip-R1.5_obj.4",
         "name": "assessment-objective",
         "prose": "Responsibilities between Responsible Entities not identified for one or more Control Center communication links, or other_entity_operated not declared"
        }
@@ -3886,15 +3921,20 @@
        {
         "id": "nerc_cip-R1.4_obj.1",
         "name": "assessment-objective",
-        "prose": "Incident handling processes not fully defined (classification, containment, eradication, recovery)"
+        "prose": "evidence missing — input.physical_locations not collected, not a list or empty; no monitored location could be judged"
        },
        {
         "id": "nerc_cip-R1.4_obj.2",
         "name": "assessment-objective",
-        "prose": "CIP-010 R1.4: post change assessment requirement not met"
+        "prose": "Incident handling processes not fully defined (classification, containment, eradication, recovery)"
        },
        {
         "id": "nerc_cip-R1.4_obj.3",
+        "name": "assessment-objective",
+        "prose": "CIP-010 R1.4: post change assessment requirement not met"
+       },
+       {
+        "id": "nerc_cip-R1.4_obj.4",
         "name": "assessment-objective",
         "prose": "Control Center communications links not identified or inventory not maintained"
        }
@@ -4506,6 +4546,39 @@
         "id": "nerc_cip-R3.1_obj.8",
         "name": "assessment-objective",
         "prose": "Vulnerability assessments not performed within 15 calendar months for some systems"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-R5.6",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego (package nerc_cip.cip_007); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "R5.6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "R5.6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_007"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9b1d28d1-6b5a-52c1-b180-9406786da253",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-R5.6_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego (package nerc_cip.cip_007); see the rule body."
        }
       ],
       "class": "ot"
@@ -8794,6 +8867,16 @@
        {
         "id": "nerc_cip-R5_obj.2",
         "name": "assessment-objective",
+        "prose": "Physical security plan not developed within 120 calendar days following the completion of Requirement R2 for one or more applicable stations"
+       },
+       {
+        "id": "nerc_cip-R5_obj.3",
+        "name": "assessment-objective",
+        "prose": "Physical security plan not executed according to the timeline specified in the plan for one or more applicable stations (the timeline is the entity's own, Part 5.3; where the plan states none, this library uses 12 months from completing R2, which is not a CIP-014-3 number)"
+       },
+       {
+        "id": "nerc_cip-R5_obj.4",
+        "name": "assessment-objective",
         "prose": "Physical security plan not reviewed within 36 calendar months (R5 supporting check: CIP-014-3 sets no review interval)"
        }
       ],
@@ -9150,7 +9233,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_014-10",
-      "title": "R5 implementation timely",
+      "title": "R5 development timely",
       "props": [
        {
         "name": "label",
@@ -9176,14 +9259,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_014-10_stmt",
         "name": "statement",
-        "prose": "R5 implementation timely"
+        "prose": "R5 development timely"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_014-11",
-      "title": "R5 security plans adequate",
+      "title": "R5 implementation timely",
       "props": [
        {
         "name": "label",
@@ -9209,14 +9292,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_014-11_stmt",
         "name": "statement",
-        "prose": "R5 security plans adequate"
+        "prose": "R5 implementation timely"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_014-12",
-      "title": "R5 security plans in place",
+      "title": "R5 security plans adequate",
       "props": [
        {
         "name": "label",
@@ -9242,14 +9325,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_014-12_stmt",
         "name": "statement",
-        "prose": "R5 security plans in place"
+        "prose": "R5 security plans adequate"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_014-13",
-      "title": "R5 supporting plans reviewed",
+      "title": "R5 security plans in place",
       "props": [
        {
         "name": "label",
@@ -9275,14 +9358,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_014-13_stmt",
         "name": "statement",
-        "prose": "R5 supporting plans reviewed"
+        "prose": "R5 security plans in place"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_014-14",
-      "title": "R5 supporting updated after changes",
+      "title": "R5 supporting plans reviewed",
       "props": [
        {
         "name": "label",
@@ -9308,14 +9391,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_014-14_stmt",
         "name": "statement",
-        "prose": "R5 supporting updated after changes"
+        "prose": "R5 supporting plans reviewed"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_014-15",
-      "title": "R6 third party review",
+      "title": "R5 supporting updated after changes",
       "props": [
        {
         "name": "label",
@@ -9340,6 +9423,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_014-15_stmt",
+        "name": "statement",
+        "prose": "R5 supporting updated after changes"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_014-16",
+      "title": "R6 third party review",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_014#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_014#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_014"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9d34f48c-9c23-547e-bba3-d1886bc23878",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_014-16_stmt",
         "name": "statement",
         "prose": "R6 third party review"
        }

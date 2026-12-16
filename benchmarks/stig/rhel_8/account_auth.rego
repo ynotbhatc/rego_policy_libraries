@@ -6,14 +6,14 @@
 #   source: disa
 #   domains: [linux, rhel]
 #   coverage:
-#     checks: 10
-#     cited: 9
+#     checks: 11
+#     cited: 10
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.7.0
 package stig.rhel_8.account_auth
 
 # DISA STIG for RHEL 8 - Account and Authentication Module

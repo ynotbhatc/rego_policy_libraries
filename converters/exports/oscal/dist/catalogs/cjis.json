@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "cc296a60-dc52-5de4-bb3e-4b7b9f8425bd",
   "metadata": {
-   "title": "Rego Policy Libraries — cjis (cjis / access control)",
+   "title": "Rego Policy Libraries — cjis (Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP)",
    "last-modified": "2026-12-09T00:00:00Z",
    "version": "2.7.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "cjis-access_control",
     "class": "rego-module",
-    "title": "cjis / access control",
+    "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
     "props": [
      {
       "name": "rego-package",
@@ -334,7 +334,7 @@
    {
     "id": "cjis-auditing_accountability",
     "class": "rego-module",
-    "title": "cjis / auditing accountability",
+    "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
     "props": [
      {
       "name": "rego-package",
@@ -910,7 +910,7 @@
    {
     "id": "cjis-formal_audits",
     "class": "rego-module",
-    "title": "cjis / formal audits",
+    "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
     "props": [
      {
       "name": "rego-package",
@@ -1165,7 +1165,7 @@
    {
     "id": "cjis-identification_authentication",
     "class": "rego-module",
-    "title": "cjis / identification authentication",
+    "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
     "props": [
      {
       "name": "rego-package",
@@ -3568,7 +3568,7 @@
    {
     "id": "cjis-systems_communications_protection",
     "class": "rego-module",
-    "title": "cjis / systems communications protection",
+    "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
     "props": [
      {
       "name": "rego-package",
@@ -4023,7 +4023,7 @@
    "resources": [
     {
      "uuid": "15789667-3e4b-5574-ba4d-01de03df44ea",
-     "title": "cjis / access control",
+     "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
      "props": [
       {
        "name": "rego-package",
@@ -4040,7 +4040,7 @@
     },
     {
      "uuid": "5abe1bf7-838a-5892-8cf0-c614d9692c94",
-     "title": "cjis / auditing accountability",
+     "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
      "props": [
       {
        "name": "rego-package",
@@ -4074,7 +4074,7 @@
     },
     {
      "uuid": "07dd1a8e-80e9-5fef-8474-a0523cfb6e64",
-     "title": "cjis / formal audits",
+     "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
      "props": [
       {
        "name": "rego-package",
@@ -4091,7 +4091,7 @@
     },
     {
      "uuid": "7b2b503c-b3a9-5986-a383-37826569bc6a",
-     "title": "cjis / identification authentication",
+     "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
      "props": [
       {
        "name": "rego-package",
@@ -4227,7 +4227,7 @@
     },
     {
      "uuid": "ea8883dc-cef8-5e24-ab04-76af8aa36977",
-     "title": "cjis / systems communications protection",
+     "title": "Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP",
      "props": [
       {
        "name": "rego-package",

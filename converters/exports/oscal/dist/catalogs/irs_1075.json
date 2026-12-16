@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "b36ba076-6af5-5080-9762-c37404a4e981",
   "metadata": {
-   "title": "Rego Policy Libraries — irs_1075 (IRS Publication 1075 (Rev. 11-2021) — Section 9: Computer System Security)",
+   "title": "Rego Policy Libraries — irs_1075 (IRS Publication 1075 (Rev. 11-2021) — Computer System Security (library area 9))",
    "last-modified": "2026-12-09T00:00:00Z",
    "version": "2.7.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "irs_1075-computer_security",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Section 9: Computer System Security",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Computer System Security (library area 9)",
     "props": [
      {
       "name": "rego-package",
@@ -532,7 +532,7 @@
    {
     "id": "irs_1075-disposal",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Section 8: Disposing of FTI",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Disposing of FTI (library area 8; section 2.F of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -787,7 +787,7 @@
    {
     "id": "irs_1075-incident_response",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Section 10: Data Incident Response",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Data Incident Response (library area 10)",
     "props": [
      {
       "name": "rego-package",
@@ -1042,7 +1042,7 @@
    {
     "id": "irs_1075-other_safeguards",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Section 6: Other Safeguards",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Other Safeguards (library area 6; section 2.D of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -1297,7 +1297,7 @@
    {
     "id": "irs_1075-recordkeeping",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Section 3: Recordkeeping Requirement",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Recordkeeping Requirement (library area 3)",
     "props": [
      {
       "name": "rego-package",
@@ -1552,7 +1552,7 @@
    {
     "id": "irs_1075-reporting",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Section 7: Reporting Requirements",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Reporting Requirements (library area 7; section 2.E of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -1807,7 +1807,7 @@
    {
     "id": "irs_1075-restricting_access",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Section 5: Restricting Access",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Restricting Access (library area 5; section 2.C of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -2095,7 +2095,7 @@
    {
     "id": "irs_1075-secure_storage",
     "class": "rego-module",
-    "title": "IRS Publication 1075 (Rev. 11-2021) — Section 4: Secure Storage",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — Secure Storage (library area 4; section 2.B of the publication)",
     "props": [
      {
       "name": "rego-package",
@@ -2385,7 +2385,7 @@
    "resources": [
     {
      "uuid": "f4b800a7-5d16-5fcf-be7d-2288db67e33b",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Section 9: Computer System Security",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Computer System Security (library area 9)",
      "props": [
       {
        "name": "rego-package",
@@ -2402,7 +2402,7 @@
     },
     {
      "uuid": "1b72b732-a884-54d0-9ddf-89770dd39f9a",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Section 8: Disposing of FTI",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Disposing of FTI (library area 8; section 2.F of the publication)",
      "props": [
       {
        "name": "rego-package",
@@ -2419,7 +2419,7 @@
     },
     {
      "uuid": "9d02220d-b08e-50bf-9a68-5f8a544ad51a",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Section 10: Data Incident Response",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Data Incident Response (library area 10)",
      "props": [
       {
        "name": "rego-package",
@@ -2436,7 +2436,7 @@
     },
     {
      "uuid": "942f1a26-0bba-5712-8761-9d036c9c7b25",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Section 6: Other Safeguards",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Other Safeguards (library area 6; section 2.D of the publication)",
      "props": [
       {
        "name": "rego-package",
@@ -2453,7 +2453,7 @@
     },
     {
      "uuid": "d4c6201d-6fff-5cf7-ba93-caeab601124c",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Section 3: Recordkeeping Requirement",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Recordkeeping Requirement (library area 3)",
      "props": [
       {
        "name": "rego-package",
@@ -2470,7 +2470,7 @@
     },
     {
      "uuid": "b3e80505-b746-57fe-bb23-e584f2fc6358",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Section 7: Reporting Requirements",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Reporting Requirements (library area 7; section 2.E of the publication)",
      "props": [
       {
        "name": "rego-package",
@@ -2487,7 +2487,7 @@
     },
     {
      "uuid": "9c298f4c-8fc8-5a4f-be76-5d7f7d546027",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Section 5: Restricting Access",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Restricting Access (library area 5; section 2.C of the publication)",
      "props": [
       {
        "name": "rego-package",
@@ -2504,7 +2504,7 @@
     },
     {
      "uuid": "4d7c4712-fcf2-5203-ac22-8b2d912fcdbd",
-     "title": "IRS Publication 1075 (Rev. 11-2021) — Section 4: Secure Storage",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — Secure Storage (library area 4; section 2.B of the publication)",
      "props": [
       {
        "name": "rego-package",

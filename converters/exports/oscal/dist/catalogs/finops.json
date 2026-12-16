@@ -859,7 +859,7 @@
      },
      {
       "id": "finops-finops.tagging-25",
-      "title": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over)",
+      "title": "Budget: policy.budget_overrun_tolerance_percent is %v, not a number from 0 to 100; no tolerance is applied",
       "props": [
        {
         "name": "label",
@@ -885,14 +885,14 @@
        {
         "id": "finops-finops.tagging-25_stmt",
         "name": "statement",
-        "prose": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over)"
+        "prose": "Budget: policy.budget_overrun_tolerance_percent is %v, not a number from 0 to 100; no tolerance is applied"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-26",
-      "title": "Budget: Cost center '%s' budget %v or current spend %v is not a number",
+      "title": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over%s)",
       "props": [
        {
         "name": "label",
@@ -918,14 +918,14 @@
        {
         "id": "finops-finops.tagging-26_stmt",
         "name": "statement",
-        "prose": "Budget: Cost center '%s' budget %v or current spend %v is not a number"
+        "prose": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over%s)"
        }
       ],
       "class": "governance"
      },
      {
       "id": "finops-finops.tagging-27",
-      "title": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (no budget allocated)",
+      "title": "Budget: Cost center '%s' budget %v or current spend %v is not a number",
       "props": [
        {
         "name": "label",
@@ -951,7 +951,73 @@
        {
         "id": "finops-finops.tagging-27_stmt",
         "name": "statement",
+        "prose": "Budget: Cost center '%s' budget %v or current spend %v is not a number"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "finops-finops.tagging-28",
+      "title": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (no budget allocated)",
+      "props": [
+       {
+        "name": "label",
+        "value": "finops.tagging#28"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "finops.tagging#28"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "finops.tagging"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8582faba-4920-55a1-a05d-2950bff0fc4e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "finops-finops.tagging-28_stmt",
+        "name": "statement",
         "prose": "Budget: Cost center '%s' current spend $%v exceeds budget $%v (no budget allocated)"
+       }
+      ],
+      "class": "governance"
+     },
+     {
+      "id": "finops-budget_overrun_tolerance_percent",
+      "title": "Implemented by a Rego rule in governance/finops/finops_tagging.rego (package finops.tagging); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "budget_overrun_tolerance_percent"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "budget_overrun_tolerance_percent"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "finops.tagging"
+       }
+      ],
+      "links": [
+       {
+        "href": "#8582faba-4920-55a1-a05d-2950bff0fc4e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "finops-budget_overrun_tolerance_percent_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in governance/finops/finops_tagging.rego (package finops.tagging); see the rule body."
        }
       ],
       "class": "governance"

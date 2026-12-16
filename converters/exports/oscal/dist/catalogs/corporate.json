@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "3e2ca60b-8137-54fe-b92b-f53644ef62f4",
   "metadata": {
-   "title": "Rego Policy Libraries — corporate (Corporate Password Policy Implementation)",
+   "title": "Rego Policy Libraries — corporate (Corporate Access Control and Identity Management Policy)",
    "last-modified": "2026-12-09T00:00:00Z",
    "version": "2.7.0",
    "oscal-version": "1.2.3",
@@ -43,6 +43,3236 @@
    ]
   },
   "groups": [
+   {
+    "id": "corporate-access_control",
+    "class": "rego-module",
+    "title": "Corporate Access Control and Identity Management Policy",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "corporate.access.control"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "frameworks/management/corporate/access_control.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "compliance"
+     }
+    ],
+    "controls": [
+     {
+      "id": "corporate-employment_status",
+      "title": "deprovisioning after termination could not be judged for this user",
+      "props": [
+       {
+        "name": "label",
+        "value": "employment_status"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "employment_status"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-employment_status_stmt",
+        "name": "statement",
+        "prose": "deprovisioning after termination could not be judged for this user"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-id",
+      "title": "findings about this user cannot name the account",
+      "props": [
+       {
+        "name": "label",
+        "value": "id"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "id"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       },
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       },
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-id_stmt",
+        "name": "statement",
+        "prose": "findings about this user cannot name the account"
+       },
+       {
+        "id": "corporate-id_obj.1",
+        "name": "assessment-objective",
+        "prose": "findings about this system cannot name it"
+       },
+       {
+        "id": "corporate-id_obj.2",
+        "name": "assessment-objective",
+        "prose": "findings about this system cannot name it"
+       },
+       {
+        "id": "corporate-id_obj.3",
+        "name": "assessment-objective",
+        "prose": "findings about this user cannot name the account"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-mfa_enabled",
+      "title": "whether this user needs a backup MFA method could not be judged (a boolean is required)",
+      "props": [
+       {
+        "name": "label",
+        "value": "mfa_enabled"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "mfa_enabled"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-mfa_enabled_stmt",
+        "name": "statement",
+        "prose": "whether this user needs a backup MFA method could not be judged (a boolean is required)"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-roles",
+      "title": "the role, privileged access, MFA and segregation of duties checks did not judge this user",
+      "props": [
+       {
+        "name": "label",
+        "value": "roles"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "roles"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-roles_stmt",
+        "name": "statement",
+        "prose": "the role, privileged access, MFA and segregation of duties checks did not judge this user"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-status",
+      "title": "the checks on active accounts (roles, least privilege, provisioning, access review, ownership) did not judge this user",
+      "props": [
+       {
+        "name": "label",
+        "value": "status"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "status"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-status_stmt",
+        "name": "statement",
+        "prose": "the checks on active accounts (roles, least privilege, provisioning, access review, ownership) did not judge this user"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-login_monitoring",
+      "title": "login monitoring could not be judged for this system",
+      "props": [
+       {
+        "name": "label",
+        "value": "login_monitoring"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "login_monitoring"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-login_monitoring_stmt",
+        "name": "statement",
+        "prose": "login monitoring could not be judged for this system"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-privilege_monitoring",
+      "title": "privilege escalation monitoring could not be judged for this system",
+      "props": [
+       {
+        "name": "label",
+        "value": "privilege_monitoring"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "privilege_monitoring"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-privilege_monitoring_stmt",
+        "name": "statement",
+        "prose": "privilege escalation monitoring could not be judged for this system"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-sensitivity_level",
+      "title": "whether this system must require MFA could not be judged",
+      "props": [
+       {
+        "name": "label",
+        "value": "sensitivity_level"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "sensitivity_level"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-sensitivity_level_stmt",
+        "name": "statement",
+        "prose": "whether this system must require MFA could not be judged"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-1",
+      "title": "access pattern analysis",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-1_stmt",
+        "name": "statement",
+        "prose": "access pattern analysis"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-2",
+      "title": "login monitoring configured",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-2_stmt",
+        "name": "statement",
+        "prose": "login monitoring configured"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-3",
+      "title": "privilege escalation detected",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-3_stmt",
+        "name": "statement",
+        "prose": "privilege escalation detected"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-4",
+      "title": "suspicious activity alerting",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-4_stmt",
+        "name": "statement",
+        "prose": "suspicious activity alerting"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-5",
+      "title": "account deprovisioning timely",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-5_stmt",
+        "name": "statement",
+        "prose": "account deprovisioning timely"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-6",
+      "title": "account maintenance performed",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-6_stmt",
+        "name": "statement",
+        "prose": "account maintenance performed"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-7",
+      "title": "account provisioning controlled",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-7_stmt",
+        "name": "statement",
+        "prose": "account provisioning controlled"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-8",
+      "title": "orphaned accounts managed",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-8_stmt",
+        "name": "statement",
+        "prose": "orphaned accounts managed"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-9",
+      "title": "users present",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-9_stmt",
+        "name": "statement",
+        "prose": "users present"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-10",
+      "title": "mfa backup methods configured",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-10_stmt",
+        "name": "statement",
+        "prose": "mfa backup methods configured"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-11",
+      "title": "mfa policy enforced",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-11_stmt",
+        "name": "statement",
+        "prose": "mfa policy enforced"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-12",
+      "title": "privileged users have mfa",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-12_stmt",
+        "name": "statement",
+        "prose": "privileged users have mfa"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-13",
+      "title": "sensitive systems require mfa",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-13_stmt",
+        "name": "statement",
+        "prose": "sensitive systems require mfa"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-14",
+      "title": "emergency access controlled",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-14_stmt",
+        "name": "statement",
+        "prose": "emergency access controlled"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-15",
+      "title": "privileged access controls enforced",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-15_stmt",
+        "name": "statement",
+        "prose": "privileged access controls enforced"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-16",
+      "title": "privileged accounts identified",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-16_stmt",
+        "name": "statement",
+        "prose": "privileged accounts identified"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-17",
+      "title": "privileged sessions monitored",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-17_stmt",
+        "name": "statement",
+        "prose": "privileged sessions monitored"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-18",
+      "title": "all users have roles",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-18_stmt",
+        "name": "statement",
+        "prose": "all users have roles"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-19",
+      "title": "role assignments justified",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#19"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#19"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-19_stmt",
+        "name": "statement",
+        "prose": "role assignments justified"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-20",
+      "title": "role definitions documented",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#20"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#20"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-20_stmt",
+        "name": "statement",
+        "prose": "role definitions documented"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-21",
+      "title": "roles follow least privilege",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#21"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#21"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-21_stmt",
+        "name": "statement",
+        "prose": "roles follow least privilege"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-22",
+      "title": "users present",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#22"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#22"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-22_stmt",
+        "name": "statement",
+        "prose": "users present"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-23",
+      "title": "approval workflow separation",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#23"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#23"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-23_stmt",
+        "name": "statement",
+        "prose": "approval workflow separation"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-24",
+      "title": "conflicting roles prevented",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#24"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#24"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-24_stmt",
+        "name": "statement",
+        "prose": "conflicting roles prevented"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-25",
+      "title": "financial process separation",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#25"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#25"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-25_stmt",
+        "name": "statement",
+        "prose": "financial process separation"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-26",
+      "title": "it process separation",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#26"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#26"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-26_stmt",
+        "name": "statement",
+        "prose": "it process separation"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.access.control-27",
+      "title": "users present",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.access.control#27"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.access.control#27"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.access.control-27_stmt",
+        "name": "statement",
+        "prose": "users present"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-access_monitoring_enabled",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "access_monitoring_enabled"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "access_monitoring_enabled"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-access_monitoring_enabled_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-account_lifecycle_managed",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "account_lifecycle_managed"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "account_lifecycle_managed"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-account_lifecycle_managed_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-mfa_requirements_met",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "mfa_requirements_met"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "mfa_requirements_met"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-mfa_requirements_met_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-privileged_access_managed",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "privileged_access_managed"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "privileged_access_managed"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-privileged_access_managed_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-rbac_implemented",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "rbac_implemented"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "rbac_implemented"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-rbac_implemented_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-segregation_of_duties_enforced",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "segregation_of_duties_enforced"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "segregation_of_duties_enforced"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.access.control"
+       }
+      ],
+      "links": [
+       {
+        "href": "#bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-segregation_of_duties_enforced_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/access_control.rego (package corporate.access.control); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     }
+    ]
+   },
+   {
+    "id": "corporate-backup_policy",
+    "class": "rego-module",
+    "title": "Corporate Backup and Recovery Policy Implementation",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "corporate.backup"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "frameworks/management/corporate/backup_policy.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "compliance"
+     }
+    ],
+    "controls": [
+     {
+      "id": "corporate-backup_config",
+      "title": "the backup schedule, retention, testing, security and offsite copy of this system could not be judged",
+      "props": [
+       {
+        "name": "label",
+        "value": "backup_config"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "backup_config"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-backup_config_stmt",
+        "name": "statement",
+        "prose": "the backup schedule, retention, testing, security and offsite copy of this system could not be judged"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-criticality_level",
+      "title": "the backup frequency, window, testing, recovery, immutable storage and offsite distance required of this system could not be determined (critical, important, standard or low)",
+      "props": [
+       {
+        "name": "label",
+        "value": "criticality_level"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "criticality_level"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-criticality_level_stmt",
+        "name": "statement",
+        "prose": "the backup frequency, window, testing, recovery, immutable storage and offsite distance required of this system could not be determined (critical, important, standard or low)"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-data_types",
+      "title": "the retention period required of this system could not be determined",
+      "props": [
+       {
+        "name": "label",
+        "value": "data_types"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "data_types"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-data_types_stmt",
+        "name": "statement",
+        "prose": "the retention period required of this system could not be determined"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-recovery_config",
+      "title": "the recovery objectives, procedures and disaster recovery test of this system could not be judged",
+      "props": [
+       {
+        "name": "label",
+        "value": "recovery_config"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "recovery_config"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-recovery_config_stmt",
+        "name": "statement",
+        "prose": "the recovery objectives, procedures and disaster recovery test of this system could not be judged"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-certifications",
+      "title": "whether this vendor holds SOC 2, ISO 27001 or PCI DSS could not be judged",
+      "props": [
+       {
+        "name": "label",
+        "value": "certifications"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "certifications"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-certifications_stmt",
+        "name": "statement",
+        "prose": "whether this vendor holds SOC 2, ISO 27001 or PCI DSS could not be judged"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-contract",
+      "title": "the data residency terms of this vendor could not be judged",
+      "props": [
+       {
+        "name": "label",
+        "value": "contract"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "contract"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-contract_stmt",
+        "name": "statement",
+        "prose": "the data residency terms of this vendor could not be judged"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-sla",
+      "title": "the availability this vendor commits to could not be judged",
+      "props": [
+       {
+        "name": "label",
+        "value": "sla"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "sla"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-sla_stmt",
+        "name": "statement",
+        "prose": "the availability this vendor commits to could not be judged"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-1",
+      "title": "all systems have backup schedule",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-1_stmt",
+        "name": "statement",
+        "prose": "all systems have backup schedule"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-2",
+      "title": "backup frequencies meet requirements",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-2_stmt",
+        "name": "statement",
+        "prose": "backup frequencies meet requirements"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-3",
+      "title": "backup windows appropriate",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-3_stmt",
+        "name": "statement",
+        "prose": "backup windows appropriate"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-4",
+      "title": "backup access controls implemented",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-4_stmt",
+        "name": "statement",
+        "prose": "backup access controls implemented"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-5",
+      "title": "backup encryption enabled",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-5_stmt",
+        "name": "statement",
+        "prose": "backup encryption enabled"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-6",
+      "title": "backup integrity verified",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-6_stmt",
+        "name": "statement",
+        "prose": "backup integrity verified"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-7",
+      "title": "immutable storage configured",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-7_stmt",
+        "name": "statement",
+        "prose": "immutable storage configured"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-8",
+      "title": "all systems tested regularly",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-8_stmt",
+        "name": "statement",
+        "prose": "all systems tested regularly"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-9",
+      "title": "restore test documentation complete",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-9_stmt",
+        "name": "statement",
+        "prose": "restore test documentation complete"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-10",
+      "title": "restore test success rates adequate",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-10_stmt",
+        "name": "statement",
+        "prose": "restore test success rates adequate"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-11",
+      "title": "recovery procedures documented",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-11_stmt",
+        "name": "statement",
+        "prose": "recovery procedures documented"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-12",
+      "title": "recovery procedures tested",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-12_stmt",
+        "name": "statement",
+        "prose": "recovery procedures tested"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-13",
+      "title": "rpo objectives defined",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-13_stmt",
+        "name": "statement",
+        "prose": "rpo objectives defined"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-14",
+      "title": "rto objectives defined",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-14_stmt",
+        "name": "statement",
+        "prose": "rto objectives defined"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-15",
+      "title": "all systems have retention policy",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-15_stmt",
+        "name": "statement",
+        "prose": "all systems have retention policy"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-16",
+      "title": "automated deletion configured",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-16_stmt",
+        "name": "statement",
+        "prose": "automated deletion configured"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.backup-17",
+      "title": "retention periods meet requirements",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.backup#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.backup#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.backup-17_stmt",
+        "name": "statement",
+        "prose": "retention periods meet requirements"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-backup_schedule_compliant",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "backup_schedule_compliant"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "backup_schedule_compliant"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-backup_schedule_compliant_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-backup_security_compliant",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "backup_security_compliant"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "backup_security_compliant"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-backup_security_compliant_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-backup_testing_compliant",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "backup_testing_compliant"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "backup_testing_compliant"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-backup_testing_compliant_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-offsite_backup_compliant",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "offsite_backup_compliant"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "offsite_backup_compliant"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-offsite_backup_compliant_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-recovery_procedures_compliant",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "recovery_procedures_compliant"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "recovery_procedures_compliant"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-recovery_procedures_compliant_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-retention_policy_compliant",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "retention_policy_compliant"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "retention_policy_compliant"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.backup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-retention_policy_compliant_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/backup_policy.rego (package corporate.backup); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     }
+    ]
+   },
+   {
+    "id": "corporate-environment_controls",
+    "class": "rego-module",
+    "title": "Environment Control Policies for Development, QA, and Production",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "corporate.environment.controls"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "frameworks/management/corporate/environment_controls.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "compliance"
+     }
+    ],
+    "controls": [
+     {
+      "id": "corporate-environment_access",
+      "title": "the environment roles, segregation of duties, privileged access and temporary access of this user could not be judged (send an empty object for a user with no environment access)",
+      "props": [
+       {
+        "name": "label",
+        "value": "environment_access"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "environment_access"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-environment_access_stmt",
+        "name": "statement",
+        "prose": "the environment roles, segregation of duties, privileged access and temporary access of this user could not be judged (send an empty object for a user with no environment access)"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-1",
+      "title": "privileged access controlled",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-1_stmt",
+        "name": "statement",
+        "prose": "privileged access controlled"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-2",
+      "title": "role based access enforced",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-2_stmt",
+        "name": "statement",
+        "prose": "role based access enforced"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-3",
+      "title": "segregation of duties maintained",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-3_stmt",
+        "name": "statement",
+        "prose": "segregation of duties maintained"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-4",
+      "title": "temporary access managed",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-4_stmt",
+        "name": "statement",
+        "prose": "temporary access managed"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-5",
+      "title": "allowed data flows only",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-5_stmt",
+        "name": "statement",
+        "prose": "allowed data flows only"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-6",
+      "title": "data flow approval required",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-6_stmt",
+        "name": "statement",
+        "prose": "data flow approval required"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-7",
+      "title": "data flow monitoring enabled",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-7_stmt",
+        "name": "statement",
+        "prose": "data flow monitoring enabled"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-8",
+      "title": "automated deployment pipelines",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-8_stmt",
+        "name": "statement",
+        "prose": "automated deployment pipelines"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-9",
+      "title": "change control enforced",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-9_stmt",
+        "name": "statement",
+        "prose": "change control enforced"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-10",
+      "title": "deployment authorization required",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-10_stmt",
+        "name": "statement",
+        "prose": "deployment authorization required"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-11",
+      "title": "rollback procedures available",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-11_stmt",
+        "name": "statement",
+        "prose": "rollback procedures available"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-12",
+      "title": "data separation adequate",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-12_stmt",
+        "name": "statement",
+        "prose": "data separation adequate"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-13",
+      "title": "infrastructure separation adequate",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-13_stmt",
+        "name": "statement",
+        "prose": "infrastructure separation adequate"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-14",
+      "title": "network separation adequate",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-14_stmt",
+        "name": "statement",
+        "prose": "network separation adequate"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-15",
+      "title": "compliance monitoring active",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-15_stmt",
+        "name": "statement",
+        "prose": "compliance monitoring active"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-16",
+      "title": "environment monitoring configured",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#16"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#16"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-16_stmt",
+        "name": "statement",
+        "prose": "environment monitoring configured"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-17",
+      "title": "incident response procedures",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-17_stmt",
+        "name": "statement",
+        "prose": "incident response procedures"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-corporate.environment.controls-18",
+      "title": "security monitoring enabled",
+      "props": [
+       {
+        "name": "label",
+        "value": "corporate.environment.controls#18"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "corporate.environment.controls#18"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-corporate.environment.controls-18_stmt",
+        "name": "statement",
+        "prose": "security monitoring enabled"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-access_segregation_compliant",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/environment_controls.rego (package corporate.environment.controls); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "access_segregation_compliant"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "access_segregation_compliant"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-access_segregation_compliant_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/environment_controls.rego (package corporate.environment.controls); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-data_flow_controls_compliant",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/environment_controls.rego (package corporate.environment.controls); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "data_flow_controls_compliant"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "data_flow_controls_compliant"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-data_flow_controls_compliant_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/environment_controls.rego (package corporate.environment.controls); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-deployment_controls_compliant",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/environment_controls.rego (package corporate.environment.controls); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "deployment_controls_compliant"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "deployment_controls_compliant"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-deployment_controls_compliant_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/environment_controls.rego (package corporate.environment.controls); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-environment_separation_enforced",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/environment_controls.rego (package corporate.environment.controls); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "environment_separation_enforced"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "environment_separation_enforced"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-environment_separation_enforced_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/environment_controls.rego (package corporate.environment.controls); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "corporate-monitoring_controls_compliant",
+      "title": "Implemented by a Rego rule in frameworks/management/corporate/environment_controls.rego (package corporate.environment.controls); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "monitoring_controls_compliant"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "monitoring_controls_compliant"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "corporate.environment.controls"
+       }
+      ],
+      "links": [
+       {
+        "href": "#94d7332a-a60f-5d8f-a076-e85732d53cdc",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "corporate-monitoring_controls_compliant_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/management/corporate/environment_controls.rego (package corporate.environment.controls); see the rule body."
+       }
+      ],
+      "class": "compliance"
+     }
+    ]
+   },
    {
     "id": "corporate-password_policy",
     "class": "rego-module",
@@ -169,6 +3399,57 @@
   ],
   "back-matter": {
    "resources": [
+    {
+     "uuid": "bc32c5c9-ff3c-59f8-9d4e-9a8f250e003d",
+     "title": "Corporate Access Control and Identity Management Policy",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "corporate.access.control"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/management/corporate/access_control.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "3841fd0f-8f8a-5471-bc3a-e62fcec4ec9e",
+     "title": "Corporate Backup and Recovery Policy Implementation",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "corporate.backup"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/management/corporate/backup_policy.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "94d7332a-a60f-5d8f-a076-e85732d53cdc",
+     "title": "Environment Control Policies for Development, QA, and Production",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "corporate.environment.controls"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/management/corporate/environment_controls.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
     {
      "uuid": "c842a81f-1ae0-5e49-a7b3-bc77a8743116",
      "title": "Corporate Password Policy Implementation",

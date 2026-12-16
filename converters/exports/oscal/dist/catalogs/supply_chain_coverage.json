@@ -1,0 +1,192 @@
+{
+ "catalog": {
+  "uuid": "ff18224f-7223-55f5-94a1-ffe0bcf4fc68",
+  "metadata": {
+   "title": "Rego Policy Libraries — supply_chain_coverage (Spine-coverage risk triage (basis of the evaluation-depth model, P28))",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "supply_chain_coverage"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "supply_chain_coverage-coverage",
+    "class": "rego-module",
+    "title": "Spine-coverage risk triage (basis of the evaluation-depth model, P28)",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "supply_chain.coverage"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/supply_chain/coverage/coverage.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "supply_chain_coverage-supply_chain.coverage-1",
+      "title": "Supply-chain coverage triage: evidence missing - input.artifact.capabilities not collected, so the triage could not be evaluated",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.coverage#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.coverage#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.coverage"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9c69f1b9-e456-54f2-9ea6-c3a4419f9123",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "supply_chain_coverage-supply_chain.coverage-1_stmt",
+        "name": "statement",
+        "prose": "Supply-chain coverage triage: evidence missing - input.artifact.capabilities not collected, so the triage could not be evaluated"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "supply_chain_coverage-supply_chain.coverage-2",
+      "title": "Supply-chain coverage triage: evidence invalid - input.artifact.capabilities is not a list (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.coverage#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.coverage#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.coverage"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9c69f1b9-e456-54f2-9ea6-c3a4419f9123",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "supply_chain_coverage-supply_chain.coverage-2_stmt",
+        "name": "statement",
+        "prose": "Supply-chain coverage triage: evidence invalid - input.artifact.capabilities is not a list (got %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "supply_chain_coverage-supply_chain.coverage-3",
+      "title": "Supply-chain coverage triage: evidence invalid - input.artifact.capabilities[%d] is not a string (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.coverage#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.coverage#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.coverage"
+       }
+      ],
+      "links": [
+       {
+        "href": "#9c69f1b9-e456-54f2-9ea6-c3a4419f9123",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "supply_chain_coverage-supply_chain.coverage-3_stmt",
+        "name": "statement",
+        "prose": "Supply-chain coverage triage: evidence invalid - input.artifact.capabilities[%d] is not a string (got %s)"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "9c69f1b9-e456-54f2-9ea6-c3a4419f9123",
+     "title": "Spine-coverage risk triage (basis of the evaluation-depth model, P28)",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "supply_chain.coverage"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/supply_chain/coverage/coverage.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

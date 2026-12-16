@@ -2552,7 +2552,7 @@
    {
     "id": "cis_os-ssh_validation",
     "class": "rego-module",
-    "title": "CIS RHEL 9 Benchmark v2.0.0 - Section 5.1: SSH Server Configuration",
+    "title": "CIS RHEL 9 Benchmark v2.0.0 (legacy tree, label not verified) - Section 5.1: SSH Server Configuration",
     "props": [
      {
       "name": "rego-package",
@@ -3210,7 +3210,7 @@
      },
      {
       "id": "cis_os-5.1.20",
-      "title": "SSH MaxStartups must be explicitly configured",
+      "title": "SSH MaxStartups must be 10:30:60 or more restrictive",
       "props": [
        {
         "name": "label",
@@ -3236,7 +3236,7 @@
        {
         "id": "cis_os-5.1.20_stmt",
         "name": "statement",
-        "prose": "SSH MaxStartups must be explicitly configured"
+        "prose": "SSH MaxStartups must be 10:30:60 or more restrictive"
        }
       ],
       "class": "security"
@@ -6606,7 +6606,7 @@
     },
     {
      "uuid": "9d4c1cf7-3137-5eee-9bbf-b5f7e0727862",
-     "title": "CIS RHEL 9 Benchmark v2.0.0 - Section 5.1: SSH Server Configuration",
+     "title": "CIS RHEL 9 Benchmark v2.0.0 (legacy tree, label not verified) - Section 5.1: SSH Server Configuration",
      "props": [
       {
        "name": "rego-package",

@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "76f34bb5-2f0f-5e1a-8e40-155a0f531075",
   "metadata": {
-   "title": "Rego Policy Libraries — cis_mysql (CIS MySQL 8.0 Benchmark v1.2.0)",
+   "title": "Rego Policy Libraries — cis_mysql (CIS MySQL 8.0 Benchmark v1.2.0 (module numbering))",
    "last-modified": "2026-12-09T00:00:00Z",
    "version": "2.7.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "cis_mysql-cis_mysql_8",
     "class": "rego-module",
-    "title": "CIS MySQL 8.0 Benchmark v1.2.0",
+    "title": "CIS MySQL 8.0 Benchmark v1.2.0 (module numbering)",
     "props": [
      {
       "name": "rego-package",
@@ -5552,7 +5552,7 @@
    "resources": [
     {
      "uuid": "7d547057-d03c-52ec-929a-56326df4532e",
-     "title": "CIS MySQL 8.0 Benchmark v1.2.0",
+     "title": "CIS MySQL 8.0 Benchmark v1.2.0 (module numbering)",
      "props": [
       {
        "name": "rego-package",
