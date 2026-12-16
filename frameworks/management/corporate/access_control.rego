@@ -536,6 +536,9 @@ login_monitoring_configured if {
 	every system in input.systems {
 		system.login_monitoring.enabled == true
 		is_number(system.login_monitoring.failed_attempts_threshold)
+
+		# 0 or less is "never lock out", not a limit of at most 5 (it passed until 2026-12-16)
+		system.login_monitoring.failed_attempts_threshold >= 1
 		system.login_monitoring.failed_attempts_threshold <= 5
 		is_number(system.login_monitoring.lockout_duration)
 		system.login_monitoring.lockout_duration >= 30 # minutes
@@ -602,12 +605,19 @@ sensitive_systems_require_mfa if {
 
 mfa_backup_methods_configured if {
 	# Users must have backup MFA methods
+	# A user whose mfa_methods is absent, null or not a list has no backup method on record: until 2026-12-16
+	# `count` was undefined there, the user was not counted, and the check passed.
 	violations := [user |
 		user = input.users[_]
 		user.mfa_enabled == true
-		count(user.mfa_methods) < 2
+		not _has_backup_mfa_method(user)
 	]
 	count(violations) == 0
+}
+
+_has_backup_mfa_method(user) if {
+	is_array(user.mfa_methods)
+	count(user.mfa_methods) >= 2
 }
 
 mfa_policy_enforced if {
@@ -615,6 +625,9 @@ mfa_policy_enforced if {
 	input.mfa_policy.enforcement_mode == "enforced"
 	input.mfa_policy.bypass_allowed == false
 	is_number(input.mfa_policy.session_timeout_minutes)
+
+	# 0 or less is "no timeout", not a timeout of at most 8 hours (it passed until 2026-12-16)
+	input.mfa_policy.session_timeout_minutes > 0
 	input.mfa_policy.session_timeout_minutes <= 480 # 8 hours max
 }
 

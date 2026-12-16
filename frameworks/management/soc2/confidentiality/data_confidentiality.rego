@@ -65,11 +65,18 @@ data_handling_procedures_documented if {
 
 # TLS version as a number. Accepts 1.2 / "1.2" / "TLSv1.2" / "TLS 1.3"; a plain `>= 1.2` would
 # let any string through because OPA orders strings above numbers. Undefined when unparsable.
-tls_version_number(v) := v if is_number(v)
+# The whole value must be a TLS 1.x version. Until 2026-12-16 the first "digits.digits" anywhere in the string
+# was taken, so "SSLv3.0", "SSL 3.0" and "SSL 2.0" read as 3.0 and 2.0 and passed as "at least 1.2". SSL is not
+# TLS, and a number of 2 or more is not a TLS version that exists.
+tls_version_number(v) := v if {
+	is_number(v)
+	v < 2
+}
 
 tls_version_number(v) := to_number(m[0][1]) if {
 	is_string(v)
-	m := regex.find_all_string_submatch_n(`(\d+\.\d+)`, v, 1)
+	m := regex.find_all_string_submatch_n(`^(?:tls)?[ _-]?v?[ ]?(1\.\d+)$`, lower(trim_space(v)), 1)
+	count(m) == 1
 }
 
 tls_at_least_1_2(v) if tls_version_number(v) >= 1.2

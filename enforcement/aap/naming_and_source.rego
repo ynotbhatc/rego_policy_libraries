@@ -52,6 +52,18 @@ _nm_violations contains msg if {
 	)
 }
 
+# max_length 0 is this module's "no limit" (the default in _nm_defaults, like the empty pattern). A negative
+# max_length is neither a limit nor that default: it switched the rule above off without a word until
+# 2026-12-16. Report the config.
+_nm_violations contains msg if {
+	is_number(_nm_cfg.max_length)
+	_nm_cfg.max_length < 0
+	msg := sprintf(
+		"Naming config invalid: max_length is %v; use 0 for no limit or a number above 0, the name length is not checked.",
+		[_nm_cfg.max_length],
+	)
+}
+
 # A max_length that is not a number cannot be enforced ("80" sorts above every count): report the config.
 _nm_violations contains msg if {
 	not is_number(object.get(_nm_cfg, "max_length", null))

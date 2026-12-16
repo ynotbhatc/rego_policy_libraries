@@ -32,3 +32,17 @@ test_old_tls_versions_fail_including_strings if {
 		not data.soc2.confidentiality.data_confidentiality.encryption_in_transit with input as transit(v)
 	}
 }
+
+# Threshold review 2026-12-04, G2: the first "digits.digits" in the string was read as the TLS version, so
+# "SSLv3.0", "SSL 3.0" and "SSL 2.0" passed as 3.0 and 2.0. The whole value must be a TLS 1.x version.
+test_ssl_versions_with_a_decimal_point_fail if {
+	every v in ["SSLv3.0", "SSL 3.0", "SSL 2.0", "sslv3.0", 3.0, 2, "3.0", "TLS 1.2 or SSL 3.0", "1.2.3", "", null, true, ["1.3"]] {
+		not data.soc2.confidentiality.data_confidentiality.encryption_in_transit with input as transit(v)
+	}
+}
+
+test_tls_1_2_and_1_3_spellings_still_pass if {
+	every v in ["TLS1.2", "tls 1.3", "TLS_1.2", "TLS-1.3", "v1.2", " TLSv1.3 "] {
+		data.soc2.confidentiality.data_confidentiality.encryption_in_transit with input as transit(v)
+	}
+}

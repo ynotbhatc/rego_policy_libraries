@@ -129,10 +129,27 @@ has_key(obj, k) if {
 # the self-declared flags can only add to the classification, never remove a figure-based one.
 systemic_flops_threshold := 10000000000000000000000000
 
-flops_exceed_threshold if {
+# Art. 51(2): "... when the cumulative amount of computation used for its training measured in floating point
+# operations is greater than 10^25." (Regulation (EU) 2024/1689, http://data.europa.eu/eli/reg/2024/1689/oj).
+# Greater than, so a figure of exactly 10^25 is not presumed (the comparison was >= until 2026-12-16).
+#
+# The figure is usable when it is a number, or a string that is a number ("2e25"), and is not negative. Until
+# 2026-12-16 `to_number` read null as 0 and true as 1, and "unknown" made the comparison undefined; in each case
+# the key was there, so the classification counted as evidenced and the model was not classified.
+training_flops_figure := f if {
 	f := input.eu_ai_act.gpai.article_55.training_flops
-	to_number(f) >= systemic_flops_threshold
+	is_number(f)
+	f >= 0
 }
+
+training_flops_figure := n if {
+	f := input.eu_ai_act.gpai.article_55.training_flops
+	is_string(f)
+	regex.match(`^[0-9]+(\.[0-9]+)?([eE][+]?[0-9]+)?$`, f)
+	n := to_number(f)
+}
+
+flops_exceed_threshold if training_flops_figure > systemic_flops_threshold
 
 exceeds_threshold if flops_exceed_threshold
 
@@ -150,7 +167,16 @@ commission_designated if input.eu_ai_act.gpai.article_55.commission_designated =
 is_systemic if commission_designated
 
 # Classification evidence must exist: a FLOPs figure or an explicit self-declaration
-classification_evidenced if has_key(object.get(object.get(object.get(input, "eu_ai_act", {}), "gpai", {}), "article_55", {}), "training_flops")
+_flops_usable if training_flops_figure >= 0
+
+classification_evidenced if _flops_usable
+
+# A figure that was sent and cannot be used is reported; it is not evidence.
+violations contains msg if {
+	has_key(object.get(object.get(object.get(input, "eu_ai_act", {}), "gpai", {}), "article_55", {}), "training_flops")
+	not _flops_usable
+	msg := sprintf("Article 51.2: evidence invalid — article_55.training_flops is not a number of floating point operations (got %s)", [json.marshal(input.eu_ai_act.gpai.article_55.training_flops)])
+}
 
 classification_evidenced if has_key(object.get(object.get(object.get(input, "eu_ai_act", {}), "gpai", {}), "article_55", {}), "training_flops_exceeds_threshold")
 
@@ -204,16 +230,19 @@ violations contains msg if {
 # Article 55 — Systemic Risk Classification and Obligations (>10^25 FLOPs)
 # =============================================================================
 
+# Art. 52(1): "the relevant provider shall notify the Commission without delay and in any event within two weeks
+# after that requirement is met or it becomes known that it will be met." The two findings below cited Article
+# 55.1 until 2026-12-16; Article 55(1) is the list of obligations of providers of models with systemic risk.
 violations contains msg if {
 	exceeds_threshold
 	not input.eu_ai_act.gpai.article_55.notified_to_ai_office == true
-	msg := "Article 55.1: GPAI model with training computation exceeding 10^25 FLOPs not notified to the AI Office within two weeks of classification"
+	msg := "Article 52.1: GPAI model with training computation exceeding 10^25 FLOPs not notified to the Commission (AI Office) within two weeks of meeting the threshold"
 }
 
 violations contains msg if {
 	exceeds_threshold
 	not input.eu_ai_act.gpai.article_55.notification_timely == true
-	msg := "Article 55.1: Notification to AI Office for systemic-risk GPAI model not submitted within the two-week deadline after reaching the 10^25 FLOPs threshold"
+	msg := "Article 52.1: Notification to the Commission (AI Office) for systemic-risk GPAI model not submitted within the two-week deadline after reaching the 10^25 FLOPs threshold"
 }
 
 violations contains msg if {

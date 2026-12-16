@@ -99,3 +99,17 @@ test_renamed_restore_test_rules_gate_backup_testing if {
 	not b.restore_test_documentation_complete with input as {"systems": [s]}
 	b.restore_test_documentation_complete with input as {"systems": [object.union(s, {"backup_config": {"test_documentation": {"complete": true}}})]}
 }
+
+# Threshold review 2026-12-04, G11: retention years as a string ("1", "n/a") sorts above every number in OPA and
+# passed the 7-year and 3-year minimums. Only a number is compared.
+test_g11_retention_years_as_text_fails if {
+	every bad in ["1", "7", "n/a", null, true, [7]] {
+		s := sys({"data_types": ["financial"], "backup_config": {"retention_policy": {"years": bad}}})
+		not b.retention_period_adequate(s)
+	}
+}
+
+test_g11_retention_years_as_number_at_the_minimum_passes if {
+	b.retention_period_adequate(sys({"data_types": ["financial"], "backup_config": {"retention_policy": {"years": 7}}}))
+	not b.retention_period_adequate(sys({"data_types": ["financial"], "backup_config": {"retention_policy": {"years": 6}}}))
+}
