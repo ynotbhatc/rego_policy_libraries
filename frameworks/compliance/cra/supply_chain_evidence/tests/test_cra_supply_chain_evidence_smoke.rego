@@ -25,7 +25,7 @@ test_cra_supply_chain_evidence_fail_closed_on_empty_input if {
 test_cra_bridge_purl_and_critical_cve_fire if {
 	inp := {
 		"sbom": {"present": true, "components": [{"name": "a"}]},
-		"dependencies": [{"name": "lib", "version": "1.0.0", "vulnerabilities": [{"cve_id": "CVE-2024-1", "severity": "critical", "cvss_score": 9.8}]}],
+		"dependencies": {"packages": [{"name": "lib", "version": "1.0.0", "vulnerabilities": [{"cve_id": "CVE-2024-1", "severity": "critical", "cvss_score": 9.8}]}]},
 	}
 	v := data.cra.supply_chain_evidence.violation with input as inp
 	gp := data.cra.supply_chain_evidence.good_practice with input as inp

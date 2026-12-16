@@ -26,7 +26,12 @@ _theme_facts := {
 
 _facts_for(names) := object.union_n([_theme_facts[n] | some n in names])
 
-slsa_all_pass := _facts_for(slsa.reuses_substrate)
+# the SLSA overlay also reads the two Build-track facts no theme holds (slsa.level_facts)
+slsa_all_pass := object.union_n([
+	_facts_for(slsa.reuses_substrate),
+	{"provenance": {"present": true, "signed": true, "unforgeable": true}},
+	{"build": {"hardened": true, "isolated": true, "hosted": true}},
+])
 
 ssdf_all_pass := _facts_for(ssdf.reuses_substrate)
 
@@ -60,8 +65,8 @@ _counts_ok(r) if {
 test_slsa_compliance_report_fails_closed_on_empty_input if {
 	r := slsa.compliance_report with input as {}
 	r.compliant == false
-	r.total_controls == 3
-	r.failed_controls == 3
+	r.total_controls == 5
+	r.failed_controls == 5
 	count(r.violations) > 0
 	_counts_ok(r)
 	_keeps_report(r, slsa.report) with input as {}
@@ -220,6 +225,29 @@ test_slsa_compliant_only_at_build_level_3 if {
 	r3.compliant == true
 }
 
+# The two facts no theme holds are controls of their own: only the boolean true passes.
+test_slsa_level_facts_are_controls if {
+	every p in ["/build/hosted", "/provenance/unforgeable"] {
+		every bad in [false, "true", 1, null] {
+			r := slsa.compliance_report with input as json.patch(slsa_all_pass, [{"op": "replace", "path": p, "value": bad}])
+			r.compliant == false
+			r.failed_controls == 1
+			r.build_level < 3
+		}
+		gone := slsa.compliance_report with input as json.remove(slsa_all_pass, [p])
+		gone.compliant == false
+		gone.failed_controls == 1
+	}
+}
+
+# Artifact signing does not decide the Build level (2026-12-16); the signing theme is still a control.
+test_slsa_unsigned_artifact_keeps_build_level_3_and_fails_the_signing_control if {
+	r := slsa.compliance_report with input as json.patch(slsa_all_pass, [{"op": "replace", "path": "/signing/artifacts_signed", "value": false}])
+	r.build_level == 3
+	r.compliant == false
+	r.failed_controls == 1
+}
+
 # A theme name the substrate does not know is a finding, not a silent pass; so is a substrate that is not loaded.
 test_unknown_theme_is_a_finding if {
 	r := ssdf.compliance_report with input as ssdf_all_pass with ssdf.reuses_substrate as ["signing", "no_such_theme"]
@@ -231,7 +259,7 @@ test_substrate_not_loaded_fails_every_theme if {
 	r := slsa.compliance_report with input as slsa_all_pass with data.supply_chain.substrate as {}
 	r.compliant == false
 	r.failed_controls == 3
-	r.total_controls == 3
+	r.total_controls == 5
 }
 
 # ── coverage (triage) ──

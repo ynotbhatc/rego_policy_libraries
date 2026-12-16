@@ -15,12 +15,12 @@ import data.supply_chain.ssdf_genai
 # A fully-compliant supply-chain fact set.
 _full := {
 	"sbom": {"present": true, "format": "cyclonedx", "components": [{"purl": "pkg:pypi/requests@2.31"}]},
-	"provenance": {"present": true, "signed": true, "slsa_build_level": 3, "builder": "hosted"},
+	"provenance": {"present": true, "signed": true, "unforgeable": true, "slsa_build_level": 3, "builder": "hosted"},
 	"signing": {"artifacts_signed": true, "method": "cosign"},
 	"source": {"branch_protection": true, "required_reviews": 1, "code_owner_review": true, "signed_commits": true},
 	"dependencies": {"pinned": true, "vetted": true, "unresolved_purls": 0},
 	"vulnerabilities": {"kev_hits": 0, "osv_hits": 0, "unaddressed": 0},
-	"build": {"hardened": true, "isolated": true, "ephemeral": true},
+	"build": {"hardened": true, "isolated": true, "hosted": true, "ephemeral": true},
 }
 
 # Same, but unsigned artifacts and a non-hardened build (two themes fail).

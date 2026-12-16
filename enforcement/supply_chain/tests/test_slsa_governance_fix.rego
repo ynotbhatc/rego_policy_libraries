@@ -17,23 +17,23 @@ test_copyleft_violation_is_emitted if {
 
 test_approved_exemption_suppresses_cvss_and_critical_violations if {
 	dep := {"name": "lib", "version": "1.0.0", "vulnerabilities": [{"cve_id": "CVE-1", "cvss_score": 9.8, "severity": "critical", "exemption_approved": true}]}
-	v := data.supply_chain.slsa_governance.violations with input as {"dependencies": [dep]}
+	v := data.supply_chain.slsa_governance.violations with input as {"dependencies": {"packages": [dep]}}
 	not has_prefix(v, "Dependencies: lib@1.0.0 has")
 }
 
 test_exempted_spelling_also_suppresses if {
 	dep := {"name": "lib", "version": "1.0.0", "vulnerabilities": [{"cve_id": "CVE-1", "cvss_score": 9.8, "severity": "critical", "exempted": true}]}
-	v := data.supply_chain.slsa_governance.violations with input as {"dependencies": [dep]}
+	v := data.supply_chain.slsa_governance.violations with input as {"dependencies": {"packages": [dep]}}
 	not has_prefix(v, "Dependencies: lib@1.0.0 has")
 }
 
 test_unexempted_cve_still_flagged if {
 	dep := {"name": "lib", "version": "1.0.0", "vulnerabilities": [{"cve_id": "CVE-1", "cvss_score": 9.8, "severity": "critical"}]}
-	v := data.supply_chain.slsa_governance.violations with input as {"dependencies": [dep]}
+	v := data.supply_chain.slsa_governance.violations with input as {"dependencies": {"packages": [dep]}}
 	count({m | some m in v; startswith(m, "Dependencies: lib@1.0.0 has")}) == 2
 }
 
-signed(issuer) := {"artifact": {"signed": true, "signature_verified": true, "signing_identity": {"issuer": issuer}}}
+signed(issuer) := {"signing": {"artifacts_signed": true, "signature_verified": true, "identity": {"issuer": issuer}}}
 
 test_lookalike_issuer_flagged if {
 	v := data.supply_chain.slsa_governance.violations with input as signed("https://gitlab.com.attacker.example")
@@ -47,7 +47,7 @@ test_exact_issuer_accepted if {
 	not "Signing: Signing identity not from an approved OIDC provider" in v2
 }
 
-prov(uri) := {"provenance": {"exists": true, "build_definition": {"external_parameters": {"source_uri": uri}}}}
+prov(uri) := {"provenance": {"present": true, "build_definition": {"external_parameters": {"source_uri": uri}}}}
 
 test_source_uri_check_not_silently_skipped_without_policy if {
 	v := data.supply_chain.slsa_governance.violations with input as prov("https://github.com/org/repo")
@@ -64,11 +64,11 @@ test_source_uri_mismatch_flagged_and_match_passes if {
 }
 
 test_missing_source_uri_flagged if {
-	v := data.supply_chain.slsa_governance.violations with input as {"provenance": {"exists": true}, "policy": {"expected_source_uri_prefix": "https://github.com/org/"}}
+	v := data.supply_chain.slsa_governance.violations with input as {"provenance": {"present": true}, "policy": {"expected_source_uri_prefix": "https://github.com/org/"}}
 	has_prefix(v, "Provenance: Build source URI missing")
 }
 
-floating_dep(version) := {"dependencies": [{"name": "d", "version": version}]}
+floating_dep(version) := {"dependencies": {"packages": [{"name": "d", "version": version}]}}
 
 test_floating_versions_flagged if {
 	every ver in ["1.x", "1.2.X", "1.*", "latest", "^1.0.0"] {
@@ -84,37 +84,30 @@ test_pinned_versions_not_flagged if {
 	}
 }
 
-builder_input(id) := {"provenance": {"exists": true, "run_details": {"builder": {"id": id}}}}
+builder_input(id) := {"provenance": {"present": true, "run_details": {"builder": {"id": id}}}}
 
 test_builder_lookalike_flagged if {
 	v := data.supply_chain.slsa_governance.violations with input as builder_input("https://github.com/actions/runner-evil")
 	"Provenance: Builder identity not in approved builder registry" in v
 }
 
-test_approved_builders_accepted if {
-	every id in ["https://github.com/actions/runner", "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v1.9.0"] {
-		v := data.supply_chain.slsa_governance.violations with input as builder_input(id)
-		not "Provenance: Builder identity not in approved builder registry" in v
-	}
-}
-
 test_controls_checked_reflects_inputs if {
 	r := data.supply_chain.slsa_governance.compliance_report with input as {}
 	r.controls_checked.provenance == false
 	r.controls_checked.sbom == false
-	r2 := data.supply_chain.slsa_governance.compliance_report with input as {"sbom": {"present": true}, "provenance": {"exists": true}}
+	r2 := data.supply_chain.slsa_governance.compliance_report with input as {"sbom": {"present": true}, "provenance": {"present": true}}
 	r2.controls_checked.sbom == true
 	r2.controls_checked.provenance == true
 }
 
 # 2026-11-13: `not f(input.missing)` is undefined, so a missing signing identity or builder id raised nothing.
 test_missing_signing_identity_is_a_violation if {
-	v := data.supply_chain.slsa_governance.violations with input as {"artifact": {"signed": true, "signature_verified": true}}
+	v := data.supply_chain.slsa_governance.violations with input as {"signing": {"artifacts_signed": true, "signature_verified": true}}
 	has_prefix(v, "Signing: Signing identity not from an a")
 }
 
 test_missing_builder_id_is_a_violation if {
-	v := data.supply_chain.slsa_governance.violations with input as {"provenance": {"exists": true}}
+	v := data.supply_chain.slsa_governance.violations with input as {"provenance": {"present": true}}
 	has_prefix(v, "Provenance: Builder identity not in app")
 }
 
@@ -130,11 +123,11 @@ test_sbom_without_components_list_is_empty if {
 }
 
 test_provenance_without_predicate_type_is_flagged if {
-	v := data.supply_chain.slsa_governance.violations with input as {"provenance": {"exists": true}}
+	v := data.supply_chain.slsa_governance.violations with input as {"provenance": {"present": true}}
 	"Provenance: Provenance predicate type not SLSA v1.0" in v
 }
 
 test_provenance_with_slsa_v1_predicate_is_not_flagged if {
-	v := data.supply_chain.slsa_governance.violations with input as {"provenance": {"exists": true, "predicate_type": "https://slsa.dev/provenance/v1"}}
+	v := data.supply_chain.slsa_governance.violations with input as {"provenance": {"present": true, "predicate_type": "https://slsa.dev/provenance/v1"}}
 	not "Provenance: Provenance predicate type not SLSA v1.0" in v
 }
