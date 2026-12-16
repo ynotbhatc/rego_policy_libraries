@@ -2021,11 +2021,18 @@ sudo_defaults_has(re) if {
 # value sets nothing)
 sudo_logfile if sudo_defaults_has(`(^|[\s,])logfile\s*=\s*["']?[^\s"',]`)
 
-sudo_timeouts := [num(m[1]) |
+# every timestamp_timeout on an active Defaults line, in minutes. sudoers takes a decimal fraction (2.5) and
+# a quoted value ("5"), and both are read as written, so 15.5 is over the limit. A value that is not a
+# number counts as -1, which no range accepts: a setting this policy cannot read never passes.
+sudo_timeouts := [sudo_timeout_minutes(trim(m[1], `"'`)) |
 	some l in active_lines(input.sudo.sudoers_content)
 	regex.match(`^Defaults\b`, l)
-	some m in regex.find_all_string_submatch_n(`timestamp_timeout\s*=\s*(-?[0-9]+)`, l, -1)
+	some m in regex.find_all_string_submatch_n(`timestamp_timeout\s*=\s*("[^"]*"|'[^']*'|[^\s,]*)`, l, -1)
 ]
+
+sudo_timeout_minutes(s) := to_number(s) if {
+	regex.match(`^-?[0-9]+(\.[0-9]+)?$`, s)
+} else := -1
 
 ''',
     "pam": r'''
@@ -2102,10 +2109,24 @@ umask_values(text) := [m[1] |
 # at least as restrictive as 027 (027 octal = 23)
 umask_ok(u) if bits.and(octal(u), 23) == 23
 
+# a symbolic umask names the permissions each class keeps. As in the benchmark's audit script, only
+# "who=perms" clauses are evaluated: a relative clause (+ or -) depends on the mask in force before it and is
+# not accepted, and a class no clause names keeps every permission, so group and other must both be named.
+# The last clause that names a class decides it. 027: group keeps no write, other keeps nothing.
 umask_ok(u) if {
-	regex.match(`^([ugoa]+[=+-][rwx]*,?)+$`, u)
-	not regex.match(`g=[rx]*w`, u)
-	not regex.match(`o=[rwx]+`, u)
+	regex.match(`^[ugoa]+=[rwx]*(,[ugoa]+=[rwx]*)*$`, u)
+	g := umask_symbolic_keeps(u, "g")
+	not contains(g, "w")
+	umask_symbolic_keeps(u, "o") == ""
+}
+
+umask_symbolic_keeps(u, class) := kept[count(kept) - 1] if {
+	kept := [parts[1] |
+		some clause in split(u, ",")
+		parts := split(clause, "=")
+		regex.match(sprintf("[a%s]", [class]), parts[0])
+	]
+	count(kept) > 0
 }
 
 ''',
