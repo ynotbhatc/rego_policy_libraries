@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "efd56186-eff0-5a9c-b225-7b92d89e6fd5",
+  "uuid": "03b5e273-379a-5eda-9535-f49c7a4ced6e",
   "metadata": {
    "title": "Rego Policy Libraries — stig_ms_sql_2016 (DISA STIG — MS SQL Server 2016 Instance Security Technical Implementation Guide)",
-   "last-modified": "2026-12-09T00:00:00Z",
-   "version": "2.7.0",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+        "href": "#c813ec10-8a4a-5295-9ea1-a82c4a344381",
         "rel": "implementation"
        }
       ],
@@ -538,7 +538,7 @@
       ],
       "links": [
        {
-        "href": "#99a5f09b-6657-57d0-81f9-efa7c4f156bd",
+        "href": "#07afa20b-c52c-5e22-92e8-45d27370cb10",
         "rel": "implementation"
        }
       ],
@@ -571,7 +571,7 @@
       ],
       "links": [
        {
-        "href": "#99a5f09b-6657-57d0-81f9-efa7c4f156bd",
+        "href": "#07afa20b-c52c-5e22-92e8-45d27370cb10",
         "rel": "implementation"
        }
       ],
@@ -590,7 +590,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "00fdb47c-53ca-5bb7-ae00-9e2ec0f374e6",
+     "uuid": "c813ec10-8a4a-5295-9ea1-a82c4a344381",
      "title": "DISA STIG — MS SQL Server 2016 Instance Security Technical Implementation Guide",
      "props": [
       {
@@ -601,13 +601,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/ms_sql_2016/core.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/stig/ms_sql_2016/core.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "99a5f09b-6657-57d0-81f9-efa7c4f156bd",
+     "uuid": "07afa20b-c52c-5e22-92e8-45d27370cb10",
      "title": "DISA STIG — MS SQL Server 2016 Instance Security Technical Implementation Guide — Master Aggregator",
      "props": [
       {
@@ -618,7 +618,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/ms_sql_2016/stig_ms_sql_2016_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/stig/ms_sql_2016/stig_ms_sql_2016_complete.rego",
        "media-type": "text/plain"
       }
      ]

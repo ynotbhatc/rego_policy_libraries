@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "247db236-be83-58b2-9720-e62137716dcf",
+  "uuid": "45e8c8a4-f91d-5ab0-88b3-caaf3acea7ef",
   "metadata": {
    "title": "Rego Policy Libraries — iso_27017 (ISO/IEC 27017:2026 — static index of the 4 additional cloud controls (id, theme, own label); generated)",
-   "last-modified": "2026-12-09T00:00:00Z",
-   "version": "2.7.0",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#c6c06b8c-5c49-567b-834f-c8ea389bea30",
+        "href": "#2010c6ad-6fd2-5953-9148-3277da722635",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#c6c06b8c-5c49-567b-834f-c8ea389bea30",
+        "href": "#2010c6ad-6fd2-5953-9148-3277da722635",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#c6c06b8c-5c49-567b-834f-c8ea389bea30",
+        "href": "#2010c6ad-6fd2-5953-9148-3277da722635",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#c6c06b8c-5c49-567b-834f-c8ea389bea30",
+        "href": "#2010c6ad-6fd2-5953-9148-3277da722635",
         "rel": "implementation"
        }
       ],
@@ -203,7 +203,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "c6c06b8c-5c49-567b-834f-c8ea389bea30",
+     "uuid": "2010c6ad-6fd2-5953-9148-3277da722635",
      "title": "ISO/IEC 27017:2026 — static index of the 4 additional cloud controls (id, theme, own label); generated",
      "props": [
       {
@@ -214,7 +214,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/management/iso_27017/iso_27017_index.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/management/iso_27017/iso_27017_index.rego",
        "media-type": "text/plain"
       }
      ]

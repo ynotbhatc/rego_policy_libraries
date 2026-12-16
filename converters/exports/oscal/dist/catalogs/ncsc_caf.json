@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "0a3b58dd-bacc-586e-bb76-dc805bdd0ea4",
+  "uuid": "fddf091c-cd48-55b2-a16f-719aae1b9fbc",
   "metadata": {
    "title": "Rego Policy Libraries — ncsc_caf (NCSC Cyber Assessment Framework 4.0)",
-   "last-modified": "2026-12-09T00:00:00Z",
-   "version": "2.7.0",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#0450e807-5713-5a18-9847-eee8d2003344",
+        "href": "#de4217b3-0322-5391-ad23-3ab91aeb78f6",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#0450e807-5713-5a18-9847-eee8d2003344",
+        "href": "#de4217b3-0322-5391-ad23-3ab91aeb78f6",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#0450e807-5713-5a18-9847-eee8d2003344",
+        "href": "#de4217b3-0322-5391-ad23-3ab91aeb78f6",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#0450e807-5713-5a18-9847-eee8d2003344",
+        "href": "#de4217b3-0322-5391-ad23-3ab91aeb78f6",
         "rel": "implementation"
        }
       ],
@@ -241,7 +241,7 @@
       ],
       "links": [
        {
-        "href": "#1a38f3be-652c-58d3-9e29-25f9ec482aab",
+        "href": "#9ca74703-f9bf-5520-adbf-5b1e3b8f5bd7",
         "rel": "implementation"
        }
       ],
@@ -274,7 +274,7 @@
       ],
       "links": [
        {
-        "href": "#1a38f3be-652c-58d3-9e29-25f9ec482aab",
+        "href": "#9ca74703-f9bf-5520-adbf-5b1e3b8f5bd7",
         "rel": "implementation"
        }
       ],
@@ -307,7 +307,7 @@
       ],
       "links": [
        {
-        "href": "#1a38f3be-652c-58d3-9e29-25f9ec482aab",
+        "href": "#9ca74703-f9bf-5520-adbf-5b1e3b8f5bd7",
         "rel": "implementation"
        }
       ],
@@ -364,7 +364,7 @@
       ],
       "links": [
        {
-        "href": "#7a8ab988-4402-5086-93be-16e72779b4aa",
+        "href": "#831188dc-8977-523e-b08f-2e912b011aa0",
         "rel": "implementation"
        }
       ],
@@ -397,7 +397,7 @@
       ],
       "links": [
        {
-        "href": "#7a8ab988-4402-5086-93be-16e72779b4aa",
+        "href": "#831188dc-8977-523e-b08f-2e912b011aa0",
         "rel": "implementation"
        }
       ],
@@ -430,7 +430,7 @@
       ],
       "links": [
        {
-        "href": "#7a8ab988-4402-5086-93be-16e72779b4aa",
+        "href": "#831188dc-8977-523e-b08f-2e912b011aa0",
         "rel": "implementation"
        }
       ],
@@ -463,7 +463,7 @@
       ],
       "links": [
        {
-        "href": "#7a8ab988-4402-5086-93be-16e72779b4aa",
+        "href": "#831188dc-8977-523e-b08f-2e912b011aa0",
         "rel": "implementation"
        }
       ],
@@ -520,7 +520,7 @@
       ],
       "links": [
        {
-        "href": "#1fe800f4-6c62-5f5e-b51b-8d0caeb73b13",
+        "href": "#57fa8c48-dcaa-5d48-947e-845c2c6d7719",
         "rel": "implementation"
        }
       ],
@@ -553,7 +553,7 @@
       ],
       "links": [
        {
-        "href": "#1fe800f4-6c62-5f5e-b51b-8d0caeb73b13",
+        "href": "#57fa8c48-dcaa-5d48-947e-845c2c6d7719",
         "rel": "implementation"
        }
       ],
@@ -586,7 +586,7 @@
       ],
       "links": [
        {
-        "href": "#1fe800f4-6c62-5f5e-b51b-8d0caeb73b13",
+        "href": "#57fa8c48-dcaa-5d48-947e-845c2c6d7719",
         "rel": "implementation"
        }
       ],
@@ -643,7 +643,7 @@
       ],
       "links": [
        {
-        "href": "#ae267950-8c12-57ff-b97a-ff5e65dcd03d",
+        "href": "#6d5220c6-2f7c-5f81-8164-69e2210c2fdd",
         "rel": "implementation"
        }
       ],
@@ -676,7 +676,7 @@
       ],
       "links": [
        {
-        "href": "#ae267950-8c12-57ff-b97a-ff5e65dcd03d",
+        "href": "#6d5220c6-2f7c-5f81-8164-69e2210c2fdd",
         "rel": "implementation"
        }
       ],
@@ -709,7 +709,7 @@
       ],
       "links": [
        {
-        "href": "#ae267950-8c12-57ff-b97a-ff5e65dcd03d",
+        "href": "#6d5220c6-2f7c-5f81-8164-69e2210c2fdd",
         "rel": "implementation"
        }
       ],
@@ -742,7 +742,7 @@
       ],
       "links": [
        {
-        "href": "#ae267950-8c12-57ff-b97a-ff5e65dcd03d",
+        "href": "#6d5220c6-2f7c-5f81-8164-69e2210c2fdd",
         "rel": "implementation"
        }
       ],
@@ -775,7 +775,7 @@
       ],
       "links": [
        {
-        "href": "#ae267950-8c12-57ff-b97a-ff5e65dcd03d",
+        "href": "#6d5220c6-2f7c-5f81-8164-69e2210c2fdd",
         "rel": "implementation"
        }
       ],
@@ -832,7 +832,7 @@
       ],
       "links": [
        {
-        "href": "#b8dd5a36-2a52-56c5-92bb-bdb75b3b0393",
+        "href": "#de219e2d-40cf-57ca-baea-f4890f7defa9",
         "rel": "implementation"
        }
       ],
@@ -865,7 +865,7 @@
       ],
       "links": [
        {
-        "href": "#b8dd5a36-2a52-56c5-92bb-bdb75b3b0393",
+        "href": "#de219e2d-40cf-57ca-baea-f4890f7defa9",
         "rel": "implementation"
        }
       ],
@@ -898,7 +898,7 @@
       ],
       "links": [
        {
-        "href": "#b8dd5a36-2a52-56c5-92bb-bdb75b3b0393",
+        "href": "#de219e2d-40cf-57ca-baea-f4890f7defa9",
         "rel": "implementation"
        }
       ],
@@ -917,7 +917,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "0450e807-5713-5a18-9847-eee8d2003344",
+     "uuid": "de4217b3-0322-5391-ad23-3ab91aeb78f6",
      "title": "NCSC Cyber Assessment Framework 4.0",
      "props": [
       {
@@ -928,13 +928,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/compliance/ncsc_caf/caf_b2_identity_access.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/compliance/ncsc_caf/caf_b2_identity_access.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "1a38f3be-652c-58d3-9e29-25f9ec482aab",
+     "uuid": "9ca74703-f9bf-5520-adbf-5b1e3b8f5bd7",
      "title": "NCSC Cyber Assessment Framework 4.0",
      "props": [
       {
@@ -945,13 +945,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/compliance/ncsc_caf/caf_b3_data_security.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/compliance/ncsc_caf/caf_b3_data_security.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "7a8ab988-4402-5086-93be-16e72779b4aa",
+     "uuid": "831188dc-8977-523e-b08f-2e912b011aa0",
      "title": "NCSC Cyber Assessment Framework 4.0",
      "props": [
       {
@@ -962,13 +962,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/compliance/ncsc_caf/caf_b4_system_security.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/compliance/ncsc_caf/caf_b4_system_security.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "1fe800f4-6c62-5f5e-b51b-8d0caeb73b13",
+     "uuid": "57fa8c48-dcaa-5d48-947e-845c2c6d7719",
      "title": "NCSC Cyber Assessment Framework 4.0",
      "props": [
       {
@@ -979,13 +979,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/compliance/ncsc_caf/caf_b5_resilience.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/compliance/ncsc_caf/caf_b5_resilience.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "ae267950-8c12-57ff-b97a-ff5e65dcd03d",
+     "uuid": "6d5220c6-2f7c-5f81-8164-69e2210c2fdd",
      "title": "NCSC Cyber Assessment Framework 4.0",
      "props": [
       {
@@ -996,13 +996,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/compliance/ncsc_caf/caf_c1_security_monitoring.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/compliance/ncsc_caf/caf_c1_security_monitoring.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "b8dd5a36-2a52-56c5-92bb-bdb75b3b0393",
+     "uuid": "de219e2d-40cf-57ca-baea-f4890f7defa9",
      "title": "NCSC Cyber Assessment Framework 4.0",
      "props": [
       {
@@ -1013,7 +1013,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/compliance/ncsc_caf/caf_d1_response_recovery.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/compliance/ncsc_caf/caf_d1_response_recovery.rego",
        "media-type": "text/plain"
       }
      ]

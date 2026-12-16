@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "1c880070-9d42-5ca0-94ce-afc2a31220a1",
+  "uuid": "db74c148-fe8c-5753-a130-01f343a91f86",
   "metadata": {
    "title": "Rego Policy Libraries — mcp (MCP Governance Policy)",
-   "last-modified": "2026-12-09T00:00:00Z",
-   "version": "2.7.0",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#c2f2df9b-6585-54ef-86d8-01a3f673d3c3",
+        "href": "#ce30517c-cc03-50d8-9ad6-19e26dfe383d",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#c2f2df9b-6585-54ef-86d8-01a3f673d3c3",
+        "href": "#ce30517c-cc03-50d8-9ad6-19e26dfe383d",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#c2f2df9b-6585-54ef-86d8-01a3f673d3c3",
+        "href": "#ce30517c-cc03-50d8-9ad6-19e26dfe383d",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#c2f2df9b-6585-54ef-86d8-01a3f673d3c3",
+        "href": "#ce30517c-cc03-50d8-9ad6-19e26dfe383d",
         "rel": "implementation"
        }
       ],
@@ -203,7 +203,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "c2f2df9b-6585-54ef-86d8-01a3f673d3c3",
+     "uuid": "ce30517c-cc03-50d8-9ad6-19e26dfe383d",
      "title": "MCP Governance Policy",
      "props": [
       {
@@ -214,7 +214,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/governance/mcp/mcp_governance.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/governance/mcp/mcp_governance.rego",
        "media-type": "text/plain"
       }
      ]
