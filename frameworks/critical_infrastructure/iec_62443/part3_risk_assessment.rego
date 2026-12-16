@@ -274,6 +274,14 @@ violations contains msg if {
 	msg := concat("", [finding, _org_note("risk_assessment_review_months_max", 24)])
 }
 
+# 0 or less is no interval at all, and it passed the limit until 2026-12-16.
+violations contains msg if {
+	input.risk_assessment.conducted == true
+	is_number(input.risk_assessment.review_frequency_months)
+	input.risk_assessment.review_frequency_months <= 0
+	msg := sprintf("IEC 62443-3-2: evidence invalid - input.risk_assessment.review_frequency_months is %v; it must be above 0", [input.risk_assessment.review_frequency_months])
+}
+
 violations contains "IEC 62443-3-2: evidence missing - input.risk_assessment.review_frequency_months is not a number" if {
 	input.risk_assessment.conducted == true
 	not is_number(object.get(_input, ["risk_assessment", "review_frequency_months"], null))

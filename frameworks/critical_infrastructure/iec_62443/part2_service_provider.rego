@@ -242,6 +242,15 @@ violations contains msg if {
 	msg := concat("", [finding, _org_note("incident_notification_sla_hours_max", 24)])
 }
 
+# A negative value is not a measurement, and it passed the limit until 2026-12-16.
+violations contains msg if {
+	input.is_iacs_service_provider == true
+	input.service_provider.security_event_notification == true
+	is_number(input.service_provider.incident_notification_sla_hours)
+	input.service_provider.incident_notification_sla_hours < 0
+	msg := sprintf("IEC 62443-2-4 SP.09: evidence invalid - input.service_provider.incident_notification_sla_hours is %v; it must not be negative", [input.service_provider.incident_notification_sla_hours])
+}
+
 violations contains "IEC 62443-2-4 SP.09: evidence missing - input.service_provider.incident_notification_sla_hours is not a number" if {
 	input.is_iacs_service_provider == true
 	input.service_provider.security_event_notification == true

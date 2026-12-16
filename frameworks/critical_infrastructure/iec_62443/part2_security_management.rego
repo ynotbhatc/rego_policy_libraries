@@ -111,6 +111,14 @@ violations contains msg if {
 	msg := concat("", [finding, _org_note("policy_review_cycle_months_max", 12)])
 }
 
+# 0 or less is no interval at all, and it passed the limit until 2026-12-16.
+violations contains msg if {
+	input.security_management.policy_approved == true
+	is_number(input.security_management.policy_review_cycle_months)
+	input.security_management.policy_review_cycle_months <= 0
+	msg := sprintf("IEC 62443-2-1 (CSMS): evidence invalid - input.security_management.policy_review_cycle_months is %v; it must be above 0", [input.security_management.policy_review_cycle_months])
+}
+
 violations contains "IEC 62443-2-1 (CSMS): evidence missing - input.security_management.policy_review_cycle_months is not a number" if {
 	input.security_management.policy_approved == true
 	not is_number(object.get(input, ["security_management", "policy_review_cycle_months"], null))
@@ -147,6 +155,14 @@ violations contains msg if {
 		[input.risk_assessment.review_frequency_months],
 	)
 	msg := concat("", [finding, _org_note("risk_assessment_review_months_max", 24)])
+}
+
+# 0 or less is no interval at all, and it passed the limit until 2026-12-16.
+violations contains msg if {
+	input.risk_assessment.conducted == true
+	is_number(input.risk_assessment.review_frequency_months)
+	input.risk_assessment.review_frequency_months <= 0
+	msg := sprintf("IEC 62443-2-1 (CSMS): evidence invalid - input.risk_assessment.review_frequency_months is %v; it must be above 0", [input.risk_assessment.review_frequency_months])
 }
 
 violations contains "IEC 62443-2-1 (CSMS): evidence missing - input.risk_assessment.review_frequency_months is not a number" if {
@@ -191,6 +207,14 @@ violations contains msg if {
 		[input.security_management.training_frequency_months],
 	)
 	msg := concat("", [finding, _org_note("training_frequency_months_max", 12)])
+}
+
+# 0 or less is no interval at all, and it passed the limit until 2026-12-16.
+violations contains msg if {
+	input.security_management.security_awareness_training == true
+	is_number(input.security_management.training_frequency_months)
+	input.security_management.training_frequency_months <= 0
+	msg := sprintf("IEC 62443-2-1 (CSMS): evidence invalid - input.security_management.training_frequency_months is %v; it must be above 0", [input.security_management.training_frequency_months])
 }
 
 violations contains "IEC 62443-2-1 (CSMS): evidence missing - input.security_management.training_frequency_months is not a number" if {
@@ -249,6 +273,14 @@ violations contains msg if {
 		[input.security_management.csms_audit_frequency_months],
 	)
 	msg := concat("", [finding, _org_note("csms_audit_frequency_months_max", 24)])
+}
+
+# 0 or less is no interval at all, and it passed the limit until 2026-12-16.
+violations contains msg if {
+	input.security_management.csms_audit_conducted == true
+	is_number(input.security_management.csms_audit_frequency_months)
+	input.security_management.csms_audit_frequency_months <= 0
+	msg := sprintf("IEC 62443-2-1 (CSMS): evidence invalid - input.security_management.csms_audit_frequency_months is %v; it must be above 0", [input.security_management.csms_audit_frequency_months])
 }
 
 violations contains "IEC 62443-2-1 (CSMS): evidence missing - input.security_management.csms_audit_frequency_months is not a number" if {
