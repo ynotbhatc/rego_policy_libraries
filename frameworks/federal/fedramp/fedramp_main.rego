@@ -6,14 +6,14 @@
 #   source: fedramp
 #   domains: [us-federal, cloud]
 #   coverage:
-#     checks: 57
+#     checks: 59
 #     cited: 13
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package fedramp
 
 import rego.v1
@@ -965,7 +965,76 @@ compliance_score := round((passing_areas / count(assessment_areas)) * 100)
 
 fedramp_compliance_report := object.union(_policy_report, benchmark_addition)
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# Every parameter this module applies is listed in the report (organization_parameters) with the value applied,
+# this library's default and where the value came from. Each value looser than the default (a larger "max"
+# limit, a smaller "min" limit) gets a notice, also listed in parameter_notices. A notice is information: it
+# does not change which values pass.
+# renewal_lead_days is a "min" limit here: a shorter lead time reports an expiring authorization later.
+_op_path := "input.authorization"
+
+_op_spec := {
+	"renewal_lead_days": {"default": 90, "limit": "min"},
+}
+
+_op_raw("renewal_lead_days") := _renewal_lead_supplied
+
+default _op_applied(_) := null
+
+_op_applied("renewal_lead_days") := _renewal_lead
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
 _policy_report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"standard": "FedRAMP Rev 5",
 	"impact_level": impact_level_norm,
 	"compliant": fedramp_compliant,

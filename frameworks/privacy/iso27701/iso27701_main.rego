@@ -743,7 +743,87 @@ _unverified := [
 	"Annexes C, D and E (29100, GDPR, 27018 and 29151 mappings) are not carried",
 ]
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# A parameter block that is present must be an object: a string or an array used to be ignored without a word.
+# Every parameter this module applies is listed in the report (organization_parameters) with the value applied,
+# this library's default and where the value came from. Each value looser than the default (a larger "max"
+# limit, a smaller "min" limit) gets a notice, also listed in parameter_notices. A notice is information: it
+# does not change which values pass.
+_op_path := "input.iso27701.org_defined"
+
+_op_spec := {
+	"backup_max_age_days": {"default": 7, "limit": "max"},
+	"tls_min_version": {"default": 1.2, "limit": "min"},
+}
+
+_op_block_problem := type_name(block) if {
+	block := object.get(input, ["iso27701", "org_defined"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["iso27701", "org_defined", name], null)
+
+default _op_applied(_) := null
+
+_op_applied(name) := _limit({"limit": _op_spec[name].default, "odp": name})
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+_input_notes contains msg if {
+	t := _op_block_problem
+	msg := sprintf("ISO 27701 input: input.iso27701.org_defined is not an object (got %s); this library's default limits apply", [t])
+}
+
 compliance_report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"framework": "ISO/IEC 27701 Privacy Information Management System",
 	"framework_key": "iso27701",
 	"standard": "ISO/IEC 27701:2025 — Privacy Information Management System (standalone)",

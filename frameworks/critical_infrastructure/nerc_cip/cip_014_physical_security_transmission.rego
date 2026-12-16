@@ -6,14 +6,14 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 27
+#     checks: 31
 #     cited: 9
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package nerc_cip.cip_014
 
 import rego.v1
@@ -673,7 +673,62 @@ violations contains v if {
 	}
 }
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# The execution timeline is stated per plan (station_security_plans[id].execution_timeline_months), so the report
+# lists it once for each applicable station that has a plan: the value applied, this library's default and where
+# the value came from. A timeline longer than the default gets a notice, also listed in parameter_notices. A
+# notice is information: the plan's own timeline still decides R5, as before.
+_op_plan_ids := sort([s.station_id |
+	some s in _stations
+	is_object(object.get(input, ["station_security_plans", s.station_id], null))
+])
+
+_op_raw(id) := object.get(input, ["station_security_plans", id, "execution_timeline_months"], null)
+
+default _op_applied(_) := null
+
+_op_applied(id) := execution_timeline_months(input.station_security_plans[id])
+
+# A value that is present and is not a number above 0 (null included) gives no timeline: "not usable".
+_op_source(id) := "not usable" if {
+	_op_applied(id) == null
+} else := "organization" if {
+	_op_applied(id) == _op_raw(id)
+} else := "library default"
+
+_op_looser(id) if {
+	_op_source(id) == "organization"
+	_op_applied(id) > default_execution_timeline_months
+}
+
+_op_notice(id) := sprintf("station_security_plans[%v].execution_timeline_months is %v, looser than this library's default of %v; the organization set it", [id, _op_applied(id), default_execution_timeline_months])
+
+_op_notice_part(id) := {"looser_than_default": true, "notice": _op_notice(id)} if {
+	_op_looser(id)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": "execution_timeline_months",
+		"path": sprintf("station_security_plans[%v].execution_timeline_months", [id]),
+		"value": _op_applied(id),
+		"library_default": default_execution_timeline_months,
+		"source": _op_source(id),
+		"limit": "max",
+	},
+	_op_notice_part(id),
+) |
+	some id in _op_plan_ids
+]
+
+parameter_notices := [_op_notice(id) |
+	some id in _op_plan_ids
+	_op_looser(id)
+]
+
 report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"standard": "CIP-014-3",
 	"title": "Physical Security of Transmission Stations and Substations",
 	"compliant": compliant,

@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [privacy, eu]
 #   coverage:
-#     checks: 22
-#     cited: 10
+#     checks: 23
+#     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package gdpr.cookies_tracking
 
 import rego.v1
@@ -120,7 +120,9 @@ _fact_text(name) := sprintf("got %v", [json.marshal(_stated[name])]) if {
 	_stated[name] != null
 } else := "not collected"
 
-evidence_missing := [finding |
+evidence_missing := array.concat(_gate_evidence_missing, _op_block_findings)
+
+_gate_evidence_missing := [finding |
 	some name in sort(object.keys(_conditional))
 	applicability[name] == "evidence_missing"
 	gate := _conditional[name]
@@ -361,6 +363,8 @@ childrens_data if {
 default compliant := false
 
 compliant if {
+	# a malformed input.cookies.org_defined block is a finding (see _op_block_findings)
+	not _op_block_problem
 	cookie_consent_mechanism
 	consent_quality
 	strictly_necessary_exempt
@@ -380,7 +384,92 @@ compliant if {
 	childrens_data
 }
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# A parameter block that is present must be an object: a string or an array used to be ignored without a word.
+# Every parameter this module applies is listed in the report (organization_parameters) with the value applied,
+# this library's default and where the value came from. Each value looser than the default (a larger "max"
+# limit, a smaller "min" limit) gets a notice, also listed in parameter_notices. A notice is information: it
+# does not change which values pass.
+_op_path := "input.cookies.org_defined"
+
+_op_spec := {
+	"consent_record_retention_months": {"default": 24, "limit": "min"},
+}
+
+_op_block_problem := type_name(block) if {
+	block := object.get(input, ["cookies", "org_defined"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["cookies", "org_defined", name], null)
+
+default _op_applied(_) := null
+
+_op_applied("consent_record_retention_months") := _consent_retention_months
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+_op_block_findings := [finding |
+	t := _op_block_problem
+	finding := {
+		"control": "organization_parameters",
+		"article": "Art. 7(1)",
+		"status": "evidence_invalid",
+		"path": "input.cookies.org_defined",
+		"title": sprintf("GDPR Art. 7(1) (organization_parameters): evidence invalid, input.cookies.org_defined is not an object (got %s); this library's defaults apply", [t]),
+	}
+]
+
 report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"standard": "GDPR Art. 6/7 + ePrivacy Directive — Cookies and Tracking",
 	"compliant": compliant,
 	"cookie_consent": {

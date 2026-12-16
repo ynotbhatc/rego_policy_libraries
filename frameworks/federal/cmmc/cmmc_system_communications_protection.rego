@@ -6,14 +6,14 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 78
+#     checks: 79
 #     cited: 16
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cmmc.system_communications_protection
 
 import rego.v1
@@ -647,7 +647,7 @@ violation_unmet contains msg if {
 	msg := "3.13.16: evidence missing or requirement not met — all facts required by this practice must be present and passing"
 }
 
-all_violations := array.concat(base_violations, [m | some m in violation_unmet])
+all_violations := array.concat(array.concat(base_violations, [m | some m in violation_unmet]), [m | some m in violation_org_defined])
 
 practices := [
 	{"id": "3.13.1", "level": 1, "compliant": compliant_3_13_1},
@@ -686,7 +686,87 @@ level_1_passing if {
 	}
 }
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# input.org_defined, when present, must be an object: a string or an array used to be read as "no value
+# supplied" without a word about the block itself. Every organisation-defined parameter this module reads is
+# listed in the report (organization_parameters) with the value applied and where it came from. This module
+# has no library default for them (library_default is null), so no value can be looser than a default and
+# parameter_notices stays empty; a parameter with a library default gets a notice when the organisation's
+# value is looser (a larger "max" limit, a smaller "min" limit). A notice does not change which values pass.
+_op_path := "input.org_defined"
+
+_op_spec := {
+	"network_session_inactivity_minutes": {"default": null, "limit": "max"},
+}
+
+_op_block_problem := type_name(block) if {
+	block := object.get(input, ["org_defined"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["org_defined", name], null)
+
+default _op_applied(_) := null
+
+_op_applied(name) := _odp(name)
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+violation_org_defined contains msg if {
+	t := _op_block_problem
+	msg := sprintf("CMMC SC input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it", [t])
+}
+
 compliance_report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"domain": "System and Communications Protection",
 	"domain_id": "3.13",
 	"total_practices": 16,
