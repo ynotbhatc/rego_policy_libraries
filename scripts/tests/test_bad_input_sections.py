@@ -43,7 +43,7 @@ class SectionEntrypointTest(unittest.TestCase):
         covered = {bad.pkg_of(e) for e in entrypoints()}
         eps = set(bad.section_entrypoints(covered, rules))
         for e in ("supply_chain/slsa_governance/compliance_report", "cis_m365/exchange/compliance_report",
-                  "nerc_cip/cip_005/report", "cis/mysql_8/compliance_report"):
+                  "nerc_cip/cip_005/compliance_report", "cis/mysql_8/compliance_report"):
             self.assertIn(e, eps)
         self.assertFalse({bad.pkg_of(e) for e in eps} & covered)
 

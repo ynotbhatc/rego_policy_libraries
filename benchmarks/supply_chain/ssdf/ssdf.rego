@@ -24,7 +24,7 @@
 #     density: overlay
 #     basis: role
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: n/a
 #     as_of: v2.4.2
 package supply_chain.ssdf
@@ -59,3 +59,36 @@ report := {
 	"practices_total": count(practice_status),
 	"reuses_substrate": reuses_substrate,
 }
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus a verdict over what this
+# overlay maps. One control is one substrate theme named in reuses_substrate; it fails when
+# data.supply_chain.substrate does not report it satisfied. Every theme defaults to not satisfied, so empty input
+# fails every control.
+violations contains msg if {
+	some k in reuses_substrate
+	not substrate.theme_status[k] == true
+	msg := sprintf("NIST SSDF (SP 800-218): supply-chain theme '%s' not satisfied (%s)", [k, _theme_label(k)])
+}
+
+# A theme the substrate does not know (or a substrate that is not loaded) is still a finding, never a silent pass.
+_theme_label(k) := sprintf("%s, 800-53 %v", [substrate.themes[k].title, substrate.themes[k].families]) if {
+	substrate.themes[k]
+} else := "theme not known to the loaded substrate"
+
+total_controls := count(reuses_substrate)
+
+default compliant := false
+
+compliant if count(violations) == 0
+
+failed_controls := count(violations)
+
+compliance_report := object.union(report, {
+	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+	"violations": violations,
+	"violation_count": count(violations),
+	"coverage_note": "Substrate overlay: the controls are the shared supply-chain themes this framework maps onto (reuses_substrate). compliant means those are satisfied; it is not an assessment of every requirement of the framework.",
+})
