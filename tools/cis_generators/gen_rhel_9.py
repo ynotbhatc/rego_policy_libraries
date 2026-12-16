@@ -3284,7 +3284,7 @@ extended_hardening_summary := {{
 		"storage_encryption": {{
 			"compliant": storage_encryption.compliant,
 			"violations": count(storage_encryption.violations),
-			"standards": ["STIG RHEL-09-231xxx", "STIG RHEL-09-672xxx", "NIST SC-28"],
+			"standards": ["STIG RHEL-09-231190", "STIG RHEL-09-671010", "STIG RHEL-09-215105", "NIST SC-28"],
 		}},
 		"certificate_validation": {{
 			"compliant": certificate_validation.compliant,
@@ -3306,7 +3306,7 @@ generate_recommendations contains recommendation if {{
 		"section": "Storage Encryption",
 		"issue": sprintf("%d storage encryption violations found", [count(storage_encryption.violations)]),
 		"action": "Enable LUKS encryption on data partitions, encrypt swap, verify FIPS mode",
-		"controls": "STIG RHEL-09-231xxx / NIST SC-28",
+		"controls": "STIG RHEL-09-231190 / NIST SC-28",
 	}}
 }}
 
