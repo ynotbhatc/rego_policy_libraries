@@ -53,6 +53,17 @@ ssh_config_lines := lines if {
 	]
 }
 
+# sshd keeps the first value it reads for a keyword: CIS RHEL 8 v4.0.0 5.1.9, 5.1.15 and 5.1.20 each note
+# "First occurrence of an option takes precedence". A later line with the required value does not undo
+# an earlier one, so every keyword below is judged on its first line. (Keywords are matched as written and
+# Match blocks are not interpreted: the effective `sshd -T` output is what the per-release modules read.)
+ssh_first_line(keyword) := ssh_config_lines[idx[0]] if {
+	idx := [i | some i, l in ssh_config_lines; startswith(l, concat("", [keyword, " "]))]
+	count(idx) > 0
+}
+
+ssh_setting_is(line) if ssh_first_line(split(line, " ")[0]) == line
+
 # CIS 5.1.1 - cron daemon must be turned on
 default cron_enabled := false
 
@@ -162,28 +173,25 @@ ssh_public_key_permissions if {
 default ssh_loglevel_appropriate := false
 
 ssh_loglevel_appropriate if {
-	"LogLevel INFO" in ssh_config_lines
+	ssh_setting_is("LogLevel INFO")
 }
 
 ssh_loglevel_appropriate if {
-	"LogLevel VERBOSE" in ssh_config_lines
+	ssh_setting_is("LogLevel VERBOSE")
 }
 
 # CIS 5.2.6 - SSH X11 forwarding must be turned off
 default ssh_x11_forwarding_disabled := false
 
 ssh_x11_forwarding_disabled if {
-	"X11Forwarding no" in ssh_config_lines
+	ssh_setting_is("X11Forwarding no")
 }
 
 # CIS 5.2.7 - required value of SSH MaxAuthTries is 4 or less
 default ssh_maxauthtries_limited := false
 
 ssh_maxauthtries_limited if {
-	some i
-	line := ssh_config_lines[i]
-	startswith(line, "MaxAuthTries ")
-	auth_tries := to_number(split(line, " ")[1])
+	auth_tries := to_number(split(ssh_first_line("MaxAuthTries"), " ")[1])
 	auth_tries <= 4
 }
 
@@ -191,50 +199,50 @@ ssh_maxauthtries_limited if {
 default ssh_ignorerhosts_enabled := false
 
 ssh_ignorerhosts_enabled if {
-	"IgnoreRhosts yes" in ssh_config_lines
+	ssh_setting_is("IgnoreRhosts yes")
 }
 
 # CIS 5.2.9 - SSH HostbasedAuthentication must be turned off
 default ssh_hostbased_auth_disabled := false
 
 ssh_hostbased_auth_disabled if {
-	"HostbasedAuthentication no" in ssh_config_lines
+	ssh_setting_is("HostbasedAuthentication no")
 }
 
 # CIS 5.2.10 - SSH root login must be turned off
 default ssh_root_login_disabled := false
 
 ssh_root_login_disabled if {
-	"PermitRootLogin no" in ssh_config_lines
+	ssh_setting_is("PermitRootLogin no")
 }
 
 # CIS 5.2.11 - SSH PermitEmptyPasswords must be turned off
 default ssh_empty_passwords_disabled := false
 
 ssh_empty_passwords_disabled if {
-	"PermitEmptyPasswords no" in ssh_config_lines
+	ssh_setting_is("PermitEmptyPasswords no")
 }
 
 # CIS 5.2.12 - SSH PermitUserEnvironment must be turned off
 default ssh_user_environment_disabled := false
 
 ssh_user_environment_disabled if {
-	"PermitUserEnvironment no" in ssh_config_lines
+	ssh_setting_is("PermitUserEnvironment no")
 }
 
 # CIS 5.2.13 - SSH Idle Timeout Interval must be explicitly configured
 default ssh_idle_timeout_configured := false
 
 ssh_idle_timeout_configured if {
-	some i, j
-	client_alive_interval := ssh_config_lines[i]
-	client_alive_count_max := ssh_config_lines[j]
-	startswith(client_alive_interval, "ClientAliveInterval ")
-	startswith(client_alive_count_max, "ClientAliveCountMax ")
-	interval := to_number(split(client_alive_interval, " ")[1])
-	count_max := to_number(split(client_alive_count_max, " ")[1])
+	interval := to_number(split(ssh_first_line("ClientAliveInterval"), " ")[1])
+	count_max := to_number(split(ssh_first_line("ClientAliveCountMax"), " ")[1])
 	interval > 0
 	interval <= 300
+
+	# both must be greater than zero (CIS RHEL 8 v4.0.0 5.1.9 and RHEL 9 v3.0.0 5.1.10: "verify
+	# `ClientAliveInterval` and `ClientAliveCountMax` are greater than zero"); a count of 0 never ends an
+	# unresponsive session
+	count_max > 0
 	count_max <= 3
 }
 
@@ -242,10 +250,10 @@ ssh_idle_timeout_configured if {
 default ssh_login_grace_time_limited := false
 
 ssh_login_grace_time_limited if {
-	some i
-	line := ssh_config_lines[i]
-	startswith(line, "LoginGraceTime ")
-	grace_time := to_number(split(line, " ")[1])
+	grace_time := to_number(split(ssh_first_line("LoginGraceTime"), " ")[1])
+
+	# 1 to 60 seconds (CIS RHEL 8 v4.0.0 5.1.15: "`1` and `60` seconds"); 0 is no limit in sshd
+	grace_time > 0
 	grace_time <= 60
 }
 
@@ -263,22 +271,21 @@ ssh_banner_configured if {
 default ssh_pam_enabled := false
 
 ssh_pam_enabled if {
-	"UsePAM yes" in ssh_config_lines
+	ssh_setting_is("UsePAM yes")
 }
 
 # CIS 5.2.17 - SSH AllowTcpForwarding must be turned off
 default ssh_tcp_forwarding_disabled := false
 
 ssh_tcp_forwarding_disabled if {
-	"AllowTcpForwarding no" in ssh_config_lines
+	ssh_setting_is("AllowTcpForwarding no")
 }
 
 # CIS 5.2.18 - SSH MaxStartups must be explicitly configured
 default ssh_max_startups_configured := false
 
 ssh_max_startups_configured if {
-	some line in ssh_config_lines
-	startswith(line, "MaxStartups ")
+	line := ssh_first_line("MaxStartups")
 
 	# CIS: 10:30:60 or more restrictive (start:rate:full), or a bare start count of 10 or less
 	m := regex.find_all_string_submatch_n(`^MaxStartups (\d+):(\d+):(\d+)$`, line, 1)
@@ -288,7 +295,7 @@ ssh_max_startups_configured if {
 }
 
 ssh_max_startups_configured if {
-	some line in ssh_config_lines
+	line := ssh_first_line("MaxStartups")
 	m := regex.find_all_string_submatch_n(`^MaxStartups (\d+)$`, line, 1)
 	to_number(m[0][1]) <= 10
 }
@@ -297,10 +304,7 @@ ssh_max_startups_configured if {
 default ssh_max_sessions_limited := false
 
 ssh_max_sessions_limited if {
-	some i
-	line := ssh_config_lines[i]
-	startswith(line, "MaxSessions ")
-	sessions := to_number(split(line, " ")[1])
+	sessions := to_number(split(ssh_first_line("MaxSessions"), " ")[1])
 	sessions <= 10
 }
 
