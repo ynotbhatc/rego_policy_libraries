@@ -14,7 +14,7 @@ Output: out/<class>.tar.gz (policy.wasm + data + .manifest), out/manifest.json
 
 --no-all skips the combined bundle. Pull-request CI and the release workflow (converters.yml, through
 `make wasm`) both use it: the combined build already peaked near the 16 GB of a GitHub-hosted runner
-at v2.5.0, so a release publishes the per-class bundles. Build with the newest pinned OPA (1.23.0): on 1.10.0
+at v2.5.0, so a release publishes the per-class bundles. Build with the newest pinned OPA (1.23.2): on 1.10.0
 the opa-security bundle alone passes 17 GB within seconds at the library's v2.6.0 size. `make wasm-all` builds the combined bundle on a
 machine with enough memory.
 

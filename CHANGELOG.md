@@ -8,6 +8,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — the newest tested OPA is 1.23.2
+- CI, the release bundle build and `make dev` move from OPA 1.23.0 to 1.23.2, which carries the fix for GHSA-3286-9922-cjp3. The oldest supported version stays 1.10.0.
+
 ### Added — a first pull request in a few minutes
 - **`make dev`** (`scripts/dev_setup.sh`): `.venv/` with the packages the scripts import and the OPA version CI tests pull requests with, installed after checking the release's published checksum. No `sudo`, nothing written outside the clone.
 - **`CONTRIBUTING.md`** opens with a first-pull-request path: test one module directory (not the tree), what makes a good first change, the sign-off rule (Developer Certificate of Origin, `git commit -s`), a 48-hour first response, AI-assisted changes, and where to ask.
