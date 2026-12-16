@@ -447,6 +447,8 @@ sox_detailed_findings := {
 
 # SOX Compliance Level Determination
 # FULLY_COMPLIANT additionally requires the gated verdict.
+# Library reporting scale (threshold review 2026-12-04): the score bands below are this library's own and
+# are not taken from the Sarbanes-Oxley Act or a PCAOB standard; the label decides nothing by itself.
 default _fully_compliant := false
 
 _fully_compliant if {

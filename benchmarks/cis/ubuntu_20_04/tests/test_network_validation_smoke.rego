@@ -15,3 +15,16 @@ test_network_validation_report_wellformed_on_empty_input if {
 	is_object(report)
 	count(report) > 0
 }
+
+test_network_validation_fail_closed_on_empty_input if {
+	data.cis_ubuntu_20_04.network.compliant == false with input as {}
+	data.cis_ubuntu_20_04.network.report.compliant == false with input as {}
+}
+
+test_network_validation_violations_on_empty_input if {
+	count(data.cis_ubuntu_20_04.network.ip_forwarding_violations) > 0 with input as {}
+	count(data.cis_ubuntu_20_04.network.ipv6_violations) > 0 with input as {}
+	count(data.cis_ubuntu_20_04.network.network_interface_violations) > 0 with input as {}
+	count(data.cis_ubuntu_20_04.network.sysctl_violations) > 0 with input as {}
+	count(data.cis_ubuntu_20_04.network.violations) > 0 with input as {}
+}

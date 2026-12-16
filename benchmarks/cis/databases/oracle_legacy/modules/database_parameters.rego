@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [database, oracle]
 #   coverage:
-#     checks: 27
-#     cited: 16
+#     checks: 41
+#     cited: 29
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cis_oracle.database_parameters
 
 # CIS Oracle Database 19c Benchmark - Section 2.2
@@ -87,8 +87,40 @@ parameter_violations contains violation if {
 parameter_violations contains violation if {
 	parameters_present
 	some key in required_parameters
+	not key in object.keys(_parameter_control)
 	not key in object.keys(input.parameters)
 	violation := sprintf("CIS 2.2: evidence missing — parameter %s not collected", [key])
+}
+
+# The parameter each recommendation reads. A recommendation whose parameter was not collected has an
+# evidence-missing finding under its own id, so it is a failed control and never a passed one. Until 2026-12-16
+# a missing parameter was filed under "CIS 2.2", REMOTE_LISTENER (2.2.5) and SEC_MAX_FAILED_LOGIN_ATTEMPTS
+# (2.2.10) were not required at all, and with no parameters there was one finding for thirteen recommendations.
+# A parameter that is collected and unset is sent with its value (REMOTE_LISTENER as "" or null).
+_parameter_control := {
+	"AUDIT_SYS_OPERATIONS": "2.2.1",
+	"AUDIT_TRAIL": "2.2.2",
+	"GLOBAL_NAMES": "2.2.3",
+	"OS_ROLES": "2.2.4",
+	"REMOTE_LISTENER": "2.2.5",
+	"REMOTE_LOGIN_PASSWORDFILE": "2.2.6",
+	"REMOTE_OS_AUTHENT": "2.2.7",
+	"REMOTE_OS_ROLES": "2.2.8",
+	"SEC_CASE_SENSITIVE_LOGON": "2.2.9",
+	"SEC_MAX_FAILED_LOGIN_ATTEMPTS": "2.2.10",
+	"SEC_RETURN_SERVER_RELEASE_BANNER": "2.2.11",
+	"SQL92_SECURITY": "2.2.12",
+	"O7_DICTIONARY_ACCESSIBILITY": "2.2.13",
+}
+
+default _parameters := {}
+
+_parameters := input.parameters if is_object(input.parameters)
+
+parameter_violations contains violation if {
+	some key, id in _parameter_control
+	not key in object.keys(_parameters)
+	violation := sprintf("CIS %s: evidence missing — parameter %s not collected", [id, key])
 }
 
 version_present if is_number(input.oracle_version.major)
@@ -191,16 +223,20 @@ parameter_violations contains violation if {
 # CIS 2.2.10 - SEC_MAX_FAILED_LOGIN_ATTEMPTS
 # =============================================================================
 
+# 3 or less. The limit here was 10, the value of an older Oracle edition's benchmark, so 4 to 10 passed. The
+# current modules of this library hold 3: cis/oracle/cis_oracle_19c.rego (19c v2.0.1 2.3.7, corrected in
+# #399) and cis_oracle_26ai.rego (CIS Oracle Database 26ai v1.0.0, recommendation 2.3.8: the workbook title
+# gives the limit as 3 or less).
 parameter_violations contains violation if {
 	input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS
-	to_number(input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS) > 10
-	violation := sprintf("CIS 2.2.10: SEC_MAX_FAILED_LOGIN_ATTEMPTS is %s (should be 10 or less)", [input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS])
+	to_number(input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS) > 3
+	violation := sprintf("CIS 2.2.10: SEC_MAX_FAILED_LOGIN_ATTEMPTS is %v (should be 3 or less)", [input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS])
 }
 
 parameter_violations contains violation if {
 	input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS
-	to_number(input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS) == 0
-	violation := "CIS 2.2.10: SEC_MAX_FAILED_LOGIN_ATTEMPTS is 0 (unlimited login attempts allowed)"
+	to_number(input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS) <= 0
+	violation := sprintf("CIS 2.2.10: SEC_MAX_FAILED_LOGIN_ATTEMPTS is %v (no limit on failed login attempts; should be 1 to 3)", [input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS])
 }
 
 # A value that is present and not a whole number cannot be compared: evidence invalid, not a pass.
@@ -344,3 +380,33 @@ risk_level := "critical" if {
 } else := "medium" if {
 	count(violations) > 0
 } else := "low"
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus the control counts the
+# product reads. One control is one recommendation id this module files findings under (every finding starts
+# "CIS <id>:"); a control fails when a finding carries its id. total_violations stays the finding count: one
+# recommendation can yield several findings. With no facts supplied every control fails, and a report that is not
+# compliant never states zero failed controls.
+_control_ids := {"2.2", "2.2.1", "2.2.2", "2.2.3", "2.2.4", "2.2.5", "2.2.6", "2.2.7", "2.2.8", "2.2.9", "2.2.10", "2.2.11", "2.2.12", "2.2.13"}
+
+total_controls := count(_control_ids)
+
+_failed_ids contains id if {
+	some v in violations
+	m := regex.find_all_string_submatch_n(`^CIS ([0-9.]+):`, v, 1)
+	count(m) == 1
+	id := m[0][1]
+}
+
+# A control is passed only when its own facts were collected and none of its findings fired: every control whose
+# fact is absent has an evidence-missing finding under its own id (above), so the failed controls are the ids the
+# findings carry. Until 2026-12-16 any non-empty input counted every control without a finding as passed, so
+# {"x": 1} reported controls passed that had never been looked at.
+default failed_controls := 0
+
+failed_controls := max([count(_failed_ids & _control_ids), 1]) if not compliant
+
+compliance_report := object.union(report, {
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+})

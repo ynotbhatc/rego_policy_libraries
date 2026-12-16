@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "6157e066-e89b-507f-8dc2-c987272a87b4",
   "metadata": {
-   "title": "Rego Policy Libraries — cis_ubuntu_20_04 (CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 1.6: Mandatory Access Controls)",
+   "title": "Rego Policy Libraries — cis_ubuntu_20_04 (CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 1.6: Mandatory Access Controls)",
    "last-modified": "2026-12-09T00:00:00Z",
    "version": "2.7.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "cis_ubuntu_20_04-apparmor_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 1.6: Mandatory Access Controls",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 1.6: Mandatory Access Controls",
     "props": [
      {
       "name": "rego-package",
@@ -357,7 +357,7 @@
    {
     "id": "cis_ubuntu_20_04-auditd_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 4.1: Configure System Accounting (auditd)",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 4.1: Configure System Accounting (auditd)",
     "props": [
      {
       "name": "rego-package",
@@ -951,7 +951,7 @@
    {
     "id": "cis_ubuntu_20_04-boot_security_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 1.3-1.5: Boot Security and Process Hardening",
+    "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
     "props": [
      {
       "name": "rego-package",
@@ -1695,7 +1695,7 @@
    {
     "id": "cis_ubuntu_20_04-cron_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.1: Configure time-based job schedulers",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 5.1: Configure time-based job schedulers",
     "props": [
      {
       "name": "rego-package",
@@ -2217,7 +2217,7 @@
    {
     "id": "cis_ubuntu_20_04-file_permissions_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 6.1: System File Permissions",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 6.1: System File Permissions",
     "props": [
      {
       "name": "rego-package",
@@ -3016,7 +3016,7 @@
    {
     "id": "cis_ubuntu_20_04-filesystem_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 - Section 1.1 Filesystem Configuration",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark (module numbering) - Section 1.1: Filesystem Configuration",
     "props": [
      {
       "name": "rego-package",
@@ -3283,7 +3283,7 @@
    {
     "id": "cis_ubuntu_20_04-initial_setup_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 1.2, 1.7, 1.8: Initial System Setup",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 1.2, 1.7, 1.8: Initial System Setup",
     "props": [
      {
       "name": "rego-package",
@@ -3966,7 +3966,7 @@
    {
     "id": "cis_ubuntu_20_04-logging_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 4.2: Logging Configuration",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 4.2: Logging Configuration",
     "props": [
      {
       "name": "rego-package",
@@ -4647,7 +4647,7 @@
    {
     "id": "cis_ubuntu_20_04-network_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 3.1/3.2/3.3: Network Configuration",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 3.1/3.2/3.3: Network Configuration",
     "props": [
      {
       "name": "rego-package",
@@ -5449,7 +5449,7 @@
    {
     "id": "cis_ubuntu_20_04-pam_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 5.4-5.5: PAM and Password Policies",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 5.4-5.5: PAM and Password Policies",
     "props": [
      {
       "name": "rego-package",
@@ -6263,7 +6263,7 @@
    {
     "id": "cis_ubuntu_20_04-services_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 2.1.x, 2.2.x, 2.3.x: Service Configuration",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 2.1.x, 2.2.x, 2.3.x: Service Configuration",
     "props": [
      {
       "name": "rego-package",
@@ -6895,7 +6895,7 @@
    {
     "id": "cis_ubuntu_20_04-ssh_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.2: Configure SSH Server",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 5.2: Configure SSH Server",
     "props": [
      {
       "name": "rego-package",
@@ -7877,7 +7877,7 @@
    {
     "id": "cis_ubuntu_20_04-sudo_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.3: Configure Sudo",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 5.3: Configure Sudo",
     "props": [
      {
       "name": "rego-package",
@@ -8256,7 +8256,7 @@
    {
     "id": "cis_ubuntu_20_04-user_group_validation",
     "class": "rego-module",
-    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 6.2: User and Group Settings",
+    "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 6.2: User and Group Settings",
     "props": [
      {
       "name": "rego-package",
@@ -8916,7 +8916,7 @@
    "resources": [
     {
      "uuid": "d4a1604d-c18c-5942-81bf-26314dafc540",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 1.6: Mandatory Access Controls",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 1.6: Mandatory Access Controls",
      "props": [
       {
        "name": "rego-package",
@@ -8933,7 +8933,7 @@
     },
     {
      "uuid": "e37f750a-4a4e-5a9e-96a3-a23b01a486a7",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 4.1: Configure System Accounting (auditd)",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 4.1: Configure System Accounting (auditd)",
      "props": [
       {
        "name": "rego-package",
@@ -8950,7 +8950,7 @@
     },
     {
      "uuid": "cab91707-5e3a-5596-9bbb-a276e823e530",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 1.3-1.5: Boot Security and Process Hardening",
+     "title": "Parse an octal permission string (\"644\", \"0644\", \"0o644\") to an integer; undefined if not octal",
      "props": [
       {
        "name": "rego-package",
@@ -8984,7 +8984,7 @@
     },
     {
      "uuid": "c69e9ab8-84cd-50c8-9be6-f29ecd89e8f5",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.1: Configure time-based job schedulers",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 5.1: Configure time-based job schedulers",
      "props": [
       {
        "name": "rego-package",
@@ -9001,7 +9001,7 @@
     },
     {
      "uuid": "af077ecc-b3c7-5aa0-90cd-a41ce49a738d",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 6.1: System File Permissions",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 6.1: System File Permissions",
      "props": [
       {
        "name": "rego-package",
@@ -9018,7 +9018,7 @@
     },
     {
      "uuid": "4ca10621-ae21-5374-808d-43638feae6be",
-     "title": "CIS Ubuntu 20.04 - Section 1.1 Filesystem Configuration",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark (module numbering) - Section 1.1: Filesystem Configuration",
      "props": [
       {
        "name": "rego-package",
@@ -9035,7 +9035,7 @@
     },
     {
      "uuid": "45eb4bc1-a241-57d4-9597-95bb33b6fe5d",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 1.2, 1.7, 1.8: Initial System Setup",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 1.2, 1.7, 1.8: Initial System Setup",
      "props": [
       {
        "name": "rego-package",
@@ -9052,7 +9052,7 @@
     },
     {
      "uuid": "732c1f4c-907b-50c0-83c9-b3ca87f006c6",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 4.2: Logging Configuration",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 4.2: Logging Configuration",
      "props": [
       {
        "name": "rego-package",
@@ -9069,7 +9069,7 @@
     },
     {
      "uuid": "5e43629c-f1e4-5910-926e-07b545644b30",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 3.1/3.2/3.3: Network Configuration",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 3.1/3.2/3.3: Network Configuration",
      "props": [
       {
        "name": "rego-package",
@@ -9086,7 +9086,7 @@
     },
     {
      "uuid": "9ba1721a-f1f2-56ee-bdf4-535b1cd5c12a",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 5.4-5.5: PAM and Password Policies",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 5.4-5.5: PAM and Password Policies",
      "props": [
       {
        "name": "rego-package",
@@ -9103,7 +9103,7 @@
     },
     {
      "uuid": "f142f2ae-8706-57ea-9442-7c93cf19c59a",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 2.1.x, 2.2.x, 2.3.x: Service Configuration",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 2.1.x, 2.2.x, 2.3.x: Service Configuration",
      "props": [
       {
        "name": "rego-package",
@@ -9120,7 +9120,7 @@
     },
     {
      "uuid": "afad9744-d742-5ecc-9784-3e493d3aa162",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.2: Configure SSH Server",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 5.2: Configure SSH Server",
      "props": [
       {
        "name": "rego-package",
@@ -9137,7 +9137,7 @@
     },
     {
      "uuid": "e6e5dd00-ef01-5068-9bcb-d6d6e1bf077d",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.3: Configure Sudo",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 5.3: Configure Sudo",
      "props": [
       {
        "name": "rego-package",
@@ -9154,7 +9154,7 @@
     },
     {
      "uuid": "1feca765-dad2-5755-b039-b7e92900e51f",
-     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 6.2: User and Group Settings",
+     "title": "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 6.2: User and Group Settings",
      "props": [
       {
        "name": "rego-package",

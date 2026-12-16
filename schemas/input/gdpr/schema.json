@@ -339,6 +339,14 @@
       }
      }
     },
+    "org_defined": {
+     "description": "Read in gdpr_cookies_tracking.rego.",
+     "properties": {
+      "consent_record_retention_months": {
+       "description": "Read in gdpr_cookies_tracking.rego."
+      }
+     }
+    },
     "strictly_necessary": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "properties": {
@@ -596,7 +604,7 @@
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "properties": {
       "access": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in gdpr_compliance.rego.",
        "properties": {
         "free_of_charge": {
          "description": "Read in gdpr_compliance.rego."
@@ -607,7 +615,7 @@
         "process_defined": {
          "description": "Read in gdpr_compliance.rego."
         },
-        "response_within_30_days": {
+        "response_within_one_month": {
          "description": "Read in gdpr_compliance.rego."
         }
        }
@@ -2164,6 +2172,8 @@
   "cookies.notice.purpose_of_each_cookie.explained",
   "cookies.notice.third_parties",
   "cookies.notice.third_parties.identified",
+  "cookies.org_defined",
+  "cookies.org_defined.consent_record_retention_months",
   "cookies.strictly_necessary",
   "cookies.strictly_necessary.documented",
   "cookies.strictly_necessary.identified",
@@ -2236,7 +2246,7 @@
   "gdpr.data_subject_rights.access.free_of_charge",
   "gdpr.data_subject_rights.access.identity_verification",
   "gdpr.data_subject_rights.access.process_defined",
-  "gdpr.data_subject_rights.access.response_within_30_days",
+  "gdpr.data_subject_rights.access.response_within_one_month",
   "gdpr.data_subject_rights.erasure",
   "gdpr.data_subject_rights.erasure.backups_addressed",
   "gdpr.data_subject_rights.erasure.process_defined",

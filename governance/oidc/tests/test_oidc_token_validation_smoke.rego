@@ -9,3 +9,13 @@ test_oidc_token_validation_loads_on_empty_input if {
 	m := data.governance.oidc with input as {}
 	is_object(m)
 }
+
+test_oidc_token_validation_fail_closed_on_empty_input if {
+	data.governance.oidc.allow == false with input as {}
+	data.governance.oidc.authorized == false with input as {}
+	data.governance.oidc.summary.authorized == false with input as {}
+}
+
+test_oidc_token_validation_violations_on_empty_input if {
+	count(data.governance.oidc.deny_reasons) > 0 with input as {}
+}

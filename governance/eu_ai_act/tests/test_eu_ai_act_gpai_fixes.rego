@@ -14,7 +14,7 @@ test_flops_above_threshold_triggers_art55_even_when_flags_false if {
 		"article_54": {"provider_established_outside_eu": false},
 		"article_55": {"training_flops": 3e25, "training_flops_exceeds_threshold": false, "systemic_risk_model": false},
 	}}}
-	has_msg(i, "Article 55.1: GPAI model with training computation exceeding")
+	has_msg(i, "Article 52.1: GPAI model with training computation exceeding")
 	has_msg(i, "Article 55.1(a): Model evaluation")
 	has_msg(i, "classification is presumed under Art. 51(2)")
 }
@@ -30,7 +30,7 @@ test_flops_below_threshold_no_art55_obligations if {
 
 test_numeric_string_flops_is_read if {
 	i := {"eu_ai_act": {"gpai": {"article_55": {"training_flops": "2e25"}}}}
-	has_msg(i, "Article 55.1: GPAI model with training computation exceeding")
+	has_msg(i, "Article 52.1: GPAI model with training computation exceeding")
 }
 
 test_no_classification_evidence_is_a_violation if {
@@ -77,4 +77,36 @@ test_no_designation_flag_leaves_classification_unchanged if {
 		"article_55": {"training_flops": 1e24, "systemic_risk_model": false},
 	}}}
 	not has_msg(i, "Article 55")
+}
+
+# ── Threshold review 2026-12-04, G13 and S9 ──────────────────────────────────────────────────────────────
+# G13: a FLOPs figure that is present and unusable (null, true, "unknown") counted as classification evidence and
+# raised nothing. It is reported, and without another declaration the classification is not evidenced.
+_flops(v) := {"eu_ai_act": {"gpai": {"article_55": {"training_flops": v}}}}
+
+test_g13_unusable_flops_figure_is_reported_and_is_not_evidence if {
+	every bad in [null, true, "unknown", "", -1, [1e26], "1e26 FLOPs"] {
+		has_msg(_flops(bad), "Article 51.2: evidence invalid — article_55.training_flops is not a number")
+		has_msg(_flops(bad), "Article 51/55: evidence missing")
+	}
+}
+
+test_g13_usable_flops_figure_is_evidence if {
+	every ok in [1e24, 0, "1e24", "30000000000000000000000000"] {
+		not has_msg(_flops(ok), "Article 51.2: evidence invalid")
+		not has_msg(_flops(ok), "Article 51/55: evidence missing")
+	}
+	has_msg(_flops("30000000000000000000000000"), "Article 52.1: GPAI model with training computation exceeding")
+}
+
+# S9: Art. 51(2) presumes high-impact capabilities above 10^25, "greater than"; exactly 10^25 is not above it.
+test_s9_exactly_the_threshold_is_not_presumed if {
+	not has_msg(_flops(1e25), "Article 52.1: GPAI model with training computation exceeding")
+	has_msg(_flops(1.0000001e25), "Article 52.1: GPAI model with training computation exceeding")
+}
+
+test_two_week_notification_is_article_52_1 if {
+	not has_msg(_flops(3e25), "Article 55.1: GPAI model with training computation")
+	not has_msg(_flops(3e25), "Article 55.1: Notification")
+	has_msg(_flops(3e25), "Article 52.1: Notification to the Commission (AI Office)")
 }

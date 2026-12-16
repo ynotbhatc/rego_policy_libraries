@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 6.1: System File Permissions"
+# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 6.1: System File Permissions"
 # custom:
 #   class: security
 #   framework: cis_ubuntu_20_04
@@ -16,7 +16,9 @@
 #     as_of: v2.5.0
 package cis_ubuntu_20_04.file_permissions
 
-# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 6.1: System File Permissions
+# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 6.1: System File Permissions
+# Numbering: the section and recommendation numbers in this file are this module's own, an earlier layout of
+# the benchmark. They do not follow the numbering of v3.0.0 (see cis_ubuntu_20_04_complete.rego).
 
 import rego.v1
 

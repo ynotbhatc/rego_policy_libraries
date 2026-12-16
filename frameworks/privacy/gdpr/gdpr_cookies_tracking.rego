@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [privacy, eu]
 #   coverage:
-#     checks: 22
-#     cited: 10
+#     checks: 23
+#     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package gdpr.cookies_tracking
 
 import rego.v1
@@ -120,7 +120,9 @@ _fact_text(name) := sprintf("got %v", [json.marshal(_stated[name])]) if {
 	_stated[name] != null
 } else := "not collected"
 
-evidence_missing := [finding |
+evidence_missing := array.concat(_gate_evidence_missing, _op_block_findings)
+
+_gate_evidence_missing := [finding |
 	some name in sort(object.keys(_conditional))
 	applicability[name] == "evidence_missing"
 	gate := _conditional[name]
@@ -255,13 +257,52 @@ cmp_implementation if {
 }
 
 # Consent record keeping
+# How long consent records are kept is not stated by the GDPR or the ePrivacy Directive: Art. 7(1) requires
+# that "the controller shall be able to demonstrate that the data subject has consented", with no period
+# (http://publications.europa.eu/resource/celex/32016R0679). The minimum is therefore the organization's:
+# input.cookies.org_defined.consent_record_retention_months, a number above zero. When it is absent the
+# library default of 24 months applies (the number compared before 2026-12-16; not a figure from the GDPR).
+# A value that is supplied but is not a number above zero does not pass (threshold review 2026-12-04).
+_consent_retention_default_months := 24
+
+# read through a document that is always an object: object.get on an input that is absent, null or a list is
+# undefined, and the report was undefined with it (found by the bad-input harness, 2026-12-16)
+default _op_document := {}
+
+_op_document := input if is_object(input)
+
+_consent_retention_supplied := object.get(_op_document, ["cookies", "org_defined", "consent_record_retention_months"], null)
+
+_consent_retention_months := _consent_retention_default_months if _consent_retention_supplied == null
+
+_consent_retention_months := _consent_retention_supplied if {
+	is_number(_consent_retention_supplied)
+	_consent_retention_supplied > 0
+}
+
+default _consent_retention_applied := null
+
+_consent_retention_applied := _consent_retention_months
+
+_consent_retention_basis := "library default, not a figure from the GDPR or the ePrivacy Directive; set input.cookies.org_defined.consent_record_retention_months" if _consent_retention_supplied == null
+
+_consent_retention_basis := "organization-defined, input.cookies.org_defined.consent_record_retention_months" if {
+	_consent_retention_supplied != null
+	_consent_retention_months
+}
+
+_consent_retention_basis := "not usable: input.cookies.org_defined.consent_record_retention_months must be a number above zero" if {
+	_consent_retention_supplied != null
+	not _consent_retention_months
+}
+
 consent_records if {
 	input.cookies.consent.records.timestamp.stored == true
 	input.cookies.consent.records.user_id_or_session.stored == true
 	input.cookies.consent.records.choices_stored == true
 	input.cookies.consent.records.cmp_version.stored == true
 	is_number(input.cookies.consent.records.retention_months)
-	input.cookies.consent.records.retention_months >= 24
+	input.cookies.consent.records.retention_months >= _consent_retention_months
 }
 
 # =============================================================================
@@ -269,6 +310,10 @@ consent_records if {
 # =============================================================================
 
 # Email marketing consent
+# unsubscribe.honored_within_10_days: the ten days in the fact name are a library practice (the figure comes
+# from US CAN-SPAM). The GDPR states no number of days: Art. 21(3) says "Where the data subject objects to
+# processing for direct marketing purposes, the personal data shall no longer be processed for such
+# purposes." The fact keeps its name; it attests that opt-outs are honoured within the organization's period.
 email_marketing_consent if {
 	input.marketing.email.opt_in.required == true
 	input.marketing.email.double_opt_in.implemented == true
@@ -324,6 +369,8 @@ childrens_data if {
 default compliant := false
 
 compliant if {
+	# a malformed input.cookies.org_defined block is a finding (see _op_block_findings)
+	not _op_block_not_object
 	cookie_consent_mechanism
 	consent_quality
 	strictly_necessary_exempt
@@ -343,7 +390,92 @@ compliant if {
 	childrens_data
 }
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# A parameter block that is present must be an object: a string or an array used to be ignored without a word.
+# Every parameter this module applies is listed in the report (organization_parameters) with the value applied,
+# this library's default and where the value came from. Each value looser than the default (a larger "max"
+# limit, a smaller "min" limit) gets a notice, also listed in parameter_notices. A notice is information: it
+# does not change which values pass.
+_op_path := "input.cookies.org_defined"
+
+_op_spec := {
+	"consent_record_retention_months": {"default": 24, "limit": "min"},
+}
+
+_op_block_not_object := type_name(block) if {
+	block := object.get(input, ["cookies", "org_defined"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(_op_document, ["cookies", "org_defined", name], null)
+
+default _op_applied(_) := null
+
+_op_applied("consent_record_retention_months") := _consent_retention_months
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+_op_block_findings := [finding |
+	t := _op_block_not_object
+	finding := {
+		"control": "organization_parameters",
+		"article": "Art. 7(1)",
+		"status": "evidence_invalid",
+		"path": "input.cookies.org_defined",
+		"title": sprintf("GDPR Art. 7(1) (organization_parameters): evidence invalid, input.cookies.org_defined is not an object (got %s); this library's defaults apply", [t]),
+	}
+]
+
 report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"standard": "GDPR Art. 6/7 + ePrivacy Directive — Cookies and Tracking",
 	"compliant": compliant,
 	"cookie_consent": {
@@ -373,4 +505,8 @@ report := {
 	"childrens_data": childrens_data,
 	"applicability": applicability,
 	"evidence_missing": evidence_missing,
+	"organization_defined": {
+		"consent_record_retention_months": {"applied": _consent_retention_applied, "basis": _consent_retention_basis},
+		"unsubscribe_honored_within_10_days": "library practice; the GDPR and the ePrivacy Directive state no number of days",
+	},
 }

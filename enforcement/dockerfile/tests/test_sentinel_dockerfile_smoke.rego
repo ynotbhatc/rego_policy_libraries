@@ -9,3 +9,12 @@ test_sentinel_dockerfile_loads_on_empty_input if {
 	m := data.sentinel.dockerfile with input as {}
 	is_object(m)
 }
+
+test_sentinel_dockerfile_fail_closed_on_empty_input if {
+	data.sentinel.dockerfile.compliant == false with input as {}
+	data.sentinel.dockerfile.result.compliant == false with input as {}
+}
+
+test_sentinel_dockerfile_violations_on_empty_input if {
+	count(data.sentinel.dockerfile.all_violations) > 0 with input as {}
+}

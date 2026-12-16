@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS Ubuntu 20.04 - Section 1.1 Filesystem Configuration"
+# title: "CIS Ubuntu 20.04 LTS Benchmark (module numbering) - Section 1.1: Filesystem Configuration"
 # custom:
 #   class: security
 #   framework: cis_ubuntu_20_04
@@ -16,7 +16,9 @@
 #     as_of: v2.5.0
 package cis_ubuntu_20_04.filesystem
 
-# CIS Ubuntu 20.04 - Section 1.1 Filesystem Configuration
+# CIS Ubuntu 20.04 LTS Benchmark (module numbering) - Section 1.1: Filesystem Configuration
+# Numbering: the section and recommendation numbers in this file are this module's own, an earlier layout of
+# the benchmark. They do not follow the numbering of v3.0.0 (see cis_ubuntu_20_04_complete.rego).
 # This module implements full validation logic for filesystem partitioning, mount options, and USB storage
 
 import rego.v1

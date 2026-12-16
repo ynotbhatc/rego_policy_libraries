@@ -6,14 +6,14 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 47
-#     cited: 9
+#     checks: 52
+#     cited: 12
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cmmc.audit_accountability
 
 import rego.v1
@@ -25,9 +25,13 @@ import rego.v1
 # value is compared with it. Either one missing, or not a number, is a finding.
 # is_number guards every comparison: OPA orders null below numbers and strings
 # above them.
+# An organisation-defined value of zero or less is not a period, frequency or
+# count: it would make an "at least" check pass on anything and stands for
+# "never" or "no limit" on most platforms, so it is treated as not supplied.
 _odp(name) := v if {
 	v := input.org_defined[name]
 	is_number(v)
+	v > 0
 }
 
 _actual(path) := v if {
@@ -35,7 +39,19 @@ _actual(path) := v if {
 	is_number(v)
 }
 
-_at_most(path, name) if _actual(path) <= _odp(name)
+# _at_most is for intervals, timeouts and inactivity periods: an observed value
+# of zero or less means "never" or "disabled" and does not pass.
+# _elapsed_at_most is for time already elapsed (days since a review, days taken
+# to remediate), where zero is a real value and only a negative one is refused.
+_at_most(path, name) if {
+	_actual(path) > 0
+	_actual(path) <= _odp(name)
+}
+
+_elapsed_at_most(path, name) if {
+	_actual(path) >= 0
+	_actual(path) <= _odp(name)
+}
 
 _at_least(path, name) if _actual(path) >= _odp(name)
 
@@ -68,7 +84,7 @@ violation_3_3_1 contains msg if {
 	msg := concat("", [finding, _ev_input("audit.logging_enabled")])
 }
 
-violation_3_3_1 contains "3.3.1: evidence missing - input.org_defined.audit_log_retention_days (organisation-defined value, NIST SP 800-171A 3.3.1[e]) not supplied or not a number" if {
+violation_3_3_1 contains "3.3.1: evidence missing - input.org_defined.audit_log_retention_days (organisation-defined value, NIST SP 800-171A 3.3.1[e]) not supplied or not a number above zero" if {
 	not _odp("audit_log_retention_days")
 }
 
@@ -125,7 +141,7 @@ default compliant_3_3_3 := false
 
 compliant_3_3_3 if {
 	input.audit.event_review_process == true
-	_at_most(["audit", "last_review_days_ago"], "audit_event_review_interval_days")
+	_elapsed_at_most(["audit", "last_review_days_ago"], "audit_event_review_interval_days")
 }
 
 violation_3_3_3 contains msg if {
@@ -134,12 +150,17 @@ violation_3_3_3 contains msg if {
 	msg := concat("", [finding, _ev_input("audit.event_review_process")])
 }
 
-violation_3_3_3 contains "3.3.3: evidence missing - input.org_defined.audit_event_review_interval_days (organisation-defined value, NIST SP 800-171A 3.3.3[a]) not supplied or not a number" if {
+violation_3_3_3 contains "3.3.3: evidence missing - input.org_defined.audit_event_review_interval_days (organisation-defined value, NIST SP 800-171A 3.3.3[a]) not supplied or not a number above zero" if {
 	not _odp("audit_event_review_interval_days")
 }
 
 violation_3_3_3 contains "3.3.3: evidence missing - input.audit.last_review_days_ago not collected or not a number" if {
 	not _actual(["audit", "last_review_days_ago"])
+}
+
+violation_3_3_3 contains msg if {
+	_actual(["audit", "last_review_days_ago"]) < 0
+	msg := sprintf("3.3.3: input.audit.last_review_days_ago is %v; a negative number of days is not a measurement and does not pass", [_actual(["audit", "last_review_days_ago"])])
 }
 
 violation_3_3_3 contains msg if {
@@ -420,7 +441,7 @@ violation_unmet contains msg if {
 	msg := "3.3.9: evidence missing or requirement not met — all facts required by this practice must be present and passing"
 }
 
-all_violations := array.concat(base_violations, [m | some m in violation_unmet])
+all_violations := array.concat(array.concat(base_violations, [m | some m in violation_unmet]), [m | some m in violation_org_defined])
 
 practices := [
 	{"id": "3.3.1", "level": 2, "compliant": compliant_3_3_1},
@@ -440,7 +461,94 @@ default compliant := false
 
 compliant if count(all_violations) == 0
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# input.org_defined, when present, must be an object: a string or an array used to be read as "no value
+# supplied" without a word about the block itself. Every organisation-defined parameter this module reads is
+# listed in the report (organization_parameters) with the value applied and where it came from. This module
+# has no library default for them (library_default is null), so no value can be looser than a default and
+# parameter_notices stays empty; a parameter with a library default gets a notice when the organisation's
+# value is looser (a larger "max" limit, a smaller "min" limit). A notice does not change which values pass.
+_op_path := "input.org_defined"
+
+_op_spec := {
+	"audit_event_review_interval_days": {"default": null, "limit": "max"},
+	"audit_log_retention_days": {"default": null, "limit": "min"},
+	"audit_logging_managers": {"default": null, "limit": "list"},
+}
+
+_op_block_not_object := type_name(block) if {
+	block := object.get(input, ["org_defined"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["org_defined", name], null)
+
+default _op_applied(_) := null
+
+_op_applied(name) := _odp(name)
+
+_op_applied("audit_logging_managers") := v if {
+	v := _op_raw("audit_logging_managers")
+	is_array(v)
+}
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+violation_org_defined contains msg if {
+	t := _op_block_not_object
+	msg := sprintf("CMMC AU input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it", [t])
+}
+
 compliance_report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"domain": "Audit & Accountability",
 	"domain_id": "3.3",
 	"total_practices": 9,

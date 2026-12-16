@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 15
-#     cited: 11
+#     checks: 16
+#     cited: 10
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.7.0
 package cra.manufacturer_obligations
 
 import rego.v1
@@ -22,6 +22,11 @@ import rego.v1
 # General obligations on manufacturers of products with digital elements.
 
 default compliant := false
+
+# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+default good_practice_met := false
+
+good_practice_met if count(good_practice) == 0
 
 # Article 13(1) — Compliance with essential requirements
 violation contains msg if {
@@ -64,12 +69,11 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Article 14 — Report exploited vulnerabilities + severe incidents to ENISA
-# (Reporting timeline rules are in cra.incident_reporting; here we just check
-# the obligation/awareness/process exists.)
-violation contains msg if {
+# Good practice — a documented process for the Article 14 notifications. Article 14 obliges the manufacturer to
+# notify (the timeline rules are in cra.incident_reporting); it does not ask for a documented process.
+good_practice contains msg if {
 	note := _unmet(_root, ["manufacturer", "reporting", "process_to_enisa_documented"])
-	text := "CRA Art.14: Process for reporting exploited vulnerabilities + severe incidents to ENISA not documented"
+	text := "Good practice (not a requirement of the regulation): Process for reporting actively exploited vulnerabilities and severe incidents to the CSIRT designated as coordinator and ENISA not documented"
 	msg := concat("", [text, note])
 }
 
@@ -80,10 +84,53 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
+# Art.13(8), third subparagraph: "the support period shall be at least five years. Where the product with digital
+# elements is expected to be in use for less than five years, the support period shall correspond to the expected
+# use time." (Regulation (EU) 2024/2847, http://data.europa.eu/eli/reg/2024/2847/oj). The module enforced the
+# five-year floor with no exception until 2026-12-16. A shorter expected use time applies only when
+# manufacturer.support_period.expected_use_years is declared as a number below 5 and above 0 (the same rule as
+# cra.vulnerability_handling).
+_shorter_expected_use if {
+	is_number(input.manufacturer.support_period.expected_use_years)
+	input.manufacturer.support_period.expected_use_years > 0
+	input.manufacturer.support_period.expected_use_years < 5
+}
+
 violation contains msg if {
 	is_number(input.manufacturer.support_period.years)
 	input.manufacturer.support_period.years < 5
-	msg := sprintf("CRA Art.13(8): Declared support period (%d years) is below the 5-year minimum", [input.manufacturer.support_period.years])
+	not _shorter_expected_use
+	msg := sprintf("CRA Art.13(8): Declared support period (%v years) is below the 5-year minimum and no shorter expected-use time applies", [input.manufacturer.support_period.years])
+}
+
+violation contains msg if {
+	_shorter_expected_use
+	years := object.get(_root, ["manufacturer", "support_period", "years"], null)
+	is_number(years)
+	is_number(_expected_use_years)
+	years < _expected_use_years
+	msg := sprintf("CRA Art.13(8): Declared support period (%v years) is shorter than the product's expected use time (%v years)", [years, _expected_use_years])
+}
+
+# expected_use_years is optional, but when supplied it must be a number above 0: a string, a null, 0 or a negative
+# number cannot shorten the 5-year floor, and is reported.
+_expected_use_supplied if "expected_use_years" in object.keys(object.get(_root, ["manufacturer", "support_period"], {}))
+
+# The optional fact, null when it was not supplied: the checks read it through a default so that a missing value
+# is a value and never an undefined reference that drops a rule.
+_expected_use_years := object.get(_root, ["manufacturer", "support_period", "expected_use_years"], null)
+
+violation contains msg if {
+	_expected_use_supplied
+	value := _fact(_root, ["manufacturer", "support_period", "expected_use_years"])
+	not is_number(value)
+	msg := sprintf("CRA Art.13(8): evidence invalid: manufacturer.support_period.expected_use_years is not a number (got %s)", [type_name(value)])
+}
+
+violation contains msg if {
+	is_number(_expected_use_years)
+	_expected_use_years <= 0
+	msg := sprintf("CRA Art.13(8): evidence invalid: manufacturer.support_period.expected_use_years must be above 0 (got %v)", [_expected_use_years])
 }
 
 violation contains "CRA Art.13(8): evidence missing — support_period.years is not a number; the declared support period cannot be verified" if {
@@ -120,22 +167,32 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Process maturity — internal cybersecurity governance for product teams. Article 13 names no such role
+# Good practice — internal cybersecurity governance for product teams. Article 13 names no such role
 # (the nearest duty is the single point of contact for users, Art.13(17)).
-violation contains msg if {
+good_practice contains msg if {
 	note := _unmet(_root, ["manufacturer", "governance", "product_security_role_assigned"])
-	text := "CRA Art.13 (practice, not a CRA clause): No designated product security role (PSIRT lead or equivalent) within the manufacturer"
+	text := "Good practice (not a requirement of the regulation): No designated product security role (PSIRT lead or equivalent) within the manufacturer"
 	msg := concat("", [text, note])
 }
 
 compliant if count(violation) == 0
 
+# Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
+# is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
+# `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
+# controls_evaluated: the 11 yes/no checks above and the length of the support period (Art.13(8)), one check
+# with two branches that cannot both fire (the five-year floor, or the expected use time when that is shorter).
+# cra.vulnerability_handling counts it the same way.
 compliance_report := {
 	"family": "Article 13",
 	"name": "Manufacturer obligations",
-	"controls_evaluated": 14,
+	"controls_evaluated": 12,
 	"violations": violation,
 	"violation_count": count(violation),
+	"good_practice_evaluated": 2,
+	"good_practice": good_practice,
+	"good_practice_count": count(good_practice),
+	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 }
 

@@ -178,6 +178,20 @@ test_main_on_green_fixture if {
 	count(rep.rule_results) == 22
 }
 
+test_key_main_fail_closed_on_empty_input if {
+	rep := data.stig_cisco_nx_os_switch_l2s.main.compliance_report with input as {}
+	rep.compliant == false
+	rep.facts_supplied == false
+	rep.framework_key == "stig_cisco_nx_os_switch_l2s"
+}
+
+test_key_main_compliant_on_green_fixture if {
+	rep := data.stig_cisco_nx_os_switch_l2s.main.compliance_report with input as green_fixture
+	rep.compliant == true
+	rep.violation_count == 0
+	rep.facts_supplied == true
+}
+
 test_main_partial_input_is_not_compliant if {
 	rep := data.stig.cisco_nx_os_switch_l2s.main.compliance_report with input as {"declared": {}}
 	rep.compliant == false

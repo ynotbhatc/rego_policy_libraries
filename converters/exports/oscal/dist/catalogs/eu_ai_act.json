@@ -743,6 +743,39 @@
       "class": "governance"
      },
      {
+      "id": "eu_ai_act-Article-51.2",
+      "title": "evidence invalid — article_55.training_flops is not a number of floating point operations (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "Article 51.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "Article 51.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "eu_ai_act.gpai"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3741f3e2-d27c-51e3-9fea-4d55daf798d4",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "eu_ai_act-Article-51.2_stmt",
+        "name": "statement",
+        "prose": "evidence invalid — article_55.training_flops is not a number of floating point operations (got %s)"
+       }
+      ],
+      "class": "governance"
+     },
+     {
       "id": "eu_ai_act-Article-51-55",
       "title": "evidence missing — article_55.training_flops (or training_flops_exceeds_threshold) not provided, so systemic-risk classification cannot be established",
       "props": [
@@ -890,16 +923,16 @@
       "class": "governance"
      },
      {
-      "id": "eu_ai_act-Article-55.1",
-      "title": "GPAI model with training computation exceeding 10^25 FLOPs not notified to the AI Office within two weeks of classification",
+      "id": "eu_ai_act-Article-52.1",
+      "title": "GPAI model with training computation exceeding 10^25 FLOPs not notified to the Commission (AI Office) within two weeks of meeting the threshold",
       "props": [
        {
         "name": "label",
-        "value": "Article 55.1"
+        "value": "Article 52.1"
        },
        {
         "name": "alt-identifier",
-        "value": "Article 55.1"
+        "value": "Article 52.1"
        },
        {
         "name": "rego-package",
@@ -915,14 +948,14 @@
       ],
       "parts": [
        {
-        "id": "eu_ai_act-Article-55.1_stmt",
+        "id": "eu_ai_act-Article-52.1_stmt",
         "name": "statement",
-        "prose": "GPAI model with training computation exceeding 10^25 FLOPs not notified to the AI Office within two weeks of classification"
+        "prose": "GPAI model with training computation exceeding 10^25 FLOPs not notified to the Commission (AI Office) within two weeks of meeting the threshold"
        },
        {
-        "id": "eu_ai_act-Article-55.1_obj.1",
+        "id": "eu_ai_act-Article-52.1_obj.1",
         "name": "assessment-objective",
-        "prose": "Notification to AI Office for systemic-risk GPAI model not submitted within the two-week deadline after reaching the 10^25 FLOPs threshold"
+        "prose": "Notification to the Commission (AI Office) for systemic-risk GPAI model not submitted within the two-week deadline after reaching the 10^25 FLOPs threshold"
        }
       ],
       "class": "governance"

@@ -6,14 +6,14 @@
 #   source: nist
 #   domains: [us-federal]
 #   coverage:
-#     checks: 1
-#     cited: 1
+#     checks: 5
+#     cited: 2
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.7.0
 package fisma.main
 
 import rego.v1
@@ -26,6 +26,8 @@ import rego.v1
 default fisma_compliant := false
 
 fisma_compliant if {
+	# a malformed input.org_defined block is a finding (see _op_block_findings)
+	not _op_block_not_object
 	rmf_step_1_prepare_compliant
 	rmf_step_2_categorize_compliant
 	rmf_step_3_select_compliant
@@ -248,9 +250,45 @@ rmf_step_4_implement_compliant if {
 	control_implementation_evidence_available
 }
 
+# Library values, not figures from FISMA or the NIST Risk Management Framework (threshold review 2026-12-04).
+# SP 800-37 Rev 2 Task I-1 reads "Implement the controls in the security and privacy plans." and states no
+# percentage (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf). The share of
+# controls that must be implemented before this check passes is therefore the organization's:
+# input.org_defined.control_implementation_minimum_percent, a number above 0 and at most 100. When it is absent
+# the library default of 95 applies (the number compared before 2026-12-16). A value that is supplied but is
+# not such a number does not pass.
+_impl_min_default := 95
+
+_impl_min_supplied := object.get(input, ["org_defined", "control_implementation_minimum_percent"], null)
+
+_impl_min := _impl_min_default if _impl_min_supplied == null
+
+_impl_min := _impl_min_supplied if {
+	is_number(_impl_min_supplied)
+	_impl_min_supplied > 0
+	_impl_min_supplied <= 100
+}
+
+default _impl_min_applied := null
+
+_impl_min_applied := _impl_min
+
+_impl_min_basis := "library default, not a figure from FISMA or SP 800-37; set input.org_defined.control_implementation_minimum_percent" if _impl_min_supplied == null
+
+_impl_min_basis := "organization-defined, input.org_defined.control_implementation_minimum_percent" if {
+	_impl_min_supplied != null
+	_impl_min
+}
+
+_impl_min_basis := "not usable: input.org_defined.control_implementation_minimum_percent must be a number above 0 and at most 100" if {
+	_impl_min_supplied != null
+	not _impl_min
+}
+
 security_controls_implemented if {
 	is_number(input.fisma.implement.controls.implementation_percentage)
-	input.fisma.implement.controls.implementation_percentage >= 95
+	input.fisma.implement.controls.implementation_percentage >= _impl_min
+	input.fisma.implement.controls.implementation_percentage <= 100
 	input.fisma.implement.controls.configuration_management_applied == true
 	input.fisma.implement.controls.change_control_applied == true
 }
@@ -480,7 +518,7 @@ fisma_violations := violations if {
 			"rmf_step": "RMF-I",
 			"step_name": "Implement",
 			"severity": "critical",
-			"description": "Security control implementation is incomplete",
+			"description": sprintf("Security control implementation is incomplete (minimum implemented share applied: %v percent; %s)", [_impl_min_applied, _impl_min_basis]),
 			"remediation": "Complete control implementation and develop System Security Plan",
 		}
 	]
@@ -518,13 +556,25 @@ fisma_violations := violations if {
 		}
 	]
 
-	violations := array.concat(prepare_violations, array.concat(categorize_violations, array.concat(select_violations, array.concat(implement_violations, array.concat(assess_violations, array.concat(authorize_violations, monitor_violations))))))
+	step_violations := array.concat(prepare_violations, array.concat(categorize_violations, array.concat(select_violations, array.concat(implement_violations, array.concat(assess_violations, array.concat(authorize_violations, monitor_violations))))))
+	violations := array.concat(_op_block_findings, step_violations)
 }
 
 # FISMA Compliance Level Determination
+# The 70 / 85 / 95 bands are this library's reporting scale and are not taken from FISMA, the RMF or the IG
+# FISMA metrics; the label is a summary of the score and decides nothing (compliance_status does).
+# "COMPLIANT" is given only when fisma_compliant holds as well (threshold review 2026-12-04: the label was
+# decided by the score alone); a score of 95 or more without it reads "SUBSTANTIALLY_COMPLIANT".
 fisma_compliance_level := "COMPLIANT" if {
 	is_number(fisma_compliance_score)
 	fisma_compliance_score >= 95
+	fisma_compliant
+}
+
+fisma_compliance_level := "SUBSTANTIALLY_COMPLIANT" if {
+	is_number(fisma_compliance_score)
+	fisma_compliance_score >= 95
+	not fisma_compliant
 }
 
 fisma_compliance_level := "SUBSTANTIALLY_COMPLIANT" if {
@@ -572,10 +622,97 @@ authorization_status := "EXPIRED" if {
 }
 
 # FISMA Assessment Report
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# A parameter block that is present must be an object: a string or an array used to be ignored without a word.
+# Every parameter this module applies is listed in the report (organization_parameters) with the value applied,
+# this library's default and where the value came from. Each value looser than the default (a larger "max"
+# limit, a smaller "min" limit) gets a notice, also listed in parameter_notices. A notice is information: it
+# does not change which values pass.
+_op_path := "input.org_defined"
+
+_op_spec := {
+	"control_implementation_minimum_percent": {"default": 95, "limit": "min"},
+}
+
+_op_block_not_object := type_name(block) if {
+	block := object.get(input, ["org_defined"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["org_defined", name], null)
+
+default _op_applied(_) := null
+
+_op_applied("control_implementation_minimum_percent") := _impl_min
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+_op_block_findings := [finding |
+	t := _op_block_not_object
+	finding := {
+		"rmf_step": "INPUT",
+		"step_name": "Organization-defined parameters",
+		"severity": "high",
+		"description": sprintf("input.org_defined is not an object (got %s); this library's defaults apply", [t]),
+		"remediation": "Send input.org_defined as an object of named values, or leave it out to use the library defaults",
+	}
+]
+
 fisma_assessment := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"compliance_status": fisma_compliant == true,
 	"compliance_score": fisma_compliance_score,
 	"compliance_level": fisma_compliance_level,
+	"compliance_level_basis": "library reporting scale (70 / 85 / 95); not taken from FISMA, the RMF or the IG FISMA metrics",
+	"control_implementation_minimum_percent": {"applied": _impl_min_applied, "basis": _impl_min_basis},
 	"rmf_steps": [
 		{
 			"step": "RMF-P",

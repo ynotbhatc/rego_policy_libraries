@@ -18,7 +18,8 @@ package cis.rhel_10
 
 # CIS Red Hat Enterprise Linux 10 Benchmark v1.0.1 (Draft)
 # Center for Internet Security (CIS) Red Hat Enterprise Linux 10 Benchmark
-# This policy implements comprehensive RHEL 10 security controls with next-generation features
+# This policy implements a subset of the benchmark's recommendations
+# (the custom.coverage block above holds the measured count).
 
 import rego.v1
 
@@ -375,6 +376,7 @@ default pam_faillock_configured := false
 pam_faillock_configured if {
 	pam := input.ansible_facts.pam_config
 	is_number(pam.faillock.deny)
+	pam.faillock.deny > 0 # deny = 0 never locks an account
 	pam.faillock.deny <= 5
 	is_number(pam.faillock.unlock_time)
 	pam.faillock.unlock_time >= 900
@@ -411,6 +413,7 @@ default shell_timeout_configured := false
 shell_timeout_configured if {
 	timeout := input.ansible_facts.shell_timeout
 	is_number(timeout)
+	timeout > 0 # TMOUT=0 turns the shell timeout off
 	timeout <= 900
 }
 

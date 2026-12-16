@@ -9,3 +9,8 @@ test_system_categorization_loads_on_empty_input if {
 	m := data.nist.rmf.categorize with input as {}
 	is_object(m)
 }
+
+test_system_categorization_fail_closed_on_empty_input if {
+	data.nist.rmf.categorize.rmf_categorization_compliance.overall_compliant == false with input as {}
+	data.nist.rmf.categorize.rmf_categorization_compliant == false with input as {}
+}

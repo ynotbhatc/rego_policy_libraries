@@ -90,7 +90,7 @@ advisories contains msg if {
 	is_number(phi_system.integrity_check_frequency_hours)
 	phi_system.integrity_check_frequency_hours > 24
 	msg := sprintf(
-		"Advisory (library practice, not a 45 CFR requirement): System '%v' integrity checks run every %v hours. Daily or more frequent checks are required for ePHI.",
+		"Advisory (library practice, not a 45 CFR requirement): System '%v' integrity checks run every %v hours. This library advises daily or more frequent checks for ePHI; 45 CFR 164.312(c) states no interval.",
 		[phi_system.name, phi_system.integrity_check_frequency_hours],
 	)
 }

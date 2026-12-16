@@ -17,6 +17,9 @@
 package cis_debian_11.ssh
 
 # DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README) - Section 5.2: Configure SSH Server
+# Numbering: the section and recommendation numbers in this file are those of benchmarks/cis/ubuntu_20_04,
+# an earlier layout of the Ubuntu benchmark. They do not follow the numbering of the Ubuntu v3.0.0 text and
+# are not CIS Debian Linux 11 Benchmark numbers (see cis_debian_11_complete.rego).
 #
 # Input contract (value bounds confirmed against the publisher's benchmark text, 2026-12). No new fields: every
 # value is read from ssh.sshd_config_raw (active lines before the first Match block, first occurrence wins).
@@ -84,10 +87,12 @@ global_end := min(array.concat(match_positions, [count(cfg_lines)]))
 global_lines := array.slice(cfg_lines, 0, global_end)
 
 # value of a directive (lower-cased, quotes stripped); undefined when not set
+# ("Keyword value", "Keyword=value" and "Keyword = value" are the same setting: the "=" form is tried first, so
+# the "=" is never read as part of the value)
 directive(key) := v if {
 	vals := [m[1] |
 		some l in global_lines
-		m := regex.find_all_string_submatch_n(sprintf(`(?i)^%s(?:\s+|\s*=\s*)(\S.*)$`, [key]), l, 1)[0]
+		m := regex.find_all_string_submatch_n(sprintf(`(?i)^%s(?:\s*=\s*|\s+)(\S.*)$`, [key]), l, 1)[0]
 	]
 	count(vals) > 0
 	v := lower(trim(trim_space(vals[0]), "\""))

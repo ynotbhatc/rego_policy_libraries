@@ -52,3 +52,18 @@ test_ssh_commented_allowusers_does_not_count if {
 test_ssh_empty_allowusers_does_not_count if {
 	not data.cis_redhat_legacy.ssh_hardened with input as {"ssh_config": ["AllowUsers"]}
 }
+
+# Review of 2026-12-16: sshd accepts "Keyword=value" and "Keyword = value"; these forms of a real access
+# limit were reported as no limit. A keyword with no value is still no limit.
+test_ssh_hardened_accepts_the_equals_form if {
+	data.cis_redhat_legacy.ssh_hardened with input as {"ssh_config": ["AllowUsers=alice"]}
+	data.cis_redhat_legacy.ssh_hardened with input as {"ssh_config": ["denygroups = guests"]}
+	data.cis_redhat_legacy.ssh_hardened with input as {"ssh_config": ["ALLOWGROUPS\twheel"]}
+}
+
+test_ssh_hardened_keyword_without_value_fails if {
+	not data.cis_redhat_legacy.ssh_hardened with input as {"ssh_config": ["AllowUsers"]}
+	not data.cis_redhat_legacy.ssh_hardened with input as {"ssh_config": ["AllowUsers ="]}
+	not data.cis_redhat_legacy.ssh_hardened with input as {"ssh_config": ["AllowUsers="]}
+	not data.cis_redhat_legacy.ssh_hardened with input as {"ssh_config": ["# AllowUsers=alice"]}
+}

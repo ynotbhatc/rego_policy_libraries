@@ -23,8 +23,12 @@ import rego.v1
 
 # Numbers are compared only when they are numbers: OPA orders every string above every number, so a string
 # such as "5" would otherwise satisfy `>= 12` (audit 2026-11-17 follow-up).
+# Every use below is a recurring interval (days or months between runs). An interval of zero or less is not
+# a schedule ("not scheduled", "disabled"), so it does not pass (threshold review 2026-12-04; Requirement 8
+# guards the same case with _num_ge(x, 1)).
 _num_le(x, n) if {
 	is_number(x)
+	x > 0
 	x <= n
 }
 

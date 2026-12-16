@@ -6,14 +6,14 @@
 #   source: fedramp
 #   domains: [us-federal, cloud]
 #   coverage:
-#     checks: 57
-#     cited: 13
+#     checks: 60
+#     cited: 14
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package fedramp
 
 import rego.v1
@@ -235,14 +235,44 @@ violation_authorization contains msg if {
 	)
 }
 
+# Renewal lead time (threshold review 2026-12-04). FedRAMP's CA-6 parameter (ca-06_odp, identical at Low /
+# Moderate / High in the Rev 5 baseline profiles cited in the header) is "in accordance with OMB A-130
+# requirements or when a significant change occurs"; it states no number of days before expiry. The lead time
+# is therefore the organization's: input.authorization.renewal_lead_days, a number above zero. When it is
+# absent the library default of 90 days applies (the number compared before 2026-12-16); it is not a FedRAMP
+# parameter. A value that is supplied but is not a number above zero is a finding.
+_renewal_lead_default := 90
+
+_renewal_lead_supplied := object.get(_auth, "renewal_lead_days", null)
+
+_renewal_lead := _renewal_lead_default if _renewal_lead_supplied == null
+
+_renewal_lead := _renewal_lead_supplied if {
+	is_number(_renewal_lead_supplied)
+	_renewal_lead_supplied > 0
+}
+
+_renewal_lead_basis := "library default, not a FedRAMP parameter; set input.authorization.renewal_lead_days" if _renewal_lead_supplied == null
+
+_renewal_lead_basis := "organization-defined, input.authorization.renewal_lead_days" if _renewal_lead_supplied != null
+
 violation_authorization contains msg if {
 	_auth.fedramp_authorized == true
-	is_number(_auth.ato_expiry_days)
-	_auth.ato_expiry_days < 90
+
+	# optional fact (see below): read with a default so that an absent value is a value, not a dropped rule
+	expiry_days := object.get(_auth, "ato_expiry_days", null)
+	is_number(expiry_days)
+	expiry_days < _renewal_lead
 	msg := sprintf(
-		"FedRAMP CA-6: ATO/P-ATO expires in %v days. Initiate renewal at least 90 days before expiration.",
-		[_auth.ato_expiry_days],
+		"FedRAMP CA-6: ATO/P-ATO expires in %v days, inside the %v-day renewal lead time (%s). FedRAMP's CA-6 parameter names no lead time.",
+		[expiry_days, _renewal_lead, _renewal_lead_basis],
 	)
+}
+
+violation_authorization contains msg if {
+	_renewal_lead_supplied != null
+	not _renewal_lead
+	msg := sprintf("FedRAMP CA-6: evidence invalid — input.authorization.renewal_lead_days must be a number above zero (got %s); leave it out to use the library default of %v days", [json.marshal(_renewal_lead_supplied), _renewal_lead_default])
 }
 
 # ato_expiry_days is optional (a P-ATO under continuous authorization carries no expiry date), but when it is
@@ -520,13 +550,29 @@ violation_conmon contains msg if {
 	msg := sprintf("FedRAMP RA-5: evidence missing — input.continuous_monitoring.%s not collected", [field])
 }
 
+# FedRAMP's RA-5 scanning parameter (ra-5_prm_1) is "monthly operating system/infrastructure; monthly web
+# applications (including APIs) and databases". It gives no number of days, and scans run on the same date of
+# consecutive months are up to 31 days apart, so "more than 30 days" failed a monthly schedule (threshold
+# review 2026-12-04). The longest calendar month, 31 days, is the limit; a negative age is not a measurement.
+_ra5_scan_max_age_days := 31
+
+# The age of the last scan, null when it was not collected: the evidence rule above reports a missing or
+# non-numeric value, and the two checks below read the same value.
+_last_scan_days := object.get(_cm, "last_vulnerability_scan_days", null)
+
 violation_conmon contains msg if {
-	is_number(_cm.last_vulnerability_scan_days)
-	_cm.last_vulnerability_scan_days > 30
+	is_number(_last_scan_days)
+	_last_scan_days > _ra5_scan_max_age_days
 	msg := sprintf(
-		"FedRAMP RA-5: Last vulnerability scan was %v days ago. FedRAMP requires monthly scanning.",
-		[_cm.last_vulnerability_scan_days],
+		"FedRAMP RA-5: Last vulnerability scan was %v days ago. FedRAMP's RA-5 parameter requires monthly scanning (checked as at most %v days, the longest calendar month).",
+		[_last_scan_days, _ra5_scan_max_age_days],
 	)
+}
+
+violation_conmon contains msg if {
+	is_number(_last_scan_days)
+	_last_scan_days < 0
+	msg := sprintf("FedRAMP RA-5: evidence invalid — input.continuous_monitoring.last_vulnerability_scan_days is %v; a negative number of days is not a measurement", [_last_scan_days])
 }
 
 # FedRAMP's RA-5 parameter (ra-05_odp.03, identical at Low / Moderate / High): "high-risk vulnerabilities
@@ -919,7 +965,76 @@ compliance_score := round((passing_areas / count(assessment_areas)) * 100)
 
 fedramp_compliance_report := object.union(_policy_report, benchmark_addition)
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# Every parameter this module applies is listed in the report (organization_parameters) with the value applied,
+# this library's default and where the value came from. Each value looser than the default (a larger "max"
+# limit, a smaller "min" limit) gets a notice, also listed in parameter_notices. A notice is information: it
+# does not change which values pass.
+# renewal_lead_days is a "min" limit here: a shorter lead time reports an expiring authorization later.
+_op_path := "input.authorization"
+
+_op_spec := {
+	"renewal_lead_days": {"default": 90, "limit": "min"},
+}
+
+_op_raw("renewal_lead_days") := _renewal_lead_supplied
+
+default _op_applied(_) := null
+
+_op_applied("renewal_lead_days") := _renewal_lead
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
 _policy_report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"standard": "FedRAMP Rev 5",
 	"impact_level": impact_level_norm,
 	"compliant": fedramp_compliant,

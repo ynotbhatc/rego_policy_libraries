@@ -9,3 +9,8 @@ test_iam_loads_on_empty_input if {
 	m := data.cis.aws.iam with input as {}
 	is_object(m)
 }
+
+test_iam_fail_closed_on_empty_input if {
+	data.cis.aws.iam.aws_iam_compliance.overall_compliant == false with input as {}
+	data.cis.aws.iam.aws_iam_compliant == false with input as {}
+}

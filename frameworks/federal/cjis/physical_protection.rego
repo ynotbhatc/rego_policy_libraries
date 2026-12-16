@@ -20,6 +20,9 @@ import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 9: Physical Protection.
 # Requirements are AAC's operationalization of the policy area (CJIS maps to NIST 800-53).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
+# and was not verified against one (see cjis_main.rego).
 requirements := {
 	"PP-1": {"area": 9, "title": "A physically secure location is established and documented for the storage, processing, and access of CJI"},
 	"PP-2": {"area": 9, "title": "Physical access authorizations to the CJI area are issued, maintained, and reviewed for authorized personnel only"},

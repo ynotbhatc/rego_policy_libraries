@@ -19,6 +19,9 @@ package cjis.formal_audits
 import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 11: Formal Audits. AAC operationalization (maps to NIST 800-53 CA/AU families).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
+# and was not verified against one (see cjis_main.rego).
 
 requirements := {
 	"FA-1": {"area": 11, "title": "The agency is subject to a triennial CJIS Security Policy compliance audit conducted by the FBI CJIS Division (or CSA on its behalf)"},

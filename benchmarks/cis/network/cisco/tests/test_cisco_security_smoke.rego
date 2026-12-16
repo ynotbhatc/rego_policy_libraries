@@ -9,3 +9,8 @@ test_cisco_security_loads_on_empty_input if {
 	m := data.cis.network.cisco with input as {}
 	is_object(m)
 }
+
+test_cisco_security_fail_closed_on_empty_input if {
+	data.cis.network.cisco.cisco_device_compliance.overall_compliant == false with input as {}
+	data.cis.network.cisco.cisco_device_compliant == false with input as {}
+}

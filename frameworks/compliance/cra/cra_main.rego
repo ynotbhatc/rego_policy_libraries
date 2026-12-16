@@ -8,15 +8,15 @@
 #   coverage:
 #     checks: 0
 #     cited: 0
-#     expected: 242
-#     found: 278
+#     expected: 194
+#     found: 236
 #     scope: directory
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.7.0
 package cra.main
 
 import rego.v1
@@ -57,9 +57,9 @@ import rego.v1
 #   Annex II         — User information                             (data.cra.user_information)
 #   Annex V          — Declaration of Conformity content            (data.cra.declaration_of_conformity)
 #   Article 22       — Substantial modification (def. Art.3(30))    (data.cra.substantial_modification)
-#   (non-CRA)        — Marketplace due diligence adjunct            (data.cra.online_marketplace)
+#   (non-CRA)        — Marketplace due diligence, good practice only (data.cra.online_marketplace)
 #   Art.3(22)/rec.15,18 — FOSS exclusion boundary check             (data.cra.foss_exclusion)
-#   evidence-bridge  — Supply-chain via data.supply_chain.slsa       (data.cra.supply_chain_evidence)
+#   evidence-bridge  — Supply-chain via data.supply_chain.slsa_governance       (data.cra.supply_chain_evidence)
 #   evidence-bridge  — Crypto via data.iso27001.cryptography         (data.cra.crypto_evidence)
 
 import data.cra.authorised_representative as ar
@@ -108,7 +108,6 @@ oss_v := [v | some v in oss.violation]
 ui_v := [v | some v in ui.violation]
 doc_v := [v | some v in doc.violation]
 sm_v := [v | some v in sm.violation]
-om_v := [v | some v in om.violation]
 foss_v := [v | some v in foss.violation]
 sce_v := [v | some v in sce.violation]
 crypto_v := [v | some v in crypto.violation]
@@ -126,39 +125,93 @@ _i := array.concat(_h, oss_v)
 _j := array.concat(_i, ui_v)
 _k := array.concat(_j, doc_v)
 _l := array.concat(_k, sm_v)
-_m := array.concat(_l, om_v)
-_n := array.concat(_m, foss_v)
+
+# cra.online_marketplace is left out: all of its findings are good practice (see `good_practice` below)
+_n := array.concat(_l, foss_v)
 _o := array.concat(_n, sce_v)
 all_violations := array.concat(_o, crypto_v)
 
 violations := all_violations
 
-# Control counts per module (also documented in each module's compliance_report).
-#   Annex I Part I    essential_requirements    21
-#   Annex I Part II   vulnerability_handling    16
-#   Article 14        incident_reporting        11
-#   Art.31/Annex VII  technical_documentation   15
-#   Art.32/Annex VIII conformity_assessment     11
-#   Article 13        manufacturer_obligations  14
-#   Article 18        authorised_representative 11  (+2 advisory)
-#   Article 19        importer_obligations      14
-#   Article 20        distributor_obligations   15
-#   Article 24        oss_steward               13
-#   Annex II          user_information          20
-#   Annex V           declaration_of_conformity 19  (+1 advisory)
-#   Article 22        substantial_modification  13
-#   (non-CRA adjunct) online_marketplace        13
-#   Art.3(22)/recitals foss_exclusion            7
-#   evidence bridge   supply_chain_evidence     14  (re-frames data.supply_chain.slsa findings)
-#   evidence bridge   crypto_evidence           13  (re-frames data.iso27001.cryptography findings)
-# Total: 242 control checks across 17 modules (sum of per-module counts).
-# Three checks on things the regulation permits or does not ask for are ADVISORY (owner decision 2026-12-07):
-# a non-EU manufacturer without an authorised representative, conformity assessment delegated to the
-# representative, and the support period stated in the declaration of conformity. They are reported in
-# `advisories` and take no part in `compliant`, `violations`, `total_controls` or `failed_controls`.
-total_controls := 242
+# Control counts per module (each module's compliance_report states the same numbers as `controls_evaluated`
+# and `good_practice_evaluated`, and tests/test_cra_main.rego fails when a total here is not their sum): checks
+# of the regulation, and good-practice checks beside them. A check is one requirement tested: a yes/no fact, or
+# a threshold with its branches (the support period of Art.13(8) is one check in vulnerability_handling and one
+# in manufacturer_obligations). An "evidence missing", "evidence invalid" or "applicability not determined"
+# finding belongs to the check it stands for and is not counted again.
+#                                               regulation  good practice
+#   Annex I Part I    essential_requirements        20          0
+#   Annex I Part II   vulnerability_handling        15          1
+#   Article 14        incident_reporting             9          3
+#   Art.31/Annex VII  technical_documentation       15          0
+#   Art.32/Annex VIII conformity_assessment         11          0
+#   Article 13        manufacturer_obligations      12          2
+#   Article 18        authorised_representative      8          5
+#   Article 19        importer_obligations          13          1
+#   Article 20        distributor_obligations       14          1
+#   Article 24        oss_steward                   12          1
+#   Annex II          user_information              20          0
+#   Annex V           declaration_of_conformity     19          1
+#   Article 22        substantial_modification       9          4
+#   (non-CRA adjunct) online_marketplace             0         13
+#   Art.3(22)/recitals foss_exclusion                5          2
+#   evidence bridge   supply_chain_evidence         10          4  (re-frames data.supply_chain.slsa_governance findings)
+#   evidence bridge   crypto_evidence                2         11  (re-frames data.iso27001.cryptography findings)
+# Total: 194 checks of the regulation and 49 good-practice checks across 17 modules. The first total was 196
+# until 2026-12-16: essential_requirements declared 21 for its 20 checks, and vulnerability_handling counted the
+# support period twice.
+#
+# Good practice (owner decision 2026-12-16: "Keep the cra checks and relable them as good practice"). A check
+# with no provision behind it in Regulation (EU) 2024/2847 is kept with its logic. Its finding starts
+# "Good practice (not a requirement of the regulation):" and names no article or annex. It is reported in
+# `good_practice` and takes no part in `compliant`, `violations`, `total_controls` or `failed_controls`.
+# Until that date 46 of the 49 were counted in the verdict and in a total of 242; the other three were the
+# ADVISORY checks of 2026-12-07 (a non-EU manufacturer without an authorised representative, conformity
+# assessment delegated to the representative, the support period stated in the declaration of conformity).
+# `advisories` and `advisory_count` are kept as aliases of `good_practice` and `good_practice_count`.
+total_controls := 194
 
-advisories := sort(array.concat([m | some m in ar.advisory], [m | some m in doc.advisory]))
+good_practice_total := 49
+
+_gp_a := array.concat([m | some m in vh.good_practice], [m | some m in ir.good_practice])
+_gp_b := array.concat(_gp_a, [m | some m in mo.good_practice])
+_gp_c := array.concat(_gp_b, [m | some m in ar.good_practice])
+_gp_d := array.concat(_gp_c, [m | some m in io_.good_practice])
+_gp_e := array.concat(_gp_d, [m | some m in do_.good_practice])
+_gp_f := array.concat(_gp_e, [m | some m in oss.good_practice])
+_gp_g := array.concat(_gp_f, [m | some m in doc.good_practice])
+_gp_h := array.concat(_gp_g, [m | some m in sm.good_practice])
+_gp_i := array.concat(_gp_h, [m | some m in om.good_practice])
+_gp_j := array.concat(_gp_i, [m | some m in foss.good_practice])
+_gp_k := array.concat(_gp_j, [m | some m in sce.good_practice])
+good_practice := sort(array.concat(_gp_k, [m | some m in crypto.good_practice]))
+
+# "Applicability not determined" notes on a good-practice check: the fact that switches the check on was not
+# stated as true or false. A note is not a check, so it is not in `good_practice` and not in
+# `good_practice_count`, which therefore never exceeds `good_practice_total` for that reason (until 2026-12-16
+# the notes were inside `good_practice`).
+_gpa_a := array.concat([m | some m in ar.good_practice_applicability], [m | some m in sm.good_practice_applicability])
+_gpa_b := array.concat(_gpa_a, [m | some m in om.good_practice_applicability])
+good_practice_applicability := sort(array.concat(_gpa_b, [m | some m in crypto.good_practice_applicability]))
+
+# true when every module that holds good-practice checks reports them decided and met. A module's own
+# `good_practice_met` is false while its applicability facts are missing, so an empty document is never "met".
+default good_practice_met := false
+
+good_practice_met if {
+	every met in _module_good_practice_met {
+		met == true
+	}
+}
+
+_module_good_practice_met := [
+	vh.good_practice_met, ir.good_practice_met, mo.good_practice_met, ar.good_practice_met,
+	io_.good_practice_met, do_.good_practice_met, oss.good_practice_met, doc.good_practice_met,
+	sm.good_practice_met, om.good_practice_met, foss.good_practice_met, sce.good_practice_met,
+	crypto.good_practice_met,
+]
+
+advisories := good_practice
 
 compliant if count(violations) == 0
 
@@ -176,33 +229,38 @@ compliance_report := {
 	"violations": violations,
 	"violation_count": count(violations),
 	"failed_controls": min([total_controls, count(violations)]),
+	"good_practice_total": good_practice_total,
+	"good_practice": good_practice,
+	"good_practice_count": count(good_practice),
+	"good_practice_applicability": good_practice_applicability,
+	"good_practice_met": good_practice_met,
 	"advisories": advisories,
 	"advisory_count": count(advisories),
 	"module_summary": {
 		"essential_requirements": {"violations": count(er_v), "compliant": count(er_v) == 0},
-		"vulnerability_handling": {"violations": count(vh_v), "compliant": count(vh_v) == 0},
-		"incident_reporting": {"violations": count(ir_v), "compliant": count(ir_v) == 0},
+		"vulnerability_handling": {"violations": count(vh_v), "compliant": count(vh_v) == 0, "good_practice": count(vh.good_practice)},
+		"incident_reporting": {"violations": count(ir_v), "compliant": count(ir_v) == 0, "good_practice": count(ir.good_practice)},
 		"technical_documentation": {"violations": count(td_v), "compliant": count(td_v) == 0},
 		"conformity_assessment": {"violations": count(ca_v), "compliant": count(ca_v) == 0},
-		"manufacturer_obligations": {"violations": count(mo_v), "compliant": count(mo_v) == 0},
-		"authorised_representative": {"violations": count(ar_v), "compliant": count(ar_v) == 0},
-		"importer_obligations": {"violations": count(io_v), "compliant": count(io_v) == 0},
-		"distributor_obligations": {"violations": count(do_v), "compliant": count(do_v) == 0},
-		"oss_steward": {"violations": count(oss_v), "compliant": count(oss_v) == 0},
+		"manufacturer_obligations": {"violations": count(mo_v), "compliant": count(mo_v) == 0, "good_practice": count(mo.good_practice)},
+		"authorised_representative": {"violations": count(ar_v), "compliant": count(ar_v) == 0, "good_practice": count(ar.good_practice)},
+		"importer_obligations": {"violations": count(io_v), "compliant": count(io_v) == 0, "good_practice": count(io_.good_practice)},
+		"distributor_obligations": {"violations": count(do_v), "compliant": count(do_v) == 0, "good_practice": count(do_.good_practice)},
+		"oss_steward": {"violations": count(oss_v), "compliant": count(oss_v) == 0, "good_practice": count(oss.good_practice)},
 		"user_information": {"violations": count(ui_v), "compliant": count(ui_v) == 0},
-		"declaration_of_conformity": {"violations": count(doc_v), "compliant": count(doc_v) == 0},
-		"substantial_modification": {"violations": count(sm_v), "compliant": count(sm_v) == 0},
-		"online_marketplace": {"violations": count(om_v), "compliant": count(om_v) == 0},
+		"declaration_of_conformity": {"violations": count(doc_v), "compliant": count(doc_v) == 0, "good_practice": count(doc.good_practice)},
+		"substantial_modification": {"violations": count(sm_v), "compliant": count(sm_v) == 0, "good_practice": count(sm.good_practice)},
+		"online_marketplace": {"violations": 0, "compliant": true, "good_practice": count(om.good_practice), "basis": "good_practice"},
 		"foss_exclusion": {
-			"violations": count(foss_v), "compliant": count(foss_v) == 0,
+			"violations": count(foss_v), "compliant": count(foss_v) == 0, "good_practice": count(foss.good_practice),
 			"exempt": foss.exempt,
 		},
 		"supply_chain_evidence": {
-			"violations": count(sce_v), "compliant": count(sce_v) == 0,
-			"upstream": "data.supply_chain.slsa",
+			"violations": count(sce_v), "compliant": count(sce_v) == 0, "good_practice": count(sce.good_practice),
+			"upstream": "data.supply_chain.slsa_governance",
 		},
 		"crypto_evidence": {
-			"violations": count(crypto_v), "compliant": count(crypto_v) == 0,
+			"violations": count(crypto_v), "compliant": count(crypto_v) == 0, "good_practice": count(crypto.good_practice),
 			"upstream": "data.iso27001.cryptography",
 		},
 	},

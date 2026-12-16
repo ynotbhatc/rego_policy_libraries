@@ -17,3 +17,6 @@ test_source_control_ok_number_type_traps if {
 	not data.supply_chain.substrate.source_control_ok with input as {"source": {"branch_protection": true, "code_owner_review": true, "required_reviews": null}}
 	not data.supply_chain.substrate.source_control_ok with input as {"source": {"branch_protection": true, "code_owner_review": true, "required_reviews": "not-a-number"}}
 }
+
+# NO VERDICT (gen_tests.py --strengthen): on empty input the package exposes no verdict rule and no findings
+# collection, so there is nothing to assert beyond `loads`.

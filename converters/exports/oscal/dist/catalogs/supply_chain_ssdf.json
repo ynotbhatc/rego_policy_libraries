@@ -1,0 +1,126 @@
+{
+ "catalog": {
+  "uuid": "65ffd688-996b-5f0f-9eb1-5f04c8229d2d",
+  "metadata": {
+   "title": "Rego Policy Libraries — supply_chain_ssdf (NIST SSDF (SP 800-218) mapped onto the supply-chain substrate (representative)",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "supply_chain_ssdf"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "supply_chain_ssdf-ssdf",
+    "class": "rego-module",
+    "title": "NIST SSDF (SP 800-218) mapped onto the supply-chain substrate (representative",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "supply_chain.ssdf"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/supply_chain/ssdf/ssdf.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "supply_chain_ssdf-NIST-SSDF-SP-800-218",
+      "title": "supply-chain theme '%s' not satisfied (%s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "NIST SSDF (SP 800-218)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "NIST SSDF (SP 800-218)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.ssdf"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a33f3e28-c57c-5e7d-b830-28cc8f9cab69",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "supply_chain_ssdf-NIST-SSDF-SP-800-218_stmt",
+        "name": "statement",
+        "prose": "supply-chain theme '%s' not satisfied (%s)"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "a33f3e28-c57c-5e7d-b830-28cc8f9cab69",
+     "title": "NIST SSDF (SP 800-218) mapped onto the supply-chain substrate (representative",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "supply_chain.ssdf"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/supply_chain/ssdf/ssdf.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

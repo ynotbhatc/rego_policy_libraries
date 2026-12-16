@@ -116,3 +116,31 @@ test_budget_exceeded_is_reported_without_current_spend_key_for_other_centers if 
 	vs := ft.violations with input as {"budget_registry": {"CC-1": 100}, "current_spend": {"CC-2": 1}}
 	not has_prefix_msg(vs, "exceeds budget")
 }
+
+# Threshold review 2026-12-04, G12: spend between 100 and 110 percent of budget was not reported (the rule fired
+# above budget * 1.1) while the message said "exceeds budget". Any spend over budget is reported; a tolerance is
+# the organization's own setting and is named in the finding.
+_budget(spend, policy) := {"resources": [res("web-1", {})], "budget_registry": {"CC-1234": 100}, "current_spend": {"CC-1234": spend}, "policy": policy}
+
+test_g12_spend_105_percent_of_budget_is_reported if {
+	has_prefix_msg(ft.violations, "spend $105 exceeds budget $100 (5% over)") with input as _budget(105, {})
+}
+
+test_g12_spend_at_budget_is_not_reported if {
+	not has_prefix_msg(ft.violations, "exceeds budget") with input as _budget(100, {})
+}
+
+test_g12_tolerance_is_the_organizations_setting if {
+	i := _budget(105, {"budget_overrun_tolerance_percent": 10})
+	not has_prefix_msg(ft.violations, "exceeds budget") with input as i
+	j := _budget(111, {"budget_overrun_tolerance_percent": 10})
+	has_prefix_msg(ft.violations, "the organization's overrun tolerance is 10%") with input as j
+}
+
+test_g12_bad_tolerance_is_reported_and_not_applied if {
+	every bad in ["10", null, -5, 500, true] {
+		i := _budget(105, {"budget_overrun_tolerance_percent": bad})
+		has_prefix_msg(ft.violations, "exceeds budget $100") with input as i
+		has_prefix_msg(ft.violations, "policy.budget_overrun_tolerance_percent is") with input as i
+	}
+}

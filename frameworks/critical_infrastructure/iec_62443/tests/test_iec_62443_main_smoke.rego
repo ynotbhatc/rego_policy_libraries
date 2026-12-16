@@ -25,3 +25,25 @@ test_evidence_missing_finding_names_requirement if {
 	contains(m, "SR 7.7")
 	contains(m, "evidence missing")
 }
+
+test_iec_62443_main_fail_closed_on_empty_input if {
+	data.iec_62443_main.fr1_compliant == false with input as {}
+	data.iec_62443_main.fr2_compliant == false with input as {}
+	data.iec_62443_main.fr3_compliant == false with input as {}
+	data.iec_62443_main.fr4_compliant == false with input as {}
+	data.iec_62443_main.fr5_compliant == false with input as {}
+	data.iec_62443_main.fr6_compliant == false with input as {}
+	data.iec_62443_main.fr7_compliant == false with input as {}
+	data.iec_62443_main.iec_62443_compliance_report.compliant == false with input as {}
+	data.iec_62443_main.iec_62443_compliant == false with input as {}
+	data.iec_62443_main.part2_1_compliant == false with input as {}
+	data.iec_62443_main.part2_3_compliant == false with input as {}
+	data.iec_62443_main.part2_4_compliant == false with input as {}
+	data.iec_62443_main.part3_2_compliant == false with input as {}
+}
+
+test_iec_62443_main_violations_on_empty_input if {
+	count(data.iec_62443_main.all_violations) > 0 with input as {}
+	count(data.iec_62443_main.part2_violations) > 0 with input as {}
+	count(data.iec_62443_main.part3_violations) > 0 with input as {}
+}

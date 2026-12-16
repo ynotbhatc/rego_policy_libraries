@@ -33,13 +33,16 @@ octal(s) := n if {
 # true when mode grants nothing beyond max (both octal strings)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
 
-# SSH configuration as normalized lines (whitespace collapsed, comments dropped).
+# SSH configuration as normalized lines: comments dropped, the keyword lower-cased, one space between the
+# keyword and its value, whitespace in the value collapsed. sshd reads keywords without regard to case and
+# accepts "Keyword value", "Keyword=value" and "Keyword = value" (sshd_config(5)), so "permitrootlogin yes",
+# "PermitRootLogin=yes" and "PermitRootLogin yes" are the same setting here. The value keeps its case.
 # The fact may be an array of lines or the raw file text.
 ssh_config_lines := lines if {
 	is_array(input.ssh_config)
 	lines := [norm |
 		some raw in input.ssh_config
-		norm := regex.replace(trim_space(raw), `\s+`, " ")
+		norm := ssh_normal_line(raw)
 		not startswith(norm, "#")
 		norm != ""
 	]
@@ -47,10 +50,38 @@ ssh_config_lines := lines if {
 	is_string(input.ssh_config)
 	lines := [norm |
 		some raw in split(input.ssh_config, "\n")
-		norm := regex.replace(trim_space(raw), `\s+`, " ")
+		norm := ssh_normal_line(raw)
 		not startswith(norm, "#")
 		norm != ""
 	]
+}
+
+# keyword and value of one line; a line with a keyword only is the lower-cased keyword
+ssh_normal_line(raw) := norm if {
+	m := regex.find_all_string_submatch_n(`^([^\s=#]+)(?:\s*=\s*|\s+)(\S.*)$`, trim_space(raw), 1)
+	count(m) > 0
+	norm := concat(" ", [lower(m[0][1]), regex.replace(m[0][2], `\s+`, " ")])
+} else := lower(trim_right(trim_space(raw), "= \t"))
+
+# sshd keeps the first value it reads for a keyword, which CIS RHEL 8 v4.0.0 notes under 5.1.9, 5.1.15 and
+# 5.1.20 (the first occurrence of an option wins). A later line with the required value does not undo
+# an earlier one, so every keyword below is judged on its first line, whatever case it is written in.
+# (Match blocks are not interpreted: the effective `sshd -T` output is what the per-release modules read.)
+ssh_first_line(keyword) := ssh_config_lines[idx[0]] if {
+	key := lower(keyword)
+	idx := [i | some i, l in ssh_config_lines; ssh_line_keyword(l) == key]
+	count(idx) > 0
+}
+
+ssh_line_keyword(line) := split(line, " ")[0]
+
+# the value of the first line of a keyword ("" when the line has the keyword only)
+ssh_first_value(keyword) := trim_prefix(ssh_first_line(keyword), concat("", [lower(keyword), " "]))
+
+# "Keyword value": the first line of the keyword carries exactly this value
+ssh_setting_is(line) if {
+	parts := split(line, " ")
+	ssh_first_line(parts[0]) == concat(" ", [lower(parts[0]), concat(" ", array.slice(parts, 1, count(parts)))])
 }
 
 # CIS 5.1.1 - cron daemon must be turned on
@@ -119,19 +150,19 @@ default ssh_access_limited := false
 
 ssh_access_limited if {
 	# Check if AllowUsers, AllowGroups, DenyUsers, or DenyGroups are configured
-	count([x | x := ssh_config_lines[_]; startswith(x, "AllowUsers")]) > 0
+	count([x | x := ssh_config_lines[_]; startswith(x, "allowusers ")]) > 0
 }
 
 ssh_access_limited if {
-	count([x | x := ssh_config_lines[_]; startswith(x, "AllowGroups")]) > 0
+	count([x | x := ssh_config_lines[_]; startswith(x, "allowgroups ")]) > 0
 }
 
 ssh_access_limited if {
-	count([x | x := ssh_config_lines[_]; startswith(x, "DenyUsers")]) > 0
+	count([x | x := ssh_config_lines[_]; startswith(x, "denyusers ")]) > 0
 }
 
 ssh_access_limited if {
-	count([x | x := ssh_config_lines[_]; startswith(x, "DenyGroups")]) > 0
+	count([x | x := ssh_config_lines[_]; startswith(x, "denygroups ")]) > 0
 }
 
 # CIS 5.2.3 - owner, group, and mode of SSH private host key files must be tightened
@@ -162,28 +193,25 @@ ssh_public_key_permissions if {
 default ssh_loglevel_appropriate := false
 
 ssh_loglevel_appropriate if {
-	"LogLevel INFO" in ssh_config_lines
+	ssh_setting_is("LogLevel INFO")
 }
 
 ssh_loglevel_appropriate if {
-	"LogLevel VERBOSE" in ssh_config_lines
+	ssh_setting_is("LogLevel VERBOSE")
 }
 
 # CIS 5.2.6 - SSH X11 forwarding must be turned off
 default ssh_x11_forwarding_disabled := false
 
 ssh_x11_forwarding_disabled if {
-	"X11Forwarding no" in ssh_config_lines
+	ssh_setting_is("X11Forwarding no")
 }
 
 # CIS 5.2.7 - required value of SSH MaxAuthTries is 4 or less
 default ssh_maxauthtries_limited := false
 
 ssh_maxauthtries_limited if {
-	some i
-	line := ssh_config_lines[i]
-	startswith(line, "MaxAuthTries ")
-	auth_tries := to_number(split(line, " ")[1])
+	auth_tries := to_number(ssh_first_value("MaxAuthTries"))
 	auth_tries <= 4
 }
 
@@ -191,50 +219,49 @@ ssh_maxauthtries_limited if {
 default ssh_ignorerhosts_enabled := false
 
 ssh_ignorerhosts_enabled if {
-	"IgnoreRhosts yes" in ssh_config_lines
+	ssh_setting_is("IgnoreRhosts yes")
 }
 
 # CIS 5.2.9 - SSH HostbasedAuthentication must be turned off
 default ssh_hostbased_auth_disabled := false
 
 ssh_hostbased_auth_disabled if {
-	"HostbasedAuthentication no" in ssh_config_lines
+	ssh_setting_is("HostbasedAuthentication no")
 }
 
 # CIS 5.2.10 - SSH root login must be turned off
 default ssh_root_login_disabled := false
 
 ssh_root_login_disabled if {
-	"PermitRootLogin no" in ssh_config_lines
+	ssh_setting_is("PermitRootLogin no")
 }
 
 # CIS 5.2.11 - SSH PermitEmptyPasswords must be turned off
 default ssh_empty_passwords_disabled := false
 
 ssh_empty_passwords_disabled if {
-	"PermitEmptyPasswords no" in ssh_config_lines
+	ssh_setting_is("PermitEmptyPasswords no")
 }
 
 # CIS 5.2.12 - SSH PermitUserEnvironment must be turned off
 default ssh_user_environment_disabled := false
 
 ssh_user_environment_disabled if {
-	"PermitUserEnvironment no" in ssh_config_lines
+	ssh_setting_is("PermitUserEnvironment no")
 }
 
 # CIS 5.2.13 - SSH Idle Timeout Interval must be explicitly configured
 default ssh_idle_timeout_configured := false
 
 ssh_idle_timeout_configured if {
-	some i, j
-	client_alive_interval := ssh_config_lines[i]
-	client_alive_count_max := ssh_config_lines[j]
-	startswith(client_alive_interval, "ClientAliveInterval ")
-	startswith(client_alive_count_max, "ClientAliveCountMax ")
-	interval := to_number(split(client_alive_interval, " ")[1])
-	count_max := to_number(split(client_alive_count_max, " ")[1])
+	interval := to_number(ssh_first_value("ClientAliveInterval"))
+	count_max := to_number(ssh_first_value("ClientAliveCountMax"))
 	interval > 0
 	interval <= 300
+
+	# both must be greater than zero (the audit of CIS RHEL 8 v4.0.0 5.1.9 and RHEL 9 v3.0.0 5.1.10); a
+	# count of 0 never ends an unresponsive session
+	count_max > 0
 	count_max <= 3
 }
 
@@ -242,10 +269,10 @@ ssh_idle_timeout_configured if {
 default ssh_login_grace_time_limited := false
 
 ssh_login_grace_time_limited if {
-	some i
-	line := ssh_config_lines[i]
-	startswith(line, "LoginGraceTime ")
-	grace_time := to_number(split(line, " ")[1])
+	grace_time := to_number(ssh_first_value("LoginGraceTime"))
+
+	# 1 to 60 seconds (CIS RHEL 8 v4.0.0 5.1.15); 0 is no limit in sshd
+	grace_time > 0
 	grace_time <= 60
 }
 
@@ -253,43 +280,42 @@ ssh_login_grace_time_limited if {
 default ssh_banner_configured := false
 
 ssh_banner_configured if {
-	some i
-	line := ssh_config_lines[i]
-	startswith(line, "Banner ")
-	split(line, " ")[1] != "none"
+	# the first Banner line decides, as for every other keyword; "none" in any case is no banner
+	value := ssh_first_value("Banner")
+	value != ""
+	lower(value) != "none"
 }
 
 # CIS 5.2.16 - SSH PAM must be turned on
 default ssh_pam_enabled := false
 
 ssh_pam_enabled if {
-	"UsePAM yes" in ssh_config_lines
+	ssh_setting_is("UsePAM yes")
 }
 
 # CIS 5.2.17 - SSH AllowTcpForwarding must be turned off
 default ssh_tcp_forwarding_disabled := false
 
 ssh_tcp_forwarding_disabled if {
-	"AllowTcpForwarding no" in ssh_config_lines
+	ssh_setting_is("AllowTcpForwarding no")
 }
 
 # CIS 5.2.18 - SSH MaxStartups must be explicitly configured
 default ssh_max_startups_configured := false
 
 ssh_max_startups_configured if {
-	some line in ssh_config_lines
-	startswith(line, "MaxStartups ")
+	line := ssh_first_line("MaxStartups")
 
 	# CIS: 10:30:60 or more restrictive (start:rate:full), or a bare start count of 10 or less
-	m := regex.find_all_string_submatch_n(`^MaxStartups (\d+):(\d+):(\d+)$`, line, 1)
+	m := regex.find_all_string_submatch_n(`^maxstartups (\d+):(\d+):(\d+)$`, line, 1)
 	to_number(m[0][1]) <= 10
 	to_number(m[0][2]) <= 30
 	to_number(m[0][3]) <= 60
 }
 
 ssh_max_startups_configured if {
-	some line in ssh_config_lines
-	m := regex.find_all_string_submatch_n(`^MaxStartups (\d+)$`, line, 1)
+	line := ssh_first_line("MaxStartups")
+	m := regex.find_all_string_submatch_n(`^maxstartups (\d+)$`, line, 1)
 	to_number(m[0][1]) <= 10
 }
 
@@ -297,10 +323,7 @@ ssh_max_startups_configured if {
 default ssh_max_sessions_limited := false
 
 ssh_max_sessions_limited if {
-	some i
-	line := ssh_config_lines[i]
-	startswith(line, "MaxSessions ")
-	sessions := to_number(split(line, " ")[1])
+	sessions := to_number(ssh_first_value("MaxSessions"))
 	sessions <= 10
 }
 

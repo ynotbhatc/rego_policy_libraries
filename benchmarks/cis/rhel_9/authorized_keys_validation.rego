@@ -7,20 +7,27 @@
 #   domains: [linux, rhel]
 #   coverage:
 #     checks: 18
-#     cited: 6
+#     cited: 3
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cis_rhel9.authorized_keys
 
 import rego.v1
 
 # SSH Authorized Keys Validation
-# Standards: CIS RHEL 9 v2.0.0 Section 5.2 (SSH Server Configuration)
-#            DISA STIG RHEL-09-255xxx (SSH Access Controls)
+# Standards: a library extension beside CIS RHEL 9 v3.0.0 section 5.1 (Configure SSH Server). No
+#            recommendation of that benchmark names authorized_keys (7.2.9 covers dot files in the home
+#            directory itself), so findings carry "CIS 5.1 (extension)" and not a recommendation number.
+#            Section 5.2 of v3.0.0 is privilege escalation (sudo), not SSH.
+#            The DISA RHEL 9 STIG (V2R10, 30 Sep 2026,
+#            https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip) has no rule that
+#            names authorized_keys either, so findings carry no STIG id. RHEL-09-255045 (no direct root logon
+#            over SSH) and RHEL-09-255050 (PAM interface for sshd) are other rules, and there is no
+#            RHEL-09-255060 in that release.
 #            NIST SP 800-53 IA-3  (Device Identification and Authentication)
 #            NIST SP 800-53 SC-13 (Cryptographic Protection)
 # Use case: EDA real-time drift detection — inotifywait on /root/.ssh and
@@ -97,12 +104,12 @@ approved_fingerprint(fp) if {
 
 # ── File and Directory Permissions ───────────────────────────────────────────
 
-# STIG RHEL-09-255045: authorized_keys must not be group or world writable
+# CIS 5.1 (extension): authorized_keys must not be group or world writable
 violations contains msg if {
 	some entry in input.authorized_keys.files
 	group_or_world_writable(entry.mode)
 	msg := sprintf(
-		"STIG RHEL-09-255045: %v has permissions %v — group/world writable allows unauthorized key injection",
+		"CIS 5.1 (extension): %v has permissions %v — group/world writable allows unauthorized key injection",
 		[entry.path, entry.mode],
 	)
 }
@@ -112,7 +119,7 @@ violations contains msg if {
 violations contains msg if {
 	some entry in input.authorized_keys.files
 	not octal(object.get(entry, "mode", null))
-	msg := sprintf("STIG RHEL-09-255045: %v has unparsable mode %v — cannot verify it is not group/world writable", [entry.path, object.get(entry, "mode", "<not collected>")])
+	msg := sprintf("CIS 5.1 (extension): %v has unparsable mode %v — cannot verify it is not group/world writable", [entry.path, object.get(entry, "mode", "<not collected>")])
 }
 
 # authorized_keys must be owned by the corresponding user
@@ -120,7 +127,7 @@ violations contains msg if {
 	some entry in input.authorized_keys.files
 	entry.owner != entry.expected_owner
 	msg := sprintf(
-		"STIG RHEL-09-255050: %v owned by '%v', expected '%v' — ownership mismatch allows key substitution",
+		"CIS 5.1 (extension): %v owned by '%v', expected '%v' — ownership mismatch allows key substitution",
 		[entry.path, entry.owner, entry.expected_owner],
 	)
 }
@@ -130,7 +137,7 @@ violations contains msg if {
 	some dir in input.authorized_keys.ssh_dirs
 	not mode_within(object.get(dir, "mode", null), "0700")
 	msg := sprintf(
-		"CIS 5.2: .ssh directory %v has mode %v — must be 700 (owner read/write/execute only)",
+		"CIS 5.1 (extension): .ssh directory %v has mode %v — must be 700 (owner read/write/execute only)",
 		[dir.path, object.get(dir, "mode", "<not collected>")],
 	)
 }
@@ -191,18 +198,18 @@ violations contains msg if {
 	some key in entry.keys
 	not approved_fingerprint(object.get(key, "fingerprint", null))
 	msg := sprintf(
-		"STIG RHEL-09-255060: Key %v in %v (user: %v) is not in the approved fingerprint list",
+		"CIS 5.1 (extension): Key %v in %v (user: %v) is not in the approved fingerprint list",
 		[object.get(key, "fingerprint", "<not collected>"), entry.path, entry.user],
 	)
 }
 
-# Direct root SSH key login is not recommended (CIS 5.2 / principle of least privilege)
+# Direct root SSH key login is not recommended (principle of least privilege)
 violations contains msg if {
 	some entry in input.authorized_keys.files
 	entry.user == "root"
 	count(entry.keys) > 0
 	msg := sprintf(
-		"CIS 5.2: root authorized_keys at %v has %v key(s) — disable direct root SSH key authentication",
+		"CIS 5.1 (extension): root authorized_keys at %v has %v key(s) — disable direct root SSH key authentication",
 		[entry.path, count(entry.keys)],
 	)
 }
@@ -236,16 +243,16 @@ violations contains msg if {
 	v := object.get(input_doc, "authorized_keys", null)
 	not v in {null, false}
 	not is_object(v)
-	msg := sprintf("CIS 5.2: evidence missing — authorized_keys is not an object (got %s)", [type_name(v)])
+	msg := sprintf("CIS 5.1 (extension): evidence missing — authorized_keys is not an object (got %s)", [type_name(v)])
 }
 
 # An empty object is not evidence: require the collected sections themselves.
-violations contains "CIS 5.2: evidence missing — authorized_keys.files not collected" if {
+violations contains "CIS 5.1 (extension): evidence missing — authorized_keys.files not collected" if {
 	is_object(input.authorized_keys)
 	not is_array(object.get(section, "files", null))
 }
 
-violations contains "CIS 5.2: evidence missing — authorized_keys.ssh_dirs not collected" if {
+violations contains "CIS 5.1 (extension): evidence missing — authorized_keys.ssh_dirs not collected" if {
 	is_object(input.authorized_keys)
 	not is_array(object.get(section, "ssh_dirs", null))
 }
@@ -255,7 +262,7 @@ violations contains "CIS 5.2: evidence missing — authorized_keys.ssh_dirs not 
 violations contains msg if {
 	v := input.authorized_keys.approved_fingerprints
 	not is_array(v)
-	msg := sprintf("STIG RHEL-09-255060: evidence missing — authorized_keys.approved_fingerprints is not a list (got %s)", [type_name(v)])
+	msg := sprintf("CIS 5.1 (extension): evidence missing — authorized_keys.approved_fingerprints is not a list (got %s)", [type_name(v)])
 }
 
 # a key's age is a number of minutes when it is sent: a string never compares below the threshold
@@ -280,7 +287,7 @@ compliant if {
 
 compliance_report := {
 	"section": "authorized_keys",
-	"standards": ["CIS RHEL 9 5.2", "STIG RHEL-09-255xxx", "NIST SP 800-53 IA-3", "NIST SP 800-53 SC-13"],
+	"standards": ["CIS RHEL 9 5.1 (extension)", "NIST SP 800-53 IA-3", "NIST SP 800-53 SC-13"],
 	"violations": violations,
 	"compliant": compliant,
 	"files_checked": count(key_files),

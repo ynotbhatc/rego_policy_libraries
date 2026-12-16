@@ -28,6 +28,11 @@ import rego.v1
 
 default compliant := false
 
+# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+default good_practice_met := false
+
+good_practice_met if count(good_practice) == 0
+
 # Annex V (1) — Product model identifier
 violation contains msg if {
 	note := _unmet(_root, ["declaration_of_conformity", "product_identification", "model_id"])
@@ -127,12 +132,10 @@ violation contains msg if {
 }
 
 # Annex V (8) — Additional information. Annex V has eight points and none asks for the support period (the
-# end date is user information, Annex II(7), and Art.13(19)); stating it here is library practice.
-# ADVISORY (owner decision 2026-12-07, after the audit of that date): the regulation does not require this, so
-# the check is reported in `advisories` and does not affect `compliant`, `violations` or the control counts.
-advisory contains msg if {
+# end date is user information, Annex II(7), and Art.13(19)); stating it here is good practice.
+good_practice contains msg if {
 	note := _unmet(_root, ["declaration_of_conformity", "additional_info", "support_period_stated"])
-	text := "CRA Annex V(8) (practice, not a CRA clause): Declaration of Conformity does not state the declared support period under 'Additional information'"
+	text := "Good practice (not a requirement of the regulation): Declaration of Conformity does not state the declared support period under 'Additional information'"
 	msg := concat("", [text, note])
 }
 
@@ -183,18 +186,26 @@ violation contains msg if {
 
 compliant if count(violation) == 0
 
-# controls_evaluated counts the checks that decide `compliant`. The advisory check (support period stated in the
-# declaration) is counted in advisories_evaluated and reported in `advisories`; it was among the 20 controls
-# before 2026-12-07.
+# Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
+# is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
+# `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
+# `advisory`, `advisories`, `advisory_count` and `advisories_evaluated` are the names used from 2026-12-07 for this
+# check; they are kept as aliases of the good-practice output so existing consumers keep working.
+advisory := good_practice
+
 compliance_report := {
 	"family": "Annex V",
 	"name": "Content of EU Declaration of Conformity",
 	"controls_evaluated": 19,
 	"violations": violation,
 	"violation_count": count(violation),
+	"good_practice_evaluated": 1,
+	"good_practice": good_practice,
+	"good_practice_count": count(good_practice),
+	"good_practice_met": good_practice_met,
 	"advisories_evaluated": 1,
-	"advisories": advisory,
-	"advisory_count": count(advisory),
+	"advisories": good_practice,
+	"advisory_count": count(good_practice),
 	"compliant": compliant,
 }
 

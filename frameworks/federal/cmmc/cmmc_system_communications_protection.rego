@@ -6,14 +6,14 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 78
-#     cited: 16
+#     checks: 81
+#     cited: 17
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cmmc.system_communications_protection
 
 import rego.v1
@@ -25,9 +25,13 @@ import rego.v1
 # value is compared with it. Either one missing, or not a number, is a finding.
 # is_number guards every comparison: OPA orders null below numbers and strings
 # above them.
+# An organisation-defined value of zero or less is not a period, frequency or
+# count: it would make an "at least" check pass on anything and stands for
+# "never" or "no limit" on most platforms, so it is treated as not supplied.
 _odp(name) := v if {
 	v := input.org_defined[name]
 	is_number(v)
+	v > 0
 }
 
 _actual(path) := v if {
@@ -35,7 +39,19 @@ _actual(path) := v if {
 	is_number(v)
 }
 
-_at_most(path, name) if _actual(path) <= _odp(name)
+# _at_most is for intervals, timeouts and inactivity periods: an observed value
+# of zero or less means "never" or "disabled" and does not pass.
+# _elapsed_at_most is for time already elapsed (days since a review, days taken
+# to remediate), where zero is a real value and only a negative one is refused.
+_at_most(path, name) if {
+	_actual(path) > 0
+	_actual(path) <= _odp(name)
+}
+
+_elapsed_at_most(path, name) if {
+	_actual(path) >= 0
+	_actual(path) <= _odp(name)
+}
 
 _at_least(path, name) if _actual(path) >= _odp(name)
 
@@ -272,12 +288,17 @@ violation_3_13_9 contains msg if {
 	msg := concat("", [finding, _ev_input("scp.session_timeout_enabled")])
 }
 
-violation_3_13_9 contains "3.13.9: evidence missing - input.org_defined.network_session_inactivity_minutes (organisation-defined value, NIST SP 800-171A 3.13.9[a]) not supplied or not a number" if {
+violation_3_13_9 contains "3.13.9: evidence missing - input.org_defined.network_session_inactivity_minutes (organisation-defined value, NIST SP 800-171A 3.13.9[a]) not supplied or not a number above zero" if {
 	not _odp("network_session_inactivity_minutes")
 }
 
 violation_3_13_9 contains "3.13.9: evidence missing - input.scp.network_session_timeout_minutes not collected or not a number" if {
 	not _actual(["scp", "network_session_timeout_minutes"])
+}
+
+violation_3_13_9 contains msg if {
+	_actual(["scp", "network_session_timeout_minutes"]) <= 0
+	msg := sprintf("3.13.9: input.scp.network_session_timeout_minutes is %v; zero or less means never or disabled, not a period, and does not pass", [_actual(["scp", "network_session_timeout_minutes"])])
 }
 
 violation_3_13_9 contains msg if {
@@ -626,7 +647,7 @@ violation_unmet contains msg if {
 	msg := "3.13.16: evidence missing or requirement not met — all facts required by this practice must be present and passing"
 }
 
-all_violations := array.concat(base_violations, [m | some m in violation_unmet])
+all_violations := array.concat(array.concat(base_violations, [m | some m in violation_unmet]), [m | some m in violation_org_defined])
 
 practices := [
 	{"id": "3.13.1", "level": 1, "compliant": compliant_3_13_1},
@@ -665,7 +686,87 @@ level_1_passing if {
 	}
 }
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# input.org_defined, when present, must be an object: a string or an array used to be read as "no value
+# supplied" without a word about the block itself. Every organisation-defined parameter this module reads is
+# listed in the report (organization_parameters) with the value applied and where it came from. This module
+# has no library default for them (library_default is null), so no value can be looser than a default and
+# parameter_notices stays empty; a parameter with a library default gets a notice when the organisation's
+# value is looser (a larger "max" limit, a smaller "min" limit). A notice does not change which values pass.
+_op_path := "input.org_defined"
+
+_op_spec := {
+	"network_session_inactivity_minutes": {"default": null, "limit": "max"},
+}
+
+_op_block_not_object := type_name(block) if {
+	block := object.get(input, ["org_defined"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["org_defined", name], null)
+
+default _op_applied(_) := null
+
+_op_applied(name) := _odp(name)
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+violation_org_defined contains msg if {
+	t := _op_block_not_object
+	msg := sprintf("CMMC SC input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it", [t])
+}
+
 compliance_report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"domain": "System and Communications Protection",
 	"domain_id": "3.13",
 	"total_practices": 16,

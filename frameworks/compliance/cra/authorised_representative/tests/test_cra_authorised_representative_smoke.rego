@@ -15,3 +15,12 @@ test_cra_authorised_representative_report_wellformed_on_empty_input if {
 	is_object(report)
 	count(report) > 0
 }
+
+test_cra_authorised_representative_fail_closed_on_empty_input if {
+	data.cra.authorised_representative.compliance_report.compliant == false with input as {}
+	data.cra.authorised_representative.compliant == false with input as {}
+}
+
+test_cra_authorised_representative_violations_on_empty_input if {
+	count(data.cra.authorised_representative.violation) > 0 with input as {}
+}

@@ -98,6 +98,9 @@ VERSIONS = {
         "bench": "CIS PostgreSQL 17 Benchmark v1.1.0",
         "gen_name": "gen_postgresql_17.py",
         "ciphers": "tls12_ecdhe",
+        # shares benchmarks/cis/postgresql/ with 13, 14 and 15 and has its own pinned key (cis_postgresql_17)
+        # since the version-agnostic key moved on to 18
+        "pinned_main": True,
         "drop": [],
         "override": {},
     },
@@ -132,6 +135,9 @@ VERSIONS = {
         "gen_name": "gen_postgresql_18.py",
         "ciphers": "tls13",
         "own_dir": True,
+        # The latest benchmark the library carries: the version-agnostic key cis_postgresql resolves to it.
+        # Exactly one version carries this flag; move it in the change that adds a newer version.
+        "default_key": True,
         "drop": [],
         "override": {"3.1.20": LOG_CONNECTIONS_18, "4.8": SET_USER_ROLETREE, "6.2": BACKEND_18, "6.8": TLS_ONLY,
                      "6.10": CIPHERS_18},

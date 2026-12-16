@@ -643,3 +643,19 @@ test_1_6_system_without_mvc_is_evidence_missing if missing("1.6", json.remove(go
 
 # A legacy rule whose source element is empty (null) is unrestricted.
 test_legacy_null_source_is_any if fails("4.1.2", json.patch(good_input, [{"op": "replace", "path": "/filter/rule/0/source", "value": null}]))
+
+# Review of 2026-12-16: sshd accepts "Banner=value" and "Banner = value". A first "Banner=none" was not read
+# as a Banner directive, so a later banner file passed 1.1.
+test_1_1_fail_first_banner_with_equals if {
+	inp := json.patch(good_input, [{"op": "replace", "path": "/sshd_config", "value": "Banner=none\nBanner /usr/local/etc/ssh/banner\n"}])
+	fails("1.1", inp)
+	inp2 := json.patch(good_input, [{"op": "replace", "path": "/sshd_config", "value": "banner = NONE\nBanner /usr/local/etc/ssh/banner\n"}])
+	fails("1.1", inp2)
+}
+
+test_1_1_pass_banner_with_equals if {
+	inp := json.patch(good_input, [{"op": "replace", "path": "/sshd_config", "value": "BANNER=/usr/local/etc/ssh/banner\n"}])
+	not fails("1.1", inp)
+	inp2 := json.patch(good_input, [{"op": "replace", "path": "/sshd_config", "value": "Banner = /usr/local/etc/ssh/banner\nBanner none\n"}])
+	not fails("1.1", inp2)
+}

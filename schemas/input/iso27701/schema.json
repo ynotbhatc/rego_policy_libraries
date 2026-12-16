@@ -3221,6 +3221,13 @@
       }
      }
     },
+    "org_defined": {
+     "description": "Read in iso27701_main.rego.",
+     "additionalProperties": {
+      "description": "Read in iso27701_main.rego."
+     },
+     "x-variable-key": "<f.odp>"
+    },
     "role": {
      "description": "Read in iso27701_main.rego.",
      "type": "string",
@@ -3672,6 +3679,7 @@
   "iso27701.evidence.transport",
   "iso27701.evidence.transport.cleartext_services_enabled",
   "iso27701.evidence.transport.tls_min_version",
+  "iso27701.org_defined",
   "iso27701.role",
   "iso27701.scope",
   "iso27701.scope.pii_controller"

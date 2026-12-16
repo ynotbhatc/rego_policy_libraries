@@ -8,6 +8,172 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: what collectors and report consumers must change (threshold review of 2026-12-04, audit carry-overs of 2026-12-14, SLSA contract, verification of 2026-12-16)
+
+This block lists every consumer-visible change of the entries below it. Nothing else in those entries changes an input name, a result or an id.
+
+**(a) New or renamed input facts, by module.** A module that does not get its new fact reports "evidence missing" for it and is not compliant.
+
+- **SLSA governance gate and SLSA overlay** (`supply_chain.slsa_governance`, `supply_chain.slsa`): nine names are retired and no longer read. An input that still carries one gets `SLSA: evidence invalid - input.<old> was renamed input.<new>`.
+  `provenance.exists` → `provenance.present`; `build.hardened_platform` → `build.hardened`; `build.isolated_environment` → `build.isolated`; `build.build_service_used` → `build.hosted`; `build.non_falsifiable_provenance` → `provenance.unforgeable`; `artifact.signed` → `signing.artifacts_signed`; `artifact.signature_verified` → `signing.signature_verified`; `artifact.signing_identity` → `signing.identity`; the top-level array `dependencies[]` → `dependencies.packages[]`.
+  New: `provenance.signed`, `build.hosted` and `provenance.unforgeable` decide the Build level; `policy.trusted_builder_ids` and `policy.trusted_builder_prefixes` (optional lists, arrays of strings); `policy.expected_source_uri_prefix` scopes the default trusted builders and must name at least an owner below the host (`https://github.com/org`, optionally `git+https://`). `dependencies.packages` is required evidence: send an empty list when the product has no third-party package.
+- **GDPR** (`gdpr.compliance`): `gdpr.data_subject_rights.access.response_within_30_days` → `response_within_one_month`. The old name is no longer read; sending it without the new one fails with a finding that names the rename. Optional `cookies.org_defined.consent_record_retention_months`.
+- **DISA STIG RHEL 8** (`stig.rhel_8`): `pam_config.fail_interval` (RHEL-08-020012 and the new RHEL-08-020013) and `os_release.version_id` (which of the two applies; when it is not collected neither rule is set aside). `attest.rhel_08_030731_realtime_alerts` for RHEL-08-030731 when `space_left_action` is not `email`.
+- **NERC CIP**: CIP-007 `password_policy.maximum_age_days`; CIP-014 `development_date` and optional `execution_timeline_months`; the per-item lists `bes_cyber_systems`, `electronic_access_points`, `electronic_security_perimeter_ids`, `physical_access_controls`, `physical_locations` and `applicable_transmission_stations` must be sent (absent, not a list or empty is not met).
+- **DORA sovereignty** (`dora_sovereignty`): `dora.initial_notification_hours_from_awareness`; `dora.is_microenterprise` keeps an entity's own frequency for Art. 6(5) and Art. 24(6).
+- **EU CRA**: `cryptography.protocols_in_use` and `cryptography.ciphers_in_use` must be non-empty lists of recognised names (`cra.crypto_evidence`: TLS or DTLS versions, AEAD suites or algorithms in IANA or OpenSSL spelling); optional `incident_reporting.incident_notification_date` (Art. 14(4)(c)) and `manufacturer.support_period.expected_use_years` (Art. 13(8)).
+- **Corporate policies** (`corporate.*`): `backup_vendors` (send an empty list when there is none), `systems` and `users` as lists or id-keyed objects. Every row carries the fields the checks read: users `id`, `status`, `employment_status`, `mfa_enabled`, `roles` (each with `name`) and, for the environment policy, `environment_access`; systems `id`, `login_monitoring`, `privilege_monitoring`, `sensitivity_level`; backup systems `id`, `criticality_level`, `data_types`, `backup_config`, `recovery_config`; vendors `certifications`, `sla`, `contract`.
+- **CIS Oracle (legacy tree)** (`cis_oracle.*`): `parameters.REMOTE_LISTENER` (empty when unset) and `parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS` are required like the other parameters; `listener_ora.contains_extproc` (boolean) and `listeners[].services` (list).
+- **GovRAMP** (`govramp.main`): no new fact. The organization's parameter values that the NIST SP 800-53 module already reads (`...odp.frequency_days` and the like) are now held to the publisher's values.
+- **Organization-defined parameter blocks** (all optional; the previous number is the documented default):
+  NIST SP 800-171 Rev 3 `nist_800_171.org_defined.*` (`max_unsuccessful_logon_attempts`, `lockout_duration_minutes`, `device_lock_inactivity_seconds`, `audit_record_retention_days`, `password_minimum_length`, `physical_access_log_retention_days`, `critical_vulnerability_remediation_days`, `high_vulnerability_remediation_days`);
+  CMMC `org_defined.incident_response_plan_review_days`;
+  FedRAMP `authorization.renewal_lead_days`;
+  FISMA `org_defined.control_implementation_minimum_percent`, `conditional_authorization_max_poam_items`, `interim_authorization_critical_items_days`;
+  GDPR cookies `cookies.org_defined.consent_record_retention_months`;
+  ISO/IEC 27701 `iso27701.org_defined.backup_max_age_days`, `tls_min_version`;
+  IEC 62443 `iec_62443_parameters.*` (18 names, listed in each module's header);
+  FinOps `policy.budget_overrun_tolerance_percent`.
+  A block that is sent must be an object; a string, list, number, boolean or null is a finding and the module is not compliant.
+- **CIS PostgreSQL** (`cis_postgresql`): the key now evaluates the PostgreSQL 18 benchmark and reads its facts (`logging.log_connections` as `all`, `login_roles_with_superuser_path`, `ssl.ssl_tls13_ciphers`, `ssl.unapproved_cipher_sessions`). A PostgreSQL 17 estate queries `cis_postgresql_17`.
+
+**(b) Results that get stricter.** An input that passed and should not have now fails.
+
+- **A value that turns a setting off no longer meets an "at most" limit** (0, a negative number, or in some modules a value that is not a number): CMMC interval, timeout and inactivity checks and AC.L2-3.1.10; NIST SP 800-171 Rev 3 limits and timeouts; NIST SP 800-53 AC-7 and AC-11; PCI DSS Requirements 6, 7 and 11 intervals; IEC 62443 session lock timeout, intervals, delays and notification times; ISO/IEC 27701 backup age; FedRAMP RA-5 scan age; CIS Windows 10 and 11 18.5.12 and 18.9.26.6; CIS vCenter 8 password age, lockout thresholds and token lifetime; CIS RHEL 10 faillock deny and shell timeout; CIS AWS IAM `MaxPasswordAge`; corporate lockout threshold and MFA session timeout; SLSA `policy.required_slsa_level` below 1; AAP naming `max_length` below 0.
+- **TLS versions are parsed, not compared as text**: PCI DSS Requirement 4 (`"SSLv3"`, `"TLSv1.0"` and `"none"` passed `>= "1.2"`); SOC 2 confidentiality and network infrastructure (`"SSLv3.0"` read as 3.0); ISO/IEC 27701 (a TLS "version" of 2 or more).
+- **CIS Linux** (RHEL 8 and 9, Rocky 8 and 9, Amazon Linux 2023, Ubuntu 22.04, 24.04 and 26.04, Debian 12 and 13, SUSE 16): sudo `timestamp_timeout` as a fraction or a quoted value; a symbolic umask with relative clauses or unnamed classes; a `root_unlock_time` that is not a whole number (5.3.3.1.3).
+- **CIS generic Red Hat and legacy RHEL 9 SSH**: the first occurrence of an sshd keyword decides; `LoginGraceTime` 1 to 60; `ClientAliveCountMax` above 0; `MaxStartups` compared part by part against 10:30:60.
+- **CIS Oracle (legacy tree)**: 2.2.10 `SEC_MAX_FAILED_LOGIN_ATTEMPTS` 3 or less (was 10); a recommendation whose own fact was not collected has an evidence-missing finding and is a failed control (2.2.1 to 2.2.13 per parameter, 2.1.1 to 2.1.6 without a listener, 2.1.1 without `services` or `contains_extproc`, 3.5 without `all_accounts`).
+- **CIS RHEL 9 storage encryption**: with `fips_mode_required`, only the crypto policy `FIPS` or `FIPS:<subpolicy>` passes under RHEL-09-215105; `FUTURE` no longer passes.
+- **sshd configuration read as text** (generic Red Hat `cis.access_control`, legacy RHEL 9 `ssh_validation`, Debian 11, OPNsense and pfSense 1.1): keywords are matched in any case and `Keyword=value` is read, so `permitrootlogin yes` or `PermitRootLogin=yes` ahead of a compliant line no longer passes; the first `Banner` line decides.
+- **DISA STIG RHEL 8**: RHEL-08-020012 passes on `fail_interval` 900 or less and not 0 (it read `lockout_time` and passed at 900 or more); RHEL-08-030731 passes on `email` only.
+- **NERC CIP**: CIP-007 R5.6 password age 1 to 455 days; CIP-014 R5 plan developed within 120 calendar days of completing R2; ten requirement flags that were true on empty input (CIP-002 R1, CIP-005 R1.1, CIP-006 R1 and R1.2, CIP-014 R4, R5 and R6) need their list.
+- **TSA SD Pipeline-2021-02G III.G.2.d**: 33 percent is below one-third.
+- **DORA sovereignty**: a declared review or test frequency longer than a year is read as a year; the initial notification is also due within 24 hours of awareness.
+- **GDPR Art. 12(3)**: only `response_within_one_month` is read.
+- **EU CRA**: Art. 13(8) in `vulnerability_handling`, an expected use time of 0 or less no longer switches the five-year floor off; Art. 14(4)(c), without `incident_notification_date` the limit is 28 days (was 30); `crypto_evidence` reports a missing or empty protocol or cipher list, finds deprecated protocols and weak ciphers in any spelling (`TLSv1.0`, `SSL 3.0`, `rc4`, `DES-CBC3-SHA` passed) and treats a name it does not recognise as invalid evidence; a CVE with no numeric CVSS score reaches the Art. 13(6) finding of `supply_chain_evidence`; `good_practice_met` is false until a module's applicability facts are present.
+- **EU AI Act GPAI**: a `training_flops` value that is null, a boolean or not a number is invalid evidence (it counted as a classification).
+- **FISMA**: an implemented-controls percentage above 100 fails; "COMPLIANT" needs the compliance verdict as well as the score.
+- **FinOps tagging**: spend above budget is reported from 100 percent (the rule fired only above 110 percent).
+- **GovRAMP**: where the publisher states one period, an organization value weaker than it fails the control (42 parameters at Low, 60 at Moderate and at High).
+- **Corporate policies**: a user, system or vendor row without the fields a check reads is a finding and passes nothing (an empty user row passed the access-control roll-ups).
+- **Corporate policies and FISMA**: six backup sub-verdicts, environment access segregation and five access-control violation lists need their rows; a user without a usable `mfa_methods` list has no backup method; a backup retention that is not a number fails; 21 verdict rules and two FISMA verdicts default to false.
+- **SLSA**: Build L2 needs signed provenance and a hosted build, Build L3 needs unforgeable provenance (both modules); the default trusted builders are Cloud Build's `GoogleHostedWorker` id and, inside `policy.expected_source_uri_prefix`, a GitHub workflow ref or a GitLab runner URL; `https://github.com/actions/runner`, `https://gitlab.com/gitlab-org/gitlab-runner` and the `slsa-github-generator` prefix are no longer trusted by default. The overlay's `total_controls` goes from 3 to 5. An expected source value without an owner (`https://`, `https://github.com`) is refused, matches no source and trusts no builder; the source URI must be the expected value or continue it after `/` or `@` (`https://github.com/acme` matched `https://github.com/acme-evil/app`); a source URI or builder id with a `..` or `.` segment, an empty segment, `%`, `?` or `#` matches nothing; a trusted-builder list that is not an array trusts nothing; a document without `dependencies.packages` has an evidence-missing finding (its pinning and known-vulnerability checks judged nothing and it passed), and `cra.supply_chain_evidence` carries that finding to Art. 13(5) and 13(6).
+- **Organization-defined parameters**: a parameter block that is not an object is a finding (IEC 62443, NIST SP 800-171, CMMC, FISMA, GDPR cookies, ISO/IEC 27701).
+- **Future-dated evidence is not evidence**: a date later than the evaluation time no longer counts as current in NISTIR 7628 (access control, configuration management, identification and authentication, incident response), AMI device compliance, digital sovereignty (breach notification, data residency, network, software, DORA) and the corporate backup and password policies.
+- **CIS PostgreSQL** under the key `cis_postgresql`: the PostgreSQL 18 benchmark (3.1.20 and 6.2 need `log_connections` `all`; 4.8, 6.8 and 6.10 differ, see `benchmarks/cis/postgresql_18/README.md`).
+
+**(c) Finding ids, prefixes and package paths that change.**
+
+- `supply_chain.slsa` (the governance gate in `enforcement/supply_chain/slsa_governance.rego`) → `supply_chain.slsa_governance`; REST path `/v1/data/supply_chain/slsa_governance/{violations,compliant,compliance_report}`. `supply_chain.slsa` is the overlay only (`level`, `report`, `compliance_report`). Framework key of the gate: `enforcement_supply_chain`; its `compliance_report.standard` is `supply_chain.slsa_governance`.
+- SLSA gate: source items are reported as `SLSA Source track: ...`; `predicate v0.2 is not supported` is a finding of its own.
+- EU CRA `cra.main`: `total_controls` 242 → 194 (196 checks of the regulation were declared after the relabel; 194 are evaluated). 49 findings now start `Good practice (not a requirement of the regulation):`, name no article or annex, and are reported in `good_practice` (`good_practice_total`, `good_practice_count`, `good_practice_met`), outside `compliant`, `violations` and `failed_controls`. `advisories` and `advisory_count` remain as aliases. "Applicability not determined" notes are in the new `good_practice_applicability`, not in `good_practice`. `cra.online_marketplace`: `violations` is always empty, `controls_evaluated` is 0 and its 13 checks are in `good_practice`. New finding prefix `CRA Annex I Part I (2)(e): evidence invalid: cryptography.<list> holds '<name>'`.
+- GLBA: `16 CFR 314.5` → `16 CFR 314.4(j)` (FTC notification).
+- EU AI Act GPAI: `Article 55.1` → `Article 52.1` (notification to the Commission); new `Article 51.2: evidence invalid`.
+- Digital sovereignty breach notification: `NIS2 Art. 20` → `NIS2 Art. 23(4)(a)`.
+- DISA STIG RHEL 8: new rule `RHEL-08-020013`.
+- NERC CIP-007: the password change interval finding carries `requirement` `R5.6` (was `R5.5`).
+- CIS Oracle (legacy tree): a missing parameter's finding moves from `CIS 2.2: evidence missing` to the recommendation's own id (`CIS 2.2.7: evidence missing — parameter REMOTE_OS_AUTHENT not collected`).
+- Corporate policies: new finding types `control_not_met` (with `failed_checks`) and `offsite_vendor`, and `evidence_missing` findings with `row` and `field`.
+- New report fields `organization_parameters` and `parameter_notices` in every module that reads an organization-defined parameter.
+- `supply_chain.scrm_800_161`: `total_controls` is 4 when no level is sent and 5 when one is (a level that was not sent counted as a passed control).
+- CIS RHEL 9 storage encryption: `STIG RHEL-09-231010` and `RHEL-09-231030` → `STIG RHEL-09-231190`; `STIG RHEL-09-672010` → `STIG RHEL-09-671010`; `STIG RHEL-09-672020` → `STIG RHEL-09-215105`; the crypttab missing-device and swap findings lose `RHEL-09-231020` and `RHEL-09-231040` and carry `NIST SC-28`.
+- CIS RHEL 9 authorized_keys: `STIG RHEL-09-255045`, `RHEL-09-255050`, `RHEL-09-255060` and `CIS 5.2` → `CIS 5.1 (extension)`.
+- `compliance_report` is new on 23 modules that only had `report` (list below); `report` is unchanged.
+- New framework-key packages: `stig_<key>.main` for fifteen DISA STIG platforms (list below) and `cis_postgresql_17.main`. `cis_postgresql.main` reports `benchmark_package` `cis.postgresql_18` and gains `violation_count`.
+
+**(d) Values that were relaxed.**
+
+- **FedRAMP RA-5**: "monthly" scanning is checked as at most 31 days (was 30); consecutive monthly scans can be 31 days apart.
+- **SLSA overlay** (`supply_chain.slsa`): Build L2 no longer needs a signed artifact. SLSA v1.x asks for signed provenance at L2; artifact signing stays a control of the overlay's `compliance_report`.
+- Smaller ones, each from the text of the standard: EU CRA Art. 13(8) in `manufacturer_obligations` accepts a support period that matches a declared expected use time below five years; Art. 14(4)(c) allows up to the 31 days of the month in question when `incident_notification_date` is sent; EU AI Act Art. 51(2) presumes systemic risk above 10^25 FLOPs, not at exactly 10^25; the 46 CRA checks that left the verdict (above).
+- An organization-defined parameter can be set looser than the old fixed number. The defaults are the old numbers.
+
+### Changed — EU Cyber Resilience Act (`cra.*`): 194 checks of the regulation, 49 good-practice checks outside the verdict
+- Owner decision of 2026-12-16: a check with no provision behind it in Regulation (EU) 2024/2847 is kept with its logic and relabelled. 49 checks in 13 modules report in `good_practice`; `cra.online_marketplace` is good practice throughout. The three advisory checks of 2026-12-07 are among the 49.
+- Art. 13(8), third subparagraph: the five-year floor gives way to a shorter declared expected use time in `manufacturer_obligations`; an expected use time of 0 or less no longer switches the floor off in `vulnerability_handling`.
+- Art. 14(4)(c): one month is counted as a month, 28 to 31 days.
+- Optional numeric facts are read through a default, so a missing value never drops a finding rule (also FedRAMP).
+- Counts are what is evaluated: `essential_requirements` holds 20 checks (21 was declared) and the support period is one check in `vulnerability_handling` (15), as in `manufacturer_obligations`.
+- `cra.crypto_evidence` normalises protocol and cipher names and matches weak algorithms as tokens of a suite name; an unrecognised name is invalid evidence.
+- `cra.online_marketplace` has no regulation verdict: its findings are good practice only, as `cra.main` already reported it.
+- `good_practice_met` fails closed, and `good_practice_count` cannot exceed `good_practice_total`.
+- `frameworks/compliance/cra/COVERAGE.md` v0.9 and the bad-input harness (`good_practice*` is advisory output) follow.
+
+### Changed — SLSA: one fact contract, the governance gate in its own package, Build levels per SLSA v1.x, trusted builders the providers emit
+- The gate and the substrate overlay both declared `package supply_chain.slsa`. The overlay keeps it; the gate is `supply_chain.slsa_governance` (audit 2026-12-14, L4). The CRA supply-chain bridge reads the new package.
+- Both modules read the same fact names (list in the block above); no old name is read as a fallback. `benchmarks/supply_chain/README.md` holds the contract and the new `benchmarks/supply_chain/PROVENANCE_MAPPING.md` maps GitHub, Google Cloud Build and GitLab provenance fields to the facts.
+- Build levels follow the Build track of SLSA v1.x in both modules, over the same six facts: L1 `provenance.present`; L2 adds `provenance.signed` and `build.hosted`; L3 adds `provenance.unforgeable`, `build.isolated` and `build.hardened`. A test holds the two modules to the same level on all 64 subsets of those facts.
+- Trusted builders: the organization's lists when sent (a malformed list trusts nothing and is reported), otherwise the default set described above. A level below 1 in `policy.required_slsa_level` is reported and the default of 2 applies.
+- Source and builder URIs are compared against an owner namespace with a boundary, and a URI that a parser would resolve elsewhere matches nothing.
+- The dependency list is required; the bad-input harness found that dropping it from an all-pass document stayed compliant.
+- `https://github.com/actions/runner/github-hosted` and `.../self-hosted` (the builder id `@actions/attest` wrote before 1.3.0, February to June 2024) are not trusted by default; a statement that carries one gets a finding that says so and how to list it.
+
+### Changed — numbers the standard leaves to the organization are parameters, and the finding says whose value it is
+- NIST SP 800-171 Rev 3, CMMC (IR.L2-3.6.1; the IR.L2-3.6.2 finding attributes 72 hours to DFARS 252.204-7012), FedRAMP CA-6 renewal lead time, FISMA (controls floor and ATO recommendation figures; score bands labelled as the library's scale, also in SOX), GDPR cookie consent retention, ISO/IEC 27701 backup age and TLS minimum, IEC 62443 (18 limits in nine modules), NERC CIP-013 and CIP-015 intervals (labelled in the remediation text), CIP-014 R5 execution timeline, FinOps budget tolerance.
+- The check stays, the previous number is the default, and a supplied value that is not a number above zero is reported and not used.
+- Every report lists the parameters applied in `organization_parameters` (name, path, value, library default, source) and states each value looser than the default in `parameter_notices`, for example "iec_62443_parameters.password_min_length_min is 1, looser than this library's default of 8; the organization set it". The framework entrypoints of IEC 62443, CMMC, NIST SP 800-171 and FedRAMP do not aggregate the notices yet; the section reports carry them.
+
+### Added — GovRAMP applies the publisher's parameter values (audit 2026-12-14, L5)
+- `govramp.parameters` (generated by `scripts/gen_govramp_parameters.py` from the "GovRAMP-Defined Assignment / Selection Parameters" column of the Low, Moderate and High Controls Matrices, same workbooks and sha256 as the control lists): 42 parameters at Low, 60 at Moderate and at High.
+- Parameters that are not one number stay with the organization's value and the report says so. Tests hold every parameter at its bound and one step past it.
+
+### Fixed — thresholds that a disabling or unreadable value could pass (threshold review of 2026-12-04)
+- Every row of the review that was still present on the branch and had the publisher's text behind it: CIS Linux family, CIS generic Red Hat and legacy RHEL 9 SSH, CIS Windows 10 and 11, CIS vCenter 8, CIS RHEL 10, CIS Oracle legacy, CIS AWS IAM, DISA STIG RHEL 8 (against `U_RHEL_8_V2R9_STIG.zip`), CMMC, NIST SP 800-171 Rev 3, NIST SP 800-53 AC, PCI DSS, SOC 2, TSA, NERC CIP, IEC 62443, FedRAMP, FISMA, GDPR, ISO/IEC 27701, DORA sovereignty, corporate policies, FinOps, EU AI Act, AAP naming. The changed results are in the block above; each has a regression test in the module's tests directory.
+- Generators changed with their output: the three CIS Linux generators, `gen_windows_10.py`, `gen_rhel_9.py`, `gen_pci_dss_evidence_spec.py` (new term `tls_ge`; it stopped on the Requirement 4 helper).
+- Citations: GLBA 314.4(j), EU AI Act Art. 52(1), NIS2 Art. 23(4)(a). HIPAA advisories marked "library practice, not a 45 CFR requirement" no longer go on to say that HIPAA requires the library's value.
+
+### Fixed — NERC CIP: per-item checks need their list; CIP-014 R5 and CIP-007 R5.6 read against the standards
+- CIP-014-3 R5: the plan is developed within 120 calendar days of completing R2; the execution timeline is the plan's own.
+- CIP-007-6 Part 5.6: `password_policy.maximum_age_days` from 1 to 455.
+- Ten requirement flags were true on empty input because a per-item check ran over an absent list; each module now names the missing list in an evidence-missing violation.
+- The nine parity test files (43 scenarios) assert the standard, requirement and severity of a violation and that one fact removes exactly one violation, not the wording.
+
+### Fixed — CIS RHEL 9: findings carry the DISA ids of the rules they test, or none
+- Every RHEL-09 id in the module was checked against the XCCDF of DISA's RHEL 9 STIG V2R10. Labels only; no check logic changed. Old and new prefixes are in the block above.
+- The crypto-policy check carries RHEL-09-215105 and passes on `FIPS` or `FIPS:<subpolicy>` only; `FUTURE` passed under that id until now.
+
+### Added — `compliance_report` on 23 modules that only had `report` (audit 2026-12-14 carry-over)
+- NERC CIP-002 to CIP-014 (13 modules): `total_controls`, `failed_controls` and `passed_controls` over the scored entries of `report.requirements`.
+- CIS Oracle legacy sections (4): counts over the recommendation ids the findings carry.
+- Supply-chain overlays (`slsa`, `ssdf`, `ssdf_genai`, `s2c2f`, `scrm_800_161`) and `supply_chain.coverage`: a verdict over the substrate themes each names.
+- With no facts every control fails. `report` is unchanged.
+- CIS Oracle legacy: a control is passed only when its own fact was collected and passes, and the reports stay defined on input that is not an object.
+
+### Added — framework-key entrypoint for fifteen DISA STIG platforms
+- `data.stig_<key>.main.compliance_report` was undefined for `active_directory_domain`, `active_directory_forest`, `cisco_asa_firewall`, `cisco_asa_ips`, `cisco_asa_ndm`, `cisco_asa_vpn`, `cisco_nx_os_switch_l2s`, `cisco_nx_os_switch_ndm`, `cisco_nx_os_switch_rtr`, `iis_10_server`, `iis_10_site`, `mariadb_enterprise_10`, `mongodb_enterprise_7`, `rke2` and `windows_server_dns`; only `data.stig.<key>.main` existed. Each directory now holds the `stig_<key>_key_main.rego` bridge the other generated platforms have, with its two tests.
+- `gen_k8s.py` holds the template; `gen_cisco.py`, `gen_windows_services.py`, `gen_nosql_mariadb.py` and `gen_k8s.py` write it.
+- The 36 `stig_<key>_main.rego` wrappers said they serve `/v1/data/stig_<key>/main/compliance_report`; their headers now state the path they serve, `/v1/data/stig/<key>/main/compliance_report`.
+
+### Changed — CIS PostgreSQL: the key `cis_postgresql` resolves to PostgreSQL 18; `cis_postgresql_17` is new
+- The version-agnostic key resolves to the latest benchmark the library carries. It stayed on 17 when 18 was added; it now imports `data.cis.postgresql_18` (CIS PostgreSQL 18 Benchmark v1.0.0, 72 recommendations).
+- PostgreSQL 17 has its pinned key, `data.cis_postgresql_17.main.compliance_report`, like 16 and 18. 13, 14 and 15 are queried at their packages as before.
+- `gen_postgresql.py` writes the default bridge in the run of the version flagged `default_key` in `postgresql_versions.py`, so the next version moves a flag.
+
+### Fixed — corporate policies and FISMA fail closed without their rows
+- Sub-verdicts and violation lists that were true or empty on empty input need their rows and name the missing evidence; verdicts default to false so the scores and reports that embed them stay defined.
+- Rows are checked field by field, and a verdict that is false always carries a finding (`control_not_met` names the failed checks; failing backup vendors are reported).
+- A date that cannot be read is named as missing evidence; `is_number` guards on eight age and limit comparisons (also NIST SP 800-53 AC and CIP-014).
+
+### Fixed — sshd keywords in any case and with `=`; sudo `timestamp_timeout` with a leading zero
+- The generic Red Hat module, the legacy RHEL 9 SSH module, Debian 11, OPNsense and pfSense read sshd keywords without regard to case and accept `Keyword=value`. The generated CIS Linux families already did.
+- `timestamp_timeout=015` is read as 15 in the eleven CIS Linux sudo modules and their generators; the package document failed to serialise on it.
+
+### Changed — generated smoke tests assert the fail-closed behaviour each module has
+- `scripts/gen_tests.py --strengthen` evaluates a package on empty input with its import closure and writes `fail_closed` and `violations` assertions for what it finds. 119 smoke tests regenerated: 115 assert a verdict or a finding, 4 packages have no verdict.
+
+### Changed — module headers and METADATA titles state what the modules are today
+- Comments and titles only. CIS Ubuntu 20.04 and Debian 11 (the module's own numbering), CIS MySQL 8.0 and Oracle 19c, the CIS RHEL 9 legacy tree, IRS Pub 1075, CJIS, MARS-E 2.0, ISO/IEC 27701, SWIFT CSCF v2026. CIS source notes paraphrase the benchmark.
+
+### Fixed — reports stay defined without an input document
+- `gdpr.cookies_tracking.report` was undefined with no input, null or a list (an `object.get` on `input` added with the consent-retention parameter); the SLSA overlay lost two findings the same way. Both read through a document that is always an object.
+
+### Fixed — `standards.yaml`: `enforcement_supply_chain` and `cis_postgresql_17`
+- `make check-standards` failed on the governance gate's new framework key. It is registered against SLSA v1.2, and the SLSA row of the registry names both keys.
+- `scripts/coverage_labels.json`: the fifteen DISA STIG keys that gained an entrypoint and `cis_postgresql_17` are labelled experimental.
+- `scripts/bad_input_accepted.txt`: the fifteen new `stig_<key>.main` entrypoints carry the reviewed reasons of the `stig.<key>.main` cases they wrap (103 lines); `cis_postgresql_17.main` takes the four PostgreSQL 17 reasons and `cis_postgresql.main` the PostgreSQL 18 ones; 17 lines for the CRA good-practice facts and the substrate's `vulnerabilities` fact; the SLSA overlay reasons name its five controls.
+- Regal (bugs category) and the numeric-guard and undefined-negation gates are clean: the future-date guards are written as a non-negative age, with the same result.
+
 ### Added — sign-up for backlog items
 - Comment `/claim` on an open issue labelled `good first issue` or `help wanted` to have it assigned to you, `/release` to give it back (`.github/workflows/sign-up.yml`). Two items at a time; a reminder after 7 quiet days; back on the list after 14.
 

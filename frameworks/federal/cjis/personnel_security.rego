@@ -20,6 +20,9 @@ import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 12: Personnel Security.
 # Requirements are AAC's operationalization of the policy area (CJIS maps to NIST 800-53).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
+# and was not verified against one (see cjis_main.rego).
 requirements := {
 	"PS-1": {"area": 12, "title": "A state of residency and national fingerprint-based background check is completed before authorizing access to CJI"},
 	"PS-2": {"area": 12, "title": "Access to CJI is not granted until the background check adjudication is favorably resolved"},

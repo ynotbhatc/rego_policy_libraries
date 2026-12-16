@@ -247,6 +247,8 @@ itgc_compliance_score := score if {
 # The family scores are defined with their check lists below.
 
 # ITGC Risk Assessment
+# Library reporting scale (threshold review 2026-12-04): the score bands below are this library's own and
+# are not taken from the Sarbanes-Oxley Act or a PCAOB standard; the label decides nothing by itself.
 itgc_risk_level := "LOW" if {
 	is_number(itgc_compliance_score)
 	itgc_compliance_score >= 90
@@ -318,6 +320,8 @@ itgc_control_effectiveness := effectiveness if {
 }
 
 # Helper functions for control status
+# Library reporting scale (threshold review 2026-12-04): the score bands below are this library's own and
+# are not taken from the Sarbanes-Oxley Act or a PCAOB standard; the label decides nothing by itself.
 _get_control_status(score) := "EFFECTIVE" if {
 	is_number(score)
 	score >= 0.9

@@ -19,6 +19,9 @@ package cjis.identification_authentication
 import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 6: Identification and Authentication. AAC operationalization (CJIS maps to NIST 800-53 IA family).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
+# and was not verified against one (see cjis_main.rego).
 
 requirements := {
 	"IA-1": {"area": 6, "title": "Each user is uniquely identified before access to CJI is granted"},

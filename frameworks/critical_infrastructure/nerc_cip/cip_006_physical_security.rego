@@ -6,14 +6,14 @@
 #   source: nerc
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
-#     checks: 26
+#     checks: 29
 #     cited: 9
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package nerc_cip.cip_006
 
 import rego.v1
@@ -120,8 +120,9 @@ physical_security_plan_current if {
 # =============================================================================
 
 physical_security_perimeters_defined if {
+	count(_list_at("bes_cyber_systems")) > 0
 	violations := [system |
-		system := input.bes_cyber_systems[_]
+		some system in _list_at("bes_cyber_systems")
 		system.impact_categorization in ["high", "medium"]
 		not physical_security_perimeter_defined(system)
 	]
@@ -140,8 +141,9 @@ physical_security_perimeter_defined(system) if {
 # =============================================================================
 
 physical_access_controls_implemented if {
+	count(_list_at("physical_access_controls")) > 0
 	violations := [control |
-		control := input.physical_access_controls[_]
+		some control in _list_at("physical_access_controls")
 		not physical_access_control_adequate(control)
 	]
 	count(violations) == 0
@@ -173,6 +175,7 @@ visitor_control_program_established if {
 # =============================================================================
 
 physical_access_monitoring_enabled if {
+	count(_list_at("physical_locations")) > 0
 	every location in input.physical_locations {
 		location.monitoring.enabled == true
 		location.monitoring.recording_enabled == true
@@ -473,6 +476,51 @@ compliant if {
 	physical_access_authorization_reviewed
 }
 
+# A list fact as a list, or [] when it is absent or not a list (null, a string, no input document).
+_list_at(key) := v if {
+	v := object.get(input, key, [])
+	is_array(v)
+} else := []
+
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_list_at("bes_cyber_systems")) == 0
+	v := {
+		"standard": "CIP-006",
+		"requirement": "R1",
+		"severity": "high",
+		"description": "evidence missing — input.bes_cyber_systems not collected, not a list or empty; no BES Cyber System could be matched to a Physical Security Perimeter",
+		"remediation": "Collect the BES Cyber System inventory with impact categorization",
+	}
+}
+
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_list_at("physical_access_controls")) == 0
+	v := {
+		"standard": "CIP-006",
+		"requirement": "R1.2",
+		"severity": "high",
+		"description": "evidence missing — input.physical_access_controls not collected, not a list or empty; no physical access control could be judged",
+		"remediation": "Collect the physical access control of every Physical Security Perimeter access point",
+	}
+}
+
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_list_at("physical_locations")) == 0
+	v := {
+		"standard": "CIP-006",
+		"requirement": "R1.4",
+		"severity": "high",
+		"description": "evidence missing — input.physical_locations not collected, not a list or empty; no monitored location could be judged",
+		"remediation": "Collect every monitored physical location with its monitoring and retention settings",
+	}
+}
+
 report := {
 	"standard": "CIP-006-6",
 	"title": "Physical Security of BES Cyber Systems",
@@ -494,3 +542,43 @@ report := {
 	"violations": violations,
 	"violation_count": count(violations),
 }
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus the control counts the
+# product reads. One control is one entry of report.requirements, the requirement checks this module makes; a
+# control fails when its check is not true. An entry whose key says "advisory" is reported and not scored (it
+# does not feed `compliant`), so it is not a control. violation_count stays the finding count: a per-item rule yields one
+# finding per person, system or link, so findings are not controls. With no facts supplied every control fails
+# (a per-item check over an empty list is true on its own), and a report that is not compliant never states zero
+# failed controls.
+default _facts_supplied := false
+
+_facts_supplied if {
+	is_object(input)
+	count(object.keys(input)) > 0
+}
+
+_scored_requirements := {k: ok | some k, ok in report.requirements; not contains(k, "advisory")}
+
+total_controls := count(_scored_requirements)
+
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+
+default failed_controls := 0
+
+failed_controls := total_controls if not _facts_supplied
+
+failed_controls := _requirements_not_met if {
+	_facts_supplied
+	compliant
+}
+
+failed_controls := max([_requirements_not_met, 1]) if {
+	_facts_supplied
+	not compliant
+}
+
+compliance_report := object.union(report, {
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+})

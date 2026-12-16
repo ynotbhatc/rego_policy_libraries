@@ -20,6 +20,14 @@
     }
    }
   },
+  "attest": {
+   "description": "Read in audit_logging.rego.",
+   "properties": {
+    "rhel_08_030731_realtime_alerts": {
+     "description": "Read in audit_logging.rego."
+    }
+   }
+  },
   "audit_rules": {
    "description": "Read in audit_logging.rego."
   },
@@ -161,6 +169,14 @@
     }
    }
   },
+  "os_release": {
+   "description": "Read in account_auth.rego.",
+   "properties": {
+    "version_id": {
+     "description": "Read in account_auth.rego."
+    }
+   }
+  },
   "packages": {
    "description": "Read in configuration_management.rego, services.rego.",
    "properties": {
@@ -176,10 +192,10 @@
   "pam_config": {
    "description": "Read in account_auth.rego.",
    "properties": {
-    "lockout_attempts": {
+    "fail_interval": {
      "description": "Read in account_auth.rego."
     },
-    "lockout_time": {
+    "lockout_attempts": {
      "description": "Read in account_auth.rego."
     },
     "mfa_enabled": {
@@ -295,6 +311,8 @@
  "x-known-paths": [
   "aide_config",
   "aide_config.cron_job",
+  "attest",
+  "attest.rhel_08_030731_realtime_alerts",
   "audit_rules",
   "auditd_config",
   "auditd_config.space_left_action",
@@ -334,11 +352,13 @@
   "login_banner.issue",
   "openssl_cnf",
   "openssl_cnf.lines",
+  "os_release",
+  "os_release.version_id",
   "packages",
   "packages.aide",
   "pam_config",
+  "pam_config.fail_interval",
   "pam_config.lockout_attempts",
-  "pam_config.lockout_time",
   "pam_config.mfa_enabled",
   "pam_config.password_hash",
   "pam_config.sssd_mfa",

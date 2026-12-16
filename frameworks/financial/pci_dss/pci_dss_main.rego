@@ -287,6 +287,10 @@ _typed(test, v) if {
 
 _typed("str_ge", v) if is_string(v)
 
+_typed("tls_ge", v) if is_string(v)
+
+_typed("tls_ge", v) if is_number(v)
+
 _typed("inventory", v) if is_array(v)
 
 _typed("date_within_12m", v) if _is_date(v)
@@ -330,6 +334,31 @@ _term_bad(t) if {
 	v := _value(t[0])
 	is_string(v)
 	v < t[2]
+}
+
+# Requirement 4 terms (data_protection/requirement_4.rego, _tls_at_least_1_2): a TLS version that is a string or
+# a number and does not read as TLS 1.2 or later ("SSLv3", "TLSv1.0", "none", 1.1) is present and non-compliant.
+# The helper below is the complement of the module's rule for those two types; the argument of the term is "1.2", the only floor in use.
+_term_bad(t) if {
+	t[1] == "tls_ge"
+	t[2] == "1.2"
+	_tls_below_1_2(_value(t[0]))
+}
+
+# Defined only for a string or a number, so a missing or mistyped version is never "bad": it is evidence missing.
+_tls_below_1_2(v) if {
+	is_number(v)
+	v < 1.2
+}
+
+_tls_below_1_2(v) if {
+	is_number(v)
+	v >= 2
+}
+
+_tls_below_1_2(v) if {
+	is_string(v)
+	regex.match(`^\s*(tls)?[ _-]?v?[ ]?1[._][2-9]\s*$`, lower(v)) == false
 }
 
 # Requirement 12.3.3 terms (governance/requirement_12.rego): an inventory that is an array but empty, or has a

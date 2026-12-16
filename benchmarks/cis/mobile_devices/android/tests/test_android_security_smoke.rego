@@ -9,3 +9,8 @@ test_android_security_loads_on_empty_input if {
 	m := data.cis.mobile.android with input as {}
 	is_object(m)
 }
+
+test_android_security_fail_closed_on_empty_input if {
+	data.cis.mobile.android.android_device_compliance.overall_compliant == false with input as {}
+	data.cis.mobile.android.android_device_compliant == false with input as {}
+}

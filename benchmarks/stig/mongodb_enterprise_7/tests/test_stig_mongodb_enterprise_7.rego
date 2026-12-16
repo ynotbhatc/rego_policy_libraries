@@ -215,6 +215,20 @@ test_main_compliant_on_green_fixture if {
 	rep.violation_count == 0
 }
 
+test_key_main_fail_closed_on_empty_input if {
+	rep := data.stig_mongodb_enterprise_7.main.compliance_report with input as {}
+	rep.compliant == false
+	rep.facts_supplied == false
+	rep.framework_key == "stig_mongodb_enterprise_7"
+}
+
+test_key_main_compliant_on_green_fixture if {
+	rep := data.stig_mongodb_enterprise_7.main.compliance_report with input as green_fixture
+	rep.compliant == true
+	rep.violation_count == 0
+	rep.facts_supplied == true
+}
+
 test_main_partial_input_is_not_compliant if {
 	rep := data.stig.mongodb_enterprise_7.main.compliance_report with input as {"mongodb": {"auth_schema_version": 5}}
 	rep.compliant == false

@@ -1,11 +1,19 @@
 # IRS Publication 1075 (Rev. 11-2021) — master orchestrator
 #
-# Aggregates the eight Pub 1075 safeguard areas — the six IRC 6103(p)(4)
+# Aggregates eight safeguard areas — the six IRC 6103(p)(4)
 # safeguard requirements (A) Recordkeeping through (F) Disposal, plus
-# Computer System Security (§9, NIST SP 800-53 Rev 5 tailoring) and Data
-# Incident Response (§10) — into one compliance report with a per-area
+# Computer System Security (NIST SP 800-53 Rev 5 tailoring) and Data
+# Incident Response — into one compliance report with a per-area
 # rollup. Pub 1075 has no maturity tiers — straight fail-closed requirement
 # pass/fail. Fail-closed: an unattested requirement is a gap.
+#
+# Area numbering: the "section" value each area reports (3 Recordkeeping to 8 Disposal, 9 Computer Security,
+# 10 Incident Response) is the library's own area label and follows an earlier layout of the publication. It is
+# not the section numbering of Rev. 11-2021, which has the six safeguard requirements in 2.A to 2.F, the
+# cybersecurity requirements in 3.0, the NIST SP 800-53 controls in 4.0 and incident reporting in 1.8 and 4.8
+# (contents of https://www.irs.gov/pub/irs-pdf/p1075.pdf, read 2026-12-16). Rev. 11-2021 says it supersedes
+# the November 2016 revision; that revision was not retrieved to confirm it is the source of these numbers.
+# The requirement ids (RK-1, CS-1, ...) are the library's own and are not Pub 1075 or NIST control ids.
 #
 # Entry point: data.irs_1075.main.compliance_report
 

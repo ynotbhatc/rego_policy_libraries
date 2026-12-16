@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS RHEL 9 Benchmark v2.0.0 - Section 5.1: SSH Server Configuration"
+# title: "CIS RHEL 9 Benchmark v2.0.0 (legacy tree, label not verified) - Section 5.1: SSH Server Configuration"
 # custom:
 #   class: security
 #   framework: cis_os
@@ -20,6 +20,12 @@ import rego.v1
 
 # CIS RHEL 9 Benchmark v2.0.0 - Section 5.1: SSH Server Configuration
 # Validates SSH daemon configuration for secure remote access
+#
+# Version label: this legacy module carries the label "CIS RHEL 9 Benchmark v2.0.0". No v2.0.0 workbook was
+# available to check it against, so the label is not verified. The module for the current benchmark is
+# benchmarks/cis/rhel_9 (v3.0.0).
+# Its 21 control numbers all exist as recommendation numbers in v3.0.0 (section 5.1, Configure SSH Server),
+# and the MaxStartups check follows v3.0.0 5.1.18. The other checks were not compared with the v3.0.0 text.
 
 # =============================================================================
 # CIS 5.1.1 - owner, group, and mode of /etc/ssh/sshd_config must be tightened
@@ -51,6 +57,34 @@ violations contains {
 } if {
 	not validate_sshd_config_permissions
 }
+
+# =============================================================================
+# Settings of input.ssh.config, read without regard to the case of the directive name
+# =============================================================================
+
+# sshd reads directive names without regard to case (sshd_config(5)), and `sshd -T` prints them in lower case.
+# A setting is therefore found under "PermitRootLogin", "permitrootlogin" or any other spelling. When the
+# object holds the same directive under two spellings with different values, the effective value is not
+# known from this evidence: no value is read, and the control is reported with both values shown.
+ssh_cfg_values(key) := {v |
+	some k, v in input.ssh.config
+	is_string(k)
+	lower(k) == lower(key)
+}
+
+ssh_cfg(key) := v if {
+	vs := ssh_cfg_values(key)
+	count(vs) == 1
+	some v in vs
+}
+
+ssh_cfg_shown(key) := ssh_cfg(key)
+
+ssh_cfg_shown(key) := sprintf("conflicting values under directive names that differ only in case: %v", [sort(ssh_cfg_values(key))]) if {
+	count(ssh_cfg_values(key)) > 1
+}
+
+ssh_cfg_shown(key) := "not set" if count(ssh_cfg_values(key)) == 0
 
 # =============================================================================
 # CIS 5.1.2 - owner, group, and mode of SSH private host key files must be tightened
@@ -137,19 +171,19 @@ violations contains {
 # =============================================================================
 
 validate_ssh_access_limited if {
-	count(input.ssh.config.AllowUsers) > 0
+	count(ssh_cfg("AllowUsers")) > 0
 }
 
 validate_ssh_access_limited if {
-	count(input.ssh.config.AllowGroups) > 0
+	count(ssh_cfg("AllowGroups")) > 0
 }
 
 validate_ssh_access_limited if {
-	count(input.ssh.config.DenyUsers) > 0
+	count(ssh_cfg("DenyUsers")) > 0
 }
 
 validate_ssh_access_limited if {
-	count(input.ssh.config.DenyGroups) > 0
+	count(ssh_cfg("DenyGroups")) > 0
 }
 
 violations contains {
@@ -169,7 +203,7 @@ violations contains {
 # =============================================================================
 
 validate_ssh_loglevel if {
-	input.ssh.config.LogLevel in ["INFO", "VERBOSE"]
+	ssh_cfg("LogLevel") in ["INFO", "VERBOSE"]
 }
 
 violations contains {
@@ -178,7 +212,7 @@ violations contains {
 	"severity": "medium",
 	"description": "SSH LogLevel should be set to INFO or VERBOSE for adequate logging",
 	"status": "fail",
-	"finding": sprintf("SSH LogLevel is set to: %v", [object.get(input, ["ssh", "config", "LogLevel"], "not set")]),
+	"finding": sprintf("SSH LogLevel is set to: %v", [ssh_cfg_shown("LogLevel")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'LogLevel INFO' or 'LogLevel VERBOSE'",
 } if {
 	not validate_ssh_loglevel
@@ -189,7 +223,7 @@ violations contains {
 # =============================================================================
 
 validate_ssh_pam_enabled if {
-	input.ssh.config.UsePAM == "yes"
+	ssh_cfg("UsePAM") == "yes"
 }
 
 violations contains {
@@ -198,7 +232,7 @@ violations contains {
 	"severity": "high",
 	"description": "SSH should use PAM for additional authentication and session management",
 	"status": "fail",
-	"finding": sprintf("SSH UsePAM is set to: %v", [object.get(input, ["ssh", "config", "UsePAM"], "not set")]),
+	"finding": sprintf("SSH UsePAM is set to: %v", [ssh_cfg_shown("UsePAM")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'UsePAM yes'",
 } if {
 	not validate_ssh_pam_enabled
@@ -209,7 +243,7 @@ violations contains {
 # =============================================================================
 
 validate_ssh_root_login_disabled if {
-	input.ssh.config.PermitRootLogin == "no"
+	ssh_cfg("PermitRootLogin") == "no"
 }
 
 violations contains {
@@ -218,7 +252,7 @@ violations contains {
 	"severity": "critical",
 	"description": "Direct root login via SSH should be disabled",
 	"status": "fail",
-	"finding": sprintf("SSH PermitRootLogin is set to: %v", [object.get(input, ["ssh", "config", "PermitRootLogin"], "not set")]),
+	"finding": sprintf("SSH PermitRootLogin is set to: %v", [ssh_cfg_shown("PermitRootLogin")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'PermitRootLogin no'",
 } if {
 	not validate_ssh_root_login_disabled
@@ -229,7 +263,7 @@ violations contains {
 # =============================================================================
 
 validate_ssh_hostbased_disabled if {
-	input.ssh.config.HostbasedAuthentication == "no"
+	ssh_cfg("HostbasedAuthentication") == "no"
 }
 
 violations contains {
@@ -238,7 +272,7 @@ violations contains {
 	"severity": "high",
 	"description": "SSH host-based authentication should be disabled",
 	"status": "fail",
-	"finding": sprintf("SSH HostbasedAuthentication is set to: %v", [object.get(input, ["ssh", "config", "HostbasedAuthentication"], "not set")]),
+	"finding": sprintf("SSH HostbasedAuthentication is set to: %v", [ssh_cfg_shown("HostbasedAuthentication")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'HostbasedAuthentication no'",
 } if {
 	not validate_ssh_hostbased_disabled
@@ -249,7 +283,7 @@ violations contains {
 # =============================================================================
 
 validate_ssh_empty_passwords_disabled if {
-	input.ssh.config.PermitEmptyPasswords == "no"
+	ssh_cfg("PermitEmptyPasswords") == "no"
 }
 
 violations contains {
@@ -258,7 +292,7 @@ violations contains {
 	"severity": "critical",
 	"description": "SSH should not permit empty passwords",
 	"status": "fail",
-	"finding": sprintf("SSH PermitEmptyPasswords is set to: %v", [object.get(input, ["ssh", "config", "PermitEmptyPasswords"], "not set")]),
+	"finding": sprintf("SSH PermitEmptyPasswords is set to: %v", [ssh_cfg_shown("PermitEmptyPasswords")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'PermitEmptyPasswords no'",
 } if {
 	not validate_ssh_empty_passwords_disabled
@@ -269,7 +303,7 @@ violations contains {
 # =============================================================================
 
 validate_ssh_user_environment_disabled if {
-	input.ssh.config.PermitUserEnvironment == "no"
+	ssh_cfg("PermitUserEnvironment") == "no"
 }
 
 violations contains {
@@ -278,7 +312,7 @@ violations contains {
 	"severity": "high",
 	"description": "SSH should not permit user environment variables",
 	"status": "fail",
-	"finding": sprintf("SSH PermitUserEnvironment is set to: %v", [object.get(input, ["ssh", "config", "PermitUserEnvironment"], "not set")]),
+	"finding": sprintf("SSH PermitUserEnvironment is set to: %v", [ssh_cfg_shown("PermitUserEnvironment")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'PermitUserEnvironment no'",
 } if {
 	not validate_ssh_user_environment_disabled
@@ -289,7 +323,7 @@ violations contains {
 # =============================================================================
 
 validate_ssh_ignore_rhosts if {
-	input.ssh.config.IgnoreRhosts == "yes"
+	ssh_cfg("IgnoreRhosts") == "yes"
 }
 
 violations contains {
@@ -298,7 +332,7 @@ violations contains {
 	"severity": "high",
 	"description": "SSH should ignore .rhosts and .shosts files",
 	"status": "fail",
-	"finding": sprintf("SSH IgnoreRhosts is set to: %v", [object.get(input, ["ssh", "config", "IgnoreRhosts"], "not set")]),
+	"finding": sprintf("SSH IgnoreRhosts is set to: %v", [ssh_cfg_shown("IgnoreRhosts")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'IgnoreRhosts yes'",
 } if {
 	not validate_ssh_ignore_rhosts
@@ -309,7 +343,7 @@ violations contains {
 # =============================================================================
 
 validate_ssh_x11_forwarding_disabled if {
-	input.ssh.config.X11Forwarding == "no"
+	ssh_cfg("X11Forwarding") == "no"
 }
 
 violations contains {
@@ -318,7 +352,7 @@ violations contains {
 	"severity": "medium",
 	"description": "SSH X11 forwarding should be disabled unless specifically required",
 	"status": "fail",
-	"finding": sprintf("SSH X11Forwarding is set to: %v", [object.get(input, ["ssh", "config", "X11Forwarding"], "not set")]),
+	"finding": sprintf("SSH X11Forwarding is set to: %v", [ssh_cfg_shown("X11Forwarding")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'X11Forwarding no'",
 } if {
 	not validate_ssh_x11_forwarding_disabled
@@ -348,7 +382,7 @@ weak_ciphers := [
 
 # An unset or unparsable Ciphers directive is missing evidence, not a pass.
 validate_ssh_strong_ciphers if {
-	algos := ssh_algorithm_list(input.ssh.config.Ciphers)
+	algos := ssh_algorithm_list(ssh_cfg("Ciphers"))
 	count([cipher |
 		some cipher in algos
 		cipher in weak_ciphers
@@ -361,7 +395,7 @@ violations contains {
 	"severity": "high",
 	"description": "SSH should only use strong encryption ciphers",
 	"status": "fail",
-	"finding": sprintf("SSH is configured with weak ciphers: %v", [object.get(input, ["ssh", "config", "Ciphers"], "not set")]),
+	"finding": sprintf("SSH is configured with weak ciphers: %v", [ssh_cfg_shown("Ciphers")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr'",
 } if {
 	not validate_ssh_strong_ciphers
@@ -388,7 +422,7 @@ weak_macs := [
 
 # An unset or unparsable MACs directive is missing evidence, not a pass.
 validate_ssh_strong_macs if {
-	algos := ssh_algorithm_list(input.ssh.config.MACs)
+	algos := ssh_algorithm_list(ssh_cfg("MACs"))
 	count([mac |
 		some mac in algos
 		mac in weak_macs
@@ -401,7 +435,7 @@ violations contains {
 	"severity": "high",
 	"description": "SSH should only use strong MAC algorithms",
 	"status": "fail",
-	"finding": sprintf("SSH is configured with weak MACs: %v", [object.get(input, ["ssh", "config", "MACs"], "not set")]),
+	"finding": sprintf("SSH is configured with weak MACs: %v", [ssh_cfg_shown("MACs")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256'",
 } if {
 	not validate_ssh_strong_macs
@@ -419,7 +453,7 @@ weak_kex := [
 
 # An unset or unparsable KexAlgorithms directive is missing evidence, not a pass.
 validate_ssh_strong_kex if {
-	algos := ssh_algorithm_list(input.ssh.config.KexAlgorithms)
+	algos := ssh_algorithm_list(ssh_cfg("KexAlgorithms"))
 	count([kex |
 		some kex in algos
 		kex in weak_kex
@@ -432,7 +466,7 @@ violations contains {
 	"severity": "high",
 	"description": "SSH should only use strong key exchange algorithms",
 	"status": "fail",
-	"finding": sprintf("SSH is configured with weak key exchange algorithms: %v", [object.get(input, ["ssh", "config", "KexAlgorithms"], "not set")]),
+	"finding": sprintf("SSH is configured with weak key exchange algorithms: %v", [ssh_cfg_shown("KexAlgorithms")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group-exchange-sha256'",
 } if {
 	not validate_ssh_strong_kex
@@ -443,9 +477,10 @@ violations contains {
 # =============================================================================
 
 validate_ssh_idle_timeout if {
-	to_number(input.ssh.config.ClientAliveInterval) > 0
-	to_number(input.ssh.config.ClientAliveInterval) <= 900
-	to_number(input.ssh.config.ClientAliveCountMax) <= 3
+	to_number(ssh_cfg("ClientAliveInterval")) > 0
+	to_number(ssh_cfg("ClientAliveInterval")) <= 900
+	to_number(ssh_cfg("ClientAliveCountMax")) > 0 # 0 never ends an unresponsive session
+	to_number(ssh_cfg("ClientAliveCountMax")) <= 3
 }
 
 violations contains {
@@ -455,8 +490,8 @@ violations contains {
 	"description": "SSH idle timeout should be configured to automatically disconnect idle sessions",
 	"status": "fail",
 	"finding": sprintf("SSH timeout settings: ClientAliveInterval=%v ClientAliveCountMax=%v", [
-		object.get(input, ["ssh", "config", "ClientAliveInterval"], "not set"),
-		object.get(input, ["ssh", "config", "ClientAliveCountMax"], "not set"),
+		ssh_cfg_shown("ClientAliveInterval"),
+		ssh_cfg_shown("ClientAliveCountMax"),
 	]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'ClientAliveInterval 300' and 'ClientAliveCountMax 3'",
 } if {
@@ -468,8 +503,8 @@ violations contains {
 # =============================================================================
 
 validate_ssh_login_grace_time if {
-	to_number(input.ssh.config.LoginGraceTime) > 0
-	to_number(input.ssh.config.LoginGraceTime) <= 60
+	to_number(ssh_cfg("LoginGraceTime")) > 0
+	to_number(ssh_cfg("LoginGraceTime")) <= 60
 }
 
 violations contains {
@@ -478,7 +513,7 @@ violations contains {
 	"severity": "medium",
 	"description": "SSH LoginGraceTime should be limited to reduce connection resource usage",
 	"status": "fail",
-	"finding": sprintf("SSH LoginGraceTime is set to: %v seconds", [object.get(input, ["ssh", "config", "LoginGraceTime"], "not set")]),
+	"finding": sprintf("SSH LoginGraceTime is set to: %v seconds", [ssh_cfg_shown("LoginGraceTime")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'LoginGraceTime 60'",
 } if {
 	not validate_ssh_login_grace_time
@@ -489,8 +524,8 @@ violations contains {
 # =============================================================================
 
 validate_ssh_banner if {
-	input.ssh.config.Banner != "none"
-	input.ssh.config.Banner != ""
+	ssh_cfg("Banner") != "none"
+	ssh_cfg("Banner") != ""
 }
 
 violations contains {
@@ -499,7 +534,7 @@ violations contains {
 	"severity": "low",
 	"description": "SSH should display a warning banner before authentication",
 	"status": "fail",
-	"finding": sprintf("SSH Banner is set to: %v", [object.get(input, ["ssh", "config", "Banner"], "not set")]),
+	"finding": sprintf("SSH Banner is set to: %v", [ssh_cfg_shown("Banner")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'Banner /etc/issue.net'",
 } if {
 	not validate_ssh_banner
@@ -510,8 +545,8 @@ violations contains {
 # =============================================================================
 
 validate_ssh_max_auth_tries if {
-	to_number(input.ssh.config.MaxAuthTries) <= 4
-	to_number(input.ssh.config.MaxAuthTries) > 0
+	to_number(ssh_cfg("MaxAuthTries")) <= 4
+	to_number(ssh_cfg("MaxAuthTries")) > 0
 }
 
 violations contains {
@@ -520,7 +555,7 @@ violations contains {
 	"severity": "medium",
 	"description": "SSH should limit authentication attempts to prevent brute force attacks",
 	"status": "fail",
-	"finding": sprintf("SSH MaxAuthTries is set to: %v", [object.get(input, ["ssh", "config", "MaxAuthTries"], "not set")]),
+	"finding": sprintf("SSH MaxAuthTries is set to: %v", [ssh_cfg_shown("MaxAuthTries")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'MaxAuthTries 4'",
 } if {
 	not validate_ssh_max_auth_tries
@@ -530,20 +565,24 @@ violations contains {
 # CIS 5.1.20 - SSH MaxStartups must be explicitly configured
 # =============================================================================
 
+# 10:30:60 or more restrictive, each part compared (CIS RHEL 9 v3.0.0 5.1.18: the audit reports a start over
+# 10, a rate over 30 or a full count over 60). Any value holding a colon passed here before 2026-12-16
+# (100:100:100 did).
 validate_ssh_max_startups if {
-	input.ssh.config.MaxStartups != ""
-
-	# Format is "start:rate:full" like "10:30:60"
-	contains(input.ssh.config.MaxStartups, ":")
+	is_string(ssh_cfg("MaxStartups"))
+	m := regex.find_all_string_submatch_n(`^\s*(\d+):(\d+):(\d+)\s*$`, ssh_cfg("MaxStartups"), 1)
+	to_number(m[0][1]) <= 10
+	to_number(m[0][2]) <= 30
+	to_number(m[0][3]) <= 60
 }
 
 violations contains {
 	"control_id": "5.1.20",
-	"title": "SSH MaxStartups must be explicitly configured",
+	"title": "SSH MaxStartups must be 10:30:60 or more restrictive",
 	"severity": "medium",
 	"description": "SSH MaxStartups should be configured to limit concurrent unauthenticated connections",
 	"status": "fail",
-	"finding": sprintf("SSH MaxStartups is set to: %v", [object.get(input, ["ssh", "config", "MaxStartups"], "not set")]),
+	"finding": sprintf("SSH MaxStartups is set to: %v", [ssh_cfg_shown("MaxStartups")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'MaxStartups 10:30:60'",
 } if {
 	not validate_ssh_max_startups
@@ -554,8 +593,8 @@ violations contains {
 # =============================================================================
 
 validate_ssh_max_sessions if {
-	to_number(input.ssh.config.MaxSessions) <= 10
-	to_number(input.ssh.config.MaxSessions) > 0
+	to_number(ssh_cfg("MaxSessions")) <= 10
+	to_number(ssh_cfg("MaxSessions")) > 0
 }
 
 violations contains {
@@ -564,7 +603,7 @@ violations contains {
 	"severity": "low",
 	"description": "SSH should limit the number of concurrent sessions per connection",
 	"status": "fail",
-	"finding": sprintf("SSH MaxSessions is set to: %v", [object.get(input, ["ssh", "config", "MaxSessions"], "not set")]),
+	"finding": sprintf("SSH MaxSessions is set to: %v", [ssh_cfg_shown("MaxSessions")]),
 	"remediation": "Edit /etc/ssh/sshd_config and set 'MaxSessions 10'",
 } if {
 	not validate_ssh_max_sessions

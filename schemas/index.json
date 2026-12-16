@@ -1,12 +1,12 @@
 {
  "generated_by": "scripts/gen_input_schemas.py",
- "entrypoints": 261,
- "with_schema": 261,
+ "entrypoints": 277,
+ "with_schema": 277,
  "by_derivation": {
   "table": 6,
   "manifest": 8,
-  "static-scan+fixture": 199,
-  "paths-only": 48
+  "static-scan+fixture": 212,
+  "paths-only": 51
  },
  "schemas": {
   "aca_155_260": {
@@ -379,9 +379,9 @@
    ]
   },
   "cis_postgresql": {
-   "derivation": "static-scan+fixture",
+   "derivation": "paths-only",
    "schema": "schemas/input/cis_postgresql/schema.json",
-   "known_paths": 209,
+   "known_paths": 167,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/postgresql/"
@@ -394,6 +394,15 @@
    "required_paths": 0,
    "source": [
     "benchmarks/cis/postgresql_16/"
+   ]
+  },
+  "cis_postgresql_17": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/cis_postgresql_17/schema.json",
+   "known_paths": 209,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/cis/postgresql/"
    ]
   },
   "cis_postgresql_18": {
@@ -660,7 +669,7 @@
   "cmmc": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cmmc/schema.json",
-   "known_paths": 299,
+   "known_paths": 300,
    "required_paths": 0,
    "source": [
     "frameworks/federal/cmmc/"
@@ -696,7 +705,7 @@
   "cra": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cra/schema.json",
-   "known_paths": 534,
+   "known_paths": 539,
    "required_paths": 0,
    "source": [
     "frameworks/compliance/cra/"
@@ -750,7 +759,7 @@
   "digital_sovereignty": {
    "derivation": "paths-only",
    "schema": "schemas/input/digital_sovereignty/schema.json",
-   "known_paths": 249,
+   "known_paths": 252,
    "required_paths": 0,
    "source": [
     "frameworks/sovereignty/digital_sovereignty/"
@@ -831,7 +840,7 @@
   "fedramp": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/fedramp/schema.json",
-   "known_paths": 50,
+   "known_paths": 51,
    "required_paths": 0,
    "source": [
     "frameworks/federal/fedramp/"
@@ -858,7 +867,7 @@
   "fisma": {
    "derivation": "paths-only",
    "schema": "schemas/input/fisma/schema.json",
-   "known_paths": 517,
+   "known_paths": 519,
    "required_paths": 0,
    "source": [
     "frameworks/federal/fisma/"
@@ -876,7 +885,7 @@
   "gdpr": {
    "derivation": "paths-only",
    "schema": "schemas/input/gdpr/schema.json",
-   "known_paths": 532,
+   "known_paths": 534,
    "required_paths": 0,
    "source": [
     "frameworks/privacy/gdpr/"
@@ -894,7 +903,7 @@
   "govramp": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/govramp/schema.json",
-   "known_paths": 2303,
+   "known_paths": 2024,
    "required_paths": 0,
    "source": [
     "frameworks/federal/govramp/"
@@ -930,7 +939,7 @@
   "iec_62443": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/iec_62443/schema.json",
-   "known_paths": 211,
+   "known_paths": 212,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/iec_62443/"
@@ -957,7 +966,7 @@
   "iso27701": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/iso27701/schema.json",
-   "known_paths": 432,
+   "known_paths": 433,
    "required_paths": 0,
    "source": [
     "frameworks/privacy/iso27701/"
@@ -1074,7 +1083,7 @@
   "nerc_cip": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nerc_cip/schema.json",
-   "known_paths": 468,
+   "known_paths": 471,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/nerc_cip/"
@@ -1200,7 +1209,7 @@
   "nist_800_171": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist_800_171/schema.json",
-   "known_paths": 553,
+   "known_paths": 554,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist/sp_800_171/"
@@ -1861,7 +1870,7 @@
   "stig.rhel_8": {
    "derivation": "paths-only",
    "schema": "schemas/input/stig.rhel_8/schema.json",
-   "known_paths": 76,
+   "known_paths": 80,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/rhel_8/"
@@ -1976,6 +1985,24 @@
     "benchmarks/stig/windows_server_dns/"
    ]
   },
+  "stig_active_directory_domain": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_active_directory_domain/schema.json",
+   "known_paths": 132,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/active_directory_domain/"
+   ]
+  },
+  "stig_active_directory_forest": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_active_directory_forest/schema.json",
+   "known_paths": 30,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/active_directory_forest/"
+   ]
+  },
   "stig_amazon_linux_2023": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_amazon_linux_2023/schema.json",
@@ -2030,6 +2057,42 @@
     "benchmarks/stig/apple_macos_26/"
    ]
   },
+  "stig_cisco_asa_firewall": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_cisco_asa_firewall/schema.json",
+   "known_paths": 34,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_asa_firewall/"
+   ]
+  },
+  "stig_cisco_asa_ips": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_cisco_asa_ips/schema.json",
+   "known_paths": 55,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_asa_ips/"
+   ]
+  },
+  "stig_cisco_asa_ndm": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_cisco_asa_ndm/schema.json",
+   "known_paths": 31,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_asa_ndm/"
+   ]
+  },
+  "stig_cisco_asa_vpn": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_cisco_asa_vpn/schema.json",
+   "known_paths": 31,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_asa_vpn/"
+   ]
+  },
   "stig_cisco_ios_xe_router": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_cisco_ios_xe_router/schema.json",
@@ -2037,6 +2100,33 @@
    "required_paths": 0,
    "source": [
     "benchmarks/stig/cisco_ios_xe_router/"
+   ]
+  },
+  "stig_cisco_nx_os_switch_l2s": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_cisco_nx_os_switch_l2s/schema.json",
+   "known_paths": 26,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_nx_os_switch_l2s/"
+   ]
+  },
+  "stig_cisco_nx_os_switch_ndm": {
+   "derivation": "paths-only",
+   "schema": "schemas/input/stig_cisco_nx_os_switch_ndm/schema.json",
+   "known_paths": 14,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_nx_os_switch_ndm/"
+   ]
+  },
+  "stig_cisco_nx_os_switch_rtr": {
+   "derivation": "paths-only",
+   "schema": "schemas/input/stig_cisco_nx_os_switch_rtr/schema.json",
+   "known_paths": 42,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/cisco_nx_os_switch_rtr/"
    ]
   },
   "stig_f5_big_ip_tmos_alg": {
@@ -2091,6 +2181,24 @@
    "required_paths": 0,
    "source": [
     "benchmarks/stig/google_chrome/"
+   ]
+  },
+  "stig_iis_10_server": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_iis_10_server/schema.json",
+   "known_paths": 129,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/iis_10_server/"
+   ]
+  },
+  "stig_iis_10_site": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_iis_10_site/schema.json",
+   "known_paths": 120,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/iis_10_site/"
    ]
   },
   "stig_jboss_eap_6_3": {
@@ -2192,6 +2300,15 @@
     "benchmarks/stig/kubernetes/"
    ]
   },
+  "stig_mariadb_enterprise_10": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_mariadb_enterprise_10/schema.json",
+   "known_paths": 164,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/mariadb_enterprise_10/"
+   ]
+  },
   "stig_microsoft_edge": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_microsoft_edge/schema.json",
@@ -2199,6 +2316,15 @@
    "required_paths": 0,
    "source": [
     "benchmarks/stig/microsoft_edge/"
+   ]
+  },
+  "stig_mongodb_enterprise_7": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_mongodb_enterprise_7/schema.json",
+   "known_paths": 126,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/mongodb_enterprise_7/"
    ]
   },
   "stig_ms_sql_2016": {
@@ -2240,7 +2366,7 @@
   "stig_rhel8": {
    "derivation": "paths-only",
    "schema": "schemas/input/stig_rhel8/schema.json",
-   "known_paths": 76,
+   "known_paths": 80,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/rhel_8/"
@@ -2254,6 +2380,15 @@
    "source": [
     "tools/stig_generators/rhel9_rules.py",
     "tools/stig_generators/gen_collector_contract.py"
+   ]
+  },
+  "stig_rke2": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_rke2/schema.json",
+   "known_paths": 97,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/rke2/"
    ]
   },
   "stig_sles_15": {
@@ -2308,6 +2443,15 @@
    "required_paths": 0,
    "source": [
     "benchmarks/stig/windows_server_2025/"
+   ]
+  },
+  "stig_windows_server_dns": {
+   "derivation": "static-scan+fixture",
+   "schema": "schemas/input/stig_windows_server_dns/schema.json",
+   "known_paths": 133,
+   "required_paths": 0,
+   "source": [
+    "benchmarks/stig/windows_server_dns/"
    ]
   },
   "swift_csp": {

@@ -57,6 +57,8 @@ _adapter_keys := {
 _policy_keys := {
 	"standard", "impact_level", "compliant", "compliance_score", "checks_evaluated", "checks_failed",
 	"baseline_size", "kev_assessed", "total_violations", "violations", "areas",
+	# review 2026-12-16, item 15: the organization parameters applied and the notices for looser values
+	"organization_parameters", "parameter_notices",
 }
 
 _added := {"control_results", "control_result_counts", "benchmark_evidence"}

@@ -66,6 +66,156 @@
     ],
     "controls": [
      {
+      "id": "iec_62443-IEC-62443-parameters",
+      "title": "iec_62443_parameters.%s is %s, not a number above 0; this library's default applies",
+      "props": [
+       {
+        "name": "label",
+        "value": "IEC 62443 parameters"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IEC 62443 parameters"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7897d424-8461-592e-9f76-903677729900",
+        "rel": "implementation"
+       },
+       {
+        "href": "#343eb725-0ebe-5f34-8713-3fe99df40943",
+        "rel": "implementation"
+       },
+       {
+        "href": "#fe1e5d1b-8786-5684-aac6-bc88740b4eff",
+        "rel": "implementation"
+       },
+       {
+        "href": "#590b5c9c-ae05-5b05-b990-318df90b17dd",
+        "rel": "implementation"
+       },
+       {
+        "href": "#a74b03ec-899f-56eb-bf1a-7f59236c4438",
+        "rel": "implementation"
+       },
+       {
+        "href": "#e79817a2-f384-52c9-8346-785b3177b630",
+        "rel": "implementation"
+       },
+       {
+        "href": "#6c196bb9-f45b-5dbe-ad78-d8810a3745c9",
+        "rel": "implementation"
+       },
+       {
+        "href": "#c7460fac-beb6-5bc9-a965-f1d1082b4c3b",
+        "rel": "implementation"
+       },
+       {
+        "href": "#ca53b723-5a54-5453-b338-836995d00251",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-IEC-62443-parameters_stmt",
+        "name": "statement",
+        "prose": "iec_62443_parameters.%s is %s, not a number above 0; this library's default applies"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.1",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.2",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters.%s is %s, not a number above 0; this library's default applies"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.3",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.4",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters.%s is %s, not a number above 0; this library's default applies"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.5",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.6",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters.%s is %s, not a number above 0; this library's default applies"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.7",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.8",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters.%s is %s, not a number above 0; this library's default applies"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.9",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.10",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters.%s is %s, not a number above 0; this library's default applies"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.11",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.12",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters.%s is %s, not a number above 0; this library's default applies"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.13",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.14",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters.%s is %s, not a number above 0; this library's default applies"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.15",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters is not an object (got %s); this library's defaults apply"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.16",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters.%s is %s, not a number above 0; this library's default applies"
+       },
+       {
+        "id": "iec_62443-IEC-62443-parameters_obj.17",
+        "name": "assessment-objective",
+        "prose": "iec_62443_parameters is not an object (got %s); this library's defaults apply"
+       }
+      ],
+      "class": "ot"
+     },
+     {
       "id": "iec_62443-IEC-62443-FR-1-IAC",
       "title": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
       "props": [
@@ -377,7 +527,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-1.4-IAC_obj.1",
         "name": "assessment-objective",
-        "prose": "IACS does not prevent identifier reuse for a defined period. Deactivated identifiers must not be reassigned for at least 90 days."
+        "prose": "IACS does not prevent identifier reuse for a defined period. Deactivated identifiers must not be reassigned for a period the organization defines."
        }
       ],
       "class": "ot"
@@ -465,7 +615,7 @@
      },
      {
       "id": "iec_62443-IEC-62443-SR-1.7-IAC",
-      "title": "ICS system '%v' has minimum password length of %v characters. Minimum 8 characters required (12+ recommended for SL 2+).",
+      "title": "ICS system '%v' has minimum password length of %v characters. This is below the minimum length.",
       "props": [
        {
         "name": "label",
@@ -491,7 +641,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-1.7-IAC_stmt",
         "name": "statement",
-        "prose": "ICS system '%v' has minimum password length of %v characters. Minimum 8 characters required (12+ recommended for SL 2+)."
+        "prose": "ICS system '%v' has minimum password length of %v characters. This is below the minimum length."
        },
        {
         "id": "iec_62443-IEC-62443-SR-1.7-IAC_obj.1",
@@ -508,7 +658,7 @@
      },
      {
       "id": "iec_62443-iec_62443.fr1-5",
-      "title": "IEC 62443 SR 1.7 RE 1 SL%v (IAC): ICS system '%v' has minimum password length of %v. Minimum 12 characters required at Security Level 2+.",
+      "title": "IEC 62443 SR 1.7 RE 1 SL%v (IAC): ICS system '%v' has minimum password length of %v. This is below the minimum length at Security Level 2+.",
       "props": [
        {
         "name": "label",
@@ -534,7 +684,7 @@
        {
         "id": "iec_62443-iec_62443.fr1-5_stmt",
         "name": "statement",
-        "prose": "IEC 62443 SR 1.7 RE 1 SL%v (IAC): ICS system '%v' has minimum password length of %v. Minimum 12 characters required at Security Level 2+."
+        "prose": "IEC 62443 SR 1.7 RE 1 SL%v (IAC): ICS system '%v' has minimum password length of %v. This is below the minimum length at Security Level 2+."
        }
       ],
       "class": "ot"
@@ -688,7 +838,7 @@
      },
      {
       "id": "iec_62443-IEC-62443-SR-1.11-IAC",
-      "title": "ICS system '%v' allows %v failed login attempts before lockout. Threshold must be 10 or fewer.",
+      "title": "ICS system '%v' allows %v failed login attempts before lockout. This is above the lockout threshold limit, or lockout is off.",
       "props": [
        {
         "name": "label",
@@ -714,7 +864,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-1.11-IAC_stmt",
         "name": "statement",
-        "prose": "ICS system '%v' allows %v failed login attempts before lockout. Threshold must be 10 or fewer."
+        "prose": "ICS system '%v' allows %v failed login attempts before lockout. This is above the lockout threshold limit, or lockout is off."
        },
        {
         "id": "iec_62443-IEC-62443-SR-1.11-IAC_obj.1",
@@ -731,7 +881,7 @@
      },
      {
       "id": "iec_62443-iec_62443.fr1-7",
-      "title": "IEC 62443 SR 1.11 RE 1 SL%v (IAC): ICS system '%v' allows %v failed login attempts. Threshold must be 5 or fewer at Security Level 2+.",
+      "title": "IEC 62443 SR 1.11 RE 1 SL%v (IAC): ICS system '%v' allows %v failed login attempts. This is above the lockout threshold limit at Security Level 2+, or lockout is off.",
       "props": [
        {
         "name": "label",
@@ -757,7 +907,7 @@
        {
         "id": "iec_62443-iec_62443.fr1-7_stmt",
         "name": "statement",
-        "prose": "IEC 62443 SR 1.11 RE 1 SL%v (IAC): ICS system '%v' allows %v failed login attempts. Threshold must be 5 or fewer at Security Level 2+."
+        "prose": "IEC 62443 SR 1.11 RE 1 SL%v (IAC): ICS system '%v' allows %v failed login attempts. This is above the lockout threshold limit at Security Level 2+, or lockout is off."
        }
       ],
       "class": "ot"
@@ -867,6 +1017,138 @@
         "id": "iec_62443-iec_62443.fr1-8_stmt",
         "name": "statement",
         "prose": "IEC 62443 SR 1.13 RE 1 SL%v (IAC): ICS system '%v' remote access does not enforce MFA. Multi-factor authentication is required for all remote IACS access at SL 2+."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-lockout_threshold_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego (package iec_62443.fr1); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "lockout_threshold_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "lockout_threshold_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7897d424-8461-592e-9f76-903677729900",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-lockout_threshold_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego (package iec_62443.fr1); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-lockout_threshold_sl2_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego (package iec_62443.fr1); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "lockout_threshold_sl2_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "lockout_threshold_sl2_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7897d424-8461-592e-9f76-903677729900",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-lockout_threshold_sl2_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego (package iec_62443.fr1); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-password_min_length_min",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego (package iec_62443.fr1); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "password_min_length_min"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "password_min_length_min"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7897d424-8461-592e-9f76-903677729900",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-password_min_length_min_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego (package iec_62443.fr1); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-password_min_length_sl2_min",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego (package iec_62443.fr1); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "password_min_length_sl2_min"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "password_min_length_sl2_min"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7897d424-8461-592e-9f76-903677729900",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-password_min_length_sl2_min_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego (package iec_62443.fr1); see the rule body."
        }
       ],
       "class": "ot"
@@ -1224,7 +1506,7 @@
      },
      {
       "id": "iec_62443-IEC-62443-SR-2.5-UC",
-      "title": "ICS system '%v' session lock timeout is %v minutes. Maximum inactivity timeout before lock must be 30 minutes or less.",
+      "title": "ICS system '%v' session lock timeout is %v minutes. This is above the inactivity limit before lock, or is not a timeout above 0.",
       "props": [
        {
         "name": "label",
@@ -1250,7 +1532,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-2.5-UC_stmt",
         "name": "statement",
-        "prose": "ICS system '%v' session lock timeout is %v minutes. Maximum inactivity timeout before lock must be 30 minutes or less."
+        "prose": "ICS system '%v' session lock timeout is %v minutes. This is above the inactivity limit before lock, or is not a timeout above 0."
        },
        {
         "id": "iec_62443-IEC-62443-SR-2.5-UC_obj.1",
@@ -1267,7 +1549,7 @@
      },
      {
       "id": "iec_62443-iec_62443.fr2-5",
-      "title": "IEC 62443 SR 2.5 RE 1 SL%v (UC): ICS system '%v' session lock timeout is %v minutes. Maximum 15 minutes is required at Security Level 2+.",
+      "title": "IEC 62443 SR 2.5 RE 1 SL%v (UC): ICS system '%v' session lock timeout is %v minutes. This is above the inactivity limit at Security Level 2+, or is not a timeout above 0.",
       "props": [
        {
         "name": "label",
@@ -1293,7 +1575,7 @@
        {
         "id": "iec_62443-iec_62443.fr2-5_stmt",
         "name": "statement",
-        "prose": "IEC 62443 SR 2.5 RE 1 SL%v (UC): ICS system '%v' session lock timeout is %v minutes. Maximum 15 minutes is required at Security Level 2+."
+        "prose": "IEC 62443 SR 2.5 RE 1 SL%v (UC): ICS system '%v' session lock timeout is %v minutes. This is above the inactivity limit at Security Level 2+, or is not a timeout above 0."
        }
       ],
       "class": "ot"
@@ -1371,7 +1653,7 @@
      },
      {
       "id": "iec_62443-iec_62443.fr2-7",
-      "title": "IEC 62443 SR 2.7 RE 1 SL%v (UC): ICS system '%v' allows up to %v concurrent sessions. Strict session limits (≤3) are recommended at Security Level 3+.",
+      "title": "IEC 62443 SR 2.7 RE 1 SL%v (UC): ICS system '%v' allows up to %v concurrent sessions. Strict session limits are recommended at Security Level 3+.",
       "props": [
        {
         "name": "label",
@@ -1397,7 +1679,7 @@
        {
         "id": "iec_62443-iec_62443.fr2-7_stmt",
         "name": "statement",
-        "prose": "IEC 62443 SR 2.7 RE 1 SL%v (UC): ICS system '%v' allows up to %v concurrent sessions. Strict session limits (≤3) are recommended at Security Level 3+."
+        "prose": "IEC 62443 SR 2.7 RE 1 SL%v (UC): ICS system '%v' allows up to %v concurrent sessions. Strict session limits are recommended at Security Level 3+."
        }
       ],
       "class": "ot"
@@ -1544,7 +1826,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-2.9-UC_obj.1",
         "name": "assessment-objective",
-        "prose": "IACS audit logs are retained for only %v days. Minimum 90-day retention is required (1 year recommended for regulatory compliance)."
+        "prose": "IACS audit logs are retained for only %v days. This is below the minimum retention."
        }
       ],
       "class": "ot"
@@ -1753,6 +2035,147 @@
         "id": "iec_62443-IEC-62443-FR-2-UC_stmt",
         "name": "statement",
         "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-audit_log_retention_days_min",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego (package iec_62443.fr2); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "audit_log_retention_days_min"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "audit_log_retention_days_min"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#343eb725-0ebe-5f34-8713-3fe99df40943",
+        "rel": "implementation"
+       },
+       {
+        "href": "#590b5c9c-ae05-5b05-b990-318df90b17dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-audit_log_retention_days_min_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego (package iec_62443.fr2); see the rule body."
+       },
+       {
+        "id": "iec_62443-audit_log_retention_days_min_obj.1",
+        "name": "assessment-objective",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego (package iec_62443.fr6); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-concurrent_session_limit_sl3_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego (package iec_62443.fr2); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "concurrent_session_limit_sl3_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "concurrent_session_limit_sl3_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#343eb725-0ebe-5f34-8713-3fe99df40943",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-concurrent_session_limit_sl3_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego (package iec_62443.fr2); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-session_lock_timeout_minutes_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego (package iec_62443.fr2); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "session_lock_timeout_minutes_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "session_lock_timeout_minutes_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#343eb725-0ebe-5f34-8713-3fe99df40943",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-session_lock_timeout_minutes_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego (package iec_62443.fr2); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-session_lock_timeout_minutes_sl2_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego (package iec_62443.fr2); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "session_lock_timeout_minutes_sl2_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "session_lock_timeout_minutes_sl2_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr2"
+       }
+      ],
+      "links": [
+       {
+        "href": "#343eb725-0ebe-5f34-8713-3fe99df40943",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-session_lock_timeout_minutes_sl2_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego (package iec_62443.fr2); see the rule body."
        }
       ],
       "class": "ot"
@@ -2103,7 +2526,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-3.4-SI_obj.3",
         "name": "assessment-objective",
-        "prose": "Critical IACS patches are delayed up to %v days. Critical security patches must be evaluated within 30 days and applied within 90 days."
+        "prose": "Critical IACS patches are delayed up to %v days. This is above the limit for applying critical security patches."
        }
       ],
       "class": "ot"
@@ -2431,6 +2854,48 @@
         "id": "iec_62443-IEC-62443-FR-3-SI_stmt",
         "name": "statement",
         "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-critical_patch_delay_days_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego (package iec_62443.fr3); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "critical_patch_delay_days_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "critical_patch_delay_days_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr3"
+       }
+      ],
+      "links": [
+       {
+        "href": "#fe1e5d1b-8786-5684-aac6-bc88740b4eff",
+        "rel": "implementation"
+       },
+       {
+        "href": "#e79817a2-f384-52c9-8346-785b3177b630",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-critical_patch_delay_days_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego (package iec_62443.fr3); see the rule body."
+       },
+       {
+        "id": "iec_62443-critical_patch_delay_days_max_obj.1",
+        "name": "assessment-objective",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_patch_management.rego (package iec_62443.part2_3); see the rule body."
        }
       ],
       "class": "ot"
@@ -3394,7 +3859,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-6.1-TRE_obj.1",
         "name": "assessment-objective",
-        "prose": "IACS audit logs are retained for only %v days. Minimum 90-day retention is required to support incident investigations (1 year recommended for regulatory environments)."
+        "prose": "IACS audit logs are retained for only %v days. This is below the minimum retention needed to support incident investigations."
        },
        {
         "id": "iec_62443-IEC-62443-SR-6.1-TRE_obj.2",
@@ -3515,7 +3980,7 @@
      },
      {
       "id": "iec_62443-iec_62443.fr6-3",
-      "title": "IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to detect IACS security incidents is %v hours. Target is less than 24 hours at Security Level 2+; real-time detection recommended.",
+      "title": "IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to detect IACS security incidents is %v hours. This is above the detection target at Security Level 2+; real-time detection recommended.",
       "props": [
        {
         "name": "label",
@@ -3541,14 +4006,14 @@
        {
         "id": "iec_62443-iec_62443.fr6-3_stmt",
         "name": "statement",
-        "prose": "IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to detect IACS security incidents is %v hours. Target is less than 24 hours at Security Level 2+; real-time detection recommended."
+        "prose": "IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to detect IACS security incidents is %v hours. This is above the detection target at Security Level 2+; real-time detection recommended."
        }
       ],
       "class": "ot"
      },
      {
       "id": "iec_62443-iec_62443.fr6-4",
-      "title": "IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to respond to IACS security incidents is %v hours. Target is less than 4 hours at Security Level 2+.",
+      "title": "IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to respond to IACS security incidents is %v hours. This is above the response target at Security Level 2+.",
       "props": [
        {
         "name": "label",
@@ -3574,7 +4039,7 @@
        {
         "id": "iec_62443-iec_62443.fr6-4_stmt",
         "name": "statement",
-        "prose": "IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to respond to IACS security incidents is %v hours. Target is less than 4 hours at Security Level 2+."
+        "prose": "IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to respond to IACS security incidents is %v hours. This is above the response target at Security Level 2+."
        }
       ],
       "class": "ot"
@@ -3707,6 +4172,72 @@
         "id": "iec_62443-IEC-62443-FR-6-TRE_stmt",
         "name": "statement",
         "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-mean_time_to_detect_hours_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego (package iec_62443.fr6); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "mean_time_to_detect_hours_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "mean_time_to_detect_hours_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr6"
+       }
+      ],
+      "links": [
+       {
+        "href": "#590b5c9c-ae05-5b05-b990-318df90b17dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-mean_time_to_detect_hours_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego (package iec_62443.fr6); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-mean_time_to_respond_hours_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego (package iec_62443.fr6); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "mean_time_to_respond_hours_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "mean_time_to_respond_hours_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr6"
+       }
+      ],
+      "links": [
+       {
+        "href": "#590b5c9c-ae05-5b05-b990-318df90b17dd",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-mean_time_to_respond_hours_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego (package iec_62443.fr6); see the rule body."
        }
       ],
       "class": "ot"
@@ -3943,7 +4474,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-7.3-RA_obj.1",
         "name": "assessment-objective",
-        "prose": "IACS backups are performed every %v days. Backups must be performed at least weekly; daily backups are recommended for critical systems."
+        "prose": "IACS backups are performed every %v days. This is above the backup interval limit; daily backups are recommended for critical systems."
        },
        {
         "id": "iec_62443-IEC-62443-SR-7.3-RA_obj.2",
@@ -4024,7 +4555,7 @@
        {
         "id": "iec_62443-IEC-62443-SR-7.4-RA_obj.1",
         "name": "assessment-objective",
-        "prose": "High-criticality ICS system '%v' has an RTO of %v hours. Critical IACS systems must achieve recovery within 24 hours; 4 hours or less is recommended."
+        "prose": "High-criticality ICS system '%v' has an RTO of %v hours. This is above the recovery time limit for critical IACS systems."
        },
        {
         "id": "iec_62443-IEC-62443-SR-7.4-RA_obj.2",
@@ -4395,6 +4926,72 @@
         "id": "iec_62443-IEC-62443-FR-7-RA_stmt",
         "name": "statement",
         "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-backup_frequency_days_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego (package iec_62443.fr7); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "backup_frequency_days_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "backup_frequency_days_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a74b03ec-899f-56eb-bf1a-7f59236c4438",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-backup_frequency_days_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego (package iec_62443.fr7); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-critical_rto_hours_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego (package iec_62443.fr7); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "critical_rto_hours_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "critical_rto_hours_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.fr7"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a74b03ec-899f-56eb-bf1a-7f59236c4438",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-critical_rto_hours_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego (package iec_62443.fr7); see the rule body."
        }
       ],
       "class": "ot"
@@ -4868,45 +5465,50 @@
        {
         "id": "iec_62443-IEC-62443-2-3_obj.6",
         "name": "assessment-objective",
-        "prose": "Critical IACS patches are delayed up to %v days. Critical security patches must be deployed within 90 days; within 30 days for actively exploited vulnerabilities."
+        "prose": "Critical IACS patches are delayed up to %v days. This is above the limit for deploying critical security patches."
        },
        {
         "id": "iec_62443-IEC-62443-2-3_obj.7",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.patch_management.max_patch_delay_days is not a number"
+        "prose": "evidence invalid - input.patch_management.max_patch_delay_days is %v; it must not be negative"
        },
        {
         "id": "iec_62443-IEC-62443-2-3_obj.8",
         "name": "assessment-objective",
-        "prose": "No documented patch deployment schedule. A maintenance window schedule for IACS patches must be established that balances security and operational continuity."
+        "prose": "evidence missing - input.patch_management.max_patch_delay_days is not a number"
        },
        {
         "id": "iec_62443-IEC-62443-2-3_obj.9",
         "name": "assessment-objective",
-        "prose": "Patch management is not integrated with change management. All IACS patches must go through the formal change management process to maintain configuration control."
+        "prose": "No documented patch deployment schedule. A maintenance window schedule for IACS patches must be established that balances security and operational continuity."
        },
        {
         "id": "iec_62443-IEC-62443-2-3_obj.10",
         "name": "assessment-objective",
-        "prose": "No emergency patch procedure defined. A documented emergency patch procedure for critical/zero-day vulnerabilities is required for timely response."
+        "prose": "Patch management is not integrated with change management. All IACS patches must go through the formal change management process to maintain configuration control."
        },
        {
         "id": "iec_62443-IEC-62443-2-3_obj.11",
         "name": "assessment-objective",
-        "prose": "No rollback capability for IACS patches. The ability to revert to a pre-patch state is required in case a patch causes operational issues."
+        "prose": "No emergency patch procedure defined. A documented emergency patch procedure for critical/zero-day vulnerabilities is required for timely response."
        },
        {
         "id": "iec_62443-IEC-62443-2-3_obj.12",
         "name": "assessment-objective",
-        "prose": "No compensating controls defined for unpatched IACS vulnerabilities. When patching is not immediately feasible, compensating controls (network isolation, additional monitoring, vendor mitigations) must be documented and implemented."
+        "prose": "No rollback capability for IACS patches. The ability to revert to a pre-patch state is required in case a patch causes operational issues."
        },
        {
         "id": "iec_62443-IEC-62443-2-3_obj.13",
         "name": "assessment-objective",
-        "prose": "ICS system '%v' is running an outdated OS version. Unsupported or unpatched operating systems represent unacceptable risk in an IACS environment."
+        "prose": "No compensating controls defined for unpatched IACS vulnerabilities. When patching is not immediately feasible, compensating controls (network isolation, additional monitoring, vendor mitigations) must be documented and implemented."
        },
        {
         "id": "iec_62443-IEC-62443-2-3_obj.14",
+        "name": "assessment-objective",
+        "prose": "ICS system '%v' is running an outdated OS version. Unsupported or unpatched operating systems represent unacceptable risk in an IACS environment."
+       },
+       {
+        "id": "iec_62443-IEC-62443-2-3_obj.15",
         "name": "assessment-objective",
         "prose": "ICS system '%v' firmware is not current. Outdated firmware may contain unmitigated vulnerabilities — apply vendor-recommended firmware updates following the patch testing process."
        }
@@ -4975,102 +5577,263 @@
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.2",
         "name": "assessment-objective",
-        "prose": "IACS security policy is reviewed every %v months. Policy must be reviewed at least annually and after any significant incident or organizational change."
+        "prose": "IACS security policy is reviewed every %v months. This is longer than the review interval limit; review also after any significant incident or organizational change."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.3",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.security_management.policy_review_cycle_months is not a number"
+        "prose": "evidence invalid - input.security_management.policy_review_cycle_months is %v; it must be above 0"
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.4",
         "name": "assessment-objective",
-        "prose": "Security roles and responsibilities are not defined. Ownership of each security control, including an IACS Security Manager role, must be assigned."
+        "prose": "evidence missing - input.security_management.policy_review_cycle_months is not a number"
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.5",
         "name": "assessment-objective",
-        "prose": "No IACS risk management process. A formal process for identifying, assessing, and treating cybersecurity risks to the IACS is required."
+        "prose": "Security roles and responsibilities are not defined. Ownership of each security control, including an IACS Security Manager role, must be assigned."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.6",
         "name": "assessment-objective",
-        "prose": "No IACS cybersecurity risk assessment has been conducted. A risk assessment is the foundation for all security decisions."
+        "prose": "No IACS risk management process. A formal process for identifying, assessing, and treating cybersecurity risks to the IACS is required."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.7",
         "name": "assessment-objective",
-        "prose": "IACS risk assessment is reviewed every %v months. Risk assessments must be reviewed at least every 24 months or after significant system changes."
+        "prose": "No IACS cybersecurity risk assessment has been conducted. A risk assessment is the foundation for all security decisions."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.8",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.risk_assessment.review_frequency_months is not a number"
+        "prose": "IACS risk assessment is reviewed every %v months. This is longer than the review interval limit; review also after significant system changes."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.9",
         "name": "assessment-objective",
-        "prose": "IACS asset inventory is incomplete. A complete asset inventory is a prerequisite for risk assessment and security program effectiveness."
+        "prose": "evidence invalid - input.risk_assessment.review_frequency_months is %v; it must be above 0"
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.10",
         "name": "assessment-objective",
-        "prose": "No threat modeling performed for IACS. Threat modeling (identifying realistic threat actors and attack vectors) must inform risk treatment decisions."
+        "prose": "evidence missing - input.risk_assessment.review_frequency_months is not a number"
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.11",
         "name": "assessment-objective",
-        "prose": "No consequence analysis performed. Impact analysis of cyber incidents on safety, operations, environment, and business continuity is required."
+        "prose": "IACS asset inventory is incomplete. A complete asset inventory is a prerequisite for risk assessment and security program effectiveness."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.12",
         "name": "assessment-objective",
-        "prose": "No security awareness training for IACS personnel. All employees with IACS access must receive role-appropriate cybersecurity training."
+        "prose": "No threat modeling performed for IACS. Threat modeling (identifying realistic threat actors and attack vectors) must inform risk treatment decisions."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.13",
         "name": "assessment-objective",
-        "prose": "IACS security training is conducted every %v months. Training must be conducted at least annually."
+        "prose": "No consequence analysis performed. Impact analysis of cyber incidents on safety, operations, environment, and business continuity is required."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.14",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.security_management.training_frequency_months is not a number"
+        "prose": "No security awareness training for IACS personnel. All employees with IACS access must receive role-appropriate cybersecurity training."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.15",
         "name": "assessment-objective",
-        "prose": "No IACS incident response capability. A documented ICS-specific incident response plan with trained personnel and clear escalation paths is required."
+        "prose": "IACS security training is conducted every %v months. This is longer than the training interval limit."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.16",
         "name": "assessment-objective",
-        "prose": "No supply chain security program for IACS. Security requirements must extend to OT vendors, integrators, and managed service providers with IACS access."
+        "prose": "evidence invalid - input.security_management.training_frequency_months is %v; it must be above 0"
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.17",
         "name": "assessment-objective",
-        "prose": "Security requirements are not imposed on third parties. All vendors and contractors with IACS access must meet defined security requirements (ref: IEC 62443-2-4)."
+        "prose": "evidence missing - input.security_management.training_frequency_months is not a number"
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.18",
         "name": "assessment-objective",
-        "prose": "No security metrics tracked. The CSMS must define and track key performance indicators (KPIs) for measuring security effectiveness."
+        "prose": "No IACS incident response capability. A documented ICS-specific incident response plan with trained personnel and clear escalation paths is required."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.19",
         "name": "assessment-objective",
-        "prose": "No CSMS audit conducted. The CSMS must be periodically audited against the defined objectives and requirements."
+        "prose": "No supply chain security program for IACS. Security requirements must extend to OT vendors, integrators, and managed service providers with IACS access."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.20",
         "name": "assessment-objective",
-        "prose": "CSMS audits are conducted every %v months. Audits must be conducted at least every 24 months."
+        "prose": "Security requirements are not imposed on third parties. All vendors and contractors with IACS access must meet defined security requirements (ref: IEC 62443-2-4)."
        },
        {
         "id": "iec_62443-IEC-62443-2-1-CSMS_obj.21",
         "name": "assessment-objective",
+        "prose": "No security metrics tracked. The CSMS must define and track key performance indicators (KPIs) for measuring security effectiveness."
+       },
+       {
+        "id": "iec_62443-IEC-62443-2-1-CSMS_obj.22",
+        "name": "assessment-objective",
+        "prose": "No CSMS audit conducted. The CSMS must be periodically audited against the defined objectives and requirements."
+       },
+       {
+        "id": "iec_62443-IEC-62443-2-1-CSMS_obj.23",
+        "name": "assessment-objective",
+        "prose": "CSMS audits are conducted every %v months. This is longer than the audit interval limit."
+       },
+       {
+        "id": "iec_62443-IEC-62443-2-1-CSMS_obj.24",
+        "name": "assessment-objective",
+        "prose": "evidence invalid - input.security_management.csms_audit_frequency_months is %v; it must be above 0"
+       },
+       {
+        "id": "iec_62443-IEC-62443-2-1-CSMS_obj.25",
+        "name": "assessment-objective",
         "prose": "evidence missing - input.security_management.csms_audit_frequency_months is not a number"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-csms_audit_frequency_months_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_security_management.rego (package iec_62443.part2_1); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "csms_audit_frequency_months_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "csms_audit_frequency_months_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.part2_1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6c196bb9-f45b-5dbe-ad78-d8810a3745c9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-csms_audit_frequency_months_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_security_management.rego (package iec_62443.part2_1); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-policy_review_cycle_months_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_security_management.rego (package iec_62443.part2_1); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "policy_review_cycle_months_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "policy_review_cycle_months_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.part2_1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6c196bb9-f45b-5dbe-ad78-d8810a3745c9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-policy_review_cycle_months_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_security_management.rego (package iec_62443.part2_1); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-risk_assessment_review_months_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_security_management.rego (package iec_62443.part2_1); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "risk_assessment_review_months_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "risk_assessment_review_months_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.part2_1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6c196bb9-f45b-5dbe-ad78-d8810a3745c9",
+        "rel": "implementation"
+       },
+       {
+        "href": "#ca53b723-5a54-5453-b338-836995d00251",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-risk_assessment_review_months_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_security_management.rego (package iec_62443.part2_1); see the rule body."
+       },
+       {
+        "id": "iec_62443-risk_assessment_review_months_max_obj.1",
+        "name": "assessment-objective",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part3_risk_assessment.rego (package iec_62443.part3_2); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-training_frequency_months_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_security_management.rego (package iec_62443.part2_1); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "training_frequency_months_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "training_frequency_months_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.part2_1"
+       }
+      ],
+      "links": [
+       {
+        "href": "#6c196bb9-f45b-5dbe-ad78-d8810a3745c9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-training_frequency_months_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_security_management.rego (package iec_62443.part2_1); see the rule body."
        }
       ],
       "class": "ot"
@@ -5436,12 +6199,50 @@
        {
         "id": "iec_62443-IEC-62443-2-4-SP.09_obj.1",
         "name": "assessment-objective",
-        "prose": "Security event notification SLA is %v hours. Service providers must notify asset owners of critical security events within 24 hours; immediately for active incidents."
+        "prose": "Security event notification SLA is %v hours. This is above the notification limit for critical security events; active incidents are notified immediately."
        },
        {
         "id": "iec_62443-IEC-62443-2-4-SP.09_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid - input.service_provider.incident_notification_sla_hours is %v; it must not be negative"
+       },
+       {
+        "id": "iec_62443-IEC-62443-2-4-SP.09_obj.3",
+        "name": "assessment-objective",
         "prose": "evidence missing - input.service_provider.incident_notification_sla_hours is not a number"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "iec_62443-incident_notification_sla_hours_max",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_service_provider.rego (package iec_62443.part2_4); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "incident_notification_sla_hours_max"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "incident_notification_sla_hours_max"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "iec_62443.part2_4"
+       }
+      ],
+      "links": [
+       {
+        "href": "#c7460fac-beb6-5bc9-a965-f1d1082b4c3b",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "iec_62443-incident_notification_sla_hours_max_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/part2_service_provider.rego (package iec_62443.part2_4); see the rule body."
        }
       ],
       "class": "ot"
@@ -5758,7 +6559,7 @@
      },
      {
       "id": "iec_62443-IEC-62443-3-2",
-      "title": "Risk assessment review cycle is %v months. IACS risk assessments must be reviewed at least every 24 months and after significant changes (new systems, topology changes, incident).",
+      "title": "Risk assessment review cycle is %v months. This is longer than the review interval limit; review also after significant changes (new systems, topology changes, incident).",
       "props": [
        {
         "name": "label",
@@ -5784,15 +6585,20 @@
        {
         "id": "iec_62443-IEC-62443-3-2_stmt",
         "name": "statement",
-        "prose": "Risk assessment review cycle is %v months. IACS risk assessments must be reviewed at least every 24 months and after significant changes (new systems, topology changes, incident)."
+        "prose": "Risk assessment review cycle is %v months. This is longer than the review interval limit; review also after significant changes (new systems, topology changes, incident)."
        },
        {
         "id": "iec_62443-IEC-62443-3-2_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing - input.risk_assessment.review_frequency_months is not a number"
+        "prose": "evidence invalid - input.risk_assessment.review_frequency_months is %v; it must be above 0"
        },
        {
         "id": "iec_62443-IEC-62443-3-2_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing - input.risk_assessment.review_frequency_months is not a number"
+       },
+       {
+        "id": "iec_62443-IEC-62443-3-2_obj.3",
         "name": "assessment-objective",
         "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
        }

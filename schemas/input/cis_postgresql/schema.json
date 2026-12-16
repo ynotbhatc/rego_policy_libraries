@@ -2,20 +2,18 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/cis_postgresql/schema.json",
  "title": "Input facts for cis_postgresql",
- "description": "Facts the module in benchmarks/cis/postgresql/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
+ "description": "Input paths referenced in the sources of benchmarks/cis/postgresql/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
  "x-framework-key": "cis_postgresql",
  "x-entrypoint": "data.cis_postgresql.main.compliance_report",
- "x-derivation": "static-scan+fixture",
+ "x-derivation": "paths-only",
  "x-source": [
   "benchmarks/cis/postgresql/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.cis.postgresql_17_bad_input_test.green",
  "type": "object",
  "properties": {
   "postgresql": {
    "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego, cis_postgresql_17.rego.",
-   "type": "object",
    "properties": {
     "account_lockout": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
@@ -24,394 +22,111 @@
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
     },
     "archive_settings": {
-     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-     "type": "object",
-     "properties": {
-      "archive_command": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "pgbackrest --stanza=main archive-push %p"
-       ]
-      },
-      "archive_library": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        ""
-       ]
-      },
-      "archive_mode": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "on"
-       ]
-      }
-     }
+     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
     },
     "attest": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "authorized_package_repositories": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "base_backups_functional": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "bound_to_ip_address": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "excessive_admin_privileges_revoked": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "excessive_dml_privileges_revoked": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "file_permissions_mask_correct": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "host_tcp_login_configured": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "interactive_login_disabled": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "latest_security_patches_applied": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "local_socket_login_configured": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "login_accounts_have_passwords": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "miscellaneous_settings_correct": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "no_passwords_on_command_line": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "only_required_packages_installed": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "password_complexity_configured": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "pgcrypto_configured": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "postmaster_parameters_configured": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "predefined_roles_used": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "replication_command_logging_configured": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "replication_only_user_used": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "row_level_security_configured": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "runtime_parameter_attack_vectors_reviewed": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "service_file_has_no_passwords": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "sighup_parameters_configured": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "streaming_replication_parameters_configured": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "subdirectories_outside_data_cluster": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "sudo_configured_correctly": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "superuser_parameters_configured": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "syslog_facility_correct": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "unused_accounts_locked": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "user_parameters_configured": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       }
      }
     },
     "authentication": {
-     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-     "type": "object",
-     "properties": {
-      "pg_hba_entries": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "array",
-       "x-type-source": "fixture",
-       "items": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "object",
-        "properties": {
-         "auth_method": {
-          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-          "type": "string",
-          "x-type-source": "fixture",
-          "examples": [
-           "peer"
-          ]
-         },
-         "connection_type": {
-          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-          "type": "string",
-          "x-type-source": "fixture",
-          "examples": [
-           "local"
-          ]
-         }
-        }
-       }
-      }
-     }
-    },
-    "available_extensions": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "array",
-     "x-type-source": "fixture",
-     "items": {
-      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-      "type": "string",
-      "x-type-source": "fixture",
-      "examples": [
-       "set_user"
-      ]
-     },
-     "examples": [
-      [
-       "set_user",
-       "pgaudit"
-      ]
-     ]
+     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
     },
     "backend_settings": {
-     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-     "type": "object",
-     "properties": {
-      "ignore_system_indexes": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "off"
-       ]
-      },
-      "jit_debugging_support": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "off"
-       ]
-      },
-      "jit_profiling_support": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "off"
-       ]
-      },
-      "log_connections": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "on"
-       ]
-      },
-      "log_disconnections": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "on"
-       ]
-      },
-      "post_auth_delay": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "0"
-       ]
-      }
-     }
+     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
     },
     "backup": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
@@ -420,23 +135,7 @@
      "description": "Read in cis_postgresql_13.rego."
     },
     "backup_methods": {
-     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-     "type": "array",
-     "x-type-source": "fixture",
-     "items": {
-      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-      "type": "string",
-      "x-type-source": "fixture",
-      "examples": [
-       "pgbackrest"
-      ]
-     },
-     "examples": [
-      [
-       "pgbackrest",
-       "pg_dump"
-      ]
-     ]
+     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
     },
     "backup_policy": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
@@ -449,23 +148,12 @@
     },
     "cluster": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-     "type": "object",
      "properties": {
       "check_db_dir_rc": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "number",
-       "x-type-source": "fixture",
-       "examples": [
-        0
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "initialized": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       }
      }
     },
@@ -492,23 +180,12 @@
     },
     "cryptography": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-     "type": "object",
      "properties": {
       "fips_140_2_enabled": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "openssl_fips_mode": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       }
      }
     },
@@ -529,7 +206,6 @@
     },
     "file_permissions": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "backup_files": {
        "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
@@ -545,44 +221,6 @@
       },
       "data_directory": {
        "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
-      },
-      "extension_directory": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "group": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "string",
-         "x-type-source": "fixture",
-         "examples": [
-          "root"
-         ]
-        },
-        "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "string",
-         "x-type-source": "fixture",
-         "examples": [
-          "0755"
-         ]
-        },
-        "owner": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "string",
-         "x-type-source": "fixture",
-         "examples": [
-          "root"
-         ]
-        },
-        "path": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "string",
-         "x-type-source": "fixture",
-         "examples": [
-          "/usr/pgsql-17/share/extension"
-         ]
-        }
-       }
       },
       "extensions": {
        "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
@@ -645,133 +283,39 @@
     },
     "logging": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-     "type": "object",
      "properties": {
-      "debug_pretty_print": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "on"
-       ]
-      },
-      "debug_print_parse": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "off"
-       ]
-      },
-      "debug_print_plan": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "off"
-       ]
-      },
-      "debug_print_rewritten": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "off"
-       ]
-      },
       "log_checkpoints": {
        "description": "Read in cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_connections": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "on"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_destination": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "csvlog,stderr"
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       },
       "log_directory": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "/var/log/postgres"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_disconnections": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "on"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_error_verbosity": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "verbose"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_file_mode": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "0600"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_filename": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "postgresql-%Y%m%d.log"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_hostname": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "off"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_line_prefix": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "%m [%p]: [%l-1] db=%d,user=%u,app=%a,client=%h "
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_lock_waits": {
        "description": "Read in cis_postgresql_14.rego, cis_postgresql_15.rego."
-      },
-      "log_min_error_statement": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "error"
-       ]
-      },
-      "log_min_messages": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "warning"
-       ]
       },
       "log_parameter_max_length": {
        "description": "Read in cis_postgresql_15.rego."
@@ -780,79 +324,34 @@
        "description": "Read in cis_postgresql_15.rego."
       },
       "log_rotation_age": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "1d"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_rotation_size": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "1GB"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_statement": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "ddl"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_timezone": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "UTC"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_truncate_on_rotation": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "on"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "logging_collector": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "on"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "syslog_facility": {
        "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "syslog_ident": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "postgres"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "syslog_sequence_numbers": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "on"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "syslog_split_messages": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "on"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       }
      }
     },
@@ -879,15 +378,9 @@
     },
     "pgaudit": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
       "log": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "ddl, write"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
       "log_catalog": {
        "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
@@ -904,46 +397,7 @@
      "description": "Read in cis_postgresql_13.rego."
     },
     "policy": {
-     "description": "Read in cis_postgresql_17.rego.",
-     "type": "object",
-     "properties": {
-      "authorized_security_definer_functions": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "array",
-       "x-type-source": "fixture",
-       "items": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "string",
-        "x-type-source": "fixture",
-        "examples": [
-         "public.audit_fn"
-        ]
-       },
-       "examples": [
-        [
-         "public.audit_fn"
-        ]
-       ]
-      },
-      "authorized_superusers": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "array",
-       "x-type-source": "fixture",
-       "items": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "string",
-        "x-type-source": "fixture",
-        "examples": [
-         "postgres"
-        ]
-       },
-       "examples": [
-        [
-         "postgres"
-        ]
-       ]
-      }
-     }
+     "description": "Read in cis_postgresql_17.rego."
     },
     "predefined_roles": {
      "description": "Read in cis_postgresql_15.rego."
@@ -979,69 +433,13 @@
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego."
     },
     "roles": {
-     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-     "type": "array",
-     "x-type-source": "fixture",
-     "items": {
-      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-      "type": "object",
-      "properties": {
-       "connection_limit": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "number",
-        "x-type-source": "fixture",
-        "examples": [
-         10
-        ]
-       },
-       "name": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "string",
-        "x-type-source": "fixture",
-        "examples": [
-         "postgres"
-        ]
-       }
-      }
-     }
+     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
     },
     "schemas": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
     },
     "security_definer_functions": {
-     "description": "Read in cis_postgresql_15.rego.",
-     "type": "array",
-     "x-type-source": "fixture",
-     "items": {
-      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-      "type": "object",
-      "properties": {
-       "name": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "string",
-        "x-type-source": "fixture",
-        "examples": [
-         "audit_fn"
-        ]
-       },
-       "prosecdef": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "boolean",
-        "x-type-source": "fixture",
-        "examples": [
-         true
-        ]
-       },
-       "schema": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "string",
-        "x-type-source": "fixture",
-        "examples": [
-         "public"
-        ]
-       }
-      }
-     }
+     "description": "Read in cis_postgresql_15.rego."
     },
     "security_monitoring": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego."
@@ -1051,83 +449,22 @@
     },
     "service": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in cis_postgresql_17.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
+       "description": "Read in cis_postgresql_17.rego."
       }
      }
     },
     "settings": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-     "type": "object",
      "properties": {
       "shared_preload_libraries": {
-       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "pgaudit,pg_stat_statements"
-       ]
+       "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       }
      }
     },
     "ssl": {
-     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego.",
-     "type": "object",
-     "properties": {
-      "enabled": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
-      "non_ssl_client_connections": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "array",
-       "x-type-source": "fixture",
-       "items": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
-       },
-       "examples": [
-        []
-       ]
-      },
-      "ssl_ciphers": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384"
-       ]
-      },
-      "ssl_min_protocol_version": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "TLSv1.3"
-       ]
-      },
-      "tls12_unapproved_cipher_sessions": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "array",
-       "x-type-source": "fixture",
-       "items": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
-       },
-       "examples": [
-        []
-       ]
-      }
-     }
+     "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
     },
     "standby_configuration": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
@@ -1147,24 +484,6 @@
     "superuser_activity": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
     },
-    "superuser_login_roles": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "array",
-     "x-type-source": "fixture",
-     "items": {
-      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-      "type": "string",
-      "x-type-source": "fixture",
-      "examples": [
-       "postgres"
-      ]
-     },
-     "examples": [
-      [
-       "postgres"
-      ]
-     ]
-    },
     "superuser_restrictions": {
      "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
     },
@@ -1173,57 +492,7 @@
     },
     "system": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
      "properties": {
-      "pgpassword_processes": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "array",
-       "x-type-source": "fixture",
-       "items": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
-       },
-       "examples": [
-        []
-       ]
-      },
-      "pgpassword_profile_files": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "array",
-       "x-type-source": "fixture",
-       "items": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
-       },
-       "examples": [
-        []
-       ]
-      },
-      "psql_history_files": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "array",
-       "x-type-source": "fixture",
-       "items": {
-        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-        "type": "object",
-        "properties": {
-         "path": {
-          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-          "type": "string",
-          "x-type-source": "fixture",
-          "examples": [
-           "/home/doug/.psql_history"
-          ]
-         },
-         "symlink_target": {
-          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-          "type": "string",
-          "x-type-source": "fixture",
-          "examples": [
-           "/dev/null"
-          ]
-         }
-        }
-       }
-      },
       "sudo_config": {
        "description": "Read in cis_postgresql_13.rego, cis_postgresql_14.rego, cis_postgresql_15.rego."
       },
@@ -1271,9 +540,6 @@
   "postgresql.account_lockout",
   "postgresql.archive_config",
   "postgresql.archive_settings",
-  "postgresql.archive_settings.archive_command",
-  "postgresql.archive_settings.archive_library",
-  "postgresql.archive_settings.archive_mode",
   "postgresql.attest",
   "postgresql.attest.authorized_package_repositories",
   "postgresql.attest.base_backups_functional",
@@ -1307,17 +573,7 @@
   "postgresql.attest.unused_accounts_locked",
   "postgresql.attest.user_parameters_configured",
   "postgresql.authentication",
-  "postgresql.authentication.pg_hba_entries",
-  "postgresql.authentication.pg_hba_entries[].auth_method",
-  "postgresql.authentication.pg_hba_entries[].connection_type",
-  "postgresql.available_extensions",
   "postgresql.backend_settings",
-  "postgresql.backend_settings.ignore_system_indexes",
-  "postgresql.backend_settings.jit_debugging_support",
-  "postgresql.backend_settings.jit_profiling_support",
-  "postgresql.backend_settings.log_connections",
-  "postgresql.backend_settings.log_disconnections",
-  "postgresql.backend_settings.post_auth_delay",
   "postgresql.backup",
   "postgresql.backup_encryption",
   "postgresql.backup_methods",
@@ -1348,11 +604,6 @@
   "postgresql.file_permissions.config_files",
   "postgresql.file_permissions.data_cluster",
   "postgresql.file_permissions.data_directory",
-  "postgresql.file_permissions.extension_directory",
-  "postgresql.file_permissions.extension_directory.group",
-  "postgresql.file_permissions.extension_directory.mode",
-  "postgresql.file_permissions.extension_directory.owner",
-  "postgresql.file_permissions.extension_directory.path",
   "postgresql.file_permissions.extensions",
   "postgresql.file_permissions.external_config",
   "postgresql.file_permissions.log_files",
@@ -1373,10 +624,6 @@
   "postgresql.library_settings",
   "postgresql.locale",
   "postgresql.logging",
-  "postgresql.logging.debug_pretty_print",
-  "postgresql.logging.debug_print_parse",
-  "postgresql.logging.debug_print_plan",
-  "postgresql.logging.debug_print_rewritten",
   "postgresql.logging.log_checkpoints",
   "postgresql.logging.log_connections",
   "postgresql.logging.log_destination",
@@ -1388,8 +635,6 @@
   "postgresql.logging.log_hostname",
   "postgresql.logging.log_line_prefix",
   "postgresql.logging.log_lock_waits",
-  "postgresql.logging.log_min_error_statement",
-  "postgresql.logging.log_min_messages",
   "postgresql.logging.log_parameter_max_length",
   "postgresql.logging.log_recovery_conflict_waits",
   "postgresql.logging.log_rotation_age",
@@ -1416,8 +661,6 @@
   "postgresql.pgaudit.log_parameter",
   "postgresql.point_in_time_recovery",
   "postgresql.policy",
-  "postgresql.policy.authorized_security_definer_functions",
-  "postgresql.policy.authorized_superusers",
   "postgresql.predefined_roles",
   "postgresql.preload_libraries",
   "postgresql.process",
@@ -1430,13 +673,8 @@
   "postgresql.replication_users",
   "postgresql.resource_limits",
   "postgresql.roles",
-  "postgresql.roles[].connection_limit",
-  "postgresql.roles[].name",
   "postgresql.schemas",
   "postgresql.security_definer_functions",
-  "postgresql.security_definer_functions[].name",
-  "postgresql.security_definer_functions[].prosecdef",
-  "postgresql.security_definer_functions[].schema",
   "postgresql.security_monitoring",
   "postgresql.sequences",
   "postgresql.service",
@@ -1444,26 +682,15 @@
   "postgresql.settings",
   "postgresql.settings.shared_preload_libraries",
   "postgresql.ssl",
-  "postgresql.ssl.enabled",
-  "postgresql.ssl.non_ssl_client_connections",
-  "postgresql.ssl.ssl_ciphers",
-  "postgresql.ssl.ssl_min_protocol_version",
-  "postgresql.ssl.tls12_unapproved_cipher_sessions",
   "postgresql.standby_configuration",
   "postgresql.standby_settings",
   "postgresql.statistics_settings",
   "postgresql.streaming_replication",
   "postgresql.subscriptions",
   "postgresql.superuser_activity",
-  "postgresql.superuser_login_roles",
   "postgresql.superuser_restrictions",
   "postgresql.synchronous_replication",
   "postgresql.system",
-  "postgresql.system.pgpassword_processes",
-  "postgresql.system.pgpassword_profile_files",
-  "postgresql.system.psql_history_files",
-  "postgresql.system.psql_history_files[].path",
-  "postgresql.system.psql_history_files[].symlink_target",
   "postgresql.system.sudo_config",
   "postgresql.system.umask",
   "postgresql.tables",

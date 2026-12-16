@@ -21,7 +21,7 @@ import rego.v1
 # Digital Sovereignty — Breach Notification Sovereignty
 # Ensures breach notifications are handled in-jurisdiction and within
 # regulatory timelines. Foreign-routed notifications violate GDPR Art. 33,
-# NIS2 Art. 20, and ENISA digital sovereignty principles.
+# NIS2 Art. 23, and ENISA digital sovereignty principles.
 #
 # Input schema:
 #   input.breach_notification
@@ -50,7 +50,10 @@ notification_timeline_compliant if {
 	input.breach_notification.notification_timeline_hours <= 72
 }
 
-# NIS2 Art. 20: 24-hour early warning to competent authority
+# NIS2 Art. 23(4)(a): "without undue delay and in any event within 24 hours of becoming aware of the significant
+# incident, an early warning" (Directive (EU) 2022/2555, http://data.europa.eu/eli/dir/2022/2555/oj). The
+# finding cited Art. 20 until 2026-12-16; Article 20 is governance (management bodies), and the library's own
+# nis2 module cites Art. 23(4)(a).
 early_warning_timeline_compliant if {
 	is_number(input.breach_notification.early_warning_timeline_hours)
 	input.breach_notification.early_warning_timeline_hours <= 24
@@ -64,8 +67,12 @@ early_warning_timeline_compliant if {
 notification_procedure_documented if {
 	input.breach_notification.policy_documented == true
 	tested_ns := time.parse_rfc3339_ns(input.breach_notification.procedure_tested_date)
+
+	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
+	now_ns := time.now_ns()
+	tested_ns <= now_ns
 	max_age_ns := ((input.breach_notification.procedure_test_frequency_days * 24) * 3600) * 1000000000
-	tested_ns >= time.now_ns() - max_age_ns
+	tested_ns >= now_ns - max_age_ns
 }
 
 # Supervisory authority contact must be in-jurisdiction (not a foreign DPA)
@@ -146,7 +153,7 @@ violations contains v if {
 		"description": concat("", [
 			"NIS2 early warning timeline exceeds 24 hours: ",
 			sprintf("%v", [object.get(object.get(input, "breach_notification", {}), "early_warning_timeline_hours", "not recorded")]),
-			"h (NIS2 Art. 20 requires ≤24h early warning)",
+			"h (NIS2 Art. 23(4)(a) requires ≤24h early warning)",
 		]),
 		"remediation": "Implement 24-hour early warning process to competent authority for significant incidents",
 	}

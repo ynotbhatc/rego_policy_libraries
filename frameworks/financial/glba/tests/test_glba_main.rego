@@ -172,5 +172,16 @@ test_missing_ftc_notification_process_violates if {
 	report := main.compliance_report with input as inp
 	report.compliant == false
 	some v in report.violations
-	contains(v, "314.5")
+	startswith(v, "16 CFR 314.4(j):")
+}
+
+# 16 CFR 314.5 is the effective-date section; the duty is 314.4(j) (threshold review 2026-12-04).
+test_ftc_notification_is_not_keyed_to_the_effective_date_section if {
+	inp := json.remove(compliant_input, ["breach_notification"])
+	report := main.compliance_report with input as inp
+	every v in report.violations {
+		not contains(v, "314.5")
+	}
+	ok := main.compliance_report with input as compliant_input
+	ok.compliant == true
 }

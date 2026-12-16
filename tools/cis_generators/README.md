@@ -202,7 +202,10 @@ are next run.
   recommendations, CIS PostgreSQL 16 Benchmark v1.1.0) and 18 (72, v1.0.0) are written into their own
   directories `benchmarks/cis/postgresql_16` and `postgresql_18` (module, `cis_postgresql_<v>_main.rego`
   bridge under the key `cis_postgresql_<v>`, generated tests, README); 17 keeps its place in
-  `benchmarks/cis/postgresql`. Same `input.postgresql` fact contract; the new facts are listed in each
+  `benchmarks/cis/postgresql` and has its pinned bridge there (`cis_postgresql_17`). The version-agnostic key
+  `cis_postgresql` resolves to the latest version carried: the run of the version flagged `default_key` in
+  `postgresql_versions.py` (18 today) also writes `benchmarks/cis/postgresql/cis_postgresql_main.rego` and its
+  test, so adding a newer version means moving that flag. Same `input.postgresql` fact contract; the new facts are listed in each
   module's README and header. Ids and Automated/Manual status are checked against the workbook, and the run
   aborts on any difference. Run `opa fmt -w` afterwards.
 

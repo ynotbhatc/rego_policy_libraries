@@ -295,6 +295,468 @@
       "class": "security"
      },
      {
+      "id": "cis_databases-AUDIT_SYS_OPERATIONS",
+      "title": "2.2.1",
+      "props": [
+       {
+        "name": "label",
+        "value": "AUDIT_SYS_OPERATIONS"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AUDIT_SYS_OPERATIONS"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-AUDIT_SYS_OPERATIONS_stmt",
+        "name": "statement",
+        "prose": "2.2.1"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-AUDIT_TRAIL",
+      "title": "2.2.2",
+      "props": [
+       {
+        "name": "label",
+        "value": "AUDIT_TRAIL"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "AUDIT_TRAIL"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-AUDIT_TRAIL_stmt",
+        "name": "statement",
+        "prose": "2.2.2"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-GLOBAL_NAMES",
+      "title": "2.2.3",
+      "props": [
+       {
+        "name": "label",
+        "value": "GLOBAL_NAMES"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "GLOBAL_NAMES"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-GLOBAL_NAMES_stmt",
+        "name": "statement",
+        "prose": "2.2.3"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-O7_DICTIONARY_ACCESSIBILITY",
+      "title": "2.2.13",
+      "props": [
+       {
+        "name": "label",
+        "value": "O7_DICTIONARY_ACCESSIBILITY"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "O7_DICTIONARY_ACCESSIBILITY"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-O7_DICTIONARY_ACCESSIBILITY_stmt",
+        "name": "statement",
+        "prose": "2.2.13"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-OS_ROLES",
+      "title": "2.2.4",
+      "props": [
+       {
+        "name": "label",
+        "value": "OS_ROLES"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "OS_ROLES"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-OS_ROLES_stmt",
+        "name": "statement",
+        "prose": "2.2.4"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-REMOTE_LISTENER",
+      "title": "2.2.5",
+      "props": [
+       {
+        "name": "label",
+        "value": "REMOTE_LISTENER"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "REMOTE_LISTENER"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-REMOTE_LISTENER_stmt",
+        "name": "statement",
+        "prose": "2.2.5"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-REMOTE_LOGIN_PASSWORDFILE",
+      "title": "2.2.6",
+      "props": [
+       {
+        "name": "label",
+        "value": "REMOTE_LOGIN_PASSWORDFILE"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "REMOTE_LOGIN_PASSWORDFILE"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-REMOTE_LOGIN_PASSWORDFILE_stmt",
+        "name": "statement",
+        "prose": "2.2.6"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-REMOTE_OS_AUTHENT",
+      "title": "2.2.7",
+      "props": [
+       {
+        "name": "label",
+        "value": "REMOTE_OS_AUTHENT"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "REMOTE_OS_AUTHENT"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-REMOTE_OS_AUTHENT_stmt",
+        "name": "statement",
+        "prose": "2.2.7"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-REMOTE_OS_ROLES",
+      "title": "2.2.8",
+      "props": [
+       {
+        "name": "label",
+        "value": "REMOTE_OS_ROLES"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "REMOTE_OS_ROLES"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-REMOTE_OS_ROLES_stmt",
+        "name": "statement",
+        "prose": "2.2.8"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-SEC_CASE_SENSITIVE_LOGON",
+      "title": "2.2.9",
+      "props": [
+       {
+        "name": "label",
+        "value": "SEC_CASE_SENSITIVE_LOGON"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SEC_CASE_SENSITIVE_LOGON"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-SEC_CASE_SENSITIVE_LOGON_stmt",
+        "name": "statement",
+        "prose": "2.2.9"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-SEC_MAX_FAILED_LOGIN_ATTEMPTS",
+      "title": "2.2.10",
+      "props": [
+       {
+        "name": "label",
+        "value": "SEC_MAX_FAILED_LOGIN_ATTEMPTS"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SEC_MAX_FAILED_LOGIN_ATTEMPTS"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-SEC_MAX_FAILED_LOGIN_ATTEMPTS_stmt",
+        "name": "statement",
+        "prose": "2.2.10"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-SEC_RETURN_SERVER_RELEASE_BANNER",
+      "title": "2.2.11",
+      "props": [
+       {
+        "name": "label",
+        "value": "SEC_RETURN_SERVER_RELEASE_BANNER"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SEC_RETURN_SERVER_RELEASE_BANNER"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-SEC_RETURN_SERVER_RELEASE_BANNER_stmt",
+        "name": "statement",
+        "prose": "2.2.11"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-SQL92_SECURITY",
+      "title": "2.2.12",
+      "props": [
+       {
+        "name": "label",
+        "value": "SQL92_SECURITY"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SQL92_SECURITY"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-SQL92_SECURITY_stmt",
+        "name": "statement",
+        "prose": "2.2.12"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_databases-cis_oracle.database_parameters-1",
+      "title": "CIS %s: evidence missing — parameter %s not collected",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_oracle.database_parameters#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_oracle.database_parameters#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.database_parameters"
+       }
+      ],
+      "links": [
+       {
+        "href": "#46d8073b-aff7-540c-87a4-b12fca88af47",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-cis_oracle.database_parameters-1_stmt",
+        "name": "statement",
+        "prose": "CIS %s: evidence missing — parameter %s not collected"
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "cis_databases-CIS-2.2.1",
       "title": "AUDIT_SYS_OPERATIONS is '%s' (should be 'TRUE' to audit SYS/SYSDBA operations)",
       "props": [
@@ -598,7 +1060,7 @@
      },
      {
       "id": "cis_databases-CIS-2.2.10",
-      "title": "SEC_MAX_FAILED_LOGIN_ATTEMPTS is %s (should be 10 or less)",
+      "title": "SEC_MAX_FAILED_LOGIN_ATTEMPTS is %v (should be 3 or less)",
       "props": [
        {
         "name": "label",
@@ -624,12 +1086,12 @@
        {
         "id": "cis_databases-CIS-2.2.10_stmt",
         "name": "statement",
-        "prose": "SEC_MAX_FAILED_LOGIN_ATTEMPTS is %s (should be 10 or less)"
+        "prose": "SEC_MAX_FAILED_LOGIN_ATTEMPTS is %v (should be 3 or less)"
        },
        {
         "id": "cis_databases-CIS-2.2.10_obj.1",
         "name": "assessment-objective",
-        "prose": "SEC_MAX_FAILED_LOGIN_ATTEMPTS is 0 (unlimited login attempts allowed)"
+        "prose": "SEC_MAX_FAILED_LOGIN_ATTEMPTS is %v (no limit on failed login attempts; should be 1 to 3)"
        },
        {
         "id": "cis_databases-CIS-2.2.10_obj.2",
@@ -1065,8 +1527,41 @@
       "class": "security"
      },
      {
+      "id": "cis_databases-cis_oracle.listener_configuration-1",
+      "title": "CIS %s: evidence missing — listeners not collected",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_oracle.listener_configuration#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_oracle.listener_configuration#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oracle.listener_configuration"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a8a4d27f-356b-5851-bbcd-889947826e7f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_databases-cis_oracle.listener_configuration-1_stmt",
+        "name": "statement",
+        "prose": "CIS %s: evidence missing — listeners not collected"
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "cis_databases-CIS-2.1.1",
-      "title": "Listener '%v' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)",
+      "title": "Listener '%v' evidence missing — services not collected",
       "props": [
        {
         "name": "label",
@@ -1092,10 +1587,20 @@
        {
         "id": "cis_databases-CIS-2.1.1_stmt",
         "name": "statement",
-        "prose": "Listener '%v' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)"
+        "prose": "Listener '%v' evidence missing — services not collected"
        },
        {
         "id": "cis_databases-CIS-2.1.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — listener_ora.contains_extproc is not a boolean (got %s)"
+       },
+       {
+        "id": "cis_databases-CIS-2.1.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "Listener '%v' has 'extproc' service enabled (CRITICAL: allows arbitrary code execution)"
+       },
+       {
+        "id": "cis_databases-CIS-2.1.1_obj.3",
         "name": "assessment-objective",
         "prose": "EXTPROC is present in listener.ora (should be removed)"
        }

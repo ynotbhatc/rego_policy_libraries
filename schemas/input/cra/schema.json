@@ -70,36 +70,6 @@
      "examples": [
       true
      ]
-    },
-    "signature_verified": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
-    },
-    "signed": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
-    },
-    "signing_identity": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "object",
-     "properties": {
-      "issuer": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "string",
-       "x-type-source": "fixture",
-       "examples": [
-        "https://token.actions.githubusercontent.com"
-       ]
-      }
-     }
     }
    }
   },
@@ -194,7 +164,7 @@
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
    "type": "object",
    "properties": {
-    "build_service_used": {
+    "hardened": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -202,7 +172,7 @@
       true
      ]
     },
-    "hardened_platform": {
+    "hosted": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -210,15 +180,7 @@
       true
      ]
     },
-    "isolated_environment": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
-    },
-    "non_falsifiable_provenance": {
+    "isolated": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -481,7 +443,7 @@
      }
     },
     "ciphers_in_use": {
-     "description": "Read in cra_crypto_evidence.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -579,7 +541,7 @@
      }
     },
     "protocols_in_use": {
-     "description": "Read in cra_crypto_evidence.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -968,38 +930,44 @@
   },
   "dependencies": {
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-   "type": "array",
-   "x-type-source": "fixture",
-   "items": {
-    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-    "type": "object",
-    "properties": {
-     "name": {
+   "type": "object",
+   "properties": {
+    "packages": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-      "type": "string",
-      "x-type-source": "fixture",
-      "examples": [
-       "a"
-      ]
-     },
-     "version": {
-      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-      "type": "string",
-      "x-type-source": "fixture",
-      "examples": [
-       "1.0.0"
-      ]
-     },
-     "vulnerabilities": {
-      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-      "type": "array",
-      "x-type-source": "fixture",
-      "items": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan."
-      },
-      "examples": [
-       []
-      ]
+      "type": "object",
+      "properties": {
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "a"
+        ]
+       },
+       "version": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "1.0.0"
+        ]
+       },
+       "vulnerabilities": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+        },
+        "examples": [
+         []
+        ]
+       }
+      }
      }
     }
    }
@@ -2006,6 +1974,9 @@
       true
      ]
     },
+    "incident_notification_date": {
+     "description": "Read in cra_incident_reporting.rego."
+    },
     "incident_notification_sent": {
      "description": "Read in cra_incident_reporting.rego.",
      "type": "boolean",
@@ -2429,6 +2400,9 @@
        "examples": [
         true
        ]
+      },
+      "expected_use_years": {
+       "description": "Read in cra_manufacturer_obligations.rego."
       },
       "years": {
        "description": "Read in cra_manufacturer_obligations.rego.",
@@ -3001,20 +2975,20 @@
       }
      }
     },
-    "exists": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "type": "boolean",
-     "x-type-source": "fixture",
-     "examples": [
-      true
-     ]
-    },
     "predicate_type": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
       "https://slsa.dev/provenance/v1"
+     ]
+    },
+    "present": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
      ]
     },
     "run_details": {
@@ -3030,12 +3004,28 @@
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
-          "https://github.com/actions/runner"
+          "https://github.com/org/repo/.github/workflows/release.yml@refs/tags/v1.0.0"
          ]
         }
        }
       }
      }
+    },
+    "signed": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "unforgeable": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
@@ -3111,6 +3101,42 @@
      ]
     },
     "present": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "signing": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "artifacts_signed": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "identity": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "issuer": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "https://token.actions.githubusercontent.com"
+       ]
+      }
+     }
+    },
+    "signature_verified": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
@@ -3967,10 +3993,6 @@
   "api.token_encryption",
   "artifact",
   "artifact.is_release",
-  "artifact.signature_verified",
-  "artifact.signed",
-  "artifact.signing_identity",
-  "artifact.signing_identity.issuer",
   "assessment_date",
   "authorised_representative",
   "authorised_representative.appointed",
@@ -3987,10 +4009,9 @@
   "backup.encryption.key_escrow",
   "backup.encryption.separate_keys",
   "build",
-  "build.build_service_used",
-  "build.hardened_platform",
-  "build.isolated_environment",
-  "build.non_falsifiable_provenance",
+  "build.hardened",
+  "build.hosted",
+  "build.isolated",
   "build.scripted",
   "build.service_generated_provenance",
   "certificates",
@@ -4084,9 +4105,10 @@
   "declaration_of_conformity.standards.standard_dates_versions_included",
   "declaration_of_conformity.statement_of_sole_responsibility",
   "dependencies",
-  "dependencies[].name",
-  "dependencies[].version",
-  "dependencies[].vulnerabilities",
+  "dependencies.packages",
+  "dependencies.packages[].name",
+  "dependencies.packages[].version",
+  "dependencies.packages[].vulnerabilities",
   "digital_signatures",
   "digital_signatures.code_signing",
   "digital_signatures.document_signing",
@@ -4227,6 +4249,7 @@
   "incident_reporting.hours_since_aware_of_incident",
   "incident_reporting.hours_since_aware_of_vuln",
   "incident_reporting.incident_final_report_sent",
+  "incident_reporting.incident_notification_date",
   "incident_reporting.incident_notification_sent",
   "incident_reporting.mitigation_guidance_provided",
   "incident_reporting.notification_machine_readable_where_appropriate",
@@ -4285,6 +4308,7 @@
   "manufacturer.risk_assessment.performed",
   "manufacturer.support_period",
   "manufacturer.support_period.declared",
+  "manufacturer.support_period.expected_use_years",
   "manufacturer.support_period.years",
   "manufacturer.third_party_components",
   "manufacturer.third_party_components.due_diligence_performed",
@@ -4364,11 +4388,13 @@
   "provenance.build_definition.external_parameters",
   "provenance.build_definition.external_parameters.ref_type",
   "provenance.build_definition.external_parameters.source_uri",
-  "provenance.exists",
   "provenance.predicate_type",
+  "provenance.present",
   "provenance.run_details",
   "provenance.run_details.builder",
   "provenance.run_details.builder.id",
+  "provenance.signed",
+  "provenance.unforgeable",
   "sbom",
   "sbom.components",
   "sbom.components[].license_concluded",
@@ -4379,6 +4405,11 @@
   "sbom.document_namespace",
   "sbom.format",
   "sbom.present",
+  "signing",
+  "signing.artifacts_signed",
+  "signing.identity",
+  "signing.identity.issuer",
+  "signing.signature_verified",
   "source",
   "source.verified_history",
   "source.version_controlled",

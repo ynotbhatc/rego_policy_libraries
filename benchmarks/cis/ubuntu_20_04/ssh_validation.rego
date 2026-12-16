@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.2: Configure SSH Server"
+# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 5.2: Configure SSH Server"
 # custom:
 #   class: security
 #   framework: cis_ubuntu_20_04
@@ -16,7 +16,9 @@
 #     as_of: v2.6.0
 package cis_ubuntu_20_04.ssh
 
-# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 5.2: Configure SSH Server
+# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 5.2: Configure SSH Server
+# Numbering: the section and recommendation numbers in this file are this module's own, an earlier layout of
+# the benchmark. They do not follow the numbering of v3.0.0 (see cis_ubuntu_20_04_complete.rego).
 #
 # Input contract (value bounds confirmed against the publisher's benchmark text, 2026-12). No new fields: every
 # value is read from ssh.sshd_config_raw (active lines before the first Match block, first occurrence wins).

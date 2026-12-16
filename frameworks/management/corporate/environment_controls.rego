@@ -6,20 +6,162 @@
 #   source: aac
 #   domains: [corporate]
 #   coverage:
-#     checks: 0
-#     cited: 0
-#     density: unrecognised
-#     basis: role
+#     checks: 25
+#     cited: 7
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package corporate.environment.controls
 
 import rego.v1
 
 # Environment Control Policies for Development, QA, and Production
 # Enforces separation of duties, data protection, and access controls across environments
+
+# Not compliant until every part below holds: without the default the verdict was undefined on empty input, and
+# an undefined verdict is not a failed one to a consumer that reads it (audit 2026-12-14 carry-over, smoke tests).
+default environment_controls_compliant := false
+
+# False, not undefined, until it holds: an undefined verdict is not a failed one to a consumer that reads it, and it
+# left a score or report that embeds it undefined (audit 2026-12-14 follow-up).
+default environment_separation_enforced := false
+
+default data_flow_controls_compliant := false
+
+default access_segregation_compliant := false
+
+default deployment_controls_compliant := false
+
+default monitoring_controls_compliant := false
+
+default sox_environment_controls_compliant := false
+
+default pci_dss_environment_controls_compliant := false
+
+# A per-item check over a list that is absent, not a list or empty judges nothing: it used to read as met and to
+# leave every violation list empty (audit 2026-12-14 follow-up). The list is evidence, and its absence is a finding.
+# The rows may be a list or an object keyed by id (both are iterated with [_]); a string, number, boolean or null is
+# neither.
+_rows(v) if is_array(v)
+
+_rows(v) if is_object(v)
+
+_users_collected if {
+	_rows(input.users)
+	count(input.users) > 0
+}
+
+# Per-row evidence (review of 2026-12-16, defect 14). The access checks read each user's `environment_access`; a
+# user row without it was not judged by any of them, so an empty row left access_segregation_compliant true. And a
+# row without `id` produced no finding: the finding object was undefined and dropped, which also made
+# role_based_access_enforced and privileged_access_controlled hold for a user they had found at fault. A user row
+# needs `id` (unless input.users is an object keyed by id) and `environment_access` (an object, empty for a user
+# with no environment access); a row without one of them is a finding that names the row and the field.
+_text(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+# Whether a collection is an object keyed by id (the key is then the row's id). A rule with a default, so the
+# negated field checks below never read a reference that can be undefined.
+default _users_keyed := false
+
+_users_keyed if is_object(input.users)
+
+_user_field_ok(keyed, _, "id") if keyed == true
+
+_user_field_ok(_, row, "id") if _text(row.id)
+
+_user_field_ok(_, row, "id") if is_number(row.id)
+
+_user_field_ok(_, row, "environment_access") if is_object(row.environment_access)
+
+_user_field_note := {
+	"id": "findings about this user cannot name the account",
+	"environment_access": "the environment roles, segregation of duties, privileged access and temporary access of this user could not be judged (send an empty object for a user with no environment access)",
+}
+
+_user_row_gaps contains {"row": k, "field": f, "reads": f, "note": _user_field_note[f]} if {
+	_users_collected
+	some k, row in input.users
+	some f, _ in _user_field_note
+	not _user_field_ok(_users_keyed, row, f)
+}
+
+# every user row carries the fields a check reads (true when there are no rows: _users_collected is its own check)
+_users_have(fields) if count([g | some g in _user_row_gaps; g.reads in fields]) == 0
+
+row_evidence_violations := [violation |
+	some gap in _user_row_gaps
+	violation := {
+		"type": "evidence_missing",
+		"severity": "high",
+		"row": sprintf("input.users[%v]", [gap.row]),
+		"field": gap.field,
+		"description": sprintf("evidence missing: input.users[%v] has no usable %s; %s", [gap.row, gap.field, gap.note]),
+		"remediation": sprintf("Collect %s for every row of input.users", [gap.field]),
+	}
+]
+
+# The name of a row in a finding: its id, else its key when the rows are keyed by id, else its position.
+_row_name(_, _, row) := row.id if _text(row.id)
+
+_row_name(_, _, row) := row.id if is_number(row.id)
+
+_row_name(rows, k, row) := k if {
+	not _text(object.get(row, "id", null))
+	not is_number(object.get(row, "id", null))
+	is_object(rows)
+}
+
+_row_name(rows, k, row) := sprintf("<row %v, id not collected>", [k]) if {
+	not _text(object.get(row, "id", null))
+	not is_number(object.get(row, "id", null))
+	not is_object(rows)
+}
+
+# False, not undefined, until it holds: each named check is listed by name in a "control_not_met" finding when it
+# does not hold (see unmet_control_violations).
+default _users_collected := false
+
+default network_separation_adequate := false
+
+default infrastructure_separation_adequate := false
+
+default data_separation_adequate := false
+
+default allowed_data_flows_only := false
+
+default data_flow_monitoring_enabled := false
+
+default data_flow_approval_required := false
+
+default role_based_access_enforced := false
+
+default segregation_of_duties_maintained := false
+
+default privileged_access_controlled := false
+
+default temporary_access_managed := false
+
+default change_control_enforced := false
+
+default automated_deployment_pipelines := false
+
+default rollback_procedures_available := false
+
+default deployment_authorization_required := false
+
+default environment_monitoring_configured := false
+
+default security_monitoring_enabled := false
+
+default compliance_monitoring_active := false
+
+default incident_response_procedures := false
 
 # Main environment controls compliance
 environment_controls_compliant if {
@@ -28,6 +170,9 @@ environment_controls_compliant if {
 	access_segregation_compliant
 	deployment_controls_compliant
 	monitoring_controls_compliant
+
+	# every user row carries the fields the checks read
+	count(row_evidence_violations) == 0
 }
 
 # Environment Separation Enforcement
@@ -202,6 +347,7 @@ max_approval_age_days(flow) := 90 if {
 # Access Segregation
 # Corporate Policy: "Personnel access must be segregated by environment and role"
 access_segregation_compliant if {
+	_users_collected
 	role_based_access_enforced
 	segregation_of_duties_maintained
 	privileged_access_controlled
@@ -209,17 +355,19 @@ access_segregation_compliant if {
 }
 
 role_based_access_enforced if {
+	_users_have({"environment_access"})
+
 	# Each user has appropriate roles for each environment
 	violations := [violation |
-		user := input.users[_]
+		some k, user in input.users
 		env := ["development", "qa", "production"][_]
 		user_env_access := user.environment_access[env]
 		user_env_access # User has access to this environment
 		not role_appropriate_for_environment(user, env)
 		violation := {
-			"user_id": user.id,
+			"user_id": _row_name(input.users, k, user),
 			"environment": env,
-			"current_roles": user_env_access.roles,
+			"current_roles": object.get(user_env_access, "roles", "not collected"),
 			"issue": "inappropriate_role_for_environment",
 		}
 	]
@@ -248,6 +396,8 @@ allowed_production_roles := {
 }
 
 segregation_of_duties_maintained if {
+	_users_have({"environment_access"})
+
 	# No single user can both develop and deploy to production
 	violations := [user |
 		user := input.users[_]
@@ -258,9 +408,11 @@ segregation_of_duties_maintained if {
 }
 
 privileged_access_controlled if {
+	_users_have({"environment_access"})
+
 	# Privileged access requires additional controls
 	violations := [violation |
-		user := input.users[_]
+		some k, user in input.users
 		env := ["development", "qa", "production"][_]
 		user_env_access := user.environment_access[env]
 		privileged_role := [role |
@@ -269,7 +421,7 @@ privileged_access_controlled if {
 		][_]
 		not privileged_access_controls_adequate(user, env, privileged_role)
 		violation := {
-			"user_id": user.id,
+			"user_id": _row_name(input.users, k, user),
 			"environment": env,
 			"privileged_role": privileged_role,
 			"issue": "inadequate_privileged_access_controls",
@@ -297,6 +449,8 @@ privileged_review_frequency("qa") := 60 # 60 days
 privileged_review_frequency("development") := 90 # 90 days
 
 temporary_access_managed if {
+	_users_have({"environment_access"})
+
 	# All temporary access has expiration and justification
 	violations := [access |
 		user := input.users[_]
@@ -479,7 +633,10 @@ environment_violations := violations if {
 		separation_violations,
 		array.concat(
 			access_violations,
-			array.concat(deployment_violations, monitoring_violations),
+			array.concat(
+				deployment_violations,
+				array.concat(monitoring_violations, array.concat(row_evidence_violations, unmet_control_violations)),
+			),
 		),
 	)
 }
@@ -494,17 +651,30 @@ separation_violations := [violation |
 	}
 ]
 
-access_violations := [violation |
-	user := input.users[_]
+access_violations := array.concat(_users_evidence_violations, _access_violations_per_item)
+
+_users_evidence_violations := [violation |
+	not _users_collected
+	violation := {
+		"type": "evidence_missing",
+		"severity": "high",
+		"description": "evidence missing: input.users not collected, not a list (or an object keyed by id) or empty; no user's environment access, duties or privileged access could be judged",
+		"remediation": "Collect input.users as a non-empty list of users with their environment access",
+	}
+]
+
+_access_violations_per_item := [violation |
+	some k, user in input.users
+	uid := _row_name(input.users, k, user)
 	env := ["development", "qa", "production"][_]
 	user.environment_access[env]
 	not role_appropriate_for_environment(user, env)
 	violation := {
 		"type": "inappropriate_access",
 		"severity": "high",
-		"user_id": user.id,
+		"user_id": uid,
 		"environment": env,
-		"description": sprintf("User %s has inappropriate access to %s environment", [user.id, env]),
+		"description": sprintf("User %v has inappropriate access to %s environment", [uid, env]),
 		"remediation": "Review and adjust user access permissions",
 	}
 ]
@@ -516,7 +686,7 @@ deployment_violations := [violation |
 	violation := {
 		"type": "deployment_control",
 		"severity": "critical",
-		"deployment_id": deployment.id,
+		"deployment_id": object.get(deployment, "id", "<id not collected>"),
 		"description": "Production deployment lacks proper change control",
 		"remediation": "Implement change control procedures for all production deployments",
 	}
@@ -532,6 +702,57 @@ monitoring_violations := [violation |
 		"environment": env,
 		"description": sprintf("Monitoring for %s environment is inadequate", [env]),
 		"remediation": "Implement comprehensive monitoring for all required areas",
+	}
+]
+
+# A verdict that is false always comes with a finding (review of 2026-12-16, defect 14): each of the five controls
+# that does not hold is reported with the names of its checks that did not hold. Before, a control could fail on a
+# check that has no finding of its own (infrastructure and data separation, data flows, segregation of duties,
+# privileged and temporary access, rollback, authorization, pipelines, security and compliance monitoring, incident
+# response) and leave environment_violations without a word about it.
+_control_parts := {
+	"environment_separation_enforced": {
+		"network_separation_adequate": network_separation_adequate,
+		"infrastructure_separation_adequate": infrastructure_separation_adequate,
+		"data_separation_adequate": data_separation_adequate,
+	},
+	"data_flow_controls_compliant": {
+		"allowed_data_flows_only": allowed_data_flows_only,
+		"data_flow_monitoring_enabled": data_flow_monitoring_enabled,
+		"data_flow_approval_required": data_flow_approval_required,
+	},
+	"access_segregation_compliant": {
+		"users_collected": _users_collected,
+		"role_based_access_enforced": role_based_access_enforced,
+		"segregation_of_duties_maintained": segregation_of_duties_maintained,
+		"privileged_access_controlled": privileged_access_controlled,
+		"temporary_access_managed": temporary_access_managed,
+	},
+	"deployment_controls_compliant": {
+		"change_control_enforced": change_control_enforced,
+		"automated_deployment_pipelines": automated_deployment_pipelines,
+		"rollback_procedures_available": rollback_procedures_available,
+		"deployment_authorization_required": deployment_authorization_required,
+	},
+	"monitoring_controls_compliant": {
+		"environment_monitoring_configured": environment_monitoring_configured,
+		"security_monitoring_enabled": security_monitoring_enabled,
+		"compliance_monitoring_active": compliance_monitoring_active,
+		"incident_response_procedures": incident_response_procedures,
+	},
+}
+
+unmet_control_violations := [violation |
+	some control, parts in _control_parts
+	failed := sort([name | some name, held in parts; held != true])
+	count(failed) > 0
+	violation := {
+		"type": "control_not_met",
+		"severity": "high",
+		"control": control,
+		"failed_checks": failed,
+		"description": sprintf("%s does not hold: %s not met", [control, concat(", ", failed)]),
+		"remediation": "See the per-item and evidence findings for the rows concerned; where there is none, collect the facts the named checks read and correct what they report",
 	}
 ]
 

@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS RHEL 9 Benchmark v2.0.0 - Sections 5.3-5.4 & 6.2: User Accounts and Environment"
+# title: "CIS RHEL 9 Benchmark v2.0.0 (legacy tree, label not verified) - Sections 5.3-5.4 & 6.2: User Accounts and Environment"
 # custom:
 #   class: security
 #   framework: cis_os
@@ -20,6 +20,13 @@ import rego.v1
 
 # CIS RHEL 9 Benchmark v2.0.0 - Sections 5.3-5.4 & 6.2: User Accounts and Environment
 # Validates user account security and environment configuration
+#
+# Version label: this legacy module carries the label "CIS RHEL 9 Benchmark v2.0.0". No v2.0.0 workbook was
+# available to check it against, so the label is not verified. The module for the current benchmark is
+# benchmarks/cis/rhel_9 (v3.0.0).
+# Its control numbers are 5.3.x, 5.4.x and 6.2.x. In v3.0.0 section 5.3 is PAM, user accounts and environment
+# are 5.4, 6.2 is system auditing and local user and group settings are 7.2; none of the 23 numbers used here
+# is a v3.0.0 recommendation number. They were not renumbered.
 
 # Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
 octal(s) := n if {

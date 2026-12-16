@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 14
-#     cited: 10
+#     checks: 10
+#     cited: 8
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cra.substantial_modification
 
 import rego.v1
@@ -36,17 +36,26 @@ import rego.v1
 
 default compliant := false
 
+# true when no good-practice finding is raised and the fact that switches a good-practice check on is stated;
+# it is reported beside `compliant` and never feeds it
+default good_practice_met := false
+
+good_practice_met if {
+	count(good_practice) == 0
+	count(good_practice_applicability) == 0
+}
+
 # Art.3(30) / Art.22 readiness — identify the changes that are "substantial". The regulation defines the term
-# and attaches the obligations; it does not prescribe the process, so these two are readiness checks.
-violation contains msg if {
+# and attaches the obligations; it does not prescribe the process, so these two are good practice.
+good_practice contains msg if {
 	note := _unmet(_root, ["substantial_modification", "assessment_process", "documented"])
-	text := "CRA Art.3(30) / Art.22 readiness: No documented process to assess whether a planned change constitutes a substantial modification"
+	text := "Good practice (not a requirement of the regulation): No documented process to assess whether a planned change constitutes a substantial modification"
 	msg := concat("", [text, note])
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	note := _unmet(_root, ["substantial_modification", "assessment_process", "criteria_published"])
-	text := "CRA Art.3(30) / Art.22 readiness: Substantial-modification assessment criteria not published / documented"
+	text := "Good practice (not a requirement of the regulation): Substantial-modification assessment criteria not published / documented"
 	msg := concat("", [text, note])
 }
 
@@ -114,11 +123,12 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Notify users of relevant security-impacting changes
-violation contains msg if {
+# Good practice — tell existing users of a security-relevant substantial modification. No provision asks for it
+# (Annex II(8)(b) is the standing instruction on how changes can affect the security of data).
+good_practice contains msg if {
 	input.substantial_modification.changes.security_relevant == true
 	note := _unmet(_root, ["substantial_modification", "changes", "users_notified"])
-	text := "CRA Art.22 / Annex II: Security-relevant substantial modification not communicated to existing users"
+	text := "Good practice (not a requirement of the regulation): Security-relevant substantial modification not communicated to existing users"
 	msg := concat("", [text, note])
 }
 
@@ -130,10 +140,10 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Process maturity — review cadence. No article of the regulation sets a review interval.
-violation contains msg if {
+# Good practice — review cadence. No article of the regulation sets a review interval.
+good_practice contains msg if {
 	note := _unmet(_root, ["substantial_modification", "assessment_process", "reviewed_annually"])
-	text := "CRA Art.22 readiness (practice, not a CRA clause): Substantial-modification assessment criteria not reviewed at least annually"
+	text := "Good practice (not a requirement of the regulation): Substantial-modification assessment criteria not reviewed at least annually"
 	msg := concat("", [text, note])
 }
 
@@ -150,7 +160,12 @@ _conditions contains ["CRA Art.22 (Annex I Part I (2)(e)/(f) interaction)", ["su
 
 _conditions contains ["CRA Art.22 (Annex I Part II (1) interaction)", ["substantial_modification", "changes", "sbom_changed"]]
 
-_conditions contains ["CRA Art.22 / Annex II", ["substantial_modification", "changes", "security_relevant"]]
+# changes.security_relevant switches a good-practice check only; an unreadable value is reported in
+# `good_practice_applicability`. Such a note is not a check: until 2026-12-16 it was reported inside
+# `good_practice`, so `good_practice_count` could be 5 against `good_practice_evaluated` 4.
+good_practice_applicability contains msg if {
+	msg := sprintf("Good practice (not a requirement of the regulation): applicability not determined — %s", [_problem(_root, ["substantial_modification", "changes", "security_relevant"])])
+}
 
 violation contains msg if {
 	some [cite, path] in _conditions
@@ -159,12 +174,20 @@ violation contains msg if {
 
 compliant if count(violation) == 0
 
+# Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
+# is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
+# `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
 compliance_report := {
 	"family": "Article 22 (definition: Art. 3(30))",
 	"name": "Substantial modifications",
-	"controls_evaluated": 13,
+	"controls_evaluated": 9,
 	"violations": violation,
 	"violation_count": count(violation),
+	"good_practice_evaluated": 4,
+	"good_practice": good_practice,
+	"good_practice_count": count(good_practice),
+	"good_practice_applicability": good_practice_applicability,
+	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 }
 

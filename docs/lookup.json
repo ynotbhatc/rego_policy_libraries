@@ -786,7 +786,12 @@
     "benchmarks/cis/databases/oracle_legacy"
    ],
    "depends_on": [],
-   "entrypoints": [],
+   "entrypoints": [
+    "data.cis_oracle.database_parameters.compliance_report",
+    "data.cis_oracle.installation_patches.compliance_report",
+    "data.cis_oracle.listener_configuration.compliance_report",
+    "data.cis_oracle.user_account_management.compliance_report"
+   ],
    "policy_files": 5,
    "label": null,
    "example": null,
@@ -1194,7 +1199,7 @@
   },
   {
    "key": "cis_mysql",
-   "title": "CIS MySQL 8.0 Benchmark v1.2.0",
+   "title": "CIS MySQL 8.0 Benchmark v1.2.0 (module numbering)",
    "internal": false,
    "standards": [
     {
@@ -1468,7 +1473,7 @@
   },
   {
    "key": "cis_oracle",
-   "title": "CIS Oracle Database 19c Benchmark v2.0.0",
+   "title": "CIS Oracle Database 19c Benchmark v2.0.0 (module numbering)",
    "internal": false,
    "standards": [
     {
@@ -1618,7 +1623,7 @@
   },
   {
    "key": "cis_postgresql",
-   "title": "CIS PostgreSQL - default compliance_report entrypoint (latest version: PostgreSQL 17 v1.1.0)",
+   "title": "CIS PostgreSQL - default compliance_report entrypoint (resolves to CIS PostgreSQL 18 Benchmark v1.0.0)",
    "internal": false,
    "standards": [
     {
@@ -1639,6 +1644,11 @@
     {
      "standard": "CIS PostgreSQL 17 Benchmark",
      "version": "v1.1.0",
+     "publisher": "CIS"
+    },
+    {
+     "standard": "CIS PostgreSQL 18 Benchmark",
+     "version": "v1.0.0",
      "publisher": "CIS"
     }
    ],
@@ -1663,9 +1673,10 @@
    "entrypoints": [
     "data.cis_postgresql.main.compliance_report",
     "data.cis_postgresql_16.main.compliance_report",
+    "data.cis_postgresql_17.main.compliance_report",
     "data.cis_postgresql_18.main.compliance_report"
    ],
-   "policy_files": 9,
+   "policy_files": 10,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -1701,6 +1712,45 @@
     "data.cis_postgresql_16.main.compliance_report"
    ],
    "policy_files": 2,
+   "label": "experimental",
+   "example": null,
+   "gaps": [
+    "not-run-on-real-evidence"
+   ]
+  },
+  {
+   "key": "cis_postgresql_17",
+   "title": "CIS PostgreSQL 17 - compliance_report entrypoint (CIS PostgreSQL 17 Benchmark v1.1.0)",
+   "internal": false,
+   "standards": [
+    {
+     "standard": "CIS PostgreSQL 17 Benchmark",
+     "version": "v1.1.0",
+     "publisher": "CIS"
+    }
+   ],
+   "class": [
+    "security"
+   ],
+   "domains": [
+    "database",
+    "postgresql"
+   ],
+   "directories": [
+    "benchmarks/cis/postgresql"
+   ],
+   "paths": [
+    "benchmarks/cis/postgresql",
+    "benchmarks/cis/postgresql_18/cis_postgresql_18.rego"
+   ],
+   "depends_on": [
+    "benchmarks/cis/postgresql_18"
+   ],
+   "entrypoints": [
+    "data.cis_postgresql.main.compliance_report",
+    "data.cis_postgresql_17.main.compliance_report"
+   ],
+   "policy_files": 6,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -2717,7 +2767,7 @@
   },
   {
    "key": "cms_mars_e",
-   "title": "CMS MARS-E 2.0 (2015, superseded by ARC-AMPE) \u2014 352 security and privacy controls, attested",
+   "title": "CMS MARS-E 2.0 (2015, NIST SP 800-53 Rev 4; superseded by ARC-AMPE 1.0) \u2014 352 security and privacy controls, attested",
    "internal": false,
    "standards": [
     {
@@ -2884,8 +2934,6 @@
     "frameworks/compliance/cra/vulnerability_handling"
    ],
    "paths": [
-    "benchmarks/supply_chain/_substrate/substrate.rego",
-    "benchmarks/supply_chain/slsa/slsa.rego",
     "crosswalk/correlation.rego",
     "crosswalk/editorial_800_53",
     "crosswalk/framework_maps",
@@ -2901,8 +2949,6 @@
     "frameworks/management/iso27001/system_acquisition_maintenance/system_acquisition_maintenance.rego"
    ],
    "depends_on": [
-    "benchmarks/supply_chain/_substrate",
-    "benchmarks/supply_chain/slsa",
     "crosswalk",
     "crosswalk/editorial_800_53",
     "crosswalk/framework_maps",
@@ -3405,6 +3451,40 @@
    "label": null,
    "example": null,
    "gaps": []
+  },
+  {
+   "key": "enforcement_supply_chain",
+   "title": "SLSA v1.2 and supply-chain governance gate (provenance, signing, SBOM, dependencies)",
+   "internal": false,
+   "standards": [
+    {
+     "standard": "SLSA build track",
+     "version": "v1.2",
+     "publisher": "OpenSSF"
+    }
+   ],
+   "class": [
+    "enforcement"
+   ],
+   "domains": [
+    "supply-chain"
+   ],
+   "directories": [
+    "enforcement/supply_chain"
+   ],
+   "paths": [
+    "enforcement/supply_chain"
+   ],
+   "depends_on": [],
+   "entrypoints": [
+    "data.supply_chain.slsa_governance.compliance_report"
+   ],
+   "policy_files": 1,
+   "label": null,
+   "example": null,
+   "gaps": [
+    "no-main-entrypoint"
+   ]
   },
   {
    "key": "enforcement_terraform",
@@ -4060,7 +4140,7 @@
    "entrypoints": [
     "data.govramp.main.compliance_report"
    ],
-   "policy_files": 2,
+   "policy_files": 3,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -4298,7 +4378,7 @@
   },
   {
    "key": "iso27701",
-   "title": "Iso27701 Main",
+   "title": "ISO/IEC 27701:2025 - 108 items (30 clause rows, 78 Annex A controls): ids from public sources, titles in the library's own wording",
    "internal": false,
    "standards": [
     {
@@ -6112,9 +6192,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.active_directory_domain.main.compliance_report"
+    "data.stig.active_directory_domain.main.compliance_report",
+    "data.stig_active_directory_domain.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -6147,9 +6228,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.active_directory_forest.main.compliance_report"
+    "data.stig.active_directory_forest.main.compliance_report",
+    "data.stig_active_directory_forest.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -6432,9 +6514,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.cisco_asa_firewall.main.compliance_report"
+    "data.stig.cisco_asa_firewall.main.compliance_report",
+    "data.stig_cisco_asa_firewall.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -6467,9 +6550,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.cisco_asa_ips.main.compliance_report"
+    "data.stig.cisco_asa_ips.main.compliance_report",
+    "data.stig_cisco_asa_ips.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -6502,9 +6586,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.cisco_asa_ndm.main.compliance_report"
+    "data.stig.cisco_asa_ndm.main.compliance_report",
+    "data.stig_cisco_asa_ndm.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -6537,9 +6622,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.cisco_asa_vpn.main.compliance_report"
+    "data.stig.cisco_asa_vpn.main.compliance_report",
+    "data.stig_cisco_asa_vpn.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -6608,9 +6694,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.cisco_nx_os_switch_l2s.main.compliance_report"
+    "data.stig.cisco_nx_os_switch_l2s.main.compliance_report",
+    "data.stig_cisco_nx_os_switch_l2s.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -6643,9 +6730,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.cisco_nx_os_switch_ndm.main.compliance_report"
+    "data.stig.cisco_nx_os_switch_ndm.main.compliance_report",
+    "data.stig_cisco_nx_os_switch_ndm.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -6678,9 +6766,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.cisco_nx_os_switch_rtr.main.compliance_report"
+    "data.stig.cisco_nx_os_switch_rtr.main.compliance_report",
+    "data.stig_cisco_nx_os_switch_rtr.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -6924,9 +7013,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.iis_10_server.main.compliance_report"
+    "data.stig.iis_10_server.main.compliance_report",
+    "data.stig_iis_10_server.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -6959,9 +7049,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.iis_10_site.main.compliance_report"
+    "data.stig.iis_10_site.main.compliance_report",
+    "data.stig_iis_10_site.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -7380,9 +7471,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.mariadb_enterprise_10.main.compliance_report"
+    "data.stig.mariadb_enterprise_10.main.compliance_report",
+    "data.stig_mariadb_enterprise_10.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -7450,9 +7542,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.mongodb_enterprise_7.main.compliance_report"
+    "data.stig.mongodb_enterprise_7.main.compliance_report",
+    "data.stig_mongodb_enterprise_7.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -7877,9 +7970,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.rke2.main.compliance_report"
+    "data.stig.rke2.main.compliance_report",
+    "data.stig_rke2.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -8261,9 +8355,10 @@
    ],
    "depends_on": [],
    "entrypoints": [
-    "data.stig.windows_server_dns.main.compliance_report"
+    "data.stig.windows_server_dns.main.compliance_report",
+    "data.stig_windows_server_dns.main.compliance_report"
    ],
-   "policy_files": 3,
+   "policy_files": 4,
    "label": "experimental",
    "example": null,
    "gaps": [
@@ -8317,7 +8412,9 @@
     "benchmarks/supply_chain/coverage"
    ],
    "depends_on": [],
-   "entrypoints": [],
+   "entrypoints": [
+    "data.supply_chain.coverage.compliance_report"
+   ],
    "policy_files": 1,
    "label": null,
    "example": null,
@@ -8345,8 +8442,7 @@
     "benchmarks/supply_chain/scrm_800_161/scrm.rego",
     "benchmarks/supply_chain/slsa/slsa.rego",
     "benchmarks/supply_chain/ssdf/ssdf.rego",
-    "benchmarks/supply_chain/ssdf_genai/ssdf_genai.rego",
-    "enforcement/supply_chain/slsa_governance.rego"
+    "benchmarks/supply_chain/ssdf_genai/ssdf_genai.rego"
    ],
    "depends_on": [
     "benchmarks/supply_chain/_substrate",
@@ -8355,8 +8451,7 @@
     "benchmarks/supply_chain/scrm_800_161",
     "benchmarks/supply_chain/slsa",
     "benchmarks/supply_chain/ssdf",
-    "benchmarks/supply_chain/ssdf_genai",
-    "enforcement/supply_chain"
+    "benchmarks/supply_chain/ssdf_genai"
    ],
    "entrypoints": [],
    "policy_files": 1,
@@ -8386,10 +8481,15 @@
     "benchmarks/supply_chain/s2c2f"
    ],
    "paths": [
+    "benchmarks/supply_chain/_substrate/substrate.rego",
     "benchmarks/supply_chain/s2c2f"
    ],
-   "depends_on": [],
-   "entrypoints": [],
+   "depends_on": [
+    "benchmarks/supply_chain/_substrate"
+   ],
+   "entrypoints": [
+    "data.supply_chain.s2c2f.compliance_report"
+   ],
    "policy_files": 1,
    "label": null,
    "example": null,
@@ -8419,10 +8519,15 @@
     "benchmarks/supply_chain/scrm_800_161"
    ],
    "paths": [
+    "benchmarks/supply_chain/_substrate/substrate.rego",
     "benchmarks/supply_chain/scrm_800_161"
    ],
-   "depends_on": [],
-   "entrypoints": [],
+   "depends_on": [
+    "benchmarks/supply_chain/_substrate"
+   ],
+   "entrypoints": [
+    "data.supply_chain.scrm_800_161.compliance_report"
+   ],
    "policy_files": 1,
    "label": null,
    "example": null,
@@ -8458,7 +8563,9 @@
    "depends_on": [
     "benchmarks/supply_chain/_substrate"
    ],
-   "entrypoints": [],
+   "entrypoints": [
+    "data.supply_chain.slsa.compliance_report"
+   ],
    "policy_files": 1,
    "label": null,
    "example": null,
@@ -8494,7 +8601,9 @@
    "depends_on": [
     "benchmarks/supply_chain/_substrate"
    ],
-   "entrypoints": [],
+   "entrypoints": [
+    "data.supply_chain.ssdf.compliance_report"
+   ],
    "policy_files": 1,
    "label": null,
    "example": null,
@@ -8526,13 +8635,17 @@
     "benchmarks/supply_chain/ssdf_genai"
    ],
    "paths": [
+    "benchmarks/supply_chain/_substrate/substrate.rego",
     "benchmarks/supply_chain/coverage/coverage.rego",
     "benchmarks/supply_chain/ssdf_genai"
    ],
    "depends_on": [
+    "benchmarks/supply_chain/_substrate",
     "benchmarks/supply_chain/coverage"
    ],
-   "entrypoints": [],
+   "entrypoints": [
+    "data.supply_chain.ssdf_genai.compliance_report"
+   ],
    "policy_files": 1,
    "label": null,
    "example": null,

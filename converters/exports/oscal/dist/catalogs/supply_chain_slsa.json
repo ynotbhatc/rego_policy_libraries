@@ -1,0 +1,197 @@
+{
+ "catalog": {
+  "uuid": "14cabf50-33ac-540c-a1c3-f8e2d80d39e6",
+  "metadata": {
+   "title": "Rego Policy Libraries — supply_chain_slsa (SLSA v1.2 (build track) mapped onto the supply-chain substrate)",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "supply_chain_slsa"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "supply_chain_slsa-slsa",
+    "class": "rego-module",
+    "title": "SLSA v1.2 (build track) mapped onto the supply-chain substrate",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "supply_chain.slsa"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/supply_chain/slsa/slsa.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "supply_chain_slsa-SLSA-v1.2-Build-track",
+      "title": "supply-chain theme '%s' not satisfied (%s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "SLSA v1.2 Build track"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SLSA v1.2 Build track"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2235256e-d182-5625-8e10-b8033f84d9be",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "supply_chain_slsa-SLSA-v1.2-Build-track_stmt",
+        "name": "statement",
+        "prose": "supply-chain theme '%s' not satisfied (%s)"
+       },
+       {
+        "id": "supply_chain_slsa-SLSA-v1.2-Build-track_obj.1",
+        "name": "assessment-objective",
+        "prose": "input.%s is not true (%s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "supply_chain_slsa-Hosted-Build-L2",
+      "title": "Implemented by a Rego rule in benchmarks/supply_chain/slsa/slsa.rego (package supply_chain.slsa); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "Hosted, Build L2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "Hosted, Build L2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2235256e-d182-5625-8e10-b8033f84d9be",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "supply_chain_slsa-Hosted-Build-L2_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/supply_chain/slsa/slsa.rego (package supply_chain.slsa); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "supply_chain_slsa-Provenance-is-Unforgeable-Build-L3",
+      "title": "Implemented by a Rego rule in benchmarks/supply_chain/slsa/slsa.rego (package supply_chain.slsa); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "Provenance is Unforgeable, Build L3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "Provenance is Unforgeable, Build L3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2235256e-d182-5625-8e10-b8033f84d9be",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "supply_chain_slsa-Provenance-is-Unforgeable-Build-L3_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/supply_chain/slsa/slsa.rego (package supply_chain.slsa); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "2235256e-d182-5625-8e10-b8033f84d9be",
+     "title": "SLSA v1.2 (build track) mapped onto the supply-chain substrate",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "supply_chain.slsa"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/supply_chain/slsa/slsa.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

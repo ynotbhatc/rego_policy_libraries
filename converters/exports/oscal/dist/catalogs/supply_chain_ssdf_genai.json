@@ -1,0 +1,131 @@
+{
+ "catalog": {
+  "uuid": "c29c8a34-2b27-556b-b1cf-3e9ced77eb94",
+  "metadata": {
+   "title": "Rego Policy Libraries — supply_chain_ssdf_genai (NIST SSDF for Generative AI (SP 800-218A) mapped onto the supply-chain)",
+   "last-modified": "2026-12-09T00:00:00Z",
+   "version": "2.7.0",
+   "oscal-version": "1.2.3",
+   "props": [
+    {
+     "name": "framework",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "supply_chain_ssdf_genai"
+    },
+    {
+     "name": "generator",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "converters/exports/oscal/build.py"
+    },
+    {
+     "name": "authored-with",
+     "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+     "value": "Claude (Anthropic)"
+    }
+   ],
+   "links": [
+    {
+     "href": "https://github.com/ynotbhatc/rego_policy_libraries",
+     "rel": "canonical"
+    }
+   ],
+   "parties": [
+    {
+     "uuid": "98052357-d083-58d5-a2d2-6d94463e75a0",
+     "type": "organization",
+     "name": "Rego Policy Libraries (ynotbhatc)",
+     "links": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries"
+      }
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "supply_chain_ssdf_genai-ssdf_genai",
+    "class": "rego-module",
+    "title": "NIST SSDF for Generative AI (SP 800-218A) mapped onto the supply-chain",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "supply_chain.ssdf_genai"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/supply_chain/ssdf_genai/ssdf_genai.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "supply_chain_ssdf_genai-NIST-SSDF-for-GenAI-SP-800-218A",
+      "title": "supply-chain theme '%s' not satisfied (%s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "NIST SSDF for GenAI (SP 800-218A)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "NIST SSDF for GenAI (SP 800-218A)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.ssdf_genai"
+       }
+      ],
+      "links": [
+       {
+        "href": "#746cddc8-7fc9-56ed-ba00-bd1b6f652547",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "supply_chain_ssdf_genai-NIST-SSDF-for-GenAI-SP-800-218A_stmt",
+        "name": "statement",
+        "prose": "supply-chain theme '%s' not satisfied (%s)"
+       },
+       {
+        "id": "supply_chain_ssdf_genai-NIST-SSDF-for-GenAI-SP-800-218A_obj.1",
+        "name": "assessment-objective",
+        "prose": "AI contributions are not attested (input.ai.has_ai_contributions must be the boolean false, or true with input.ai.ai_contributions_attested true)"
+       }
+      ],
+      "class": "security"
+     }
+    ]
+   }
+  ],
+  "back-matter": {
+   "resources": [
+    {
+     "uuid": "746cddc8-7fc9-56ed-ba00-bd1b6f652547",
+     "title": "NIST SSDF for Generative AI (SP 800-218A) mapped onto the supply-chain",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "supply_chain.ssdf_genai"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/supply_chain/ssdf_genai/ssdf_genai.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

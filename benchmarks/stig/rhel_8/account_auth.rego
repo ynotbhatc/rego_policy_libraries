@@ -6,14 +6,14 @@
 #   source: disa
 #   domains: [linux, rhel]
 #   coverage:
-#     checks: 10
-#     cited: 9
+#     checks: 11
+#     cited: 10
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.7.0
 package stig.rhel_8.account_auth
 
 # DISA STIG for RHEL 8 - Account and Authentication Module
@@ -162,15 +162,39 @@ finding_rhel_08_020200 := {
 	"fix_text": "Set PASS_MAX_DAYS 180 in /etc/login.defs",
 }
 
-# RHEL-08-020012 | V-230334 | CAT II - Lockout time 15 minutes
+# The faillock counting window (fail_interval, seconds). DISA splits it by minor release, and the two check
+# texts differ (U_RHEL_8_V2R9_STIG.zip, Manual XCCDF, benchmark date 30 Sep 2026,
+# https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_8_V2R9_STIG.zip):
+#   RHEL-08-020012 (RHEL 8.0 and 8.1; "if the system is RHEL version 8.2 or newer, this check is not
+#     applicable"): 'If the "fail_interval" option is not set to "900" or less (but not "0") on the "preauth"
+#     lines with the "pam_faillock.so" module, or is missing from this line, this is a finding.'
+#   RHEL-08-020013 (RHEL 8.2 or newer; "if the system is RHEL version 8.0 or 8.1, this check is not
+#     applicable"): 'If the "fail_interval" option is not set to "900" or more, is missing or commented out,
+#     this is a finding.'
+# The release is input.os_release.version_id ("8.10"). When it is not collected neither rule can be set aside,
+# so both are evaluated and only 900 satisfies both.
+# Until 2026-12-16 RHEL-08-020012 read pam_config.lockout_time (the collector's name for unlock_time) and
+# passed at 900 or more: the wrong option, and the opposite direction of this rule's own text.
+rhel8_minor := to_number(m[0][1]) if {
+	is_string(input.os_release.version_id)
+	m := regex.find_all_string_submatch_n(`^8\.([0-9]+)$`, input.os_release.version_id, 1)
+	count(m) == 1
+}
+
+# RHEL-08-020012 | V-230334 | CAT II - fail_interval 900 seconds or less, not 0 (RHEL 8.0 and 8.1)
 default lockout_duration := false
 
 lockout_duration if {
-	is_number(input.pam_config.lockout_time)
-	input.pam_config.lockout_time >= 900
+	is_number(input.pam_config.fail_interval)
+	input.pam_config.fail_interval > 0
+	input.pam_config.fail_interval <= 900
 }
 
-status_rhel_08_020012 := "Not_a_Finding" if lockout_duration
+na_rhel_08_020012 if rhel8_minor >= 2
+
+status_rhel_08_020012 := "Not_Applicable" if na_rhel_08_020012
+
+else := "Not_a_Finding" if lockout_duration
 
 else := "Open"
 
@@ -180,7 +204,32 @@ finding_rhel_08_020012 := {
 	"severity": "CAT II",
 	"rule_title": "RHEL 8 must automatically lock an account when three unsuccessful logon attempts occur during a 15-minute time period.",
 	"status": status_rhel_08_020012,
-	"fix_text": "Set unlock_time=900 in /etc/security/faillock.conf",
+	"fix_text": "RHEL 8.0 and 8.1: set fail_interval=900 (or less, not 0) on the pam_faillock.so preauth lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth",
+}
+
+# RHEL-08-020013 | V-230335 | CAT II - fail_interval 900 seconds or more (RHEL 8.2 or newer)
+default lockout_window_8_2 := false
+
+lockout_window_8_2 if {
+	is_number(input.pam_config.fail_interval)
+	input.pam_config.fail_interval >= 900
+}
+
+na_rhel_08_020013 if rhel8_minor < 2
+
+status_rhel_08_020013 := "Not_Applicable" if na_rhel_08_020013
+
+else := "Not_a_Finding" if lockout_window_8_2
+
+else := "Open"
+
+finding_rhel_08_020013 := {
+	"vuln_id": "V-230335",
+	"stig_id": "RHEL-08-020013",
+	"severity": "CAT II",
+	"rule_title": "RHEL 8 must automatically lock an account when three unsuccessful logon attempts occur during a 15-minute time period.",
+	"status": status_rhel_08_020013,
+	"fix_text": "RHEL 8.2 or newer: set fail_interval = 900 in /etc/security/faillock.conf",
 }
 
 # RHEL-08-020260 | V-230373 | CAT II - Inactive accounts lock after 35 days
@@ -239,6 +288,7 @@ cat_ii_findings := [
 	finding_rhel_08_020230,
 	finding_rhel_08_020200,
 	finding_rhel_08_020012,
+	finding_rhel_08_020013,
 	finding_rhel_08_020260,
 	finding_rhel_08_020240,
 ]

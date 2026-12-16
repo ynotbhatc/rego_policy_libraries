@@ -2,7 +2,7 @@
  "catalog": {
   "uuid": "c05c5cfb-16d5-5b61-a6ba-592ba1da136e",
   "metadata": {
-   "title": "Rego Policy Libraries — cms_mars_e (CMS MARS-E 2.0 (2015, superseded by ARC-AMPE) — 352 security and privacy controls, attested)",
+   "title": "Rego Policy Libraries — cms_mars_e (CMS Minimum Acceptable Risk Standards for Exchanges (MARS-E) 2.0 — Volume III: Catalog of Minimum)",
    "last-modified": "2026-12-09T00:00:00Z",
    "version": "2.7.0",
    "oscal-version": "1.2.3",
@@ -46,7 +46,7 @@
    {
     "id": "cms_mars_e-cms_mars_e_main",
     "class": "rego-module",
-    "title": "CMS MARS-E 2.0 (2015, superseded by ARC-AMPE) — 352 security and privacy controls, attested",
+    "title": "CMS Minimum Acceptable Risk Standards for Exchanges (MARS-E) 2.0 — Volume III: Catalog of Minimum",
     "props": [
      {
       "name": "rego-package",
@@ -11787,7 +11787,7 @@
    "resources": [
     {
      "uuid": "7409f3ea-0ec6-5e49-8d0a-b41815aac7c0",
-     "title": "CMS MARS-E 2.0 (2015, superseded by ARC-AMPE) — 352 security and privacy controls, attested",
+     "title": "CMS Minimum Acceptable Risk Standards for Exchanges (MARS-E) 2.0 — Volume III: Catalog of Minimum",
      "props": [
       {
        "name": "rego-package",

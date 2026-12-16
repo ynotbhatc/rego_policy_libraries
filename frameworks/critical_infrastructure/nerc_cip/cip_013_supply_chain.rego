@@ -11,7 +11,7 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
 #     as_of: v2.5.0
 package nerc_cip.cip_013
@@ -166,7 +166,10 @@ date_problem(v) := "missing" if not date_ns(v)
 vendor_risk_assessment_current(vendor) if {
 	assessment := input.vendor_risk_assessments[vendor.vendor_id]
 	assessment.completed == true
-	age_days(assessment.completion_date) <= 1095 # 3 years
+
+	# 3 years is an interval of this library: CIP-013-2 R1.1 requires the plan to identify and assess the risks
+	# and sets no reassessment interval (R3 is the 15-calendar-month review of the plan itself)
+	age_days(assessment.completion_date) <= 1095
 	assessment.risks_identified == true
 	assessment.mitigation_plan_exists == true
 }
@@ -345,7 +348,7 @@ violations contains v if {
 		"requirement": "R1.1",
 		"severity": "high",
 		"description": "Vendor risk assessments not current for one or more high/medium criticality vendors",
-		"remediation": "Conduct comprehensive vendor risk assessments within 3 years for all critical vendors",
+		"remediation": "Conduct comprehensive vendor risk assessments for all critical vendors and keep them no older than 3 years (an interval of this library: CIP-013-2 sets no reassessment interval)",
 	}
 }
 
@@ -534,3 +537,43 @@ report := {
 	"violations": violations,
 	"violation_count": count(violations),
 }
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus the control counts the
+# product reads. One control is one entry of report.requirements, the requirement checks this module makes; a
+# control fails when its check is not true. An entry whose key says "advisory" is reported and not scored (it
+# does not feed `compliant`), so it is not a control. violation_count stays the finding count: a per-item rule yields one
+# finding per person, system or link, so findings are not controls. With no facts supplied every control fails
+# (a per-item check over an empty list is true on its own), and a report that is not compliant never states zero
+# failed controls.
+default _facts_supplied := false
+
+_facts_supplied if {
+	is_object(input)
+	count(object.keys(input)) > 0
+}
+
+_scored_requirements := {k: ok | some k, ok in report.requirements; not contains(k, "advisory")}
+
+total_controls := count(_scored_requirements)
+
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+
+default failed_controls := 0
+
+failed_controls := total_controls if not _facts_supplied
+
+failed_controls := _requirements_not_met if {
+	_facts_supplied
+	compliant
+}
+
+failed_controls := max([_requirements_not_met, 1]) if {
+	_facts_supplied
+	not compliant
+}
+
+compliance_report := object.union(report, {
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+})

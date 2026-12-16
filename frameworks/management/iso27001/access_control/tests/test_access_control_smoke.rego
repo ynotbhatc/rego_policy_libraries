@@ -9,3 +9,9 @@ test_access_control_loads_on_empty_input if {
 	m := data.iso27001.access_control with input as {}
 	is_object(m)
 }
+
+test_access_control_fail_closed_on_empty_input if {
+	data.iso27001.access_control.compliance_details.overall_compliant == false with input as {}
+	data.iso27001.access_control.compliant == false with input as {}
+	data.iso27001.access_control.password_policy_compliant == false with input as {}
+}

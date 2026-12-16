@@ -92,7 +92,11 @@ cert_algorithm_strong(device) if {
 
 key_rotation_current(device) if {
 	last_rotation_ns := time.parse_rfc3339_ns(device.key_management.last_rotation_date)
-	time.now_ns() - last_rotation_ns <= ninety_days_ns
+
+	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
+	now_ns := time.now_ns()
+	last_rotation_ns <= now_ns
+	now_ns - last_rotation_ns <= ninety_days_ns
 }
 
 keys_in_secure_storage(device) if {

@@ -1,13 +1,13 @@
 # METADATA
-# title: "Iso27701 Main"
+# title: "ISO/IEC 27701:2025 - 108 items (30 clause rows, 78 Annex A controls): ids from public sources, titles in the library's own wording"
 # custom:
 #   class: compliance
 #   framework: iso27701
 #   source: iso
 #   domains: [privacy, isms]
 #   coverage:
-#     checks: 108
-#     cited: 108
+#     checks: 110
+#     cited: 110
 #     expected: 108
 #     found: 108
 #     scope: directory
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package iso27701.main
 
 import rego.v1
@@ -104,6 +104,8 @@ edition := "2025"
 
 current_edition := "2025"
 
+# The "title" of each row is this library's descriptive wording. It is not the title ISO/IEC 27701:2025 gives the
+# clause or control: the standard's text is licensed and is not reproduced here.
 controls := {
 	"C.4.1": {"group": "clauses", "ref": "Clause 4.1", "title": "Organisational context covers privacy and the PII controller or processor role"},
 	"C.4.2": {"group": "clauses", "ref": "Clause 4.2", "title": "Interested parties with a stake in PII processing and their requirements"},
@@ -250,7 +252,7 @@ evidence_spec := {
 	"A.3.24": [
 		{"fact": "backup.configured", "test": "true"},
 		{"fact": "backup.encrypted", "test": "true"},
-		{"fact": "backup.last_success_age_days", "test": "max", "limit": 7},
+		{"fact": "backup.last_success_age_days", "test": "max", "limit": 7, "odp": "backup_max_age_days"},
 	],
 	# 2019 6.9.4.1 and 6.9.4.2 are one control in 2025: it passes only when all four facts do.
 	"A.3.25": [
@@ -260,11 +262,11 @@ evidence_spec := {
 		{"fact": "logging.log_access_restricted", "test": "true"},
 	],
 	"A.1.4.10": [
-		{"fact": "transport.tls_min_version", "test": "min", "limit": 1.2},
+		{"fact": "transport.tls_min_version", "test": "min", "limit": 1.2, "odp": "tls_min_version", "below": 2},
 		{"fact": "transport.cleartext_services_enabled", "test": "zero"},
 	],
 	"A.2.4.4": [
-		{"fact": "transport.tls_min_version", "test": "min", "limit": 1.2},
+		{"fact": "transport.tls_min_version", "test": "min", "limit": 1.2, "odp": "tls_min_version", "below": 2},
 		{"fact": "transport.cleartext_services_enabled", "test": "zero"},
 	],
 }
@@ -398,27 +400,77 @@ _meets(f) if {
 	v == 0
 }
 
+# Limits (threshold review 2026-12-04). The numbers in evidence_spec are this library's defaults, not values
+# from ISO/IEC 27701. A limit that names an "odp" is replaced by the organization's own value when
+# input.iso27701.org_defined.<odp> is sent (backup_max_age_days, tls_min_version); a value that is sent but is
+# not a number above zero makes the fact fail. A "max" fact is an age and must be zero or more; a "min" fact
+# with "below" must stay under it (a TLS version is 1.x: the number 3 would be SSL 3 and passed `>= 1.2`).
+_limit_supplied(f) := object.get(input, ["iso27701", "org_defined", f.odp], null)
+
+_limit(f) := f.limit if not f.odp
+
+_limit(f) := f.limit if _limit_supplied(f) == null
+
+_limit(f) := v if {
+	v := _limit_supplied(f)
+	is_number(v)
+	v > 0
+}
+
+_limit_basis(f) := "library default, not a value from ISO/IEC 27701" if not f.odp
+
+_limit_basis(f) := sprintf("library default, not a value from ISO/IEC 27701; set input.iso27701.org_defined.%s", [f.odp]) if _limit_supplied(f) == null
+
+_limit_basis(f) := sprintf("organization-defined, input.iso27701.org_defined.%s", [f.odp]) if {
+	_limit_supplied(f) != null
+	_limit(f)
+}
+
+_under_ceiling(f, _) if not f.below
+
+_under_ceiling(f, v) if v < f.below
+
 _meets(f) if {
 	f.test == "max"
 	v := _fact(f)
 	is_number(v)
-	v <= f.limit
+	v >= 0
+	v <= _limit(f)
 }
 
 _meets(f) if {
 	f.test == "min"
 	v := _fact(f)
 	is_number(v)
-	v >= f.limit
+	v >= _limit(f)
+	_under_ceiling(f, v)
 }
 
 _want := {"true": "true", "false": "false", "zero": "0"}
 
 _wanted(f) := _want[f.test]
 
-_wanted(f) := sprintf("at most %v", [f.limit]) if f.test == "max"
+_wanted(f) := sprintf("from 0 to at most %v (%s)", [_limit(f), _limit_basis(f)]) if {
+	f.test == "max"
+	_limit(f)
+}
 
-_wanted(f) := sprintf("at least %v", [f.limit]) if f.test == "min"
+_wanted(f) := sprintf("at least %v (%s)", [_limit(f), _limit_basis(f)]) if {
+	f.test == "min"
+	_limit(f)
+	not f.below
+}
+
+_wanted(f) := sprintf("at least %v and below %v (%s)", [_limit(f), f.below, _limit_basis(f)]) if {
+	f.test == "min"
+	_limit(f)
+	f.below
+}
+
+_wanted(f) := sprintf("a usable limit: input.iso27701.org_defined.%s is %s and must be a number above zero", [f.odp, json.marshal(_limit_supplied(f))]) if {
+	f.test in {"max", "min"}
+	not _limit(f)
+}
 
 _missing_facts(id) := sort([concat("", ["input.iso27701.evidence.", f.fact]) |
 	some f in evidence_spec[id]
@@ -691,7 +743,87 @@ _unverified := [
 	"Annexes C, D and E (29100, GDPR, 27018 and 29151 mappings) are not carried",
 ]
 
+# ── Organization parameters in the report (review 2026-12-16) ────────────────────────────────
+# A parameter block that is present must be an object: a string or an array used to be ignored without a word.
+# Every parameter this module applies is listed in the report (organization_parameters) with the value applied,
+# this library's default and where the value came from. Each value looser than the default (a larger "max"
+# limit, a smaller "min" limit) gets a notice, also listed in parameter_notices. A notice is information: it
+# does not change which values pass.
+_op_path := "input.iso27701.org_defined"
+
+_op_spec := {
+	"backup_max_age_days": {"default": 7, "limit": "max"},
+	"tls_min_version": {"default": 1.2, "limit": "min"},
+}
+
+_op_block_not_object := type_name(block) if {
+	block := object.get(input, ["iso27701", "org_defined"], {})
+	not is_object(block)
+}
+
+_op_raw(name) := object.get(input, ["iso27701", "org_defined", name], null)
+
+default _op_applied(_) := null
+
+_op_applied(name) := _limit({"limit": _op_spec[name].default, "odp": name})
+
+_op_source(name) := "organization" if {
+	_op_raw(name) != null
+	_op_applied(name) == _op_raw(name)
+} else := "not usable" if {
+	_op_raw(name) != null
+	_op_applied(name) == null
+} else := "library default" if {
+	_op_applied(name) != null
+} else := "not supplied"
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "max"
+	_op_applied(name) > _op_spec[name].default
+}
+
+_op_looser(name) if {
+	_op_source(name) == "organization"
+	is_number(_op_spec[name].default)
+	_op_spec[name].limit == "min"
+	_op_applied(name) < _op_spec[name].default
+}
+
+_op_notice(name) := sprintf("%s.%s is %v, looser than this library's default of %v; the organization set it", [_op_path, name, _op_applied(name), _op_spec[name].default])
+
+_op_notice_part(name) := {"looser_than_default": true, "notice": _op_notice(name)} if {
+	_op_looser(name)
+} else := {"looser_than_default": false}
+
+organization_parameters := [object.union(
+	{
+		"name": name,
+		"path": sprintf("%s.%s", [_op_path, name]),
+		"value": _op_applied(name),
+		"library_default": _op_spec[name].default,
+		"source": _op_source(name),
+		"limit": _op_spec[name].limit,
+	},
+	_op_notice_part(name),
+) |
+	some name in sort(object.keys(_op_spec))
+]
+
+parameter_notices := [_op_notice(name) |
+	some name in sort(object.keys(_op_spec))
+	_op_looser(name)
+]
+
+_input_notes contains msg if {
+	t := _op_block_not_object
+	msg := sprintf("ISO 27701 input: input.iso27701.org_defined is not an object (got %s); this library's default limits apply", [t])
+}
+
 compliance_report := {
+	"organization_parameters": organization_parameters,
+	"parameter_notices": parameter_notices,
 	"framework": "ISO/IEC 27701 Privacy Information Management System",
 	"framework_key": "iso27701",
 	"standard": "ISO/IEC 27701:2025 — Privacy Information Management System (standalone)",
