@@ -9,7 +9,10 @@ test_compliance_report_defined_on_empty_input if {
 	r := main.compliance_report with input as {}
 	r.framework == "EU Cyber Resilience Act (CRA)"
 	r.regulation == "Regulation (EU) 2024/2847"
-	r.total_controls == 242
+	r.total_controls == 196
+	r.good_practice_total == 49
+	is_number(r.good_practice_count)
+	r.good_practice_met == false
 	is_number(r.violation_count)
 }
 
@@ -211,7 +214,7 @@ test_non_eu_manufacturer_without_authorised_rep_is_a_practice_finding if {
 	# advisory since 2026-12-07: reported, and not among the violations
 	hits := [v |
 		some v in main.compliance_report.advisories with input as inp
-		startswith(v, "CRA Art.18 (practice, not a CRA clause): Non-EU manufacturer has not appointed")
+		startswith(v, "Good practice (not a requirement of the regulation): Non-EU manufacturer has not appointed")
 	]
 	count(hits) > 0
 	not_v := [v | some v in main.violations with input as inp; contains(v, "Non-EU manufacturer has not appointed")]
@@ -230,7 +233,7 @@ test_auth_rep_cannot_assume_conformity_assessment if {
 	# mandate, not the conformity assessment of the second subparagraph.
 	hits := [v |
 		some v in main.compliance_report.advisories with input as inp
-		startswith(v, "CRA Art.18 (practice, not a CRA clause): Manufacturer's obligation to perform conformity assessment")
+		startswith(v, "Good practice (not a requirement of the regulation): The manufacturer's conformity assessment has been delegated")
 	]
 	count(hits) > 0
 }
@@ -423,8 +426,8 @@ test_marketplace_must_designate_single_point_of_contact if {
 		"products_offered": {"includes_products_with_digital_elements": true},
 	}}
 	hits := [v |
-		some v in main.violations with input as inp
-		contains(v, "Marketplace due diligence")
+		some v in main.good_practice with input as inp
+		contains(v, "marketplace due diligence")
 		contains(v, "single point of contact")
 	]
 	count(hits) > 0
@@ -439,8 +442,8 @@ test_marketplace_must_action_takedown_within_48h if {
 		"authority_takedown_order_actioned": false,
 	}}
 	hits := [v |
-		some v in main.violations with input as inp
-		contains(v, "Marketplace due diligence")
+		some v in main.good_practice with input as inp
+		contains(v, "marketplace due diligence")
 		contains(v, "48h")
 	]
 	count(hits) > 0
@@ -453,8 +456,8 @@ test_marketplace_random_check_sample_below_one_percent_violates if {
 		"random_checks": {"performed": true, "sample_size_pct": 0.5},
 	}}
 	hits := [v |
-		some v in main.violations with input as inp
-		contains(v, "Marketplace due diligence")
+		some v in main.good_practice with input as inp
+		contains(v, "marketplace due diligence")
 		contains(v, "0.5")
 	]
 	count(hits) > 0
@@ -469,7 +472,7 @@ test_marketplace_high_severity_listing_must_be_removed if {
 		"listing_removed": false,
 	}}
 	hits := [v |
-		some v in main.violations with input as inp
+		some v in main.good_practice with input as inp
 		contains(v, "high-severity non-compliant listing")
 	]
 	count(hits) > 0
@@ -580,8 +583,8 @@ test_exemption_basis_must_be_documented if {
 		"process": {"exemption_basis_documented": false},
 	}}
 	hits := [v |
-		some v in main.violations with input as inp
-		contains(v, "Scope hygiene")
+		some v in main.good_practice with input as inp
+		startswith(v, "Good practice (not a requirement of the regulation): ")
 		contains(v, "audit trail")
 	]
 	count(hits) > 0
@@ -636,8 +639,8 @@ test_crypto_evidence_module_appears if {
 test_missing_crypto_policy_maps_to_annex_i_part_i_2e if {
 	inp := {}
 	hits := [v |
-		some v in main.violations with input as inp
-		contains(v, "Annex I Part I (2)(e) (via ISO 27001 A.10.1.1)")
+		some v in main.good_practice with input as inp
+		contains(v, "No documented cryptographic policy")
 	]
 	count(hits) > 0
 }
@@ -665,8 +668,8 @@ test_deprecated_protocol_fires_annex_i_part_i_2e if {
 test_no_anti_rollback_fires_annex_i_part_i_2f if {
 	inp := {"cryptography": {"signing": {"anti_rollback_enforced": false}}}
 	hits := [v |
-		some v in main.violations with input as inp
-		contains(v, "CRA Annex I Part I (2)(f): Anti-rollback")
+		some v in main.good_practice with input as inp
+		startswith(v, "Good practice (not a requirement of the regulation): Anti-rollback")
 		contains(v, "Anti-rollback")
 	]
 	count(hits) > 0
@@ -678,8 +681,8 @@ test_signing_without_hardware_backed_storage_fires_part_i_2f_2d if {
 		"hardware_backed_key_storage": false,
 	}}}
 	hits := [v |
-		some v in main.violations with input as inp
-		contains(v, "CRA Annex I Part I (2)(f) (interaction with (2)(d)): Signing keys")
+		some v in main.good_practice with input as inp
+		startswith(v, "Good practice (not a requirement of the regulation): Signing keys not held in hardware-backed storage")
 	]
 	count(hits) > 0
 }
@@ -812,4 +815,72 @@ test_final_report_clock_runs_from_fix_availability if {
 	}}
 	hits := count([v | some v in main.violations with input as inp; contains(v, "Art.14(2)(c)")])
 	hits == 0
+}
+
+# ── Good practice (owner decision 2026-12-16) ────────────────────────────
+# A check with no provision in Regulation (EU) 2024/2847 behind it is kept and reported in `good_practice`. It
+# names no article or annex and takes no part in the verdict or in total_controls. Before, a marketplace gap, a
+# missing PSIRT role or a module without FIPS validation each made the CRA verdict false.
+test_good_practice_findings_carry_the_marker_and_no_citation if {
+	r := main.compliance_report with input as {}
+	r.good_practice_count > 0
+	r.good_practice_count == count(r.good_practice)
+	every g in r.good_practice {
+		startswith(g, "Good practice (not a requirement of the regulation)")
+		not regex.match(`Art\.\s?\d|Annex [IVX]+|CRA Art`, g)
+	}
+}
+
+test_no_violation_is_labelled_practice if {
+	r := main.compliance_report with input as {}
+	every v in r.violations {
+		not contains(lower(v), "good practice")
+		not contains(v, "not a CRA")
+		not contains(v, "non-CRA")
+	}
+}
+
+test_good_practice_lists_do_not_overlap_violations if {
+	r := main.compliance_report with input as {}
+	count({g | some g in r.good_practice} & {v | some v in r.violations}) == 0
+	r.advisories == r.good_practice
+	r.advisory_count == r.good_practice_count
+}
+
+test_report_contract_stays_numeric if {
+	r := main.compliance_report with input as {}
+	is_number(r.total_controls)
+	is_array(r.violations)
+	is_number(r.violation_count)
+	is_number(r.failed_controls)
+	r.failed_controls <= r.total_controls
+	is_number(r.good_practice_total)
+	is_number(r.good_practice_count)
+}
+
+test_totals_are_the_sum_of_the_module_reports if {
+	mods := [
+		data.cra.essential_requirements, data.cra.vulnerability_handling, data.cra.incident_reporting,
+		data.cra.technical_documentation, data.cra.conformity_assessment, data.cra.manufacturer_obligations,
+		data.cra.authorised_representative, data.cra.importer_obligations, data.cra.distributor_obligations,
+		data.cra.oss_steward, data.cra.user_information, data.cra.declaration_of_conformity,
+		data.cra.substantial_modification, data.cra.foss_exclusion,
+		data.cra.supply_chain_evidence, data.cra.crypto_evidence,
+	]
+	sum([m.compliance_report.controls_evaluated | some m in mods]) == main.total_controls
+
+	# cra.online_marketplace is good practice only: its 13 checks are in the second total, not in the first
+	om := data.cra.online_marketplace.compliance_report
+	om.basis == "good_practice"
+	sum([object.get(m.compliance_report, "good_practice_evaluated", 0) | some m in mods]) + om.good_practice_evaluated == main.good_practice_total
+}
+
+test_module_summary_counts_good_practice if {
+	r := main.compliance_report with input as {"online_marketplace": {
+		"is_marketplace_provider": true,
+		"products_offered": {"includes_products_with_digital_elements": true},
+	}}
+	r.module_summary.online_marketplace.violations == 0
+	r.module_summary.online_marketplace.compliant == true
+	r.module_summary.online_marketplace.good_practice > 0
 }

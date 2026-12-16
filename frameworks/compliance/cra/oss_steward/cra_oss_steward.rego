@@ -62,6 +62,11 @@ import rego.v1
 
 default compliant := false
 
+# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+default good_practice_met := false
+
+good_practice_met if count(good_practice) == 0
+
 # Threshold — Art. 3(14). A steward classification applies only if ALL
 # definition elements hold; entities below the threshold have no
 # Article 24 obligations (most open-source projects have no steward).
@@ -200,10 +205,10 @@ violation contains msg if {
 # Art. 14(1)/(7): the notification goes to the CSIRT designated as
 # coordinator of the relevant Member State; identify it in advance
 # (ORC WG practice: name it in SECURITY.md).
-violation contains msg if {
+good_practice contains msg if {
 	applies_to_entity
 	note := _unmet(_root, ["oss_steward", "csirt_coordinator_identified"])
-	text := "CRA Art.14(1)/(7) readiness: OSS steward has not identified the CSIRT designated as coordinator that would receive its notifications"
+	text := "Good practice (not a requirement of the regulation): OSS steward has not identified the CSIRT designated as coordinator that would receive its notifications"
 	msg := concat("", [text, note])
 }
 
@@ -242,13 +247,20 @@ compliant if {
 	count(violation) == 0
 }
 
+# Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
+# is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
+# `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
 compliance_report := {
 	"family": "Article 24",
 	"name": "Open-source software steward obligations",
-	"controls_evaluated": 13,
+	"controls_evaluated": 12,
 	"fines_note": "Art.64(10)(b): administrative fines do not apply to infringements by open-source software stewards",
 	"violations": violation,
 	"violation_count": count(violation),
+	"good_practice_evaluated": 1,
+	"good_practice": good_practice,
+	"good_practice_count": count(good_practice),
+	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 }
 

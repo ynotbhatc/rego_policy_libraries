@@ -26,7 +26,9 @@ import rego.v1
 # violations. This avoids redefining SBOM / signing / provenance rules
 # in CRA-native form; instead it consumes the SLSA evidence the
 # organisation is already producing and emits CRA-language findings
-# alongside SLSA's own output.
+# alongside SLSA's own output. Four findings name things the regulation does not (PURL identifiers, license
+# fields, an OIDC signing identity, pinned dependency versions): they are good practice and are reported in
+# `good_practice` (owner decision 2026-12-16).
 #
 # Input shape: the SAME input the supply_chain.slsa module consumes
 # (artifact metadata, provenance attestation, SBOM, dependencies,
@@ -34,6 +36,11 @@ import rego.v1
 # own — only translation of upstream findings.
 
 default compliant := false
+
+# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+default good_practice_met := false
+
+good_practice_met if count(good_practice) == 0
 
 # Helper — predicate over SLSA's violation set
 slsa_finding(substr) if {
@@ -53,14 +60,14 @@ violation contains msg if {
 	msg := "CRA Annex I Part II (1) (via SLSA): SBOM not in a machine-readable format (SPDX-2.x or CycloneDX-1.x required)"
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	slsa_finding("SBOM components are missing PURL")
-	msg := "CRA Annex I Part II (1) (via SLSA): SBOM components missing PURL (Package URL) identifiers — top-level dependencies not unambiguously documented"
+	msg := "Good practice (not a requirement of the regulation): SBOM components missing PURL (Package URL) identifiers (SLSA finding)"
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	slsa_finding("SBOM components missing license")
-	msg := "CRA Annex I Part II (1) (via SLSA): SBOM components missing license declarations — the component record that third-party due diligence (Art.13(5)) relies on is incomplete"
+	msg := "Good practice (not a requirement of the regulation): SBOM components missing license declarations (SLSA finding)"
 }
 
 violation contains msg if {
@@ -80,9 +87,9 @@ violation contains msg if {
 	msg := "CRA Annex I Part I (2)(f) (via SLSA): Artifact signature verification failed — distributed artifact integrity is broken"
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	slsa_finding("Signing: Signing identity not from an approved OIDC provider")
-	msg := "CRA Annex I Part I (2)(f) (via SLSA): Signing identity not from an approved OIDC provider — tamper detection chain of trust is weakened"
+	msg := "Good practice (not a requirement of the regulation): Signing identity not from an approved OIDC provider (SLSA finding)"
 }
 
 # ── Third-party component due diligence (CRA Art.13(5), 13(6)) ─────────────────
@@ -100,9 +107,9 @@ violation contains msg if {
 	msg := "CRA Art.13(6) + Annex I Part II (2) (via SLSA): Critical CVE in third-party component with no documented exemption — remediation process obligation triggered"
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	slsa_finding("Dependencies: Floating version constraint")
-	msg := "CRA Art.13(5) (via SLSA): Floating version constraint in dependencies — third-party component due diligence requires reproducible builds"
+	msg := "Good practice (not a requirement of the regulation): Floating version constraint in dependencies: builds are not reproducible (SLSA finding)"
 }
 
 # ── Provenance mapping (CRA Art.31 + Annex VII technical documentation) ──
@@ -145,12 +152,19 @@ compliant if count(violation) == 0
 slsa_violations := slsa.violations
 slsa_compliant := slsa.compliant
 
+# Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
+# is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
+# `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
 compliance_report := {
 	"family": "Supply-chain evidence integration",
 	"name": "CRA × SLSA findings bridge",
-	"controls_evaluated": 14,
+	"controls_evaluated": 10,
 	"violations": violation,
 	"violation_count": count(violation),
+	"good_practice_evaluated": 4,
+	"good_practice": good_practice,
+	"good_practice_count": count(good_practice),
+	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 	"upstream": {
 		"module": "data.supply_chain.slsa",

@@ -48,7 +48,7 @@ import rego.v1
 # module returns ZERO violations — an out-of-scope entity has no CRA
 # obligations. Violations are emitted only when an asserted exemption
 # conflicts with commercial markers (mis-claim detection), plus two
-# self-assessment hygiene checks (library practice, not CRA duties).
+# self-assessment hygiene checks (good practice, reported in `good_practice`; not CRA duties).
 
 # `default compliant := true` used to sit here: the rule below could then never make `compliant`
 # false, because when violations existed the default still applied. The default is false; an
@@ -57,6 +57,11 @@ import rego.v1
 # Decisions 2026-10-19: `claimed_exemption` must be declared (false = no claim, no obligation), and a
 # claimed exemption must declare every commercial marker (an undeclared marker is not "false").
 default compliant := false
+
+# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+default good_practice_met := false
+
+good_practice_met if count(good_practice) == 0
 
 default exempt := false
 
@@ -137,21 +142,21 @@ violation contains msg if {
 	msg := "CRA recital 18 (mis-claim): the claimant integrates this software into its own commercial product placed on the EU market — the exclusion does not cover that product"
 }
 
-# ── Self-assessment hygiene (library practice — NOT CRA obligations) ───────
+# ── Self-assessment hygiene (good practice — NOT CRA obligations) ───────
 # An out-of-scope entity has no CRA duties; documenting the basis for
 # the claim is prudent practice for when the facts change.
 
-violation contains msg if {
+good_practice contains msg if {
 	input.foss.claimed_exemption == true
 	note := _unmet(_root, ["foss", "process", "exemption_basis_documented"])
-	text := "Scope hygiene (not a CRA obligation): exclusion claimed but the basis for the claim is not documented — no audit trail if commercial facts change"
+	text := "Good practice (not a requirement of the regulation): exclusion claimed but the basis for the claim is not documented — no audit trail if commercial facts change"
 	msg := concat("", [text, note])
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	input.foss.claimed_exemption == true
 	note := _unmet(_root, ["foss", "process", "exemption_basis_reviewed_annually"])
-	text := "Scope hygiene (not a CRA obligation): exclusion basis is not reviewed periodically — monetisation and distribution facts drift"
+	text := "Good practice (not a requirement of the regulation): exclusion basis is not reviewed periodically — monetisation and distribution facts drift"
 	msg := concat("", [text, note])
 }
 
@@ -166,12 +171,19 @@ exemption_status := {
 	"misclaim": count(violation) > 0,
 }
 
+# Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
+# is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
+# `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
 compliance_report := {
 	"family": "Scope — Art.3(22), recitals 15/18",
 	"name": "Free and open-source software exclusion (boundary check)",
-	"controls_evaluated": 7,
+	"controls_evaluated": 5,
 	"violations": violation,
 	"violation_count": count(violation),
+	"good_practice_evaluated": 2,
+	"good_practice": good_practice,
+	"good_practice_count": count(good_practice),
+	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 	"exempt": exempt,
 	"exemption_status": exemption_status,
