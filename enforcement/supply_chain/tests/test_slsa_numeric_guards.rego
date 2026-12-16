@@ -36,7 +36,7 @@ test_null_required_level_is_a_finding if {
 test_text_required_level_is_a_finding_and_default_applies if {
 	vs := data.supply_chain.slsa_governance.violations with input as {"policy": {"required_slsa_level": "x"}}
 	"SLSA Level: evidence missing - input.policy.required_slsa_level is not a number" in vs
-	"SLSA Level 2: Source code not in a version control system" in vs
+	"SLSA Source track: Source code not in a version control system (Source Level 1: Version controlled)" in vs
 }
 
 test_numeric_required_level_unchanged if {

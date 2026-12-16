@@ -41,6 +41,7 @@ all_pass := {
 
 bool_facts := [
 	["provenance", "present"],
+	["provenance", "signed"],
 	["provenance", "unforgeable"],
 	["build", "scripted"],
 	["build", "service_generated_provenance"],
@@ -102,7 +103,14 @@ _level_not_reached(path, doc) if {
 	slsa.current_slsa_level < 3 with input as doc
 }
 
-level_facts := {p | some p in array.slice(bool_facts, 0, 9)}
+level_facts := {
+	["provenance", "present"],
+	["provenance", "signed"],
+	["provenance", "unforgeable"],
+	["build", "hosted"],
+	["build", "hardened"],
+	["build", "isolated"],
+}
 
 test_boolean_false_keeps_plain_finding_without_type_finding if {
 	doc := with_leaf(all_pass, ["build", "hardened"], false)
@@ -126,42 +134,7 @@ test_string_required_level_false_is_reported if {
 	"SLSA Level: evidence missing - input.policy.required_slsa_level is not a number" in vs
 }
 
-# ---------------------------------------------------------------------------
-# Two packages, one document, one answer: the overlay (benchmarks/supply_chain/slsa/slsa.rego) and the governance
-# gate read the same fact names, so the all-pass document above feeds both and they report the same build level.
-# ---------------------------------------------------------------------------
-
-test_levels_agree_all_true if {
-	slsa.current_slsa_level == 3 with input as all_pass
-	overlay.report.build_level == 3 with input as all_pass
-}
-
-test_levels_agree_all_string_false if {
-	doc := all_leaves("false")
-	slsa.current_slsa_level == 0 with input as doc
-	overlay.report.build_level == 0 with input as doc
-}
-
-test_levels_agree_all_boolean_false if {
-	doc := all_leaves(false)
-	slsa.current_slsa_level == 0 with input as doc
-	overlay.report.build_level == 0 with input as doc
-}
-
-test_levels_agree_on_bad_type_matrix if {
-	every value in ["true", "false", 1, null] {
-		doc := all_leaves(value)
-		slsa.current_slsa_level == 0 with input as doc
-		overlay.report.build_level == 0 with input as doc
-	}
-}
-
-# Mixed: provenance and signing hold, the build platform is not hardened: level 2 in both.
-test_levels_agree_mixed if {
-	doc := with_leaf(all_pass, ["build", "hardened"], false)
-	slsa.current_slsa_level == 2 with input as doc
-	overlay.report.build_level == 2 with input as doc
-}
+# The two modules report the same Build level: enforcement/supply_chain/tests/test_slsa_levels_agree.rego.
 
 # One document satisfies both modules, and the whole substrate baseline with them. Before 2026-12-16 this was
 # not possible: input.dependencies was an object for the substrate and an array for the gate.
@@ -214,6 +187,7 @@ test_retired_name_is_reported_and_does_not_pass if {
 # the level facts among them keep the level from being reached when only the old name is sent
 test_retired_level_fact_does_not_reach_level_3 if {
 	every r in array.slice(retired, 0, 5) {
+		r.new in level_facts
 		doc := _sent_under_old_name(r)
 		slsa.current_slsa_level < 3 with input as doc
 	}
@@ -223,7 +197,7 @@ test_retired_provenance_exists_alone_is_no_provenance if {
 	vs := slsa.violations with input as {"provenance": {"exists": true}}
 	"SLSA: Build provenance attestation is missing" in vs
 	"SLSA: evidence invalid - input.provenance.exists was renamed input.provenance.present" in vs
-	slsa.current_slsa_level == 0 with input as {"provenance": {"exists": true}, "build": {"scripted": true}}
+	slsa.current_slsa_level == 0 with input as {"provenance": {"exists": true, "signed": true}, "build": {"hosted": true}}
 }
 
 test_retired_artifact_signed_alone_is_unsigned if {
