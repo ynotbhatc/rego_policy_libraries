@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 14
-#     cited: 9
-#     density: sized
-#     basis: size
+#     checks: 4
+#     cited: 1
+#     density: section
+#     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cra.crypto_evidence
 
 import data.iso27001.cryptography as iso_crypto
@@ -35,10 +35,14 @@ import rego.v1
 
 default compliant := false
 
-# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+# true when no good-practice finding is raised and every fact that switches a good-practice check on is stated;
+# it is reported beside `compliant` and never feeds it
 default good_practice_met := false
 
-good_practice_met if count(good_practice) == 0
+good_practice_met if {
+	count(good_practice) == 0
+	count(good_practice_applicability) == 0
+}
 
 # Helper — true if the named ISO 27001 boolean rule does NOT hold.
 iso_failed(rule_name) if {
@@ -111,16 +115,115 @@ violation contains "CRA Annex I Part I (2)(e): evidence missing — cryptography
 	not _listed(["cryptography", "ciphers_in_use"])
 }
 
+# Names are compared after normalising, because collectors, servers and libraries spell them differently
+# ("TLSv1.0", "TLS 1.0", "tls1_0", "Tls10"). Until 2026-12-16 the two checks compared the exact strings "SSLv2",
+# "SSLv3", "TLS1.0", "TLS1.1" and "DES", "3DES", "RC4", "MD5", "SHA1", "RC2", "EXPORT", so "TLSv1.0", "SSL 3.0",
+# "rc4" and "DES-CBC3-SHA" all passed.
+#
+# A protocol name is lower-cased and loses "v", spaces, "_", "-" and ".": "TLSv1.2", "TLS 1.2", "tls1_2" and
+# "TLS1.2" are all "tls12". Every name is then one of three things:
+#   deprecated    SSL 2.0 (RFC 6176), SSL 3.0 (RFC 7568), TLS 1.0, TLS 1.1 and DTLS 1.0 (RFC 8996): a finding
+#   recognised    TLS 1.2, TLS 1.3, DTLS 1.2, DTLS 1.3: passes
+#   anything else evidence invalid: the name does not say which protocol version is in use, and it does not pass
+_deprecated_protocols := {"ssl", "ssl2", "ssl20", "ssl3", "ssl30", "tls1", "tls10", "tls11", "dtls1", "dtls10"}
+
+_recognised_protocols := {"tls12", "tls13", "dtls12", "dtls13"}
+
+_protocol_key(name) := regex.replace(lower(name), `[v\s_.-]`, "")
+
+# The strings of a list fact; nothing when the fact is not a list (the evidence rule above reports that).
+_names(path) := [item |
+	value := _fact(_root, path)
+	is_array(value)
+	some item in value
+	is_string(item)
+]
+
 violation contains msg if {
-	some proto in input.cryptography.protocols_in_use
-	proto in {"SSLv2", "SSLv3", "TLS1.0", "TLS1.1"}
+	some proto in _names(["cryptography", "protocols_in_use"])
+	_protocol_key(proto) in _deprecated_protocols
 	msg := sprintf("CRA Annex I Part I (2)(e): Deprecated transport protocol '%s' in use — not state-of-the-art for transmission confidentiality", [proto])
 }
 
 violation contains msg if {
-	some cipher in input.cryptography.ciphers_in_use
-	cipher in {"DES", "3DES", "RC4", "MD5", "SHA1", "RC2", "EXPORT"}
+	some proto in _names(["cryptography", "protocols_in_use"])
+	key := _protocol_key(proto)
+	not key in _deprecated_protocols
+	not key in _recognised_protocols
+	msg := sprintf("CRA Annex I Part I (2)(e): evidence invalid: cryptography.protocols_in_use holds '%s', which is not a recognised protocol name (recognised: TLS 1.2, TLS 1.3, DTLS 1.2, DTLS 1.3; SSL, TLS 1.0, TLS 1.1 and DTLS 1.0 are reported as deprecated); transmission confidentiality cannot be verified", [proto])
+}
+
+# A cipher name is lower-cased and cut into tokens at every character that is not a letter or a digit, so a
+# weak algorithm is found inside a suite name in either spelling ("DES-CBC3-SHA", "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+# "3des-cbc") and is not found inside another word ("AES256-GCM-SHA384" holds no weak token). Every name is then
+# one of three things:
+#   weak          holds a weak token: single DES and triple DES, RC4, RC2, IDEA, MD5, SHA-1 (written "SHA" in
+#                 suite names), export-grade, NULL encryption, anonymous key exchange: a finding
+#   recognised    an authenticated-encryption (AEAD) suite or algorithm built only from the tokens below, in the
+#                 IANA spelling (TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384), the OpenSSL spelling
+#                 (ECDHE-RSA-AES256-GCM-SHA384, AES256-GCM-SHA384) or as a bare algorithm (AES-256-GCM,
+#                 CHACHA20-POLY1305): passes
+#   anything else evidence invalid: the name is not known to be state of the art (a CBC suite, a misspelling, a
+#                 label such as "strong"), and it does not pass
+_cipher_tokens(name) := [t | some t in regex.split(`[^a-z0-9]+`, lower(name)); t != ""]
+
+_weak_cipher_tokens := {
+	"des", "des40", "3des", "des3", "cbc3", "ede", "ede3", "tripledes", "tdea",
+	"rc4", "arcfour", "rc2", "idea", "md5", "sha", "sha1",
+	"exp", "export", "export40", "export1024", "exp1024",
+	"null", "enull", "anull", "anon", "adh", "aecdh",
+}
+
+_weak_token(token) if token in _weak_cipher_tokens
+
+# a key size written onto the name: "rc4128", "arcfour256", "rc240"
+_weak_token(token) if regex.match(`^(rc4|arcfour|rc2)[0-9]+$`, token)
+
+_weak_cipher(name) if {
+	some token in _cipher_tokens(name)
+	_weak_token(token)
+}
+
+# Every token of a recognised name is one of these: key exchange and authentication, the AEAD ciphers, their key
+# sizes, and the SHA-2 hash of the suite's key derivation.
+_aead_vocabulary := {
+	"tls", "tls13", "with", "ake", "ecdhe", "dhe", "ecdsa", "rsa", "psk",
+	"aes", "aes128", "aes256", "aria", "aria128", "aria256", "camellia", "camellia128", "camellia256",
+	"128", "256", "gcm", "ccm", "ccm8", "8", "chacha20", "poly1305", "sha256", "sha384",
+}
+
+_aead_mode(tokens) if {
+	some mode in {"gcm", "ccm", "ccm8"}
+	mode in tokens
+	some block in {"aes", "aes128", "aes256", "aria", "aria128", "aria256", "camellia", "camellia128", "camellia256"}
+	block in tokens
+}
+
+_aead_mode(tokens) if {
+	"chacha20" in tokens
+	"poly1305" in tokens
+}
+
+_recognised_cipher(name) if {
+	tokens := _cipher_tokens(name)
+	count(tokens) > 0
+	every token in tokens {
+		token in _aead_vocabulary
+	}
+	_aead_mode(tokens)
+}
+
+violation contains msg if {
+	some cipher in _names(["cryptography", "ciphers_in_use"])
+	_weak_cipher(cipher)
 	msg := sprintf("CRA Annex I Part I (2)(e): Weak cipher '%s' in use — not state-of-the-art for transmission confidentiality", [cipher])
+}
+
+violation contains msg if {
+	some cipher in _names(["cryptography", "ciphers_in_use"])
+	not _weak_cipher(cipher)
+	not _recognised_cipher(cipher)
+	msg := sprintf("CRA Annex I Part I (2)(e): evidence invalid: cryptography.ciphers_in_use holds '%s', which is not a recognised cipher name (recognised: AES-GCM, AES-CCM and ChaCha20-Poly1305 suites in the IANA or OpenSSL spelling; weak ciphers are reported as such); transmission confidentiality cannot be verified", [cipher])
 }
 
 # Good practice — data at rest by a named mechanism. The regulation's own check on stored data is in
@@ -190,7 +293,9 @@ good_practice contains msg if {
 # signing.in_use switches the hardware-backed key storage check, which is good practice.
 _conditions contains ["Good practice (not a requirement of the regulation)", ["cryptography", "signing", "in_use"]]
 
-good_practice contains msg if {
+# Such a note is not a check: it says that a good-practice check could not be decided. Until 2026-12-16 it was
+# reported inside `good_practice`, so `good_practice_count` could be 12 against `good_practice_evaluated` 11.
+good_practice_applicability contains msg if {
 	some [cite, path] in _conditions
 	msg := sprintf("%s: applicability not determined — %s", [cite, _problem(_root, path)])
 }
@@ -211,6 +316,7 @@ compliance_report := {
 	"good_practice_evaluated": 11,
 	"good_practice": good_practice,
 	"good_practice_count": count(good_practice),
+	"good_practice_applicability": good_practice_applicability,
 	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 	"upstream": {

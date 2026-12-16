@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 14
-#     cited: 10
+#     checks: 10
+#     cited: 8
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cra.substantial_modification
 
 import rego.v1
@@ -36,10 +36,14 @@ import rego.v1
 
 default compliant := false
 
-# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+# true when no good-practice finding is raised and the fact that switches a good-practice check on is stated;
+# it is reported beside `compliant` and never feeds it
 default good_practice_met := false
 
-good_practice_met if count(good_practice) == 0
+good_practice_met if {
+	count(good_practice) == 0
+	count(good_practice_applicability) == 0
+}
 
 # Art.3(30) / Art.22 readiness — identify the changes that are "substantial". The regulation defines the term
 # and attaches the obligations; it does not prescribe the process, so these two are good practice.
@@ -156,8 +160,10 @@ _conditions contains ["CRA Art.22 (Annex I Part I (2)(e)/(f) interaction)", ["su
 
 _conditions contains ["CRA Art.22 (Annex I Part II (1) interaction)", ["substantial_modification", "changes", "sbom_changed"]]
 
-# changes.security_relevant switches a good-practice check only; an unreadable value is reported in `good_practice`
-good_practice contains msg if {
+# changes.security_relevant switches a good-practice check only; an unreadable value is reported in
+# `good_practice_applicability`. Such a note is not a check: until 2026-12-16 it was reported inside
+# `good_practice`, so `good_practice_count` could be 5 against `good_practice_evaluated` 4.
+good_practice_applicability contains msg if {
 	msg := sprintf("Good practice (not a requirement of the regulation): applicability not determined — %s", [_problem(_root, ["substantial_modification", "changes", "security_relevant"])])
 }
 
@@ -180,6 +186,7 @@ compliance_report := {
 	"good_practice_evaluated": 4,
 	"good_practice": good_practice,
 	"good_practice_count": count(good_practice),
+	"good_practice_applicability": good_practice_applicability,
 	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 }

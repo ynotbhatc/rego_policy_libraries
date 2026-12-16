@@ -161,10 +161,12 @@ violation contains msg if {
 
 compliant if count(violation) == 0
 
+# controls_evaluated is the number of checks above, one for each fact read. It said 21 until 2026-12-16, while
+# the module has held 20 checks since it was added.
 compliance_report := {
 	"family": "Annex I Part I",
 	"name": "Essential cybersecurity requirements",
-	"controls_evaluated": 21,
+	"controls_evaluated": 20,
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,

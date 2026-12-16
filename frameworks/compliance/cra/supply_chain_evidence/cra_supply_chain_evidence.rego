@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 15
-#     cited: 6
+#     checks: 11
+#     cited: 5
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.7.0
 package cra.supply_chain_evidence
 
 import data.supply_chain.slsa_governance as slsa
@@ -37,10 +37,32 @@ import rego.v1
 
 default compliant := false
 
-# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+# true when the good-practice checks were decided and none raised a finding; it is reported beside `compliant`
+# and never feeds it. The four checks re-frame SLSA findings on the components of an SBOM, on the identity of a
+# verified signature and on the dependency list, so they are decided only when the SLSA package is loaded and
+# those facts were sent. Until 2026-12-16 it was true on an empty document, where nothing had been assessed.
 default good_practice_met := false
 
-good_practice_met if count(good_practice) == 0
+good_practice_met if {
+	_slsa_loaded
+	_good_practice_facts_present
+	count(good_practice) == 0
+}
+
+_good_practice_facts_present if {
+	object.get(_document, ["sbom", "present"], null) == true
+	components := object.get(_document, ["sbom", "components"], null)
+	is_array(components)
+	count(components) > 0
+	object.get(_document, ["signing", "artifacts_signed"], null) == true
+	object.get(_document, ["signing", "signature_verified"], null) == true
+	is_array(object.get(_document, ["dependencies", "packages"], null))
+}
+
+# The input document itself may be absent or not an object: every fact then reads as not sent.
+default _document := {}
+
+_document := input if is_object(input)
 
 # Helper — predicate over SLSA's violation set
 slsa_finding(substr) if {
@@ -98,6 +120,15 @@ violation contains msg if {
 	slsa_finding("Dependencies:")
 	slsa_finding("known CVE")
 	msg := "CRA Art.13(6) (via SLSA): Third-party component has a known CVE — the duty to report it to the component's maintainer and to remediate it applies"
+}
+
+# A CVE without a numeric CVSS score cannot be ruled below the SLSA gate's threshold; the gate reports it as
+# "has no numeric CVSS score ... treat as high until scored". It is the same Art.13(6) check as the finding above
+# (a vulnerability identified in a component), reached through missing evidence. Until 2026-12-16 the bridge
+# matched none of that finding's words, so an unscored CVE never reached the CRA report.
+violation contains msg if {
+	slsa_finding("has no numeric CVSS score")
+	msg := "CRA Art.13(6) (via SLSA): Third-party component has a CVE with no numeric CVSS score: it is treated as a known vulnerability until it is scored, and the duty to report it to the component's maintainer and to remediate it applies"
 }
 
 violation contains msg if {

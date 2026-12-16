@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 15
-#     cited: 8
+#     checks: 14
+#     cited: 7
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cra.oss_steward
 
 import rego.v1
@@ -62,10 +62,20 @@ import rego.v1
 
 default compliant := false
 
-# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+# true when the good-practice check was decided and raised no finding; it is reported beside `compliant` and
+# never feeds it. The check applies to a steward, so it is decided only when the Art. 3(14) classification is
+# (all five threshold facts stated, or one of them stated false). Until 2026-12-16 it was true on an empty
+# document, where nothing had been assessed.
 default good_practice_met := false
 
-good_practice_met if count(good_practice) == 0
+good_practice_met if {
+	_classification_determined
+	count(good_practice) == 0
+}
+
+_classification_determined if count(undeclared_elements) == 0
+
+_classification_determined if declared_false
 
 # Threshold — Art. 3(14). A steward classification applies only if ALL
 # definition elements hold; entities below the threshold have no

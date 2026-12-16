@@ -545,6 +545,8 @@ fixtures := {
 	},
 }
 
+# The three sections the SLSA gate reads (sbom, signing, dependencies) are here because the good-practice checks
+# of cra.supply_chain_evidence are decided only when those facts were sent (review 2026-12-16, defect 12).
 all_pass_input := {
 	"authorised_representative": {
 		"appointed": true,
@@ -643,6 +645,7 @@ all_pass_input := {
 		},
 		"statement_of_sole_responsibility": true,
 	},
+	"dependencies": {"packages": [{"name": "a", "version": "1.0.0", "vulnerabilities": []}]},
 	"distributor": {
 		"action": {
 			"availability_suspended": true,
@@ -902,6 +905,14 @@ all_pass_input := {
 			"exists": true,
 		},
 	},
+	"sbom": {
+		"components": [{"license_declared": "MIT", "name": "a", "purl": "pkg:generic/a@1"}],
+		"present": true,
+	},
+	"signing": {
+		"artifacts_signed": true,
+		"signature_verified": true,
+	},
 	"substantial_modification": {
 		"assessment_process": {
 			"criteria_published": true,
@@ -1076,15 +1087,36 @@ _bad_inputs(fx) := array.concat(
 
 test_empty_input_fails_every_module if {
 	every name, _ in fixtures {
-		not data.cra[name].compliant with input as {} with data.iso27001.cryptography as _iso_ok
+		not _passes(name, {})
 	}
 }
+
+# A module's own verdict. cra.online_marketplace holds good-practice checks only (review 2026-12-16, defect 10:
+# its findings are in `good_practice`, `violation` is empty and `compliant` is not its verdict), so what must
+# never pass there is `good_practice_met`. For every other module it is `compliant`.
+_good_practice_only(name) if data.cra[name].compliance_report.basis == "good_practice"
+
+_passes(name, inp) if {
+	not _good_practice_only(name)
+	data.cra[name].compliant with input as inp with data.iso27001.cryptography as _iso_ok
+}
+
+_passes(name, inp) if {
+	_good_practice_only(name)
+	data.cra[name].good_practice_met with input as inp with data.iso27001.cryptography as _iso_ok
+}
+
+# What a module gives as the reason for that verdict: its violations, or for the good-practice-only module its
+# good-practice findings and the notes on checks that could not be decided.
+_reported(name) := data.cra[name].violation if not _good_practice_only(name)
+
+_reported(name) := data.cra[name].good_practice | data.cra[name].good_practice_applicability if _good_practice_only(name)
 
 # No `with input`: the input document is undefined, as when the caller sends no input at all.
 test_no_input_document_fails_like_empty_input if {
 	every name, _ in fixtures {
-		on_empty := data.cra[name].violation with input as {} with data.iso27001.cryptography as _iso_ok
-		on_nothing := data.cra[name].violation with data.iso27001.cryptography as _iso_ok
+		on_empty := _reported(name) with input as {} with data.iso27001.cryptography as _iso_ok
+		on_nothing := _reported(name) with data.iso27001.cryptography as _iso_ok
 		count(on_empty) > 0
 		on_nothing == on_empty
 	}
@@ -1113,11 +1145,18 @@ _no_advisory(name, inp) if not data.cra[name].good_practice with input as inp wi
 
 _no_advisory(name, inp) if count(data.cra[name].good_practice) == 0 with input as inp with data.iso27001.cryptography as _iso_ok
 
+# A fact that switches a good-practice check on is reported in `good_practice_applicability` when it is unreadable
+# (review 2026-12-16: the note is not a check, so it left `good_practice`). It still counts as reported here.
+_no_note(name, inp) if not data.cra[name].good_practice_applicability with input as inp with data.iso27001.cryptography as _iso_ok
+
+_no_note(name, inp) if count(data.cra[name].good_practice_applicability) == 0 with input as inp with data.iso27001.cryptography as _iso_ok
+
 _passing_mutations := [sprintf("%s: %s", [name, bad.case]) |
 	some name, fx in fixtures
 	some bad in _bad_inputs(fx)
-	data.cra[name].compliant with input as bad.input with data.iso27001.cryptography as _iso_ok
+	_passes(name, bad.input)
 	_no_advisory(name, bad.input)
+	_no_note(name, bad.input)
 ]
 
 test_no_mutated_fixture_passes if {
@@ -1208,9 +1247,40 @@ test_main_string_false_everywhere_fails_like_missing_evidence if {
 		with data.supply_chain.slsa_governance.violations as set()
 	r.compliant == false
 
-	# 135 violations and 19 good-practice findings on 2026-12-16 (the count was above 150 while the good-practice
-	# checks were still violations)
-	r.violation_count > 120
-	r.good_practice_count > 15
+	# The exact counts (review 2026-12-16: the floors here were "> 120" and "> 15", 15 and 4 below the counts, so
+	# a dozen lost findings would not have been seen). 135 violations; 16 good-practice findings; and the three
+	# facts that switch a good-practice check on (cryptography.signing.in_use,
+	# substantial_modification.changes.security_relevant, authorised_representative.manufacturer_breaching_cra
+	# and tasks.conformity_assessment_delegated share one module, online_marketplace is off once
+	# is_marketplace_provider is unreadable) are reported as notes, outside the count.
+	r.violation_count == 135
+	r.failed_controls == 135
+	r.good_practice_count == 16
+	r.good_practice_count <= r.good_practice_total
+	r.good_practice_met == false
 	r.failed_controls <= r.total_controls
+}
+
+# The same exact counts on an empty document: 141 violations for 194 checks (53 checks are switched on by a fact
+# that was not sent, and each such fact is itself reported), 22 good-practice findings for 49 checks, and three
+# notes on good-practice checks that could not be decided.
+test_main_empty_input_counts_are_exact if {
+	r := data.cra.main.compliance_report with input as {}
+	r.compliant == false
+	r.total_controls == 194
+	r.violation_count == 141
+	r.failed_controls == 141
+	r.good_practice_total == 49
+	r.good_practice_count == 22
+	count(r.good_practice_applicability) == 3
+	r.good_practice_met == false
+	per_module := {name: s.violations | some name, s in r.module_summary}
+	per_module == {
+		"essential_requirements": 20, "vulnerability_handling": 15, "incident_reporting": 3,
+		"technical_documentation": 15, "conformity_assessment": 6, "manufacturer_obligations": 11,
+		"authorised_representative": 1, "importer_obligations": 12, "distributor_obligations": 12,
+		"oss_steward": 1, "user_information": 20, "declaration_of_conformity": 15,
+		"substantial_modification": 4, "online_marketplace": 0, "foss_exclusion": 1,
+		"supply_chain_evidence": 3, "crypto_evidence": 2,
+	}
 }

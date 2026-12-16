@@ -8,15 +8,15 @@
 #   coverage:
 #     checks: 0
 #     cited: 0
-#     expected: 242
-#     found: 278
+#     expected: 196
+#     found: 251
 #     scope: directory
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.7.0
 package cra.main
 
 import rego.v1
@@ -133,11 +133,15 @@ all_violations := array.concat(_o, crypto_v)
 
 violations := all_violations
 
-# Control counts per module (also documented in each module's compliance_report): checks of the regulation,
-# and good-practice checks beside them.
+# Control counts per module (each module's compliance_report states the same numbers as `controls_evaluated`
+# and `good_practice_evaluated`, and tests/test_cra_main.rego fails when a total here is not their sum): checks
+# of the regulation, and good-practice checks beside them. A check is one requirement tested: a yes/no fact, or
+# a threshold with its branches (the support period of Art.13(8) is one check in vulnerability_handling and one
+# in manufacturer_obligations). An "evidence missing", "evidence invalid" or "applicability not determined"
+# finding belongs to the check it stands for and is not counted again.
 #                                               regulation  good practice
-#   Annex I Part I    essential_requirements        21          0
-#   Annex I Part II   vulnerability_handling        16          1
+#   Annex I Part I    essential_requirements        20          0
+#   Annex I Part II   vulnerability_handling        15          1
 #   Article 14        incident_reporting             9          3
 #   Art.31/Annex VII  technical_documentation       15          0
 #   Art.32/Annex VIII conformity_assessment         11          0
@@ -153,7 +157,9 @@ violations := all_violations
 #   Art.3(22)/recitals foss_exclusion                5          2
 #   evidence bridge   supply_chain_evidence         10          4  (re-frames data.supply_chain.slsa_governance findings)
 #   evidence bridge   crypto_evidence                2         11  (re-frames data.iso27001.cryptography findings)
-# Total: 196 checks of the regulation and 49 good-practice checks across 17 modules.
+# Total: 194 checks of the regulation and 49 good-practice checks across 17 modules. The first total was 196
+# until 2026-12-16: essential_requirements declared 21 for its 20 checks, and vulnerability_handling counted the
+# support period twice.
 #
 # Good practice (owner decision 2026-12-16: "Keep the cra checks and relable them as good practice"). A check
 # with no provision behind it in Regulation (EU) 2024/2847 is kept with its logic. Its finding starts
@@ -163,7 +169,7 @@ violations := all_violations
 # ADVISORY checks of 2026-12-07 (a non-EU manufacturer without an authorised representative, conformity
 # assessment delegated to the representative, the support period stated in the declaration of conformity).
 # `advisories` and `advisory_count` are kept as aliases of `good_practice` and `good_practice_count`.
-total_controls := 196
+total_controls := 194
 
 good_practice_total := 49
 
@@ -180,9 +186,30 @@ _gp_j := array.concat(_gp_i, [m | some m in foss.good_practice])
 _gp_k := array.concat(_gp_j, [m | some m in sce.good_practice])
 good_practice := sort(array.concat(_gp_k, [m | some m in crypto.good_practice]))
 
+# "Applicability not determined" notes on a good-practice check: the fact that switches the check on was not
+# stated as true or false. A note is not a check, so it is not in `good_practice` and not in
+# `good_practice_count`, which therefore never exceeds `good_practice_total` for that reason (until 2026-12-16
+# the notes were inside `good_practice`).
+_gpa_a := array.concat([m | some m in ar.good_practice_applicability], [m | some m in sm.good_practice_applicability])
+_gpa_b := array.concat(_gpa_a, [m | some m in om.good_practice_applicability])
+good_practice_applicability := sort(array.concat(_gpa_b, [m | some m in crypto.good_practice_applicability]))
+
+# true when every module that holds good-practice checks reports them decided and met. A module's own
+# `good_practice_met` is false while its applicability facts are missing, so an empty document is never "met".
 default good_practice_met := false
 
-good_practice_met if count(good_practice) == 0
+good_practice_met if {
+	every met in _module_good_practice_met {
+		met == true
+	}
+}
+
+_module_good_practice_met := [
+	vh.good_practice_met, ir.good_practice_met, mo.good_practice_met, ar.good_practice_met,
+	io_.good_practice_met, do_.good_practice_met, oss.good_practice_met, doc.good_practice_met,
+	sm.good_practice_met, om.good_practice_met, foss.good_practice_met, sce.good_practice_met,
+	crypto.good_practice_met,
+]
 
 advisories := good_practice
 
@@ -205,6 +232,7 @@ compliance_report := {
 	"good_practice_total": good_practice_total,
 	"good_practice": good_practice,
 	"good_practice_count": count(good_practice),
+	"good_practice_applicability": good_practice_applicability,
 	"good_practice_met": good_practice_met,
 	"advisories": advisories,
 	"advisory_count": count(advisories),

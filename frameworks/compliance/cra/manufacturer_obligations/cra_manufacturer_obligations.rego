@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 15
-#     cited: 11
+#     checks: 16
+#     cited: 10
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.7.0
 package cra.manufacturer_obligations
 
 import rego.v1
@@ -180,6 +180,9 @@ compliant if count(violation) == 0
 # Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
 # is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
 # `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
+# controls_evaluated: the 11 yes/no checks above and the length of the support period (Art.13(8)), one check
+# with two branches that cannot both fire (the five-year floor, or the expected use time when that is shorter).
+# cra.vulnerability_handling counts it the same way.
 compliance_report := {
 	"family": "Article 13",
 	"name": "Manufacturer obligations",

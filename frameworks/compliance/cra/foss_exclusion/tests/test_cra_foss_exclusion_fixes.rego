@@ -69,3 +69,16 @@ test_foss_hygiene_bad_evidence_is_reported if {
 		r.good_practice_met == false
 	}
 }
+
+# Review 2026-12-16 (defect 12): on an empty document neither good-practice check is switched on, and
+# `good_practice_met` said true. It is false until foss.claimed_exemption is stated as true or false.
+test_foss_good_practice_is_not_met_when_nothing_was_assessed if {
+	every doc in [{}, {"foss": {}}, {"foss": {"claimed_exemption": "false"}}, {"foss": null}] {
+		r := data.cra.foss_exclusion.compliance_report with input as doc
+		r.good_practice_count == 0
+		r.good_practice_met == false
+	}
+	stated := data.cra.foss_exclusion.compliance_report with input as {"foss": {"claimed_exemption": false}}
+	stated.good_practice_met == true
+	stated.compliant == true
+}

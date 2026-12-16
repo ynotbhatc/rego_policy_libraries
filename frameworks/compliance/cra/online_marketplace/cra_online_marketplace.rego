@@ -33,17 +33,23 @@ import rego.v1
 
 default compliant := false
 
-# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+# true when no good-practice finding is raised and the facts that decide whether the checks apply are stated;
+# it is reported beside `compliant` and never feeds it
 default good_practice_met := false
 
-good_practice_met if count(good_practice) == 0
+good_practice_met if {
+	count(good_practice) == 0
+	count(good_practice_applicability) == 0
+}
 
 # No check in this module has a provision in Regulation (EU) 2024/2847 behind it (owner decision 2026-12-16):
-# every check is good practice, and every finding says so and names no article. `violation` and `compliant` are
-# this module's own verdict on marketplace due diligence, so that bad or missing evidence still fails here.
-# cra.main does not count them: it reports these findings in `good_practice`, outside the regulation's verdict
-# and control total. `good_practice` is the same set under the name the other CRA modules use.
-good_practice := violation
+# every check is good practice, and every finding says so and names no article. The findings are reported in
+# `good_practice` only. `violation` is empty and `compliant` is the regulation's verdict, which this module
+# cannot fail: it holds no check of the regulation (`controls_evaluated` is 0). The module's own verdict on
+# marketplace due diligence is `good_practice_met`, which is false on a gap and on missing or bad evidence.
+# Earlier on 2026-12-16 the same findings were also in `violation`, so the module's report said
+# "not compliant" on good-practice findings while cra.main reported the module as compliant.
+violation := set()
 
 # Threshold gate — applies only to providers of online marketplaces.
 applies if {
@@ -53,23 +59,23 @@ applies if {
 
 # Applicability (conditional-applicability gate): the checks below apply only to marketplace
 # providers offering products with digital elements. Decisions 2026-10-19: both flags must be
-# declared. An explicit `false` is "not applicable" (pass); an undeclared flag is "applicability
-# not determined" (violation).
+# declared. An explicit `false` is "not applicable"; an undeclared flag is "applicability
+# not determined", reported in `good_practice_applicability`.
 declared(name) if is_boolean(object.get(object.get(_root, "online_marketplace", {}), name, null))
 
 declared_in_products(name) if is_boolean(object.get(object.get(object.get(_root, "online_marketplace", {}), "products_offered", {}), name, null))
 
-violation contains "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): applicability not determined — is_marketplace_provider not declared" if {
+good_practice_applicability contains "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): applicability not determined — is_marketplace_provider not declared" if {
 	not declared("is_marketplace_provider")
 }
 
-violation contains "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): applicability not determined — products_offered.includes_products_with_digital_elements not declared" if {
+good_practice_applicability contains "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): applicability not determined — products_offered.includes_products_with_digital_elements not declared" if {
 	input.online_marketplace.is_marketplace_provider == true
 	not declared_in_products("includes_products_with_digital_elements")
 }
 
 # Single point of contact for market surveillance authorities
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	note := _unmet(_root, ["online_marketplace", "single_point_of_contact", "designated_for_authorities"])
 	text := "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): Online marketplace has not designated a single point of contact for market surveillance authorities"
@@ -77,7 +83,7 @@ violation contains msg if {
 }
 
 # Single point of contact also for end-users
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	note := _unmet(_root, ["online_marketplace", "single_point_of_contact", "designated_for_end_users"])
 	text := "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): Online marketplace has not designated a single point of contact for end users on cybersecurity matters"
@@ -85,7 +91,7 @@ violation contains msg if {
 }
 
 # Cooperate with national authorities to ensure compliance
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	note := _unmet(_root, ["online_marketplace", "cooperation", "with_authorities_documented"])
 	text := "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): Marketplace's cooperation process with national authorities not documented"
@@ -93,7 +99,7 @@ violation contains msg if {
 }
 
 # Act on authority orders to remove illegal listings
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	input.online_marketplace.authority_takedown_order_received == true
 	is_number(input.online_marketplace.authority_takedown_order_hours_pending)
@@ -103,21 +109,21 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-violation contains "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): evidence missing — a takedown order was received but authority_takedown_order_hours_pending was not declared" if {
+good_practice contains "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): evidence missing — a takedown order was received but authority_takedown_order_hours_pending was not declared" if {
 	applies
 	input.online_marketplace.authority_takedown_order_received == true
 	not is_number(object.get(input.online_marketplace, "authority_takedown_order_hours_pending", null))
 }
 
 # Trader identification (CRA-relevant info: traceability of the seller)
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	note := _unmet(_root, ["online_marketplace", "trader_due_diligence", "identity_verified"])
 	text := "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): Marketplace has not verified the identity of traders offering products with digital elements"
 	msg := concat("", [text, note])
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	note := _unmet(_root, ["online_marketplace", "trader_due_diligence", "cra_compliance_attested"])
 	text := "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): Marketplace has not obtained trader attestation of CRA compliance before listing"
@@ -125,14 +131,14 @@ violation contains msg if {
 }
 
 # Random sampling / checks
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	note := _unmet(_root, ["online_marketplace", "random_checks", "performed"])
 	text := "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): Marketplace has not implemented random checks for CRA non-compliance among offered products"
 	msg := concat("", [text, note])
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	input.online_marketplace.random_checks.performed == true
 	is_number(input.online_marketplace.random_checks.sample_size_pct)
@@ -140,14 +146,14 @@ violation contains msg if {
 	msg := sprintf("Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): Marketplace random-check sample size (%v%%) is below a defensible threshold (1%% min)", [input.online_marketplace.random_checks.sample_size_pct])
 }
 
-violation contains "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): evidence missing — random_checks.performed is true but sample_size_pct was not declared" if {
+good_practice contains "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): evidence missing — random_checks.performed is true but sample_size_pct was not declared" if {
 	applies
 	input.online_marketplace.random_checks.performed == true
 	not is_number(object.get(input.online_marketplace.random_checks, "sample_size_pct", null))
 }
 
 # Where compliance issue identified, manufacturer notified + listing handled
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	input.online_marketplace.non_compliant_listing_identified == true
 	note := _unmet(_root, ["online_marketplace", "manufacturer_notified"])
@@ -155,7 +161,7 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	input.online_marketplace.non_compliant_listing_identified == true
 	lower(input.online_marketplace.severity) in {"high", "critical"}
@@ -164,14 +170,14 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-violation contains "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): evidence missing — a non-compliant listing was identified but its severity was not declared" if {
+good_practice contains "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): evidence missing — a non-compliant listing was identified but its severity was not declared" if {
 	applies
 	input.online_marketplace.non_compliant_listing_identified == true
 	not is_string(object.get(input.online_marketplace, "severity", null))
 }
 
 # End-user information on identified non-compliance affecting them
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	input.online_marketplace.non_compliant_listing_identified == true
 	input.online_marketplace.buyers_affected == true
@@ -181,7 +187,7 @@ violation contains msg if {
 }
 
 # Marketplace must publish a CRA-specific reporting channel
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	note := _unmet(_root, ["online_marketplace", "reporting_channel", "exists_for_consumers"])
 	text := "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): marketplace has no published channel for consumers to report suspected CRA non-compliance"
@@ -189,7 +195,7 @@ violation contains msg if {
 }
 
 # Internal process documentation
-violation contains msg if {
+good_practice contains msg if {
 	applies
 	note := _unmet(_root, ["online_marketplace", "process_documentation", "cra_process_documented"])
 	text := "Good practice (not a requirement of the regulation): marketplace due diligence (DSA/GPSR-derived): marketplace has not documented its CRA-compliance process for traders + products"
@@ -208,25 +214,27 @@ _conditions contains ["Good practice (not a requirement of the regulation)", ["o
 	input.online_marketplace.non_compliant_listing_identified == true
 }
 
-violation contains msg if {
+# Such a note is not a check: it says that a good-practice check could not be decided.
+good_practice_applicability contains msg if {
 	some [cite, path] in _conditions
 	msg := sprintf("%s: applicability not determined — %s", [cite, _problem(_root, path)])
 }
 
 compliant if count(violation) == 0
 
-# controls_evaluated counts this module's own checks, all of them good practice ("basis"); none of the 13 is
-# in cra.main's total_controls.
+# controls_evaluated counts checks of the regulation: this module has none ("basis": "good_practice"). Its 13
+# checks are counted in good_practice_evaluated and in cra.main's good_practice_total.
 compliance_report := {
 	"family": "Marketplace due diligence (non-CRA adjunct)",
 	"name": "Online marketplace obligations",
 	"basis": "good_practice",
-	"controls_evaluated": 13,
+	"controls_evaluated": 0,
 	"violations": violation,
 	"violation_count": count(violation),
 	"good_practice_evaluated": 13,
 	"good_practice": good_practice,
 	"good_practice_count": count(good_practice),
+	"good_practice_applicability": good_practice_applicability,
 	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 }

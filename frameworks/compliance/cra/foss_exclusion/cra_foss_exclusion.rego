@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 10
+#     checks: 8
 #     cited: 4
-#     density: sized
-#     basis: size
+#     density: section
+#     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cra.foss_exclusion
 
 import rego.v1
@@ -58,10 +58,16 @@ import rego.v1
 # claimed exemption must declare every commercial marker (an undeclared marker is not "false").
 default compliant := false
 
-# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+# true when the good-practice checks were decided and none raised a finding; it is reported beside `compliant`
+# and never feeds it. The two checks apply to a claimed exclusion, so they are decided only when
+# `foss.claimed_exemption` is stated as true or false. Until 2026-12-16 it was true on an empty document, where
+# nothing had been assessed.
 default good_practice_met := false
 
-good_practice_met if count(good_practice) == 0
+good_practice_met if {
+	is_boolean(_fact(_root, ["foss", "claimed_exemption"]))
+	count(good_practice) == 0
+}
 
 default exempt := false
 

@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 13
+#     checks: 10
 #     cited: 7
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.7.0
 package cra.authorised_representative
 
 import rego.v1
@@ -31,10 +31,17 @@ import rego.v1
 
 default compliant := false
 
-# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+# true when the good-practice checks were decided and none raised a finding; it is reported beside `compliant`
+# and never feeds it. The checks are decided only when `manufacturer_outside_eu` is stated as true or false (the
+# fact that says whether Article 18 concerns this manufacturer) and every fact that switches a good-practice
+# check on is stated. Until 2026-12-16 it was true on an empty document, where nothing had been assessed.
 default good_practice_met := false
 
-good_practice_met if count(good_practice) == 0
+good_practice_met if {
+	is_boolean(_fact(_root, ["authorised_representative", "manufacturer_outside_eu"]))
+	count(good_practice) == 0
+	count(good_practice_applicability) == 0
+}
 
 # Applicability (conditional-applicability article): Art.18 applies only to manufacturers outside
 # the Union. Decisions 2026-10-19: `manufacturer_outside_eu` must be declared. An explicit `false`
@@ -159,7 +166,7 @@ _good_practice_conditions contains ["Good practice (not a requirement of the reg
 
 _conditions contains ["CRA Art.18(2)", ["authorised_representative", "tasks", "essential_requirements_delegated"]] if input.authorised_representative.appointed == true
 
-# the facts that switch a good-practice check on; an unreadable value is itself reported in `good_practice`
+# the facts that switch a good-practice check on; an unreadable value is reported in `good_practice_applicability`
 _good_practice_conditions contains ["Good practice (not a requirement of the regulation)", ["authorised_representative", "tasks", "conformity_assessment_delegated"]] if input.authorised_representative.appointed == true
 
 violation contains msg if {
@@ -167,7 +174,9 @@ violation contains msg if {
 	msg := sprintf("%s: applicability not determined — %s", [cite, _problem(_root, path)])
 }
 
-good_practice contains msg if {
+# Such a note is not a check: it says that a good-practice check could not be decided. Until 2026-12-16 it was
+# reported inside `good_practice`, so `good_practice_count` could exceed `good_practice_evaluated`.
+good_practice_applicability contains msg if {
 	some [cite, path] in _good_practice_conditions
 	msg := sprintf("%s: applicability not determined — %s", [cite, _problem(_root, path)])
 }
@@ -190,6 +199,7 @@ compliance_report := {
 	"good_practice_evaluated": 5,
 	"good_practice": good_practice,
 	"good_practice_count": count(good_practice),
+	"good_practice_applicability": good_practice_applicability,
 	"good_practice_met": good_practice_met,
 	"advisories_evaluated": 5,
 	"advisories": good_practice,
