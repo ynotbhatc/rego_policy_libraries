@@ -24,6 +24,11 @@ import rego.v1
 #                unauthorized disclosure or modification of all information that requires at rest protection."
 #              RHEL-09-671010 "RHEL 9 must enable FIPS mode."
 #              RHEL-09-215105 "RHEL 9 must implement a FIPS 140-3-compliant systemwide cryptographic policy."
+#            Where this module is looser than the DISA rule: the check of RHEL-09-215105 passes only when
+#            `update-crypto-policies --show` returns FIPS. This module also accepts FUTURE and FIPS:OSPP
+#            (fips_compliant_policy below), so a host on FUTURE has no finding here and is still open under
+#            the DISA rule. FUTURE is this library's allowance, not the STIG's; the finding text says so.
+#            Use benchmarks/stig/rhel_9 for the rule as DISA wrote it.
 #            Source: the XCCDF of that release
 #            (https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip).
 #            The crypttab and swap checks have no rule of their own in the STIG (RHEL-09-231190 reads
@@ -41,7 +46,9 @@ import rego.v1
 #                             for the boolean false or the number 0. Anything else ("1", "true",
 #                             "false", null, 2) is invalid evidence and a finding, never a pass.
 #   fips_mode_required        bool   — true for FISMA/FIPS environments
-#   crypto_policy             string — update-crypto-policies --show (DEFAULT/FUTURE/FIPS/LEGACY)
+#   crypto_policy             string — update-crypto-policies --show (DEFAULT/FUTURE/FIPS/LEGACY). With
+#                             fips_mode_required, FIPS, FIPS:OSPP and FUTURE have no finding; RHEL-09-215105
+#                             itself accepts FIPS only.
 #   luks_volumes              array  — [{device, version, cipher, active_key_slots}]
 #   unencrypted_data_partitions array — ["/dev/sdX", ...] data partitions without LUKS
 #   crypttab_entries          array  — [{name, device, options: [string]}]
@@ -69,6 +76,8 @@ weak_luks_cipher(cipher) if {
 	contains(lower(cipher), w)
 }
 
+# The policies this module accepts when FIPS is required. DISA's check for RHEL-09-215105 accepts FIPS only;
+# FUTURE and FIPS:OSPP are accepted by this library and not by the STIG.
 fips_compliant_policy(policy) if {
 	fips_ok := {"FIPS", "FUTURE", "FIPS:OSPP"}
 	fips_ok[policy]
@@ -113,12 +122,13 @@ violations contains msg if {
 	msg := "STIG RHEL-09-671010: FIPS 140-2/140-3 mode is not enabled (/proc/sys/crypto/fips_enabled != 1)"
 }
 
-# STIG RHEL-09-215105: Crypto policy must align with FIPS when FIPS is required
+# STIG RHEL-09-215105: Crypto policy must align with FIPS when FIPS is required. Looser than the DISA rule:
+# FUTURE (and FIPS:OSPP) pass here, the rule's own check passes on FIPS only.
 violations contains msg if {
 	input.storage_encryption.fips_mode_required
 	not fips_compliant_policy(object.get(input.storage_encryption, "crypto_policy", ""))
 	msg := sprintf(
-		"STIG RHEL-09-215105: Crypto policy '%v' does not meet FIPS requirements — use FIPS or FUTURE",
+		"STIG RHEL-09-215105: Crypto policy '%v' does not meet FIPS requirements. Set FIPS: the DISA rule accepts FIPS only (this library also accepts FUTURE, which the DISA rule does not)",
 		[object.get(input.storage_encryption, "crypto_policy", "not collected")],
 	)
 }
