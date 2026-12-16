@@ -2,7 +2,8 @@ package supply_chain.slsa_bool_facts_test
 
 import rego.v1
 
-import data.supply_chain.slsa
+import data.supply_chain.slsa as overlay
+import data.supply_chain.slsa_governance as slsa
 
 # Audit 2026-11-28 (C1): a document whose yes/no facts were the STRING "false" reported
 # compliant: true and current_slsa_level 3. Only the boolean true passes (library rule, #358 / #361);
@@ -124,7 +125,7 @@ test_string_required_level_false_is_reported if {
 }
 
 # ---------------------------------------------------------------------------
-# One package, one answer: the overlay (benchmarks/supply_chain/slsa/slsa.rego, substrate contract)
+# Two packages, one answer: the overlay (benchmarks/supply_chain/slsa/slsa.rego, substrate contract)
 # and the governance module (governance contract) must report the same build level for a document
 # that carries both contracts' facts.
 # ---------------------------------------------------------------------------
@@ -140,26 +141,26 @@ both(gov, sub) := object.union(gov, {k: object.union(object.get(gov, k, {}), v) 
 test_levels_agree_all_true if {
 	doc := both(all_pass, substrate_facts(true))
 	slsa.current_slsa_level == 3 with input as doc
-	slsa.report.build_level == 3 with input as doc
+	overlay.report.build_level == 3 with input as doc
 }
 
 test_levels_agree_all_string_false if {
 	doc := both(all_leaves("false"), substrate_facts("false"))
 	slsa.current_slsa_level == 0 with input as doc
-	slsa.report.build_level == 0 with input as doc
+	overlay.report.build_level == 0 with input as doc
 }
 
 test_levels_agree_all_boolean_false if {
 	doc := both(all_leaves(false), substrate_facts(false))
 	slsa.current_slsa_level == 0 with input as doc
-	slsa.report.build_level == 0 with input as doc
+	overlay.report.build_level == 0 with input as doc
 }
 
 test_levels_agree_on_bad_type_matrix if {
 	every value in ["true", "false", 1, null] {
 		doc := both(all_leaves(value), substrate_facts(value))
 		slsa.current_slsa_level == 0 with input as doc
-		slsa.report.build_level == 0 with input as doc
+		overlay.report.build_level == 0 with input as doc
 	}
 }
 
@@ -169,5 +170,5 @@ test_levels_agree_mixed if {
 	sub := json.patch(substrate_facts(true), [{"op": "replace", "path": "/build/hardened", "value": false}])
 	doc := both(gov, sub)
 	slsa.current_slsa_level == 2 with input as doc
-	slsa.report.build_level == 2 with input as doc
+	overlay.report.build_level == 2 with input as doc
 }

@@ -16,10 +16,11 @@
 #   L2  Signed by a hosted build platform -> substrate.provenance_ok + signing_ok
 #   L3  Hardened, isolated builds         -> + substrate.build_hardening_ok
 
-# This package is intentionally shared with enforcement/supply_chain/slsa_governance.rego, which is also
-# `package supply_chain.slsa`; loaded together, their rules merge into one package. No rule name is defined in
-# both files, and enforcement/supply_chain/tests/test_slsa_bool_facts.rego requires the two to report the same
-# build level, so keep it that way: do not rename the package or add a rule that exists in the other file.
+# This package is the overlay only. The governance gate in enforcement/supply_chain/slsa_governance.rego used to
+# share `package supply_chain.slsa`; it is `package supply_chain.slsa_governance` now. The two read different fact
+# names (substrate contract here, governance contract there), and
+# enforcement/supply_chain/tests/test_slsa_bool_facts.rego requires them to report the same build level for a
+# document that carries both contracts' facts.
 
 # METADATA
 # title: "SLSA v1.2 (build track) mapped onto the supply-chain substrate"

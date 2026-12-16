@@ -59,7 +59,7 @@ import rego.v1
 #   Article 22       — Substantial modification (def. Art.3(30))    (data.cra.substantial_modification)
 #   (non-CRA)        — Marketplace due diligence adjunct            (data.cra.online_marketplace)
 #   Art.3(22)/rec.15,18 — FOSS exclusion boundary check             (data.cra.foss_exclusion)
-#   evidence-bridge  — Supply-chain via data.supply_chain.slsa       (data.cra.supply_chain_evidence)
+#   evidence-bridge  — Supply-chain via data.supply_chain.slsa_governance       (data.cra.supply_chain_evidence)
 #   evidence-bridge  — Crypto via data.iso27001.cryptography         (data.cra.crypto_evidence)
 
 import data.cra.authorised_representative as ar
@@ -149,7 +149,7 @@ violations := all_violations
 #   Article 22        substantial_modification  13
 #   (non-CRA adjunct) online_marketplace        13
 #   Art.3(22)/recitals foss_exclusion            7
-#   evidence bridge   supply_chain_evidence     14  (re-frames data.supply_chain.slsa findings)
+#   evidence bridge   supply_chain_evidence     14  (re-frames data.supply_chain.slsa_governance findings)
 #   evidence bridge   crypto_evidence           13  (re-frames data.iso27001.cryptography findings)
 # Total: 242 control checks across 17 modules (sum of per-module counts).
 # Three checks on things the regulation permits or does not ask for are ADVISORY (owner decision 2026-12-07):
@@ -199,7 +199,7 @@ compliance_report := {
 		},
 		"supply_chain_evidence": {
 			"violations": count(sce_v), "compliant": count(sce_v) == 0,
-			"upstream": "data.supply_chain.slsa",
+			"upstream": "data.supply_chain.slsa_governance",
 		},
 		"crypto_evidence": {
 			"violations": count(crypto_v), "compliant": count(crypto_v) == 0,
