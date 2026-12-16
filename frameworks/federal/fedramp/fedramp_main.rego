@@ -258,11 +258,14 @@ _renewal_lead_basis := "organization-defined, input.authorization.renewal_lead_d
 
 violation_authorization contains msg if {
 	_auth.fedramp_authorized == true
-	is_number(_auth.ato_expiry_days)
-	_auth.ato_expiry_days < _renewal_lead
+
+	# optional fact (see below): read with a default so that an absent value is a value, not a dropped rule
+	expiry_days := object.get(_auth, "ato_expiry_days", null)
+	is_number(expiry_days)
+	expiry_days < _renewal_lead
 	msg := sprintf(
 		"FedRAMP CA-6: ATO/P-ATO expires in %v days, inside the %v-day renewal lead time (%s). FedRAMP's CA-6 parameter names no lead time.",
-		[_auth.ato_expiry_days, _renewal_lead, _renewal_lead_basis],
+		[expiry_days, _renewal_lead, _renewal_lead_basis],
 	)
 }
 
@@ -553,19 +556,23 @@ violation_conmon contains msg if {
 # review 2026-12-04). The longest calendar month, 31 days, is the limit; a negative age is not a measurement.
 _ra5_scan_max_age_days := 31
 
+# The age of the last scan, null when it was not collected: the evidence rule above reports a missing or
+# non-numeric value, and the two checks below read the same value.
+_last_scan_days := object.get(_cm, "last_vulnerability_scan_days", null)
+
 violation_conmon contains msg if {
-	is_number(_cm.last_vulnerability_scan_days)
-	_cm.last_vulnerability_scan_days > _ra5_scan_max_age_days
+	is_number(_last_scan_days)
+	_last_scan_days > _ra5_scan_max_age_days
 	msg := sprintf(
 		"FedRAMP RA-5: Last vulnerability scan was %v days ago. FedRAMP's RA-5 parameter requires monthly scanning (checked as at most %v days, the longest calendar month).",
-		[_cm.last_vulnerability_scan_days, _ra5_scan_max_age_days],
+		[_last_scan_days, _ra5_scan_max_age_days],
 	)
 }
 
 violation_conmon contains msg if {
-	is_number(_cm.last_vulnerability_scan_days)
-	_cm.last_vulnerability_scan_days < 0
-	msg := sprintf("FedRAMP RA-5: evidence invalid — input.continuous_monitoring.last_vulnerability_scan_days is %v; a negative number of days is not a measurement", [_cm.last_vulnerability_scan_days])
+	is_number(_last_scan_days)
+	_last_scan_days < 0
+	msg := sprintf("FedRAMP RA-5: evidence invalid — input.continuous_monitoring.last_vulnerability_scan_days is %v; a negative number of days is not a measurement", [_last_scan_days])
 }
 
 # FedRAMP's RA-5 parameter (ra-05_odp.03, identical at Low / Moderate / High): "high-risk vulnerabilities

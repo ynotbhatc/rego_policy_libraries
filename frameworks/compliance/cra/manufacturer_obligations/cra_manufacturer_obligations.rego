@@ -105,14 +105,20 @@ violation contains msg if {
 
 violation contains msg if {
 	_shorter_expected_use
-	is_number(input.manufacturer.support_period.years)
-	input.manufacturer.support_period.years < input.manufacturer.support_period.expected_use_years
-	msg := sprintf("CRA Art.13(8): Declared support period (%v years) is shorter than the product's expected use time (%v years)", [input.manufacturer.support_period.years, input.manufacturer.support_period.expected_use_years])
+	years := object.get(_root, ["manufacturer", "support_period", "years"], null)
+	is_number(years)
+	is_number(_expected_use_years)
+	years < _expected_use_years
+	msg := sprintf("CRA Art.13(8): Declared support period (%v years) is shorter than the product's expected use time (%v years)", [years, _expected_use_years])
 }
 
 # expected_use_years is optional, but when supplied it must be a number above 0: a string, a null, 0 or a negative
 # number cannot shorten the 5-year floor, and is reported.
 _expected_use_supplied if "expected_use_years" in object.keys(object.get(_root, ["manufacturer", "support_period"], {}))
+
+# The optional fact, null when it was not supplied: the checks read it through a default so that a missing value
+# is a value and never an undefined reference that drops a rule.
+_expected_use_years := object.get(_root, ["manufacturer", "support_period", "expected_use_years"], null)
 
 violation contains msg if {
 	_expected_use_supplied
@@ -122,9 +128,9 @@ violation contains msg if {
 }
 
 violation contains msg if {
-	is_number(input.manufacturer.support_period.expected_use_years)
-	input.manufacturer.support_period.expected_use_years <= 0
-	msg := sprintf("CRA Art.13(8): evidence invalid: manufacturer.support_period.expected_use_years must be above 0 (got %v)", [input.manufacturer.support_period.expected_use_years])
+	is_number(_expected_use_years)
+	_expected_use_years <= 0
+	msg := sprintf("CRA Art.13(8): evidence invalid: manufacturer.support_period.expected_use_years must be above 0 (got %v)", [_expected_use_years])
 }
 
 violation contains "CRA Art.13(8): evidence missing — support_period.years is not a number; the declared support period cannot be verified" if {
