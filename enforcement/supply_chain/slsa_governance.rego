@@ -1,7 +1,15 @@
 # This module has its own package. Until 2026-12 it shared `package supply_chain.slsa` with the substrate overlay
 # in benchmarks/supply_chain/slsa/slsa.rego; the two are separate packages now (audit 2026-12-14, L4). The overlay
 # keeps `supply_chain.slsa` (level, report); the governance gate is `supply_chain.slsa_governance` (violations,
-# compliant, compliance_report). The two modules still read different fact names; that is not unified here.
+# compliant, compliance_report).
+#
+# One fact-name contract since 2026-12-16: both modules read the same names, so one input document feeds both.
+# Where the substrate (benchmarks/supply_chain/_substrate/substrate.rego) already had a name it is the name used
+# here; the facts only this gate reads carry the SLSA v1 requirement words ("Hosted", "Isolated", "Provenance is
+# Unforgeable", https://slsa.dev/spec/v1.2/build-requirements). Retired names are listed in _slsa_retired: an
+# input that still carries one gets "SLSA: evidence invalid - input.<old> was renamed input.<new>", and the old
+# value is never read by a gate. The contract and the mapping from each provider's provenance fields to these
+# facts are in benchmarks/supply_chain/README.md and benchmarks/supply_chain/PROVENANCE_MAPPING.md.
 
 # METADATA
 # title: "SLSA v1.2 and supply-chain governance gate (provenance, signing, SBOM, dependencies)"
@@ -30,7 +38,7 @@ package supply_chain.slsa_governance
 # SLSA Levels (as gated below):
 #   Level 1 — Provenance exists, scripted build
 #   Level 2 — Version-controlled, service-generated provenance
-#   Level 3 — Hardened build platform, non-falsifiable provenance
+#   Level 3 — Hardened build platform, unforgeable provenance
 #
 # These gates keep the SLSA v0.1 shape, which mixed source and build items in
 # one level. Under v1.2, "scripted build" stands in for the producer's "follow a
@@ -46,7 +54,7 @@ package supply_chain.slsa_governance
 # artifact signing (Sigstore/Cosign), and CVE policy enforcement.
 #
 # OPA endpoint: POST http://localhost:8181/v1/data/supply_chain/slsa_governance
-# Input: artifact metadata, provenance attestation, SBOM, build environment facts
+# Input: artifact metadata, provenance attestation, SBOM, build environment facts (benchmarks/supply_chain/README.md)
 
 import rego.v1
 
@@ -95,17 +103,17 @@ violations contains "SLSA Level: evidence missing - input.policy.required_slsa_l
 # -----------------------------------------------------------------------------
 
 _slsa_bool_facts := [
-	["provenance", "exists"],
+	["provenance", "present"],
+	["provenance", "unforgeable"],
 	["build", "scripted"],
 	["build", "service_generated_provenance"],
-	["build", "build_service_used"],
-	["build", "hardened_platform"],
-	["build", "non_falsifiable_provenance"],
-	["build", "isolated_environment"],
+	["build", "hosted"],
+	["build", "hardened"],
+	["build", "isolated"],
 	["source", "version_controlled"],
 	["source", "verified_history"],
-	["artifact", "signed"],
-	["artifact", "signature_verified"],
+	["signing", "artifacts_signed"],
+	["signing", "signature_verified"],
 	["artifact", "is_release"],
 	["sbom", "present"],
 	["policy", "enforce_license_compliance"],
@@ -129,6 +137,40 @@ violations contains sprintf("SLSA: evidence invalid - input.%s is not a boolean 
 	not is_boolean(object.get(_input, path, null))
 }
 
+# -----------------------------------------------------------------------------
+# Retired fact names (one contract, 2026-12-16). No rule reads the old name, so its value cannot satisfy a gate;
+# its presence is reported so the sender learns what to rename. There is no period in which both names count:
+# an old `true` next to a new `false` would otherwise pass.
+# -----------------------------------------------------------------------------
+
+_slsa_retired := [
+	{"old": ["provenance", "exists"], "new": "provenance.present"},
+	{"old": ["build", "hardened_platform"], "new": "build.hardened"},
+	{"old": ["build", "isolated_environment"], "new": "build.isolated"},
+	{"old": ["build", "build_service_used"], "new": "build.hosted"},
+	{"old": ["build", "non_falsifiable_provenance"], "new": "provenance.unforgeable"},
+	{"old": ["artifact", "signed"], "new": "signing.artifacts_signed"},
+	{"old": ["artifact", "signature_verified"], "new": "signing.signature_verified"},
+	{"old": ["artifact", "signing_identity"], "new": "signing.identity"},
+]
+
+violations contains sprintf("SLSA: evidence invalid - input.%s was renamed input.%s", [concat(".", r.old), r.new]) if {
+	some r in _slsa_retired
+	_slsa_has(r.old)
+}
+
+# The dependency list was the top-level array input.dependencies; the substrate reads input.dependencies as an
+# object (pinned, vetted, unresolved_purls), so one document could not feed both. The list is
+# input.dependencies.packages.
+violations contains "SLSA: evidence invalid - input.dependencies[] was renamed input.dependencies.packages[]" if {
+	is_array(object.get(_input, "dependencies", null))
+}
+
+violations contains sprintf("Dependencies: evidence invalid - input.dependencies.packages is not an array (got %s)", [type_name(object.get(_input, ["dependencies", "packages"], null))]) if {
+	_slsa_has(["dependencies", "packages"])
+	not is_array(object.get(_input, ["dependencies", "packages"], null))
+}
+
 violations contains sprintf("License: evidence invalid - input.sbom.components[%d].license_exemption_approved is not a boolean (got %s)", [i, type_name(dep.license_exemption_approved)]) if {
 	some i, dep in input.sbom.components
 	is_object(dep)
@@ -137,7 +179,7 @@ violations contains sprintf("License: evidence invalid - input.sbom.components[%
 }
 
 slsa_level_1_met if {
-	_slsa_true(["provenance", "exists"])
+	_slsa_true(["provenance", "present"])
 	_slsa_true(["build", "scripted"])
 }
 
@@ -145,15 +187,15 @@ slsa_level_2_met if {
 	slsa_level_1_met
 	_slsa_true(["build", "service_generated_provenance"])
 	_slsa_true(["source", "version_controlled"])
-	_slsa_true(["build", "build_service_used"])
+	_slsa_true(["build", "hosted"])
 }
 
 slsa_level_3_met if {
 	slsa_level_2_met
-	_slsa_true(["build", "hardened_platform"])
-	_slsa_true(["build", "non_falsifiable_provenance"])
+	_slsa_true(["build", "hardened"])
+	_slsa_true(["provenance", "unforgeable"])
 	_slsa_true(["source", "verified_history"])
-	_slsa_true(["build", "isolated_environment"])
+	_slsa_true(["build", "isolated"])
 }
 
 current_slsa_level := 3 if slsa_level_3_met
@@ -171,11 +213,11 @@ current_slsa_level := 1 if {
 current_slsa_level := 0 if not slsa_level_1_met
 
 violations contains "SLSA: Build provenance attestation is missing" if {
-	not _slsa_true(["provenance", "exists"])
+	not _slsa_true(["provenance", "present"])
 }
 
 violations contains "SLSA Level 1: Build process is not scripted (manual build steps detected)" if {
-	_slsa_true(["provenance", "exists"])
+	_slsa_true(["provenance", "present"])
 	not _slsa_true(["build", "scripted"])
 }
 
@@ -198,13 +240,13 @@ violations contains "SLSA Level 2: Source code not in a version control system" 
 violations contains "SLSA Level 3: Build platform is not hardened (shared/mutable environment)" if {
 	is_number(required_slsa_level)
 	required_slsa_level >= 3
-	not _slsa_true(["build", "hardened_platform"])
+	not _slsa_true(["build", "hardened"])
 }
 
 violations contains "SLSA Level 3: Build environment is not isolated (hermetic builds required)" if {
 	is_number(required_slsa_level)
 	required_slsa_level >= 3
-	not _slsa_true(["build", "isolated_environment"])
+	not _slsa_true(["build", "isolated"])
 }
 
 # =============================================================================
@@ -212,18 +254,18 @@ violations contains "SLSA Level 3: Build environment is not isolated (hermetic b
 # =============================================================================
 
 violations contains "Signing: Artifact is not signed (Cosign/Sigstore signature missing)" if {
-	not _slsa_true(["artifact", "signed"])
+	not _slsa_true(["signing", "artifacts_signed"])
 }
 
 violations contains "Signing: Artifact signature verification failed" if {
-	_slsa_true(["artifact", "signed"])
-	not _slsa_true(["artifact", "signature_verified"])
+	_slsa_true(["signing", "artifacts_signed"])
+	not _slsa_true(["signing", "signature_verified"])
 }
 
 violations contains "Signing: Signing identity not from an approved OIDC provider" if {
-	_slsa_true(["artifact", "signed"])
-	_slsa_true(["artifact", "signature_verified"])
-	not approved_signing_identity(object.get(_input, ["artifact", "signing_identity"], ""))
+	_slsa_true(["signing", "artifacts_signed"])
+	_slsa_true(["signing", "signature_verified"])
+	not approved_signing_identity(object.get(_input, ["signing", "identity"], ""))
 }
 
 approved_oidc_providers := {
@@ -284,9 +326,12 @@ violations contains "SBOM: SBOM components missing license declarations" if {
 # =============================================================================
 
 violations contains sprintf("Dependencies: Floating version constraint '%s' found in %s (pin to exact version)", [dep.version, dep.name]) if {
-	some dep in input.dependencies
+	some dep in _slsa_packages
 	is_floating_version(dep.version)
 }
+
+# The dependency list, or nothing when it is absent or not an array (a value of another type is reported above).
+_slsa_packages := input.dependencies.packages if is_array(input.dependencies.packages)
 
 is_floating_version(version) if version == "latest"
 is_floating_version(version) if version == "*"
@@ -297,7 +342,7 @@ is_floating_version(version) if startswith(version, ">")
 is_floating_version(version) if regex.match(`(^|\.)[xX*](\.|$)`, version)
 
 violations contains sprintf("Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)", [dep.name, dep.version, vuln.cve_id, vuln.cvss_score, vuln.severity]) if {
-	some dep in input.dependencies
+	some dep in _slsa_packages
 	some vuln in dep.vulnerabilities
 	is_number(vuln.cvss_score)
 	vuln.cvss_score >= 7.0
@@ -307,14 +352,14 @@ violations contains sprintf("Dependencies: %s@%s has known CVE %s (CVSS %.1f —
 # A vulnerability whose CVSS score is not a number cannot be ruled below the 7.0 threshold (null sorts below
 # every number, so `null >= 7.0` is false and the finding above would silently not fire).
 violations contains sprintf("Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored", [dep.name, dep.version, object.get(vuln, "cve_id", "unknown"), object.get(vuln, "cvss_score", null)]) if {
-	some dep in input.dependencies
+	some dep in _slsa_packages
 	some vuln in dep.vulnerabilities
 	not is_number(object.get(vuln, "cvss_score", null))
 	not vuln_exempt(vuln)
 }
 
 violations contains sprintf("Dependencies: %s@%s has critical CVE %s with no exemption", [dep.name, dep.version, vuln.cve_id]) if {
-	some dep in input.dependencies
+	some dep in _slsa_packages
 	some vuln in dep.vulnerabilities
 	vuln.severity == "critical"
 	not vuln_exempt(vuln)
@@ -355,20 +400,26 @@ violations contains sprintf("License: %s has no license declaration (unknown lic
 # BUILD PROVENANCE INTEGRITY
 # =============================================================================
 
+# source_uri and ref_type are collector-normalised: no provider's provenance carries these two names. SLSA leaves
+# the content of externalParameters to each buildType (https://slsa.dev/spec/v1.2/build-provenance), so the
+# collector fills them from the provider's own fields (GitHub externalParameters.workflow.repository / .ref,
+# Cloud Build externalParameters.sourceToBuild or buildConfigSource, GitLab externalParameters.source); the table
+# is benchmarks/supply_chain/PROVENANCE_MAPPING.md. The rest of input.provenance is the verified statement in the
+# snake_case of the SLSA v1 proto (predicate_type, build_definition, run_details.builder.id).
 violations contains "Provenance: Build source URI missing from provenance (cannot verify repository)" if {
-	_slsa_true(["provenance", "exists"])
+	_slsa_true(["provenance", "present"])
 	not input.provenance.build_definition.external_parameters.source_uri
 }
 
 # Decision 2026-10-19: keep. A missing expected source means the check is
 # unconfigured, which is a violation rather than a silent skip.
 violations contains "Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)" if {
-	_slsa_true(["provenance", "exists"])
+	_slsa_true(["provenance", "present"])
 	not input.policy.expected_source_uri_prefix
 }
 
 violations contains "Provenance: Build source URI does not match expected repository" if {
-	_slsa_true(["provenance", "exists"])
+	_slsa_true(["provenance", "present"])
 	input.provenance.build_definition.external_parameters.source_uri
 	input.policy.expected_source_uri_prefix
 	not startswith(
@@ -378,18 +429,18 @@ violations contains "Provenance: Build source URI does not match expected reposi
 }
 
 violations contains "Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)" if {
-	_slsa_true(["provenance", "exists"])
+	_slsa_true(["provenance", "present"])
 	_slsa_true(["artifact", "is_release"])
 	input.provenance.build_definition.external_parameters.ref_type == "branch"
 }
 
 violations contains "Provenance: Provenance predicate type not SLSA v1.0" if {
-	_slsa_true(["provenance", "exists"])
+	_slsa_true(["provenance", "present"])
 	object.get(_input, ["provenance", "predicate_type"], "") != "https://slsa.dev/provenance/v1"
 }
 
 violations contains "Provenance: Builder identity not in approved builder registry" if {
-	_slsa_true(["provenance", "exists"])
+	_slsa_true(["provenance", "present"])
 	not approved_builder(object.get(_input, ["provenance", "run_details", "builder", "id"], ""))
 }
 
@@ -426,7 +477,7 @@ slsa_assessment := {
 	"slsa_level_achieved": current_slsa_level,
 	"slsa_level_required": required_slsa_level,
 	"slsa_level_met": current_slsa_level >= required_slsa_level,
-	"artifact_signed": _slsa_is_true(["artifact", "signed"]),
+	"artifact_signed": _slsa_is_true(["signing", "artifacts_signed"]),
 	"sbom_present": _slsa_is_true(["sbom", "present"]),
 	"violation_count": count(violations),
 	"violations": [v | some v in violations],
@@ -439,9 +490,9 @@ compliance_report := {
 	"assessment": slsa_assessment,
 	"controls_checked": {
 		"provenance": is_object(object.get(_input, "provenance", null)),
-		"signing": is_object(object.get(_input, "artifact", null)),
+		"signing": is_object(object.get(_input, "signing", null)),
 		"sbom": is_object(object.get(_input, "sbom", null)),
-		"dependencies": is_array(object.get(_input, "dependencies", null)),
+		"dependencies": is_array(object.get(_input, ["dependencies", "packages"], null)),
 		"licenses": _slsa_is_true(["policy", "enforce_license_compliance"]),
 	},
 }
