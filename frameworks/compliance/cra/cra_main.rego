@@ -229,7 +229,7 @@ compliance_report := {
 		},
 		"supply_chain_evidence": {
 			"violations": count(sce_v), "compliant": count(sce_v) == 0, "good_practice": count(sce.good_practice),
-			"upstream": "data.supply_chain.slsa",
+			"upstream": "data.supply_chain.slsa_governance",
 		},
 		"crypto_evidence": {
 			"violations": count(crypto_v), "compliant": count(crypto_v) == 0, "good_practice": count(crypto.good_practice),

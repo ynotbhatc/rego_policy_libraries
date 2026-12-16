@@ -1103,7 +1103,7 @@ _good_practice_followed(name, _) if not data.cra[name].compliance_report.good_pr
 
 _good_practice_followed(name, fx) if {
 	data.cra[name].good_practice_met with input as fx with data.iso27001.cryptography as _iso_ok
-		with data.supply_chain.slsa.violations as set()
+		with data.supply_chain.slsa_governance.violations as set()
 }
 
 # Bad evidence never goes unreported. For a good-practice check (owner decision 2026-12-16; three of them were
