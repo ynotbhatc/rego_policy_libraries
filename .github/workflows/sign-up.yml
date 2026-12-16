@@ -1,0 +1,90 @@
+# Sign-up and sign-out for backlog items.
+#
+#   /claim     on an open issue labelled "good first issue" or "help wanted": assigns it to you
+#   /release   (or /unclaim) on an issue assigned to you: gives it back
+#   nightly    an issue signed out for 7 quiet days gets one friendly nudge; after 14 days with no
+#              linked pull request and no comment from its assignee it is given back, with a note
+#
+# Safe on forks and for first-time contributors: it runs on issue comments in this repository's
+# context, checks out no code, and uses only the commenter's login.
+name: Backlog sign-up
+
+on:
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  claim:
+    if: github.event_name == 'issue_comment' && !github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7.1.0
+        with:
+          script: |
+            const body = (context.payload.comment.body || '').trim().toLowerCase();
+            const user = context.payload.comment.user.login;
+            const issue = context.payload.issue;
+            const ref = { owner: context.repo.owner, repo: context.repo.repo, issue_number: issue.number };
+            const say = (text) => github.rest.issues.createComment({ ...ref, body: text });
+            const labels = issue.labels.map((l) => l.name);
+            const open_to_all = labels.includes('good first issue') || labels.includes('help wanted');
+            const assignees = issue.assignees.map((a) => a.login);
+
+            if (body === '/claim') {
+              if (issue.state !== 'open') return say(`@${user} this issue is closed.`);
+              if (!open_to_all) return say(`@${user} this issue is not on the sign-up list. Items you can sign out carry the label \`good first issue\` or \`help wanted\`.`);
+              if (assignees.length && !assignees.includes(user)) return say(`@${user} this one is signed out to @${assignees[0]}. Pick another from the list, or ask them here if they would like help.`);
+              if (assignees.includes(user)) return say(`@${user} you already have this one.`);
+              const mine = await github.paginate(github.rest.issues.listForRepo, { owner: ref.owner, repo: ref.repo, state: 'open', assignee: user });
+              if (mine.filter((i) => !i.pull_request).length >= 2) return say(`@${user} you have two items signed out already. Finish or \`/release\` one first, so there is work left for others.`);
+              await github.rest.issues.addAssignees({ ...ref, assignees: [user] });
+              await github.rest.issues.addLabels({ ...ref, labels: ['signed out'] });
+              return say(`Signed out to @${user}. Thank you. Open a pull request that says "Closes #${issue.number}" when you are ready, ask questions here at any time, and comment \`/release\` if you need to give it back. An item with no activity for 14 days goes back on the list.`);
+            }
+
+            if (body === '/release' || body === '/unclaim') {
+              if (!assignees.includes(user)) return say(`@${user} this issue is not signed out to you.`);
+              await github.rest.issues.removeAssignees({ ...ref, assignees: [user] });
+              try { await github.rest.issues.removeLabel({ ...ref, name: 'signed out' }); } catch (e) {}
+              return say(`@${user} gave this one back. It is on the sign-up list again.`);
+            }
+
+  give-back-idle:
+    if: github.event_name != 'issue_comment'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7.1.0
+        with:
+          script: |
+            const days = 14;
+            const cutoff = Date.now() - days * 86400000;
+            const { owner, repo } = context.repo;
+            const issues = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: 'signed out' });
+            for (const issue of issues) {
+              if (issue.pull_request || !issue.assignees.length) continue;
+              const who = issue.assignees.map((a) => a.login);
+              const events = await github.paginate(github.rest.issues.listEventsForTimeline, { owner, repo, issue_number: issue.number });
+              const linked = events.some((e) => e.event === 'cross-referenced' && e.source && e.source.issue && e.source.issue.pull_request && e.source.issue.state === 'open');
+              const last = events
+                .filter((e) => (e.event === 'commented' && who.includes(e.actor && e.actor.login)) || e.event === 'assigned')
+                .map((e) => Date.parse(e.created_at))
+                .reduce((a, b) => Math.max(a, b), 0);
+              if (linked) continue;
+              // a friendly nudge at 7 days, once, before the task is given back at 14
+              const week = Date.now() - 7 * 86400000;
+              const nudged = events.some((e) => e.event === 'commented' && (e.body || '').includes('<!-- sign-up nudge -->') && Date.parse(e.created_at) > last);
+              if (last <= week && last > cutoff && !nudged) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: `<!-- sign-up nudge -->\n${who.map((w) => '@' + w).join(' ')} how is this going? If you are stuck, say where and someone will help. If you are out of time, \`/release\` gives it back with no hard feelings. It returns to the list by itself after 14 quiet days.` });
+                continue;
+              }
+              if (last > cutoff) continue;
+              await github.rest.issues.removeAssignees({ owner, repo, issue_number: issue.number, assignees: who });
+              try { await github.rest.issues.removeLabel({ owner, repo, issue_number: issue.number, name: 'signed out' }); } catch (e) {}
+              await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: `No activity for ${days} days, so this is back on the sign-up list. ${who.map((w) => '@' + w).join(' ')}, comment \`/claim\` to take it again; nothing is lost.` });
+            }

@@ -21,7 +21,7 @@ jobs:
 
       - name: Install OPA ${{ env.OPA_VERSION }}
         env:
-          OPA_VERSION: "1.10.0"
+          OPA_VERSION: "1.23.2"
         run: |
           curl -sL -o opa \
             "https://github.com/open-policy-agent/opa/releases/download/v${OPA_VERSION}/opa_linux_amd64_static"

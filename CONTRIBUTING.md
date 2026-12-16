@@ -35,7 +35,10 @@ match its standard, a document that is wrong or unclear, or running a module aga
 system you operate and reporting what happened. Open issues labelled
 [`good first issue`](https://github.com/ynotbhatc/rego_policy_libraries/labels/good%20first%20issue)
 and [`help wanted`](https://github.com/ynotbhatc/rego_policy_libraries/labels/help%20wanted) are
-sized for this. To take one, comment on it so two people do not do the same work.
+sized for this. To take one, comment `/claim` on it: the issue is assigned to you and marked
+`signed out`, so two people do not do the same work. Comment `/release` to give it back. You can hold two
+at a time, and an item with no activity for 14 days goes back on the list by itself (you get a reminder
+at 7 days).
 
 **What to expect.** A maintainer replies to a new pull request or issue within 48 hours (two
 working days around weekends and holidays). If you hear nothing in that time, comment again: that
