@@ -285,7 +285,7 @@ evidence_spec := {
 	"accepted_cryptography_standards": {
 		"passed": accepted_cryptography_standards,
 		"alternatives": [
-			[["pci.cryptography.tls.minimum_version", "str_ge", "1.2"], ["pci.cryptography.tls.tls_1_0.disabled", "true"], ["pci.cryptography.tls.tls_1_1.disabled", "true"], ["pci.cryptography.tls.weak_cipher_suites.disabled", "true"], ["pci.cryptography.tls.strong_cipher_suites.configured", "true"]],
+			[["pci.cryptography.tls.minimum_version", "tls_ge", "1.2"], ["pci.cryptography.tls.tls_1_0.disabled", "true"], ["pci.cryptography.tls.tls_1_1.disabled", "true"], ["pci.cryptography.tls.weak_cipher_suites.disabled", "true"], ["pci.cryptography.tls.strong_cipher_suites.configured", "true"]],
 		],
 	},
 	"certificate_management_secure": {
@@ -311,7 +311,7 @@ evidence_spec := {
 	"api_transmission_encrypted": {
 		"passed": api_transmission_encrypted,
 		"alternatives": [
-			[["pci.api.tls_required", "true"], ["pci.api.minimum_tls_version", "str_ge", "1.2"], ["pci.api.certificate_pinning.implemented", "true"], ["pci.api.payload.pan_not_in_url", "true"], ["pci.api.payload.pan_not_in_logs", "true"]],
+			[["pci.api.tls_required", "true"], ["pci.api.minimum_tls_version", "tls_ge", "1.2"], ["pci.api.certificate_pinning.implemented", "true"], ["pci.api.payload.pan_not_in_url", "true"], ["pci.api.payload.pan_not_in_logs", "true"]],
 		],
 	},
 	"trusted_keys_certificates_managed": {
