@@ -1,4 +1,5 @@
 package pci_dss_tests.system_hardening.requirement_2_test
+
 import rego.v1
 
 # Roll-up behaviour (validation 2026-10-17). Controls are mocked with `with ... as` so these tests

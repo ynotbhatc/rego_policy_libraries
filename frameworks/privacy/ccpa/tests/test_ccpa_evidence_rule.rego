@@ -743,7 +743,6 @@ _passing_mutations_of(name) := [bad.case |
 	data.ccpa[name].compliant with input as bad.input
 ]
 
-
 # The audit's case: every yes/no fact of the business-obligations module sent as the string "false".
 test_business_obligations_string_false_is_not_a_pass if {
 	inp := {"ccpa": {"business_obligations": {section: {field: "false" | some field, _ in facts} |
@@ -1018,4 +1017,3 @@ test_main_never_passes_a_mutated_input_slice_17 if {
 	]
 	passing == []
 }
-

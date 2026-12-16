@@ -246,6 +246,7 @@ test_selector_must_be_stated if {
 	"SA-9(5)" in fedramp.applicable_checks with input as _drop(all_pass_moderate, ["data_residency", "us_only_required"])
 	"PS-3(3)" in fedramp.applicable_checks with input as _drop(all_pass_high, ["personnel_requirements", "us_persons_required_for_admin"])
 	not "SA-9(5)" in fedramp.applicable_checks with input as _set(all_pass_moderate, ["data_residency", "us_only_required"], false)
+
 	# PS-3(3) is not in the Low baseline, so its selector is not asked for there
 	_passes(all_pass_low)
 }

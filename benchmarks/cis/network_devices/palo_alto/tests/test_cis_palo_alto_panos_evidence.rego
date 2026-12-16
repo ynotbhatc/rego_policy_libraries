@@ -349,6 +349,7 @@ test_default_no_facts_pass_on_no_false_and_the_device_default if {
 		not has(id, _rm(f.leaf))
 		_r(_rm(f.leaf)).compliant == true
 	}
+
 	# 3.3 with the whole election_option element at its defaults
 	not has("3.3", _rm("/panos_config/deviceconfig/high_availability/election_option"))
 }

@@ -1,4 +1,5 @@
 package pci_dss_tests.logging_monitoring.requirement_10_test
+
 import rego.v1
 
 import data.pci_dss.logging_monitoring.requirement_10 as r10

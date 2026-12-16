@@ -526,8 +526,11 @@ _declared_na contains "5.2" if _fact(_root, ["token_management", "tokens", "in_u
 _declared_na contains "6.3" if _fact(_root, ["database_integrity", "in_scope"]) == false
 
 _state(id, status, fs) := "not_applicable" if status == "none"
+
 else := "not_applicable" if id in _declared_na
+
 else := "fail" if count(fs) > 0
+
 else := "pass"
 
 _type_word("M") := "mandatory"
