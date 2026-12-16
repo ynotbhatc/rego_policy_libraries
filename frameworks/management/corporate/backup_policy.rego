@@ -254,18 +254,21 @@ all_systems_tested_regularly if {
 restore_testing_frequent_enough(system) if {
 	system.criticality_level == "critical"
 	days_since_last_test := elapsed_days(system.backup_config.last_restore_test)
+	is_number(days_since_last_test)
 	days_since_last_test <= 30
 }
 
 restore_testing_frequent_enough(system) if {
 	system.criticality_level == "important"
 	days_since_last_test := elapsed_days(system.backup_config.last_restore_test)
+	is_number(days_since_last_test)
 	days_since_last_test <= 60
 }
 
 restore_testing_frequent_enough(system) if {
 	system.criticality_level in ["standard", "low"]
 	days_since_last_test := elapsed_days(system.backup_config.last_restore_test)
+	is_number(days_since_last_test)
 	days_since_last_test <= 90
 }
 
@@ -582,11 +585,17 @@ testing_violations := [violation |
 		"system_id": system.id,
 		"type": "backup_testing",
 		"severity": "high",
-		"description": sprintf("Restore testing for %s is overdue", [system.name]),
+		"description": sprintf("Restore testing for %s is overdue%s", [system.name, restore_test_evidence_note(system)]),
 		"days_overdue": days_since(object.get(system, ["backup_config", "last_restore_test"], null)),
 		"remediation": "Schedule and perform restore testing immediately",
 	}
 ]
+
+# The date of the last restore test is evidence. When it is missing, not a date (RFC 3339 or epoch ns) or later
+# than the evaluation time, the age cannot be computed: the finding says so instead of reading as a plain "overdue".
+restore_test_evidence_note(system) := "" if {
+	is_number(elapsed_days(object.get(system, ["backup_config", "last_restore_test"], null)))
+} else := " [evidence missing: backup_config.last_restore_test not collected, not a date, or later than the evaluation time]"
 
 recovery_violations := [violation |
 	system := input.systems[_]

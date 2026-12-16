@@ -140,6 +140,7 @@ age_requirements_met if {
 
 	# a change dated later than the evaluation time is not a change that happened. It already failed, as
 	# "changed too recently"; the guard states the reason here
+	is_number(days_since_last_change)
 	days_since_last_change >= 0
 	not password_expired
 	not changed_too_recently
@@ -367,7 +368,7 @@ password_violations := violations if {
 			{"check": "length", "passed": length_requirements_met, "requirement": length_requirement_text},
 			{"check": "complexity", "passed": complexity_requirements_met, "requirement": "At least 3 character classes"},
 			{"check": "history", "passed": history_requirements_met, "requirement": "Cannot reuse last 12 passwords"},
-			{"check": "age", "passed": age_requirements_met, "requirement": sprintf("Must change every %d days", [maximum_password_age])},
+			{"check": "age", "passed": age_requirements_met, "requirement": sprintf("Must change every %d days%s", [maximum_password_age, age_evidence_note])},
 			{"check": "forbidden_patterns", "passed": no_forbidden_patterns, "requirement": "No personal info or common patterns"},
 		]
 		check = checks[_]
@@ -380,6 +381,13 @@ password_violations := violations if {
 		}
 	]
 }
+
+# The date of the last change is evidence. When it is missing, not a date (RFC 3339 or epoch ns) or later than the
+# evaluation time, the age check cannot pass and the finding names the fact instead of reading as "expired".
+age_evidence_note := "" if {
+	is_number(days_since_last_change)
+	days_since_last_change >= 0
+} else := " [evidence missing: input.user.last_password_change not collected, not a date, or later than the evaluation time]"
 
 get_remediation("length") := "Increase password length to meet role requirements"
 get_remediation("complexity") := "Add uppercase, lowercase, numbers, or special characters"

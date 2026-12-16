@@ -322,6 +322,7 @@ plan_developed_timely(station) if {
 
 	# A development date before the R2 verification, or after the evaluation time, is not within the 120 days
 	days := days_between(input.transmission_risk_assessment.third_party_verification.last_verification_date, plan.development_date)
+	is_number(days)
 	days >= 0
 	days <= 120
 }
