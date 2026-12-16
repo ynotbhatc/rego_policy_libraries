@@ -78,6 +78,169 @@ _systems_evidence(what) := [_evidence_violation("systems", what)] if {
 	not _systems_collected
 } else := []
 
+# Per-row evidence (review of 2026-12-16, defect 14). A check that selects rows by a field (`status == "active"`,
+# a role name, `employment_status == "terminated"`, a sensitivity level) does not judge a row that lacks the field,
+# so an empty user or system row used to pass every such check with no finding. A row without a field the checks
+# read is now a finding that names the row and the field, and the checks that read the field do not hold until
+# every row carries it. A user row needs `id` (unless input.users is an object keyed by id), `status`,
+# `employment_status`, `mfa_enabled` (a boolean) and `roles` (each role with a `name`); a system row needs `id` (same exception),
+# `login_monitoring`, `privilege_monitoring` and `sensitivity_level`.
+_text(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+_row_id_ok(rows, _) if is_object(rows)
+
+_row_id_ok(_, row) if _text(row.id)
+
+_row_id_ok(_, row) if is_number(row.id)
+
+_user_field_ok(rows, row, "id") if _row_id_ok(rows, row)
+
+_user_field_ok(_, row, "status") if _text(row.status)
+
+_user_field_ok(_, row, "employment_status") if _text(row.employment_status)
+
+_user_field_ok(_, row, "roles") if _rows(row.roles)
+
+_user_field_ok(_, row, "mfa_enabled") if is_boolean(row.mfa_enabled)
+
+_user_field_note := {
+	"id": "findings about this user cannot name the account",
+	"status": "the checks on active accounts (roles, least privilege, provisioning, access review, ownership) did not judge this user",
+	"employment_status": "deprovisioning after termination could not be judged for this user",
+	"roles": "the role, privileged access, MFA and segregation of duties checks did not judge this user",
+	"mfa_enabled": "whether this user needs a backup MFA method could not be judged (a boolean is required)",
+}
+
+_user_row_gaps contains {"row": k, "field": f, "reads": f, "note": _user_field_note[f]} if {
+	users_present
+	some k, row in input.users
+	some f, _ in _user_field_note
+	not _user_field_ok(input.users, row, f)
+}
+
+_user_row_gaps contains {"row": k, "field": sprintf("roles[%v].name", [i]), "reads": "roles", "note": _user_field_note.roles} if {
+	users_present
+	some k, row in input.users
+	_rows(row.roles)
+	some i, role in row.roles
+	not _text(object.get(role, "name", null))
+}
+
+_system_field_ok(rows, row, "id") if _row_id_ok(rows, row)
+
+_system_field_ok(_, row, "login_monitoring") if is_object(row.login_monitoring)
+
+_system_field_ok(_, row, "privilege_monitoring") if is_object(row.privilege_monitoring)
+
+_system_field_ok(_, row, "sensitivity_level") if _text(row.sensitivity_level)
+
+_system_field_note := {
+	"id": "findings about this system cannot name it",
+	"login_monitoring": "login monitoring could not be judged for this system",
+	"privilege_monitoring": "privilege escalation monitoring could not be judged for this system",
+	"sensitivity_level": "whether this system must require MFA could not be judged",
+}
+
+_system_row_gaps contains {"row": k, "field": f, "reads": f, "note": _system_field_note[f]} if {
+	_systems_collected
+	some k, row in input.systems
+	some f, _ in _system_field_note
+	not _system_field_ok(input.systems, row, f)
+}
+
+# every user row carries the fields a check reads (true when there are no rows: users_present is its own check)
+_users_have(fields) if count([g | some g in _user_row_gaps; g.reads in fields]) == 0
+
+_systems_have(fields) if count([g | some g in _system_row_gaps; g.reads in fields]) == 0
+
+_row_gap_violation(path, gap) := {
+	"type": "evidence_missing",
+	"severity": "high",
+	"row": sprintf("input.%s[%v]", [path, gap.row]),
+	"field": gap.field,
+	"description": sprintf("evidence missing: input.%s[%v] has no usable %s; %s", [path, gap.row, gap.field, gap.note]),
+	"remediation": sprintf("Collect %s for every row of input.%s", [gap.field, path]),
+}
+
+row_evidence_violations := array.concat(
+	[_row_gap_violation("users", gap) | some gap in _user_row_gaps],
+	[_row_gap_violation("systems", gap) | some gap in _system_row_gaps],
+)
+
+# The name of a row in a finding: its id, else its key when the rows are keyed by id, else its position.
+_row_name(_, _, row) := row.id if _text(row.id)
+
+_row_name(_, _, row) := row.id if is_number(row.id)
+
+_row_name(rows, k, row) := k if {
+	not _text(object.get(row, "id", null))
+	not is_number(object.get(row, "id", null))
+	is_object(rows)
+}
+
+_row_name(rows, k, row) := sprintf("<row %v, id not collected>", [k]) if {
+	not _text(object.get(row, "id", null))
+	not is_number(object.get(row, "id", null))
+	not is_object(rows)
+}
+
+# False, not undefined, until it holds: each named check is listed by name in a "control_not_met" finding when it
+# does not hold (see unmet_control_violations).
+default users_present := false
+
+default _systems_collected := false
+
+default all_users_have_roles := false
+
+default roles_follow_least_privilege := false
+
+default role_definitions_documented := false
+
+default role_assignments_justified := false
+
+default privileged_accounts_identified := false
+
+default privileged_access_controls_enforced := false
+
+default privileged_sessions_monitored := false
+
+default emergency_access_controlled := false
+
+default conflicting_roles_prevented := false
+
+default financial_process_separation := false
+
+default it_process_separation := false
+
+default approval_workflow_separation := false
+
+default account_provisioning_controlled := false
+
+default account_maintenance_performed := false
+
+default account_deprovisioning_timely := false
+
+default orphaned_accounts_managed := false
+
+default login_monitoring_configured := false
+
+default privilege_escalation_detected := false
+
+default suspicious_activity_alerting := false
+
+default access_pattern_analysis := false
+
+default privileged_users_have_mfa := false
+
+default sensitive_systems_require_mfa := false
+
+default mfa_backup_methods_configured := false
+
+default mfa_policy_enforced := false
+
 # Not compliant until every part below holds: without the default the verdict was undefined on empty input, and
 # an undefined verdict is not a failed one to a consumer that reads it (audit 2026-12-14 carry-over, smoke tests).
 default access_control_compliant := false
@@ -98,6 +261,9 @@ access_control_compliant if {
 	account_lifecycle_managed
 	access_monitoring_enabled
 	mfa_requirements_met
+
+	# every user and system row carries the fields the checks read
+	count(row_evidence_violations) == 0
 }
 
 # Role-Based Access Control (RBAC) Implementation
@@ -111,6 +277,7 @@ rbac_implemented if {
 }
 
 all_users_have_roles if {
+	_users_have({"status", "roles"})
 	users_without_roles := [user |
 		user = input.users[_]
 		user.status == "active"
@@ -120,6 +287,8 @@ all_users_have_roles if {
 }
 
 roles_follow_least_privilege if {
+	_users_have({"status", "roles"})
+
 	# No user should have more permissions than necessary for their job function
 	violations := [user |
 		user = input.users[_]
@@ -196,6 +365,7 @@ allowed_auditor_roles := {
 }
 
 role_definitions_documented if {
+	_users_have({"roles"})
 	undefined_roles := [role |
 		user = input.users[_]
 		role = user.roles[_]
@@ -209,6 +379,8 @@ role_definition_exists(role_name) if {
 }
 
 role_assignments_justified if {
+	_users_have({"roles"})
+
 	# All role assignments must have business justification
 	unjustified_assignments := [assignment |
 		user = input.users[_]
@@ -244,6 +416,8 @@ privileged_access_managed if {
 }
 
 privileged_accounts_identified if {
+	_users_have({"roles"})
+
 	# All privileged accounts must be properly classified
 	unclassified_privileged := [user |
 		user = input.users[_]
@@ -265,6 +439,8 @@ privileged_roles := {
 }
 
 privileged_access_controls_enforced if {
+	_users_have({"roles"})
+
 	# Privileged accounts must have enhanced controls
 	violations := [user |
 		user = input.users[_]
@@ -337,6 +513,8 @@ segregation_of_duties_enforced if {
 }
 
 conflicting_roles_prevented if {
+	_users_have({"roles"})
+
 	# Users cannot have conflicting roles
 	violations := [user |
 		user = input.users[_]
@@ -366,16 +544,21 @@ financial_process_separation if {
 	financial_sod_violations := [violation |
 		process = input.financial_processes[_]
 		not financial_process_properly_separated(process)
+
+		# a row without a name or participants is still counted (the object was undefined and dropped before)
 		violation = {
-			"process": process.name,
+			"process": object.get(process, "name", "<name not collected>"),
 			"issue": "inadequate_separation",
-			"participants": process.participants,
+			"participants": object.get(process, "participants", "not collected"),
 		}
 	]
 	count(financial_sod_violations) == 0
 }
 
 financial_process_properly_separated(process) if {
+	# a process row without its participants names nobody to separate: it is not "properly separated"
+	_rows(process.participants)
+
 	# Financial processes need separate people for different roles
 	# Pair user_id with the SAME participant's role (independent wildcards put every
 	# participant's id into every role set as soon as anyone held that role).
@@ -404,7 +587,7 @@ it_process_separation if {
 		process = input.it_processes[_]
 		not it_process_properly_separated(process)
 		violation = {
-			"process": process.name,
+			"process": object.get(process, "name", "<name not collected>"),
 			"issue": "inadequate_separation",
 		}
 	]
@@ -412,6 +595,7 @@ it_process_separation if {
 }
 
 it_process_properly_separated(process) if {
+	_rows(process.participants)
 	developers := {p.user_id | some p in process.participants; p.role == "developer"}
 	deployers := {p.user_id | some p in process.participants; p.role == "deployer"}
 	approvers := {p.user_id | some p in process.participants; p.role == "approver"}
@@ -470,6 +654,8 @@ account_lifecycle_managed if {
 }
 
 account_provisioning_controlled if {
+	_users_have({"status"})
+
 	# New accounts must follow proper procedures
 	violations := [user |
 		user = input.users[_]
@@ -487,6 +673,8 @@ account_provisioning_adequate(user) if {
 }
 
 account_maintenance_performed if {
+	_users_have({"status", "roles"})
+
 	# Accounts must be regularly reviewed and updated
 	overdue_reviews := [user |
 		user = input.users[_]
@@ -516,6 +704,8 @@ review_frequency_days(user) := 90 if {
 }
 
 account_deprovisioning_timely if {
+	_users_have({"employment_status", "roles"})
+
 	# Terminated users must be deprovisioned promptly
 	violations := [user |
 		user = input.users[_]
@@ -540,6 +730,8 @@ max_deprovisioning_hours(user) := 4 if {
 }
 
 orphaned_accounts_managed if {
+	_users_have({"status"})
+
 	# Accounts without active owners must be identified and managed
 	orphaned := [user |
 		user = input.users[_]
@@ -567,6 +759,8 @@ account_is_orphaned(user) if {
 # Access Monitoring and Alerting
 # Corporate Policy: "All access must be monitored and suspicious activity detected"
 access_monitoring_enabled if {
+	# no system is no evidence: `every system` over an empty list holds for nothing
+	_systems_collected
 	login_monitoring_configured
 	privilege_escalation_detected
 	suspicious_activity_alerting
@@ -626,6 +820,8 @@ mfa_requirements_met if {
 }
 
 privileged_users_have_mfa if {
+	_users_have({"roles"})
+
 	# All privileged users must have MFA enabled
 	violations := [user |
 		user = input.users[_]
@@ -636,6 +832,8 @@ privileged_users_have_mfa if {
 }
 
 sensitive_systems_require_mfa if {
+	_systems_have({"sensitivity_level"})
+
 	# Sensitive systems must enforce MFA
 	violations := [system |
 		system = input.systems[_]
@@ -646,6 +844,8 @@ sensitive_systems_require_mfa if {
 }
 
 mfa_backup_methods_configured if {
+	_users_have({"mfa_enabled"})
+
 	# Users must have backup MFA methods
 	# A user whose mfa_methods is absent, null or not a list has no backup method on record: until 2026-12-16
 	# `count` was undefined there, the user was not counted, and the check passed.
@@ -681,7 +881,10 @@ access_control_violations := violations if {
 			privileged_access_violations,
 			array.concat(
 				sod_violations,
-				array.concat(lifecycle_violations, monitoring_violations),
+				array.concat(
+					lifecycle_violations,
+					array.concat(monitoring_violations, array.concat(row_evidence_violations, unmet_control_violations)),
+				),
 			),
 		),
 	)
@@ -690,13 +893,14 @@ access_control_violations := violations if {
 rbac_violations := array.concat(_users_evidence("no user's role assignments could be judged"), _rbac_violations_per_item)
 
 _rbac_violations_per_item := [violation |
-	user = input.users[_]
+	some k, user in input.users
+	uid := _row_name(input.users, k, user)
 	excessive_permissions(user)
 	violation = {
 		"type": "excessive_permissions",
 		"severity": "high",
-		"user_id": user.id,
-		"description": sprintf("User %s has excessive permissions for job function %s", [user.id, object.get(user, "job_function", "<not set>")]),
+		"user_id": uid,
+		"description": sprintf("User %s has excessive permissions for job function %s", [uid, object.get(user, "job_function", "<not set>")]),
 		"remediation": "Review and remove unnecessary role assignments",
 	}
 ]
@@ -704,14 +908,15 @@ _rbac_violations_per_item := [violation |
 privileged_access_violations := array.concat(_users_evidence("no privileged user could be judged"), _privileged_access_violations_per_item)
 
 _privileged_access_violations_per_item := [violation |
-	user = input.users[_]
+	some k, user in input.users
+	uid := _row_name(input.users, k, user)
 	user_has_privileged_access(user)
 	not privileged_controls_adequate(user)
 	violation = {
 		"type": "inadequate_privileged_controls",
 		"severity": "critical",
-		"user_id": user.id,
-		"description": sprintf("Privileged user %s lacks adequate security controls", [user.id]),
+		"user_id": uid,
+		"description": sprintf("Privileged user %s lacks adequate security controls", [uid]),
 		"remediation": "Implement MFA, session recording, and approval workflows",
 	}
 ]
@@ -719,13 +924,14 @@ _privileged_access_violations_per_item := [violation |
 sod_violations := array.concat(_users_evidence("no user's roles could be checked for conflicts"), _sod_violations_per_item)
 
 _sod_violations_per_item := [violation |
-	user = input.users[_]
+	some k, user in input.users
+	uid := _row_name(input.users, k, user)
 	has_conflicting_roles(user)
 	violation = {
 		"type": "segregation_of_duties",
 		"severity": "high",
-		"user_id": user.id,
-		"description": sprintf("User %s has conflicting roles that violate segregation of duties", [user.id]),
+		"user_id": uid,
+		"description": sprintf("User %s has conflicting roles that violate segregation of duties", [uid]),
 		"remediation": "Remove conflicting role assignments and redistribute duties",
 	}
 ]
@@ -733,14 +939,15 @@ _sod_violations_per_item := [violation |
 lifecycle_violations := array.concat(_users_evidence("no account could be checked against employment status"), _lifecycle_violations_per_item)
 
 _lifecycle_violations_per_item := [violation |
-	user = input.users[_]
+	some k, user in input.users
+	uid := _row_name(input.users, k, user)
 	user.employment_status == "terminated"
 	user.status == "active"
 	violation = {
 		"type": "account_deprovisioning",
 		"severity": "critical",
-		"user_id": user.id,
-		"description": sprintf("Terminated user %s still has active account", [user.id]),
+		"user_id": uid,
+		"description": sprintf("Terminated user %s still has active account", [uid]),
 		"remediation": "Immediately disable account and revoke all access",
 	}
 ]
@@ -748,14 +955,78 @@ _lifecycle_violations_per_item := [violation |
 monitoring_violations := array.concat(_systems_evidence("no system's access monitoring could be judged"), _monitoring_violations_per_item)
 
 _monitoring_violations_per_item := [violation |
-	system = input.systems[_]
-	not system.login_monitoring.enabled
+	some k, system in input.systems
+	sid := _row_name(input.systems, k, system)
+
+	# only the boolean true is "enabled"; a row without login_monitoring lacks it too
+	not object.get(system, ["login_monitoring", "enabled"], null) == true
 	violation = {
 		"type": "access_monitoring",
 		"severity": "medium",
-		"system_id": system.id,
-		"description": sprintf("System %s lacks proper access monitoring", [system.id]),
+		"system_id": sid,
+		"description": sprintf("System %s lacks proper access monitoring", [sid]),
 		"remediation": "Enable comprehensive access logging and monitoring",
+	}
+]
+
+# A verdict that is false always comes with a finding (review of 2026-12-16, defect 14): each of the six controls
+# that does not hold is reported with the names of its checks that did not hold. Before, a control could fail on a
+# check that has no per-item finding (MFA policy, emergency access, alert rules, an empty row) and leave
+# access_control_violations empty.
+_control_parts := {
+	"rbac_implemented": {
+		"users_present": users_present,
+		"all_users_have_roles": all_users_have_roles,
+		"roles_follow_least_privilege": roles_follow_least_privilege,
+		"role_definitions_documented": role_definitions_documented,
+		"role_assignments_justified": role_assignments_justified,
+	},
+	"privileged_access_managed": {
+		"privileged_accounts_identified": privileged_accounts_identified,
+		"privileged_access_controls_enforced": privileged_access_controls_enforced,
+		"privileged_sessions_monitored": privileged_sessions_monitored,
+		"emergency_access_controlled": emergency_access_controlled,
+	},
+	"segregation_of_duties_enforced": {
+		"users_present": users_present,
+		"conflicting_roles_prevented": conflicting_roles_prevented,
+		"financial_process_separation": financial_process_separation,
+		"it_process_separation": it_process_separation,
+		"approval_workflow_separation": approval_workflow_separation,
+	},
+	"account_lifecycle_managed": {
+		"users_present": users_present,
+		"account_provisioning_controlled": account_provisioning_controlled,
+		"account_maintenance_performed": account_maintenance_performed,
+		"account_deprovisioning_timely": account_deprovisioning_timely,
+		"orphaned_accounts_managed": orphaned_accounts_managed,
+	},
+	"access_monitoring_enabled": {
+		"systems_collected": _systems_collected,
+		"login_monitoring_configured": login_monitoring_configured,
+		"privilege_escalation_detected": privilege_escalation_detected,
+		"suspicious_activity_alerting": suspicious_activity_alerting,
+		"access_pattern_analysis": access_pattern_analysis,
+	},
+	"mfa_requirements_met": {
+		"privileged_users_have_mfa": privileged_users_have_mfa,
+		"sensitive_systems_require_mfa": sensitive_systems_require_mfa,
+		"mfa_backup_methods_configured": mfa_backup_methods_configured,
+		"mfa_policy_enforced": mfa_policy_enforced,
+	},
+}
+
+unmet_control_violations := [violation |
+	some control, parts in _control_parts
+	failed := sort([name | some name, held in parts; held != true])
+	count(failed) > 0
+	violation := {
+		"type": "control_not_met",
+		"severity": "high",
+		"control": control,
+		"failed_checks": failed,
+		"description": sprintf("%s does not hold: %s not met", [control, concat(", ", failed)]),
+		"remediation": "See the per-item and evidence findings for the rows concerned; where there is none, collect the facts the named checks read and correct what they report",
 	}
 ]
 

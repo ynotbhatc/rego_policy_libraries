@@ -85,7 +85,11 @@ test_access_control_monitoring_list_names_missing_systems if {
 	every bad in _bad_rows {
 		count(_evidence(ac.monitoring_violations, "systems")) == 1 with input as {"systems": bad}
 	}
-	count(ac.access_control_violations) == 5 with input as {}
+
+	# the five evidence findings, and since 2026-12-16 one "control_not_met" finding for each of the six controls
+	# (was 5: the MFA, emergency access and monitoring checks that fail on empty input had no finding at all)
+	count(ac.access_control_violations) == 11 with input as {}
+	count([v | some v in ac.access_control_violations; v.type == "evidence_missing"]) == 5 with input as {}
 }
 
 test_access_control_evidence_findings_go_when_rows_are_sent if {

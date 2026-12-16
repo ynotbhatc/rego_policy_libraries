@@ -99,6 +99,156 @@ _systems_collected if {
 # The offsite vendors: a list. An empty list is a readable "no offsite vendor"; absent or not a list is not collected.
 _backup_vendors_collected if _rows(input.backup_vendors)
 
+# Per-row evidence (review of 2026-12-16, defect 14). A system row without `id`, `name` or the values a finding
+# quotes used to produce no finding at all (the finding object was undefined and dropped), so an empty row left
+# backup_compliant false with nothing in backup_violations; and a row without a known `criticality_level` was not
+# judged by the checks that select critical and important systems. A row without a field the checks read is now a
+# finding that names the row and the field. A system row needs `id` (unless input.systems is an object keyed by
+# id), `criticality_level` (critical, important, standard or low), `data_types`, `backup_config` and
+# `recovery_config`; a vendor row needs `certifications`, `sla` and `contract`.
+_text(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+_criticality_levels := {"critical", "important", "standard", "low"}
+
+_system_field_ok(rows, _, "id") if is_object(rows)
+
+_system_field_ok(_, row, "id") if _text(row.id)
+
+_system_field_ok(_, row, "id") if is_number(row.id)
+
+_system_field_ok(_, row, "criticality_level") if row.criticality_level in _criticality_levels
+
+_system_field_ok(_, row, "data_types") if is_array(row.data_types)
+
+_system_field_ok(_, row, "backup_config") if is_object(row.backup_config)
+
+_system_field_ok(_, row, "recovery_config") if is_object(row.recovery_config)
+
+_system_field_note := {
+	"id": "findings about this system cannot name it",
+	"criticality_level": "the backup frequency, window, testing, recovery, immutable storage and offsite distance required of this system could not be determined (critical, important, standard or low)",
+	"data_types": "the retention period required of this system could not be determined",
+	"backup_config": "the backup schedule, retention, testing, security and offsite copy of this system could not be judged",
+	"recovery_config": "the recovery objectives, procedures and disaster recovery test of this system could not be judged",
+}
+
+_system_row_gaps contains {"row": k, "field": f, "reads": f, "note": _system_field_note[f]} if {
+	_systems_collected
+	some k, row in input.systems
+	some f, _ in _system_field_note
+	not _system_field_ok(input.systems, row, f)
+}
+
+_vendor_field_ok(row, "certifications") if is_array(row.certifications)
+
+_vendor_field_ok(row, "sla") if is_object(row.sla)
+
+_vendor_field_ok(row, "contract") if is_object(row.contract)
+
+_vendor_field_note := {
+	"certifications": "whether this vendor holds SOC 2, ISO 27001 or PCI DSS could not be judged",
+	"sla": "the availability this vendor commits to could not be judged",
+	"contract": "the data residency terms of this vendor could not be judged",
+}
+
+_vendor_row_gaps contains {"row": k, "field": f, "reads": f, "note": _vendor_field_note[f]} if {
+	_backup_vendors_collected
+	some k, row in input.backup_vendors
+	some f, _ in _vendor_field_note
+	not _vendor_field_ok(row, f)
+}
+
+# every system row carries the fields a check reads (true when there are no rows: _systems_collected is its own check)
+_systems_have(fields) if count([g | some g in _system_row_gaps; g.reads in fields]) == 0
+
+_row_gap_violation(path, gap) := {
+	"type": "evidence_missing",
+	"severity": "high",
+	"row": sprintf("input.%s[%v]", [path, gap.row]),
+	"field": gap.field,
+	"description": sprintf("evidence missing: input.%s[%v] has no usable %s; %s", [path, gap.row, gap.field, gap.note]),
+	"remediation": sprintf("Collect %s for every row of input.%s", [gap.field, path]),
+}
+
+row_evidence_violations := array.concat(
+	[_row_gap_violation("systems", gap) | some gap in _system_row_gaps],
+	[_row_gap_violation("backup_vendors", gap) | some gap in _vendor_row_gaps],
+)
+
+# The name of a row in a finding: its id, else its key when the rows are keyed by id, else its position.
+_row_name(_, _, row) := row.id if _text(row.id)
+
+_row_name(_, _, row) := row.id if is_number(row.id)
+
+_row_name(rows, k, row) := k if {
+	not _text(object.get(row, "id", null))
+	not is_number(object.get(row, "id", null))
+	is_object(rows)
+}
+
+_row_name(rows, k, row) := sprintf("<row %v, id not collected>", [k]) if {
+	not _text(object.get(row, "id", null))
+	not is_number(object.get(row, "id", null))
+	not is_object(rows)
+}
+
+# what a finding calls the system: its name, else the name of its row
+_shown_name(_, _, row) := row.name if _text(row.name)
+
+_shown_name(rows, k, row) := sprintf("%v", [_row_name(rows, k, row)]) if not _text(object.get(row, "name", null))
+
+# a value a finding quotes, or "not collected"
+_shown(obj, path) := object.get(obj, path, "not collected")
+
+_shown_number(obj, path, unit) := sprintf("%d %s", [object.get(obj, path, null), unit]) if {
+	is_number(object.get(obj, path, null))
+} else := "not collected"
+
+# False, not undefined, until it holds: each named check is listed by name in a "control_not_met" finding when it
+# does not hold (see unmet_control_violations).
+default _systems_collected := false
+
+default all_systems_have_backup_schedule := false
+
+default backup_frequencies_meet_requirements := false
+
+default backup_windows_appropriate := false
+
+default all_systems_have_retention_policy := false
+
+default retention_periods_meet_requirements := false
+
+default automated_deletion_configured := false
+
+default all_systems_tested_regularly := false
+
+default restore_test_success_rates_adequate := false
+
+default restore_test_documentation_complete := false
+
+default rto_objectives_defined := false
+
+default rpo_objectives_defined := false
+
+default recovery_procedures_documented := false
+
+default recovery_procedures_tested := false
+
+default backup_encryption_enabled := false
+
+default backup_access_controls_implemented := false
+
+default immutable_storage_configured := false
+
+default backup_integrity_verified := false
+
+default geographic_separation_adequate := false
+
+default secure_transmission_configured := false
+
 # Main backup policy compliance evaluation
 backup_compliant if {
 	backup_schedule_compliant
@@ -107,6 +257,9 @@ backup_compliant if {
 	recovery_procedures_compliant
 	backup_security_compliant
 	offsite_backup_compliant
+
+	# every system and vendor row carries the fields the checks read
+	count(row_evidence_violations) == 0
 }
 
 # Backup Schedule Compliance
@@ -406,6 +559,8 @@ max_backup_admins(system) := 5 if {
 }
 
 immutable_storage_configured if {
+	# a row with no known criticality is not selected below, so it is not judged
+	_systems_have({"criticality_level"})
 	violations := [system |
 		system := input.systems[_]
 		system.criticality_level in ["critical", "important"]
@@ -432,6 +587,7 @@ offsite_backup_compliant if {
 }
 
 geographic_separation_adequate if {
+	_systems_have({"criticality_level"})
 	violations := [system |
 		system := input.systems[_]
 		system.criticality_level in ["critical", "important"]
@@ -522,7 +678,16 @@ backup_violations := violations if {
 				testing_violations,
 				array.concat(
 					recovery_violations,
-					array.concat(security_violations, array.concat(offsite_violations, evidence_violations)),
+					array.concat(
+						security_violations,
+						array.concat(
+							offsite_violations,
+							array.concat(
+								evidence_violations,
+								array.concat(vendor_violations, array.concat(row_evidence_violations, unmet_control_violations)),
+							),
+						),
+					),
 				),
 			),
 		),
@@ -551,41 +716,41 @@ evidence_violations := array.concat(
 )
 
 schedule_violations := [violation |
-	system := input.systems[_]
+	some k, system in input.systems
 	not backup_frequency_adequate(system)
 	violation := {
-		"system_id": system.id,
+		"system_id": _row_name(input.systems, k, system),
 		"type": "backup_schedule",
 		"severity": "high",
-		"description": sprintf("Backup frequency for %s system does not meet %s level requirements", [system.name, system.criticality_level]),
-		"current_frequency": system.backup_config.frequency,
-		"required_frequency": required_frequency_for_criticality(system.criticality_level),
+		"description": sprintf("Backup frequency for %s system does not meet %s level requirements", [_shown_name(input.systems, k, system), _shown(system, ["criticality_level"])]),
+		"current_frequency": _shown(system, ["backup_config", "frequency"]),
+		"required_frequency": _required_frequency(system),
 		"remediation": "Update backup schedule to meet criticality level requirements",
 	}
 ]
 
 retention_violations := [violation |
-	system := input.systems[_]
+	some k, system in input.systems
 	not retention_period_adequate(system)
 	violation := {
-		"system_id": system.id,
+		"system_id": _row_name(input.systems, k, system),
 		"type": "retention_policy",
 		"severity": "medium",
-		"description": sprintf("Retention period for %s does not meet data type requirements", [system.name]),
-		"current_retention": sprintf("%d years", [system.backup_config.retention_policy.years]),
+		"description": sprintf("Retention period for %s does not meet data type requirements", [_shown_name(input.systems, k, system)]),
+		"current_retention": _shown_number(system, ["backup_config", "retention_policy", "years"], "years"),
 		"required_retention": sprintf("%d years minimum", [required_retention_years(system)]),
 		"remediation": "Extend backup retention period to meet regulatory and policy requirements",
 	}
 ]
 
 testing_violations := [violation |
-	system := input.systems[_]
+	some k, system in input.systems
 	not restore_testing_frequent_enough(system)
 	violation := {
-		"system_id": system.id,
+		"system_id": _row_name(input.systems, k, system),
 		"type": "backup_testing",
 		"severity": "high",
-		"description": sprintf("Restore testing for %s is overdue%s", [system.name, restore_test_evidence_note(system)]),
+		"description": sprintf("Restore testing for %s is overdue%s", [_shown_name(input.systems, k, system), restore_test_evidence_note(system)]),
 		"days_overdue": days_since(object.get(system, ["backup_config", "last_restore_test"], null)),
 		"remediation": "Schedule and perform restore testing immediately",
 	}
@@ -598,23 +763,23 @@ restore_test_evidence_note(system) := "" if {
 } else := " [evidence missing: backup_config.last_restore_test not collected, not a date, or later than the evaluation time]"
 
 recovery_violations := [violation |
-	system := input.systems[_]
+	some k, system in input.systems
 	not disaster_recovery_testing_current(system)
 	violation := {
-		"system_id": system.id,
+		"system_id": _row_name(input.systems, k, system),
 		"type": "disaster_recovery",
 		"severity": "critical",
-		"description": sprintf("Disaster recovery testing for %s is overdue", [system.name]),
+		"description": sprintf("Disaster recovery testing for %s is overdue", [_shown_name(input.systems, k, system)]),
 		"days_overdue": days_since(object.get(system, ["recovery_config", "last_dr_test"], null)),
 		"remediation": "Conduct full disaster recovery test and update procedures",
 	}
 ]
 
 security_violations := [violation |
-	system := input.systems[_]
+	some k, system in input.systems
 	not _true(object.get(system, ["backup_config", "encryption", "enabled"], null))
 	violation := {
-		"system_id": system.id,
+		"system_id": _row_name(input.systems, k, system),
 		"type": "backup_security",
 		"severity": "critical",
 		"description": sprintf("Backup encryption not enabled for %s%s", [object.get(system, "name", "unknown"), _bool_problem(system, ["backup_config", "encryption", "enabled"])]),
@@ -623,21 +788,101 @@ security_violations := [violation |
 ]
 
 offsite_violations := [violation |
-	system := input.systems[_]
+	some k, system in input.systems
 	system.criticality_level in ["critical", "important"]
 	not adequate_geographic_separation(system)
 	violation := {
-		"system_id": system.id,
+		"system_id": _row_name(input.systems, k, system),
 		"type": "offsite_backup",
 		"severity": "high",
-		"description": sprintf("Offsite backup for %s does not meet geographic separation requirements", [system.name]),
-		"current_distance": sprintf("%d km", [system.backup_config.offsite.distance_km]),
+		"description": sprintf("Offsite backup for %s does not meet geographic separation requirements", [_shown_name(input.systems, k, system)]),
+		"current_distance": _shown_number(system, ["backup_config", "offsite", "distance_km"], "km"),
 		"required_distance": sprintf("%d km minimum", [minimum_separation_distance(system)]),
 		"remediation": "Configure offsite backup location with adequate geographic separation",
 	}
 ]
 
+# An offsite vendor that does not meet the requirements had no finding: offsite_vendor_compliant was false and
+# nothing in backup_violations said which vendor or why (review of 2026-12-16, defect 14).
+vendor_violations := [violation |
+	some k, vendor in input.backup_vendors
+	not vendor_compliance_adequate(vendor)
+	violation := {
+		"vendor": _vendor_name(k, vendor),
+		"type": "offsite_vendor",
+		"severity": "high",
+		"description": sprintf("Offsite backup vendor %v does not meet the vendor requirements: a SOC 2, ISO 27001 or PCI DSS certification, an SLA availability of at least 99.9 percent and a data residency compliant contract", [_vendor_name(k, vendor)]),
+		"remediation": "Obtain the vendor's certification, SLA and data residency evidence, or move the offsite copy to a vendor that meets the requirements",
+	}
+]
+
+_vendor_name(_, vendor) := vendor.name if _text(vendor.name)
+
+_vendor_name(k, vendor) := _row_name(input.backup_vendors, k, vendor) if not _text(object.get(vendor, "name", null))
+
+# A verdict that is false always comes with a finding (review of 2026-12-16, defect 14): each of the six parts of
+# the policy that does not hold is reported with the names of its checks that did not hold. Before, a part could
+# fail on a check that has no per-item finding (backup window, automated deletion, RTO and RPO, access controls,
+# integrity verification, transmission, the vendors) and leave backup_violations empty.
+_control_parts := {
+	"backup_schedule_compliant": {
+		"all_systems_have_backup_schedule": all_systems_have_backup_schedule,
+		"backup_frequencies_meet_requirements": backup_frequencies_meet_requirements,
+		"backup_windows_appropriate": backup_windows_appropriate,
+	},
+	"retention_policy_compliant": {
+		"systems_collected": _systems_collected,
+		"all_systems_have_retention_policy": all_systems_have_retention_policy,
+		"retention_periods_meet_requirements": retention_periods_meet_requirements,
+		"automated_deletion_configured": automated_deletion_configured,
+	},
+	"backup_testing_compliant": {
+		"systems_collected": _systems_collected,
+		"all_systems_tested_regularly": all_systems_tested_regularly,
+		"restore_test_success_rates_adequate": restore_test_success_rates_adequate,
+		"restore_test_documentation_complete": restore_test_documentation_complete,
+	},
+	"recovery_procedures_compliant": {
+		"systems_collected": _systems_collected,
+		"rto_objectives_defined": rto_objectives_defined,
+		"rpo_objectives_defined": rpo_objectives_defined,
+		"recovery_procedures_documented": recovery_procedures_documented,
+		"recovery_procedures_tested": recovery_procedures_tested,
+	},
+	"backup_security_compliant": {
+		"systems_collected": _systems_collected,
+		"backup_encryption_enabled": backup_encryption_enabled,
+		"backup_access_controls_implemented": backup_access_controls_implemented,
+		"immutable_storage_configured": immutable_storage_configured,
+		"backup_integrity_verified": backup_integrity_verified,
+	},
+	"offsite_backup_compliant": {
+		"systems_collected": _systems_collected,
+		"geographic_separation_adequate": geographic_separation_adequate,
+		"secure_transmission_configured": secure_transmission_configured,
+		"offsite_vendor_compliant": offsite_vendor_compliant,
+	},
+}
+
+unmet_control_violations := [violation |
+	some control, parts in _control_parts
+	failed := sort([name | some name, held in parts; held != true])
+	count(failed) > 0
+	violation := {
+		"type": "control_not_met",
+		"severity": "high",
+		"control": control,
+		"failed_checks": failed,
+		"description": sprintf("%s does not hold: %s not met", [control, concat(", ", failed)]),
+		"remediation": "See the per-system, vendor and evidence findings for the rows concerned; where there is none, collect the facts the named checks read and correct what they report",
+	}
+]
+
 # Helper Functions
+_required_frequency(system) := required_frequency_for_criticality(system.criticality_level) if {
+	system.criticality_level in _criticality_levels
+} else := "unknown (criticality_level not collected)"
+
 required_frequency_for_criticality("critical") := "daily"
 required_frequency_for_criticality("important") := "daily or weekly"
 required_frequency_for_criticality("standard") := "weekly or monthly"
