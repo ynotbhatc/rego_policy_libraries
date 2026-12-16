@@ -16,7 +16,7 @@ import rego.v1
 
 _practice := "Good practice (not a requirement of the regulation)"
 
-_p(_) := _practice
+_p(formerly) := _practice if is_string(formerly)
 
 _lock := [
 	# ── Article 13, manufacturers ────────────────────────────────────────────────────────────────────────

@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [corporate]
 #   coverage:
-#     checks: 0
-#     cited: 0
-#     density: unrecognised
-#     basis: role
+#     checks: 31
+#     cited: 14
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.7.0
 package corporate.backup
 
 import rego.v1
@@ -47,8 +47,9 @@ date_ns(v) := v if is_number(v)
 # later than the evaluation time: a test dated in the future has not happened, and until 2026-12-16 its negative
 # age passed every "within N days" check.
 elapsed_days(v) := d if {
-	date_ns(v) <= time.now_ns()
-	d := (time.now_ns() - date_ns(v)) / (((24 * 60) * 60) * 1000000000)
+	now_ns := time.now_ns()
+	date_ns(v) <= now_ns
+	d := (now_ns - date_ns(v)) / (((24 * 60) * 60) * 1000000000)
 }
 
 # Whole days since a timestamp, or "unknown" when it is missing/unparseable, so a
@@ -113,7 +114,13 @@ _text(v) if {
 
 _criticality_levels := {"critical", "important", "standard", "low"}
 
-_system_field_ok(rows, _, "id") if is_object(rows)
+# Whether a collection is an object keyed by id (the key is then the row's id). A rule with a default, so the
+# negated field checks below never read a reference that can be undefined.
+default _systems_keyed := false
+
+_systems_keyed if is_object(input.systems)
+
+_system_field_ok(keyed, _, "id") if keyed == true
 
 _system_field_ok(_, row, "id") if _text(row.id)
 
@@ -139,7 +146,7 @@ _system_row_gaps contains {"row": k, "field": f, "reads": f, "note": _system_fie
 	_systems_collected
 	some k, row in input.systems
 	some f, _ in _system_field_note
-	not _system_field_ok(input.systems, row, f)
+	not _system_field_ok(_systems_keyed, row, f)
 }
 
 _vendor_field_ok(row, "certifications") if is_array(row.certifications)

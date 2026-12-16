@@ -79,8 +79,8 @@ sbom_current if {
 	last_update_ns := time.parse_rfc3339_ns(input.sbom.last_updated)
 
 	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
-	last_update_ns <= time.now_ns()
 	age_days := (time.now_ns() - last_update_ns) / (((24 * 60) * 60) * 1000000000)
+	age_days >= 0
 	age_days <= 30 # SBOM must be updated monthly
 }
 
@@ -230,8 +230,8 @@ dependency_vulnerability_scanning if {
 	last_scan_ns := time.parse_rfc3339_ns(input.dependency_management.vulnerability_scanning.last_scan_date)
 
 	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
-	last_scan_ns <= time.now_ns()
 	scan_age_days := (time.now_ns() - last_scan_ns) / (((24 * 60) * 60) * 1000000000)
+	scan_age_days >= 0
 	scan_age_days <= 7
 }
 

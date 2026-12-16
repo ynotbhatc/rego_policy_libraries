@@ -59,7 +59,6 @@ frameworks/management/as9100d/as9100d_performance.rego	_gaps	neg-call	not is_arr
 frameworks/management/as9100d/as9100d_performance.rego	_gaps	neg-partial-fn	not _within_past_year(_kpi(k, "period_end"))
 frameworks/management/as9100d/as9100d_performance.rego	_gaps	neg-partial-fn	not is_number(_kpi(k, "target"))
 frameworks/management/as9100d/as9100d_performance.rego	_gaps	neg-partial-fn	not is_number(_kpi(k, "value"))
-frameworks/management/corporate/access_control.rego	suspicious_activity_alerting	cmp	alert_rule.response_time_minutes <= alert_response_time(alert_rule.severity)
 frameworks/management/iso27001/cryptography/cryptography.rego	unapproved_algorithms_in_use	neg-partial-fn	not _norm_alg(a) in {_norm_alg(b) | some b in input.cryptography.approved_algorithms}
 frameworks/management/soc2/criteria/soc2_criteria.rego	_missing_paths	neg-call	not _commitment(f.commitment)
 frameworks/management/soc2/criteria/soc2_criteria.rego	input_notes	neg-var	not is_object(a)

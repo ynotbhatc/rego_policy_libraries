@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [corporate]
 #   coverage:
-#     checks: 0
-#     cited: 0
-#     density: unrecognised
-#     basis: role
+#     checks: 25
+#     cited: 7
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package corporate.environment.controls
 
 import rego.v1
@@ -65,7 +65,13 @@ _text(v) if {
 	trim_space(v) != ""
 }
 
-_user_field_ok(rows, _, "id") if is_object(rows)
+# Whether a collection is an object keyed by id (the key is then the row's id). A rule with a default, so the
+# negated field checks below never read a reference that can be undefined.
+default _users_keyed := false
+
+_users_keyed if is_object(input.users)
+
+_user_field_ok(keyed, _, "id") if keyed == true
 
 _user_field_ok(_, row, "id") if _text(row.id)
 
@@ -82,7 +88,7 @@ _user_row_gaps contains {"row": k, "field": f, "reads": f, "note": _user_field_n
 	_users_collected
 	some k, row in input.users
 	some f, _ in _user_field_note
-	not _user_field_ok(input.users, row, f)
+	not _user_field_ok(_users_keyed, row, f)
 }
 
 # every user row carries the fields a check reads (true when there are no rows: _users_collected is its own check)

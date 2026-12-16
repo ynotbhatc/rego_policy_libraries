@@ -69,9 +69,10 @@ notification_procedure_documented if {
 	tested_ns := time.parse_rfc3339_ns(input.breach_notification.procedure_tested_date)
 
 	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
-	tested_ns <= time.now_ns()
+	now_ns := time.now_ns()
+	tested_ns <= now_ns
 	max_age_ns := ((input.breach_notification.procedure_test_frequency_days * 24) * 3600) * 1000000000
-	tested_ns >= time.now_ns() - max_age_ns
+	tested_ns >= now_ns - max_age_ns
 }
 
 # Supervisory authority contact must be in-jurisdiction (not a foreign DPA)

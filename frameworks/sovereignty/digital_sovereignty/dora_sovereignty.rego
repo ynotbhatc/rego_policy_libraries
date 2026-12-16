@@ -100,8 +100,9 @@ _dora_current(date, freq, capped) if {
 	is_number(freq)
 	freq > 0
 	ns := time.parse_rfc3339_ns(date)
-	ns <= time.now_ns()
-	ns >= time.now_ns() - (_dora_window_days(freq, capped) * _dora_day_ns)
+	now_ns := time.now_ns()
+	ns <= now_ns
+	ns >= now_ns - (_dora_window_days(freq, capped) * _dora_day_ns)
 }
 
 ict_risk_framework_documented if {

@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [corporate]
 #   coverage:
-#     checks: 0
-#     cited: 0
-#     density: unrecognised
-#     basis: role
+#     checks: 42
+#     cited: 14
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package corporate.access.control
 
 import rego.v1
@@ -90,13 +90,25 @@ _text(v) if {
 	trim_space(v) != ""
 }
 
-_row_id_ok(rows, _) if is_object(rows)
+# Whether a collection is an object keyed by id (the key is then the row's id). A rule with a default, so the
+# negated field checks below never read a reference that can be undefined.
+default _users_keyed := false
+
+_users_keyed if is_object(input.users)
+
+# Whether a collection is an object keyed by id (the key is then the row's id). A rule with a default, so the
+# negated field checks below never read a reference that can be undefined.
+default _systems_keyed := false
+
+_systems_keyed if is_object(input.systems)
+
+_row_id_ok(keyed, _) if keyed == true
 
 _row_id_ok(_, row) if _text(row.id)
 
 _row_id_ok(_, row) if is_number(row.id)
 
-_user_field_ok(rows, row, "id") if _row_id_ok(rows, row)
+_user_field_ok(keyed, row, "id") if _row_id_ok(keyed, row)
 
 _user_field_ok(_, row, "status") if _text(row.status)
 
@@ -118,7 +130,7 @@ _user_row_gaps contains {"row": k, "field": f, "reads": f, "note": _user_field_n
 	users_present
 	some k, row in input.users
 	some f, _ in _user_field_note
-	not _user_field_ok(input.users, row, f)
+	not _user_field_ok(_users_keyed, row, f)
 }
 
 _user_row_gaps contains {"row": k, "field": sprintf("roles[%v].name", [i]), "reads": "roles", "note": _user_field_note.roles} if {
@@ -129,7 +141,7 @@ _user_row_gaps contains {"row": k, "field": sprintf("roles[%v].name", [i]), "rea
 	not _text(object.get(role, "name", null))
 }
 
-_system_field_ok(rows, row, "id") if _row_id_ok(rows, row)
+_system_field_ok(keyed, row, "id") if _row_id_ok(keyed, row)
 
 _system_field_ok(_, row, "login_monitoring") if is_object(row.login_monitoring)
 
@@ -148,7 +160,7 @@ _system_row_gaps contains {"row": k, "field": f, "reads": f, "note": _system_fie
 	_systems_collected
 	some k, row in input.systems
 	some f, _ in _system_field_note
-	not _system_field_ok(input.systems, row, f)
+	not _system_field_ok(_systems_keyed, row, f)
 }
 
 # every user row carries the fields a check reads (true when there are no rows: users_present is its own check)
