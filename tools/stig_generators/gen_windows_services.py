@@ -29,7 +29,7 @@ The rule tables live in wsvc_ad.py, wsvc_dns.py and wsvc_iis.py (each with its p
 import copy, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen_k8s import MAIN_TMPL as _K8S_MAIN, SEV, deep_merge, esc, rego_ident, rego_lines  # noqa: E402
+from gen_k8s import MAIN_TMPL as _K8S_MAIN, SEV, deep_merge, esc, key_main, key_main_tests, rego_ident, rego_lines  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
@@ -407,7 +407,7 @@ def emit(key, cfg):
          "test_main_fail_closed_on_empty_input if {", f"\trep := data.stig.{pkg}.main.compliance_report with input as {{}}",
          "\trep.compliant == false", "\trep.facts_supplied == false", f"\trep.failed_controls == {len(rules)}", "}", "",
          "test_main_compliant_on_green_fixture if {", f"\trep := data.stig.{pkg}.main.compliance_report with input as green_fixture",
-         "\trep.compliant == true", "\trep.violation_count == 0", "}", "",
+         "\trep.compliant == true", "\trep.violation_count == 0", "}", ""] + key_main_tests(cfg["dir"]) + [
          "test_main_partial_input_is_not_compliant if {",
          f'\trep := data.stig.{pkg}.main.compliance_report with input as {{"system_info": {{"hostname": "host.example.com"}}}}',
          "\trep.compliant == false", "\trep.facts_supplied == true", "}", ""] + tests
@@ -426,7 +426,9 @@ def emit(key, cfg):
     mmeta = "\n".join(meta[:1] + [f'# title: "Wrapper exposing the {cfg["platform"]} STIG compliance report at the package path"'] + meta[2:])
     mf = os.path.join(outdir, f"stig_{cfg['dir']}_main.rego")
     open(mf, "w").write(MAIN_TMPL.format(name=cfg["platform"], pkg=pkg, meta=mmeta))
-    subprocess.run(["opa", "fmt", "-w", core, comp, tf, mf], check=True)
+    kf = os.path.join(outdir, f"stig_{cfg['dir']}_key_main.rego")
+    open(kf, "w").write(key_main(meta, cfg["dir"], pkg, "gen_windows_services.py"))
+    subprocess.run(["opa", "fmt", "-w", core, comp, tf, mf, kf], check=True)
     print(f"{key} -> {cfg['dir']}: {len(rules)} of {len(cat['rules'])} rules ({cat1} CAT I): {n_mac} machine, "
           f"{n_mix} machine+attestation, {n_att} attestation-only, {n_na} with N/A; {ver} {cat['release_date']}")
 

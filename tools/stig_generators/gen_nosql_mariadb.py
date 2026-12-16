@@ -18,7 +18,7 @@ empty-input and green-fixture tests, and differential probes for the traps in th
 """
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen_k8s import R, allof, deep_merge, rego_lines, rego_ident, esc, MAIN_TMPL
+from gen_k8s import R, allof, deep_merge, rego_lines, rego_ident, esc, MAIN_TMPL, key_main, key_main_tests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
@@ -264,7 +264,7 @@ def emit(key, cfg):
          "test_main_fail_closed_on_empty_input if {", f"\trep := data.stig.{pkg}.main.compliance_report with input as {{}}",
          "\trep.compliant == false", "\trep.facts_supplied == false", f"\trep.failed_controls == {len(rules)}", "}", "",
          "test_main_compliant_on_green_fixture if {", f"\trep := data.stig.{pkg}.main.compliance_report with input as green_fixture",
-         "\trep.compliant == true", "\trep.violation_count == 0", "}", "",
+         "\trep.compliant == true", "\trep.violation_count == 0", "}", ""] + key_main_tests(key) + [
          "test_main_partial_input_is_not_compliant if {",
          f"\trep := data.stig.{pkg}.main.compliance_report with input as {json.dumps(cfg['partial'])}",
          "\trep.compliant == false", "\trep.facts_supplied == true", "}", ""] + tests
@@ -279,7 +279,9 @@ def emit(key, cfg):
     mmeta = "\n".join(meta[:1] + [f'# title: "Wrapper exposing the {cfg["platform"]} STIG compliance report at the package path"'] + meta[2:])
     main = os.path.join(outdir, f"stig_{key}_main.rego")
     open(main, "w").write(MAIN_TMPL.format(name=cfg["platform"], pkg=pkg, meta=mmeta).replace("gen_k8s.py", "gen_nosql_mariadb.py"))
-    run_opa_fmt([core, agg, tst, main])
+    kmain = os.path.join(outdir, f"stig_{key}_key_main.rego")
+    open(kmain, "w").write(key_main(meta, key, pkg, "gen_nosql_mariadb.py"))
+    run_opa_fmt([core, agg, tst, main, kmain])
     print(f"{key}: {len(rules)} of {len(cat['rules'])} rules ({cat1} CAT I): {n_mac} machine, {n_mix} machine+attestation, "
           f"{n_att} attestation-only, {n_na} with an N/A clause; {ver} {cat['release_date']}")
 

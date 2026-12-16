@@ -258,6 +258,20 @@ test_main_compliant_on_green_fixture if {
 	rep.violation_count == 0
 }
 
+test_key_main_fail_closed_on_empty_input if {
+	rep := data.stig_mariadb_enterprise_10.main.compliance_report with input as {}
+	rep.compliant == false
+	rep.facts_supplied == false
+	rep.framework_key == "stig_mariadb_enterprise_10"
+}
+
+test_key_main_compliant_on_green_fixture if {
+	rep := data.stig_mariadb_enterprise_10.main.compliance_report with input as green_fixture
+	rep.compliant == true
+	rep.violation_count == 0
+	rep.facts_supplied == true
+}
+
 test_main_partial_input_is_not_compliant if {
 	rep := data.stig.mariadb_enterprise_10.main.compliance_report with input as {"mariadb": {"variables": {"log_bin": "ON"}}}
 	rep.compliant == false
