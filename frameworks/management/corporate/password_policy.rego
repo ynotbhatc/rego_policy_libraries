@@ -127,6 +127,10 @@ age_requirements_met if {
 	# The age must be knowable: a missing or unparseable last_password_change is
 	# not a pass (days_since_last_change would be undefined, so "not expired").
 	days_since_last_change
+
+	# a change dated later than the evaluation time is not a change that happened. It already failed, as
+	# "changed too recently"; the guard states the reason here
+	days_since_last_change >= 0
 	not password_expired
 	not changed_too_recently
 }
@@ -300,6 +304,9 @@ temporary_password_compliant if {
 
 temporary_password_not_expired if {
 	temp_age_days := (time.now_ns() - date_ns(input.password.created_date)) / (((24 * 60) * 60) * 1000000000)
+
+	# a creation date later than the evaluation time gave a negative age and passed until 2026-12-16
+	temp_age_days >= 0
 	temp_age_days <= 7 # Temporary passwords expire in 7 days
 }
 

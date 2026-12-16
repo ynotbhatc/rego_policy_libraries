@@ -31,6 +31,9 @@ ac_policy_documented if {
 
 ac_policy_current if {
 	last_review_ns := time.parse_rfc3339_ns(input.access_control.policy.last_review_date)
+
+	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
+	last_review_ns <= time.now_ns()
 	age_days := (time.now_ns() - last_review_ns) / (((24 * 60) * 60) * 1000000000)
 	age_days <= 365
 }

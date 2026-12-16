@@ -32,6 +32,9 @@ ir_policy_documented if {
 
 ir_policy_current if {
 	last_review_ns := time.parse_rfc3339_ns(input.incident_response.policy.last_review_date)
+
+	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
+	last_review_ns <= time.now_ns()
 	age_days := (time.now_ns() - last_review_ns) / (((24 * 60) * 60) * 1000000000)
 	age_days <= 365
 }
@@ -40,6 +43,9 @@ ir_policy_current if {
 # Staff must be trained on IR procedures including AMI-specific scenarios
 ir_training_current if {
 	last_training_ns := time.parse_rfc3339_ns(input.incident_response.training.last_date)
+
+	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
+	last_training_ns <= time.now_ns()
 	age_days := (time.now_ns() - last_training_ns) / (((24 * 60) * 60) * 1000000000)
 	age_days <= 365
 	input.incident_response.training.ami_scenarios_covered == true
@@ -49,6 +55,9 @@ ir_training_current if {
 # IR procedures must be tested at least annually via tabletop or simulation
 ir_testing_current if {
 	last_test_ns := time.parse_rfc3339_ns(input.incident_response.testing.last_test_date)
+
+	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
+	last_test_ns <= time.now_ns()
 	age_days := (time.now_ns() - last_test_ns) / (((24 * 60) * 60) * 1000000000)
 	age_days <= 365
 	input.incident_response.testing.type in {"tabletop", "simulation", "full_exercise"}

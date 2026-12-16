@@ -145,6 +145,13 @@ violations contains msg if {
 	msg := concat("", [finding, _org_note("critical_patch_delay_days_max", 90)])
 }
 
+# A negative value is not a measurement, and it passed the limit until 2026-12-16.
+violations contains msg if {
+	is_number(input.patch_management.max_patch_delay_days)
+	input.patch_management.max_patch_delay_days < 0
+	msg := sprintf("IEC 62443-2-3: evidence invalid - input.patch_management.max_patch_delay_days is %v; it must not be negative", [input.patch_management.max_patch_delay_days])
+}
+
 violations contains "IEC 62443-2-3: evidence missing - input.patch_management.max_patch_delay_days is not a number" if {
 	not is_number(object.get(input, ["patch_management", "max_patch_delay_days"], null))
 }
