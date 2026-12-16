@@ -9,12 +9,14 @@ import rego.v1
 # together: a citation cannot drift without this test failing.
 #
 # A row is: the citation (the literal prefix of the finding), the module, the yes/no fact the check reads, and
-# the facts that switch the obligation on ("when"). A check filed "(practice, not a CRA clause)" tests
-# something the regulation does not require; the label keeps it out of the regulation's name.
+# the facts that switch the obligation on ("when"). A row written _p(...) is a good-practice check (owner decision
+# 2026-12-16): it tests something the regulation does not require, so its finding is in the module's
+# `good_practice` set, starts with the good-practice marker and names no provision. The argument of _p is the
+# provision the check used to be filed under; it is kept in the table as a record and is not in the finding.
 
-_practice := "(practice, not a CRA clause)"
+_practice := "Good practice (not a requirement of the regulation)"
 
-_p(cite) := concat(" ", [cite, _practice])
+_p(_) := _practice
 
 _lock := [
 	# ── Article 13, manufacturers ────────────────────────────────────────────────────────────────────────
@@ -43,7 +45,7 @@ _lock := [
 	# ── Article 18, authorised representatives (three paragraphs; 18(3) has points (a) to (c)) ───────────
 	# 18(1) a manufacturer may appoint one by a written mandate; appointing is not an obligation
 	{"cite": "CRA Art.18(1)", "module": "authorised_representative", "fact": "authorised_representative.written_mandate_in_place", "when": {"authorised_representative": {"appointed": true}}},
-	{"cite": _p("CRA Art.18"), "set": "advisory", "module": "authorised_representative", "fact": "authorised_representative.appointed", "when": {"authorised_representative": {"manufacturer_outside_eu": true}}},
+	{"cite": _p("CRA Art.18"), "module": "authorised_representative", "fact": "authorised_representative.appointed", "when": {"authorised_representative": {"manufacturer_outside_eu": true}}},
 	# 18(3) the mandate allows at least (a) keeping the declaration and the technical documentation for at
 	# least 10 years, (b) information on reasoned request, (c) cooperation on eliminating the risks
 	{"cite": "CRA Art.18(3)", "module": "authorised_representative", "fact": "authorised_representative.mandate_enables_required_tasks", "when": {"authorised_representative": {"appointed": true}}},
@@ -94,8 +96,8 @@ _lock := [
 	# Article 20 has no storage or transport sentence
 	{"cite": _p("CRA Art.20"), "module": "distributor_obligations", "fact": "distributor.handling.storage_preserves_compliance"},
 	# ── Article 3(30) and Article 22, substantial modification (3(40) is 'vulnerability') ───────────────
-	{"cite": "CRA Art.3(30) / Art.22 readiness", "module": "substantial_modification", "fact": "substantial_modification.assessment_process.documented"},
-	{"cite": "CRA Art.3(30) / Art.22 readiness", "module": "substantial_modification", "fact": "substantial_modification.assessment_process.criteria_published"},
+	{"cite": _p("CRA Art.3(30) / Art.22 readiness"), "module": "substantial_modification", "fact": "substantial_modification.assessment_process.documented"},
+	{"cite": _p("CRA Art.3(30) / Art.22 readiness"), "module": "substantial_modification", "fact": "substantial_modification.assessment_process.criteria_published"},
 	{"cite": _p("CRA Art.22 readiness"), "module": "substantial_modification", "fact": "substantial_modification.assessment_process.reviewed_annually"},
 	# 22(1) another person who substantially modifies and makes available is considered a manufacturer;
 	# 22(2) Articles 13 and 14 apply for the affected part, or the whole product
@@ -111,7 +113,7 @@ _lock := [
 	{"cite": "CRA Annex V(7)", "module": "declaration_of_conformity", "fact": "declaration_of_conformity.notified_body.id_number", "when": {"declaration_of_conformity": {"notified_body": {"involved": true}}}},
 	{"cite": "CRA Annex V(8)", "module": "declaration_of_conformity", "fact": "declaration_of_conformity.signature.signed_for_manufacturer"},
 	# point 8 is "Additional information"; the annex does not ask for the support period (there is no point 9)
-	{"cite": _p("CRA Annex V(8)"), "set": "advisory", "module": "declaration_of_conformity", "fact": "declaration_of_conformity.additional_info.support_period_stated"},
+	{"cite": _p("CRA Annex V(8)"), "module": "declaration_of_conformity", "fact": "declaration_of_conformity.additional_info.support_period_stated"},
 	# 28(2) the declaration is available in the languages the Member State requires
 	{"cite": "CRA Art.28(2)", "module": "declaration_of_conformity", "fact": "declaration_of_conformity.languages.translated_for_member_states"},
 	# ── Annex VII, technical documentation (eight points; point 6 has no sub-points) ─────────────────────
@@ -126,9 +128,9 @@ _lock := [
 	# 13(13) technical documentation at the disposal of the authorities for at least 10 years
 	{"cite": "CRA Art.13(13)", "module": "technical_documentation", "fact": "technical_documentation.retention.maintained_10_years"},
 	# ── Annex I Part I, point (2): (d) access control, (f) integrity (Annex I has no point 4, 6 or 6(b)) ──
-	{"cite": "CRA Annex I Part I (2)(f)", "module": "crypto_evidence", "fact": "cryptography.signing.anti_rollback_enforced"},
-	{"cite": "CRA Annex I Part I (2)(f) (interaction with (2)(d))", "module": "crypto_evidence", "fact": "cryptography.signing.hardware_backed_key_storage", "when": {"cryptography": {"signing": {"in_use": true}}}},
-	{"cite": "CRA Annex I Part I (2)(d) (auth interaction)", "module": "crypto_evidence", "fact": "cryptography.fips_validated"},
+	{"cite": _p("CRA Annex I Part I (2)(f)"), "module": "crypto_evidence", "fact": "cryptography.signing.anti_rollback_enforced"},
+	{"cite": _p("CRA Annex I Part I (2)(f) (interaction with (2)(d))"), "module": "crypto_evidence", "fact": "cryptography.signing.hardware_backed_key_storage", "when": {"cryptography": {"signing": {"in_use": true}}}},
+	{"cite": _p("CRA Annex I Part I (2)(d) (auth interaction)"), "module": "crypto_evidence", "fact": "cryptography.fips_validated"},
 	# ── Annex II, information and instructions to the user ───────────────────────────────────────────────
 	# (7) the end date of the support period; (9) where the SBOM can be accessed, if it is made available
 	{"cite": "CRA Annex II(7)", "module": "user_information", "fact": "user_information.support_period.end_of_support_date_disclosed"},
@@ -153,8 +155,7 @@ test_every_fact_path_is_two_to_four_names_deep if {
 
 # Findings that state a result. A finding about a fact that was not collected carries "evidence" or
 # "applicability not determined" and is the same whatever the value of the row's fact.
-# A row with "set": "advisory" is one of the three advisory checks (owner decision 2026-12-07): its finding is in
-# the module's `advisory` set and not in `violation`.
+# A good-practice row (cite == _practice) is read from the module's `good_practice` set and not from `violation`.
 _stated(m) if {
 	not contains(m, "evidence missing")
 	not contains(m, "evidence invalid")
@@ -166,14 +167,18 @@ _clean(module, "violation", inp) := {m |
 	_stated(m)
 }
 
-_clean(module, "advisory", inp) := {m |
-	some m in data.cra[module].advisory with input as inp
+_clean(module, "good_practice", inp) := {m |
+	some m in data.cra[module].good_practice with input as inp
 	_stated(m)
 }
 
+_set_of(row) := "good_practice" if row.cite == _practice
+
+_set_of(row) := "violation" if row.cite != _practice
+
 # The fact answered "no" adds exactly one finding to the fact answered "yes", and it carries the locked citation.
 _row_holds(row) if {
-	which := object.get(row, "set", "violation")
+	which := _set_of(row)
 	added := _clean(row.module, which, _input(row, false)) - _clean(row.module, which, _input(row, true))
 	count(added) == 1
 	some m in added
@@ -215,10 +220,11 @@ test_delegated_essential_requirements_is_art_18_2 if {
 
 test_delegated_conformity_assessment_is_practice if {
 	v := data.cra.authorised_representative.violation with input as _rep({"conformity_assessment_delegated": true})
-	a := data.cra.authorised_representative.advisory with input as _rep({"conformity_assessment_delegated": true})
+	a := data.cra.authorised_representative.good_practice with input as _rep({"conformity_assessment_delegated": true})
 	some m in a
-	startswith(m, "CRA Art.18 (practice, not a CRA clause): Manufacturer's obligation to perform conformity assessment has been delegated")
-	not _any_contains(v, "CRA Art.18(2): Manufacturer's obligation to perform conformity assessment")
+	startswith(m, "Good practice (not a requirement of the regulation): The manufacturer's conformity assessment has been delegated")
+	not _any_contains(v, "conformity assessment has been delegated")
+	a == data.cra.authorised_representative.advisory with input as _rep({"conformity_assessment_delegated": true})
 }
 
 # ── End of support: Art.13(19), no advance-notice period ─────────────────────────────────────────────────

@@ -70,6 +70,34 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# ── Organization-defined limits ──────────────────────────────────────────────
+# The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
+# of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
+# quote them from the standard. Each is read from input.iec_62443_parameters.<name> when that is a number above
+# 0, and otherwise is the default written at the check, which is the number the check always used. A parameter
+# that is present and is not a number above 0 is reported and the default applies.
+_org_value_names := {"lockout_threshold_max", "lockout_threshold_sl2_max", "password_min_length_min", "password_min_length_sl2_min"}
+
+_org_value(name, fallback) := v if {
+	v := input.iec_62443_parameters[name]
+	is_number(v)
+	v > 0
+} else := fallback
+
+_org_note(name, fallback) := sprintf(" Limit: %v (iec_62443_parameters.%s, the organization's value; %v is this library's default and is not a number quoted from IEC 62443).", [_org_value(name, fallback), name, fallback])
+
+_org_positive_number(v) if {
+	is_number(v)
+	v > 0
+}
+
+violations contains msg if {
+	some name, v in input.iec_62443_parameters
+	name in _org_value_names
+	not _org_positive_number(v)
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters.%s is %s, not a number above 0; this library's default applies", [name, json.marshal(v)])
+}
+
 # A missing value fails closed: absent password length/lockout/feedback is a violation.
 min_value_at_least(system, key, n) if {
 	is_number(system[key])
@@ -206,7 +234,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not input.authentication.identifier_reuse_prevented == true
-	finding := "IEC 62443 SR 1.4 (IAC): IACS does not prevent identifier reuse for a defined period. Deactivated identifiers must not be reassigned for at least 90 days."
+	finding := "IEC 62443 SR 1.4 (IAC): IACS does not prevent identifier reuse for a defined period. Deactivated identifiers must not be reassigned for a period the organization defines."
 	msg := concat("", [finding, _ev_input("authentication.identifier_reuse_prevented")])
 }
 
@@ -271,22 +299,24 @@ violations contains msg if {
 
 violations contains msg if {
 	some system in input.ics_systems
-	not min_value_at_least(system, "password_min_length", 8)
-	msg := sprintf(
-		"IEC 62443 SR 1.7 (IAC): ICS system '%v' has minimum password length of %v characters. Minimum 8 characters required (12+ recommended for SL 2+).",
+	not min_value_at_least(system, "password_min_length", _org_value("password_min_length_min", 8))
+	finding := sprintf(
+		"IEC 62443 SR 1.7 (IAC): ICS system '%v' has minimum password length of %v characters. This is below the minimum length.",
 		[system.name, object.get(system, "password_min_length", "not set")],
 	)
+	msg := concat("", [finding, _org_note("password_min_length_min", 8)])
 }
 
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
 	some system in input.ics_systems
-	not min_value_at_least(system, "password_min_length", 12)
-	msg := sprintf(
-		"IEC 62443 SR 1.7 RE 1 SL%v (IAC): ICS system '%v' has minimum password length of %v. Minimum 12 characters required at Security Level 2+.",
+	not min_value_at_least(system, "password_min_length", _org_value("password_min_length_sl2_min", 12))
+	finding := sprintf(
+		"IEC 62443 SR 1.7 RE 1 SL%v (IAC): ICS system '%v' has minimum password length of %v. This is below the minimum length at Security Level 2+.",
 		[input.target_sl, system.name, object.get(system, "password_min_length", "not set")],
 	)
+	msg := concat("", [finding, _org_note("password_min_length_sl2_min", 12)])
 }
 
 violations contains msg if {
@@ -355,22 +385,24 @@ violations contains msg if {
 
 violations contains msg if {
 	some system in input.ics_systems
-	not lockout_within(system, 10)
-	msg := sprintf(
-		"IEC 62443 SR 1.11 (IAC): ICS system '%v' allows %v failed login attempts before lockout. Threshold must be 10 or fewer.",
+	not lockout_within(system, _org_value("lockout_threshold_max", 10))
+	finding := sprintf(
+		"IEC 62443 SR 1.11 (IAC): ICS system '%v' allows %v failed login attempts before lockout. This is above the lockout threshold limit, or lockout is off.",
 		[system.name, object.get(system, "account_lockout_threshold", "not set")],
 	)
+	msg := concat("", [finding, _org_note("lockout_threshold_max", 10)])
 }
 
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
 	some system in input.ics_systems
-	not lockout_within(system, 5)
-	msg := sprintf(
-		"IEC 62443 SR 1.11 RE 1 SL%v (IAC): ICS system '%v' allows %v failed login attempts. Threshold must be 5 or fewer at Security Level 2+.",
+	not lockout_within(system, _org_value("lockout_threshold_sl2_max", 5))
+	finding := sprintf(
+		"IEC 62443 SR 1.11 RE 1 SL%v (IAC): ICS system '%v' allows %v failed login attempts. This is above the lockout threshold limit at Security Level 2+, or lockout is off.",
 		[input.target_sl, system.name, object.get(system, "account_lockout_threshold", "not set")],
 	)
+	msg := concat("", [finding, _org_note("lockout_threshold_sl2_max", 5)])
 }
 
 violations contains msg if {

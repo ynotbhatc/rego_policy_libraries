@@ -28,6 +28,11 @@ import rego.v1
 
 default compliant := false
 
+# true when no good-practice finding is raised; it is reported beside `compliant` and never feeds it
+default good_practice_met := false
+
+good_practice_met if count(good_practice) == 0
+
 # Art.20(2) — Verify before making the product available
 violation contains msg if {
 	note := _unmet(_root, ["distributor", "verification", "ce_marking_present"])
@@ -77,10 +82,10 @@ violation contains msg if {
 	msg := concat("", [text, note])
 }
 
-# Storage / transport — library practice. Article 20 has no storage or transport sentence.
-violation contains msg if {
+# Storage / transport — good practice. Article 20 has no storage or transport sentence.
+good_practice contains msg if {
 	note := _unmet(_root, ["distributor", "handling", "storage_preserves_compliance"])
-	text := "CRA Art.20 (practice, not a CRA clause): Storage or transport conditions risk jeopardising product compliance with essential requirements"
+	text := "Good practice (not a requirement of the regulation): Storage or transport conditions risk jeopardising product compliance with essential requirements"
 	msg := concat("", [text, note])
 }
 
@@ -172,12 +177,19 @@ _is_text(value) if {
 
 compliant if count(violation) == 0
 
+# Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
+# is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
+# `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
 compliance_report := {
 	"family": "Article 20",
 	"name": "Distributor obligations",
-	"controls_evaluated": 15,
+	"controls_evaluated": 14,
 	"violations": violation,
 	"violation_count": count(violation),
+	"good_practice_evaluated": 1,
+	"good_practice": good_practice,
+	"good_practice_count": count(good_practice),
+	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 }
 

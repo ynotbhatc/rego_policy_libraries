@@ -27,6 +27,8 @@ default malicious_code_prevention_implemented := false
 
 default malicious_code_response_documented := false
 
+default password_change_interval_met := false
+
 default password_policy_enforced := false
 
 default patch_tracking_process := false
@@ -349,11 +351,28 @@ access_controls_adequate(system) if {
 # R5.5 - Password length (5.5.1) and complexity (5.5.2) for password-only
 # authentication; the same record carries Part 5.6 (password change) and Part 5.7
 # (limit or alert on unsuccessful attempts)
+#
+# Part 5.6 (CIP-007-6 Table R5): "either technically or procedurally enforce password changes or an obligation
+# to change the password at least once every 15 calendar months."
+# (https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-007-6.pdf). Until 2026-12-16 the check read only
+# the yes/no fact expiration_configured, so a five-year password expiry passed. It now also reads
+#   password_policy.maximum_age_days   the enforced, or obliged, maximum password age in days
+# which must be a number from 1 to 455 (15 calendar months, counted as 455 days as elsewhere in these modules).
+# 0 or less is "never expires" and does not pass.
+password_max_age_days_limit := 455
+
+password_change_interval_met if {
+	input.password_policy.expiration_configured == true
+	is_number(input.password_policy.maximum_age_days)
+	input.password_policy.maximum_age_days >= 1
+	input.password_policy.maximum_age_days <= password_max_age_days_limit
+}
+
 password_policy_enforced if {
 	is_number(input.password_policy.minimum_length)
 	input.password_policy.minimum_length >= 8
 	input.password_policy.complexity_required == true
-	input.password_policy.expiration_configured == true
+	password_change_interval_met
 	input.password_policy.account_lockout_configured == true
 	is_number(input.password_policy.lockout_threshold)
 
@@ -479,13 +498,26 @@ violations contains v if {
 }
 
 violations contains v if {
+	input.password_policy.expiration_configured == true
+	not password_change_interval_met
+	v := {
+		"standard": "CIP-007",
+		# filed under R5.5 with the rest of the password record (Parts 5.5 to 5.7), as the gate is
+		"requirement": "R5.5",
+		"severity": "high",
+		"description": sprintf("Part 5.6: password change interval not shown to be at most 15 calendar months: password_policy.maximum_age_days is %v (a number from 1 to 455 is required)", [json.marshal(object.get(input, ["password_policy", "maximum_age_days"], null))]),
+		"remediation": "Enforce, technically or by procedure, a password change at least once every 15 calendar months and report the maximum password age in days",
+	}
+}
+
+violations contains v if {
 	not password_policy_enforced
 	v := {
 		"standard": "CIP-007",
 		"requirement": "R5.5",
 		"severity": "high",
 		"description": "Password policy does not meet minimum requirements (Parts 5.5-5.7)",
-		"remediation": "Enforce password policy with minimum length, complexity, expiration, and lockout requirements",
+		"remediation": "Enforce password policy with minimum length, complexity, a password change at least once every 15 calendar months (maximum_age_days from 1 to 455), and lockout requirements",
 	}
 }
 

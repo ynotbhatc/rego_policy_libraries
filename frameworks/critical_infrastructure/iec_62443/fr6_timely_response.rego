@@ -58,6 +58,34 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# ── Organization-defined limits ──────────────────────────────────────────────
+# The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
+# of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
+# quote them from the standard. Each is read from input.iec_62443_parameters.<name> when that is a number above
+# 0, and otherwise is the default written at the check, which is the number the check always used. A parameter
+# that is present and is not a number above 0 is reported and the default applies.
+_org_value_names := {"audit_log_retention_days_min", "mean_time_to_detect_hours_max", "mean_time_to_respond_hours_max"}
+
+_org_value(name, fallback) := v if {
+	v := input.iec_62443_parameters[name]
+	is_number(v)
+	v > 0
+} else := fallback
+
+_org_note(name, fallback) := sprintf(" Limit: %v (iec_62443_parameters.%s, the organization's value; %v is this library's default and is not a number quoted from IEC 62443).", [_org_value(name, fallback), name, fallback])
+
+_org_positive_number(v) if {
+	is_number(v)
+	v > 0
+}
+
+violations contains msg if {
+	some name, v in input.iec_62443_parameters
+	name in _org_value_names
+	not _org_positive_number(v)
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters.%s is %s, not a number above 0; this library's default applies", [name, json.marshal(v)])
+}
+
 # A missing measurement fails closed: an unreported retention/MTTD/MTTR does not meet the limit.
 # The measurement must be a number: null and strings do not compare as numbers.
 monitoring_at_most_or_least(key, "min", n) if {
@@ -82,11 +110,12 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not monitoring_at_most_or_least("ics_log_retention_days", "min", 90)
-	msg := sprintf(
-		"IEC 62443 SR 6.1 (TRE): IACS audit logs are retained for only %v days. Minimum 90-day retention is required to support incident investigations (1 year recommended for regulatory environments).",
+	not monitoring_at_most_or_least("ics_log_retention_days", "min", _org_value("audit_log_retention_days_min", 90))
+	finding := sprintf(
+		"IEC 62443 SR 6.1 (TRE): IACS audit logs are retained for only %v days. This is below the minimum retention needed to support incident investigations.",
 		[object.get(object.get(_input, "monitoring", {}), "ics_log_retention_days", "not set")],
 	)
+	msg := concat("", [finding, _org_note("audit_log_retention_days_min", 90)])
 }
 
 violations contains msg if {
@@ -149,21 +178,23 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	not monitoring_at_most_or_least("mean_time_to_detect_hours", "max", 24)
-	msg := sprintf(
-		"IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to detect IACS security incidents is %v hours. Target is less than 24 hours at Security Level 2+; real-time detection recommended.",
+	not monitoring_at_most_or_least("mean_time_to_detect_hours", "max", _org_value("mean_time_to_detect_hours_max", 24))
+	finding := sprintf(
+		"IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to detect IACS security incidents is %v hours. This is above the detection target at Security Level 2+; real-time detection recommended.",
 		[input.target_sl, object.get(object.get(_input, "monitoring", {}), "mean_time_to_detect_hours", "not set")],
 	)
+	msg := concat("", [finding, _org_note("mean_time_to_detect_hours_max", 24)])
 }
 
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	not monitoring_at_most_or_least("mean_time_to_respond_hours", "max", 4)
-	msg := sprintf(
-		"IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to respond to IACS security incidents is %v hours. Target is less than 4 hours at Security Level 2+.",
+	not monitoring_at_most_or_least("mean_time_to_respond_hours", "max", _org_value("mean_time_to_respond_hours_max", 4))
+	finding := sprintf(
+		"IEC 62443 SR 6.2 RE 1 SL%v (TRE): Mean time to respond to IACS security incidents is %v hours. This is above the response target at Security Level 2+.",
 		[input.target_sl, object.get(object.get(_input, "monitoring", {}), "mean_time_to_respond_hours", "not set")],
 	)
+	msg := concat("", [finding, _org_note("mean_time_to_respond_hours_max", 4)])
 }
 
 # SR 6.2 RE 2 (SL 3+): ICS-specific SOC capability

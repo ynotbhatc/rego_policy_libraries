@@ -61,6 +61,8 @@ fixtures := {
 				"database_encryption_enabled": true,
 				"disk_encryption_enabled": true,
 			},
+			"ciphers_in_use": ["AES-256-GCM"],
+			"protocols_in_use": ["TLS1.3"],
 			"fips_validated": true,
 			"signing": {
 				"anti_rollback_enforced": true,
@@ -588,6 +590,8 @@ all_pass_input := {
 			"database_encryption_enabled": true,
 			"disk_encryption_enabled": true,
 		},
+		"ciphers_in_use": ["AES-256-GCM"],
+		"protocols_in_use": ["TLS1.3"],
 		"fips_validated": true,
 		"signing": {
 			"anti_rollback_enforced": true,
@@ -1090,14 +1094,24 @@ test_all_pass_fixture_passes_every_module if {
 	every name, fx in fixtures {
 		data.cra[name].compliant with input as fx with data.iso27001.cryptography as _iso_ok
 		count(data.cra[name].violation) == 0 with input as fx with data.iso27001.cryptography as _iso_ok
+		_good_practice_followed(name, fx)
 	}
 }
 
-# Bad evidence never goes unreported. For the three advisory checks (owner decision 2026-12-07) it is reported as
-# an advisory and the module stays compliant; for every other fact the module is not compliant.
-_no_advisory(name, inp) if not data.cra[name].advisory with input as inp
+# The all-pass fixture also follows every good-practice check of the module.
+_good_practice_followed(name, _) if not data.cra[name].compliance_report.good_practice_evaluated
 
-_no_advisory(name, inp) if count(data.cra[name].advisory) == 0 with input as inp
+_good_practice_followed(name, fx) if {
+	data.cra[name].good_practice_met with input as fx with data.iso27001.cryptography as _iso_ok
+		with data.supply_chain.slsa.violations as set()
+}
+
+# Bad evidence never goes unreported. For a good-practice check (owner decision 2026-12-16; three of them were
+# the advisory checks of 2026-12-07) it is reported in `good_practice` and the module stays compliant; for every
+# other fact the module is not compliant.
+_no_advisory(name, inp) if not data.cra[name].good_practice with input as inp with data.iso27001.cryptography as _iso_ok
+
+_no_advisory(name, inp) if count(data.cra[name].good_practice) == 0 with input as inp with data.iso27001.cryptography as _iso_ok
 
 _passing_mutations := [sprintf("%s: %s", [name, bad.case]) |
 	some name, fx in fixtures
@@ -1121,7 +1135,14 @@ test_vulnerability_handling_string_false_fails_every_check if {
 	)}
 	r := data.cra.vulnerability_handling.compliance_report with input as inp
 	r.compliant == false
-	r.violation_count == 15
+
+	# 14 checks of the regulation; the fifteenth yes/no fact (a public identifier for fixed vulnerabilities) is
+	# good practice since 2026-12-16 and its bad value is reported there
+	r.violation_count == 14
+	r.good_practice_count == 1
+	every g in r.good_practice {
+		contains(g, "is not a boolean (got string)")
+	}
 	every v in r.violations {
 		contains(v, "is not a boolean (got string)")
 	}
@@ -1173,6 +1194,8 @@ test_main_passes_the_all_pass_input if {
 	r.compliant == true
 	r.violation_count == 0
 	r.failed_controls == 0
+	r.good_practice_count == 0
+	r.good_practice_met == true
 }
 
 test_main_string_false_everywhere_fails_like_missing_evidence if {
@@ -1184,6 +1207,10 @@ test_main_string_false_everywhere_fails_like_missing_evidence if {
 		with data.iso27001.cryptography as _iso_ok
 		with data.supply_chain.slsa.violations as set()
 	r.compliant == false
-	r.violation_count > 150
+
+	# 135 violations and 19 good-practice findings on 2026-12-16 (the count was above 150 while the good-practice
+	# checks were still violations)
+	r.violation_count > 120
+	r.good_practice_count > 15
 	r.failed_controls <= r.total_controls
 }

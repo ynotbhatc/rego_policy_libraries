@@ -71,10 +71,42 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# ── Organization-defined limits ──────────────────────────────────────────────
+# The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
+# of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
+# quote them from the standard. Each is read from input.iec_62443_parameters.<name> when that is a number above
+# 0, and otherwise is the default written at the check, which is the number the check always used. A parameter
+# that is present and is not a number above 0 is reported and the default applies.
+_org_value_names := {"audit_log_retention_days_min", "concurrent_session_limit_sl3_max", "session_lock_timeout_minutes_max", "session_lock_timeout_minutes_sl2_max"}
+
+_org_value(name, fallback) := v if {
+	v := input.iec_62443_parameters[name]
+	is_number(v)
+	v > 0
+} else := fallback
+
+_org_note(name, fallback) := sprintf(" Limit: %v (iec_62443_parameters.%s, the organization's value; %v is this library's default and is not a number quoted from IEC 62443).", [_org_value(name, fallback), name, fallback])
+
+_org_positive_number(v) if {
+	is_number(v)
+	v > 0
+}
+
+violations contains msg if {
+	some name, v in input.iec_62443_parameters
+	name in _org_value_names
+	not _org_positive_number(v)
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters.%s is %s, not a number above 0; this library's default applies", [name, json.marshal(v)])
+}
+
 # A missing setting fails closed: an unset timeout/retention is a violation.
 # A value that is not a number does not meet a limit (null and strings do not compare as numbers).
 lock_timeout_within(system, n) if {
 	is_number(system.session_lock_timeout_minutes)
+
+	# 0 or less is "never locks", not a timeout within the limit (it passed until 2026-12-16; the lockout
+	# threshold in FR 1 and the concurrent session limit below already read 0 as "none")
+	system.session_lock_timeout_minutes > 0
 	system.session_lock_timeout_minutes <= n
 }
 
@@ -228,22 +260,24 @@ violations contains msg if {
 
 violations contains msg if {
 	some system in input.ics_systems
-	not lock_timeout_within(system, 30)
-	msg := sprintf(
-		"IEC 62443 SR 2.5 (UC): ICS system '%v' session lock timeout is %v minutes. Maximum inactivity timeout before lock must be 30 minutes or less.",
+	not lock_timeout_within(system, _org_value("session_lock_timeout_minutes_max", 30))
+	finding := sprintf(
+		"IEC 62443 SR 2.5 (UC): ICS system '%v' session lock timeout is %v minutes. This is above the inactivity limit before lock, or is not a timeout above 0.",
 		[system.name, object.get(system, "session_lock_timeout_minutes", "not set")],
 	)
+	msg := concat("", [finding, _org_note("session_lock_timeout_minutes_max", 30)])
 }
 
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
 	some system in input.ics_systems
-	not lock_timeout_within(system, 15)
-	msg := sprintf(
-		"IEC 62443 SR 2.5 RE 1 SL%v (UC): ICS system '%v' session lock timeout is %v minutes. Maximum 15 minutes is required at Security Level 2+.",
+	not lock_timeout_within(system, _org_value("session_lock_timeout_minutes_sl2_max", 15))
+	finding := sprintf(
+		"IEC 62443 SR 2.5 RE 1 SL%v (UC): ICS system '%v' session lock timeout is %v minutes. This is above the inactivity limit at Security Level 2+, or is not a timeout above 0.",
 		[input.target_sl, system.name, object.get(system, "session_lock_timeout_minutes", "not set")],
 	)
+	msg := concat("", [finding, _org_note("session_lock_timeout_minutes_sl2_max", 15)])
 }
 
 violations contains msg if {
@@ -293,11 +327,12 @@ violations contains msg if {
 	input.target_sl >= 3
 	some system in input.ics_systems
 	is_number(system.concurrent_session_limit)
-	system.concurrent_session_limit > 3
-	msg := sprintf(
-		"IEC 62443 SR 2.7 RE 1 SL%v (UC): ICS system '%v' allows up to %v concurrent sessions. Strict session limits (≤3) are recommended at Security Level 3+.",
+	system.concurrent_session_limit > _org_value("concurrent_session_limit_sl3_max", 3)
+	finding := sprintf(
+		"IEC 62443 SR 2.7 RE 1 SL%v (UC): ICS system '%v' allows up to %v concurrent sessions. Strict session limits are recommended at Security Level 3+.",
 		[input.target_sl, system.name, system.concurrent_session_limit],
 	)
+	msg := concat("", [finding, _org_note("concurrent_session_limit_sl3_max", 3)])
 }
 
 violations contains msg if {
@@ -361,11 +396,12 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	not log_retention_at_least(90)
-	msg := sprintf(
-		"IEC 62443 SR 2.9 (UC): IACS audit logs are retained for only %v days. Minimum 90-day retention is required (1 year recommended for regulatory compliance).",
+	not log_retention_at_least(_org_value("audit_log_retention_days_min", 90))
+	finding := sprintf(
+		"IEC 62443 SR 2.9 (UC): IACS audit logs are retained for only %v days. This is below the minimum retention.",
 		[object.get(object.get(_input, "monitoring", {}), "ics_log_retention_days", "not set")],
 	)
+	msg := concat("", [finding, _org_note("audit_log_retention_days_min", 90)])
 }
 
 # ---------------------------------------------------------------------------

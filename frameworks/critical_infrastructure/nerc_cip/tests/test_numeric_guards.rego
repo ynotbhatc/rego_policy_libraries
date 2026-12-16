@@ -38,6 +38,7 @@ test_numeric_password_policy_still_enforced if {
 		"minimum_length": 12,
 		"complexity_required": true,
 		"expiration_configured": true,
+		"maximum_age_days": 365,
 		"account_lockout_configured": true,
 		"lockout_threshold": 5,
 	}}

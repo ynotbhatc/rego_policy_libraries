@@ -41,7 +41,31 @@ test_foss_misclaim_makes_compliant_false if {
 	r.violation_count == 1
 }
 
-test_foss_hygiene_gap_makes_compliant_false if {
+# Owner decision 2026-12-16: the two hygiene checks are good practice. A hygiene gap used to make `compliant`
+# false; it is now reported in `good_practice` and leaves the verdict alone.
+test_foss_hygiene_gap_is_good_practice_and_not_a_violation if {
 	i := json.patch(claim, [{"op": "replace", "path": "/foss/process/exemption_basis_documented", "value": false}])
-	m.compliant == false with input as i
+	r := m.compliance_report with input as i
+	r.compliant == true
+	r.violation_count == 0
+	r.good_practice_count == 1
+	r.good_practice_met == false
+	r.controls_evaluated == 5
+	r.good_practice_evaluated == 2
+	some g in r.good_practice
+	startswith(g, "Good practice (not a requirement of the regulation): exclusion claimed but the basis for the claim is not documented")
+}
+
+test_foss_hygiene_followed_is_good_practice_met if {
+	r := m.compliance_report with input as claim
+	r.good_practice_count == 0
+	r.good_practice_met == true
+}
+
+test_foss_hygiene_bad_evidence_is_reported if {
+	every bad in [null, "true", 1] {
+		i := json.patch(claim, [{"op": "replace", "path": "/foss/process/exemption_basis_documented", "value": bad}])
+		r := m.compliance_report with input as i
+		r.good_practice_met == false
+	}
 }

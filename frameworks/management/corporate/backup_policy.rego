@@ -150,6 +150,9 @@ retention_periods_meet_requirements if {
 # passed on the 3-year operational minimum). data_types must have been reported.
 retention_period_adequate(system) if {
 	is_array(system.data_types)
+
+	# a string sorts above every number in OPA: "1" or "n/a" passed as 7 years or more until 2026-12-16
+	is_number(system.backup_config.retention_policy.years)
 	system.backup_config.retention_policy.years >= required_retention_years(system)
 }
 

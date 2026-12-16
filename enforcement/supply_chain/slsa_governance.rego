@@ -45,9 +45,18 @@ compliant if count(violations) == 0
 # =============================================================================
 
 # Minimum SLSA level required (configurable per environment)
+# The level comes from the same input as the build facts, so it has a floor: a level below 1 is not a SLSA level
+# and would switch every level gate off (0 and -1 did until 2026-12-16). Such a value is reported and the
+# default of 2 applies.
 required_slsa_level := input.policy.required_slsa_level if {
 	is_number(input.policy.required_slsa_level)
+	input.policy.required_slsa_level >= 1
 } else := 2
+
+violations contains sprintf("SLSA Level: input.policy.required_slsa_level is %v, below SLSA level 1; the default of 2 applies", [input.policy.required_slsa_level]) if {
+	is_number(input.policy.required_slsa_level)
+	input.policy.required_slsa_level < 1
+}
 
 # A configured level that is not a number ("3" or null) cannot be compared; the default of 2 then applies and
 # the configuration itself is reported.

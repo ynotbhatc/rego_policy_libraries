@@ -374,7 +374,7 @@ r3_review_violations := [violation |
 		"sub_requirement": "R1 - documentation review (supporting check, not a part of CIP-015-1)",
 		"severity": "medium",
 		"description": "INSM documentation not reviewed within 15 calendar months (455 days)",
-		"remediation": "Review and update INSM documentation within the required 15-month window",
+		"remediation": "Review and update INSM documentation every 15 calendar months (an interval of this library: CIP-015-1 sets no review interval)",
 	}
 ]
 

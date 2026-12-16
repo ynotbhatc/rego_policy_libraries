@@ -101,7 +101,7 @@ violation contains msg if {
 
 violation contains msg if {
 	note := _unmet(_root, ["essential_requirements", "integrity", "tamper_detection"])
-	text := "CRA Annex I Part I (2)(f): Tamper detection / anti-rollback mechanisms not implemented"
+	text := "CRA Annex I Part I (2)(f): Tamper detection (reporting on corruptions) not implemented"
 	msg := concat("", [text, note])
 }
 

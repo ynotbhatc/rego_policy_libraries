@@ -94,8 +94,9 @@ Per entrypoint:
     own report (output that differs between two evaluations of the unchanged fixture is ignored):
       decisive  a probe fails, or changes any output that is not advisory: the case is a failure (kind pass).
                 No probe exists for a string-typed field or an object holding more than booleans: also a failure.
-      unscored  every probe passes and only output under a key named advisor* changes (`advisories`,
-                `advisory_count`): the module reads the fact and, by its own report, does not score it. Not a
+      unscored  every probe passes and only output under a key named advisor* or good_practice* changes
+                (`advisories`, `advisory_count`, `good_practice`, `good_practice_count`, `good_practice_met`): the
+                module reads the fact and, by its own report, does not score it. Not a
                 failure; counted and printed.
       inert     every probe passes and the report does not change: on this fixture nothing reads the fact (its
                 level or profile does not evaluate the control, or an alternative already satisfies an
@@ -202,8 +203,9 @@ VARIANT_OVERLAP = 0.5
 BAD_NAME = re.compile(r"(^|_)(bad|fail(s|ed|ing|ure)?|non_?compliant|violat\w*|invalid|missing|broken|wrong|den(y|ied)|"
                       r"insecure|weak|empty|partial|incomplete|negative|without|no|not|malformed|drift\w*)(_|$)", re.I)
 # probes: a number leaf is tried at these values; a report key with this in its name is advisory output
+# (advisor*, and good_practice*: the CRA's checks with no provision in the regulation, reported beside the verdict)
 NUM_PROBES = (0, -10**9, 10**9)
-ADVISORY_KEY = re.compile(r"advisor", re.I)
+ADVISORY_KEY = re.compile(r"advisor|good_practice", re.I)
 # accepted cases
 MIN_REASON = 25
 ACCEPT_KINDS = ("pass", "fewer-findings", "score-rise")

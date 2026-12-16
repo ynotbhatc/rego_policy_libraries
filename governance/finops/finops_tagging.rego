@@ -336,12 +336,42 @@ violations contains sprintf("Budget: Cost center '%s' has no budget defined in p
 	not input.budget_registry[cost_center]
 }
 
-violations contains sprintf("Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over)", [cost_center, actual, budget, round(((actual - budget) / budget) * 100)]) if {
+# Spend over budget is a violation. Until 2026-12-16 the rule fired only above 110 percent of budget, a tolerance
+# that no comment, message or policy field stated, so spend between 100 and 110 percent was not reported while
+# the message said "exceeds budget". The tolerance is now the organization's own setting,
+#   input.policy.budget_overrun_tolerance_percent   (a number from 0 to 100; 0 when it is not set)
+# and the finding states it when it is above 0. A value that is not such a number is reported and read as 0.
+budget_overrun_tolerance_percent := t if {
+	t := input.policy.budget_overrun_tolerance_percent
+	is_number(t)
+	t >= 0
+	t <= 100
+} else := 0
+
+_budget_limit(budget) := budget * (1 + (budget_overrun_tolerance_percent / 100))
+
+_tolerance_note := "" if budget_overrun_tolerance_percent == 0
+
+_tolerance_note := sprintf("; the organization's overrun tolerance is %v%%", [budget_overrun_tolerance_percent]) if budget_overrun_tolerance_percent > 0
+
+violations contains sprintf("Budget: policy.budget_overrun_tolerance_percent is %v, not a number from 0 to 100; no tolerance is applied", [json.marshal(t)]) if {
+	t := object.get(_input, ["policy", "budget_overrun_tolerance_percent"], "__absent__")
+	t != "__absent__"
+	not _tolerance_valid(t)
+}
+
+_tolerance_valid(t) if {
+	is_number(t)
+	t >= 0
+	t <= 100
+}
+
+violations contains sprintf("Budget: Cost center '%s' current spend $%v exceeds budget $%v (%v%% over%s)", [cost_center, actual, budget, round(((actual - budget) / budget) * 100), _tolerance_note]) if {
 	some cost_center, budget in input.budget_registry
 	is_number(budget)
 	budget > 0
 	actual := object.get(_input, ["current_spend", cost_center], 0)
-	actual > budget * 1.1
+	actual > _budget_limit(budget)
 }
 
 # A budget or spend that is not a number cannot be compared (a string budget makes `budget * 1.1` undefined, so
@@ -363,7 +393,8 @@ violations contains sprintf("Budget: Cost center '%s' current spend $%v exceeds 
 	is_number(budget)
 	budget <= 0
 	actual := object.get(_input, ["current_spend", cost_center], 0)
-	actual > budget * 1.1
+	is_number(actual)
+	actual > max([budget, 0])
 }
 
 # =============================================================================

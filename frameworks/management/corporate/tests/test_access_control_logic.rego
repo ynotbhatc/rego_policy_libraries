@@ -99,3 +99,46 @@ test_score_not_zeroed_by_undefined_check if {
 test_no_users_not_compliant if {
 	not c.access_control_compliant with input as {}
 }
+
+# ── Threshold review 2026-12-04, G9 and G10 ──────────────────────────────────────────────────────────────
+# G9: a failed-attempts threshold of 0 ("never lock out") or below passed `<= 5`; an MFA session timeout of 0
+# ("no timeout") passed `<= 480`.
+_login(threshold) := {"systems": [{"login_monitoring": {"enabled": true, "failed_attempts_threshold": threshold, "lockout_duration": 30}}]}
+
+test_g9_lockout_threshold_zero_or_negative_fails if {
+	every bad in [0, -1, 6, "5", null, true] {
+		not c.login_monitoring_configured with input as _login(bad)
+	}
+}
+
+test_g9_lockout_threshold_one_to_five_passes if {
+	every ok in [1, 3, 5] {
+		c.login_monitoring_configured with input as _login(ok)
+	}
+}
+
+_mfa_policy(minutes) := {"mfa_policy": {"enforcement_mode": "enforced", "bypass_allowed": false, "session_timeout_minutes": minutes}}
+
+test_g9_mfa_session_timeout_zero_or_negative_fails if {
+	every bad in [0, -30, 481, "60", null] {
+		not c.mfa_policy_enforced with input as _mfa_policy(bad)
+	}
+}
+
+test_g9_mfa_session_timeout_in_range_passes if {
+	every ok in [1, 60, 480] {
+		c.mfa_policy_enforced with input as _mfa_policy(ok)
+	}
+}
+
+# G10: a user with MFA on and no mfa_methods on record was skipped, and the check passed.
+test_g10_mfa_user_without_methods_on_record_fails if {
+	not c.mfa_backup_methods_configured with input as {"users": [{"mfa_enabled": true}]}
+	every bad in [null, "totp,sms", 2, {"a": 1, "b": 2}, [], ["totp"]] {
+		not c.mfa_backup_methods_configured with input as {"users": [{"mfa_enabled": true, "mfa_methods": bad}]}
+	}
+}
+
+test_g10_mfa_user_with_two_methods_passes if {
+	c.mfa_backup_methods_configured with input as {"users": [{"mfa_enabled": true, "mfa_methods": ["totp", "fido2"]}, {"mfa_enabled": false}]}
+}

@@ -55,6 +55,34 @@ import rego.v1
 
 default compliant := false
 
+# ── Organization-defined limits ──────────────────────────────────────────────
+# The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
+# of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
+# quote them from the standard. Each is read from input.iec_62443_parameters.<name> when that is a number above
+# 0, and otherwise is the default written at the check, which is the number the check always used. A parameter
+# that is present and is not a number above 0 is reported and the default applies.
+_org_value_names := {"critical_patch_delay_days_max"}
+
+_org_value(name, fallback) := v if {
+	v := input.iec_62443_parameters[name]
+	is_number(v)
+	v > 0
+} else := fallback
+
+_org_note(name, fallback) := sprintf(" Limit: %v (iec_62443_parameters.%s, the organization's value; %v is this library's default and is not a number quoted from IEC 62443).", [_org_value(name, fallback), name, fallback])
+
+_org_positive_number(v) if {
+	is_number(v)
+	v > 0
+}
+
+violations contains msg if {
+	some name, v in input.iec_62443_parameters
+	name in _org_value_names
+	not _org_positive_number(v)
+	msg := sprintf("IEC 62443 parameters: iec_62443_parameters.%s is %s, not a number above 0; this library's default applies", [name, json.marshal(v)])
+}
+
 # ---------------------------------------------------------------------------
 # Patch Identification and Evaluation
 # ---------------------------------------------------------------------------
@@ -109,11 +137,12 @@ violations contains msg if {
 
 violations contains msg if {
 	is_number(input.patch_management.max_patch_delay_days)
-	input.patch_management.max_patch_delay_days > 90
-	msg := sprintf(
-		"IEC 62443-2-3: Critical IACS patches are delayed up to %v days. Critical security patches must be deployed within 90 days; within 30 days for actively exploited vulnerabilities.",
+	input.patch_management.max_patch_delay_days > _org_value("critical_patch_delay_days_max", 90)
+	finding := sprintf(
+		"IEC 62443-2-3: Critical IACS patches are delayed up to %v days. This is above the limit for deploying critical security patches.",
 		[input.patch_management.max_patch_delay_days],
 	)
+	msg := concat("", [finding, _org_note("critical_patch_delay_days_max", 90)])
 }
 
 violations contains "IEC 62443-2-3: evidence missing - input.patch_management.max_patch_delay_days is not a number" if {
