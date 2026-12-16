@@ -1750,13 +1750,16 @@ sudo_logfile if sudo_defaults_has(`(^|[\s,])logfile\s*=`)
 # every timestamp_timeout on an active Defaults line, in minutes. sudoers takes a decimal fraction (2.5) and
 # a quoted value ("5"), and both are read as written, so 15.5 is over the limit. A value that is not a
 # number counts as -1, which no range accepts: a setting this policy cannot read never passes.
+# Leading zeros are dropped before the conversion: sudo reads the value as a decimal number, so 015 is 15
+# minutes (never octal), and a number written with a leading zero cannot be written out as JSON, which made
+# this rule, and any query of the whole package, fail to serialise.
 sudo_timeouts := [sudo_timeout_minutes(trim(m[1], `"'`)) |
 	some l in active_lines(input.sudo.sudoers_content)
 	regex.match(`^Defaults\b`, l)
 	some m in regex.find_all_string_submatch_n(`timestamp_timeout\s*=\s*("[^"]*"|'[^']*'|[^\s,]*)`, l, -1)
 ]
 
-sudo_timeout_minutes(s) := to_number(s) if {
+sudo_timeout_minutes(s) := to_number(regex.replace(s, `^(-?)0+([0-9])`, "$1$2")) if {
 	regex.match(`^-?[0-9]+(\.[0-9]+)?$`, s)
 } else := -1
 
