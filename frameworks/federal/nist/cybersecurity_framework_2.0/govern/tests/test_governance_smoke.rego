@@ -9,3 +9,12 @@ test_governance_loads_on_empty_input if {
 	m := data.nist.csf.govern with input as {}
 	is_object(m)
 }
+
+test_governance_fail_closed_on_empty_input if {
+	data.nist.csf.govern.nist_csf_govern_compliance.overall_compliant == false with input as {}
+	data.nist.csf.govern.nist_csf_govern_compliant == false with input as {}
+}
+
+test_governance_violations_on_empty_input if {
+	count(data.nist.csf.govern.violation) > 0 with input as {}
+}

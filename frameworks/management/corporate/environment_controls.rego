@@ -21,6 +21,10 @@ import rego.v1
 # Environment Control Policies for Development, QA, and Production
 # Enforces separation of duties, data protection, and access controls across environments
 
+# Not compliant until every part below holds: without the default the verdict was undefined on empty input, and
+# an undefined verdict is not a failed one to a consumer that reads it (audit 2026-12-14 carry-over, smoke tests).
+default environment_controls_compliant := false
+
 # Main environment controls compliance
 environment_controls_compliant if {
 	environment_separation_enforced

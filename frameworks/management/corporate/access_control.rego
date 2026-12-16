@@ -49,6 +49,10 @@ users_present if {
 	count(input.users) > 0
 }
 
+# Not compliant until every part below holds: without the default the verdict was undefined on empty input, and
+# an undefined verdict is not a failed one to a consumer that reads it (audit 2026-12-14 carry-over, smoke tests).
+default access_control_compliant := false
+
 # Main access control compliance evaluation
 access_control_compliant if {
 	# No user data is no evidence: vacuously-true per-user checks must not pass.

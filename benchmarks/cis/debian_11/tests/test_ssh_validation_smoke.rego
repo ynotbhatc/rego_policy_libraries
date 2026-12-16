@@ -15,3 +15,14 @@ test_ssh_validation_report_wellformed_on_empty_input if {
 	is_object(report)
 	count(report) > 0
 }
+
+test_ssh_validation_fail_closed_on_empty_input if {
+	data.cis_debian_11.ssh.compliant == false with input as {}
+	data.cis_debian_11.ssh.report.compliant == false with input as {}
+}
+
+test_ssh_validation_violations_on_empty_input if {
+	count(data.cis_debian_11.ssh.config_violations) > 0 with input as {}
+	count(data.cis_debian_11.ssh.permission_violations) > 0 with input as {}
+	count(data.cis_debian_11.ssh.violations) > 0 with input as {}
+}

@@ -9,3 +9,8 @@ test_access_control_loads_on_empty_input if {
 	m := data.cis.access_control with input as {}
 	is_object(m)
 }
+
+test_access_control_fail_closed_on_empty_input if {
+	data.cis.access_control.access_control_compliance.overall_compliant == false with input as {}
+	data.cis.access_control.access_control_compliant == false with input as {}
+}

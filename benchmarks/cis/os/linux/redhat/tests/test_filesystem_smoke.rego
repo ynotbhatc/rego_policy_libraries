@@ -9,3 +9,8 @@ test_filesystem_loads_on_empty_input if {
 	m := data.cis.filesystem with input as {}
 	is_object(m)
 }
+
+test_filesystem_fail_closed_on_empty_input if {
+	data.cis.filesystem.filesystem_compliance.overall_compliant == false with input as {}
+	data.cis.filesystem.filesystem_compliant == false with input as {}
+}

@@ -15,3 +15,12 @@ test_user_group_validation_report_wellformed_on_empty_input if {
 	is_object(report)
 	count(report) > 0
 }
+
+test_user_group_validation_fail_closed_on_empty_input if {
+	data.cis_ubuntu_20_04.user_group.compliant == false with input as {}
+	data.cis_ubuntu_20_04.user_group.report.compliant == false with input as {}
+}
+
+test_user_group_validation_violations_on_empty_input if {
+	count(data.cis_ubuntu_20_04.user_group.violations) > 0 with input as {}
+}

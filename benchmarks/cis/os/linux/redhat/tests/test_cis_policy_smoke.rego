@@ -9,3 +9,7 @@ test_cis_policy_loads_on_empty_input if {
 	m := data.cis_redhat_legacy with input as {}
 	is_object(m)
 }
+
+test_cis_policy_fail_closed_on_empty_input if {
+	data.cis_redhat_legacy.allow == false with input as {}
+}

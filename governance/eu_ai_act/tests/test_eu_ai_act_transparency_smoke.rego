@@ -15,3 +15,12 @@ test_eu_ai_act_transparency_report_wellformed_on_empty_input if {
 	is_object(report)
 	count(report) > 0
 }
+
+test_eu_ai_act_transparency_fail_closed_on_empty_input if {
+	data.eu_ai_act.transparency.compliance_report.compliant == false with input as {}
+	data.eu_ai_act.transparency.compliant == false with input as {}
+}
+
+test_eu_ai_act_transparency_violations_on_empty_input if {
+	count(data.eu_ai_act.transparency.violations) > 0 with input as {}
+}

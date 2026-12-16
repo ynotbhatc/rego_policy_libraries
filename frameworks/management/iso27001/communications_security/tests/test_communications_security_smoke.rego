@@ -9,3 +9,8 @@ test_communications_security_loads_on_empty_input if {
 	m := data.iso27001.communications_security with input as {}
 	is_object(m)
 }
+
+test_communications_security_fail_closed_on_empty_input if {
+	data.iso27001.communications_security.compliance_details.overall_compliant == false with input as {}
+	data.iso27001.communications_security.compliant == false with input as {}
+}

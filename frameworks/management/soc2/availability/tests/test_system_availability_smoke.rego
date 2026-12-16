@@ -9,3 +9,14 @@ test_system_availability_loads_on_empty_input if {
 	m := data.soc2.availability.system_availability with input as {}
 	is_object(m)
 }
+
+test_system_availability_fail_closed_on_empty_input if {
+	data.soc2.availability.system_availability.availability_controls_compliant == false with input as {}
+	data.soc2.availability.system_availability.incident_response_ready == false with input as {}
+	data.soc2.availability.system_availability.openshift_availability_compliant == false with input as {}
+	data.soc2.availability.system_availability.overall_availability_compliant == false with input as {}
+}
+
+test_system_availability_violations_on_empty_input if {
+	count(data.soc2.availability.system_availability.availability_findings) > 0 with input as {}
+}

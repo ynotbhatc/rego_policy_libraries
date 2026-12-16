@@ -9,3 +9,8 @@ test_mysql_security_loads_on_empty_input if {
 	m := data.cis.server.mysql with input as {}
 	is_object(m)
 }
+
+test_mysql_security_fail_closed_on_empty_input if {
+	data.cis.server.mysql.mysql_server_compliance.overall_compliant == false with input as {}
+	data.cis.server.mysql.mysql_server_compliant == false with input as {}
+}

@@ -9,3 +9,8 @@ test_network_loads_on_empty_input if {
 	m := data.cis.network with input as {}
 	is_object(m)
 }
+
+test_network_fail_closed_on_empty_input if {
+	data.cis.network.network_compliance.overall_compliant == false with input as {}
+	data.cis.network.network_compliant == false with input as {}
+}

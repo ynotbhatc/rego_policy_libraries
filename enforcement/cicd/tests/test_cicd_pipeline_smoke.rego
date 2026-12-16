@@ -15,3 +15,12 @@ test_cicd_pipeline_report_wellformed_on_empty_input if {
 	is_object(report)
 	count(report) > 0
 }
+
+test_cicd_pipeline_fail_closed_on_empty_input if {
+	data.cicd.pipeline.compliance_report.compliant == false with input as {}
+	data.cicd.pipeline.compliant == false with input as {}
+}
+
+test_cicd_pipeline_violations_on_empty_input if {
+	count(data.cicd.pipeline.violations) > 0 with input as {}
+}

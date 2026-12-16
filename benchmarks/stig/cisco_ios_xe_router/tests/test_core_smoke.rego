@@ -9,3 +9,11 @@ test_core_loads_on_empty_input if {
 	m := data.stig.cisco_ios_xe_router.core with input as {}
 	is_object(m)
 }
+
+test_core_fail_closed_on_empty_input if {
+	data.stig.cisco_ios_xe_router.core.compliant == false with input as {}
+}
+
+test_core_violations_on_empty_input if {
+	count(data.stig.cisco_ios_xe_router.core.findings) > 0 with input as {}
+}

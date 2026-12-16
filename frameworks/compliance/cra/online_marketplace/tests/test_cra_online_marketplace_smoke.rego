@@ -15,3 +15,12 @@ test_cra_online_marketplace_report_wellformed_on_empty_input if {
 	is_object(report)
 	count(report) > 0
 }
+
+test_cra_online_marketplace_fail_closed_on_empty_input if {
+	data.cra.online_marketplace.compliance_report.compliant == false with input as {}
+	data.cra.online_marketplace.compliant == false with input as {}
+}
+
+test_cra_online_marketplace_violations_on_empty_input if {
+	count(data.cra.online_marketplace.violation) > 0 with input as {}
+}
