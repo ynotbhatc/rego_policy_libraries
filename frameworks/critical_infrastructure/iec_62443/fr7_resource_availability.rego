@@ -6,8 +6,8 @@
 #   source: iec
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 33
-#     cited: 10
+#     checks: 36
+#     cited: 12
 #     density: sized
 #     basis: size
 #     tested: true
@@ -482,7 +482,7 @@ _op_spec := {
 	"critical_rto_hours_max": {"default": 24, "limit": "max"},
 }
 
-_op_block_problem := type_name(block) if {
+_op_block_not_object := type_name(block) if {
 	block := object.get(input, ["iec_62443_parameters"], {})
 	not is_object(block)
 }
@@ -543,7 +543,7 @@ parameter_notices := [_op_notice(name) |
 ]
 
 violations contains msg if {
-	t := _op_block_problem
+	t := _op_block_not_object
 	msg := sprintf("IEC 62443 parameters: iec_62443_parameters is not an object (got %s); this library's defaults apply", [t])
 }
 

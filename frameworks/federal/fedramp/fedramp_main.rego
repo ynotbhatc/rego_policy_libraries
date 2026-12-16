@@ -6,8 +6,8 @@
 #   source: fedramp
 #   domains: [us-federal, cloud]
 #   coverage:
-#     checks: 59
-#     cited: 13
+#     checks: 60
+#     cited: 14
 #     density: orchestrator
 #     basis: role
 #     tested: true

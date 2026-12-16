@@ -6,8 +6,8 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 54
-#     cited: 11
+#     checks: 59
+#     cited: 15
 #     density: sized
 #     basis: size
 #     tested: true
@@ -494,7 +494,7 @@ _op_spec := {
 	"password_min_length": {"default": null, "limit": "min"},
 }
 
-_op_block_problem := type_name(block) if {
+_op_block_not_object := type_name(block) if {
 	block := object.get(input, ["org_defined"], {})
 	not is_object(block)
 }
@@ -555,7 +555,7 @@ parameter_notices := [_op_notice(name) |
 ]
 
 violation_org_defined contains msg if {
-	t := _op_block_problem
+	t := _op_block_not_object
 	msg := sprintf("CMMC IA input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it", [t])
 }
 

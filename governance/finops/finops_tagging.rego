@@ -6,8 +6,8 @@
 #   source: finops-foundation
 #   domains: [finops, cost]
 #   coverage:
-#     checks: 28
-#     cited: 0
+#     checks: 29
+#     cited: 1
 #     density: sized
 #     basis: size
 #     tested: true

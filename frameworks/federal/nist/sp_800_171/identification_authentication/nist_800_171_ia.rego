@@ -6,12 +6,12 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 22
-#     cited: 7
+#     checks: 23
+#     cited: 8
 #     expected: 7
-#     found: 7
+#     found: 23
 #     scope: module
-#     density: full
+#     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
@@ -270,7 +270,7 @@ _op_limits := {"password_minimum_length": "min"}
 
 _op_spec := {name: {"default": d, "limit": _op_limits[name]} | some name, d in _odp_defaults}
 
-_op_block_problem := type_name(block) if {
+_op_block_not_object := type_name(block) if {
 	block := object.get(input, ["nist_800_171", "org_defined"], {})
 	not is_object(block)
 }
@@ -331,7 +331,7 @@ parameter_notices := [_op_notice(name) |
 ]
 
 violations contains msg if {
-	t := _op_block_problem
+	t := _op_block_not_object
 	msg := sprintf("NIST SP 800-171 organization-defined parameters: input.nist_800_171.org_defined is not an object (got %s); this library's defaults apply", [t])
 }
 

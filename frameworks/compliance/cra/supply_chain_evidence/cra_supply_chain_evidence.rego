@@ -6,7 +6,7 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 11
+#     checks: 13
 #     cited: 5
 #     density: sized
 #     basis: size
@@ -126,6 +126,14 @@ violation contains msg if {
 # "has no numeric CVSS score ... treat as high until scored". It is the same Art.13(6) check as the finding above
 # (a vulnerability identified in a component), reached through missing evidence. Until 2026-12-16 the bridge
 # matched none of that finding's words, so an unscored CVE never reached the CRA report.
+# The same check again, reached through a dependency list that was not collected at all: the SLSA gate says
+# "Dependencies: evidence missing - input.dependencies.packages not collected", and nothing about the components
+# and their known vulnerabilities was judged.
+violation contains msg if {
+	slsa_finding("Dependencies: evidence missing")
+	msg := "CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the list of third-party components (dependencies.packages) was not collected, so due diligence on components and their known vulnerabilities could not be judged; send an empty list when there is none"
+}
+
 violation contains msg if {
 	slsa_finding("has no numeric CVSS score")
 	msg := "CRA Art.13(6) (via SLSA): Third-party component has a CVE with no numeric CVSS score: it is treated as a known vulnerability until it is scored, and the duty to report it to the component's maintainer and to remediate it applies"

@@ -13,6 +13,7 @@ import data.supply_chain.slsa_governance as slsa
 # (enforcement/supply_chain/slsa_governance.rego) and the substrate overlay (benchmarks/supply_chain/slsa/slsa.rego).
 all_pass := {
 	"policy": {"required_slsa_level": 3, "expected_source_uri_prefix": "https://github.com/org/"},
+	"dependencies": {"packages": [{"name": "a", "version": "1.0.0", "vulnerabilities": []}]},
 	"provenance": {
 		"present": true,
 		"signed": true,

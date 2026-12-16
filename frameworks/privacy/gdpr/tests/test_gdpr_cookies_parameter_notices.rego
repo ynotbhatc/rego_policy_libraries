@@ -118,3 +118,14 @@ test_block_that_is_not_an_object_is_a_finding_and_the_default_applies if {
 		r.parameter_notices == []
 	}
 }
+
+# The report is defined, and not compliant, when there is no input document or it is not an object.
+test_cookies_report_is_defined_without_an_input_document if {
+	r := data.gdpr.cookies_tracking.report
+	r.compliant == false
+	every inp in [null, [], "x"] {
+		r2 := data.gdpr.cookies_tracking.report with input as inp
+		r2.compliant == false
+		r2.organization_defined.consent_record_retention_months.applied == 24
+	}
+}

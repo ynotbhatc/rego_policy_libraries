@@ -265,7 +265,13 @@ cmp_implementation if {
 # A value that is supplied but is not a number above zero does not pass (threshold review 2026-12-04).
 _consent_retention_default_months := 24
 
-_consent_retention_supplied := object.get(input, ["cookies", "org_defined", "consent_record_retention_months"], null)
+# read through a document that is always an object: object.get on an input that is absent, null or a list is
+# undefined, and the report was undefined with it (found by the bad-input harness, 2026-12-16)
+default _op_document := {}
+
+_op_document := input if is_object(input)
+
+_consent_retention_supplied := object.get(_op_document, ["cookies", "org_defined", "consent_record_retention_months"], null)
 
 _consent_retention_months := _consent_retention_default_months if _consent_retention_supplied == null
 
@@ -364,7 +370,7 @@ default compliant := false
 
 compliant if {
 	# a malformed input.cookies.org_defined block is a finding (see _op_block_findings)
-	not _op_block_problem
+	not _op_block_not_object
 	cookie_consent_mechanism
 	consent_quality
 	strictly_necessary_exempt
@@ -396,12 +402,12 @@ _op_spec := {
 	"consent_record_retention_months": {"default": 24, "limit": "min"},
 }
 
-_op_block_problem := type_name(block) if {
+_op_block_not_object := type_name(block) if {
 	block := object.get(input, ["cookies", "org_defined"], {})
 	not is_object(block)
 }
 
-_op_raw(name) := object.get(input, ["cookies", "org_defined", name], null)
+_op_raw(name) := object.get(_op_document, ["cookies", "org_defined", name], null)
 
 default _op_applied(_) := null
 
@@ -457,7 +463,7 @@ parameter_notices := [_op_notice(name) |
 ]
 
 _op_block_findings := [finding |
-	t := _op_block_problem
+	t := _op_block_not_object
 	finding := {
 		"control": "organization_parameters",
 		"article": "Art. 7(1)",

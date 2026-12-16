@@ -6,7 +6,7 @@
 #   source: nist
 #   domains: [us-federal]
 #   coverage:
-#     checks: 2
+#     checks: 5
 #     cited: 2
 #     density: orchestrator
 #     basis: role
@@ -27,7 +27,7 @@ default fisma_compliant := false
 
 fisma_compliant if {
 	# a malformed input.org_defined block is a finding (see _op_block_findings)
-	not _op_block_problem
+	not _op_block_not_object
 	rmf_step_1_prepare_compliant
 	rmf_step_2_categorize_compliant
 	rmf_step_3_select_compliant
@@ -634,7 +634,7 @@ _op_spec := {
 	"control_implementation_minimum_percent": {"default": 95, "limit": "min"},
 }
 
-_op_block_problem := type_name(block) if {
+_op_block_not_object := type_name(block) if {
 	block := object.get(input, ["org_defined"], {})
 	not is_object(block)
 }
@@ -695,7 +695,7 @@ parameter_notices := [_op_notice(name) |
 ]
 
 _op_block_findings := [finding |
-	t := _op_block_problem
+	t := _op_block_not_object
 	finding := {
 		"rmf_step": "INPUT",
 		"step_name": "Organization-defined parameters",

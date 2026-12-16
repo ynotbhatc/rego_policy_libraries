@@ -6,8 +6,8 @@
 #   source: iso
 #   domains: [privacy, isms]
 #   coverage:
-#     checks: 108
-#     cited: 108
+#     checks: 110
+#     cited: 110
 #     expected: 108
 #     found: 108
 #     scope: directory
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package iso27701.main
 
 import rego.v1
@@ -756,7 +756,7 @@ _op_spec := {
 	"tls_min_version": {"default": 1.2, "limit": "min"},
 }
 
-_op_block_problem := type_name(block) if {
+_op_block_not_object := type_name(block) if {
 	block := object.get(input, ["iso27701", "org_defined"], {})
 	not is_object(block)
 }
@@ -817,7 +817,7 @@ parameter_notices := [_op_notice(name) |
 ]
 
 _input_notes contains msg if {
-	t := _op_block_problem
+	t := _op_block_not_object
 	msg := sprintf("ISO 27701 input: input.iso27701.org_defined is not an object (got %s); this library's default limits apply", [t])
 }
 

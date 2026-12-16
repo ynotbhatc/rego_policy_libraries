@@ -6,10 +6,10 @@
 #   source: govramp
 #   domains: [us-state, cloud]
 #   coverage:
-#     checks: 0
-#     cited: 0
-#     density: section
-#     basis: role
+#     checks: 61
+#     cited: 50
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a

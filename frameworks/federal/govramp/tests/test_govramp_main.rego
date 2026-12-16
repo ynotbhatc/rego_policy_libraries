@@ -55,7 +55,20 @@ _govramp_fully_compliant_input := json.patch(fully_compliant_input, [
 	{"op": "replace", "path": "/sc_controls/boundary_protection/external_telecom/exception_review/odp/frequency_days", "value": 180},
 ])
 
-_facts(level, status, extra) := object.union(_govramp_fully_compliant_input, object.union(
+# The 800-53 fixture holds the facts of every control that module evaluates. No GovRAMP level selects a control of
+# the PM or PT family (scripts/govramp_baselines.json), nor AT-3(5), PL-7, SI-18 or SI-19, so the GovRAMP fixtures
+# leave those facts out: a fixture holds only facts its level reads (CONTRIBUTING.md, "Bad input never passes";
+# the harness reported their organisation parameters as inert).
+_govramp_scoped_input := json.remove(_govramp_fully_compliant_input, [
+	"/pm_controls",
+	"/pt_controls",
+	"/at_controls/role_based_training/pii_processing",
+	"/pl_controls/conops",
+	"/si_controls/information_refresh",
+	"/si_controls/pii_quality",
+])
+
+_facts(level, status, extra) := object.union(_govramp_scoped_input, object.union(
 	{
 		"impact_level": level,
 		"verification_status": status,

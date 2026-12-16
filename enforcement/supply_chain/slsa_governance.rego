@@ -19,11 +19,11 @@
 #   source: aac
 #   domains: [supply-chain]
 #   coverage:
-#     checks: 44
+#     checks: 48
 #     cited: 4
 #     density: gate
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
 #     as_of: v2.7.0
@@ -366,6 +366,14 @@ violations contains "SBOM: SBOM components missing license declarations" if {
 violations contains sprintf("Dependencies: Floating version constraint '%s' found in %s (pin to exact version)", [dep.version, dep.name]) if {
 	some dep in _slsa_packages
 	is_floating_version(dep.version)
+}
+
+# The dependency list is required evidence: without it the pinning and known-vulnerability checks below judge
+# nothing, and until 2026-12-16 a document with no list passed them (found by the bad-input harness: dropping
+# `dependencies` from an all-pass document stayed compliant). A product with no third-party package sends an
+# empty list.
+violations contains "Dependencies: evidence missing - input.dependencies.packages not collected (send an empty list when there is none); version pinning and known vulnerabilities could not be judged" if {
+	not _slsa_has(["dependencies", "packages"])
 }
 
 # The dependency list, or nothing when it is absent or not an array (a value of another type is reported above).

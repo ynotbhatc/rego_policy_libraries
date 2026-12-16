@@ -6,17 +6,17 @@
 #   source: nist
 #   domains: [us-federal, security-controls]
 #   coverage:
-#     checks: 18
-#     cited: 8
+#     checks: 19
+#     cited: 9
 #     expected: 8
-#     found: 8
+#     found: 19
 #     scope: module
-#     density: full
+#     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package nist.sp800_171.audit_accountability
 
 import rego.v1
@@ -251,7 +251,7 @@ _op_limits := {"audit_record_retention_days": "min"}
 
 _op_spec := {name: {"default": d, "limit": _op_limits[name]} | some name, d in _odp_defaults}
 
-_op_block_problem := type_name(block) if {
+_op_block_not_object := type_name(block) if {
 	block := object.get(input, ["nist_800_171", "org_defined"], {})
 	not is_object(block)
 }
@@ -312,7 +312,7 @@ parameter_notices := [_op_notice(name) |
 ]
 
 violations contains msg if {
-	t := _op_block_problem
+	t := _op_block_not_object
 	msg := sprintf("NIST SP 800-171 organization-defined parameters: input.nist_800_171.org_defined is not an object (got %s); this library's defaults apply", [t])
 }
 

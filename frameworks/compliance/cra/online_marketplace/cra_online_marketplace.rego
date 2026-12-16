@@ -6,14 +6,14 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 19
+#     checks: 0
 #     cited: 0
-#     density: sized
-#     basis: size
+#     density: unrecognised
+#     basis: role
 #     tested: true
 #     entrypoint: compliance_report
-#     guard: self
-#     as_of: v2.5.0
+#     guard: orchestrator
+#     as_of: v2.7.0
 package cra.online_marketplace
 
 import rego.v1

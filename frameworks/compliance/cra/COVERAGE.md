@@ -229,8 +229,8 @@ Worked example fixtures will land in `examples/` alongside this doc.
   "good_practice":   ["Good practice (not a requirement of the regulation): ...", ...],
   "good_practice_applicability": ["Good practice (not a requirement of the regulation): applicability not determined — ...", ...],
   "good_practice_met": false,
-  "violation_count": 141,
-  "failed_controls": 141,
+  "violation_count": 142,
+  "failed_controls": 142,
   "violations":      ["CRA Annex I Part I (1): ...", "CRA Art.14(1): applicability not determined — ...", ...],
   "module_summary": {
     "essential_requirements":     {"violations": 20, "compliant": false},
@@ -241,7 +241,7 @@ Worked example fixtures will land in `examples/` alongside this doc.
 }
 ```
 
-The figures above are the response to an empty document (`{}`): 141 findings, 22 good-practice findings and three notes.
+The figures above are the response to an empty document (`{}`): 142 findings, 22 good-practice findings and three notes.
 
 The `compliant` field is a strict AND across the 194 regulation checks; the 49 good-practice checks are reported beside it (`good_practice`, `good_practice_met`) and never change it. The `module_summary` exposes per-module pass/fail for finer dashboards.
 

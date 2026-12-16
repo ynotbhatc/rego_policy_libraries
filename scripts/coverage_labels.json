@@ -690,6 +690,12 @@
    "stig.windows_server_dns": {
     "label": "experimental"
    },
+   "stig_active_directory_domain": {
+    "label": "experimental"
+   },
+   "stig_active_directory_forest": {
+    "label": "experimental"
+   },
    "stig_amazon_linux_2023": {
     "label": "experimental"
    },
@@ -708,7 +714,28 @@
    "stig_apple_macos_26": {
     "label": "experimental"
    },
+   "stig_cisco_asa_firewall": {
+    "label": "experimental"
+   },
+   "stig_cisco_asa_ips": {
+    "label": "experimental"
+   },
+   "stig_cisco_asa_ndm": {
+    "label": "experimental"
+   },
+   "stig_cisco_asa_vpn": {
+    "label": "experimental"
+   },
    "stig_cisco_ios_xe_router": {
+    "label": "experimental"
+   },
+   "stig_cisco_nx_os_switch_l2s": {
+    "label": "experimental"
+   },
+   "stig_cisco_nx_os_switch_ndm": {
+    "label": "experimental"
+   },
+   "stig_cisco_nx_os_switch_rtr": {
     "label": "experimental"
    },
    "stig_f5_big_ip_tmos_alg": {
@@ -727,6 +754,12 @@
     "label": "experimental"
    },
    "stig_google_chrome": {
+    "label": "experimental"
+   },
+   "stig_iis_10_server": {
+    "label": "experimental"
+   },
+   "stig_iis_10_site": {
     "label": "experimental"
    },
    "stig_jboss_eap_6_3": {
@@ -762,7 +795,13 @@
    "stig_kubernetes": {
     "label": "experimental"
    },
+   "stig_mariadb_enterprise_10": {
+    "label": "experimental"
+   },
    "stig_microsoft_edge": {
+    "label": "experimental"
+   },
+   "stig_mongodb_enterprise_7": {
     "label": "experimental"
    },
    "stig_ms_sql_2016": {
@@ -785,6 +824,9 @@
     "evidence": "Bridge onto stig.rhel_9. All 445 V2R10 rules written against DISA's check text; 104 ran on a real RHEL 9.6 host 2026-11-20, the 341 added 2026-11-22 are unit-tested only and most of their fact paths are not collected yet.",
     "modules": "benchmarks/stig/rhel_9"
    },
+   "stig_rke2": {
+    "label": "experimental"
+   },
    "stig_sles_15": {
     "label": "experimental"
    },
@@ -801,6 +843,9 @@
     "label": "experimental"
    },
    "stig_windows_server_2025": {
+    "label": "experimental"
+   },
+   "stig_windows_server_dns": {
     "label": "experimental"
    },
    "swift_csp": {

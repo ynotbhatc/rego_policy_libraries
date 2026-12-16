@@ -6,7 +6,7 @@
 #   source: eu
 #   domains: [eu, product-security]
 #   coverage:
-#     checks: 4
+#     checks: 6
 #     cited: 1
 #     density: section
 #     basis: role

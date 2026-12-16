@@ -6,14 +6,14 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 32
-#     cited: 6
+#     checks: 34
+#     cited: 7
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package cmmc.physical_protection
 
 import rego.v1
@@ -341,7 +341,7 @@ _op_spec := {
 	"physical_access_log_retention_days": {"default": null, "limit": "min"},
 }
 
-_op_block_problem := type_name(block) if {
+_op_block_not_object := type_name(block) if {
 	block := object.get(input, ["org_defined"], {})
 	not is_object(block)
 }
@@ -402,7 +402,7 @@ parameter_notices := [_op_notice(name) |
 ]
 
 violation_org_defined contains msg if {
-	t := _op_block_problem
+	t := _op_block_not_object
 	msg := sprintf("CMMC PE input contract: input.org_defined is not an object (got %s); no organisation-defined value is read from it", [t])
 }
 

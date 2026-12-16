@@ -1261,15 +1261,15 @@ test_main_string_false_everywhere_fails_like_missing_evidence if {
 	r.failed_controls <= r.total_controls
 }
 
-# The same exact counts on an empty document: 141 violations for 194 checks (53 checks are switched on by a fact
+# The same exact counts on an empty document: 142 violations for 194 checks (the other checks are switched on by a fact
 # that was not sent, and each such fact is itself reported), 22 good-practice findings for 49 checks, and three
 # notes on good-practice checks that could not be decided.
 test_main_empty_input_counts_are_exact if {
 	r := data.cra.main.compliance_report with input as {}
 	r.compliant == false
 	r.total_controls == 194
-	r.violation_count == 141
-	r.failed_controls == 141
+	r.violation_count == 142
+	r.failed_controls == 142
 	r.good_practice_total == 49
 	r.good_practice_count == 22
 	count(r.good_practice_applicability) == 3
@@ -1281,6 +1281,6 @@ test_main_empty_input_counts_are_exact if {
 		"authorised_representative": 1, "importer_obligations": 12, "distributor_obligations": 12,
 		"oss_steward": 1, "user_information": 20, "declaration_of_conformity": 15,
 		"substantial_modification": 4, "online_marketplace": 0, "foss_exclusion": 1,
-		"supply_chain_evidence": 3, "crypto_evidence": 2,
+		"supply_chain_evidence": 4, "crypto_evidence": 2,
 	}
 }

@@ -6,10 +6,10 @@
 #   source: nist
 #   domains: [us-federal]
 #   coverage:
-#     checks: 5
-#     cited: 2
-#     density: section
-#     basis: role
+#     checks: 10
+#     cited: 4
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
@@ -27,7 +27,7 @@ default ato_ready := false
 
 ato_ready if {
 	# a malformed input.org_defined block is a finding (see _op_block_findings)
-	not _op_block_problem
+	not _op_block_not_object
 	authorization_package_complete
 	risk_assessment_acceptable
 	security_controls_effective
@@ -527,7 +527,7 @@ _op_spec := {
 	"interim_authorization_critical_items_days": {"default": 90, "limit": "max"},
 }
 
-_op_block_problem := type_name(block) if {
+_op_block_not_object := type_name(block) if {
 	block := object.get(input, ["org_defined"], {})
 	not is_object(block)
 }
@@ -590,7 +590,7 @@ parameter_notices := [_op_notice(name) |
 ]
 
 _op_block_findings := [finding |
-	t := _op_block_problem
+	t := _op_block_not_object
 	finding := {
 		"area": "Organization-defined parameters",
 		"severity": "high",

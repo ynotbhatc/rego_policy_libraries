@@ -1002,14 +1002,14 @@ test_main_report_is_defined_and_not_compliant_on_degenerate_input if {
 		r := main.compliance_report with input as doc
 		r.compliant == false
 		r.total_controls == 194
-		r.violation_count == 141
-		r.failed_controls == 141
+		r.violation_count == 142
+		r.failed_controls == 142
 		r.good_practice_count == 22
 		r.good_practice_met == false
 	}
 	r0 := main.compliance_report
 	r0.compliant == false
-	r0.violation_count == 141
+	r0.violation_count == 142
 	r0.good_practice_count == 22
 }
 

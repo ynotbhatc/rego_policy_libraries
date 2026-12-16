@@ -7,7 +7,7 @@
 #   domains: [ot, energy, bulk-electric]
 #   coverage:
 #     checks: 35
-#     cited: 18
+#     cited: 19
 #     density: sized
 #     basis: size
 #     tested: true

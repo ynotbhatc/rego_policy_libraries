@@ -6,14 +6,14 @@
 #   source: govramp
 #   domains: [us-state, cloud]
 #   coverage:
-#     checks: 14
-#     cited: 4
+#     checks: 17
+#     cited: 5
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package govramp.main
 
 import data.govramp.index as govramp_index

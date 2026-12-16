@@ -23,6 +23,7 @@ full := {
 	"source": {"version_controlled": true, "verified_history": true},
 	"signing": {"artifacts_signed": true, "signature_verified": true, "identity": {"issuer": "https://token.actions.githubusercontent.com"}},
 	"sbom": {"present": true, "format": "SPDX-2.3", "components": [{"purl": "p", "license_declared": "MIT"}], "document_namespace": "n", "creation_timestamp": "t"},
+	"dependencies": {"packages": [{"name": "a", "version": "1.0.0", "vulnerabilities": []}]},
 	"policy": {"expected_source_uri_prefix": "https://github.com/acme"},
 }
 
@@ -154,4 +155,18 @@ test_github_runner_kind_id_is_named_and_can_be_listed if {
 test_report_names_its_own_package if {
 	r := slsa.compliance_report with input as {}
 	r.standard == "supply_chain.slsa_governance"
+}
+
+# The dependency list is required evidence (found by the bad-input harness, 2026-12-16): without it the pinning
+# and known-vulnerability checks judged nothing and the document passed.
+_dependency_finding := "Dependencies: evidence missing - input.dependencies.packages not collected (send an empty list when there is none); version pinning and known vulnerabilities could not be judged"
+
+test_missing_dependency_list_is_a_finding if {
+	every doc in [json.remove(full, ["/dependencies"]), json.remove(full, ["/dependencies/packages"]), object.union(full, {"dependencies": null})] {
+		_dependency_finding in _violations(doc)
+	}
+}
+
+test_empty_dependency_list_passes if {
+	count(_violations(json.patch(full, [{"op": "replace", "path": "/dependencies/packages", "value": []}]))) == 0
 }
