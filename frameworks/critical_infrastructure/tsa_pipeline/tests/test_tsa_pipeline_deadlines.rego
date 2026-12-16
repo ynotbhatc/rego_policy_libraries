@@ -338,6 +338,7 @@ test_requirements_are_the_112_subparagraphs_and_checks_are_counted_apart if {
 	r := data.tsa_pipeline.main.compliance_report with input as {}
 	r.total_requirements_evaluated == 112
 	r.total_checks == 175
+
 	# round 3: a control is a section (12); the 175 checks are reported apart as total_checks
 	r.total_controls == 12
 	r.failed_controls == 12

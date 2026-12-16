@@ -55,12 +55,15 @@ _govramp_fully_compliant_input := json.patch(fully_compliant_input, [
 	{"op": "replace", "path": "/sc_controls/boundary_protection/external_telecom/exception_review/odp/frequency_days", "value": 180},
 ])
 
-_facts(level, status, extra) := object.union(_govramp_fully_compliant_input, object.union({
-	"impact_level": level,
-	"verification_status": status,
-	"verification": {"status_valid_days_remaining": 200},
-	"continuous_monitoring": {"reports_submitted_on_schedule": true},
-}, extra))
+_facts(level, status, extra) := object.union(_govramp_fully_compliant_input, object.union(
+	{
+		"impact_level": level,
+		"verification_status": status,
+		"verification": {"status_valid_days_remaining": 200},
+		"continuous_monitoring": {"reports_submitted_on_schedule": true},
+	},
+	extra,
+))
 
 _third_party := {"verification": {"third_party_assessment_completed": true, "status_valid_days_remaining": 200}}
 
@@ -80,7 +83,7 @@ good_high_authorized := _facts("high", "authorized", _third_party_sponsor)
 _with(inp, key, val) := object.union(object.remove(inp, [key]), {key: val})
 
 _empty_scope(r) if {
-	r.passed_controls + r.failed_controls + r.not_applicable_controls == r.total_controls
+	(r.passed_controls + r.failed_controls) + r.not_applicable_controls == r.total_controls
 }
 
 # --- empty input and the selectors ---------------------------------------------------------------------------------
@@ -232,6 +235,7 @@ test_core_needs_the_pmo_assessment_and_no_3pao if {
 	missing := _report(_with(good_moderate_core, "verification", {"status_valid_days_remaining": 200}))
 	missing.compliant == false
 	_finding_names(missing, "input.verification.pmo_assessment_completed is not true")
+
 	# a 3PAO fact on a Core status is not asked for
 	r := _report(good_moderate_core)
 	not _finding_names(r, "3PAO")
