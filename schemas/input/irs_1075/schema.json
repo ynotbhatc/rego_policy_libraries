@@ -13,6 +13,9 @@
  "x-fixture": "data.irs_1075.main_test.all_true",
  "type": "object",
  "properties": {
+  "findings": {
+   "description": "Read in irs_1075_main.rego."
+  },
   "irs_1075": {
    "description": "Read in computer_security.rego, disposal.rego, incident_response.rego, irs_1075_main.rego and 5 more.",
    "type": "object",
@@ -611,10 +614,14 @@
     }
    },
    "x-variable-key": "<area>"
+  },
+  "reports": {
+   "description": "Read in irs_1075_main.rego."
   }
  },
  "additionalProperties": true,
  "x-known-paths": [
+  "findings",
   "irs_1075",
   "irs_1075.computer_security",
   "irs_1075.computer_security.requirements",
@@ -689,6 +696,7 @@
   "irs_1075.secure_storage.requirements[\"SS-5\"]",
   "irs_1075.secure_storage.requirements[\"SS-6\"]",
   "irs_1075.secure_storage.requirements[\"SS-7\"]",
-  "irs_1075[\"<area>\"].requirements"
+  "irs_1075[\"<area>\"].requirements",
+  "reports"
  ]
 }

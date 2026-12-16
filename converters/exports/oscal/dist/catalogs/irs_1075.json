@@ -1040,6 +1040,63 @@
     ]
    },
    {
+    "id": "irs_1075-irs_1075_main",
+    "class": "rego-module",
+    "title": "IRS Publication 1075 (Rev. 11-2021) — master orchestrator",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "irs_1075.main"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "frameworks/federal/irs_1075/irs_1075_main.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "compliance"
+     }
+    ],
+    "controls": [
+     {
+      "id": "irs_1075-IRS-1075",
+      "title": "FAIL-CLOSED -",
+      "props": [
+       {
+        "name": "label",
+        "value": "IRS 1075"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "IRS 1075"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "irs_1075.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7f3159a4-b00e-5d8b-91f0-9dd6eea0038f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "irs_1075-IRS-1075_stmt",
+        "name": "statement",
+        "prose": "FAIL-CLOSED -"
+       }
+      ],
+      "class": "compliance"
+     }
+    ]
+   },
+   {
     "id": "irs_1075-other_safeguards",
     "class": "rego-module",
     "title": "IRS Publication 1075 (Rev. 11-2021) — Other Safeguards (library area 6; section 2.D of the publication)",
@@ -2430,6 +2487,23 @@
      "rlinks": [
       {
        "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/irs_1075/incident_response.rego",
+       "media-type": "text/plain"
+      }
+     ]
+    },
+    {
+     "uuid": "7f3159a4-b00e-5d8b-91f0-9dd6eea0038f",
+     "title": "IRS Publication 1075 (Rev. 11-2021) — master orchestrator",
+     "props": [
+      {
+       "name": "rego-package",
+       "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+       "value": "irs_1075.main"
+      }
+     ],
+     "rlinks": [
+      {
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/irs_1075/irs_1075_main.rego",
        "media-type": "text/plain"
       }
      ]

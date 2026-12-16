@@ -312168,7 +312168,7 @@
      {
       "uuid": "638e81ec-e5cf-5147-94fe-7fc6d14cac71",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.7.0/converters/exports/oscal/dist/catalogs/cms_mars_e.json",
-      "description": "Controls of cms_mars_e evaluated by the Rego Policy Libraries (355 controls, 1 Rego modules).",
+      "description": "Controls of cms_mars_e evaluated by the Rego Policy Libraries (357 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -321035,6 +321035,56 @@
          {
           "name": "label",
           "value": "cms_mars_e.main#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cms_mars_e.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/cms_mars_e/cms_mars_e_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6e7f5206-1788-5403-9002-a83f6cf0e81b",
+        "control-id": "cms_mars_e-cms_mars_e.main-3",
+        "description": "Evaluated by Rego package cms_mars_e.main (frameworks/privacy/cms_mars_e/cms_mars_e_main.rego): CMS MARS-E %v (%v): benchmark results show a gap on SP 800-53 Rev 5 %v%v: %d mapped STIG rule(s) Open (%v); the control fails regardless of its attestation",
+        "props": [
+         {
+          "name": "label",
+          "value": "cms_mars_e.main#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cms_mars_e.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/privacy/cms_mars_e/cms_mars_e_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9fe00554-9268-5082-9f85-bf6e565f1275",
+        "control-id": "cms_mars_e-cms_mars_e.main-4",
+        "description": "Evaluated by Rego package cms_mars_e.main (frameworks/privacy/cms_mars_e/cms_mars_e_main.rego): Implemented by a Rego rule in frameworks/privacy/cms_mars_e/cms_mars_e_main.rego (package cms_mars_e.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cms_mars_e.main#4"
          },
          {
           "name": "rego-package",
@@ -419509,7 +419559,7 @@
      {
       "uuid": "e1ee356d-5e65-5bc2-ae1d-709bc206248c",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.7.0/converters/exports/oscal/dist/catalogs/irs_1075.json",
-      "description": "Controls of irs_1075 evaluated by the Rego Policy Libraries (65 controls, 8 Rego modules).",
+      "description": "Controls of irs_1075 evaluated by the Rego Policy Libraries (66 controls, 9 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -420211,6 +420261,31 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "frameworks/federal/irs_1075/incident_response.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1824e856-8e11-5f85-8f9a-ff81f257aa72",
+        "control-id": "irs_1075-IRS-1075",
+        "description": "Evaluated by Rego package irs_1075.main (frameworks/federal/irs_1075/irs_1075_main.rego): FAIL-CLOSED -",
+        "props": [
+         {
+          "name": "label",
+          "value": "IRS 1075"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "irs_1075.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/federal/irs_1075/irs_1075_main.rego"
          },
          {
           "name": "implementation-status",

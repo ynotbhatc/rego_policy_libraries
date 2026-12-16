@@ -89,6 +89,13 @@ This block lists every consumer-visible change of the entries below it. Nothing 
 - Smaller ones, each from the text of the standard: EU CRA Art. 13(8) in `manufacturer_obligations` accepts a support period that matches a declared expected use time below five years; Art. 14(4)(c) allows up to the 31 days of the month in question when `incident_notification_date` is sent; EU AI Act Art. 51(2) presumes systemic risk above 10^25 FLOPs, not at exactly 10^25; the 46 CRA checks that left the verdict (above).
 - An organization-defined parameter can be set looser than the old fixed number. The defaults are the old numbers.
 
+### Added — IRS Publication 1075 and CMS MARS-E 2.0 read benchmark results through the spine
+
+- Two framework maps in `crosswalk/framework_maps/data.json`, both in the publisher lane. `irs_1075_2021`: the 376 controls of IRS Publication 1075 (Rev. 11-2021) Section 4.0, which carry NIST SP 800-53 Rev 5 identifiers. `cms_mars_e_2_0_via_r4_r5`: 337 of the 352 MARS-E 2.0 rows, each a SP 800-53 Rev 4 control carried to Rev 5 with NIST's own comparison workbook and Appendix J mapping; the other 15 rows have no Rev 5 control to carry them to; they are listed in the map with the reason and never get a verdict.
+- `irs_1075.main` and `cms_mars_e.main` report the benchmark results that reach each control through the spine. No existing result changes.
+- Written by `scripts/gen_irs_1075_framework_map.py` and `scripts/gen_mars_e_framework_map.py`; `crosswalk/README.md` and `docs/SPINE.md` (v1.3) describe both.
+- CJIS is not included: its Security Policy text was not in hand.
+
 ### Changed — EU Cyber Resilience Act (`cra.*`): 194 checks of the regulation, 49 good-practice checks outside the verdict
 - Owner decision of 2026-12-16: a check with no provision behind it in Regulation (EU) 2024/2847 is kept with its logic and relabelled. 49 checks in 13 modules report in `good_practice`; `cra.online_marketplace` is good practice throughout. The three advisory checks of 2026-12-07 are among the 49.
 - Art. 13(8), third subparagraph: the five-year floor gives way to a shorter declared expected use time in `manufacturer_obligations`; an expected use time of 0 or less no longer switches the floor off in `vulnerability_handling`.

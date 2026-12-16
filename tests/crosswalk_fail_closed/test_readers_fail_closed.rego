@@ -1,5 +1,5 @@
 # Every framework module that reads the spine takes its FAIL-CLOSED reasons from one place,
-# data.crosswalk.correlation.fail_closed. These tests run the six modules on the shipped crosswalk and check that
+# data.crosswalk.correlation.fail_closed. These tests run the eight modules on the shipped crosswalk and check that
 # each of them reports the same conditions: a result row with no status, a report that cannot be read beside one
 # that can, and a row with no rule id.
 package tests.crosswalk_fail_closed_test
@@ -8,7 +8,10 @@ import rego.v1
 
 import data.cmmc
 import data.cmmc_level_2_pass_test.level_2_facts
+import data.cms_mars_e.main as mars_e_main
 import data.fedramp.main as fedramp_main
+import data.irs_1075.main as irs_main
+import data.irs_1075.main_test.all_true as irs_green
 import data.iso27001
 import data.iso27001_annex_a_test._green as iso_green
 import data.nist.csf.main as csf_main
@@ -26,19 +29,23 @@ _wrapped := {"compliance_report": {"rule_results": [{"rule": "RHEL-09-411075", "
 
 _fedramp_green := object.union(data.fedramp_test._stated, {"impact_level": "moderate"})
 
-_reports(reps) := {"800-53": a, "FedRAMP": b, "CMMC": c, "CSF": d, "800-171": e, "ISO 27001": f} if {
+_mars_e_green := {"cms_mars_e": {"controls": {r.id: true | some r in mars_e_main.control_rows}}}
+
+_reports(reps) := {"800-53": a, "FedRAMP": b, "CMMC": c, "CSF": d, "800-171": e, "ISO 27001": f, "IRS 1075": g, "MARS-E": h} if {
 	a := nist_main.compliance_report with input as object.union(fully_compliant_input, {"reports": reps})
 	b := fedramp_main.compliance_report with input as object.union(_fedramp_green, {"reports": reps})
 	c := cmmc.cmmc_compliance_report with input as object.union(level_2_facts, {"reports": reps})
 	d := csf_main.compliance_report with input as object.union(csf_green, {"reports": reps})
 	e := r171_main.compliance_report with input as object.union(r171_green, {"reports": reps})
 	f := iso27001.compliance_report with input as object.union(iso_green, {"reports": reps})
+	g := irs_main.compliance_report with input as object.union(irs_green, {"reports": reps})
+	h := mars_e_main.compliance_report with input as object.union(_mars_e_green, {"reports": reps})
 }
 
-_names := {"800-53", "FedRAMP", "CMMC", "CSF", "800-171", "ISO 27001"}
+_names := {"800-53", "FedRAMP", "CMMC", "CSF", "800-171", "ISO 27001", "IRS 1075", "MARS-E"}
 
 # The baseline the other tests move away from: one readable passing report raises no fail-closed finding and no
-# gap in any of the six (their base inputs are not all compliant on their own facts, so `compliant` is not the test).
+# gap in any of the eight (their base inputs are not all compliant on their own facts, so `compliant` is not the test).
 test_one_readable_passing_report_raises_nothing_in_any_module if {
 	rs := _reports([_passing])
 	object.keys(rs) == _names

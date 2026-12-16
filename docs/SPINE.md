@@ -1,7 +1,7 @@
 # The Compliance Spine
 
-**Version:** v1.2
-**Date:** 2026-12-07
+**Version:** v1.3
+**Date:** 2026-12-16
 **Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
 
 A technical check is run once, on the system it applies to. Its result is then reported against every standard
@@ -74,6 +74,8 @@ and pinned by sha256 (the CMMC map from two NIST files, chained):
 | NIST CSF 2.0 | `nist_csf_2_0` | 106 Subcategories |
 | ISO/IEC 27001:2022 | `iso_27001_2022` | 91 Annex A controls and 30 clauses |
 | CMMC Level 2 (composed: SP 800-171 Rev 2 → Rev 3 → source controls) | `cmmc_l2_via_800_171_r3` | 104 of 110 practices |
+| IRS Publication 1075 (Rev. 11-2021), Section 4.0 | `irs_1075_2021` | 376 controls and enhancements (186 base controls) |
+| CMS MARS-E 2.0 (Rev 4 ids, carried to Rev 5 by NIST's comparison) | `cms_mars_e_2_0_via_r4_r5` | 337 of 352 rows |
 
 A separate lookup, `crosswalk/attack_800_53`, maps 109 controls to the 470 MITRE ATT&CK Enterprise techniques they
 mitigate (Center for Threat-Informed Defense, ATT&CK v16.1). The 76 spine controls reach all 470.
@@ -90,6 +92,8 @@ mitigate (Center for Threat-Informed Defense, ATT&CK v16.1). The 76 spine contro
 | NIST CSF 2.0 | `frameworks/federal/nist/cybersecurity_framework_2.0` (`nist.csf.main`, key `nist_csf`) | The same rule, per Subcategory, through NIST's informative references (OLIR 186). All 106 Subcategory ids join. |
 | ISO/IEC 27001:2022 | `frameworks/management/iso27001` (`iso27001`, key `iso27001`) | The same rule, per Annex A control, through NIST's 800-53 to ISO table (OLIR 155, inverted); NIST's caution, a relationship and not an equivalence, is printed in the report. The map's 30 ISMS clause keys are listed, never findings: the module does not evaluate clauses. A gap also makes `iso27001_assessment` non-compliant. |
 | CMMC Level 2 (and Level 1 through it) | `frameworks/federal/cmmc` (`cmmc`, key `cmmc`) | The same rule, per practice, through a composed map: NIST's Rev 2 → Rev 3 change analysis names the Rev 3 requirement(s) each practice is carried into, and their source controls join. A gap also fails every Level 1 practice that carries the same requirement. Each finding prints the chain. 6 practices NIST withdrew with no successor are not joined; the 24 Level 3 (SP 800-172) practices are not covered. |
+| IRS Publication 1075 (Rev. 11-2021) | `frameworks/federal/irs_1075` (`irs_1075.main`, key `irs_1075`) | The same rule, per control of Section 4.0, which prints the NIST SP 800-53 Rev 5 controls the IRS selected. The module's own requirements carry no control id in the publication and take no benchmark verdict. 62 of the 186 base controls are on the spine. |
+| CMS MARS-E 2.0 | `frameworks/privacy/cms_mars_e` (`cms_mars_e.main`, key `cms_mars_e`) | The same rule, per row. A row is a Rev 4 control; the Rev 5 control it reads is the one NIST's Rev 4 to Rev 5 comparison gives, and each finding prints NIST's statement. 15 rows NIST names no Rev 5 control for are not joined. MARS-E 2.0 is superseded by ARC-AMPE. |
 | STIG reports | every `benchmarks/stig/*/..._complete.rego` | Each report carries `rule_results`, every rule's DISA status, which is the shape the spine reads. A STIG report goes in as it comes out. |
 | Written policies | [`policy_documents/`](../policy_documents/README.md) | Each policy statement traces to 800-53 controls, and through them to the checks. |
 | OSCAL exports | `converters/exports/oscal/`, `converters/exports/crosswalk_csv/` | Baseline coverage and a framework-to-800-53 CSV built from the same maps. |
@@ -122,6 +126,11 @@ no rule id. A row with no status counts as Open.
   source controls; neither states the composition. A Rev 3 requirement, and a set of requirements NIST says
   "addresses" a withdrawn one, is broader than the Rev 2 requirement, so a gap can come from a part of the control
   the practice does not ask for. The map's `chain` lets a reader check each link.
+- **The MARS-E map crosses a revision.** MARS-E 2.0 tailors SP 800-53 Rev 4, and CMS states no Rev 5 control. The
+  step to Rev 5 is NIST's own comparison, row by row, and NIST marks most carried controls as changed. A Rev 5
+  control relates to the MARS-E row; it is not its equivalent.
+- **CJIS is not on it yet.** The FBI's CJIS Security Policy names the 800-53 control behind its modernised
+  requirements, but the FBI's site refuses automated downloads, so no map has been built.
 - **CIS benchmarks are not on it yet.** CIS publishes a CIS Controls v8.1 to 800-53 workbook, but its licence
   (CC BY-NC-ND 4.0) does not allow the map to be shipped here. `crosswalk/README.md` shows how to build it locally
   from your own copy.

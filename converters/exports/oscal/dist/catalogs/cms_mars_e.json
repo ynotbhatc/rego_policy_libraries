@@ -11710,6 +11710,11 @@
         "id": "cms_mars_e-CMS-MARS-E-2.0_stmt",
         "name": "statement",
         "prose": "FAIL-CLOSED - attestations 'input.cms_mars_e.controls' were not supplied (or are not an object); this module cannot be evaluated and is reported non-compliant"
+       },
+       {
+        "id": "cms_mars_e-CMS-MARS-E-2.0_obj.1",
+        "name": "assessment-objective",
+        "prose": "FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the cms_mars_e_2_0_via_r4_r5 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result"
        }
       ],
       "class": "compliance"
@@ -11776,6 +11781,72 @@
         "id": "cms_mars_e-cms_mars_e.main-2_stmt",
         "name": "statement",
         "prose": "CMS MARS-E Input Contract: unknown control id %v — ids are printed as in Volume III, e.g. AC-2 (1)"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cms_mars_e-cms_mars_e.main-3",
+      "title": "CMS MARS-E %v (%v): benchmark results show a gap on SP 800-53 Rev 5 %v%v: %d mapped STIG rule(s) Open (%v); the control fails regardless of its attestation",
+      "props": [
+       {
+        "name": "label",
+        "value": "cms_mars_e.main#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cms_mars_e.main#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cms_mars_e.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7409f3ea-0ec6-5e49-8d0a-b41815aac7c0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cms_mars_e-cms_mars_e.main-3_stmt",
+        "name": "statement",
+        "prose": "CMS MARS-E %v (%v): benchmark results show a gap on SP 800-53 Rev 5 %v%v: %d mapped STIG rule(s) Open (%v); the control fails regardless of its attestation"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "cms_mars_e-cms_mars_e.main-4",
+      "title": "Implemented by a Rego rule in frameworks/privacy/cms_mars_e/cms_mars_e_main.rego (package cms_mars_e.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cms_mars_e.main#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cms_mars_e.main#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cms_mars_e.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7409f3ea-0ec6-5e49-8d0a-b41815aac7c0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cms_mars_e-cms_mars_e.main-4_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/privacy/cms_mars_e/cms_mars_e_main.rego (package cms_mars_e.main); see the rule body."
        }
       ],
       "class": "compliance"

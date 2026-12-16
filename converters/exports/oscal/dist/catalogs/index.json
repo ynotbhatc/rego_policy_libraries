@@ -2,7 +2,7 @@
  "version": "2.7.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 27891,
+ "controls": 27894,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -504,7 +504,7 @@
   {
    "framework": "cms_mars_e",
    "file": "catalogs/cms_mars_e.json",
-   "controls": 355,
+   "controls": 357,
    "modules": 1,
    "uuid": "c05c5cfb-16d5-5b61-a6ba-592ba1da136e"
   },
@@ -812,8 +812,8 @@
   {
    "framework": "irs_1075",
    "file": "catalogs/irs_1075.json",
-   "controls": 65,
-   "modules": 8,
+   "controls": 66,
+   "modules": 9,
    "uuid": "b36ba076-6af5-5080-9762-c37404a4e981"
   },
   {

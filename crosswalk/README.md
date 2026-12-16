@@ -39,6 +39,8 @@ it does not yet.
 | `nist_800_171_r3` | 97 requirements | 157 | NIST CPRT export of SP 800-171 Rev 3: each requirement's source controls (published May 2024) | authoritative |
 | `iso_27001_2022` | 91 Annex A controls + 30 clauses | 643 | NIST OLIR informative reference 155, SP 800-53 Rev 5 → ISO/IEC 27001:2022, inverted (posted 2023-11-13) | authoritative |
 | `cmmc_l2_via_800_171_r3` | 104 of 110 CMMC Level 2 practices | 205 | **composed** from two NIST files: the SP 800-171 Rev 2 → Rev 3 change analysis (May 2024), then `nist_800_171_r3` | authoritative (each hop); the composition is the library's |
+| `irs_1075_2021` | 376 controls of Pub 1075 Section 4.0 (186 base, 190 enhancements) | identity | IRS Publication 1075 (Rev. 11-2021), Section 4.0, pages 88 to 187 | authoritative |
+| `cms_mars_e_2_0_via_r4_r5` | 337 of 352 MARS-E 2.0 rows | 368 | each row is a SP 800-53 **Rev 4** control (CMS); Rev 4 → Rev 5 from NIST's comparison workbook and NIST's Appendix J mapping | authoritative (NIST's statement per row); CMS states no Rev 5 control |
 | `cis_controls_v8` | 0 shipped | 0 | CIS Controls v8.1 → SP 800-53 Rev 5 workbook, CC BY-NC-ND 4.0 | **pending**: not redistributable here; build it locally (below) |
 | `pci_dss_v4` | 0 | 0 | none whose licence allows it | **pending** |
 
@@ -84,6 +86,27 @@ What the generator does with the sources, so the numbers can be checked against 
   identifiers only: no ISO text is in the source and none is reproduced. NIST's own caution applies and is kept in
   `meta.relationship`: the mappings are not always one-to-one and control equivalency must not be assumed. The
   file's sha256 equals the hash the OLIR catalog records for it.
+- **IRS Publication 1075 (`irs_1075_2021`).** Written by `scripts/gen_irs_1075_framework_map.py` from
+  `scripts/irs_1075_controls.json` (ids and provenance only), which `--from-pdf` extracts from the publication
+  (sha256 pinned, retrieved 2026-12-16). Section 4.0 prints one heading per NIST SP 800-53 Rev 5 control and, under
+  it, the enhancements the IRS selected ("NIST control enhancements are identified with a CE designation"). An id
+  is in the map only because Section 4.0 prints it, and the body's headings are checked against the publication's
+  own table of contents. Sections 1.0 to 3.0 and the exhibits state requirements with no control id; they are not
+  in the map, and neither are the module's own requirement ids (`RK-1`, `CS-1`, `IR-1`, ...), for which the IRS
+  states no control.
+- **CMS MARS-E 2.0 (`cms_mars_e_2_0_via_r4_r5`).** Written by `scripts/gen_mars_e_framework_map.py` from
+  `scripts/nist_800_53_r4_to_r5.json`, which `--from-xlsx` extracts from two files NIST publishes with SP 800-53
+  Rev 5 (sha256 pinned, retrieved 2026-12-16): the Rev 4 to Rev 5 comparison workbook (prepared by MITRE for ODNI)
+  and the Appendix J privacy mapping. A MARS-E row is a Rev 4 control, so the hop is per row: 293 are carried under
+  the same id; 19 were withdrawn in Rev 5 and map to the controls NIST names ("Incorporated into IA-2(1) and
+  IA-2(2)", "Moved to SC-45(1)"); 25 Appendix J privacy controls map to the Rev 5 controls NIST points to. 15 rows
+  are in `not_joined` with the reason and never get a verdict: three CMS-defined rows (`MP-CMS-1`, `SC-ACA-1`,
+  `SC-ACA-2`), `SC-19` (withdrawn, no successor named), `AR-7` (NIST: no specific control) and 10 Appendix J
+  enhancements (NIST's mapping has no row for them). `chain` keeps NIST's statement per row and `meta.chain_sha256`
+  covers it. MARS-E 2.0 is superseded by ARC-AMPE 1.0 (compliance date 2026-03-04); CMS states no Rev 5 control
+  for a MARS-E row, so the Rev 5 step is NIST's and the entry says so.
+- **CJIS Security Policy (not shipped).** The FBI's site refuses automated downloads, so no map was built; the
+  policy and its requirements companion document have to be downloaded by hand first.
 - **CIS Controls v8.1 (not shipped).** The workbook's "License for Use" sheet states CC BY-NC-ND 4.0:
   non-commercial redistribution only, and modified material may not be distributed. An id map extracted from it is
   a derivative, and this repository is Apache-2.0, so the map is not vendored. Download the workbook from CIS
@@ -134,6 +157,8 @@ Measured reach (shipped maps, 2026-12-06; the spine's 6,803 STIG rules reach 76 
 | `nist_800_171_r3` | 97 | 46 | 27 |
 | `iso_27001_2022` | 121 | 50 | 13 |
 | `cmmc_l2_via_800_171_r3` | 104 (of 110 practices) | 58 | 27 |
+| `irs_1075_2021` (2026-12-16) | 376 | 62 | 62 |
+| `cms_mars_e_2_0_via_r4_r5` (2026-12-16) | 337 (of 352 rows) | 66 | 65 |
 
 Reach is not compliance: it counts framework ids a rule can speak to, not ids that are met.
 
@@ -157,6 +182,14 @@ recorded on its row and never makes it pass.
   practices). A gap also fails every Level 1 practice that carries the same Rev 2 requirement. Each gap finding
   prints the chain (`NIST SP 800-171 Rev 2 3.1.8 -> Rev 3 03.01.08 (Significant Change; ...) -> source controls`).
   `benchmark_evidence.scope` says the 24 Level 3 practices are not covered.
+- IRS Publication 1075 (`irs_1075.main`, key `irs_1075`) reads `irs_1075_2021` per Section 4.0 control
+  (`tests/crosswalk_irs_1075`). The module's 57 requirements are its own and keep their totals; the report gains
+  one row per Section 4.0 control (`control_results`: `fail` on a gap, otherwise `not_evaluated`, never a pass),
+  and a gap finding reads `IRS 1075 Section 4.0 <id>: ...` so that it is not taken for the module's own `IR-1` or
+  `RA-1`.
+- CMS MARS-E 2.0 (`cms_mars_e.main`, key `cms_mars_e`) reads `cms_mars_e_2_0_via_r4_r5` per row
+  (`tests/crosswalk_mars_e`, which audits every entry against NIST's statement and checks that the map and
+  `not_joined` together are exactly the 352 rows). Each gap finding prints NIST's statement for the row.
 
 ## The editorial lane: benchmarks with no publisher map
 
@@ -252,9 +285,9 @@ is a `FAIL-CLOSED` finding, because whatever it held was not counted. A report w
 names belongs to the editorial lane and is not counted as unreadable here.
 
 The conditions are written once, in `correlation.fail_closed`, and the six framework modules that read the spine
-(SP 800-53, FedRAMP, SP 800-171, CSF 2.0, ISO/IEC 27001, CMMC) report each entry under their own prefix. Only "the
-crosswalk is not loaded" is stated by each module itself, since nothing in this package can be evaluated then
-(`tests/crosswalk_fail_closed` runs all six). Verdicts are carried through the maps as they are. Nothing here
+(SP 800-53, FedRAMP, SP 800-171, CSF 2.0, ISO/IEC 27001, CMMC), and IRS Publication 1075 and CMS MARS-E 2.0 after
+them, report each entry under their own prefix. Only "the crosswalk is not loaded" is stated by each module
+itself, since nothing in this package can be evaluated then (`tests/crosswalk_fail_closed` runs all eight). Verdicts are carried through the maps as they are. Nothing here
 scores, weights or ranks.
 
 Loading: a framework module refers to `data.crosswalk.correlation` by reference only, so it still loads and
