@@ -19,7 +19,18 @@ package cis_rhel9.storage_encryption
 import rego.v1
 
 # Storage Encryption and FIPS Validation
-# Standards: DISA STIG RHEL 9 (RHEL-09-231xxx, RHEL-09-672xxx)
+# Standards: DISA STIG RHEL 9 V2R10 (30 Sep 2026), the three rules these checks correspond to:
+#              RHEL-09-231190 "RHEL 9 local disk partitions must implement cryptographic mechanisms to prevent
+#                unauthorized disclosure or modification of all information that requires at rest protection."
+#              RHEL-09-671010 "RHEL 9 must enable FIPS mode."
+#              RHEL-09-215105 "RHEL 9 must implement a FIPS 140-3-compliant systemwide cryptographic policy."
+#            Labels corrected 2026-12-16 against the XCCDF
+#            (https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip). The ids carried
+#            before named other rules: RHEL-09-231010 (separate file system for home directories), 231020
+#            (separate /var), 231030 (separate audit data path), 231040 (automounter disabled) and 672020
+#            (cryptographic policy must not be overridden); RHEL-09-671010 is not in the STIG. The crypttab
+#            and swap checks have no rule of their own in the STIG (RHEL-09-231190 reads persistent
+#            filesystems) and are labelled NIST SC-28.
 #            NIST SP 800-53 SC-28 (Protection of Information at Rest)
 #            NIST SP 800-53 SC-13 (Cryptographic Protection)
 # Use case: Batch compliance assessment + EDA real-time drift detection
@@ -96,19 +107,19 @@ else := false
 
 # ── FIPS Mode ─────────────────────────────────────────────────────────────────
 
-# STIG RHEL-09-672010: FIPS mode must be enabled when required
+# STIG RHEL-09-671010: FIPS mode must be enabled when required
 violations contains msg if {
 	input.storage_encryption.fips_mode_required
 	_fips_off(_fips_value)
-	msg := "STIG RHEL-09-672010: FIPS 140-2/140-3 mode is not enabled (/proc/sys/crypto/fips_enabled != 1)"
+	msg := "STIG RHEL-09-671010: FIPS 140-2/140-3 mode is not enabled (/proc/sys/crypto/fips_enabled != 1)"
 }
 
-# STIG RHEL-09-672020: Crypto policy must align with FIPS when FIPS is required
+# STIG RHEL-09-215105: Crypto policy must align with FIPS when FIPS is required
 violations contains msg if {
 	input.storage_encryption.fips_mode_required
 	not fips_compliant_policy(object.get(input.storage_encryption, "crypto_policy", ""))
 	msg := sprintf(
-		"STIG RHEL-09-672020: Crypto policy '%v' does not meet FIPS requirements — use FIPS or FUTURE",
+		"STIG RHEL-09-215105: Crypto policy '%v' does not meet FIPS requirements — use FIPS or FUTURE",
 		[object.get(input.storage_encryption, "crypto_policy", "not collected")],
 	)
 }
@@ -121,10 +132,10 @@ violations contains msg if {
 
 # ── LUKS Disk Encryption ──────────────────────────────────────────────────────
 
-# STIG RHEL-09-231010: Data partitions must be encrypted with LUKS
+# STIG RHEL-09-231190: Data partitions must be encrypted with LUKS
 violations contains msg if {
 	some partition in input.storage_encryption.unencrypted_data_partitions
-	msg := sprintf("STIG RHEL-09-231010: Data partition %v is not LUKS-encrypted", [partition])
+	msg := sprintf("STIG RHEL-09-231190: Data partition %v is not LUKS-encrypted", [partition])
 }
 
 # LUKS v1 is deprecated — LUKS v2 required for FIPS 140-3
@@ -163,7 +174,7 @@ violations contains msg if {
 violations contains msg if {
 	some entry in input.storage_encryption.crypttab_missing_devices
 	msg := sprintf(
-		"STIG RHEL-09-231020: /etc/crypttab entry '%v' references missing device %v",
+		"NIST SC-28: /etc/crypttab entry '%v' references missing device %v",
 		[entry.name, entry.device],
 	)
 }
@@ -184,7 +195,7 @@ violations contains msg if {
 violations contains msg if {
 	some mount in input.storage_encryption.fstab_unencrypted_data_mounts
 	msg := sprintf(
-		"STIG RHEL-09-231030: fstab mount %v at %v holds data but is not backed by a LUKS device",
+		"STIG RHEL-09-231190: fstab mount %v at %v holds data but is not backed by a LUKS device",
 		[mount.device, mount.mountpoint],
 	)
 }
@@ -203,12 +214,12 @@ violations contains msg if {
 
 # ── Swap Encryption ───────────────────────────────────────────────────────────
 
-# STIG RHEL-09-231040: Swap must be encrypted to protect in-memory data at rest
+# Swap must be encrypted to protect in-memory data at rest
 violations contains msg if {
 	input.storage_encryption.swap_present
 	not input.storage_encryption.swap_encrypted == true
 	msg := sprintf(
-		"STIG RHEL-09-231040: Swap is not encrypted — sensitive in-memory data may persist at rest%s",
+		"NIST SC-28: Swap is not encrypted — sensitive in-memory data may persist at rest%s",
 		[_bool_problem(input.storage_encryption, "swap_encrypted")],
 	)
 }
@@ -216,7 +227,7 @@ violations contains msg if {
 # ── Compliance ────────────────────────────────────────────────────────────────
 
 # Fail-closed: without the facts this module keys on, it reports a violation rather than silence.
-violations contains "STIG RHEL-09-672010: FAIL-CLOSED - facts 'input.storage_encryption' were not supplied; this module cannot be evaluated and is reported non-compliant" if {
+violations contains "NIST SC-28: FAIL-CLOSED - facts 'input.storage_encryption' were not supplied; this module cannot be evaluated and is reported non-compliant" if {
 	not input.storage_encryption
 }
 
@@ -236,17 +247,17 @@ violations contains msg if {
 	input.storage_encryption
 	some key in required_arrays
 	not is_array(object.get(input.storage_encryption, key, null))
-	msg := sprintf("STIG RHEL-09-231010: evidence missing — storage_encryption.%s not collected", [key])
+	msg := sprintf("STIG RHEL-09-231190: evidence missing — storage_encryption.%s not collected", [key])
 }
 
 violations contains msg if {
 	input.storage_encryption
 	some key in required_bools
 	not is_boolean(object.get(input.storage_encryption, key, null))
-	msg := sprintf("STIG RHEL-09-672010: evidence missing — storage_encryption.%s not collected", [key])
+	msg := sprintf("NIST SC-28: evidence missing — storage_encryption.%s not collected", [key])
 }
 
-violations contains "STIG RHEL-09-672010: evidence missing — storage_encryption.fips_enabled not collected" if {
+violations contains "STIG RHEL-09-671010: evidence missing — storage_encryption.fips_enabled not collected" if {
 	input.storage_encryption
 	_fips_value == null
 }
@@ -257,17 +268,17 @@ violations contains msg if {
 	not _fips_on(_fips_value)
 	not _fips_off(_fips_value)
 	msg := sprintf(
-		"STIG RHEL-09-672010: evidence invalid — storage_encryption.fips_enabled must be a boolean or the number 0 or 1 (got %s %v); FIPS mode is not shown to be enabled",
+		"STIG RHEL-09-671010: evidence invalid — storage_encryption.fips_enabled must be a boolean or the number 0 or 1 (got %s %v); FIPS mode is not shown to be enabled",
 		[type_name(_fips_value), _fips_value],
 	)
 }
 
-violations contains "STIG RHEL-09-672020: evidence missing — storage_encryption.crypto_policy not collected" if {
+violations contains "STIG RHEL-09-215105: evidence missing — storage_encryption.crypto_policy not collected" if {
 	input.storage_encryption
 	not is_string(object.get(input.storage_encryption, "crypto_policy", null))
 }
 
-violations contains "STIG RHEL-09-231030: evidence missing — storage_encryption.fstab_entries not collected" if {
+violations contains "STIG RHEL-09-231190: evidence missing — storage_encryption.fstab_entries not collected" if {
 	input.storage_encryption.data_encryption_required
 	not is_array(object.get(input.storage_encryption, "fstab_entries", null))
 }
@@ -287,7 +298,7 @@ else := 0
 
 compliance_report := {
 	"section": "storage_encryption",
-	"standards": ["STIG RHEL-09-231xxx", "STIG RHEL-09-672xxx", "NIST SP 800-53 SC-28", "NIST SP 800-53 SC-13"],
+	"standards": ["STIG RHEL-09-231190", "STIG RHEL-09-671010", "STIG RHEL-09-215105", "NIST SP 800-53 SC-28", "NIST SP 800-53 SC-13"],
 	"violations": violations,
 	"compliant": compliant,
 	"fips_enabled": _fips_reported,

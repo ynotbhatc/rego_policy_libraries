@@ -248,6 +248,12 @@ root_lockout_set if conf_last(input.pam.faillock_conf_raw, "root_unlock_time")
 
 root_unlock_short if num(conf_last(input.pam.faillock_conf_raw, "root_unlock_time")) < 60
 
+# a root_unlock_time that is set to something other than a whole number is not shown to be 60 or more
+root_unlock_short if {
+	v := conf_last(input.pam.faillock_conf_raw, "root_unlock_time")
+	not regex.match(`^\s*[0-9]+\s*$`, sprintf("%v", [v]))
+}
+
 root_unlock_short if {
 	some l in faillock_auth_lines
 	pam_arg_num(l, "root_unlock_time") < 60

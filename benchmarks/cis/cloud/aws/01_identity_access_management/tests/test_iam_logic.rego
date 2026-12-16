@@ -39,3 +39,23 @@ test_password_policy_min_length_number_type_traps if {
 	not data.cis.aws.iam.password_policy_min_length with input as {"iam_password_policy": {"minimum_password_length": null}}
 	not data.cis.aws.iam.password_policy_min_length with input as {"iam_password_policy": {"minimum_password_length": "not-a-number"}}
 }
+
+# Threshold review of 2026-12-04: a maximum password age of 0 (never expires) passed the 90-day ceiling.
+max_age(v) := {"iam_password_policy": {"max_password_age": v}}
+
+test_password_max_age_inside_the_range_passes if {
+	data.cis.aws.iam.password_policy_max_age with input as max_age(90)
+	data.cis.aws.iam.password_policy_max_age with input as max_age(1)
+}
+
+test_password_max_age_zero_or_negative_fails if {
+	not data.cis.aws.iam.password_policy_max_age with input as max_age(0)
+	not data.cis.aws.iam.password_policy_max_age with input as max_age(-1)
+}
+
+test_password_max_age_over_missing_or_mistyped_fails if {
+	not data.cis.aws.iam.password_policy_max_age with input as max_age(91)
+	not data.cis.aws.iam.password_policy_max_age with input as max_age("90")
+	not data.cis.aws.iam.password_policy_max_age with input as max_age(null)
+	not data.cis.aws.iam.password_policy_max_age with input as {"iam_password_policy": {}}
+}

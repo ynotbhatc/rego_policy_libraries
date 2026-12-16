@@ -220,8 +220,18 @@ finding_rhel_08_030121 := {
 # RHEL-08-030731 | V-244543 | CAT II - space_left_action must notify
 default space_left_notify := false
 
-space_left_notify if input.auditd_config.space_left_action == "email"
-space_left_notify if input.auditd_config.space_left_action == "syslog"
+# DISA RHEL 8 STIG V2R9 (U_RHEL_8_V2R9_STIG.zip, https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_8_V2R9_STIG.zip):
+# 'If the value of the "space_left_action" is not set to "email", or if the line is commented out, ask the
+# System Administrator to indicate how the system is providing real-time alerts to the SA and ISSO. If there
+# is no evidence that real-time alerts are configured on the system, this is a finding.' and 'Option names
+# and values in the auditd.conf file are case insensitive.' Any other action, syslog included, passes only
+# on that evidence: input.attest.rhel_08_030731_realtime_alerts == true.
+space_left_notify if {
+	is_string(input.auditd_config.space_left_action)
+	lower(trim_space(input.auditd_config.space_left_action)) == "email"
+}
+
+space_left_notify if input.attest.rhel_08_030731_realtime_alerts == true
 
 status_rhel_08_030731 := "Not_a_Finding" if space_left_notify
 

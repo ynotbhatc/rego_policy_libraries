@@ -445,6 +445,7 @@ violations contains {
 validate_ssh_idle_timeout if {
 	to_number(input.ssh.config.ClientAliveInterval) > 0
 	to_number(input.ssh.config.ClientAliveInterval) <= 900
+	to_number(input.ssh.config.ClientAliveCountMax) > 0 # 0 never ends an unresponsive session
 	to_number(input.ssh.config.ClientAliveCountMax) <= 3
 }
 
@@ -530,16 +531,20 @@ violations contains {
 # CIS 5.1.20 - SSH MaxStartups must be explicitly configured
 # =============================================================================
 
+# 10:30:60 or more restrictive, each part compared (CIS RHEL 9 v3.0.0 5.1.18: the audit reports a start over
+# 10, a rate over 30 or a full count over 60). Any value holding a colon passed here before 2026-12-16
+# (100:100:100 did).
 validate_ssh_max_startups if {
-	input.ssh.config.MaxStartups != ""
-
-	# Format is "start:rate:full" like "10:30:60"
-	contains(input.ssh.config.MaxStartups, ":")
+	is_string(input.ssh.config.MaxStartups)
+	m := regex.find_all_string_submatch_n(`^\s*(\d+):(\d+):(\d+)\s*$`, input.ssh.config.MaxStartups, 1)
+	to_number(m[0][1]) <= 10
+	to_number(m[0][2]) <= 30
+	to_number(m[0][3]) <= 60
 }
 
 violations contains {
 	"control_id": "5.1.20",
-	"title": "SSH MaxStartups must be explicitly configured",
+	"title": "SSH MaxStartups must be 10:30:60 or more restrictive",
 	"severity": "medium",
 	"description": "SSH MaxStartups should be configured to limit concurrent unauthenticated connections",
 	"status": "fail",

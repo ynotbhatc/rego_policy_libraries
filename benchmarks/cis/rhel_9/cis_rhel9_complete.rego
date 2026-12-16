@@ -5863,7 +5863,7 @@ extended_hardening_summary := {
 		"storage_encryption": {
 			"compliant": storage_encryption.compliant,
 			"violations": count(storage_encryption.violations),
-			"standards": ["STIG RHEL-09-231xxx", "STIG RHEL-09-672xxx", "NIST SC-28"],
+			"standards": ["STIG RHEL-09-231190", "STIG RHEL-09-671010", "STIG RHEL-09-215105", "NIST SC-28"],
 		},
 		"certificate_validation": {
 			"compliant": certificate_validation.compliant,
@@ -5873,7 +5873,7 @@ extended_hardening_summary := {
 		"authorized_keys": {
 			"compliant": authorized_keys.compliant,
 			"violations": count(authorized_keys.violations),
-			"standards": ["STIG RHEL-09-255xxx", "NIST IA-3"],
+			"standards": ["CIS RHEL 9 5.1 (extension)", "NIST IA-3"],
 		},
 	},
 }
@@ -5885,7 +5885,7 @@ generate_recommendations contains recommendation if {
 		"section": "Storage Encryption",
 		"issue": sprintf("%d storage encryption violations found", [count(storage_encryption.violations)]),
 		"action": "Enable LUKS encryption on data partitions, encrypt swap, verify FIPS mode",
-		"controls": "STIG RHEL-09-231xxx / NIST SC-28",
+		"controls": "STIG RHEL-09-231190 / NIST SC-28",
 	}
 }
 
@@ -5907,6 +5907,6 @@ generate_recommendations contains recommendation if {
 		"section": "SSH Authorized Keys",
 		"issue": sprintf("%d authorized_keys violations found", [count(authorized_keys.violations)]),
 		"action": "Remove unauthorized keys, fix permissions, enforce approved-key baseline",
-		"controls": "STIG RHEL-09-255xxx / NIST IA-3",
+		"controls": "CIS RHEL 9 5.1 (extension) / NIST IA-3",
 	}
 }

@@ -153,6 +153,7 @@ test_uam_every_collection_is_required if {
 	"CIS 3.6: evidence missing — public_privileges not collected" in uam.violations with input as object.remove(uam_good, ["public_privileges"])
 	"CIS 3.6: evidence missing — public_privileges.granted_privileges / dangerous_privileges not collected" in uam.violations with input as uam_set("/public_privileges", {})
 	"CIS 3.3: evidence missing — sysdba_privilege of account 'APP_OWNER' not collected" in uam.violations with input as json.remove(uam_good, ["/all_accounts/0/sysdba_privilege"])
+
 	# an empty list is a collected answer
 	uam.compliant with input as object.union(uam_good, {"locked_accounts": [], "inactive_accounts": [], "dba_users": []})
 }

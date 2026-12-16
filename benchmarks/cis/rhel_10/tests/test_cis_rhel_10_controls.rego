@@ -44,3 +44,36 @@ test_shell_timeout_configured_number_type_traps if {
 	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": null}}
 	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": "not-a-number"}}
 }
+
+# Threshold review of 2026-12-04: faillock deny and the shell timeout had a ceiling and no floor, so the value
+# that turns each off (0, or a negative number) passed.
+faillock_input(deny) := {"ansible_facts": {"pam_config": {"faillock": {"deny": deny, "unlock_time": 900}}}}
+
+test_faillock_deny_inside_the_range_passes if {
+	data.cis.rhel_10.pam_faillock_configured with input as faillock_input(5)
+	data.cis.rhel_10.pam_faillock_configured with input as faillock_input(1)
+}
+
+test_faillock_deny_zero_or_negative_fails if {
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(0)
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(-1)
+}
+
+test_faillock_deny_over_the_ceiling_missing_or_mistyped_fails if {
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(6)
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input("3")
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(null)
+	not data.cis.rhel_10.pam_faillock_configured with input as {"ansible_facts": {"pam_config": {"faillock": {"unlock_time": 900}}}}
+}
+
+test_shell_timeout_inside_the_range_passes if {
+	data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": 900}}
+	data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": 1}}
+}
+
+test_shell_timeout_zero_or_negative_fails if {
+	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": 0}}
+	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": -1}}
+	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": 901}}
+	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {}}
+}

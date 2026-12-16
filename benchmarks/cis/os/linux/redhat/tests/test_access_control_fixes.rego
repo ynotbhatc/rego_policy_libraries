@@ -98,3 +98,52 @@ test_access_control_report_populated_on_empty_input if {
 	count(r) == 27
 	r.overall_compliant == false
 }
+
+# Threshold review of 2026-12-04: values that turn a limit off, and the first-occurrence rule of sshd.
+ssh_with(lines) := object.union(good, {"ssh_config": array.concat(lines, ssh_good)})
+
+ssh_without(keyword) := [l | some l in ssh_good; not startswith(l, concat("", [keyword, " "]))]
+
+ssh_set(keyword, value) := object.union(good, {"ssh_config": array.concat(ssh_without(keyword), [sprintf("%s %v", [keyword, value])])})
+
+test_good_fixture_passes_the_ssh_limits if {
+	data.cis.access_control.ssh_login_grace_time_limited with input as good
+	data.cis.access_control.ssh_idle_timeout_configured with input as good
+	data.cis.access_control.ssh_maxauthtries_limited with input as good
+	data.cis.access_control.ssh_max_sessions_limited with input as good
+	data.cis.access_control.ssh_max_startups_configured with input as good
+}
+
+# LoginGraceTime 0 is no limit and ClientAliveCountMax 0 never ends a session; both passed before
+test_login_grace_time_zero_fails if {
+	not data.cis.access_control.ssh_login_grace_time_limited with input as ssh_set("LoginGraceTime", 0)
+	not data.cis.access_control.ssh_login_grace_time_limited with input as ssh_set("LoginGraceTime", 61)
+	not data.cis.access_control.ssh_login_grace_time_limited with input as ssh_set("LoginGraceTime", "soon")
+	data.cis.access_control.ssh_login_grace_time_limited with input as ssh_set("LoginGraceTime", 1)
+	data.cis.access_control.ssh_login_grace_time_limited with input as ssh_set("LoginGraceTime", 60)
+}
+
+test_client_alive_count_max_zero_fails if {
+	not data.cis.access_control.ssh_idle_timeout_configured with input as ssh_set("ClientAliveCountMax", 0)
+	not data.cis.access_control.ssh_idle_timeout_configured with input as ssh_set("ClientAliveCountMax", 4)
+	not data.cis.access_control.ssh_idle_timeout_configured with input as ssh_set("ClientAliveInterval", 0)
+	data.cis.access_control.ssh_idle_timeout_configured with input as ssh_set("ClientAliveCountMax", 1)
+	not data.cis.access_control.ssh_idle_timeout_configured with input as {"ssh_config": ssh_without("ClientAliveCountMax")}
+}
+
+# an earlier line decides; a later compliant line passed the rule before
+test_first_occurrence_decides if {
+	not data.cis.access_control.ssh_maxauthtries_limited with input as ssh_with(["MaxAuthTries 10"])
+	not data.cis.access_control.ssh_login_grace_time_limited with input as ssh_with(["LoginGraceTime 0"])
+	not data.cis.access_control.ssh_max_sessions_limited with input as ssh_with(["MaxSessions 99"])
+	not data.cis.access_control.ssh_max_startups_configured with input as ssh_with(["MaxStartups 100:100:100"])
+	not data.cis.access_control.ssh_idle_timeout_configured with input as ssh_with(["ClientAliveCountMax 0"])
+	not data.cis.access_control.ssh_root_login_disabled with input as ssh_with(["PermitRootLogin yes"])
+	not data.cis.access_control.ssh_x11_forwarding_disabled with input as ssh_with(["X11Forwarding yes"])
+}
+
+test_first_occurrence_compliant_passes if {
+	i := object.union(good, {"ssh_config": array.concat(ssh_good, ["MaxAuthTries 10", "PermitRootLogin yes"])})
+	data.cis.access_control.ssh_maxauthtries_limited with input as i
+	data.cis.access_control.ssh_root_login_disabled with input as i
+}
