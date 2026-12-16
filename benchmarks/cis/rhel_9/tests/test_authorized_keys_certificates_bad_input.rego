@@ -40,13 +40,13 @@ test_authorized_keys_section_of_wrong_type_fails if {
 	some [bad, type] in [["true", "string"], ["1", "string"], [true, "boolean"], [1, "number"], [[], "array"]]
 	r := ak.compliance_report with input as {"authorized_keys": bad}
 	r.compliant == false
-	r.violations == {sprintf("CIS 5.2: evidence missing — authorized_keys is not an object (got %s)", [type])}
+	r.violations == {sprintf("CIS 5.1 (extension): evidence missing — authorized_keys is not an object (got %s)", [type])}
 }
 
 test_authorized_keys_lists_must_be_lists if {
 	some [key, msg] in [
-		["files", "CIS 5.2: evidence missing — authorized_keys.files not collected"],
-		["ssh_dirs", "CIS 5.2: evidence missing — authorized_keys.ssh_dirs not collected"],
+		["files", "CIS 5.1 (extension): evidence missing — authorized_keys.files not collected"],
+		["ssh_dirs", "CIS 5.1 (extension): evidence missing — authorized_keys.ssh_dirs not collected"],
 	]
 	some bad in [null, "x", true, 1]
 	r := ak.compliance_report with input as json.patch(ak_good, [{"op": "replace", "path": sprintf("/authorized_keys/%s", [key]), "value": bad}])
@@ -80,7 +80,7 @@ test_approved_fingerprints_must_be_a_list_when_sent if {
 	some [bad, type] in [[null, "null"], ["SHA256:x", "string"], [true, "boolean"]]
 	r := ak.compliance_report with input as json.patch(ak_good, [{"op": "add", "path": "/authorized_keys/approved_fingerprints", "value": bad}])
 	r.compliant == false
-	sprintf("STIG RHEL-09-255060: evidence missing — authorized_keys.approved_fingerprints is not a list (got %s)", [type]) in r.violations
+	sprintf("CIS 5.1 (extension): evidence missing — authorized_keys.approved_fingerprints is not a list (got %s)", [type]) in r.violations
 }
 
 test_recent_key_threshold_must_be_a_number_when_sent if {

@@ -5873,7 +5873,7 @@ extended_hardening_summary := {
 		"authorized_keys": {
 			"compliant": authorized_keys.compliant,
 			"violations": count(authorized_keys.violations),
-			"standards": ["STIG RHEL-09-255xxx", "NIST IA-3"],
+			"standards": ["CIS RHEL 9 5.1 (extension)", "NIST IA-3"],
 		},
 	},
 }
@@ -5907,6 +5907,6 @@ generate_recommendations contains recommendation if {
 		"section": "SSH Authorized Keys",
 		"issue": sprintf("%d authorized_keys violations found", [count(authorized_keys.violations)]),
 		"action": "Remove unauthorized keys, fix permissions, enforce approved-key baseline",
-		"controls": "STIG RHEL-09-255xxx / NIST IA-3",
+		"controls": "CIS RHEL 9 5.1 (extension) / NIST IA-3",
 	}
 }

@@ -74,3 +74,27 @@ test_authorized_keys_key_without_fingerprint_is_not_approved if {
 	some v in data.cis_rhel9.authorized_keys.violations with input as i
 	contains(v, "not in the approved fingerprint list")
 }
+
+# Labels (2026-12-16): the findings carried DISA ids of other rules (RHEL-09-255045 is PermitRootLogin,
+# RHEL-09-255050 is UsePAM, RHEL-09-255060 does not exist) and "CIS 5.2", which is sudo in v3.0.0.
+test_authorized_keys_findings_carry_no_stig_id if {
+	bad := json.patch(good, [
+		{"op": "replace", "path": "/authorized_keys/files/0/mode", "value": "0664"},
+		{"op": "replace", "path": "/authorized_keys/files/0/owner", "value": "mallory"},
+		{"op": "replace", "path": "/authorized_keys/ssh_dirs/0/mode", "value": "0755"},
+		{"op": "add", "path": "/authorized_keys/approved_fingerprints", "value": ["SHA256:other"]},
+	])
+	vs := data.cis_rhel9.authorized_keys.violations with input as bad
+	count(vs) >= 4
+	every v in vs {
+		not contains(v, "RHEL-09-")
+		not startswith(v, "CIS 5.2")
+	}
+	some v in vs
+	startswith(v, "CIS 5.1 (extension): /home/a/.ssh/authorized_keys has permissions 0664")
+}
+
+test_authorized_keys_good_input_has_no_findings if {
+	vs := data.cis_rhel9.authorized_keys.violations with input as good
+	count(vs) == 0
+}
