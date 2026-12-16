@@ -20,16 +20,14 @@ import rego.v1
 
 # SSH Authorized Keys Validation
 # Standards: a library extension beside CIS RHEL 9 v3.0.0 section 5.1 (Configure SSH Server). No
-#            recommendation of that benchmark names authorized_keys (workbook v3.0.0 searched 2026-12-16; 7.2.9
-#            covers dot files in the home directory itself), so findings carry "CIS 5.1 (extension)" and not a
-#            recommendation number. Section 5.2 of v3.0.0 is sudo; the earlier "CIS 5.2" label was the SSH
-#            section of an older edition.
-#            The DISA RHEL 9 STIG (V2R10, 30 Sep 2026) has no rule that names authorized_keys either. The ids
-#            these findings carried until 2026-12-16 were wrong and were removed: RHEL-09-255045 is "RHEL 9
-#            must not permit direct logons to the root account using remote access via SSH" (V-257985,
-#            PermitRootLogin), RHEL-09-255050 is "RHEL 9 must enable the Pluggable Authentication Module (PAM)
-#            interface for SSHD" (V-257986), and RHEL-09-255060 is not in the STIG
-#            (https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip).
+#            recommendation of that benchmark names authorized_keys (7.2.9 covers dot files in the home
+#            directory itself), so findings carry "CIS 5.1 (extension)" and not a recommendation number.
+#            Section 5.2 of v3.0.0 is privilege escalation (sudo), not SSH.
+#            The DISA RHEL 9 STIG (V2R10, 30 Sep 2026,
+#            https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip) has no rule that
+#            names authorized_keys either, so findings carry no STIG id. RHEL-09-255045 (no direct root logon
+#            over SSH) and RHEL-09-255050 (PAM interface for sshd) are other rules, and there is no
+#            RHEL-09-255060 in that release.
 #            NIST SP 800-53 IA-3  (Device Identification and Authentication)
 #            NIST SP 800-53 SC-13 (Cryptographic Protection)
 # Use case: EDA real-time drift detection — inotifywait on /root/.ssh and

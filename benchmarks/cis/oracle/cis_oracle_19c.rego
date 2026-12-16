@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS Oracle Database 19c Benchmark v2.0.0"
+# title: "CIS Oracle Database 19c Benchmark v2.0.0 (module numbering)"
 # custom:
 #   class: security
 #   framework: cis_oracle
@@ -21,13 +21,13 @@ package cis.oracle_19c
 
 import rego.v1
 
-# CIS Oracle Database 19c Benchmark v2.0.0
-# This policy implements the CIS benchmarks for Oracle Database 19c
+# CIS Oracle Database 19c Benchmark v2.0.0 (module numbering)
+# Checks for Oracle Database 19c. The module and its report are labelled v2.0.0.
 # Reference: https://www.cisecurity.org/benchmark/oracle_database
 #
 # Numbering: the recommendation ids in this module are the module's own and do not follow the numbering of
-# CIS Oracle Database 19c Benchmark v2.0.1 (or v2.0.0). The thresholds and value checks were reviewed against
-# the v2.0.1 text on 2026-12-07; where a rule enforces a v2.0.1 value the comment above it cites the v2.0.1
+# CIS Oracle Database 19c Benchmark v2.0.1 (or v2.0.0). The thresholds and value checks follow the v2.0.1
+# text (reviewed 2026-12-07); where a rule enforces a v2.0.1 value the comment above it cites the v2.0.1
 # recommendation ("v2.0.1 3.1"). The ids were not renumbered.
 #
 # Input contract (fields whose meaning the 2026-12-07 review fixed; every other field is read as named in

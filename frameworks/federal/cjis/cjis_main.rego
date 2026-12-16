@@ -2,8 +2,15 @@
 #
 # Aggregates the 13 CJIS Policy Areas into one compliance report with a
 # per-policy-area rollup. CJIS has no maturity tiers — straight fail-closed
-# requirement pass/fail. Requirements map to NIST SP 800-53. Fail-closed: an
-# unattested requirement is a gap.
+# requirement pass/fail. Fail-closed: an unattested requirement is a gap.
+#
+# Version: this module names no edition of the CJIS Security Policy and was not verified against one. Its
+# thirteen areas are the policy-area layout 5.1 to 5.13; an edition that defines further policy areas is not
+# modelled beyond these thirteen.
+# Requirement ids: the ids (IEA-1, SAT-1, AC-1, ...) are the library's own, numbered within each area. They
+# are not NIST SP 800-53 control ids and not FBI CJIS control ids, although several prefixes look like NIST
+# family names: "AC-3" here is session lock, where NIST AC-3 is Access Enforcement. The area files name the
+# NIST family an area relates to; no requirement is mapped to a NIST control one to one.
 #
 # Entry point: data.cjis.main.compliance_report
 

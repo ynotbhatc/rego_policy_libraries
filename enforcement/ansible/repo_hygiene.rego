@@ -1,9 +1,10 @@
 # AAC repository hygiene — policy the delivery layer is gated by
 #
-# The policy library has 492 tests and CI gates. The 221 playbooks a customer
-# installs had none, and the cost was concrete: two documented entry points sat
-# in main unable to run, and 32 files carried lab-specific addresses that reach
-# a customer and read as "this was never meant for me".
+# The policy library has tests and CI gates. The playbooks a customer installs
+# had none when this policy was written (221 playbooks at that time), and the
+# cost was concrete: two documented entry points sat in main unable to run, and
+# 32 files carried lab-specific addresses that reach a customer and read as
+# "this was never meant for me".
 #
 # These rules express those checks as policy rather than as shell. Three
 # reasons that is better than a grep:

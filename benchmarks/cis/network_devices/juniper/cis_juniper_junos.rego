@@ -18,7 +18,8 @@ package cis_juniper_junos
 
 # CIS Juniper JunOS Benchmark v2.1.0
 # Center for Internet Security (CIS) Juniper JunOS Benchmark
-# This policy implements comprehensive Juniper JunOS security controls
+# This policy implements a small subset of the benchmark's recommendations
+# (the custom.coverage block above holds the measured count).
 #
 # DEPRECATION NOTICE: CIS has scheduled this benchmark for archival due to
 # lack of Subject Matter Expert support. Customers should monitor

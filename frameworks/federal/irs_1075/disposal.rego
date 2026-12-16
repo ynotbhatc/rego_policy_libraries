@@ -1,5 +1,5 @@
 # METADATA
-# title: "IRS Publication 1075 (Rev. 11-2021) — Section 8: Disposing of FTI"
+# title: "IRS Publication 1075 (Rev. 11-2021) — Disposing of FTI (library area 8; section 2.F of the publication)"
 # custom:
 #   class: compliance
 #   framework: irs_1075
@@ -18,7 +18,10 @@ package irs_1075.disposal
 
 import rego.v1
 
-# IRS Publication 1075 (Rev. 11-2021) — Section 8: Disposing of FTI.
+# IRS Publication 1075 (Rev. 11-2021) — Disposing of FTI (library area 8).
+# Area number: "8" is the library's own area label and follows an earlier layout of the publication
+# (sections 3 to 10). Rev. 11-2021 is laid out as 2.A to 2.F, 3.0 and 4.0 and has this material in
+# section 2.F. The label and the requirement ids were not renumbered.
 # Authority: IRC 6103(p)(4)(F).
 # Requirements are AAC's operationalization of the section (Pub 1075 maps to NIST SP 800-53 Rev 5).
 requirements := {

@@ -20,6 +20,9 @@ import rego.v1
 
 # FBI CJIS Security Policy — Policy Area 2: Security Awareness Training.
 # Requirements are AAC's operationalization of the policy area (CJIS maps to NIST 800-53).
+# Requirement ids in this file are the library's own, numbered within the policy area. They are not NIST SP
+# 800-53 control ids and not FBI CJIS control ids. The module names no edition of the CJIS Security Policy
+# and was not verified against one (see cjis_main.rego).
 requirements := {
 	"SAT-1": {"area": 2, "title": "Security awareness training is completed within six months of assignment for all personnel with access to CJI"},
 	"SAT-2": {"area": 2, "title": "Security awareness training is repeated at least once every two years (biennially)"},

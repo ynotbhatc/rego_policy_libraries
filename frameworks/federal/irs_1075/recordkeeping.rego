@@ -1,5 +1,5 @@
 # METADATA
-# title: "IRS Publication 1075 (Rev. 11-2021) — Section 3: Recordkeeping Requirement"
+# title: "IRS Publication 1075 (Rev. 11-2021) — Recordkeeping Requirement (library area 3; section 2.A of the publication)"
 # custom:
 #   class: compliance
 #   framework: irs_1075
@@ -18,7 +18,10 @@ package irs_1075.recordkeeping
 
 import rego.v1
 
-# IRS Publication 1075 (Rev. 11-2021) — Section 3: Recordkeeping Requirement.
+# IRS Publication 1075 (Rev. 11-2021) — Recordkeeping Requirement (library area 3).
+# Area number: "3" is the library's own area label and follows an earlier layout of the publication
+# (sections 3 to 10). Rev. 11-2021 is laid out as 2.A to 2.F, 3.0 and 4.0 and has this material in
+# section 2.A. The label and the requirement ids were not renumbered.
 # Authority: IRC 6103(p)(4)(A).
 # Requirements are AAC's operationalization of the section (Pub 1075 maps to NIST SP 800-53 Rev 5).
 requirements := {

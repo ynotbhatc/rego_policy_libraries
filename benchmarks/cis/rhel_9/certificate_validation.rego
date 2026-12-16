@@ -22,7 +22,9 @@ import rego.v1
 # Standards: NIST SP 800-53 SC-17 (Public Key Infrastructure Certificates)
 #            NIST SP 800-53 IA-5  (Authenticator Management)
 #            NIST SP 800-53 SC-13 (Cryptographic Protection)
-#            CIS RHEL 9 v2.0.0 Section 1.8 (System Crypto Policy)
+#            CIS RHEL 9: system-wide crypto policy. The crypto policy findings carry the label "CIS 1.8.1",
+#            which is not the v3.0.0 number: v3.0.0 has the crypto policy in section 1.6 and the GNOME Display
+#            Manager in 1.8. The label was not renumbered and was not verified against v2.0.0.
 # Use case: EDA drift detection on /etc/pki, /etc/ssl, /etc/certs changes
 #           and scheduled certificate expiry monitoring.
 #

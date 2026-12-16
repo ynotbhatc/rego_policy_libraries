@@ -18,7 +18,8 @@ package cis_cisco_ios
 
 # CIS Cisco IOS Benchmark v4.1.0
 # Center for Internet Security (CIS) Cisco IOS Benchmark
-# This policy implements comprehensive Cisco IOS security controls
+# This policy implements checks for Cisco IOS security controls. Full coverage of the benchmark is not claimed
+# (the custom.coverage block above holds the measured count).
 
 import rego.v1
 

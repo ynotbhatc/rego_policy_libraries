@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 1.6: Mandatory Access Controls"
+# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 1.6: Mandatory Access Controls"
 # custom:
 #   class: security
 #   framework: cis_ubuntu_20_04
@@ -16,7 +16,9 @@
 #     as_of: v2.5.0
 package cis_ubuntu_20_04.apparmor
 
-# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Section 1.6: Mandatory Access Controls
+# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 1.6: Mandatory Access Controls
+# Numbering: the section and recommendation numbers in this file are this module's own, an earlier layout of
+# the benchmark. They do not follow the numbering of v3.0.0 (see cis_ubuntu_20_04_complete.rego).
 # Ubuntu uses AppArmor instead of SELinux
 
 import rego.v1

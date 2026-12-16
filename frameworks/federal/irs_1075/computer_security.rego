@@ -1,5 +1,5 @@
 # METADATA
-# title: "IRS Publication 1075 (Rev. 11-2021) — Section 9: Computer System Security"
+# title: "IRS Publication 1075 (Rev. 11-2021) — Computer System Security (library area 9; sections 3.0 and 4.0 of the publication)"
 # custom:
 #   class: compliance
 #   framework: irs_1075
@@ -18,7 +18,10 @@ package irs_1075.computer_security
 
 import rego.v1
 
-# IRS Publication 1075 (Rev. 11-2021) — Section 9: Computer System Security.
+# IRS Publication 1075 (Rev. 11-2021) — Computer System Security (library area 9).
+# Area number: "9" is the library's own area label and follows an earlier layout of the publication
+# (sections 3 to 10). Rev. 11-2021 is laid out as 2.A to 2.F, 3.0 and 4.0 and has this material in
+# sections 3.0 and 4.0. The label and the requirement ids were not renumbered.
 # Pub 1075 tailors NIST SP 800-53 Rev 5 for FTI; each requirement names the
 # 800-53 family it operationalizes. Requirements are AAC's operationalization.
 requirements := {

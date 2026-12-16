@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 2.1.x, 2.2.x, 2.3.x: Service Configuration"
+# title: "CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 2.1.x, 2.2.x, 2.3.x: Service Configuration"
 # custom:
 #   class: security
 #   framework: cis_ubuntu_20_04
@@ -16,7 +16,9 @@
 #     as_of: v2.5.0
 package cis_ubuntu_20_04.services
 
-# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 - Sections 2.1.x, 2.2.x, 2.3.x: Service Configuration
+# CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 2.1.x, 2.2.x, 2.3.x: Service Configuration
+# Numbering: the section and recommendation numbers in this file are this module's own, an earlier layout of
+# the benchmark. They do not follow the numbering of v3.0.0 (see cis_ubuntu_20_04_complete.rego).
 
 import rego.v1
 

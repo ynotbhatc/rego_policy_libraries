@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS PostgreSQL - default compliance_report entrypoint (latest version: PostgreSQL 17 v1.1.0)"
+# title: "CIS PostgreSQL - default compliance_report entrypoint (resolves to PostgreSQL 17 v1.1.0)"
 # custom:
 #   class: security
 #   framework: cis_postgresql
@@ -18,10 +18,12 @@ package cis_postgresql.main
 
 # OPA query path: /v1/data/cis_postgresql/main/compliance_report
 #
-# Standard: a version-agnostic key (cis_<product>) always resolves to the LATEST CIS
-# benchmark version the library carries. Callers that must stay on an older release
-# query that version's package directly (data.cis.postgresql_13 / _14 / _15).
-# When a newer PostgreSQL benchmark lands, repoint the import below in the same PR.
+# This version-agnostic key resolves to the CIS PostgreSQL 17 Benchmark v1.1.0 (the import below).
+# The library rule is that a version-agnostic key (cis_<product>) resolves to the latest benchmark
+# version the library carries, repointed in the PR that adds a newer one. That is not the case
+# here today: the library also carries CIS PostgreSQL 18 (key cis_postgresql_18, package
+# data.cis.postgresql_18) and this key was not repointed to it. Callers that need another release
+# query that version's package directly (data.cis.postgresql_13 / _14 / _15 / _18).
 
 import data.cis.postgresql_17 as bench
 import rego.v1

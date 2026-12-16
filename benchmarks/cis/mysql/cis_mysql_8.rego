@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS MySQL 8.0 Benchmark v1.2.0"
+# title: "CIS MySQL 8.0 Benchmark v1.2.0 (module numbering)"
 # custom:
 #   class: security
 #   framework: cis_mysql
@@ -21,13 +21,14 @@ package cis.mysql_8
 
 import rego.v1
 
-# CIS MySQL 8.0 Benchmark v1.2.0
-# This policy implements the CIS benchmarks for MySQL 8.0 Community and Enterprise Server
+# CIS MySQL 8.0 Benchmark v1.2.0 (module numbering)
+# Checks for MySQL 8.0 Community and Enterprise Server. The module and its report are labelled v1.2.0.
 # Reference: https://www.cisecurity.org/benchmark/mysql
 #
-# Numbering: the recommendation ids in this module are the module's own and do not follow the numbering of
-# CIS Oracle MySQL Enterprise Edition 8.0 Benchmark v1.5.0. The thresholds and value checks were reviewed
-# against the v1.5.0 text on 2026-12-07; where a rule enforces a v1.5.0 value the comment above it cites the
+# Numbering: the recommendation ids in this module are the module's own. They do not follow the numbering of
+# CIS Oracle MySQL Enterprise Edition 8.0 Benchmark v1.5.0, and they are not confirmed to follow the v1.2.0
+# named in the label (no v1.2.0 text was available to compare). The thresholds and value checks follow the
+# v1.5.0 text (reviewed 2026-12-07); where a rule enforces a v1.5.0 value the comment above it cites the
 # v1.5.0 recommendation ("v1.5.0 7.5"). The ids were not renumbered.
 #
 # Input contract (fields whose meaning the 2026-12-07 review fixed; every other field is read as named in

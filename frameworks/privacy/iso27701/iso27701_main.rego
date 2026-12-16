@@ -1,5 +1,5 @@
 # METADATA
-# title: "Iso27701 Main"
+# title: "ISO/IEC 27701:2025 - 108 items (30 clause rows, 78 Annex A controls): ids from public sources, titles in the library's own wording"
 # custom:
 #   class: compliance
 #   framework: iso27701
@@ -104,6 +104,8 @@ edition := "2025"
 
 current_edition := "2025"
 
+# The "title" of each row is this library's descriptive wording. It is not the title ISO/IEC 27701:2025 gives the
+# clause or control: the standard's text is licensed and is not reproduced here.
 controls := {
 	"C.4.1": {"group": "clauses", "ref": "Clause 4.1", "title": "Organisational context covers privacy and the PII controller or processor role"},
 	"C.4.2": {"group": "clauses", "ref": "Clause 4.2", "title": "Interested parties with a stake in PII processing and their requirements"},
