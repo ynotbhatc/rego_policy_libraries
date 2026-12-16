@@ -1,6 +1,6 @@
 # Rego engine compatibility
 
-**Version:** v1.4
+**Version:** v1.5
 **Date:** 2026-11-22
 **Authors:** Tim Coulter · Claude (Anthropic)
 
@@ -10,7 +10,7 @@ This library is written for, and tested against, **Open Policy Agent** and **Ent
 CI runs `opa check --strict` and the full test suite on two releases
 (`.github/workflows/opa-test.yml`): **v1.10.0**, the oldest supported release, and **v1.23.0**, the newest stable
 release as of 2026-11-26. Every push to main runs both and both must pass, with the same test count;
-pull requests run the full suite on v1.23.0 and a parse and type check (`opa check`) on v1.10.0. A weekly job also runs the
+pull requests run the full suite on v1.23.2 and a parse and type check (`opa check`) on v1.10.0. A weekly job also runs the
 strict check and the full suite on whatever OPA release is newest that day, so a change in a new
 OPA shows up within a week; it does not gate pull requests. The GHCR bundle publish and
 the wasm release workflow still build with v1.10.0. Tools that embed OPA's Go evaluator
@@ -103,6 +103,7 @@ Not a supported configuration, but if a policy must run on rego-cpp 1.5.2:
 | Version | Date | Change |
 |---|---|---|
 | v1.4 | 2026-11-29 | Newest pinned leg moved from 1.22.4 to 1.23.0 (released 2026-11-26). |
+| v1.5 | 2026-12-16 | Newest pinned leg moved from 1.23.0 to 1.23.2 (released 2026-12-09; carries the fix for GHSA-3286-9922-cjp3). |
 | v1.3 | 2026-11-22 | Pull requests: full suite on 1.22.4, `opa check` on 1.10.0; main and weekly keep both full legs. |
 | v1.2 | 2026-11-21 | CI tests OPA 1.10.0 and 1.22.4; weekly run on the newest OPA release. |
 | v1.1 | 2026-11-01 | CI tests OPA 1.10.0 and 1.22.0. The regopy comparison below is unchanged and was run against OPA 1.10.0. |

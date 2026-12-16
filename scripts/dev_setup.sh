@@ -8,7 +8,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-OPA_VERSION="${OPA_VERSION:-1.23.0}"     # the pull-request leg of .github/workflows/opa-test.yml
+OPA_VERSION="${OPA_VERSION:-1.23.2}"     # the pull-request leg of .github/workflows/opa-test.yml
 PYTHON="${PYTHON:-python3}"
 
 "$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' \

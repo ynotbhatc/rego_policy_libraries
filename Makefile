@@ -1,5 +1,5 @@
 # Rego Policy Libraries — Makefile
-# Requires: opa (CI tests 1.10.0 and 1.23.0), curl
+# Requires: opa (CI tests 1.10.0 and 1.23.2), curl
 
 OPA ?= opa
 

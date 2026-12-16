@@ -20,9 +20,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: "Install OPA (non-static: includes the wasm engine)"
         env:
-          # 1.23.0, the version pull-request CI builds the bundles with. On 1.10.0 the opa-security build
+          # 1.23.2, the version pull-request CI builds the bundles with. On 1.10.0 the opa-security build
           # needs more than the runner's 16 GB (v2.6.0 shipped with no assets for that reason).
-          OPA_VERSION: "v1.23.0"
+          OPA_VERSION: "v1.23.2"
         run: |
           curl -sL -o opa "https://github.com/open-policy-agent/opa/releases/download/${OPA_VERSION}/opa_linux_amd64"
           chmod +x opa && sudo mv opa /usr/local/bin/opa && opa version

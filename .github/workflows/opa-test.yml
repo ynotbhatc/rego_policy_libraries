@@ -41,13 +41,13 @@ jobs:
       fail-fast: false
       matrix:
         # 1.10.0 is the oldest supported OPA and the version the published bundle is built with.
-        # 1.23.0 is the newest stable release as of 2026-11-26. On a new OPA release, replace the
+        # 1.23.2 is the newest stable release as of 2026-12-09. On a new OPA release, replace the
         # version everywhere it appears in this file (the matrix, the Regal step's `if`, and the
         # wasm step's OPA_LEG test), in README.md, the Makefile header and docs/ENGINE_COMPATIBILITY.md.
         # The weekly latest-opa job tests the newest release unpinned.
-        # Pull requests run the full suite on 1.23.0 only (one ~18-minute leg instead of two) plus a
+        # Pull requests run the full suite on 1.23.2 only (one ~18-minute leg instead of two) plus a
         # parse and type check on 1.10.0 (step below); pushes to main and the weekly run keep both legs.
-        opa: ${{ fromJSON(github.event_name == 'pull_request' && '["1.23.0"]' || '["1.10.0", "1.23.0"]') }}
+        opa: ${{ fromJSON(github.event_name == 'pull_request' && '["1.23.2"]' || '["1.10.0", "1.23.2"]') }}
         # lint: compile, lint and the static checks. tests: the unit tests. coverage: make check-coverage-static.
         # harness: make check-bad-input. converters: wasm bundles and round-trip tests.
         part: [lint, tests, coverage, harness, converters]
@@ -108,7 +108,7 @@ jobs:
 
       - name: Regal — the bugs category must stay clean (.regal/ci.yaml)
         # One leg is enough: the linter does not depend on the OPA version under test.
-        if: matrix.part == 'lint' && matrix.opa == '1.23.0'
+        if: matrix.part == 'lint' && matrix.opa == '1.23.2'
         env:
           REGAL_VERSION: "0.36.1"
           REGAL_SHA256: "75509b89de9d2fa12ac30157cc7269e7abc61e8c4c407a29ce897b681a78f8a4"
@@ -167,14 +167,14 @@ jobs:
         run: |
           # Per-class bundles only, the same build converters.yml runs on a release tag (make wasm).
           # The combined "all" bundle (make wasm-all) is a local build.
-          # The build runs on the newest pinned leg (1.23.0) only. On 1.10.0 the runner was shut down during this
+          # The build runs on the newest pinned leg (1.23.2) only. On 1.10.0 the runner was shut down during this
           # step often enough (main at ea38b446, and the next pull request) that the leg's tests
           # never ran; the bundle build does not depend on the OPA version under test, so one leg
           # proves it. The round-trip and dist/ staleness checks below still run on both legs.
-          if [ "${OPA_LEG}" = "1.23.0" ]; then
+          if [ "${OPA_LEG}" = "1.23.2" ]; then
             make wasm-classes
           else
-            echo "wasm bundle build skipped on OPA ${OPA_LEG}; it runs on the 1.23.0 leg"
+            echo "wasm bundle build skipped on OPA ${OPA_LEG}; it runs on the 1.23.2 leg"
           fi
           python3 -m pip install -q jsonschema
           # pipefail: without it the step takes tee's exit status and a failed check-converters passes
