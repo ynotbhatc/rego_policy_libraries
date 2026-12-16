@@ -9,3 +9,9 @@ test_windows_security_loads_on_empty_input if {
 	m := data.cis.windows.server2022 with input as {}
 	is_object(m)
 }
+
+test_windows_security_fail_closed_on_empty_input if {
+	data.cis.windows.server2022.compliant == false with input as {}
+	data.cis.windows.server2022.windows_server_compliance.overall_compliant == false with input as {}
+	data.cis.windows.server2022.windows_server_compliant == false with input as {}
+}

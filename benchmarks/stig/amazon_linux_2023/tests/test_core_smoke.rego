@@ -9,3 +9,11 @@ test_core_loads_on_empty_input if {
 	m := data.stig.amazon_linux_2023.core with input as {}
 	is_object(m)
 }
+
+test_core_fail_closed_on_empty_input if {
+	data.stig.amazon_linux_2023.core.compliant == false with input as {}
+}
+
+test_core_violations_on_empty_input if {
+	count(data.stig.amazon_linux_2023.core.findings) > 0 with input as {}
+}

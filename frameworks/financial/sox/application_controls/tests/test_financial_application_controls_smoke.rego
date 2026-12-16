@@ -9,3 +9,18 @@ test_financial_application_controls_loads_on_empty_input if {
 	m := data.sox.application_controls with input as {}
 	is_object(m)
 }
+
+test_financial_application_controls_fail_closed_on_empty_input if {
+	data.sox.application_controls.application_controls_compliant == false with input as {}
+	data.sox.application_controls.log_retention_compliant == false with input as {}
+}
+
+test_financial_application_controls_violations_on_empty_input if {
+	count(data.sox.application_controls.get_data_integrity_findings) > 0 with input as {}
+	count(data.sox.application_controls.get_error_handling_findings) > 0 with input as {}
+	count(data.sox.application_controls.get_financial_application_findings) > 0 with input as {}
+	count(data.sox.application_controls.get_input_control_findings) > 0 with input as {}
+	count(data.sox.application_controls.get_output_control_findings) > 0 with input as {}
+	count(data.sox.application_controls.get_processing_control_findings) > 0 with input as {}
+	count(data.sox.application_controls.get_transaction_logging_findings) > 0 with input as {}
+}

@@ -9,3 +9,12 @@ test_system_security_plan_loads_on_empty_input if {
 	m := data.fisma.ssp with input as {}
 	is_object(m)
 }
+
+test_system_security_plan_fail_closed_on_empty_input if {
+	data.fisma.ssp.ssp_assessment.ssp_compliant == false with input as {}
+	data.fisma.ssp.ssp_compliant == false with input as {}
+}
+
+test_system_security_plan_violations_on_empty_input if {
+	count(data.fisma.ssp.ssp_deficiencies) > 0 with input as {}
+}

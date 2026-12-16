@@ -49,6 +49,10 @@ days_since(v) := d if {
 	d := (time.now_ns() - date_ns(v)) / (((24 * 60) * 60) * 1000000000)
 } else := "unknown"
 
+# Not compliant until every part below holds: without the default the verdict was undefined on empty input, and
+# an undefined verdict is not a failed one to a consumer that reads it (audit 2026-12-14 carry-over, smoke tests).
+default backup_compliant := false
+
 # Main backup policy compliance evaluation
 backup_compliant if {
 	backup_schedule_compliant

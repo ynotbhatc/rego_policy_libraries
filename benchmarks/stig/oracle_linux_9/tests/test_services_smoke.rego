@@ -15,3 +15,18 @@ test_services_report_wellformed_on_empty_input if {
 	is_object(report)
 	count(report) > 0
 }
+
+test_services_fail_closed_on_empty_input if {
+	data.stig.oracle_linux_9.services.cat_i_compliant == false with input as {}
+	data.stig.oracle_linux_9.services.compliance_report.cat_i_compliant == false with input as {}
+	data.stig.oracle_linux_9.services.compliance_report.compliant == false with input as {}
+	data.stig.oracle_linux_9.services.compliant == false with input as {}
+}
+
+test_services_violations_on_empty_input if {
+	count(data.stig.oracle_linux_9.services.cat_i_findings) > 0 with input as {}
+	count(data.stig.oracle_linux_9.services.cat_ii_findings) > 0 with input as {}
+	count(data.stig.oracle_linux_9.services.findings) > 0 with input as {}
+	count(data.stig.oracle_linux_9.services.open_all_findings) > 0 with input as {}
+	count(data.stig.oracle_linux_9.services.violations) > 0 with input as {}
+}

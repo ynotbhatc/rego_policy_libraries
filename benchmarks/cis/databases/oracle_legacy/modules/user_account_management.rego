@@ -11,7 +11,7 @@
 #     density: sized
 #     basis: size
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: self
 #     as_of: v2.5.0
 package cis_oracle.user_account_management
@@ -483,3 +483,46 @@ risk_level := "critical" if {
 } else := "medium" if {
 	count(violations) > 0
 } else := "low"
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus the control counts the
+# product reads. One control is one recommendation id this module files findings under (every finding starts
+# "CIS <id>:"); a control fails when a finding carries its id. total_violations stays the finding count: one
+# recommendation can yield several findings. With no facts supplied every control fails, and a report that is not
+# compliant never states zero failed controls.
+_control_ids := {"3.1", "3.2", "3.3", "3.4", "3.5", "3.6"}
+
+total_controls := count(_control_ids)
+
+_failed_ids contains id if {
+	some v in violations
+	m := regex.find_all_string_submatch_n(`^CIS ([0-9.]+):`, v, 1)
+	count(m) == 1
+	id := m[0][1]
+}
+
+default _facts_supplied := false
+
+_facts_supplied if {
+	is_object(input)
+	count(object.keys(input)) > 0
+}
+
+default failed_controls := 0
+
+failed_controls := total_controls if not _facts_supplied
+
+failed_controls := count(_failed_ids) if {
+	_facts_supplied
+	compliant
+}
+
+failed_controls := max([count(_failed_ids), 1]) if {
+	_facts_supplied
+	not compliant
+}
+
+compliance_report := object.union(report, {
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+})

@@ -9,3 +9,14 @@ test_cui_access_control_loads_on_empty_input if {
 	m := data.nist.sp800_171.access_control with input as {}
 	is_object(m)
 }
+
+test_cui_access_control_fail_closed_on_empty_input if {
+	data.nist.sp800_171.access_control.compliance_report.compliant == false with input as {}
+	data.nist.sp800_171.access_control.compliant == false with input as {}
+	data.nist.sp800_171.access_control.nist_sp800_171_ac_compliance.overall_compliant == false with input as {}
+	data.nist.sp800_171.access_control.nist_sp800_171_ac_compliant == false with input as {}
+}
+
+test_cui_access_control_violations_on_empty_input if {
+	count(data.nist.sp800_171.access_control.violations) > 0 with input as {}
+}

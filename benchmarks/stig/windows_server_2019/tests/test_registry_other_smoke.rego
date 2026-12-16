@@ -9,3 +9,11 @@ test_registry_other_loads_on_empty_input if {
 	m := data.stig.windows_server_2019.registry_other with input as {}
 	is_object(m)
 }
+
+test_registry_other_fail_closed_on_empty_input if {
+	data.stig.windows_server_2019.registry_other.compliant == false with input as {}
+}
+
+test_registry_other_violations_on_empty_input if {
+	count(data.stig.windows_server_2019.registry_other.findings) > 0 with input as {}
+}

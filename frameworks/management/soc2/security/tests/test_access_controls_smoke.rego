@@ -9,3 +9,14 @@ test_access_controls_loads_on_empty_input if {
 	m := data.soc2.security.access_controls with input as {}
 	is_object(m)
 }
+
+test_access_controls_fail_closed_on_empty_input if {
+	data.soc2.security.access_controls.openshift_security_compliant == false with input as {}
+	data.soc2.security.access_controls.overall_security_compliant == false with input as {}
+	data.soc2.security.access_controls.security_controls_compliant == false with input as {}
+}
+
+test_access_controls_violations_on_empty_input if {
+	count(data.soc2.security.access_controls.evidence_findings) > 0 with input as {}
+	count(data.soc2.security.access_controls.security_findings) > 0 with input as {}
+}

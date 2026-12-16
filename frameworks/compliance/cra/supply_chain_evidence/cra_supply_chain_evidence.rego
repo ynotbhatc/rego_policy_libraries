@@ -16,13 +16,13 @@
 #     as_of: v2.6.0
 package cra.supply_chain_evidence
 
-import data.supply_chain.slsa
+import data.supply_chain.slsa_governance as slsa
 import rego.v1
 
 # CRA — Supply-chain evidence integration.
 #
 # Re-uses findings from the SLSA supply-chain governance module
-# (data.supply_chain.slsa) and re-frames them as CRA Annex I, Annex VII + Art.13
+# (data.supply_chain.slsa_governance) and re-frames them as CRA Annex I, Annex VII + Art.13
 # violations. This avoids redefining SBOM / signing / provenance rules
 # in CRA-native form; instead it consumes the SLSA evidence the
 # organisation is already producing and emits CRA-language findings
@@ -30,7 +30,7 @@ import rego.v1
 # fields, an OIDC signing identity, pinned dependency versions): they are good practice and are reported in
 # `good_practice` (owner decision 2026-12-16).
 #
-# Input shape: the SAME input the supply_chain.slsa module consumes
+# Input shape: the SAME input the supply_chain.slsa_governance module consumes
 # (artifact metadata, provenance attestation, SBOM, dependencies,
 # licenses, signing). This module performs no input reads of its
 # own — only translation of upstream findings.
@@ -135,12 +135,12 @@ violation contains msg if {
 }
 
 # ── Upstream not loaded ─────────────────────────────────────────────────
-# Every finding above is read from data.supply_chain.slsa. When that package is not loaded, `slsa.violations` is
+# Every finding above is read from data.supply_chain.slsa_governance. When that package is not loaded, `slsa.violations` is
 # undefined and none of the rules above can fire; the bridge would report zero findings and the CRA would read
 # "supply chain: compliant". No evidence is not evidence of compliance: say so.
 _slsa_loaded if is_set(slsa.violations)
 
-violation contains "CRA Annex I Part II (1), Art.13(6) (via SLSA): supply-chain evidence not evaluated — data.supply_chain.slsa is not loaded, so no SBOM, signing, provenance or dependency finding could be produced" if {
+violation contains "CRA Annex I Part II (1), Art.13(6) (via SLSA): supply-chain evidence not evaluated — data.supply_chain.slsa_governance is not loaded, so no SBOM, signing, provenance or dependency finding could be produced" if {
 	not _slsa_loaded
 }
 
@@ -167,7 +167,7 @@ compliance_report := {
 	"good_practice_met": good_practice_met,
 	"compliant": compliant,
 	"upstream": {
-		"module": "data.supply_chain.slsa",
+		"module": "data.supply_chain.slsa_governance",
 		"slsa_violation_count": count(slsa.violations),
 		"slsa_compliant": slsa.compliant,
 	},

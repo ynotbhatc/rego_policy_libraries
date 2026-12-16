@@ -8,7 +8,7 @@ Two sets of entrypoints, one OPA server for both:
   section entrypoints    every other library package that exposes a verdict: `compliance_report`, else
                          `report`, else `compliant` (a bare boolean, read as {"compliant": <value>}; a value that
                          is not a boolean is not a pass). The audit of 2026-11-28 found section modules
-                         (supply_chain.slsa, cis_m365.exchange, nerc_cip.cip_005, cis.mysql_8) that passed on the
+                         (supply_chain.slsa, now supply_chain.slsa_governance, cis_m365.exchange, nerc_cip.cip_005, cis.mysql_8) that passed on the
                          string "false" while every framework entrypoint was green: a framework report that
                          imports a section, or does not import it at all, does not show the section's own
                          verdict (nerc_cip.main never read CIP-005 R2). So every such package is evaluated on its

@@ -9,3 +9,15 @@ test_cis_oracle_complete_loads_on_empty_input if {
 	m := data.cis_oracle with input as {}
 	is_object(m)
 }
+
+test_cis_oracle_complete_fail_closed_on_empty_input if {
+	data.cis_oracle.compliant == false with input as {}
+	data.cis_oracle.database_parameters.compliant == false with input as {}
+	data.cis_oracle.installation_patches.compliant == false with input as {}
+	data.cis_oracle.listener_configuration.compliant == false with input as {}
+	data.cis_oracle.user_account_management.compliant == false with input as {}
+}
+
+test_cis_oracle_complete_violations_on_empty_input if {
+	count(data.cis_oracle.all_violations) > 0 with input as {}
+}

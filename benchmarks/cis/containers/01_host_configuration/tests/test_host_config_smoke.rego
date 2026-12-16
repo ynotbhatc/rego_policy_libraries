@@ -9,3 +9,8 @@ test_host_config_loads_on_empty_input if {
 	m := data.cis.docker.host with input as {}
 	is_object(m)
 }
+
+test_host_config_fail_closed_on_empty_input if {
+	data.cis.docker.host.docker_host_compliance.overall_compliant == false with input as {}
+	data.cis.docker.host.docker_host_compliant == false with input as {}
+}

@@ -8,7 +8,7 @@ import rego.v1
 # Data-driven: one all-pass fixture per module, every leaf mutated.
 #
 # cra.crypto_evidence re-frames data.iso27001.cryptography and cra.supply_chain_evidence re-frames
-# data.supply_chain.slsa; both upstream modules are replaced with a passing result so that only the facts the
+# data.supply_chain.slsa_governance; both upstream modules are replaced with a passing result so that only the facts the
 # CRA modules read themselves are under test.
 
 fixtures := {
@@ -1190,7 +1190,7 @@ test_incident_clock_as_text_is_not_a_pass if {
 test_main_passes_the_all_pass_input if {
 	r := data.cra.main.compliance_report with input as all_pass_input
 		with data.iso27001.cryptography as _iso_ok
-		with data.supply_chain.slsa.violations as set()
+		with data.supply_chain.slsa_governance.violations as set()
 	r.compliant == true
 	r.violation_count == 0
 	r.failed_controls == 0
@@ -1205,7 +1205,7 @@ test_main_string_false_everywhere_fails_like_missing_evidence if {
 	])
 	r := data.cra.main.compliance_report with input as as_text
 		with data.iso27001.cryptography as _iso_ok
-		with data.supply_chain.slsa.violations as set()
+		with data.supply_chain.slsa_governance.violations as set()
 	r.compliant == false
 
 	# 135 violations and 19 good-practice findings on 2026-12-16 (the count was above 150 while the good-practice

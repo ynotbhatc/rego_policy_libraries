@@ -595,7 +595,7 @@ test_exemption_basis_must_be_documented if {
 test_supply_chain_evidence_module_appears if {
 	r := main.compliance_report with input as {}
 	r.module_summary.supply_chain_evidence
-	r.module_summary.supply_chain_evidence.upstream == "data.supply_chain.slsa"
+	r.module_summary.supply_chain_evidence.upstream == "data.supply_chain.slsa_governance"
 }
 
 test_sbom_missing_maps_to_annex_i_part_ii_1 if {

@@ -21,7 +21,7 @@
 #     density: overlay
 #     basis: role
 #     tested: true
-#     entrypoint: report
+#     entrypoint: compliance_report
 #     guard: n/a
 #     as_of: v2.4.2
 package supply_chain.coverage
@@ -75,3 +75,47 @@ report := {
 	"coverage_score": score,
 	"evaluation_depth": evaluation_depth,
 }
+
+# The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus a verdict. This module is
+# a triage (how deep to evaluate an artifact), not a control set, so the one thing it can fail is its own evidence:
+# input.artifact.capabilities must be a list of strings. Absent, null or of another type, the triage could not be
+# read and the result is not compliant; an empty list is a readable answer (an artifact that touches no spine
+# family).
+violations contains "Supply-chain coverage triage: evidence missing - input.artifact.capabilities not collected, so the triage could not be evaluated" if {
+	object.get(_input, ["artifact", "capabilities"], null) == null
+}
+
+violations contains msg if {
+	caps := object.get(_input, ["artifact", "capabilities"], null)
+	caps != null
+	not is_array(caps)
+	msg := sprintf("Supply-chain coverage triage: evidence invalid - input.artifact.capabilities is not a list (got %s)", [type_name(caps)])
+}
+
+violations contains msg if {
+	caps := object.get(_input, ["artifact", "capabilities"], null)
+	is_array(caps)
+	some i, cap in caps
+	not is_string(cap)
+	msg := sprintf("Supply-chain coverage triage: evidence invalid - input.artifact.capabilities[%d] is not a string (got %s)", [i, type_name(cap)])
+}
+
+total_controls := 1
+
+default compliant := false
+
+compliant if count(violations) == 0
+
+default failed_controls := 1
+
+failed_controls := 0 if compliant
+
+compliance_report := object.union(report, {
+	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
+	"violations": violations,
+	"violation_count": count(violations),
+	"coverage_note": "Triage result, not a control verdict: compliant means the triage input (input.artifact.capabilities) was readable. The one control counted is that evidence check.",
+})

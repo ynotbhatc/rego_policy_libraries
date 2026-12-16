@@ -9,3 +9,11 @@ test_registry_cc_loads_on_empty_input if {
 	m := data.stig.windows_11.registry_cc with input as {}
 	is_object(m)
 }
+
+test_registry_cc_fail_closed_on_empty_input if {
+	data.stig.windows_11.registry_cc.compliant == false with input as {}
+}
+
+test_registry_cc_violations_on_empty_input if {
+	count(data.stig.windows_11.registry_cc.findings) > 0 with input as {}
+}

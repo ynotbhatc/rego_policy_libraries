@@ -280,7 +280,7 @@ test_no_finding_cites_a_retired_provision if {
 	}
 }
 
-# The two evidence bridges are left out: their report needs the upstream package (data.supply_chain.slsa,
+# The two evidence bridges are left out: their report needs the upstream package (data.supply_chain.slsa_governance,
 # data.iso27001.cryptography), which is not loaded when this directory is tested alone.
 _bridges := {"crypto_evidence", "supply_chain_evidence"}
 

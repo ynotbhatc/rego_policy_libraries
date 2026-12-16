@@ -9,3 +9,8 @@ test_filesystem_loads_on_empty_input if {
 	m := data.cis.ubuntu.initial_setup with input as {}
 	is_object(m)
 }
+
+test_filesystem_fail_closed_on_empty_input if {
+	data.cis.ubuntu.initial_setup.ubuntu_filesystem_compliance.overall_compliant == false with input as {}
+	data.cis.ubuntu.initial_setup.ubuntu_filesystem_compliant == false with input as {}
+}

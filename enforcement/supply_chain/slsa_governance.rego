@@ -1,5 +1,25 @@
-# Package-level METADATA for supply_chain.slsa is declared in benchmarks/supply_chain/slsa/slsa.rego (OPA allows one per package).
-package supply_chain.slsa
+# This module has its own package. Until 2026-12 it shared `package supply_chain.slsa` with the substrate overlay
+# in benchmarks/supply_chain/slsa/slsa.rego; the two are separate packages now (audit 2026-12-14, L4). The overlay
+# keeps `supply_chain.slsa` (level, report); the governance gate is `supply_chain.slsa_governance` (violations,
+# compliant, compliance_report). The two modules still read different fact names; that is not unified here.
+
+# METADATA
+# title: "SLSA v1.2 and supply-chain governance gate (provenance, signing, SBOM, dependencies)"
+# custom:
+#   class: enforcement
+#   framework: enforcement_supply_chain
+#   source: aac
+#   domains: [supply-chain]
+#   coverage:
+#     checks: 0
+#     cited: 0
+#     density: gate
+#     basis: role
+#     tested: true
+#     entrypoint: compliance_report
+#     guard: n/a
+#     as_of: v2.7.0
+package supply_chain.slsa_governance
 
 # Software Supply Chain Security — SLSA Framework Governance
 #
@@ -25,7 +45,7 @@ package supply_chain.slsa
 # Also covers: SBOM completeness, dependency hygiene, license compliance,
 # artifact signing (Sigstore/Cosign), and CVE policy enforcement.
 #
-# OPA endpoint: POST http://localhost:8181/v1/data/supply_chain/slsa
+# OPA endpoint: POST http://localhost:8181/v1/data/supply_chain/slsa_governance
 # Input: artifact metadata, provenance attestation, SBOM, build environment facts
 
 import rego.v1

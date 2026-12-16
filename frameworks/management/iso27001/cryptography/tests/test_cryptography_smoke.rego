@@ -9,3 +9,13 @@ test_cryptography_loads_on_empty_input if {
 	m := data.iso27001.cryptography with input as {}
 	is_object(m)
 }
+
+test_cryptography_fail_closed_on_empty_input if {
+	data.iso27001.cryptography.compliance_details.overall_compliant == false with input as {}
+	data.iso27001.cryptography.compliance_report.compliant == false with input as {}
+	data.iso27001.cryptography.compliant == false with input as {}
+}
+
+test_cryptography_violations_on_empty_input if {
+	count(data.iso27001.cryptography.violations) > 0 with input as {}
+}

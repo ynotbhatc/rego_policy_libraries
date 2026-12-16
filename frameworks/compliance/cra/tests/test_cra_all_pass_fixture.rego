@@ -3,7 +3,7 @@ package cra_all_pass_fixture_test
 import rego.v1
 
 # An all-pass input for cra.main: every control the module evaluates is met. It carries the facts of every
-# sub-module, the supply_chain.slsa input the CRA bridge re-frames, and the ISO 27001 cryptography facts the
+# sub-module, the supply_chain.slsa_governance input the CRA bridge re-frames, and the ISO 27001 cryptography facts the
 # crypto bridge reads. The bad-input harness and `make check-boolean-rule` find it by evaluation and mutate it
 # (a boolean as "true", "false", "no", null or removed). Facts that count against the manufacturer (delegation, a pending takedown order) are false here; the authorised-representative, open-source-exclusion and steward
 # modules are declared not applicable; counts and clocks are numbers.

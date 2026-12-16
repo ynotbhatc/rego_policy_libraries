@@ -41,6 +41,10 @@ default history_requirements_met := false
 
 default age_requirements_met := false
 
+# Not compliant until every part below holds: without the default the verdict was undefined on empty input, and
+# an undefined verdict is not a failed one to a consumer that reads it (audit 2026-12-14 carry-over, smoke tests).
+default password_compliant := false
+
 # Main password policy evaluation
 password_compliant if {
 	length_requirements_met

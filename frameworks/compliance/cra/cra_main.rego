@@ -59,7 +59,7 @@ import rego.v1
 #   Article 22       — Substantial modification (def. Art.3(30))    (data.cra.substantial_modification)
 #   (non-CRA)        — Marketplace due diligence, good practice only (data.cra.online_marketplace)
 #   Art.3(22)/rec.15,18 — FOSS exclusion boundary check             (data.cra.foss_exclusion)
-#   evidence-bridge  — Supply-chain via data.supply_chain.slsa       (data.cra.supply_chain_evidence)
+#   evidence-bridge  — Supply-chain via data.supply_chain.slsa_governance       (data.cra.supply_chain_evidence)
 #   evidence-bridge  — Crypto via data.iso27001.cryptography         (data.cra.crypto_evidence)
 
 import data.cra.authorised_representative as ar
@@ -151,7 +151,7 @@ violations := all_violations
 #   Article 22        substantial_modification       9          4
 #   (non-CRA adjunct) online_marketplace             0         13
 #   Art.3(22)/recitals foss_exclusion                5          2
-#   evidence bridge   supply_chain_evidence         10          4  (re-frames data.supply_chain.slsa findings)
+#   evidence bridge   supply_chain_evidence         10          4  (re-frames data.supply_chain.slsa_governance findings)
 #   evidence bridge   crypto_evidence                2         11  (re-frames data.iso27001.cryptography findings)
 # Total: 196 checks of the regulation and 49 good-practice checks across 17 modules.
 #
