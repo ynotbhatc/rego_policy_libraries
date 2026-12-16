@@ -10,8 +10,17 @@ test_access_control_loads_on_empty_input if {
 	is_object(m)
 }
 
-# NOTE (gen_tests.py --strengthen): declared without a `default` and undefined on empty input, so not asserted: pci_dss_access_control_compliant, sox_access_control_compliant
-
 test_access_control_fail_closed_on_empty_input if {
 	data.corporate.access.control.access_control_compliant == false with input as {}
+	data.corporate.access.control.pci_dss_access_control_compliant == false with input as {}
+	data.corporate.access.control.sox_access_control_compliant == false with input as {}
+}
+
+test_access_control_violations_on_empty_input if {
+	count(data.corporate.access.control.access_control_violations) > 0 with input as {}
+	count(data.corporate.access.control.lifecycle_violations) > 0 with input as {}
+	count(data.corporate.access.control.monitoring_violations) > 0 with input as {}
+	count(data.corporate.access.control.privileged_access_violations) > 0 with input as {}
+	count(data.corporate.access.control.rbac_violations) > 0 with input as {}
+	count(data.corporate.access.control.sod_violations) > 0 with input as {}
 }

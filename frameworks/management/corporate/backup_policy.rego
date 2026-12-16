@@ -61,6 +61,44 @@ days_since(v) := d if {
 # an undefined verdict is not a failed one to a consumer that reads it (audit 2026-12-14 carry-over, smoke tests).
 default backup_compliant := false
 
+# False, not undefined, until it holds: an undefined verdict is not a failed one to a consumer that reads it, and it
+# left a score or report that embeds it undefined (audit 2026-12-14 follow-up).
+default backup_schedule_compliant := false
+
+default retention_policy_compliant := false
+
+default backup_testing_compliant := false
+
+default recovery_procedures_compliant := false
+
+default backup_security_compliant := false
+
+default offsite_backup_compliant := false
+
+default offsite_vendor_compliant := false
+
+default pci_dss_backup_compliant := false
+
+default sox_backup_compliant := false
+
+default iso27001_backup_compliant := false
+
+# A per-item check over a list that is absent, not a list or empty judges nothing: it used to read as met and to
+# leave every violation list empty (audit 2026-12-14 follow-up). The list is evidence, and its absence is a finding.
+# The rows may be a list or an object keyed by id (both are iterated with [_]); a string, number, boolean or null is
+# neither.
+_rows(v) if is_array(v)
+
+_rows(v) if is_object(v)
+
+_systems_collected if {
+	_rows(input.systems)
+	count(input.systems) > 0
+}
+
+# The offsite vendors: a list. An empty list is a readable "no offsite vendor"; absent or not a list is not collected.
+_backup_vendors_collected if _rows(input.backup_vendors)
+
 # Main backup policy compliance evaluation
 backup_compliant if {
 	backup_schedule_compliant
@@ -136,6 +174,7 @@ maximum_backup_window(system) := 12 if {
 # Retention Policy Compliance
 # Corporate Policy: "Financial data 7 years, operational data 3 years, personal data per privacy law"
 retention_policy_compliant if {
+	_systems_collected
 	all_systems_have_retention_policy
 	retention_periods_meet_requirements
 	automated_deletion_configured
@@ -198,6 +237,7 @@ automated_deletion_configured if {
 # Backup Testing Compliance
 # Corporate Policy: "Monthly restore tests for critical systems, quarterly for others"
 backup_testing_compliant if {
+	_systems_collected
 	all_systems_tested_regularly
 	restore_test_success_rates_adequate
 	restore_test_documentation_complete
@@ -266,6 +306,7 @@ restore_test_documentation_complete if {
 # Recovery Procedures Compliance
 # Corporate Policy: "Documented RTO/RPO objectives, tested recovery procedures"
 recovery_procedures_compliant if {
+	_systems_collected
 	rto_objectives_defined
 	rpo_objectives_defined
 	recovery_procedures_documented
@@ -320,6 +361,7 @@ dr_test_frequency_days(system) := 365 if { # 1 year
 # Backup Security Compliance
 # Corporate Policy: "Encrypted backups, access controls, immutable storage"
 backup_security_compliant if {
+	_systems_collected
 	backup_encryption_enabled
 	backup_access_controls_implemented
 	immutable_storage_configured
@@ -380,6 +422,7 @@ backup_integrity_verified if {
 # Offsite Backup Compliance
 # Corporate Policy: "Geographic separation, secure transmission, vendor management"
 offsite_backup_compliant if {
+	_systems_collected
 	geographic_separation_adequate
 	secure_transmission_configured
 	offsite_vendor_compliant
@@ -419,6 +462,7 @@ secure_transmission_configured if {
 }
 
 offsite_vendor_compliant if {
+	_backup_vendors_collected
 	violations := [vendor |
 		vendor := input.backup_vendors[_]
 		not vendor_compliance_adequate(vendor)
@@ -475,12 +519,33 @@ backup_violations := violations if {
 				testing_violations,
 				array.concat(
 					recovery_violations,
-					array.concat(security_violations, offsite_violations),
+					array.concat(security_violations, array.concat(offsite_violations, evidence_violations)),
 				),
 			),
 		),
 	)
 }
+
+evidence_violations := array.concat(
+	[violation |
+		not _systems_collected
+		violation := {
+			"type": "evidence_missing",
+			"severity": "high",
+			"description": "evidence missing: input.systems not collected, not a list (or an object keyed by id) or empty; no system's backup schedule, retention, testing, recovery, security or offsite copy could be judged",
+			"remediation": "Collect input.systems as a non-empty list of systems with their backup configuration",
+		}
+	],
+	[violation |
+		not _backup_vendors_collected
+		violation := {
+			"type": "evidence_missing",
+			"severity": "high",
+			"description": "evidence missing: input.backup_vendors not collected or not a list or object of vendors; no offsite backup vendor could be judged (send an empty list when there is none)",
+			"remediation": "Collect input.backup_vendors as a list",
+		}
+	],
+)
 
 schedule_violations := [violation |
 	system := input.systems[_]

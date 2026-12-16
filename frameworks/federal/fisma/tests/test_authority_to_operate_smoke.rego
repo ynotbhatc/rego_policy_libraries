@@ -10,11 +10,10 @@ test_authority_to_operate_loads_on_empty_input if {
 	is_object(m)
 }
 
-# NOTE (gen_tests.py --strengthen): declared without a `default` and undefined on empty input, so not asserted: continuous_monitoring_ready
-
 test_authority_to_operate_fail_closed_on_empty_input if {
 	data.fisma.ato.ato_assessment.ato_ready == false with input as {}
 	data.fisma.ato.ato_ready == false with input as {}
+	data.fisma.ato.continuous_monitoring_ready == false with input as {}
 }
 
 test_authority_to_operate_violations_on_empty_input if {

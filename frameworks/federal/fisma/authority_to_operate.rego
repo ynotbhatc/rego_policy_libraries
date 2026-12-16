@@ -365,6 +365,9 @@ ongoing_authorization_considerations if {
 	incident_response_coordination
 }
 
+# False, not undefined, until it holds (audit 2026-12-14 follow-up).
+default continuous_monitoring_ready := false
+
 continuous_monitoring_ready if {
 	input.ato.ongoing.continuous_monitoring.strategy_approved == true
 	input.ato.ongoing.continuous_monitoring.tools_configured == true

@@ -10,10 +10,12 @@ test_password_policy_loads_on_empty_input if {
 	is_object(m)
 }
 
-# NOTE (gen_tests.py --strengthen): declared without a `default` and undefined on empty input, so not asserted: pci_dss_password_compliant, service_account_compliant, sox_password_compliant, temporary_password_compliant
-
 test_password_policy_fail_closed_on_empty_input if {
 	data.corporate.password.password_compliant == false with input as {}
+	data.corporate.password.pci_dss_password_compliant == false with input as {}
+	data.corporate.password.service_account_compliant == false with input as {}
+	data.corporate.password.sox_password_compliant == false with input as {}
+	data.corporate.password.temporary_password_compliant == false with input as {}
 }
 
 test_password_policy_violations_on_empty_input if {

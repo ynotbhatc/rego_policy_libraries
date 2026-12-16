@@ -259,6 +259,9 @@ management_reporting_current if {
 	input.continuous_monitoring.reporting.management.risk_posture_reported == true
 }
 
+# False, not undefined, until it holds (audit 2026-12-14 follow-up).
+default regulatory_reporting_compliant := false
+
 regulatory_reporting_compliant if {
 	input.continuous_monitoring.reporting.regulatory.fisma_reporting_current == true
 	input.continuous_monitoring.reporting.regulatory.omb_reporting_compliant == true

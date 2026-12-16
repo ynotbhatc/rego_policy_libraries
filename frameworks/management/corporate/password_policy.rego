@@ -45,6 +45,16 @@ default age_requirements_met := false
 # an undefined verdict is not a failed one to a consumer that reads it (audit 2026-12-14 carry-over, smoke tests).
 default password_compliant := false
 
+# False, not undefined, until it holds: an undefined verdict is not a failed one to a consumer that reads it, and it
+# left a score or report that embeds it undefined (audit 2026-12-14 follow-up).
+default service_account_compliant := false
+
+default temporary_password_compliant := false
+
+default sox_password_compliant := false
+
+default pci_dss_password_compliant := false
+
 # Main password policy evaluation
 password_compliant if {
 	length_requirements_met

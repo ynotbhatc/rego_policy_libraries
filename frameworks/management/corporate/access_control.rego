@@ -45,13 +45,48 @@ default access_monitoring_enabled := false
 
 default mfa_requirements_met := false
 
+# A per-item check over a list that is absent, not a list or empty judges nothing: it used to read as met and to
+# leave every violation list empty (audit 2026-12-14 follow-up). The list is evidence, and its absence is a finding.
+# The rows may be a list or an object keyed by id (both are iterated with [_]); a string, number, boolean or null is
+# neither.
+_rows(v) if is_array(v)
+
+_rows(v) if is_object(v)
+
 users_present if {
+	_rows(input.users)
 	count(input.users) > 0
 }
+
+_systems_collected if {
+	_rows(input.systems)
+	count(input.systems) > 0
+}
+
+_evidence_violation(path, what) := {
+	"type": "evidence_missing",
+	"severity": "high",
+	"description": sprintf("evidence missing: input.%s not collected, not a list (or an object keyed by id) or empty; %s", [path, what]),
+	"remediation": sprintf("Collect input.%s as a non-empty list", [path]),
+}
+
+_users_evidence(what) := [_evidence_violation("users", what)] if {
+	not users_present
+} else := []
+
+_systems_evidence(what) := [_evidence_violation("systems", what)] if {
+	not _systems_collected
+} else := []
 
 # Not compliant until every part below holds: without the default the verdict was undefined on empty input, and
 # an undefined verdict is not a failed one to a consumer that reads it (audit 2026-12-14 carry-over, smoke tests).
 default access_control_compliant := false
+
+# False, not undefined, until it holds: an undefined verdict is not a failed one to a consumer that reads it, and it
+# left a score or report that embeds it undefined (audit 2026-12-14 follow-up).
+default sox_access_control_compliant := false
+
+default pci_dss_access_control_compliant := false
 
 # Main access control compliance evaluation
 access_control_compliant if {
@@ -68,6 +103,7 @@ access_control_compliant if {
 # Role-Based Access Control (RBAC) Implementation
 # Corporate Policy: "All access must be based on business need and least privilege"
 rbac_implemented if {
+	users_present
 	all_users_have_roles
 	roles_follow_least_privilege
 	role_definitions_documented
@@ -293,6 +329,7 @@ emergency_access_not_expired(access) if {
 # Segregation of Duties (SoD)
 # Corporate Policy: "Critical business processes must have segregation of duties"
 segregation_of_duties_enforced if {
+	users_present
 	conflicting_roles_prevented
 	financial_process_separation
 	it_process_separation
@@ -425,6 +462,7 @@ workflow_approval_count_valid(workflow) if {
 # Account Lifecycle Management
 # Corporate Policy: "User accounts must be properly provisioned, maintained, and deprovisioned"
 account_lifecycle_managed if {
+	users_present
 	account_provisioning_controlled
 	account_maintenance_performed
 	account_deprovisioning_timely
@@ -649,7 +687,9 @@ access_control_violations := violations if {
 	)
 }
 
-rbac_violations := [violation |
+rbac_violations := array.concat(_users_evidence("no user's role assignments could be judged"), _rbac_violations_per_item)
+
+_rbac_violations_per_item := [violation |
 	user = input.users[_]
 	excessive_permissions(user)
 	violation = {
@@ -661,7 +701,9 @@ rbac_violations := [violation |
 	}
 ]
 
-privileged_access_violations := [violation |
+privileged_access_violations := array.concat(_users_evidence("no privileged user could be judged"), _privileged_access_violations_per_item)
+
+_privileged_access_violations_per_item := [violation |
 	user = input.users[_]
 	user_has_privileged_access(user)
 	not privileged_controls_adequate(user)
@@ -674,7 +716,9 @@ privileged_access_violations := [violation |
 	}
 ]
 
-sod_violations := [violation |
+sod_violations := array.concat(_users_evidence("no user's roles could be checked for conflicts"), _sod_violations_per_item)
+
+_sod_violations_per_item := [violation |
 	user = input.users[_]
 	has_conflicting_roles(user)
 	violation = {
@@ -686,7 +730,9 @@ sod_violations := [violation |
 	}
 ]
 
-lifecycle_violations := [violation |
+lifecycle_violations := array.concat(_users_evidence("no account could be checked against employment status"), _lifecycle_violations_per_item)
+
+_lifecycle_violations_per_item := [violation |
 	user = input.users[_]
 	user.employment_status == "terminated"
 	user.status == "active"
@@ -699,7 +745,9 @@ lifecycle_violations := [violation |
 	}
 ]
 
-monitoring_violations := [violation |
+monitoring_violations := array.concat(_systems_evidence("no system's access monitoring could be judged"), _monitoring_violations_per_item)
+
+_monitoring_violations_per_item := [violation |
 	system = input.systems[_]
 	not system.login_monitoring.enabled
 	violation = {

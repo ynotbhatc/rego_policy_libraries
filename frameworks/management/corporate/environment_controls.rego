@@ -25,6 +25,35 @@ import rego.v1
 # an undefined verdict is not a failed one to a consumer that reads it (audit 2026-12-14 carry-over, smoke tests).
 default environment_controls_compliant := false
 
+# False, not undefined, until it holds: an undefined verdict is not a failed one to a consumer that reads it, and it
+# left a score or report that embeds it undefined (audit 2026-12-14 follow-up).
+default environment_separation_enforced := false
+
+default data_flow_controls_compliant := false
+
+default access_segregation_compliant := false
+
+default deployment_controls_compliant := false
+
+default monitoring_controls_compliant := false
+
+default sox_environment_controls_compliant := false
+
+default pci_dss_environment_controls_compliant := false
+
+# A per-item check over a list that is absent, not a list or empty judges nothing: it used to read as met and to
+# leave every violation list empty (audit 2026-12-14 follow-up). The list is evidence, and its absence is a finding.
+# The rows may be a list or an object keyed by id (both are iterated with [_]); a string, number, boolean or null is
+# neither.
+_rows(v) if is_array(v)
+
+_rows(v) if is_object(v)
+
+_users_collected if {
+	_rows(input.users)
+	count(input.users) > 0
+}
+
 # Main environment controls compliance
 environment_controls_compliant if {
 	environment_separation_enforced
@@ -206,6 +235,7 @@ max_approval_age_days(flow) := 90 if {
 # Access Segregation
 # Corporate Policy: "Personnel access must be segregated by environment and role"
 access_segregation_compliant if {
+	_users_collected
 	role_based_access_enforced
 	segregation_of_duties_maintained
 	privileged_access_controlled
@@ -498,7 +528,19 @@ separation_violations := [violation |
 	}
 ]
 
-access_violations := [violation |
+access_violations := array.concat(_users_evidence_violations, _access_violations_per_item)
+
+_users_evidence_violations := [violation |
+	not _users_collected
+	violation := {
+		"type": "evidence_missing",
+		"severity": "high",
+		"description": "evidence missing: input.users not collected, not a list (or an object keyed by id) or empty; no user's environment access, duties or privileged access could be judged",
+		"remediation": "Collect input.users as a non-empty list of users with their environment access",
+	}
+]
+
+_access_violations_per_item := [violation |
 	user := input.users[_]
 	env := ["development", "qa", "production"][_]
 	user.environment_access[env]
