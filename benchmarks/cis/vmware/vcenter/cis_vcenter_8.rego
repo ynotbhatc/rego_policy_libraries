@@ -218,6 +218,7 @@ vcenter_password_policy_enforced if {
 	policy.min_length >= 8
 	policy.complexity_required == true
 	is_number(policy.max_age_days)
+	policy.max_age_days > 0 # 0 or less: passwords never expire
 	policy.max_age_days <= 90
 }
 
@@ -367,8 +368,10 @@ sso_password_policy_secure if {
 	policy.min_length >= 8
 	policy.complexity_required == true
 	is_number(policy.max_age_days)
+	policy.max_age_days > 0 # 0 or less: passwords never expire
 	policy.max_age_days <= 90
 	is_number(policy.lockout_threshold)
+	policy.lockout_threshold > 0 # 0 or less: accounts are never locked
 	policy.lockout_threshold <= 5
 }
 
@@ -377,6 +380,7 @@ default sso_lockout_policy_configured := false
 sso_lockout_policy_configured if {
 	lockout := input.vcenter.sso.lockout_policy
 	is_number(lockout.failed_attempts_threshold)
+	lockout.failed_attempts_threshold > 0 # 0 or less: accounts are never locked
 	lockout.failed_attempts_threshold <= 5
 	is_number(lockout.lockout_duration_minutes)
 	lockout.lockout_duration_minutes >= 15
@@ -395,6 +399,7 @@ default sso_token_policy_configured := false
 sso_token_policy_configured if {
 	token := input.vcenter.sso.token_policy
 	is_number(token.max_lifetime_hours)
+	token.max_lifetime_hours > 0 # 0 or less is not a lifetime
 	token.max_lifetime_hours <= 24
 	token.renewal_count_limited == true
 }
