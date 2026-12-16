@@ -213,7 +213,7 @@ test_totals_per_type_on_empty_evidence if {
 	every t in types {
 		r := data.swift_csp.main.compliance_report with input as {"user_type": t}
 		r.total_controls == 32
-		r.passed_controls + r.failed_controls + r.not_applicable_controls == 32
+		(r.passed_controls + r.failed_controls) + r.not_applicable_controls == 32
 		r.mandatory_controls_in_scope == count(expected[t].mandatory)
 		r.advisory_controls_in_scope == count(expected[t].advisory)
 		r.not_applicable_controls == count(expected[t].not_applicable)
@@ -257,7 +257,7 @@ test_each_type_fixture_is_compliant_with_no_mandatory_finding if {
 		r.compliant == true
 		r.mandatory_violation_count == 0
 		r.mandatory_failed_controls == 0
-		r.passed_controls + r.failed_controls + r.not_applicable_controls == 32
+		(r.passed_controls + r.failed_controls) + r.not_applicable_controls == 32
 	}
 }
 
@@ -579,7 +579,7 @@ test_flag_false_makes_the_control_not_applicable_and_drops_its_detail if {
 		r.compliant == true
 		[row.status | some row in r.control_results; row.id == id] == ["not_applicable"]
 		r.not_applicable_controls == 2
-		r.passed_controls + r.failed_controls + r.not_applicable_controls == 32
+		(r.passed_controls + r.failed_controls) + r.not_applicable_controls == 32
 	}
 }
 
@@ -633,13 +633,16 @@ test_replaced_facts_of_v2024_are_not_evidence if {
 		"authentication": {"passwords": {"change_on_compromise": true}},
 		"transmission": {"swift_messages": {"integrity_protected": true}},
 	}
-	fx := object.union(json.patch(fixture_a1, [
-		{"op": "remove", "path": ["patch_management", "security_updates"]},
-		{"op": "remove", "path": ["vulnerability_scanning", "swift_zone"]},
-		{"op": "remove", "path": ["logging", "retention"]},
-		{"op": "remove", "path": ["credential_storage"]},
-		{"op": "remove", "path": ["authentication", "passwords", "lockout_on_failed_attempts"]},
-	]), old)
+	fx := object.union(
+		json.patch(fixture_a1, [
+			{"op": "remove", "path": ["patch_management", "security_updates"]},
+			{"op": "remove", "path": ["vulnerability_scanning", "swift_zone"]},
+			{"op": "remove", "path": ["logging", "retention"]},
+			{"op": "remove", "path": ["credential_storage"]},
+			{"op": "remove", "path": ["authentication", "passwords", "lockout_on_failed_attempts"]},
+		]),
+		old,
+	)
 	r := data.swift_csp.main.compliance_report with input as fx
 	r.compliant == false
 	every id in ["2.2", "2.7", "6.4", "5.4", "4.1"] {
@@ -701,7 +704,7 @@ test_objective_summary_groups_controls_by_principle if {
 	count([m | some m in r.objective_summary.secure_environment; startswith(m, "SWIFT CSP 3.1(M)")]) > 0
 	count([m | some m in r.objective_summary.know_limit_access; startswith(m, "SWIFT CSP 4.2(M)")]) > 0
 	count([m | some m in r.objective_summary.detect_respond; startswith(m, "SWIFT CSP 6.4(M)")]) > 0
-	count(r.objective_summary.secure_environment) + count(r.objective_summary.know_limit_access) + count(r.objective_summary.detect_respond) == r.mandatory_violation_count
+	(count(r.objective_summary.secure_environment) + count(r.objective_summary.know_limit_access)) + count(r.objective_summary.detect_respond) == r.mandatory_violation_count
 }
 
 test_report_identifies_the_version_and_document if {

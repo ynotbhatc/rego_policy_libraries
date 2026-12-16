@@ -21,6 +21,7 @@ test_vhosts_must_be_a_collected_list if {
 	"5.9: evidence missing — apache.vhosts not collected" in gone
 	"5.9: Old HTTP Protocol Versions must be Disallowed" in gone
 	"5.9: evidence invalid — apache.vhosts is not a list (got string)" in b.violations with input as set("/apache/vhosts", "true")
+
 	# a server without virtual hosts sends an empty list
 	b.compliant with input as set("/apache/vhosts", [])
 }
@@ -32,6 +33,7 @@ test_directory_and_vhost_flags_must_be_booleans if {
 	}
 	inp := json.patch(green, [{"op": "add", "path": "/apache/directories/0/is_docroot", "value": "false"}])
 	"5.2: evidence invalid — apache.directories[0].is_docroot is not a boolean (got string)" in b.violations with input as inp
+
 	# the root block is also known by its path
 	b.compliant with input as json.patch(green, [{"op": "remove", "path": "/apache/directories/0/is_root"}])
 }

@@ -337,6 +337,7 @@ test_us_only_selector_false_leaves_it_off_below_high_and_null_or_absent_does_not
 	inp := object.union(good, {"impact_level": "low", "data_residency": object.union(eu, {"us_only_required": false})})
 	not "SA-9(5)" in _ids(inp)
 	not "SA-9(5)" in fedramp.applicable_checks with input as inp
+
 	# "does not apply" must be stated: null or an absent selector is missing evidence and the check is applied
 	base := object.union(good, {"impact_level": "low", "data_residency": eu})
 	every i in [object.union(base, {"data_residency": {"us_only_required": null}}), json.remove(base, ["data_residency/us_only_required"])] {
@@ -362,6 +363,7 @@ test_selector_section_that_is_not_an_object_applies_the_check if {
 	"SA-9(5)" in _ids(inp)
 	inp2 := object.union(_at("moderate"), {"personnel_requirements": "true"})
 	"PS-3(3)" in _ids(inp2)
+
 	# at Low PS-3(3) is not in the evaluated set, so the selector is not read and nothing is reported for it
 	not "PS-3(3)" in _ids(object.union(_at("low"), {"personnel_requirements": "true"}))
 }

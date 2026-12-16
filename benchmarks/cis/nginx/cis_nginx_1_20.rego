@@ -531,7 +531,7 @@ _v_configuration contains "2.3.3: the NGINX process ID (PID) file must be secure
 default r_2_4_1 := false
 
 r_2_4_1 if {
-	every p in input.nginx.listen_ports { is_number(p); p in _authorized_ports }
+	every p in input.nginx.listen_ports { is_number(p); p in _authorized_ports}
 }
 
 default e_2_4_1 := false

@@ -49,6 +49,7 @@ test_server_flags_must_be_booleans if {
 	"4.1.1: evidence invalid — nginx.servers[1].redirects_to_https is not a boolean (got string)" in b.violations with input as set("/nginx/servers/1/redirects_to_https", "true")
 	"4.1.1: evidence invalid — nginx.servers[0].ssl is not a boolean (got string)" in b.violations with input as set("/nginx/servers/0/ssl", "true")
 	"4.1.1: evidence invalid — nginx.servers[0] is not an object (got string)" in b.violations with input as set("/nginx/servers/0", "x")
+
 	# either flag as the boolean true still passes, with the other absent
 	b.compliant with input as json.patch(green, [{"op": "remove", "path": "/nginx/servers/1/ssl"}])
 }
