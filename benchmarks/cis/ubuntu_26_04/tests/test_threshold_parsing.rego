@@ -87,3 +87,20 @@ test_accounts_umask_bad_input_fails if {
 	not data.cis_ubuntu_26_04.accounts.umask_ok(null)
 	not data.cis_ubuntu_26_04.accounts.umask_ok("022")
 }
+
+faillock_conf(s) := {"pam": {"faillock_conf_raw": s}}
+
+# a root_unlock_time that is not a whole number passed "not under 60" before the fix
+test_pam_root_unlock_time_unreadable_is_not_60_or_more if {
+	data.cis_ubuntu_26_04.pam.root_unlock_short with input as faillock_conf("even_deny_root\nroot_unlock_time = abc")
+	data.cis_ubuntu_26_04.pam.root_unlock_short with input as faillock_conf("root_unlock_time = 1m")
+	data.cis_ubuntu_26_04.pam.root_unlock_short with input as faillock_conf("root_unlock_time = 60.5")
+	data.cis_ubuntu_26_04.pam.root_unlock_short with input as faillock_conf("root_unlock_time = 59")
+}
+
+test_pam_root_unlock_time_60_or_more_or_unset_is_not_short if {
+	not data.cis_ubuntu_26_04.pam.root_unlock_short with input as faillock_conf("root_unlock_time = 60")
+	not data.cis_ubuntu_26_04.pam.root_unlock_short with input as faillock_conf("root_unlock_time = 900")
+	not data.cis_ubuntu_26_04.pam.root_unlock_short with input as faillock_conf("even_deny_root")
+	not data.cis_ubuntu_26_04.pam.root_unlock_short with input as {}
+}

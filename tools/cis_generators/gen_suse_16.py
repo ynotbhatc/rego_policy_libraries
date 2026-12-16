@@ -1581,6 +1581,12 @@ unlock_ok(v) if num(v) == 0
 unlock_ok(v) if num(v) >= 900
 
 root_unlock_short if num(conf_last(input.pam.faillock_conf_raw, "root_unlock_time")) < 60
+
+# a root_unlock_time that is set to something other than a whole number is not shown to be 60 or more
+root_unlock_short if {
+	v := conf_last(input.pam.faillock_conf_raw, "root_unlock_time")
+	not regex.match(`^\s*[0-9]+\s*$`, sprintf("%v", [v]))
+}
 ''',
     "accounts": r'''
 today_days := time.now_ns() / 86400000000000

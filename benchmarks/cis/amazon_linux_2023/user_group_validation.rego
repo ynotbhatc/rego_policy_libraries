@@ -240,6 +240,12 @@ root_lockout_on if conf_last(input.pam.faillock_conf_raw, "root_unlock_time")
 
 root_unlock_short if num(conf_last(input.pam.faillock_conf_raw, "root_unlock_time")) < 60
 
+# a root_unlock_time that is set to something other than a whole number is not shown to be 60 or more
+root_unlock_short if {
+	v := conf_last(input.pam.faillock_conf_raw, "root_unlock_time")
+	not regex.match(`^\s*[0-9]+\s*$`, sprintf("%v", [v]))
+}
+
 # rpm version-release at least min ("1.5.1-14.el9" >= "1.5.1-14"): numeric fields compared in order
 rpm_version_ge(v, min) if {
 	a := [to_number(m[0]) | some m in regex.find_all_string_submatch_n(`[0-9]+`, v, -1)]
