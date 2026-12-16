@@ -517,7 +517,7 @@ fx := {
 		"present": true,
 		"run_details": {
 			"builder": {
-				"id": "https://github.com/actions/runner",
+				"id": "https://github.com/org/repo/.github/workflows/release.yml@refs/tags/v1.0.0",
 			},
 		},
 		"signed": true,

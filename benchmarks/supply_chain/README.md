@@ -101,6 +101,15 @@ Requirement names: <https://slsa.dev/spec/v1.2/build-requirements>. `source_uri`
 names; no provider emits them. The collector derives them. How to fill every fact above from a GitHub, Google
 Cloud Build or GitLab attestation: [PROVENANCE_MAPPING.md](PROVENANCE_MAPPING.md).
 
+Trusted builders. `provenance.run_details.builder.id` must be a builder the organization trusts. The organization
+sends its own lists in `policy.trusted_builder_ids` (whole ids) and `policy.trusted_builder_prefixes` (`https://`
+URLs ending in `/`); when it sends either, only its lists count. With neither, the default set is: Google Cloud
+Build's `https://cloudbuild.googleapis.com/GoogleHostedWorker`; a GitHub workflow ref
+(`https://github.com/<owner>/<repo>/.github/workflows/<file>@<ref>`) or a GitLab runner URL
+(`https://gitlab.com/<group>/<project>/-/runners/<id>`) inside `policy.expected_source_uri_prefix`. A builder id
+that matches nothing is a finding. Provenance with `predicate_type` `https://slsa.dev/provenance/v0.2`
+(slsa-github-generator) is reported as not supported.
+
 Retired names (2026-12-16). There is no period in which both names count. The gate reports an input that still
 carries one as `SLSA: evidence invalid - input.<old> was renamed input.<new>`, and the old value never satisfies a
 check.

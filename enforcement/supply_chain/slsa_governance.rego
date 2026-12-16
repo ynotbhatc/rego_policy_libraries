@@ -434,9 +434,113 @@ violations contains "Provenance: Build triggered from unprotected ref (branch bu
 	input.provenance.build_definition.external_parameters.ref_type == "branch"
 }
 
+# The gate reads SLSA provenance v1 (predicateType https://slsa.dev/provenance/v1) only.
 violations contains "Provenance: Provenance predicate type not SLSA v1.0" if {
 	_slsa_true(["provenance", "present"])
-	object.get(_input, ["provenance", "predicate_type"], "") != "https://slsa.dev/provenance/v1"
+	not object.get(_input, ["provenance", "predicate_type"], "") in {_slsa_predicate_v1, _slsa_predicate_v02}
+}
+
+_slsa_predicate_v1 := "https://slsa.dev/provenance/v1"
+
+_slsa_predicate_v02 := "https://slsa.dev/provenance/v0.2"
+
+# slsa-github-generator's generic and container generators emit predicateType https://slsa.dev/provenance/v0.2
+# inside an in-toto v0.1 statement, with other field names (predicate.builder.id,
+# predicate.invocation.configSource): https://github.com/slsa-framework/slsa-github-generator/blob/main/internal/builders/generic/README.md
+# The project is archived and recommends GitHub artifact attestations. Such a statement is named for what it is
+# instead of being left to fail the builder check with no reason given.
+violations contains "Provenance: predicate v0.2 is not supported (https://slsa.dev/provenance/v0.2, as slsa-github-generator emits it); send SLSA provenance v1 (https://slsa.dev/provenance/v1)" if {
+	_slsa_true(["provenance", "present"])
+	object.get(_input, ["provenance", "predicate_type"], "") == _slsa_predicate_v02
+}
+
+# -----------------------------------------------------------------------------
+# Trusted builders
+#
+# SLSA: builder.id is the "URI indicating the transitive closure of the trusted build platform. This is intended
+# to be the sole determiner of the SLSA Build level." (https://slsa.dev/spec/v1.2/build-provenance). Which builder
+# ids to trust is the organization's decision, so it is a policy parameter:
+#
+#   input.policy.trusted_builder_ids       array of strings, each one whole builder id
+#   input.policy.trusted_builder_prefixes  array of strings, each an https:// URL ending in "/"; a builder id
+#                                          that starts with one is trusted
+#
+# When the organization sends either list, only its lists count. When it sends neither, the default set below
+# applies. It follows what each provider documents as its builder.id (read 2026-12-16):
+#
+#   Google Cloud Build   exactly https://cloudbuild.googleapis.com/GoogleHostedWorker
+#                        https://cloud.google.com/build/gcb-buildtypes/google-worker/v1
+#   GitHub               the workflow that generated the provenance, github.server_url + "/" +
+#                        github.job_workflow_ref: https://github.com/<owner>/<repo>/.github/workflows/<file>@<ref>
+#                        https://github.com/actions/buildtypes/tree/main/workflow/v1
+#   GitLab               the runner's page, https://gitlab.com/<group>/<project>/-/runners/<id>
+#                        https://docs.gitlab.com/ci/runners/configure_runners/#artifact-provenance-metadata
+#
+# A GitHub or GitLab id names a workflow or runner anyone can create, so by default one is trusted only inside
+# the organization's own namespace, input.policy.expected_source_uri_prefix (the same value the source check
+# uses). A reusable workflow in another owner's repository, a group or instance runner, GitHub Enterprise Server
+# and self-managed GitLab hosts are trusted by listing them. A builder id that matches nothing is a finding.
+#
+# Until 2026-12-16 the registry held https://github.com/actions/runner, https://gitlab.com/gitlab-org/gitlab-runner
+# and https://github.com/slsa-framework/slsa-github-generator. No GitHub artifact attestation or GitLab runner
+# statement carries the first two as builder.id, and the third signs v0.2 provenance (above).
+# -----------------------------------------------------------------------------
+
+default_trusted_builder_ids := {"https://cloudbuild.googleapis.com/GoogleHostedWorker"}
+
+_github_workflow_ref := `^https://github\.com/[^/@]+/[^/@]+/\.github/workflows/[^/@]+\.ya?ml@[^@]+$`
+
+_gitlab_runner_url := `^https://gitlab\.com/[^@]+/-/runners/[0-9]+$`
+
+_slsa_org_builders_supplied if _slsa_has(["policy", "trusted_builder_ids"])
+
+_slsa_org_builders_supplied if _slsa_has(["policy", "trusted_builder_prefixes"])
+
+# the organization's own namespace, always with one trailing slash so that https://github.com/org does not
+# also cover https://github.com/org-lookalike
+_slsa_own_namespace := concat("", [trim_suffix(input.policy.expected_source_uri_prefix, "/"), "/"]) if {
+	is_string(input.policy.expected_source_uri_prefix)
+	startswith(input.policy.expected_source_uri_prefix, "https://")
+}
+
+_slsa_valid_builder_prefix(prefix) if {
+	is_string(prefix)
+	startswith(prefix, "https://")
+	endswith(prefix, "/")
+	count(prefix) > count("https://") + 1
+}
+
+approved_builder(builder_id) if {
+	not _slsa_org_builders_supplied
+	builder_id in default_trusted_builder_ids
+}
+
+approved_builder(builder_id) if {
+	not _slsa_org_builders_supplied
+	is_string(builder_id)
+	regex.match(_github_workflow_ref, builder_id)
+	startswith(builder_id, _slsa_own_namespace)
+}
+
+approved_builder(builder_id) if {
+	not _slsa_org_builders_supplied
+	is_string(builder_id)
+	regex.match(_gitlab_runner_url, builder_id)
+	startswith(builder_id, _slsa_own_namespace)
+}
+
+approved_builder(builder_id) if {
+	is_string(builder_id)
+	builder_id != ""
+	some trusted in input.policy.trusted_builder_ids
+	builder_id == trusted
+}
+
+approved_builder(builder_id) if {
+	is_string(builder_id)
+	some prefix in input.policy.trusted_builder_prefixes
+	_slsa_valid_builder_prefix(prefix)
+	startswith(builder_id, prefix)
 }
 
 violations contains "Provenance: Builder identity not in approved builder registry" if {
@@ -444,28 +548,22 @@ violations contains "Provenance: Builder identity not in approved builder regist
 	not approved_builder(object.get(_input, ["provenance", "run_details", "builder", "id"], ""))
 }
 
-approved_builders := {
-	"https://github.com/actions/runner",
-	"https://github.com/slsa-framework/slsa-github-generator",
-	"https://cloudbuild.googleapis.com/GoogleHostedWorker",
-	"https://gitlab.com/gitlab-org/gitlab-runner",
+violations contains sprintf("Provenance: evidence invalid - input.policy.%s is not an array of strings; no builder is trusted through it", [key]) if {
+	some key in ["trusted_builder_ids", "trusted_builder_prefixes"]
+	_slsa_has(["policy", key])
+	not _slsa_string_array(object.get(_input, ["policy", key], null))
 }
 
-# The builder id is the approved id itself, or the approved id followed by a path or @ref
-# (reusable-workflow ids look like <repo>/.github/workflows/x.yml@refs/tags/v1)
-approved_builder(builder_id) if {
-	some approved in approved_builders
-	builder_id == approved
+_slsa_string_array(v) if {
+	is_array(v)
+	every x in v {
+		is_string(x)
+	}
 }
 
-approved_builder(builder_id) if {
-	some approved in approved_builders
-	startswith(builder_id, concat("", [approved, "/"]))
-}
-
-approved_builder(builder_id) if {
-	some approved in approved_builders
-	startswith(builder_id, concat("", [approved, "@"]))
+violations contains sprintf("Provenance: evidence invalid - input.policy.trusted_builder_prefixes entry %v is not an https:// URL ending in '/'; it is ignored", [prefix]) if {
+	some prefix in input.policy.trusted_builder_prefixes
+	not _slsa_valid_builder_prefix(prefix)
 }
 
 # =============================================================================

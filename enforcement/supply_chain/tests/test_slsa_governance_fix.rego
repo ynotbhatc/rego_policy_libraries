@@ -91,13 +91,6 @@ test_builder_lookalike_flagged if {
 	"Provenance: Builder identity not in approved builder registry" in v
 }
 
-test_approved_builders_accepted if {
-	every id in ["https://github.com/actions/runner", "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v1.9.0"] {
-		v := data.supply_chain.slsa_governance.violations with input as builder_input(id)
-		not "Provenance: Builder identity not in approved builder registry" in v
-	}
-}
-
 test_controls_checked_reflects_inputs if {
 	r := data.supply_chain.slsa_governance.compliance_report with input as {}
 	r.controls_checked.provenance == false

@@ -12,14 +12,14 @@ import data.supply_chain.slsa_governance as slsa
 # All-pass document. One fact-name contract since 2026-12-16: the same document feeds the governance gate
 # (enforcement/supply_chain/slsa_governance.rego) and the substrate overlay (benchmarks/supply_chain/slsa/slsa.rego).
 all_pass := {
-	"policy": {"required_slsa_level": 3, "expected_source_uri_prefix": "https://git.example.com/org/"},
+	"policy": {"required_slsa_level": 3, "expected_source_uri_prefix": "https://github.com/org/"},
 	"provenance": {
 		"present": true,
 		"signed": true,
 		"unforgeable": true,
 		"predicate_type": "https://slsa.dev/provenance/v1",
-		"build_definition": {"external_parameters": {"source_uri": "https://git.example.com/org/app", "ref_type": "tag"}},
-		"run_details": {"builder": {"id": "https://github.com/actions/runner"}},
+		"build_definition": {"external_parameters": {"source_uri": "https://github.com/org/app", "ref_type": "tag"}},
+		"run_details": {"builder": {"id": "https://github.com/org/app/.github/workflows/release.yml@refs/tags/v1.0.0"}},
 	},
 	"build": {
 		"scripted": true,
