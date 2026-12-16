@@ -44,7 +44,7 @@ import rego.v1
 
 advisories contains msg if {
 	not input.mfa.enabled_for_phi_access == true
-	msg := "Advisory (library practice, not a 45 CFR requirement): Multi-factor authentication is not enabled for ePHI access. MFA is required for all ePHI system access."
+	msg := "Advisory (library practice, not a 45 CFR requirement): Multi-factor authentication is not enabled for ePHI access. This library advises MFA for all ePHI system access; 45 CFR 164.312(d) requires person or entity authentication and names no method."
 }
 
 advisories contains msg if {
@@ -73,7 +73,7 @@ advisories contains msg if {
 	is_number(input.password_policy.minimum_length)
 	input.password_policy.minimum_length < 12
 	msg := sprintf(
-		"Advisory (library practice, not a 45 CFR requirement): Minimum password length is %v characters. HIPAA guidance recommends minimum 12 characters for ePHI systems.",
+		"Advisory (library practice, not a 45 CFR requirement): Minimum password length is %v characters. This library advises a minimum of 12 characters for ePHI systems; the Security Rule states no password length.",
 		[input.password_policy.minimum_length],
 	)
 }

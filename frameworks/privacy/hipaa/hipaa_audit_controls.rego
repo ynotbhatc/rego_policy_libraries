@@ -107,14 +107,14 @@ advisories contains msg if {
 	is_number(input.audit_logging.retention_days)
 	input.audit_logging.retention_days < 2190
 	msg := sprintf(
-		"Advisory (library practice, not a 45 CFR requirement): Audit log retention is %v days. HIPAA requires minimum 6 years (2190 days) for audit documentation.",
+		"Advisory (library practice, not a 45 CFR requirement): Audit log retention is %v days. This library advises 6 years (2190 days) for audit logs, matching the 6-year period 45 CFR 164.316(b)(2)(i) sets for required documentation; the rule sets no retention period for audit logs themselves.",
 		[input.audit_logging.retention_days],
 	)
 }
 
 advisories contains msg if {
 	not is_number(object.get(input, ["audit_logging", "retention_days"], null))
-	msg := "Advisory (library practice, not a 45 CFR requirement): evidence missing — audit_logging.retention_days not collected. HIPAA requires minimum 6 years (2190 days) for audit documentation."
+	msg := "Advisory (library practice, not a 45 CFR requirement): evidence missing — audit_logging.retention_days not collected. This library advises 6 years (2190 days) for audit logs, matching the 6-year period 45 CFR 164.316(b)(2)(i) sets for required documentation; the rule sets no retention period for audit logs themselves."
 }
 
 advisories contains msg if {

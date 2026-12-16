@@ -148,6 +148,11 @@ _ac7_lock_ok if {
 unsuccessful_logon_attempts if {
 	count(ac7_evidence_missing) == 0
 	_ac7.lockout_configured == true
+
+	# A limit of zero or less is "no limit" on most platforms and an organization-defined limit of zero or
+	# less is not a limit: neither passes (threshold review 2026-12-04).
+	_ac7.maximum_attempts > 0
+	_ac7_odp_max > 0
 	_ac7.maximum_attempts <= _ac7_odp_max
 	_ac7_lock_ok
 }
@@ -195,6 +200,11 @@ ac11_evidence_missing contains "input.ac_controls.session_lock.authentication_re
 
 session_lock if {
 	count(ac11_evidence_missing) == 0
+
+	# A timeout of zero or less is "never lock" on most platforms and an organization-defined period of zero
+	# or less is not a period: neither passes (threshold review 2026-12-04).
+	_ac11.inactivity_timeout > 0
+	_ac11_odp > 0
 	_ac11.inactivity_timeout <= _ac11_odp
 	_ac11.authentication_required == true
 }

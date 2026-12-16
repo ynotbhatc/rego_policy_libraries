@@ -173,7 +173,7 @@ test_one_finding_per_paragraph_group_on_empty_input if {
 		"16 CFR 314.4(c)(3)": 2, "16 CFR 314.4(c)(4)": 2, "16 CFR 314.4(c)(5)": 1, "16 CFR 314.4(c)(6)": 2,
 		"16 CFR 314.4(c)(7)": 1, "16 CFR 314.4(c)(8)": 2, "16 CFR 314.4(d)": 2, "16 CFR 314.4(e)": 3,
 		"16 CFR 314.4(f)": 3, "16 CFR 314.4(g)": 1, "16 CFR 314.4(h)": 3, "16 CFR 314.4(i)": 2,
-		"16 CFR 314.5": 1,
+		"16 CFR 314.4(j)": 1,
 	}
 	every prefix, n in expected {
 		count([v | some v in report.violations; startswith(v, prefix)]) == n
