@@ -71,8 +71,9 @@ default unused_ports_disabled := false
 
 # R1.1 - All applicable BES Cyber Systems must be within a defined ESP
 all_applicable_systems_in_esp if {
+	count(_list_at("bes_cyber_systems")) > 0
 	violations := [system |
-		system := input.bes_cyber_systems[_]
+		some system in _list_at("bes_cyber_systems")
 		system.impact_categorization in ["high", "medium"]
 		not system_in_esp(system)
 	]
@@ -123,6 +124,7 @@ eap_controls_adequate(eap) if {
 # R1.3 - ...and denies all other access by default. (Part 1.4 is Dial-up
 # Connectivity authentication, which is not implemented.)
 deny_by_default_implemented if {
+	count(_list_at("electronic_access_points")) > 0
 	every eap in input.electronic_access_points {
 		eap.access_control.default_deny == true
 	}
@@ -245,6 +247,7 @@ remote_access_managed if {
 # R1.5 - Methods for detecting known or suspected malicious communications,
 # inbound and outbound: every ESP is monitored with alerting
 esp_monitoring_enabled if {
+	count(_list_at("electronic_security_perimeter_ids")) > 0
 	every esp_id in input.electronic_security_perimeter_ids {
 		esp := input.electronic_security_perimeters[esp_id]
 		esp.monitoring.enabled == true
@@ -257,6 +260,7 @@ esp_monitoring_enabled if {
 # R1 (supporting) - Access attempts (successful and failed) logged at each EAP;
 # not a numbered part of CIP-005-7
 access_attempt_logging if {
+	count(_list_at("electronic_access_points")) > 0
 	every eap in input.electronic_access_points {
 		eap.logging.successful_access_logged == true
 		eap.logging.failed_access_logged == true
@@ -423,6 +427,45 @@ _list_at(key) := v if {
 	v := object.get(input, key, [])
 	is_array(v)
 } else := []
+
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_list_at("bes_cyber_systems")) == 0
+	v := {
+		"standard": "CIP-005",
+		"requirement": "R1.1",
+		"severity": "high",
+		"description": "evidence missing — input.bes_cyber_systems not collected, not a list or empty; no BES Cyber System could be placed in an Electronic Security Perimeter",
+		"remediation": "Collect the BES Cyber System inventory with impact categorization and ESP membership",
+	}
+}
+
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_list_at("electronic_access_points")) == 0
+	v := {
+		"standard": "CIP-005",
+		"requirement": "R1.3",
+		"severity": "high",
+		"description": "evidence missing — input.electronic_access_points not collected, not a list or empty; no Electronic Access Point could be judged",
+		"remediation": "Collect every Electronic Access Point with its access control and logging configuration",
+	}
+}
+
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_list_at("electronic_security_perimeter_ids")) == 0
+	v := {
+		"standard": "CIP-005",
+		"requirement": "R1.5",
+		"severity": "high",
+		"description": "evidence missing — input.electronic_security_perimeter_ids not collected, not a list or empty; no Electronic Security Perimeter could be judged",
+		"remediation": "Collect the identifier of every Electronic Security Perimeter",
+	}
+}
 
 report := {
 	"standard": "CIP-005-7",

@@ -235,6 +235,7 @@ no_applicable_stations if {
 station_physical_security_plans if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not station_has_security_plan(station)
@@ -259,6 +260,7 @@ station_has_security_plan(station) if {
 physical_security_plans_developed if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not physical_security_plan_adequate(station)
@@ -282,6 +284,7 @@ physical_security_plan_adequate(station) if {
 physical_threat_assessments_performed if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not threat_assessment_adequate(station)
@@ -306,6 +309,7 @@ threat_assessment_adequate(station) if {
 plan_development_timely if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	late := [station |
 		some station in input.applicable_transmission_stations
 		not plan_developed_timely(station)
@@ -341,6 +345,7 @@ execution_timeline_months(plan) := default_execution_timeline_months if not "exe
 plan_implementation_timely if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not plan_implemented_timely(station)
@@ -367,6 +372,7 @@ plan_implemented_timely(station) if {
 security_plans_reviewed if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not plan_review_current(station)
@@ -398,6 +404,7 @@ plan_updated_after_topology_changes if {
 physical_security_plan_third_party_reviewed if {
 	no_applicable_stations
 } else if {
+	count(_stations) > 0
 	violations := [station |
 		station := input.applicable_transmission_stations[_]
 		not plan_third_party_reviewed(station)
@@ -649,6 +656,20 @@ compliant if {
 	security_plans_reviewed
 	plan_updated_after_topology_changes
 	physical_security_plan_third_party_reviewed
+}
+
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_stations) == 0
+	not no_applicable_stations
+	v := {
+		"standard": "CIP-014",
+		"requirement": "R1",
+		"severity": "high",
+		"description": "evidence missing — input.applicable_transmission_stations not collected, not a list or empty; no station could be judged under R4, R5 or R6 (when the risk assessment identified none, set transmission_risk_assessment.no_applicable_stations_documented to true and send an empty list)",
+		"remediation": "Collect the applicable Transmission stations the R1 risk assessment identified, or document that there are none",
+	}
 }
 
 report := {

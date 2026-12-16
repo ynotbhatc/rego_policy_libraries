@@ -332,6 +332,8 @@ shared_accounts_managed if {
 # R5.2 (not gating) - Reassignments or transfers: revoke access no longer needed
 # by the end of the next calendar day (read here as 24 hours)
 access_changed_on_role_change if {
+	# an absent or non-list fact judged nothing and read as met; an empty list is a readable "no role changes"
+	is_array(input.personnel_role_changes)
 	violations := [change |
 		change := input.personnel_role_changes[_]
 		change.access_reduction_required == true

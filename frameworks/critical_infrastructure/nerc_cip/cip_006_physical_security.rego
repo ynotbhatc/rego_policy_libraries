@@ -120,8 +120,9 @@ physical_security_plan_current if {
 # =============================================================================
 
 physical_security_perimeters_defined if {
+	count(_list_at("bes_cyber_systems")) > 0
 	violations := [system |
-		system := input.bes_cyber_systems[_]
+		some system in _list_at("bes_cyber_systems")
 		system.impact_categorization in ["high", "medium"]
 		not physical_security_perimeter_defined(system)
 	]
@@ -140,8 +141,9 @@ physical_security_perimeter_defined(system) if {
 # =============================================================================
 
 physical_access_controls_implemented if {
+	count(_list_at("physical_access_controls")) > 0
 	violations := [control |
-		control := input.physical_access_controls[_]
+		some control in _list_at("physical_access_controls")
 		not physical_access_control_adequate(control)
 	]
 	count(violations) == 0
@@ -173,6 +175,7 @@ visitor_control_program_established if {
 # =============================================================================
 
 physical_access_monitoring_enabled if {
+	count(_list_at("physical_locations")) > 0
 	every location in input.physical_locations {
 		location.monitoring.enabled == true
 		location.monitoring.recording_enabled == true
@@ -471,6 +474,51 @@ compliant if {
 	pca_physically_protected
 	standalone_assets_protected
 	physical_access_authorization_reviewed
+}
+
+# A list fact as a list, or [] when it is absent or not a list (null, a string, no input document).
+_list_at(key) := v if {
+	v := object.get(input, key, [])
+	is_array(v)
+} else := []
+
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_list_at("bes_cyber_systems")) == 0
+	v := {
+		"standard": "CIP-006",
+		"requirement": "R1",
+		"severity": "high",
+		"description": "evidence missing — input.bes_cyber_systems not collected, not a list or empty; no BES Cyber System could be matched to a Physical Security Perimeter",
+		"remediation": "Collect the BES Cyber System inventory with impact categorization",
+	}
+}
+
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_list_at("physical_access_controls")) == 0
+	v := {
+		"standard": "CIP-006",
+		"requirement": "R1.2",
+		"severity": "high",
+		"description": "evidence missing — input.physical_access_controls not collected, not a list or empty; no physical access control could be judged",
+		"remediation": "Collect the physical access control of every Physical Security Perimeter access point",
+	}
+}
+
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_list_at("physical_locations")) == 0
+	v := {
+		"standard": "CIP-006",
+		"requirement": "R1.4",
+		"severity": "high",
+		"description": "evidence missing — input.physical_locations not collected, not a list or empty; no monitored location could be judged",
+		"remediation": "Collect every monitored physical location with its monitoring and retention settings",
+	}
 }
 
 report := {

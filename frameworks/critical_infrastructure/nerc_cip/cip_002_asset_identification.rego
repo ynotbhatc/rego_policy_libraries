@@ -124,8 +124,9 @@ all_bes_cyber_systems_identified if {
 
 # R1 - Each BES Cyber System must be categorized per Attachment 1
 all_bes_cyber_systems_categorized if {
+	count(_systems) > 0
 	violations := [system |
-		system := input.bes_cyber_systems[_]
+		some system in _systems
 		not valid_impact_categorization(object.get(system, "impact_categorization", null))
 	]
 	count(violations) == 0
@@ -431,6 +432,19 @@ compliant if {
 	eacms_classified
 	pacs_classified
 	review_triggered_by_changes
+}
+
+# A per-item check over a list that is absent, not a list or empty judges nothing and used to read as met (audit
+# 2026-12-14 follow-up). The requirement rules above need the list; this names the missing evidence.
+violations contains v if {
+	count(_systems) == 0
+	v := {
+		"standard": "CIP-002",
+		"requirement": "R1",
+		"severity": "critical",
+		"description": "evidence missing — input.bes_cyber_systems not collected, not a list or empty; no BES Cyber System could be categorized",
+		"remediation": "Collect the BES Cyber System inventory with an impact categorization for every system",
+	}
 }
 
 report := {
