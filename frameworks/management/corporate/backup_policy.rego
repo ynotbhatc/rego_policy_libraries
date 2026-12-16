@@ -43,6 +43,14 @@ date_ns(v) := n if {
 
 date_ns(v) := v if is_number(v)
 
+# Whole days since a dated activity, for the recency checks. Undefined when the date is missing, unparseable or
+# later than the evaluation time: a test dated in the future has not happened, and until 2026-12-16 its negative
+# age passed every "within N days" check.
+elapsed_days(v) := d if {
+	date_ns(v) <= time.now_ns()
+	d := (time.now_ns() - date_ns(v)) / (((24 * 60) * 60) * 1000000000)
+}
+
 # Whole days since a timestamp, or "unknown" when it is missing/unparseable, so a
 # violation object is still produced instead of being silently dropped.
 days_since(v) := d if {
@@ -201,19 +209,19 @@ all_systems_tested_regularly if {
 
 restore_testing_frequent_enough(system) if {
 	system.criticality_level == "critical"
-	days_since_last_test := (time.now_ns() - date_ns(system.backup_config.last_restore_test)) / (((24 * 60) * 60) * 1000000000)
+	days_since_last_test := elapsed_days(system.backup_config.last_restore_test)
 	days_since_last_test <= 30
 }
 
 restore_testing_frequent_enough(system) if {
 	system.criticality_level == "important"
-	days_since_last_test := (time.now_ns() - date_ns(system.backup_config.last_restore_test)) / (((24 * 60) * 60) * 1000000000)
+	days_since_last_test := elapsed_days(system.backup_config.last_restore_test)
 	days_since_last_test <= 60
 }
 
 restore_testing_frequent_enough(system) if {
 	system.criticality_level in ["standard", "low"]
-	days_since_last_test := (time.now_ns() - date_ns(system.backup_config.last_restore_test)) / (((24 * 60) * 60) * 1000000000)
+	days_since_last_test := elapsed_days(system.backup_config.last_restore_test)
 	days_since_last_test <= 90
 }
 
@@ -293,7 +301,7 @@ recovery_procedures_tested if {
 }
 
 disaster_recovery_testing_current(system) if {
-	days_since_dr_test := (time.now_ns() - date_ns(system.recovery_config.last_dr_test)) / (((24 * 60) * 60) * 1000000000)
+	days_since_dr_test := elapsed_days(system.recovery_config.last_dr_test)
 	days_since_dr_test <= dr_test_frequency_days(system)
 }
 

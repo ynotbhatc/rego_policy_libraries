@@ -2,6 +2,10 @@ package digital_sovereignty.data_residency_fixes_test
 
 import rego.v1
 
+# A rotation or review dated yesterday. The fixture used a date in the year 2100 or 2200 to stay "current" for
+# ever; since 2026-12-16 a date later than the evaluation time is not evidence.
+_yesterday := time.format([time.now_ns() - 86400000000000, "UTC", "2006-01-02T15:04:05Z07:00"])
+
 dr := data.digital_sovereignty.data_residency
 
 good := {
@@ -13,7 +17,7 @@ good := {
 	"data_flows": [],
 	"metadata_storage": {"in_approved_jurisdiction": true, "location_country": "DE"},
 	"telemetry_and_logs": {"in_approved_jurisdiction": true, "location_country": "DE", "vendor_access_to_logs": false},
-	"data_flow_inventory": {"maintained": true, "last_review_date": "2100-01-01T00:00:00Z"},
+	"data_flow_inventory": {"maintained": true, "last_review_date": _yesterday},
 }
 
 with_res(r) := object.union(good, {"cloud_resources": [r]})

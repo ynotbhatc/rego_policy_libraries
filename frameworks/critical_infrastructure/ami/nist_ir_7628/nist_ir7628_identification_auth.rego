@@ -65,6 +65,9 @@ no_certs_expiring_soon if {
 # SG.IA-5: Key rotation — device credentials must be rotated at least every 90 days
 rotated_recently(device) if {
 	last_rotation_ns := time.parse_rfc3339_ns(device.last_key_rotation_date)
+
+	# a date later than the evaluation time is not evidence that it was done: it gave a negative age and passed until 2026-12-16
+	last_rotation_ns <= time.now_ns()
 	time.now_ns() - last_rotation_ns <= ninety_days_ns
 }
 
