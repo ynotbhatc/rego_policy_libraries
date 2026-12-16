@@ -21,6 +21,21 @@ package pci_dss.data_protection.requirement_4
 
 import rego.v1
 
+# A TLS version is read only when the whole value is a TLS 1.x version ("1.2", "TLSv1.2", "TLS 1.3",
+# "TLSv1_2", or the number 1.2). The checks below used the string comparison `>= "1.2"`, which every value
+# starting with a letter satisfies: "SSLv3", "TLSv1.0" and "none" all passed (threshold review 2026-12-04,
+# fail-closed class). Anything else, a non-string and a missing value do not pass.
+_tls_at_least_1_2(v) if {
+	is_number(v)
+	v >= 1.2
+	v < 2
+}
+
+_tls_at_least_1_2(v) if {
+	is_string(v)
+	regex.match(`^\s*(tls)?[ _-]?v?[ ]?1[._][2-9]\s*$`, lower(v))
+}
+
 # =================================================================
 # 4.1 - Processes and mechanisms for protecting CHD in transit
 # =================================================================
@@ -52,7 +67,7 @@ strong_cryptography_for_pan if {
 
 # Accepted cryptography standards in use
 accepted_cryptography_standards if {
-	input.pci.cryptography.tls.minimum_version >= "1.2"
+	_tls_at_least_1_2(input.pci.cryptography.tls.minimum_version)
 	input.pci.cryptography.tls.tls_1_0.disabled == true
 	input.pci.cryptography.tls.tls_1_1.disabled == true
 	input.pci.cryptography.tls.weak_cipher_suites.disabled == true
@@ -98,7 +113,7 @@ pos_terminal_encryption if {
 # API transmission encryption
 api_transmission_encrypted if {
 	input.pci.api.tls_required == true
-	input.pci.api.minimum_tls_version >= "1.2"
+	_tls_at_least_1_2(input.pci.api.minimum_tls_version)
 	input.pci.api.certificate_pinning.implemented == true
 	input.pci.api.payload.pan_not_in_url == true
 	input.pci.api.payload.pan_not_in_logs == true
