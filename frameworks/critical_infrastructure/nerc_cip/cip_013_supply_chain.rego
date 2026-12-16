@@ -166,7 +166,10 @@ date_problem(v) := "missing" if not date_ns(v)
 vendor_risk_assessment_current(vendor) if {
 	assessment := input.vendor_risk_assessments[vendor.vendor_id]
 	assessment.completed == true
-	age_days(assessment.completion_date) <= 1095 # 3 years
+
+	# 3 years is an interval of this library: CIP-013-2 R1.1 requires the plan to identify and assess the risks
+	# and sets no reassessment interval (R3 is the 15-calendar-month review of the plan itself)
+	age_days(assessment.completion_date) <= 1095
 	assessment.risks_identified == true
 	assessment.mitigation_plan_exists == true
 }
@@ -345,7 +348,7 @@ violations contains v if {
 		"requirement": "R1.1",
 		"severity": "high",
 		"description": "Vendor risk assessments not current for one or more high/medium criticality vendors",
-		"remediation": "Conduct comprehensive vendor risk assessments within 3 years for all critical vendors",
+		"remediation": "Conduct comprehensive vendor risk assessments for all critical vendors and keep them no older than 3 years (an interval of this library: CIP-013-2 sets no reassessment interval)",
 	}
 }
 

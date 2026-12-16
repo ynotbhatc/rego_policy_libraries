@@ -27,6 +27,8 @@ default physical_security_plans_developed := false
 
 default physical_threat_assessments_performed := false
 
+default plan_development_timely := false
+
 default plan_implementation_timely := false
 
 default plan_updated_after_topology_changes := false
@@ -295,8 +297,47 @@ threat_assessment_adequate(station) if {
 	plan.threat_assessment.attack_vectors_assessed == true
 }
 
-# R5 - Plan executed according to its timeline (Part 5.3), read here as within
-# 12 months of completing R2
+# R5 - Plan developed within 120 calendar days of completing R2. CIP-014-3 R5: "The physical security plan(s)
+# shall be developed within 120 calendar days following the completion of Requirement R2 and executed according
+# to the timeline specified in the physical security plan(s)."
+# (https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-014-3.pdf). Until 2026-12-16 no rule read the
+# 120 days: the only limit was 12 months to implementation, so a plan developed 121 to 360 days after R2 passed.
+#   station_security_plans[id].development_date   the date the plan was developed (RFC 3339 or epoch ns)
+plan_development_timely if {
+	no_applicable_stations
+} else if {
+	late := [station |
+		some station in input.applicable_transmission_stations
+		not plan_developed_timely(station)
+	]
+	count(late) == 0
+}
+
+plan_developed_timely(station) if {
+	plan := input.station_security_plans[station.station_id]
+
+	# A development date before the R2 verification, or after the evaluation time, is not within the 120 days
+	days := days_between(input.transmission_risk_assessment.third_party_verification.last_verification_date, plan.development_date)
+	days >= 0
+	days <= 120
+}
+
+# R5 - Plan executed according to the timeline specified in the plan (Part 5.3: "A timeline for executing the
+# physical security enhancements and modifications specified in the physical security plan"). The standard sets
+# no number for that timeline: it is the entity's own. The check reads it from
+#   station_security_plans[id].execution_timeline_months   the plan's own timeline, in months from completing R2
+# and, when the plan does not state one, uses 12 months, a default of this library and not of CIP-014-3 (it was
+# described as the standard's reading until 2026-12-16).
+default_execution_timeline_months := 12
+
+execution_timeline_months(plan) := plan.execution_timeline_months if {
+	is_number(plan.execution_timeline_months)
+	plan.execution_timeline_months > 0
+}
+
+# absent: the library default. A value that is present and is not a number above 0 gives no timeline at all.
+execution_timeline_months(plan) := default_execution_timeline_months if not "execution_timeline_months" in object.keys(plan)
+
 plan_implementation_timely if {
 	no_applicable_stations
 } else if {
@@ -312,7 +353,7 @@ plan_implemented_timely(station) if {
 	plan.implementation_completed == true
 
 	# An implementation dated after the evaluation time has not been completed.
-	days_between(input.transmission_risk_assessment.third_party_verification.last_verification_date, plan.implementation_date) / 30 <= 12
+	days_between(input.transmission_risk_assessment.third_party_verification.last_verification_date, plan.implementation_date) / 30 <= execution_timeline_months(plan)
 }
 
 # =============================================================================
@@ -394,6 +435,14 @@ dated_evidence contains {
 	"requirement": "R5",
 	"path": sprintf("station_security_plans[%v].last_review_date", [station.station_id]),
 	"value": object.get(input, ["station_security_plans", station.station_id, "last_review_date"], null),
+} if {
+	some station in input.applicable_transmission_stations
+}
+
+dated_evidence contains {
+	"requirement": "R5",
+	"path": sprintf("station_security_plans[%v].development_date", [station.station_id]),
+	"value": object.get(input, ["station_security_plans", station.station_id, "development_date"], null),
 } if {
 	some station in input.applicable_transmission_stations
 }
@@ -492,6 +541,28 @@ violations contains v if {
 }
 
 violations contains v if {
+	not plan_development_timely
+	v := {
+		"standard": "CIP-014",
+		"requirement": "R5",
+		"severity": "high",
+		"description": "Physical security plan not developed within 120 calendar days following the completion of Requirement R2 for one or more applicable stations",
+		"remediation": "Develop the physical security plan within 120 calendar days of the R2 third-party verification and record its development date",
+	}
+}
+
+violations contains v if {
+	not plan_implementation_timely
+	v := {
+		"standard": "CIP-014",
+		"requirement": "R5",
+		"severity": "high",
+		"description": "Physical security plan not executed according to the timeline specified in the plan for one or more applicable stations (the timeline is the entity's own, Part 5.3; where the plan states none, this library uses 12 months from completing R2, which is not a CIP-014-3 number)",
+		"remediation": "Complete the enhancements and modifications within the plan's own timeline and record the implementation date; state the timeline in execution_timeline_months",
+	}
+}
+
+violations contains v if {
 	not security_plans_reviewed
 	v := {
 		"standard": "CIP-014",
@@ -573,6 +644,7 @@ compliant if {
 	station_physical_security_plans
 	physical_security_plans_developed
 	physical_threat_assessments_performed
+	plan_development_timely
 	plan_implementation_timely
 	security_plans_reviewed
 	plan_updated_after_topology_changes
@@ -595,6 +667,7 @@ report := {
 		"R4_threat_assessments": physical_threat_assessments_performed,
 		"R5_security_plans_in_place": station_physical_security_plans,
 		"R5_security_plans_adequate": physical_security_plans_developed,
+		"R5_development_timely": plan_development_timely,
 		"R5_implementation_timely": plan_implementation_timely,
 		"R5_supporting_plans_reviewed": security_plans_reviewed,
 		"R5_supporting_updated_after_changes": plan_updated_after_topology_changes,
