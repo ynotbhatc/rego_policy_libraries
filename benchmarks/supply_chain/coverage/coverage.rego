@@ -16,14 +16,14 @@
 #   source: aac
 #   domains: [supply-chain]
 #   coverage:
-#     checks: 0
+#     checks: 3
 #     cited: 0
 #     density: overlay
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.7.0
 package supply_chain.coverage
 
 import rego.v1

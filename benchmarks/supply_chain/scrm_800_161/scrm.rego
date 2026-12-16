@@ -10,14 +10,14 @@
 #   source: nist
 #   domains: [supply-chain, us-federal]
 #   coverage:
-#     checks: 2
-#     cited: 1
+#     checks: 3
+#     cited: 2
 #     density: overlay
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.7.0
 package supply_chain.scrm_800_161
 
 import rego.v1
@@ -453,8 +453,11 @@ selected_controls := sort([k | some k; row := tailoring[k]; row[level]])
 
 # The entrypoint every module exposes (CONTRIBUTING.md): `report` above, unchanged, plus a verdict over what this
 # overlay maps. One control is one substrate theme named in reuses_substrate, plus one for the tailoring level
-# selector. A theme fails when data.supply_chain.substrate does not report it satisfied (every theme defaults to
-# not satisfied, so empty input fails every theme); the selector fails when `violations` above has a finding.
+# selector when the input states a level. A theme fails when data.supply_chain.substrate does not report it
+# satisfied (every theme defaults to not satisfied, so empty input fails every theme); the selector fails when
+# `violations` above has a finding. A level that was not sent is evaluated at level_3 (level_defaulted): nothing
+# was assessed there, so it is not a control and is not counted as passed (it was until 2026-12-16, which gave
+# passed_controls 1 on empty input).
 # The controls selected at the level (selected_controls) are listed, not assessed, and are not counted here.
 _theme_violations contains msg if {
 	some k in reuses_substrate
@@ -473,7 +476,12 @@ _selector_failed := 0 if count(violations) == 0
 
 _all_violations := _theme_violations | violations
 
-total_controls := count(reuses_substrate) + 1
+_selector_counted := 0 if {
+	level_defaulted
+	count(violations) == 0
+} else := 1
+
+total_controls := count(reuses_substrate) + _selector_counted
 
 default compliant := false
 
@@ -488,5 +496,5 @@ compliance_report := object.union(report, {
 	"passed_controls": total_controls - failed_controls,
 	"violations": _all_violations,
 	"violation_count": count(_all_violations),
-	"coverage_note": "Substrate overlay: the controls are the shared supply-chain themes this framework maps onto (reuses_substrate) and the tailoring level selector. compliant means those are satisfied; the SP 800-161r1 controls selected at the level (selected_controls) are listed, not assessed.",
+	"coverage_note": "Substrate overlay: the controls are the shared supply-chain themes this framework maps onto (reuses_substrate) and, when a level is sent, the tailoring level selector. compliant means those are satisfied; the SP 800-161r1 controls selected at the level (selected_controls) are listed, not assessed.",
 })

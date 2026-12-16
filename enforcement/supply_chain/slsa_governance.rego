@@ -19,11 +19,11 @@
 #   source: aac
 #   domains: [supply-chain]
 #   coverage:
-#     checks: 0
-#     cited: 0
+#     checks: 44
+#     cited: 4
 #     density: gate
 #     basis: role
-#     tested: true
+#     tested: false
 #     entrypoint: compliance_report
 #     guard: n/a
 #     as_of: v2.7.0
@@ -456,14 +456,63 @@ violations contains "Provenance: policy.expected_source_uri_prefix is not set (s
 	not input.policy.expected_source_uri_prefix
 }
 
+# The source URI is held to the organization's namespace with a boundary: it is the expected value itself, or
+# continues it after "/" (a path below it) or "@" (a ref, as in git+https://host/owner/repo@refs/tags/v1). Until
+# 2026-12-16 this was a bare startswith, so the expected value https://github.com/acme also matched
+# https://github.com/acme-evil/app, and a value such as "https://" matched every repository.
 violations contains "Provenance: Build source URI does not match expected repository" if {
 	_slsa_true(["provenance", "present"])
 	input.provenance.build_definition.external_parameters.source_uri
 	input.policy.expected_source_uri_prefix
-	not startswith(
-		input.provenance.build_definition.external_parameters.source_uri,
-		input.policy.expected_source_uri_prefix,
-	)
+	not _slsa_source_in_namespace(input.provenance.build_definition.external_parameters.source_uri)
+}
+
+_slsa_source_in_namespace(uri) if {
+	_slsa_clean_uri(uri)
+	uri == _slsa_source_base
+}
+
+_slsa_source_in_namespace(uri) if {
+	_slsa_clean_uri(uri)
+	some boundary in ["/", "@"]
+	startswith(uri, concat("", [_slsa_source_base, boundary]))
+}
+
+# The expected value without its trailing slash, defined only when it names at least an owner below the host
+# (https://<host>/<owner>, optionally git+https://). A host alone, or a scheme alone, is every repository on that
+# host and is refused below.
+_slsa_source_base := trim_suffix(input.policy.expected_source_uri_prefix, "/") if {
+	is_string(input.policy.expected_source_uri_prefix)
+	regex.match(`^(git\+)?https://[^/]+/[^/]+`, input.policy.expected_source_uri_prefix)
+	_slsa_clean_uri(input.policy.expected_source_uri_prefix)
+}
+
+violations contains sprintf("Provenance: evidence invalid - input.policy.expected_source_uri_prefix is %s: it must be an https:// URL (optionally git+https://) that names at least an owner below the host, with no '..', '.', empty path segment, '%%', '?' or '#'; no source URI matches it and no builder is trusted by default", [json.marshal(input.policy.expected_source_uri_prefix)]) if {
+	_slsa_true(["provenance", "present"])
+	input.policy.expected_source_uri_prefix
+	not _slsa_source_base
+}
+
+# A URI is compared as text, so it must not hold anything a URL parser would resolve to another place:
+# "/../" and "/./" segments, an empty segment ("//" after the scheme), percent-encoding, a query or a fragment.
+_slsa_clean_uri(uri) if {
+	is_string(uri)
+	rest := substring(uri, indexof(uri, "://") + 3, -1)
+	not contains(rest, "//")
+	not regex.match(`(^|/)\.\.?(/|@|$)`, rest)
+	not regex.match(`[%?#\\\s]`, uri)
+}
+
+violations contains sprintf("Provenance: evidence invalid - %s is %s, which holds a '..' or '.' segment, an empty path segment, '%%', '?', '#', a backslash or white space; it is not compared and matches nothing", [f.name, json.marshal(v)]) if {
+	_slsa_true(["provenance", "present"])
+	some f in [
+		{"name": "provenance.build_definition.external_parameters.source_uri", "path": ["provenance", "build_definition", "external_parameters", "source_uri"]},
+		{"name": "provenance.run_details.builder.id", "path": ["provenance", "run_details", "builder", "id"]},
+	]
+	v := object.get(_input, f.path, null)
+	is_string(v)
+	v != ""
+	not _slsa_clean_uri(v)
 }
 
 violations contains "Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)" if {
@@ -520,8 +569,18 @@ violations contains "Provenance: predicate v0.2 is not supported (https://slsa.d
 # and self-managed GitLab hosts are trusted by listing them. A builder id that matches nothing is a finding.
 #
 # Until 2026-12-16 the registry held https://github.com/actions/runner, https://gitlab.com/gitlab-org/gitlab-runner
-# and https://github.com/slsa-framework/slsa-github-generator. No GitHub artifact attestation or GitLab runner
-# statement carries the first two as builder.id, and the third signs v0.2 provenance (above).
+# and https://github.com/slsa-framework/slsa-github-generator. No GitLab runner statement carries the second as
+# builder.id, and the third signs v0.2 provenance (above). The first was never a whole builder id. @actions/attest
+# 1.0.0 to 1.2.x (26 Feb to 5 Jun 2024) wrote https://github.com/actions/runner/<runner_environment>, that is
+# .../github-hosted or .../self-hosted, and has written the workflow ref since
+# (https://github.com/actions/toolkit/commits/main/packages/attest/src/provenance.ts, commits 6079dea and 73100a7).
+# That id says which kind of runner ran the job and nothing about whose workflow it was, so it is not in the
+# default set: a statement that carries it gets a finding of its own, and an organization that accepts it lists
+# it in policy.trusted_builder_ids.
+#
+# The default trust needs policy.expected_source_uri_prefix to name at least an owner (_slsa_source_base); a
+# builder id that holds a "..", an empty segment, "%", "?" or "#" is never trusted, by default or through a list
+# (_slsa_clean_uri); and a list that is not an array trusts nothing.
 # -----------------------------------------------------------------------------
 
 default_trusted_builder_ids := {"https://cloudbuild.googleapis.com/GoogleHostedWorker"}
@@ -536,16 +595,14 @@ _slsa_org_builders_supplied if _slsa_has(["policy", "trusted_builder_prefixes"])
 
 # the organization's own namespace, always with one trailing slash so that https://github.com/org does not
 # also cover https://github.com/org-lookalike
-_slsa_own_namespace := concat("", [trim_suffix(input.policy.expected_source_uri_prefix, "/"), "/"]) if {
-	is_string(input.policy.expected_source_uri_prefix)
-	startswith(input.policy.expected_source_uri_prefix, "https://")
-}
+_slsa_own_namespace := concat("", [trim_prefix(_slsa_source_base, "git+"), "/"])
 
 _slsa_valid_builder_prefix(prefix) if {
 	is_string(prefix)
 	startswith(prefix, "https://")
 	endswith(prefix, "/")
 	count(prefix) > count("https://") + 1
+	_slsa_clean_uri(prefix)
 }
 
 approved_builder(builder_id) if {
@@ -555,30 +612,42 @@ approved_builder(builder_id) if {
 
 approved_builder(builder_id) if {
 	not _slsa_org_builders_supplied
-	is_string(builder_id)
+	_slsa_clean_uri(builder_id)
 	regex.match(_github_workflow_ref, builder_id)
 	startswith(builder_id, _slsa_own_namespace)
 }
 
 approved_builder(builder_id) if {
 	not _slsa_org_builders_supplied
-	is_string(builder_id)
+	_slsa_clean_uri(builder_id)
 	regex.match(_gitlab_runner_url, builder_id)
 	startswith(builder_id, _slsa_own_namespace)
 }
 
 approved_builder(builder_id) if {
-	is_string(builder_id)
+	_slsa_clean_uri(builder_id)
 	builder_id != ""
+	is_array(input.policy.trusted_builder_ids)
 	some trusted in input.policy.trusted_builder_ids
 	builder_id == trusted
 }
 
 approved_builder(builder_id) if {
-	is_string(builder_id)
+	_slsa_clean_uri(builder_id)
+	is_array(input.policy.trusted_builder_prefixes)
 	some prefix in input.policy.trusted_builder_prefixes
 	_slsa_valid_builder_prefix(prefix)
 	startswith(builder_id, prefix)
+}
+
+# The runner-kind id of early GitHub artifact attestations (see the header of this section).
+_slsa_github_runner_kind_ids := {"https://github.com/actions/runner/github-hosted", "https://github.com/actions/runner/self-hosted"}
+
+violations contains sprintf("Provenance: builder id %s is the runner-kind id that GitHub artifact attestations carried from February to June 2024 (@actions/attest before 1.3.0); it names a kind of runner, not a workflow, so it is not trusted by default. Re-attest with a current actions/attest-build-provenance, or list the id in policy.trusted_builder_ids", [id]) if {
+	_slsa_true(["provenance", "present"])
+	id := object.get(_input, ["provenance", "run_details", "builder", "id"], "")
+	id in _slsa_github_runner_kind_ids
+	not approved_builder(id)
 }
 
 violations contains "Provenance: Builder identity not in approved builder registry" if {
@@ -600,6 +669,7 @@ _slsa_string_array(v) if {
 }
 
 violations contains sprintf("Provenance: evidence invalid - input.policy.trusted_builder_prefixes entry %v is not an https:// URL ending in '/'; it is ignored", [prefix]) if {
+	is_array(input.policy.trusted_builder_prefixes)
 	some prefix in input.policy.trusted_builder_prefixes
 	not _slsa_valid_builder_prefix(prefix)
 }
@@ -625,7 +695,7 @@ slsa_assessment := {
 
 compliance_report := {
 	"framework": "SLSA v1.2 + Supply Chain Governance",
-	"standard": "supply_chain.slsa",
+	"standard": "supply_chain.slsa_governance",
 	"compliant": compliant,
 	"assessment": slsa_assessment,
 	"controls_checked": {

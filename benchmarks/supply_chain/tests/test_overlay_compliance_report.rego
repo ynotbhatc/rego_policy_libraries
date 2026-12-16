@@ -143,8 +143,11 @@ test_s2c2f_compliance_report_string_true_is_not_a_pass if {
 test_scrm_800_161_compliance_report_fails_closed_on_empty_input if {
 	r := scrm_800_161.compliance_report with input as {}
 	r.compliant == false
-	r.total_controls == 5
+
+	# four themes; the level was not sent, so the selector is not a control and nothing counts as passed
+	r.total_controls == 4
 	r.failed_controls == 4
+	r.passed_controls == 0
 	count(r.violations) > 0
 	_counts_ok(r)
 	_keeps_report(r, scrm_800_161.report) with input as {}
@@ -293,5 +296,32 @@ test_coverage_compliance_report_bad_types_fail if {
 		r.compliant == false
 		r.failed_controls == 1
 		count(r.violations) > 0
+	}
+}
+
+# Verification of 2026-12-16: a level that was not sent is not a passed control; a stated level is the fifth control.
+test_scrm_stated_level_is_a_control_and_a_defaulted_one_is_not if {
+	absent := scrm_800_161.compliance_report with input as scrm_800_161_all_pass
+	absent.level_defaulted == true
+	absent.total_controls == 4
+	absent.passed_controls == 4
+	stated := scrm_800_161.compliance_report with input as object.union(scrm_800_161_all_pass, {"scrm_800_161": {"level": "level_1"}})
+	stated.total_controls == 5
+	stated.passed_controls == 5
+	bad := scrm_800_161.compliance_report with input as {"scrm_800_161": {"level": "level_9"}}
+	bad.total_controls == 5
+	bad.failed_controls == 5
+	bad.passed_controls == 0
+}
+
+# Verification of 2026-12-16 (item 5): with an input that is not an object the two Build-track facts are still
+# findings; nothing counts as passed.
+test_slsa_overlay_fails_every_control_on_input_that_is_not_an_object if {
+	every inp in [null, [], "x", 1, true] {
+		r := slsa.compliance_report with input as inp
+		r.compliant == false
+		r.total_controls == 5
+		r.failed_controls == 5
+		r.passed_controls == 0
 	}
 }

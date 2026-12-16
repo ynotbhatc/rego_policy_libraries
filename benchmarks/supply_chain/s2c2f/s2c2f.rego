@@ -23,14 +23,14 @@
 #   source: openssf
 #   domains: [supply-chain, secure-development]
 #   coverage:
-#     checks: 0
-#     cited: 0
+#     checks: 1
+#     cited: 1
 #     density: overlay
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.7.0
 package supply_chain.s2c2f
 
 import rego.v1

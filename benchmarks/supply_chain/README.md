@@ -115,6 +115,15 @@ Build's `https://cloudbuild.googleapis.com/GoogleHostedWorker`; a GitHub workflo
 that matches nothing is a finding. Provenance with `predicate_type` `https://slsa.dev/provenance/v0.2`
 (slsa-github-generator) is reported as not supported.
 
+How the URIs are compared. `policy.expected_source_uri_prefix` must be an `https://` URL (or `git+https://`) that
+names at least an owner below the host (`https://github.com/org`); a host or a scheme alone is refused with a
+finding, matches no source and trusts no builder. The source URI must be that value, or continue it after `/` or
+`@`, so `https://github.com/org` does not cover `https://github.com/org-other`. A source URI or builder id that
+holds a `..` or `.` segment, an empty path segment, `%`, `?` or `#` is reported and matches nothing, through the
+default set or through a list. A list that is not an array trusts nothing. The runner-kind id that GitHub artifact
+attestations carried from February to June 2024 (`https://github.com/actions/runner/github-hosted`, `.../self-hosted`)
+is not in the default set and gets a finding of its own; list it in `policy.trusted_builder_ids` to accept it.
+
 Retired names (2026-12-16). There is no period in which both names count. The gate reports an input that still
 carries one as `SLSA: evidence invalid - input.<old> was renamed input.<new>`, and the old value never satisfies a
 check.

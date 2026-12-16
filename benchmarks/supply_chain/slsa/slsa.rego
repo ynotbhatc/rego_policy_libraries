@@ -40,14 +40,14 @@
 #   source: openssf
 #   domains: [supply-chain, cicd]
 #   coverage:
-#     checks: 0
-#     cited: 0
+#     checks: 4
+#     cited: 3
 #     density: overlay
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.7.0
 package supply_chain.slsa
 
 import rego.v1
@@ -101,9 +101,15 @@ level_facts := [
 	{"path": ["provenance", "unforgeable"], "requirement": "Provenance is Unforgeable, Build L3"},
 ]
 
+# read through _input: object.get on an input that is not an object (none at all, null, a list) is undefined,
+# and both findings were lost there (passed_controls 2 with no input, until 2026-12-16)
+default _input := {}
+
+_input := input if is_object(input)
+
 violations contains msg if {
 	some f in level_facts
-	not object.get(input, f.path, null) == true
+	not object.get(_input, f.path, null) == true
 	msg := sprintf("SLSA v1.2 Build track: input.%s is not true (%s)", [concat(".", f.path), f.requirement])
 }
 

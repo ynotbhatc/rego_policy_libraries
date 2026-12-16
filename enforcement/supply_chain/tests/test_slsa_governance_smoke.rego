@@ -1,4 +1,4 @@
-package supply_chain.slsa_test
+package supply_chain.slsa_governance_test
 
 import rego.v1
 

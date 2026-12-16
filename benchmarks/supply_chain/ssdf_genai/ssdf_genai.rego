@@ -13,14 +13,14 @@
 #   source: nist
 #   domains: [supply-chain, secure-development, ai]
 #   coverage:
-#     checks: 0
-#     cited: 0
+#     checks: 2
+#     cited: 1
 #     density: overlay
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.7.0
 package supply_chain.ssdf_genai
 
 import rego.v1
