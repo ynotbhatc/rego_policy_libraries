@@ -188,9 +188,70 @@ security_controls_effective if {
 	control_inheritance_validated
 }
 
+# Library values, not figures from FISMA or the NIST Risk Management Framework (threshold review 2026-12-04).
+# SP 800-37 Rev 2 Task I-1 reads "Implement the controls in the security and privacy plans." and states no
+# percentage (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf). The share of
+# controls that must be implemented before this check passes is therefore the organization's:
+# input.org_defined.control_implementation_minimum_percent, a number above 0 and at most 100. When it is absent
+# the library default of 95 applies (the number compared before 2026-12-16). A value that is supplied but is
+# not such a number does not pass.
+_impl_min_default := 95
+
+_impl_min_supplied := object.get(input, ["org_defined", "control_implementation_minimum_percent"], null)
+
+_impl_min := _impl_min_default if _impl_min_supplied == null
+
+_impl_min := _impl_min_supplied if {
+	is_number(_impl_min_supplied)
+	_impl_min_supplied > 0
+	_impl_min_supplied <= 100
+}
+
+default _impl_min_applied := null
+
+_impl_min_applied := _impl_min
+
+_impl_min_basis := "library default, not a figure from FISMA or SP 800-37; set input.org_defined.control_implementation_minimum_percent" if _impl_min_supplied == null
+
+_impl_min_basis := "organization-defined, input.org_defined.control_implementation_minimum_percent" if {
+	_impl_min_supplied != null
+	_impl_min
+}
+
+_impl_min_basis := "not usable: input.org_defined.control_implementation_minimum_percent must be a number above 0 and at most 100" if {
+	_impl_min_supplied != null
+	not _impl_min
+}
+
+# The interim and conditional outcomes of ato_decision_recommendation use two more library values. SP 800-37
+# Rev 2 Task R-4 lists the outputs "Authorization to operate, authorization to use, common control
+# authorization; denial of ..." and states neither figure:
+#   input.org_defined.interim_authorization_critical_items_days   default 90  critical POA&M items close within
+#   input.org_defined.conditional_authorization_max_poam_items    default 10  open POA&M items at most
+# Each must be a number above zero when supplied; a supplied value that is not closes that branch.
+_ato_param_defaults := {
+	"interim_authorization_critical_items_days": 90,
+	"conditional_authorization_max_poam_items": 10,
+}
+
+_ato_param_supplied(name) := object.get(input, ["org_defined", name], null)
+
+_ato_param(name) := _ato_param_defaults[name] if _ato_param_supplied(name) == null
+
+default _ato_param_applied(_) := null
+
+_ato_param_applied(name) := _ato_param(name)
+
+_ato_param(name) := v if {
+	v := _ato_param_supplied(name)
+	is_number(v)
+	v > 0
+}
+
 control_implementation_verified if {
 	is_number(input.ato.controls.implementation.implementation_percentage)
-	input.ato.controls.implementation.implementation_percentage >= 95
+	input.ato.controls.implementation.implementation_percentage >= _impl_min
+	input.ato.controls.implementation.implementation_percentage <= 100
 	input.ato.controls.implementation.evidence_artifacts_available == true
 	input.ato.controls.implementation.configuration_verified == true
 	input.ato.controls.implementation.procedures_documented == true
@@ -349,12 +410,13 @@ ato_decision_recommendation := "DENY" if {
 	input.ato.risk_assessment.residual_risk.overall_risk_level == "moderate"
 	input.ato.controls.deficiencies.critical_deficiencies_resolved == false
 	is_number(input.ato.poam.timeline.critical_items_timeline)
-	input.ato.poam.timeline.critical_items_timeline <= 90
+	input.ato.poam.timeline.critical_items_timeline > 0
+	input.ato.poam.timeline.critical_items_timeline <= _ato_param("interim_authorization_critical_items_days")
 } else := "AUTHORIZE_WITH_CONDITIONS" if {
 	security_controls_effective
 	input.ato.risk_assessment.residual_risk.overall_risk_level == "moderate"
 	count(input.ato.authorization_package.poam.action_items) > 0
-	count(input.ato.authorization_package.poam.action_items) <= 10
+	count(input.ato.authorization_package.poam.action_items) <= _ato_param("conditional_authorization_max_poam_items")
 } else := "AUTHORIZE" if {
 	ato_ready
 	input.ato.risk_assessment.residual_risk.overall_risk_level in ["low", "moderate"]
@@ -449,6 +511,12 @@ ato_assessment := {
 	"ato_ready": ato_ready == true,
 	"readiness_score": ato_readiness_score,
 	"decision_recommendation": ato_decision_recommendation,
+	"decision_recommendation_basis": "library heuristic; SP 800-37 Rev 2 leaves the decision to the authorizing official and states no item count, day count or implementation percentage",
+	"organization_defined": {
+		"control_implementation_minimum_percent": {"applied": _impl_min_applied, "basis": _impl_min_basis},
+		"interim_authorization_critical_items_days": _ato_param_applied("interim_authorization_critical_items_days"),
+		"conditional_authorization_max_poam_items": _ato_param_applied("conditional_authorization_max_poam_items"),
+	},
 	"assessment_areas": [
 		{
 			"area": "Authorization Package",

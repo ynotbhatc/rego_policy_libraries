@@ -248,9 +248,45 @@ rmf_step_4_implement_compliant if {
 	control_implementation_evidence_available
 }
 
+# Library values, not figures from FISMA or the NIST Risk Management Framework (threshold review 2026-12-04).
+# SP 800-37 Rev 2 Task I-1 reads "Implement the controls in the security and privacy plans." and states no
+# percentage (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf). The share of
+# controls that must be implemented before this check passes is therefore the organization's:
+# input.org_defined.control_implementation_minimum_percent, a number above 0 and at most 100. When it is absent
+# the library default of 95 applies (the number compared before 2026-12-16). A value that is supplied but is
+# not such a number does not pass.
+_impl_min_default := 95
+
+_impl_min_supplied := object.get(input, ["org_defined", "control_implementation_minimum_percent"], null)
+
+_impl_min := _impl_min_default if _impl_min_supplied == null
+
+_impl_min := _impl_min_supplied if {
+	is_number(_impl_min_supplied)
+	_impl_min_supplied > 0
+	_impl_min_supplied <= 100
+}
+
+default _impl_min_applied := null
+
+_impl_min_applied := _impl_min
+
+_impl_min_basis := "library default, not a figure from FISMA or SP 800-37; set input.org_defined.control_implementation_minimum_percent" if _impl_min_supplied == null
+
+_impl_min_basis := "organization-defined, input.org_defined.control_implementation_minimum_percent" if {
+	_impl_min_supplied != null
+	_impl_min
+}
+
+_impl_min_basis := "not usable: input.org_defined.control_implementation_minimum_percent must be a number above 0 and at most 100" if {
+	_impl_min_supplied != null
+	not _impl_min
+}
+
 security_controls_implemented if {
 	is_number(input.fisma.implement.controls.implementation_percentage)
-	input.fisma.implement.controls.implementation_percentage >= 95
+	input.fisma.implement.controls.implementation_percentage >= _impl_min
+	input.fisma.implement.controls.implementation_percentage <= 100
 	input.fisma.implement.controls.configuration_management_applied == true
 	input.fisma.implement.controls.change_control_applied == true
 }
@@ -480,7 +516,7 @@ fisma_violations := violations if {
 			"rmf_step": "RMF-I",
 			"step_name": "Implement",
 			"severity": "critical",
-			"description": "Security control implementation is incomplete",
+			"description": sprintf("Security control implementation is incomplete (minimum implemented share applied: %v percent; %s)", [_impl_min_applied, _impl_min_basis]),
 			"remediation": "Complete control implementation and develop System Security Plan",
 		}
 	]
@@ -522,9 +558,20 @@ fisma_violations := violations if {
 }
 
 # FISMA Compliance Level Determination
+# The 70 / 85 / 95 bands are this library's reporting scale and are not taken from FISMA, the RMF or the IG
+# FISMA metrics; the label is a summary of the score and decides nothing (compliance_status does).
+# "COMPLIANT" is given only when fisma_compliant holds as well (threshold review 2026-12-04: the label was
+# decided by the score alone); a score of 95 or more without it reads "SUBSTANTIALLY_COMPLIANT".
 fisma_compliance_level := "COMPLIANT" if {
 	is_number(fisma_compliance_score)
 	fisma_compliance_score >= 95
+	fisma_compliant
+}
+
+fisma_compliance_level := "SUBSTANTIALLY_COMPLIANT" if {
+	is_number(fisma_compliance_score)
+	fisma_compliance_score >= 95
+	not fisma_compliant
 }
 
 fisma_compliance_level := "SUBSTANTIALLY_COMPLIANT" if {
@@ -576,6 +623,8 @@ fisma_assessment := {
 	"compliance_status": fisma_compliant == true,
 	"compliance_score": fisma_compliance_score,
 	"compliance_level": fisma_compliance_level,
+	"compliance_level_basis": "library reporting scale (70 / 85 / 95); not taken from FISMA, the RMF or the IG FISMA metrics",
+	"control_implementation_minimum_percent": {"applied": _impl_min_applied, "basis": _impl_min_basis},
 	"rmf_steps": [
 		{
 			"step": "RMF-P",

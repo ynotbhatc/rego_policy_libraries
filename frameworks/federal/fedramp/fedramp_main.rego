@@ -235,14 +235,41 @@ violation_authorization contains msg if {
 	)
 }
 
+# Renewal lead time (threshold review 2026-12-04). FedRAMP's CA-6 parameter (ca-06_odp, identical at Low /
+# Moderate / High in the Rev 5 baseline profiles cited in the header) is "in accordance with OMB A-130
+# requirements or when a significant change occurs"; it states no number of days before expiry. The lead time
+# is therefore the organization's: input.authorization.renewal_lead_days, a number above zero. When it is
+# absent the library default of 90 days applies (the number compared before 2026-12-16); it is not a FedRAMP
+# parameter. A value that is supplied but is not a number above zero is a finding.
+_renewal_lead_default := 90
+
+_renewal_lead_supplied := object.get(_auth, "renewal_lead_days", null)
+
+_renewal_lead := _renewal_lead_default if _renewal_lead_supplied == null
+
+_renewal_lead := _renewal_lead_supplied if {
+	is_number(_renewal_lead_supplied)
+	_renewal_lead_supplied > 0
+}
+
+_renewal_lead_basis := "library default, not a FedRAMP parameter; set input.authorization.renewal_lead_days" if _renewal_lead_supplied == null
+
+_renewal_lead_basis := "organization-defined, input.authorization.renewal_lead_days" if _renewal_lead_supplied != null
+
 violation_authorization contains msg if {
 	_auth.fedramp_authorized == true
 	is_number(_auth.ato_expiry_days)
-	_auth.ato_expiry_days < 90
+	_auth.ato_expiry_days < _renewal_lead
 	msg := sprintf(
-		"FedRAMP CA-6: ATO/P-ATO expires in %v days. Initiate renewal at least 90 days before expiration.",
-		[_auth.ato_expiry_days],
+		"FedRAMP CA-6: ATO/P-ATO expires in %v days, inside the %v-day renewal lead time (%s). FedRAMP's CA-6 parameter names no lead time.",
+		[_auth.ato_expiry_days, _renewal_lead, _renewal_lead_basis],
 	)
+}
+
+violation_authorization contains msg if {
+	_renewal_lead_supplied != null
+	not _renewal_lead
+	msg := sprintf("FedRAMP CA-6: evidence invalid — input.authorization.renewal_lead_days must be a number above zero (got %s); leave it out to use the library default of %v days", [json.marshal(_renewal_lead_supplied), _renewal_lead_default])
 }
 
 # ato_expiry_days is optional (a P-ATO under continuous authorization carries no expiry date), but when it is
@@ -520,13 +547,25 @@ violation_conmon contains msg if {
 	msg := sprintf("FedRAMP RA-5: evidence missing — input.continuous_monitoring.%s not collected", [field])
 }
 
+# FedRAMP's RA-5 scanning parameter (ra-5_prm_1) is "monthly operating system/infrastructure; monthly web
+# applications (including APIs) and databases". It gives no number of days, and scans run on the same date of
+# consecutive months are up to 31 days apart, so "more than 30 days" failed a monthly schedule (threshold
+# review 2026-12-04). The longest calendar month, 31 days, is the limit; a negative age is not a measurement.
+_ra5_scan_max_age_days := 31
+
 violation_conmon contains msg if {
 	is_number(_cm.last_vulnerability_scan_days)
-	_cm.last_vulnerability_scan_days > 30
+	_cm.last_vulnerability_scan_days > _ra5_scan_max_age_days
 	msg := sprintf(
-		"FedRAMP RA-5: Last vulnerability scan was %v days ago. FedRAMP requires monthly scanning.",
-		[_cm.last_vulnerability_scan_days],
+		"FedRAMP RA-5: Last vulnerability scan was %v days ago. FedRAMP's RA-5 parameter requires monthly scanning (checked as at most %v days, the longest calendar month).",
+		[_cm.last_vulnerability_scan_days, _ra5_scan_max_age_days],
 	)
+}
+
+violation_conmon contains msg if {
+	is_number(_cm.last_vulnerability_scan_days)
+	_cm.last_vulnerability_scan_days < 0
+	msg := sprintf("FedRAMP RA-5: evidence invalid — input.continuous_monitoring.last_vulnerability_scan_days is %v; a negative number of days is not a measurement", [_cm.last_vulnerability_scan_days])
 }
 
 # FedRAMP's RA-5 parameter (ra-05_odp.03, identical at Low / Moderate / High): "high-risk vulnerabilities

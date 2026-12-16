@@ -164,9 +164,26 @@ special_category_data if {
 # DATA SUBJECT RIGHTS (Articles 12-23)
 # =============================================================================
 
+# Art. 12(3): "The controller shall provide information on action taken on a request under Articles 15 to 22
+# to the data subject without undue delay and in any event within one month of receipt of the request. That
+# period may be extended by two further months where necessary, taking into account the complexity and number
+# of the requests." (Regulation (EU) 2016/679, http://publications.europa.eu/resource/celex/32016R0679)
+# The period is one month, not 30 days (threshold review 2026-12-04): the fact is
+# data_subject_rights.access.response_within_one_month. The earlier name response_within_30_days is still read
+# when the new fact is absent; when both are sent the new one decides. Neither one true does not pass.
+_access_response_fact := v if {
+	v := object.get(input, ["gdpr", "data_subject_rights", "access", "response_within_one_month"], null)
+	v != null
+}
+
+_access_response_fact := v if {
+	object.get(input, ["gdpr", "data_subject_rights", "access", "response_within_one_month"], null) == null
+	v := object.get(input, ["gdpr", "data_subject_rights", "access", "response_within_30_days"], null)
+}
+
 right_of_access if {
 	input.gdpr.data_subject_rights.access.process_defined == true
-	input.gdpr.data_subject_rights.access.response_within_30_days == true
+	_access_response_fact == true
 	input.gdpr.data_subject_rights.access.identity_verification == true
 	input.gdpr.data_subject_rights.access.free_of_charge == true
 }
