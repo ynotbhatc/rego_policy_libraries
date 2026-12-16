@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "b36ba076-6af5-5080-9762-c37404a4e981",
+  "uuid": "78120a73-e035-5ad6-8f5a-a4f638182ad5",
   "metadata": {
    "title": "Rego Policy Libraries — irs_1075 (IRS Publication 1075 (Rev. 11-2021) — Computer System Security (library area 9))",
-   "last-modified": "2026-12-09T00:00:00Z",
-   "version": "2.7.0",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+        "href": "#1b8533fb-05be-5649-b8c7-66d584c3ed90",
         "rel": "implementation"
        }
       ],
@@ -571,7 +571,7 @@
       ],
       "links": [
        {
-        "href": "#1b72b732-a884-54d0-9ddf-89770dd39f9a",
+        "href": "#68f08845-361d-5e2a-adc6-07bd66e8420b",
         "rel": "implementation"
        }
       ],
@@ -604,7 +604,7 @@
       ],
       "links": [
        {
-        "href": "#1b72b732-a884-54d0-9ddf-89770dd39f9a",
+        "href": "#68f08845-361d-5e2a-adc6-07bd66e8420b",
         "rel": "implementation"
        }
       ],
@@ -637,7 +637,7 @@
       ],
       "links": [
        {
-        "href": "#1b72b732-a884-54d0-9ddf-89770dd39f9a",
+        "href": "#68f08845-361d-5e2a-adc6-07bd66e8420b",
         "rel": "implementation"
        }
       ],
@@ -670,7 +670,7 @@
       ],
       "links": [
        {
-        "href": "#1b72b732-a884-54d0-9ddf-89770dd39f9a",
+        "href": "#68f08845-361d-5e2a-adc6-07bd66e8420b",
         "rel": "implementation"
        }
       ],
@@ -703,7 +703,7 @@
       ],
       "links": [
        {
-        "href": "#1b72b732-a884-54d0-9ddf-89770dd39f9a",
+        "href": "#68f08845-361d-5e2a-adc6-07bd66e8420b",
         "rel": "implementation"
        }
       ],
@@ -736,7 +736,7 @@
       ],
       "links": [
        {
-        "href": "#1b72b732-a884-54d0-9ddf-89770dd39f9a",
+        "href": "#68f08845-361d-5e2a-adc6-07bd66e8420b",
         "rel": "implementation"
        }
       ],
@@ -769,7 +769,7 @@
       ],
       "links": [
        {
-        "href": "#1b72b732-a884-54d0-9ddf-89770dd39f9a",
+        "href": "#68f08845-361d-5e2a-adc6-07bd66e8420b",
         "rel": "implementation"
        }
       ],
@@ -826,7 +826,7 @@
       ],
       "links": [
        {
-        "href": "#9d02220d-b08e-50bf-9a68-5f8a544ad51a",
+        "href": "#5f467740-8d86-5330-9fdf-1ae90e3e664c",
         "rel": "implementation"
        }
       ],
@@ -859,7 +859,7 @@
       ],
       "links": [
        {
-        "href": "#9d02220d-b08e-50bf-9a68-5f8a544ad51a",
+        "href": "#5f467740-8d86-5330-9fdf-1ae90e3e664c",
         "rel": "implementation"
        }
       ],
@@ -892,7 +892,7 @@
       ],
       "links": [
        {
-        "href": "#9d02220d-b08e-50bf-9a68-5f8a544ad51a",
+        "href": "#5f467740-8d86-5330-9fdf-1ae90e3e664c",
         "rel": "implementation"
        }
       ],
@@ -925,7 +925,7 @@
       ],
       "links": [
        {
-        "href": "#9d02220d-b08e-50bf-9a68-5f8a544ad51a",
+        "href": "#5f467740-8d86-5330-9fdf-1ae90e3e664c",
         "rel": "implementation"
        }
       ],
@@ -958,7 +958,7 @@
       ],
       "links": [
        {
-        "href": "#9d02220d-b08e-50bf-9a68-5f8a544ad51a",
+        "href": "#5f467740-8d86-5330-9fdf-1ae90e3e664c",
         "rel": "implementation"
        }
       ],
@@ -991,7 +991,7 @@
       ],
       "links": [
        {
-        "href": "#9d02220d-b08e-50bf-9a68-5f8a544ad51a",
+        "href": "#5f467740-8d86-5330-9fdf-1ae90e3e664c",
         "rel": "implementation"
        }
       ],
@@ -1024,7 +1024,7 @@
       ],
       "links": [
        {
-        "href": "#9d02220d-b08e-50bf-9a68-5f8a544ad51a",
+        "href": "#5f467740-8d86-5330-9fdf-1ae90e3e664c",
         "rel": "implementation"
        }
       ],
@@ -1081,7 +1081,7 @@
       ],
       "links": [
        {
-        "href": "#7f3159a4-b00e-5d8b-91f0-9dd6eea0038f",
+        "href": "#23822299-f318-5880-aecc-f9484117833c",
         "rel": "implementation"
        }
       ],
@@ -1138,7 +1138,7 @@
       ],
       "links": [
        {
-        "href": "#942f1a26-0bba-5712-8761-9d036c9c7b25",
+        "href": "#24998f76-1f3c-59f9-a71e-8813def34187",
         "rel": "implementation"
        }
       ],
@@ -1171,7 +1171,7 @@
       ],
       "links": [
        {
-        "href": "#942f1a26-0bba-5712-8761-9d036c9c7b25",
+        "href": "#24998f76-1f3c-59f9-a71e-8813def34187",
         "rel": "implementation"
        }
       ],
@@ -1204,7 +1204,7 @@
       ],
       "links": [
        {
-        "href": "#942f1a26-0bba-5712-8761-9d036c9c7b25",
+        "href": "#24998f76-1f3c-59f9-a71e-8813def34187",
         "rel": "implementation"
        }
       ],
@@ -1237,7 +1237,7 @@
       ],
       "links": [
        {
-        "href": "#942f1a26-0bba-5712-8761-9d036c9c7b25",
+        "href": "#24998f76-1f3c-59f9-a71e-8813def34187",
         "rel": "implementation"
        }
       ],
@@ -1270,7 +1270,7 @@
       ],
       "links": [
        {
-        "href": "#942f1a26-0bba-5712-8761-9d036c9c7b25",
+        "href": "#24998f76-1f3c-59f9-a71e-8813def34187",
         "rel": "implementation"
        }
       ],
@@ -1303,7 +1303,7 @@
       ],
       "links": [
        {
-        "href": "#942f1a26-0bba-5712-8761-9d036c9c7b25",
+        "href": "#24998f76-1f3c-59f9-a71e-8813def34187",
         "rel": "implementation"
        }
       ],
@@ -1336,7 +1336,7 @@
       ],
       "links": [
        {
-        "href": "#942f1a26-0bba-5712-8761-9d036c9c7b25",
+        "href": "#24998f76-1f3c-59f9-a71e-8813def34187",
         "rel": "implementation"
        }
       ],
@@ -1393,7 +1393,7 @@
       ],
       "links": [
        {
-        "href": "#d4c6201d-6fff-5cf7-ba93-caeab601124c",
+        "href": "#4689151c-66e5-5848-8083-fcde7c50507c",
         "rel": "implementation"
        }
       ],
@@ -1426,7 +1426,7 @@
       ],
       "links": [
        {
-        "href": "#d4c6201d-6fff-5cf7-ba93-caeab601124c",
+        "href": "#4689151c-66e5-5848-8083-fcde7c50507c",
         "rel": "implementation"
        }
       ],
@@ -1459,7 +1459,7 @@
       ],
       "links": [
        {
-        "href": "#d4c6201d-6fff-5cf7-ba93-caeab601124c",
+        "href": "#4689151c-66e5-5848-8083-fcde7c50507c",
         "rel": "implementation"
        }
       ],
@@ -1492,7 +1492,7 @@
       ],
       "links": [
        {
-        "href": "#d4c6201d-6fff-5cf7-ba93-caeab601124c",
+        "href": "#4689151c-66e5-5848-8083-fcde7c50507c",
         "rel": "implementation"
        }
       ],
@@ -1525,7 +1525,7 @@
       ],
       "links": [
        {
-        "href": "#d4c6201d-6fff-5cf7-ba93-caeab601124c",
+        "href": "#4689151c-66e5-5848-8083-fcde7c50507c",
         "rel": "implementation"
        }
       ],
@@ -1558,7 +1558,7 @@
       ],
       "links": [
        {
-        "href": "#d4c6201d-6fff-5cf7-ba93-caeab601124c",
+        "href": "#4689151c-66e5-5848-8083-fcde7c50507c",
         "rel": "implementation"
        }
       ],
@@ -1591,7 +1591,7 @@
       ],
       "links": [
        {
-        "href": "#d4c6201d-6fff-5cf7-ba93-caeab601124c",
+        "href": "#4689151c-66e5-5848-8083-fcde7c50507c",
         "rel": "implementation"
        }
       ],
@@ -1648,7 +1648,7 @@
       ],
       "links": [
        {
-        "href": "#b3e80505-b746-57fe-bb23-e584f2fc6358",
+        "href": "#4b95b882-44fa-566a-9ce7-f09ac1ea9ffd",
         "rel": "implementation"
        }
       ],
@@ -1681,7 +1681,7 @@
       ],
       "links": [
        {
-        "href": "#b3e80505-b746-57fe-bb23-e584f2fc6358",
+        "href": "#4b95b882-44fa-566a-9ce7-f09ac1ea9ffd",
         "rel": "implementation"
        }
       ],
@@ -1714,7 +1714,7 @@
       ],
       "links": [
        {
-        "href": "#b3e80505-b746-57fe-bb23-e584f2fc6358",
+        "href": "#4b95b882-44fa-566a-9ce7-f09ac1ea9ffd",
         "rel": "implementation"
        }
       ],
@@ -1747,7 +1747,7 @@
       ],
       "links": [
        {
-        "href": "#b3e80505-b746-57fe-bb23-e584f2fc6358",
+        "href": "#4b95b882-44fa-566a-9ce7-f09ac1ea9ffd",
         "rel": "implementation"
        }
       ],
@@ -1780,7 +1780,7 @@
       ],
       "links": [
        {
-        "href": "#b3e80505-b746-57fe-bb23-e584f2fc6358",
+        "href": "#4b95b882-44fa-566a-9ce7-f09ac1ea9ffd",
         "rel": "implementation"
        }
       ],
@@ -1813,7 +1813,7 @@
       ],
       "links": [
        {
-        "href": "#b3e80505-b746-57fe-bb23-e584f2fc6358",
+        "href": "#4b95b882-44fa-566a-9ce7-f09ac1ea9ffd",
         "rel": "implementation"
        }
       ],
@@ -1846,7 +1846,7 @@
       ],
       "links": [
        {
-        "href": "#b3e80505-b746-57fe-bb23-e584f2fc6358",
+        "href": "#4b95b882-44fa-566a-9ce7-f09ac1ea9ffd",
         "rel": "implementation"
        }
       ],
@@ -1903,7 +1903,7 @@
       ],
       "links": [
        {
-        "href": "#9c298f4c-8fc8-5a4f-be76-5d7f7d546027",
+        "href": "#d6f95c71-a216-5a47-bd92-bbdcf6e2bd4c",
         "rel": "implementation"
        }
       ],
@@ -1936,7 +1936,7 @@
       ],
       "links": [
        {
-        "href": "#9c298f4c-8fc8-5a4f-be76-5d7f7d546027",
+        "href": "#d6f95c71-a216-5a47-bd92-bbdcf6e2bd4c",
         "rel": "implementation"
        }
       ],
@@ -1969,7 +1969,7 @@
       ],
       "links": [
        {
-        "href": "#9c298f4c-8fc8-5a4f-be76-5d7f7d546027",
+        "href": "#d6f95c71-a216-5a47-bd92-bbdcf6e2bd4c",
         "rel": "implementation"
        }
       ],
@@ -2002,7 +2002,7 @@
       ],
       "links": [
        {
-        "href": "#9c298f4c-8fc8-5a4f-be76-5d7f7d546027",
+        "href": "#d6f95c71-a216-5a47-bd92-bbdcf6e2bd4c",
         "rel": "implementation"
        }
       ],
@@ -2035,7 +2035,7 @@
       ],
       "links": [
        {
-        "href": "#9c298f4c-8fc8-5a4f-be76-5d7f7d546027",
+        "href": "#d6f95c71-a216-5a47-bd92-bbdcf6e2bd4c",
         "rel": "implementation"
        }
       ],
@@ -2068,7 +2068,7 @@
       ],
       "links": [
        {
-        "href": "#9c298f4c-8fc8-5a4f-be76-5d7f7d546027",
+        "href": "#d6f95c71-a216-5a47-bd92-bbdcf6e2bd4c",
         "rel": "implementation"
        }
       ],
@@ -2101,7 +2101,7 @@
       ],
       "links": [
        {
-        "href": "#9c298f4c-8fc8-5a4f-be76-5d7f7d546027",
+        "href": "#d6f95c71-a216-5a47-bd92-bbdcf6e2bd4c",
         "rel": "implementation"
        }
       ],
@@ -2134,7 +2134,7 @@
       ],
       "links": [
        {
-        "href": "#9c298f4c-8fc8-5a4f-be76-5d7f7d546027",
+        "href": "#d6f95c71-a216-5a47-bd92-bbdcf6e2bd4c",
         "rel": "implementation"
        }
       ],
@@ -2191,7 +2191,7 @@
       ],
       "links": [
        {
-        "href": "#4d7c4712-fcf2-5203-ac22-8b2d912fcdbd",
+        "href": "#204a03ef-3c90-54e6-a4d5-36d9fd90d694",
         "rel": "implementation"
        }
       ],
@@ -2224,7 +2224,7 @@
       ],
       "links": [
        {
-        "href": "#4d7c4712-fcf2-5203-ac22-8b2d912fcdbd",
+        "href": "#204a03ef-3c90-54e6-a4d5-36d9fd90d694",
         "rel": "implementation"
        }
       ],
@@ -2257,7 +2257,7 @@
       ],
       "links": [
        {
-        "href": "#4d7c4712-fcf2-5203-ac22-8b2d912fcdbd",
+        "href": "#204a03ef-3c90-54e6-a4d5-36d9fd90d694",
         "rel": "implementation"
        }
       ],
@@ -2290,7 +2290,7 @@
       ],
       "links": [
        {
-        "href": "#4d7c4712-fcf2-5203-ac22-8b2d912fcdbd",
+        "href": "#204a03ef-3c90-54e6-a4d5-36d9fd90d694",
         "rel": "implementation"
        }
       ],
@@ -2323,7 +2323,7 @@
       ],
       "links": [
        {
-        "href": "#4d7c4712-fcf2-5203-ac22-8b2d912fcdbd",
+        "href": "#204a03ef-3c90-54e6-a4d5-36d9fd90d694",
         "rel": "implementation"
        }
       ],
@@ -2356,7 +2356,7 @@
       ],
       "links": [
        {
-        "href": "#4d7c4712-fcf2-5203-ac22-8b2d912fcdbd",
+        "href": "#204a03ef-3c90-54e6-a4d5-36d9fd90d694",
         "rel": "implementation"
        }
       ],
@@ -2389,7 +2389,7 @@
       ],
       "links": [
        {
-        "href": "#4d7c4712-fcf2-5203-ac22-8b2d912fcdbd",
+        "href": "#204a03ef-3c90-54e6-a4d5-36d9fd90d694",
         "rel": "implementation"
        }
       ],
@@ -2422,7 +2422,7 @@
       ],
       "links": [
        {
-        "href": "#4d7c4712-fcf2-5203-ac22-8b2d912fcdbd",
+        "href": "#204a03ef-3c90-54e6-a4d5-36d9fd90d694",
         "rel": "implementation"
        }
       ],
@@ -2441,7 +2441,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "f4b800a7-5d16-5fcf-be7d-2288db67e33b",
+     "uuid": "1b8533fb-05be-5649-b8c7-66d584c3ed90",
      "title": "IRS Publication 1075 (Rev. 11-2021) — Computer System Security (library area 9)",
      "props": [
       {
@@ -2452,13 +2452,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/irs_1075/computer_security.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/irs_1075/computer_security.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "1b72b732-a884-54d0-9ddf-89770dd39f9a",
+     "uuid": "68f08845-361d-5e2a-adc6-07bd66e8420b",
      "title": "IRS Publication 1075 (Rev. 11-2021) — Disposing of FTI (library area 8; section 2.F of the publication)",
      "props": [
       {
@@ -2469,13 +2469,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/irs_1075/disposal.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/irs_1075/disposal.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "9d02220d-b08e-50bf-9a68-5f8a544ad51a",
+     "uuid": "5f467740-8d86-5330-9fdf-1ae90e3e664c",
      "title": "IRS Publication 1075 (Rev. 11-2021) — Data Incident Response (library area 10)",
      "props": [
       {
@@ -2486,13 +2486,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/irs_1075/incident_response.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/irs_1075/incident_response.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "7f3159a4-b00e-5d8b-91f0-9dd6eea0038f",
+     "uuid": "23822299-f318-5880-aecc-f9484117833c",
      "title": "IRS Publication 1075 (Rev. 11-2021) — master orchestrator",
      "props": [
       {
@@ -2503,13 +2503,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/irs_1075/irs_1075_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/irs_1075/irs_1075_main.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "942f1a26-0bba-5712-8761-9d036c9c7b25",
+     "uuid": "24998f76-1f3c-59f9-a71e-8813def34187",
      "title": "IRS Publication 1075 (Rev. 11-2021) — Other Safeguards (library area 6; section 2.D of the publication)",
      "props": [
       {
@@ -2520,13 +2520,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/irs_1075/other_safeguards.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/irs_1075/other_safeguards.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "d4c6201d-6fff-5cf7-ba93-caeab601124c",
+     "uuid": "4689151c-66e5-5848-8083-fcde7c50507c",
      "title": "IRS Publication 1075 (Rev. 11-2021) — Recordkeeping Requirement (library area 3)",
      "props": [
       {
@@ -2537,13 +2537,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/irs_1075/recordkeeping.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/irs_1075/recordkeeping.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "b3e80505-b746-57fe-bb23-e584f2fc6358",
+     "uuid": "4b95b882-44fa-566a-9ce7-f09ac1ea9ffd",
      "title": "IRS Publication 1075 (Rev. 11-2021) — Reporting Requirements (library area 7; section 2.E of the publication)",
      "props": [
       {
@@ -2554,13 +2554,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/irs_1075/reporting.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/irs_1075/reporting.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "9c298f4c-8fc8-5a4f-be76-5d7f7d546027",
+     "uuid": "d6f95c71-a216-5a47-bd92-bbdcf6e2bd4c",
      "title": "IRS Publication 1075 (Rev. 11-2021) — Restricting Access (library area 5; section 2.C of the publication)",
      "props": [
       {
@@ -2571,13 +2571,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/irs_1075/restricting_access.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/irs_1075/restricting_access.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "4d7c4712-fcf2-5203-ac22-8b2d912fcdbd",
+     "uuid": "204a03ef-3c90-54e6-a4d5-36d9fd90d694",
      "title": "IRS Publication 1075 (Rev. 11-2021) — Secure Storage (library area 4; section 2.B of the publication)",
      "props": [
       {
@@ -2588,7 +2588,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/irs_1075/secure_storage.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/irs_1075/secure_storage.rego",
        "media-type": "text/plain"
       }
      ]

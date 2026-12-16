@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "14cabf50-33ac-540c-a1c3-f8e2d80d39e6",
+  "uuid": "601e474c-ebd0-5f9c-b2e7-a5e03ee249c7",
   "metadata": {
    "title": "Rego Policy Libraries — supply_chain_slsa (SLSA v1.2 (build track) mapped onto the supply-chain substrate)",
-   "last-modified": "2026-12-09T00:00:00Z",
-   "version": "2.7.0",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#2235256e-d182-5625-8e10-b8033f84d9be",
+        "href": "#ed5e8214-bc60-5e6c-bea0-86c0d9b8391a",
         "rel": "implementation"
        }
       ],
@@ -123,7 +123,7 @@
       ],
       "links": [
        {
-        "href": "#2235256e-d182-5625-8e10-b8033f84d9be",
+        "href": "#ed5e8214-bc60-5e6c-bea0-86c0d9b8391a",
         "rel": "implementation"
        }
       ],
@@ -156,7 +156,7 @@
       ],
       "links": [
        {
-        "href": "#2235256e-d182-5625-8e10-b8033f84d9be",
+        "href": "#ed5e8214-bc60-5e6c-bea0-86c0d9b8391a",
         "rel": "implementation"
        }
       ],
@@ -175,7 +175,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "2235256e-d182-5625-8e10-b8033f84d9be",
+     "uuid": "ed5e8214-bc60-5e6c-bea0-86c0d9b8391a",
      "title": "SLSA v1.2 (build track) mapped onto the supply-chain substrate",
      "props": [
       {
@@ -186,7 +186,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/supply_chain/slsa/slsa.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/supply_chain/slsa/slsa.rego",
        "media-type": "text/plain"
       }
      ]

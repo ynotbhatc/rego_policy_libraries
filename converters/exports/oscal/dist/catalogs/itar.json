@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "5d9b910b-4ed0-58b7-bcda-1f95edb2acd9",
+  "uuid": "7d0b5bcd-ed8c-50e8-83b1-eca0317d1ec7",
   "metadata": {
    "title": "Rego Policy Libraries — itar (ITAR — International Traffic in Arms Regulations, 22 CFR Parts 120-130)",
-   "last-modified": "2026-12-09T00:00:00Z",
-   "version": "2.7.0",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+        "href": "#61363712-47ed-578b-8a23-801e9f6b4ad4",
         "rel": "implementation"
        }
       ],
@@ -632,7 +632,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "3de85521-bfa2-5024-bbe9-6e8e05a31f2c",
+     "uuid": "61363712-47ed-578b-8a23-801e9f6b4ad4",
      "title": "ITAR — International Traffic in Arms Regulations, 22 CFR Parts 120-130",
      "props": [
       {
@@ -643,7 +643,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/regulatory/itar/itar_main.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/regulatory/itar/itar_main.rego",
        "media-type": "text/plain"
       }
      ]

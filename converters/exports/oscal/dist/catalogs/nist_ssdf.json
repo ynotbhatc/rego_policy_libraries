@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "b234815a-f620-5ed1-8603-1abb9d4aceb1",
+  "uuid": "50c305b8-b319-51f1-8b85-17d9723c0aad",
   "metadata": {
    "title": "Rego Policy Libraries — nist_ssdf (NIST SSDF (SP 800-218 v1.1) — Practice Group: Prepare the Organization (PO))",
-   "last-modified": "2026-12-09T00:00:00Z",
-   "version": "2.7.0",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#77fd85d2-c99b-5537-a96a-79773a00ac56",
+        "href": "#18c80417-86ab-53a0-8b84-e7e751bd598b",
         "rel": "implementation"
        }
       ],
@@ -538,7 +538,7 @@
       ],
       "links": [
        {
-        "href": "#95b3546f-4ed2-54f6-af79-ac9e04b30a05",
+        "href": "#6fb7e012-8b7b-5872-8172-0811832bd3fb",
         "rel": "implementation"
        }
       ],
@@ -576,7 +576,7 @@
       ],
       "links": [
        {
-        "href": "#95b3546f-4ed2-54f6-af79-ac9e04b30a05",
+        "href": "#6fb7e012-8b7b-5872-8172-0811832bd3fb",
         "rel": "implementation"
        }
       ],
@@ -614,7 +614,7 @@
       ],
       "links": [
        {
-        "href": "#95b3546f-4ed2-54f6-af79-ac9e04b30a05",
+        "href": "#6fb7e012-8b7b-5872-8172-0811832bd3fb",
         "rel": "implementation"
        }
       ],
@@ -647,7 +647,7 @@
       ],
       "links": [
        {
-        "href": "#95b3546f-4ed2-54f6-af79-ac9e04b30a05",
+        "href": "#6fb7e012-8b7b-5872-8172-0811832bd3fb",
         "rel": "implementation"
        }
       ],
@@ -709,7 +709,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -742,7 +742,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -775,7 +775,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -808,7 +808,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -841,7 +841,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -874,7 +874,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -907,7 +907,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -940,7 +940,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -973,7 +973,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -1006,7 +1006,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -1039,7 +1039,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -1072,7 +1072,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -1105,7 +1105,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -1138,7 +1138,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -1171,7 +1171,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -1204,7 +1204,7 @@
       ],
       "links": [
        {
-        "href": "#b998863b-68b7-58f3-a11a-a3211840a7a9",
+        "href": "#06250b27-8f6a-508a-aa07-a9bf6b6e849f",
         "rel": "implementation"
        }
       ],
@@ -1261,7 +1261,7 @@
       ],
       "links": [
        {
-        "href": "#2e51f4f1-04f8-5e81-be2e-bf83334b5418",
+        "href": "#dfc2831f-6b25-51de-af84-4d0bd4d201a0",
         "rel": "implementation"
        }
       ],
@@ -1294,7 +1294,7 @@
       ],
       "links": [
        {
-        "href": "#2e51f4f1-04f8-5e81-be2e-bf83334b5418",
+        "href": "#dfc2831f-6b25-51de-af84-4d0bd4d201a0",
         "rel": "implementation"
        }
       ],
@@ -1327,7 +1327,7 @@
       ],
       "links": [
        {
-        "href": "#2e51f4f1-04f8-5e81-be2e-bf83334b5418",
+        "href": "#dfc2831f-6b25-51de-af84-4d0bd4d201a0",
         "rel": "implementation"
        }
       ],
@@ -1360,7 +1360,7 @@
       ],
       "links": [
        {
-        "href": "#2e51f4f1-04f8-5e81-be2e-bf83334b5418",
+        "href": "#dfc2831f-6b25-51de-af84-4d0bd4d201a0",
         "rel": "implementation"
        }
       ],
@@ -1393,7 +1393,7 @@
       ],
       "links": [
        {
-        "href": "#2e51f4f1-04f8-5e81-be2e-bf83334b5418",
+        "href": "#dfc2831f-6b25-51de-af84-4d0bd4d201a0",
         "rel": "implementation"
        }
       ],
@@ -1426,7 +1426,7 @@
       ],
       "links": [
        {
-        "href": "#2e51f4f1-04f8-5e81-be2e-bf83334b5418",
+        "href": "#dfc2831f-6b25-51de-af84-4d0bd4d201a0",
         "rel": "implementation"
        }
       ],
@@ -1459,7 +1459,7 @@
       ],
       "links": [
        {
-        "href": "#2e51f4f1-04f8-5e81-be2e-bf83334b5418",
+        "href": "#dfc2831f-6b25-51de-af84-4d0bd4d201a0",
         "rel": "implementation"
        }
       ],
@@ -1492,7 +1492,7 @@
       ],
       "links": [
        {
-        "href": "#2e51f4f1-04f8-5e81-be2e-bf83334b5418",
+        "href": "#dfc2831f-6b25-51de-af84-4d0bd4d201a0",
         "rel": "implementation"
        }
       ],
@@ -1525,7 +1525,7 @@
       ],
       "links": [
        {
-        "href": "#2e51f4f1-04f8-5e81-be2e-bf83334b5418",
+        "href": "#dfc2831f-6b25-51de-af84-4d0bd4d201a0",
         "rel": "implementation"
        }
       ],
@@ -1544,7 +1544,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "77fd85d2-c99b-5537-a96a-79773a00ac56",
+     "uuid": "18c80417-86ab-53a0-8b84-e7e751bd598b",
      "title": "NIST SSDF (SP 800-218 v1.1) — Practice Group: Prepare the Organization (PO)",
      "props": [
       {
@@ -1555,13 +1555,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/nist_ssdf/po_prepare_organization.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/nist_ssdf/po_prepare_organization.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "95b3546f-4ed2-54f6-af79-ac9e04b30a05",
+     "uuid": "6fb7e012-8b7b-5872-8172-0811832bd3fb",
      "title": "NIST SSDF (SP 800-218 v1.1) — Practice Group: Protect the Software (PS)",
      "props": [
       {
@@ -1572,13 +1572,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/nist_ssdf/ps_protect_software.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/nist_ssdf/ps_protect_software.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "b998863b-68b7-58f3-a11a-a3211840a7a9",
+     "uuid": "06250b27-8f6a-508a-aa07-a9bf6b6e849f",
      "title": "NIST SSDF (SP 800-218 v1.1) — Practice Group: Produce Well-Secured Software (PW)",
      "props": [
       {
@@ -1589,13 +1589,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/nist_ssdf/pw_produce_secured_software.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/nist_ssdf/pw_produce_secured_software.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "2e51f4f1-04f8-5e81-be2e-bf83334b5418",
+     "uuid": "dfc2831f-6b25-51de-af84-4d0bd4d201a0",
      "title": "NIST SSDF (SP 800-218 v1.1) — Practice Group: Respond to Vulnerabilities (RV)",
      "props": [
       {
@@ -1606,7 +1606,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/frameworks/federal/nist_ssdf/rv_respond_vulnerabilities.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/frameworks/federal/nist_ssdf/rv_respond_vulnerabilities.rego",
        "media-type": "text/plain"
       }
      ]

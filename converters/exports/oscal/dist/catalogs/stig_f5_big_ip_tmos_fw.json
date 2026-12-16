@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "5580e05b-d32c-5195-886a-ed04056066ed",
+  "uuid": "a88590ae-c70d-5a11-9d6e-f2118a9872a2",
   "metadata": {
    "title": "Rego Policy Libraries — stig_f5_big_ip_tmos_fw (DISA STIG — F5 BIG-IP TMOS Firewall Security Technical Implementation Guide)",
-   "last-modified": "2026-12-09T00:00:00Z",
-   "version": "2.7.0",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+        "href": "#fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
         "rel": "implementation"
        }
       ],
@@ -571,7 +571,7 @@
       ],
       "links": [
        {
-        "href": "#0f730406-fcb6-59cb-bf95-eb9ce0d9b006",
+        "href": "#7de6f17c-5863-5dbb-8d69-ce4ae7c253b7",
         "rel": "implementation"
        }
       ],
@@ -604,7 +604,7 @@
       ],
       "links": [
        {
-        "href": "#0f730406-fcb6-59cb-bf95-eb9ce0d9b006",
+        "href": "#7de6f17c-5863-5dbb-8d69-ce4ae7c253b7",
         "rel": "implementation"
        }
       ],
@@ -623,7 +623,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "60602e56-b9c0-5410-a35e-cfaced5cb3ba",
+     "uuid": "fa8111f5-3e5a-5c44-8b07-e3f912fcee0a",
      "title": "DISA STIG — F5 BIG-IP TMOS Firewall Security Technical Implementation Guide",
      "props": [
       {
@@ -634,13 +634,13 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/f5_big_ip_tmos_fw/core.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/stig/f5_big_ip_tmos_fw/core.rego",
        "media-type": "text/plain"
       }
      ]
     },
     {
-     "uuid": "0f730406-fcb6-59cb-bf95-eb9ce0d9b006",
+     "uuid": "7de6f17c-5863-5dbb-8d69-ce4ae7c253b7",
      "title": "DISA STIG — F5 BIG-IP TMOS Firewall Security Technical Implementation Guide — Master Aggregator",
      "props": [
       {
@@ -651,7 +651,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/stig/f5_big_ip_tmos_fw/stig_f5_big_ip_tmos_fw_complete.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/stig/f5_big_ip_tmos_fw/stig_f5_big_ip_tmos_fw_complete.rego",
        "media-type": "text/plain"
       }
      ]

@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "40b04308-92a0-582d-b65a-5c9f4fcd83de",
+  "uuid": "bf6569e2-4258-5757-8220-2d4d09bf17b5",
   "metadata": {
    "title": "Rego Policy Libraries — supply_chain_s2c2f (OpenSSF Secure Supply Chain Consumption Framework (S2C2F) mapped onto the)",
-   "last-modified": "2026-12-09T00:00:00Z",
-   "version": "2.7.0",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#390a3e54-085b-55ca-8b17-43fe8dd2ba1d",
+        "href": "#e67a2773-7153-50af-97ef-8c025ca48c2e",
         "rel": "implementation"
        }
       ],
@@ -104,7 +104,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "390a3e54-085b-55ca-8b17-43fe8dd2ba1d",
+     "uuid": "e67a2773-7153-50af-97ef-8c025ca48c2e",
      "title": "OpenSSF Secure Supply Chain Consumption Framework (S2C2F) mapped onto the",
      "props": [
       {
@@ -115,7 +115,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/benchmarks/supply_chain/s2c2f/s2c2f.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/benchmarks/supply_chain/s2c2f/s2c2f.rego",
        "media-type": "text/plain"
       }
      ]

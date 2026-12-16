@@ -1,10 +1,10 @@
 {
  "catalog": {
-  "uuid": "7198edda-3ebb-5027-adeb-ca0d5db59352",
+  "uuid": "73976f84-fb6b-50e4-8533-5ed055b3b30f",
   "metadata": {
    "title": "Rego Policy Libraries — crypto_mining (Crypto Miner Detection Policy)",
-   "last-modified": "2026-12-09T00:00:00Z",
-   "version": "2.7.0",
+   "last-modified": "2026-12-16T00:00:00Z",
+   "version": "2.8.0",
    "oscal-version": "1.2.3",
    "props": [
     {
@@ -85,7 +85,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -118,7 +118,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -151,7 +151,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -184,7 +184,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -217,7 +217,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -250,7 +250,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -283,7 +283,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -316,7 +316,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -349,7 +349,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -382,7 +382,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -415,7 +415,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -448,7 +448,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -481,7 +481,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -514,7 +514,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -547,7 +547,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -580,7 +580,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -613,7 +613,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -646,7 +646,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -679,7 +679,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -712,7 +712,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -745,7 +745,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -778,7 +778,7 @@
       ],
       "links": [
        {
-        "href": "#49cf93d8-3051-572e-a381-da96aca8d13d",
+        "href": "#1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
         "rel": "implementation"
        }
       ],
@@ -797,7 +797,7 @@
   "back-matter": {
    "resources": [
     {
-     "uuid": "49cf93d8-3051-572e-a381-da96aca8d13d",
+     "uuid": "1aaebbe5-b6e9-53cc-acc3-c0c51166beb4",
      "title": "Crypto Miner Detection Policy",
      "props": [
       {
@@ -808,7 +808,7 @@
      ],
      "rlinks": [
       {
-       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.7.0/threat_detection/crypto_mining/crypto_miner_detection.rego",
+       "href": "https://github.com/ynotbhatc/rego_policy_libraries/blob/v2.8.0/threat_detection/crypto_mining/crypto_miner_detection.rego",
        "media-type": "text/plain"
       }
      ]

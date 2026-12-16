@@ -8,6 +8,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-16
+
+Thresholds and limits read against the standards, one SLSA fact contract, and two more frameworks on the spine. The
+threshold review of 2026-12-04 and the audit carry-overs of 2026-12-14 are closed: a value that turns a setting off
+no longer meets an "at most" limit, TLS versions are parsed, and numbers a standard leaves to the organization are
+parameters with documented defaults. EU CRA checks with no provision in the regulation are reported as good practice
+and leave the verdict. IRS Publication 1075 and CMS MARS-E 2.0 read benchmark results through the spine. Results
+change for systems that passed before, and several modules need facts collectors do not send yet: read the first
+entry below before moving a pin from 2.7.0. Built and tested on OPA 1.23.2.
+
 ### Changed — read first: what collectors and report consumers must change (threshold review of 2026-12-04, audit carry-overs of 2026-12-14, SLSA contract, verification of 2026-12-16)
 
 This block lists every consumer-visible change of the entries below it. Nothing else in those entries changes an input name, a result or an id.
