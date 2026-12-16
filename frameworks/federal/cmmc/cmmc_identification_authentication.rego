@@ -25,9 +25,13 @@ import rego.v1
 # value is compared with it. Either one missing, or not a number, is a finding.
 # is_number guards every comparison: OPA orders null below numbers and strings
 # above them.
+# An organisation-defined value of zero or less is not a period, frequency or
+# count: it would make an "at least" check pass on anything and stands for
+# "never" or "no limit" on most platforms, so it is treated as not supplied.
 _odp(name) := v if {
 	v := input.org_defined[name]
 	is_number(v)
+	v > 0
 }
 
 _actual(path) := v if {
@@ -35,7 +39,19 @@ _actual(path) := v if {
 	is_number(v)
 }
 
-_at_most(path, name) if _actual(path) <= _odp(name)
+# _at_most is for intervals, timeouts and inactivity periods: an observed value
+# of zero or less means "never" or "disabled" and does not pass.
+# _elapsed_at_most is for time already elapsed (days since a review, days taken
+# to remediate), where zero is a real value and only a negative one is refused.
+_at_most(path, name) if {
+	_actual(path) > 0
+	_actual(path) <= _odp(name)
+}
+
+_elapsed_at_most(path, name) if {
+	_actual(path) >= 0
+	_actual(path) <= _odp(name)
+}
 
 _at_least(path, name) if _actual(path) >= _odp(name)
 
@@ -135,7 +151,7 @@ violation_3_5_5 contains msg if {
 	msg := concat("", [finding, _ev_input("identity.automated_account_management")])
 }
 
-violation_3_5_5 contains "3.5.5: evidence missing - input.org_defined.identifier_reuse_period_days (organisation-defined value, NIST SP 800-171A 3.5.5[a]) not supplied or not a number" if {
+violation_3_5_5 contains "3.5.5: evidence missing - input.org_defined.identifier_reuse_period_days (organisation-defined value, NIST SP 800-171A 3.5.5[a]) not supplied or not a number above zero" if {
 	not _odp("identifier_reuse_period_days")
 }
 
@@ -170,12 +186,17 @@ violation_3_5_6 contains msg if {
 	msg := concat("", [finding, _ev_input("identity.terminated_accounts_disabled_immediately")])
 }
 
-violation_3_5_6 contains "3.5.6: evidence missing - input.org_defined.identifier_inactivity_days (organisation-defined value, NIST SP 800-171A 3.5.6[a]) not supplied or not a number" if {
+violation_3_5_6 contains "3.5.6: evidence missing - input.org_defined.identifier_inactivity_days (organisation-defined value, NIST SP 800-171A 3.5.6[a]) not supplied or not a number above zero" if {
 	not _odp("identifier_inactivity_days")
 }
 
 violation_3_5_6 contains "3.5.6: evidence missing - input.identity.inactive_account_disable_days not collected or not a number" if {
 	not _actual(["identity", "inactive_account_disable_days"])
+}
+
+violation_3_5_6 contains msg if {
+	_actual(["identity", "inactive_account_disable_days"]) <= 0
+	msg := sprintf("3.5.6: input.identity.inactive_account_disable_days is %v; zero or less means never or disabled, not a period, and does not pass", [_actual(["identity", "inactive_account_disable_days"])])
 }
 
 violation_3_5_6 contains msg if {
@@ -195,7 +216,7 @@ compliant_3_5_7 if {
 	input.identity.password_complexity_special == true
 }
 
-violation_3_5_7 contains "3.5.7: evidence missing - input.org_defined.password_min_length (organisation-defined value, NIST SP 800-171A 3.5.7[a]) not supplied or not a number" if {
+violation_3_5_7 contains "3.5.7: evidence missing - input.org_defined.password_min_length (organisation-defined value, NIST SP 800-171A 3.5.7[a]) not supplied or not a number above zero" if {
 	not _odp("password_min_length")
 }
 
@@ -233,7 +254,7 @@ compliant_3_5_8 if {
 	_at_least(["identity", "password_history_count"], "password_history_generations")
 }
 
-violation_3_5_8 contains "3.5.8: evidence missing - input.org_defined.password_history_generations (organisation-defined value, NIST SP 800-171A 3.5.8[a]) not supplied or not a number" if {
+violation_3_5_8 contains "3.5.8: evidence missing - input.org_defined.password_history_generations (organisation-defined value, NIST SP 800-171A 3.5.8[a]) not supplied or not a number above zero" if {
 	not _odp("password_history_generations")
 }
 

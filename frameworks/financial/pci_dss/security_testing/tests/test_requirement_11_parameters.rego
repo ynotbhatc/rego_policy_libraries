@@ -174,3 +174,44 @@ test_11_3_1_2_unmanaged_interactive_accounts_fail if {
 }
 
 test_11_3_1_2_missing_fails if not r11.authenticated_internal_scanning with input as {}
+
+# --- an interval of zero or less is not a schedule (threshold review 2026-12-04) --------
+
+test_11_2_1_zero_or_negative_frequency_fails if {
+	every bad in [0, -1] {
+		not r11.wireless_access_point_testing with input as _wireless(bad)
+	}
+	r11.wireless_access_point_testing with input as _wireless(1)
+}
+
+test_11_3_1_zero_or_negative_frequency_fails if {
+	every bad in [0, -1] {
+		not r11.internal_vulnerability_scanning with input as _internal(bad)
+	}
+}
+
+test_11_3_2_zero_or_negative_frequency_fails if {
+	every bad in [0, -1] {
+		not r11.external_vulnerability_scanning with input as _external(bad)
+	}
+}
+
+test_11_4_zero_or_negative_frequency_fails if {
+	every bad in [0, -1] {
+		not r11.penetration_testing with input as _pentest(bad)
+		not r11.segmentation_testing with input as _seg(bad, {"service_provider": false})
+		not r11.segmentation_testing with input as _seg(bad, {"service_provider": true})
+	}
+}
+
+test_11_5_2_zero_or_negative_frequency_fails if {
+	every bad in [0, -1] {
+		not r11.file_integrity_monitoring with input as _fim(bad)
+	}
+}
+
+test_11_6_1_zero_or_negative_frequency_fails if {
+	every bad in [0, -1] {
+		not r11.payment_page_integrity with input as _pages({"frequency_days": bad})
+	}
+}

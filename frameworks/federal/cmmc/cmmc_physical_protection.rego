@@ -25,9 +25,13 @@ import rego.v1
 # value is compared with it. Either one missing, or not a number, is a finding.
 # is_number guards every comparison: OPA orders null below numbers and strings
 # above them.
+# An organisation-defined value of zero or less is not a period, frequency or
+# count: it would make an "at least" check pass on anything and stands for
+# "never" or "no limit" on most platforms, so it is treated as not supplied.
 _odp(name) := v if {
 	v := input.org_defined[name]
 	is_number(v)
+	v > 0
 }
 
 _actual(path) := v if {
@@ -35,7 +39,19 @@ _actual(path) := v if {
 	is_number(v)
 }
 
-_at_most(path, name) if _actual(path) <= _odp(name)
+# _at_most is for intervals, timeouts and inactivity periods: an observed value
+# of zero or less means "never" or "disabled" and does not pass.
+# _elapsed_at_most is for time already elapsed (days since a review, days taken
+# to remediate), where zero is a real value and only a negative one is refused.
+_at_most(path, name) if {
+	_actual(path) > 0
+	_actual(path) <= _odp(name)
+}
+
+_elapsed_at_most(path, name) if {
+	_actual(path) >= 0
+	_actual(path) <= _odp(name)
+}
 
 _at_least(path, name) if _actual(path) >= _odp(name)
 
@@ -146,7 +162,7 @@ violation_3_10_4 contains msg if {
 	msg := concat("", [finding, _ev_input("physical.physical_access_audit_logs")])
 }
 
-violation_3_10_4 contains "3.10.4: evidence missing - input.org_defined.physical_access_log_retention_days (organisation-defined value, NIST SP 800-171A (R2 3.10.4 names no period)) not supplied or not a number" if {
+violation_3_10_4 contains "3.10.4: evidence missing - input.org_defined.physical_access_log_retention_days (organisation-defined value, NIST SP 800-171A (R2 3.10.4 names no period)) not supplied or not a number above zero" if {
 	not _odp("physical_access_log_retention_days")
 }
 

@@ -31,8 +31,29 @@ import rego.v1
 # The age must be a number: null and strings sort below every number in Rego and would read as current.
 plan_reviewed_within(days) if {
 	is_number(input.incident_response.plan_age_days)
+	input.incident_response.plan_age_days >= 0
 	input.incident_response.plan_age_days <= days
 }
+
+# NIST SP 800-171 R2 3.6.1 names no review interval, so the interval is the
+# organisation's: input.org_defined.incident_response_plan_review_days. When it
+# is absent the library default of 365 days applies (the value this module
+# used before 2026-12-16, kept as a default; it is not a figure from 3.6.1).
+# A value that is supplied but is not a number above zero does not pass.
+_ir_plan_review_default_days := 365
+
+_ir_plan_review_supplied := object.get(input, ["org_defined", "incident_response_plan_review_days"], null)
+
+_ir_plan_review_days := _ir_plan_review_default_days if _ir_plan_review_supplied == null
+
+_ir_plan_review_days := _ir_plan_review_supplied if {
+	is_number(_ir_plan_review_supplied)
+	_ir_plan_review_supplied > 0
+}
+
+_ir_plan_review_source := "library default, not a figure from 3.6.1" if _ir_plan_review_supplied == null
+
+_ir_plan_review_source := "organisation-defined, input.org_defined.incident_response_plan_review_days" if _ir_plan_review_supplied != null
 
 # IR.L2-3.6.1 — Establish an operational incident-handling capability
 violation_ir_1 contains msg if {
@@ -48,7 +69,7 @@ violation_ir_1 contains msg if {
 	input.cmmc_level >= 2
 	input.incident_response.plan_documented == true
 	not input.incident_response.plan_tested == true
-	finding := "CMMC IR.L2-3.6.1: Incident response plan has not been tested. Plans must be exercised at least annually."
+	finding := "CMMC IR.L2-3.6.1: Incident response plan has not been tested. An operational incident-handling capability is not shown without an exercised plan (3.6.1 names no interval; the testing practice is IR.L2-3.6.3)."
 	msg := concat("", [finding, _ev_input("incident_response.plan_tested")])
 }
 
@@ -56,10 +77,21 @@ violation_ir_1 contains msg if {
 	is_number(input.cmmc_level)
 	input.cmmc_level >= 2
 	input.incident_response.plan_documented == true
-	not plan_reviewed_within(365)
+	not plan_reviewed_within(_ir_plan_review_days)
 	msg := sprintf(
-		"CMMC IR.L2-3.6.1: Incident response plan is not shown reviewed within 365 days (input.incident_response.plan_age_days is %s). Plans must be reviewed and updated annually.",
-		[json.marshal(object.get(input.incident_response, "plan_age_days", "not collected"))],
+		"CMMC IR.L2-3.6.1: Incident response plan is not shown reviewed within %v days (input.incident_response.plan_age_days is %s). The %v-day review interval is the organisation's value (%s); practice 3.6.1 names no interval.",
+		[_ir_plan_review_days, json.marshal(object.get(input.incident_response, "plan_age_days", "not collected")), _ir_plan_review_days, _ir_plan_review_source],
+	)
+}
+
+violation_ir_1 contains msg if {
+	is_number(input.cmmc_level)
+	input.cmmc_level >= 2
+	input.incident_response.plan_documented == true
+	not _ir_plan_review_days
+	msg := sprintf(
+		"CMMC IR.L2-3.6.1: evidence missing - input.org_defined.incident_response_plan_review_days is %s; the organisation-defined review interval must be a number above zero (leave it out to use the library default of %v days).",
+		[json.marshal(_ir_plan_review_supplied), _ir_plan_review_default_days],
 	)
 }
 
@@ -76,7 +108,7 @@ violation_ir_2 contains msg if {
 	is_number(input.cmmc_level)
 	input.cmmc_level >= 2
 	not input.incident_response.reporting_to_dod_required_when_applicable == true
-	finding := "CMMC IR.L2-3.6.2: DoD incident reporting procedure not defined. CUI incidents must be reported to appropriate authorities within 72 hours."
+	finding := "CMMC IR.L2-3.6.2: DoD incident reporting procedure not defined. CUI incidents must be reported to designated officials and authorities. Practice 3.6.2 names no time; the 72-hour period is DFARS 252.204-7012 (rapidly report), which applies where that clause is in the contract."
 	msg := concat("", [finding, _ev_input("incident_response.reporting_to_dod_required_when_applicable")])
 }
 

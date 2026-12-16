@@ -255,13 +255,46 @@ cmp_implementation if {
 }
 
 # Consent record keeping
+# How long consent records are kept is not stated by the GDPR or the ePrivacy Directive: Art. 7(1) requires
+# that "the controller shall be able to demonstrate that the data subject has consented", with no period
+# (http://publications.europa.eu/resource/celex/32016R0679). The minimum is therefore the organization's:
+# input.cookies.org_defined.consent_record_retention_months, a number above zero. When it is absent the
+# library default of 24 months applies (the number compared before 2026-12-16; not a figure from the GDPR).
+# A value that is supplied but is not a number above zero does not pass (threshold review 2026-12-04).
+_consent_retention_default_months := 24
+
+_consent_retention_supplied := object.get(input, ["cookies", "org_defined", "consent_record_retention_months"], null)
+
+_consent_retention_months := _consent_retention_default_months if _consent_retention_supplied == null
+
+_consent_retention_months := _consent_retention_supplied if {
+	is_number(_consent_retention_supplied)
+	_consent_retention_supplied > 0
+}
+
+default _consent_retention_applied := null
+
+_consent_retention_applied := _consent_retention_months
+
+_consent_retention_basis := "library default, not a figure from the GDPR or the ePrivacy Directive; set input.cookies.org_defined.consent_record_retention_months" if _consent_retention_supplied == null
+
+_consent_retention_basis := "organization-defined, input.cookies.org_defined.consent_record_retention_months" if {
+	_consent_retention_supplied != null
+	_consent_retention_months
+}
+
+_consent_retention_basis := "not usable: input.cookies.org_defined.consent_record_retention_months must be a number above zero" if {
+	_consent_retention_supplied != null
+	not _consent_retention_months
+}
+
 consent_records if {
 	input.cookies.consent.records.timestamp.stored == true
 	input.cookies.consent.records.user_id_or_session.stored == true
 	input.cookies.consent.records.choices_stored == true
 	input.cookies.consent.records.cmp_version.stored == true
 	is_number(input.cookies.consent.records.retention_months)
-	input.cookies.consent.records.retention_months >= 24
+	input.cookies.consent.records.retention_months >= _consent_retention_months
 }
 
 # =============================================================================
@@ -269,6 +302,10 @@ consent_records if {
 # =============================================================================
 
 # Email marketing consent
+# unsubscribe.honored_within_10_days: the ten days in the fact name are a library practice (the figure comes
+# from US CAN-SPAM). The GDPR states no number of days: Art. 21(3) says "Where the data subject objects to
+# processing for direct marketing purposes, the personal data shall no longer be processed for such
+# purposes." The fact keeps its name; it attests that opt-outs are honoured within the organization's period.
 email_marketing_consent if {
 	input.marketing.email.opt_in.required == true
 	input.marketing.email.double_opt_in.implemented == true
@@ -373,4 +410,8 @@ report := {
 	"childrens_data": childrens_data,
 	"applicability": applicability,
 	"evidence_missing": evidence_missing,
+	"organization_defined": {
+		"consent_record_retention_months": {"applied": _consent_retention_applied, "basis": _consent_retention_basis},
+		"unsubscribe_honored_within_10_days": "library practice; the GDPR and the ePrivacy Directive state no number of days",
+	},
 }

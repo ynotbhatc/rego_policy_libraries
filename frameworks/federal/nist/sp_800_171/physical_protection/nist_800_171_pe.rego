@@ -61,6 +61,38 @@ visitor_escort if {
 	input.nist_800_171.physical_protection.visitors.visitor_log_maintained == true
 }
 
+# Organization-defined parameters (threshold review 2026-12-04). NIST SP 800-171 Rev 3 leaves these values to
+# the organization ("[Assignment: organization-defined ...]", SP 800-171A ODP statements "... is defined";
+# NIST CPRT export cited above). The organization's value is read from input.nist_800_171.org_defined.<name>.
+# When a name is absent, the library default below applies: it is the number this module compared against
+# before 2026-12-16 and is NOT a figure from SP 800-171. A value that is supplied but is not a number above
+# zero does not pass (0 and negative values stand for "never" or "no limit" on most platforms).
+_odp_defaults := {
+	"physical_access_log_retention_days": 90, # 03.10.07.b: "Maintain physical access audit logs for entry or exit points." (no period stated)
+}
+
+_odp_supplied(name) := object.get(input, ["nist_800_171", "org_defined", name], null)
+
+_odp(name) := _odp_defaults[name] if _odp_supplied(name) == null
+
+_odp(name) := v if {
+	v := _odp_supplied(name)
+	is_number(v)
+	v > 0
+}
+
+_odp_text(name) := sprintf("%v (library default, not a figure from SP 800-171; set input.nist_800_171.org_defined.%s)", [_odp_defaults[name], name]) if _odp_supplied(name) == null
+
+_odp_text(name) := sprintf("%v (organization-defined, input.nist_800_171.org_defined.%s)", [_odp(name), name]) if {
+	_odp_supplied(name) != null
+	_odp(name)
+}
+
+_odp_text(name) := sprintf("not usable: input.nist_800_171.org_defined.%s is %s, and it must be a number above zero", [name, json.marshal(_odp_supplied(name))]) if {
+	_odp_supplied(name) != null
+	not _odp(name)
+}
+
 # 03.10.07 (Rev 2 3.10.4, withdrawn in Rev 3: Incorporated into 03.10.07.): Maintain audit logs of physical access
 default physical_access_logs := false
 
@@ -68,7 +100,7 @@ physical_access_logs if {
 	input.nist_800_171.physical_protection.access_logs.logs_maintained == true
 	input.nist_800_171.physical_protection.access_logs.covers_all_entry_points == true
 	is_number(input.nist_800_171.physical_protection.access_logs.retention_period_days)
-	input.nist_800_171.physical_protection.access_logs.retention_period_days >= 90
+	input.nist_800_171.physical_protection.access_logs.retention_period_days >= _odp("physical_access_log_retention_days")
 	input.nist_800_171.physical_protection.access_logs.reviewed_periodically == true
 }
 
@@ -110,7 +142,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not physical_access_logs
-	msg := "NIST SP 800-171 03.10.07 (Rev 2 3.10.4, withdrawn in Rev 3: Incorporated into 03.10.07.): Audit logs of physical access must be maintained for all entry points, retained at least 90 days, and reviewed periodically"
+	msg := sprintf("NIST SP 800-171 03.10.07 (Rev 2 3.10.4, withdrawn in Rev 3: Incorporated into 03.10.07.): Audit logs of physical access must be maintained for all entry points and reviewed periodically. 03.10.07.b names no retention period: this check needs logs retained at least %s days", [_odp_text("physical_access_log_retention_days")])
 }
 
 violations contains msg if {

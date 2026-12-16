@@ -25,9 +25,13 @@ import rego.v1
 # value is compared with it. Either one missing, or not a number, is a finding.
 # is_number guards every comparison: OPA orders null below numbers and strings
 # above them.
+# An organisation-defined value of zero or less is not a period, frequency or
+# count: it would make an "at least" check pass on anything and stands for
+# "never" or "no limit" on most platforms, so it is treated as not supplied.
 _odp(name) := v if {
 	v := input.org_defined[name]
 	is_number(v)
+	v > 0
 }
 
 _actual(path) := v if {
@@ -35,7 +39,19 @@ _actual(path) := v if {
 	is_number(v)
 }
 
-_at_most(path, name) if _actual(path) <= _odp(name)
+# _at_most is for intervals, timeouts and inactivity periods: an observed value
+# of zero or less means "never" or "disabled" and does not pass.
+# _elapsed_at_most is for time already elapsed (days since a review, days taken
+# to remediate), where zero is a real value and only a negative one is refused.
+_at_most(path, name) if {
+	_actual(path) > 0
+	_actual(path) <= _odp(name)
+}
+
+_elapsed_at_most(path, name) if {
+	_actual(path) >= 0
+	_actual(path) <= _odp(name)
+}
 
 _at_least(path, name) if _actual(path) >= _odp(name)
 
@@ -65,12 +81,17 @@ violation_3_12_1 contains msg if {
 	msg := concat("", [finding, _ev_input("assessment.security_controls_assessed")])
 }
 
-violation_3_12_1 contains "3.12.1: evidence missing - input.org_defined.control_assessment_interval_days (organisation-defined value, NIST SP 800-171A 3.12.1[a]) not supplied or not a number" if {
+violation_3_12_1 contains "3.12.1: evidence missing - input.org_defined.control_assessment_interval_days (organisation-defined value, NIST SP 800-171A 3.12.1[a]) not supplied or not a number above zero" if {
 	not _odp("control_assessment_interval_days")
 }
 
 violation_3_12_1 contains "3.12.1: evidence missing - input.assessment.assessment_frequency_days not collected or not a number" if {
 	not _actual(["assessment", "assessment_frequency_days"])
+}
+
+violation_3_12_1 contains msg if {
+	_actual(["assessment", "assessment_frequency_days"]) <= 0
+	msg := sprintf("3.12.1: input.assessment.assessment_frequency_days is %v; zero or less means never or disabled, not a period, and does not pass", [_actual(["assessment", "assessment_frequency_days"])])
 }
 
 violation_3_12_1 contains msg if {

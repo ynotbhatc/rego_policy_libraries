@@ -39,12 +39,45 @@ import rego.v1
 #         audit records", the duty this rule tests; Rev 3 03.03.01 is the selection and review of event types): Create and retain system audit logs and records to the extent needed to enable
 #         monitoring, analysis, investigation, and reporting of unlawful or unauthorized
 #         system activity
+
+# Organization-defined parameters (threshold review 2026-12-04). NIST SP 800-171 Rev 3 leaves these values to
+# the organization ("[Assignment: organization-defined ...]", SP 800-171A ODP statements "... is defined";
+# NIST CPRT export cited above). The organization's value is read from input.nist_800_171.org_defined.<name>.
+# When a name is absent, the library default below applies: it is the number this module compared against
+# before 2026-12-16 and is NOT a figure from SP 800-171. A value that is supplied but is not a number above
+# zero does not pass (0 and negative values stand for "never" or "no limit" on most platforms).
+_odp_defaults := {
+	"audit_record_retention_days": 90, # 03.03.03.b: "Retain audit records for a time period consistent with the records retention policy."
+}
+
+_odp_supplied(name) := object.get(input, ["nist_800_171", "org_defined", name], null)
+
+_odp(name) := _odp_defaults[name] if _odp_supplied(name) == null
+
+_odp(name) := v if {
+	v := _odp_supplied(name)
+	is_number(v)
+	v > 0
+}
+
+_odp_text(name) := sprintf("%v (library default, not a figure from SP 800-171; set input.nist_800_171.org_defined.%s)", [_odp_defaults[name], name]) if _odp_supplied(name) == null
+
+_odp_text(name) := sprintf("%v (organization-defined, input.nist_800_171.org_defined.%s)", [_odp(name), name]) if {
+	_odp_supplied(name) != null
+	_odp(name)
+}
+
+_odp_text(name) := sprintf("not usable: input.nist_800_171.org_defined.%s is %s, and it must be a number above zero", [name, json.marshal(_odp_supplied(name))]) if {
+	_odp_supplied(name) != null
+	not _odp(name)
+}
+
 default audit_logs_created_retained := false
 
 audit_logs_created_retained if {
 	input.nist_800_171.audit_accountability.audit_logs.logging_enabled == true
 	is_number(input.nist_800_171.audit_accountability.audit_logs.retention_period_days)
-	input.nist_800_171.audit_accountability.audit_logs.retention_period_days >= 90
+	input.nist_800_171.audit_accountability.audit_logs.retention_period_days >= _odp("audit_record_retention_days")
 	input.nist_800_171.audit_accountability.audit_logs.covers_all_systems == true
 }
 
@@ -168,7 +201,7 @@ violations contains msg if {
 
 violations contains msg if {
 	not audit_logs_created_retained
-	msg := "NIST SP 800-171 03.03.03: fact check failed — Generate audit records for the selected event types and audit record content on every system; retain audit records for a time period consistent with the records retention policy (this check requires at least 90 days)"
+	msg := sprintf("NIST SP 800-171 03.03.03: fact check failed — Generate audit records for the selected event types and audit record content on every system; retain audit records for a time period consistent with the records retention policy (03.03.03.b names no number; this check requires at least %s days)", [_odp_text("audit_record_retention_days")])
 }
 
 violations contains msg if {

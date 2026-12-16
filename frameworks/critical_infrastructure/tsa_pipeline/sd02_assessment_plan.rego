@@ -57,7 +57,9 @@ import rego.v1
 #   },
 #   "schedule": {                                            # III.G.2.d
 #       "defined":                        boolean,
-#       "annual_coverage_percent":        number,   # must be >= 33
+#       "annual_coverage_percent":        number,   # must be at least one-third: 3 x value >= 100.
+#                                                   # 33 is below one-third; when exactly a third is
+#                                                   # covered send 33.34 (rounded up) or more decimals
 #       "three_year_coverage_percent":    number    # must be 100
 #   },
 #   "annual_report": {                                       # III.G.2.e, III.G.4
@@ -175,9 +177,15 @@ violations contains msg if {
 	msg := concat("", [finding, _ev_input("assessment_plan.schedule.defined")])
 }
 
+# III.G.2.d: "The schedule must ensure at least one-third (1/3) of the policies, procedures, measures, and
+# capabilities in the TSA-approved Cybersecurity Implementation Plan are assessed each year, with 100 percent
+# assessed over any three-year period" (SD Pipeline-2021-02G,
+# https://www.tsa.gov/sites/default/files/signed_security_directive_pipeline-2021-02g_and_transmittal_memo_508c.pdf).
+# One-third is compared exactly (3 x percent >= 100): the earlier `< 33` let 33 percent pass, which is less
+# than one-third and leaves 1 percent unassessed after three such years (threshold review 2026-12-04).
 violations contains msg if {
 	coverage := cap_number(["schedule", "annual_coverage_percent"], 0)
-	coverage < 33
+	coverage * 3 < 100
 	msg := sprintf("TSA SD Pipeline-2021-02G III.G.2.d: The assessment schedule covers %v percent of the policies, procedures, measures, and capabilities in the TSA-approved Cybersecurity Implementation Plan each year — at least one-third must be assessed annually", [coverage])
 }
 
@@ -234,7 +242,7 @@ compliance_report := {
 	"section": "III.G",
 	"name": "Cybersecurity Assessment Plan",
 	"architecture_review_interval_months": 24,
-	"minimum_annual_coverage_percent": 33,
+	"minimum_annual_coverage_percent": 100 / 3,
 	"required_three_year_coverage_percent": 100,
 	"plan_submission_interval_months": 12,
 	"requirements_evaluated": 10,

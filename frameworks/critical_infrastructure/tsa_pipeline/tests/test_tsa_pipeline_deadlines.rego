@@ -217,10 +217,29 @@ test_annual_coverage_below_one_third_violates if {
 	violation_matching(violations, "III.G.2.d: The assessment schedule covers 32 percent")
 }
 
-test_annual_coverage_of_one_third_is_compliant if {
+# One-third is 33.33... percent: 33 is below it (threshold review 2026-12-04; `< 33` let it pass).
+test_annual_coverage_of_33_percent_is_below_one_third if {
 	violations := data.tsa_pipeline.sd02_assessment_plan.violations with input as {"assessment_plan": {"schedule": {"annual_coverage_percent": 33, "three_year_coverage_percent": 100}}}
-	not violation_matching(violations, "III.G.2.d: The assessment schedule covers")
-	not violation_matching(violations, "III.G.2.d: The assessment schedule reaches")
+	violation_matching(violations, "III.G.2.d: The assessment schedule covers 33 percent")
+	v2 := data.tsa_pipeline.sd02_assessment_plan.violations with input as {"assessment_plan": {"schedule": {"annual_coverage_percent": 33.3, "three_year_coverage_percent": 100}}}
+	violation_matching(v2, "III.G.2.d: The assessment schedule covers 33.3 percent")
+}
+
+test_annual_coverage_of_one_third_is_compliant if {
+	every pct in [33.34, 100 / 3, 34, 50, 100] {
+		violations := data.tsa_pipeline.sd02_assessment_plan.violations with input as {"assessment_plan": {"schedule": {"annual_coverage_percent": pct, "three_year_coverage_percent": 100}}}
+		not violation_matching(violations, "III.G.2.d: The assessment schedule covers")
+		not violation_matching(violations, "III.G.2.d: The assessment schedule reaches")
+	}
+}
+
+test_annual_coverage_missing_null_or_string_violates if {
+	every bad in [null, "50", true] {
+		violations := data.tsa_pipeline.sd02_assessment_plan.violations with input as {"assessment_plan": {"schedule": {"annual_coverage_percent": bad, "three_year_coverage_percent": 100}}}
+		violation_matching(violations, "III.G.2.d: The assessment schedule covers")
+	}
+	missing := data.tsa_pipeline.sd02_assessment_plan.violations with input as {"assessment_plan": {"schedule": {"three_year_coverage_percent": 100}}}
+	violation_matching(missing, "III.G.2.d: The assessment schedule covers")
 }
 
 test_three_year_coverage_below_100_violates if {

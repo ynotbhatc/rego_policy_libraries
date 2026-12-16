@@ -25,9 +25,13 @@ import rego.v1
 # value is compared with it. Either one missing, or not a number, is a finding.
 # is_number guards every comparison: OPA orders null below numbers and strings
 # above them.
+# An organisation-defined value of zero or less is not a period, frequency or
+# count: it would make an "at least" check pass on anything and stands for
+# "never" or "no limit" on most platforms, so it is treated as not supplied.
 _odp(name) := v if {
 	v := input.org_defined[name]
 	is_number(v)
+	v > 0
 }
 
 _actual(path) := v if {
@@ -35,7 +39,19 @@ _actual(path) := v if {
 	is_number(v)
 }
 
-_at_most(path, name) if _actual(path) <= _odp(name)
+# _at_most is for intervals, timeouts and inactivity periods: an observed value
+# of zero or less means "never" or "disabled" and does not pass.
+# _elapsed_at_most is for time already elapsed (days since a review, days taken
+# to remediate), where zero is a real value and only a negative one is refused.
+_at_most(path, name) if {
+	_actual(path) > 0
+	_actual(path) <= _odp(name)
+}
+
+_elapsed_at_most(path, name) if {
+	_actual(path) >= 0
+	_actual(path) <= _odp(name)
+}
 
 _at_least(path, name) if _actual(path) >= _odp(name)
 
@@ -68,7 +84,7 @@ violation_3_3_1 contains msg if {
 	msg := concat("", [finding, _ev_input("audit.logging_enabled")])
 }
 
-violation_3_3_1 contains "3.3.1: evidence missing - input.org_defined.audit_log_retention_days (organisation-defined value, NIST SP 800-171A 3.3.1[e]) not supplied or not a number" if {
+violation_3_3_1 contains "3.3.1: evidence missing - input.org_defined.audit_log_retention_days (organisation-defined value, NIST SP 800-171A 3.3.1[e]) not supplied or not a number above zero" if {
 	not _odp("audit_log_retention_days")
 }
 
@@ -125,7 +141,7 @@ default compliant_3_3_3 := false
 
 compliant_3_3_3 if {
 	input.audit.event_review_process == true
-	_at_most(["audit", "last_review_days_ago"], "audit_event_review_interval_days")
+	_elapsed_at_most(["audit", "last_review_days_ago"], "audit_event_review_interval_days")
 }
 
 violation_3_3_3 contains msg if {
@@ -134,12 +150,17 @@ violation_3_3_3 contains msg if {
 	msg := concat("", [finding, _ev_input("audit.event_review_process")])
 }
 
-violation_3_3_3 contains "3.3.3: evidence missing - input.org_defined.audit_event_review_interval_days (organisation-defined value, NIST SP 800-171A 3.3.3[a]) not supplied or not a number" if {
+violation_3_3_3 contains "3.3.3: evidence missing - input.org_defined.audit_event_review_interval_days (organisation-defined value, NIST SP 800-171A 3.3.3[a]) not supplied or not a number above zero" if {
 	not _odp("audit_event_review_interval_days")
 }
 
 violation_3_3_3 contains "3.3.3: evidence missing - input.audit.last_review_days_ago not collected or not a number" if {
 	not _actual(["audit", "last_review_days_ago"])
+}
+
+violation_3_3_3 contains msg if {
+	_actual(["audit", "last_review_days_ago"]) < 0
+	msg := sprintf("3.3.3: input.audit.last_review_days_ago is %v; a negative number of days is not a measurement and does not pass", [_actual(["audit", "last_review_days_ago"])])
 }
 
 violation_3_3_3 contains msg if {

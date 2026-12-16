@@ -257,6 +257,8 @@ application_controls_score := score if {
 # The family scores are defined with their check lists below.
 
 # Application Controls Risk Assessment
+# Library reporting scale (threshold review 2026-12-04): the score bands below are this library's own and
+# are not taken from the Sarbanes-Oxley Act or a PCAOB standard; the label decides nothing by itself.
 application_controls_risk_level := "LOW" if {
 	is_number(application_controls_score)
 	application_controls_score >= 90
@@ -332,6 +334,8 @@ application_controls_effectiveness := effectiveness if {
 }
 
 # Helper function for effectiveness rating
+# Library reporting scale (threshold review 2026-12-04): the score bands below are this library's own and
+# are not taken from the Sarbanes-Oxley Act or a PCAOB standard; the label decides nothing by itself.
 _get_effectiveness_rating(score) := "EFFECTIVE" if {
 	is_number(score)
 	score >= 0.9
