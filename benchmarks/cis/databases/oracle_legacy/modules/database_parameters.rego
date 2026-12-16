@@ -193,8 +193,8 @@ parameter_violations contains violation if {
 
 # 3 or less. The limit here was 10, the value of an older Oracle edition's benchmark, so 4 to 10 passed. The
 # current modules of this library hold 3: cis/oracle/cis_oracle_19c.rego (19c v2.0.1 2.3.7, corrected in
-# #399) and cis_oracle_26ai.rego, whose workbook (CIS Oracle Database 26ai v1.0.0, 2.3.8) is titled
-# "Ensure 'SEC_MAX_FAILED_LOGIN_ATTEMPTS' Is Set To '3' Or Less".
+# #399) and cis_oracle_26ai.rego (CIS Oracle Database 26ai v1.0.0, recommendation 2.3.8: the workbook title
+# gives the limit as 3 or less).
 parameter_violations contains violation if {
 	input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS
 	to_number(input.parameters.SEC_MAX_FAILED_LOGIN_ATTEMPTS) > 3

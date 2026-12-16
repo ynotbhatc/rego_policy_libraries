@@ -53,8 +53,8 @@ ssh_config_lines := lines if {
 	]
 }
 
-# sshd keeps the first value it reads for a keyword: CIS RHEL 8 v4.0.0 5.1.9, 5.1.15 and 5.1.20 each note
-# "First occurrence of an option takes precedence". A later line with the required value does not undo
+# sshd keeps the first value it reads for a keyword, which CIS RHEL 8 v4.0.0 notes under 5.1.9, 5.1.15 and
+# 5.1.20 (the first occurrence of an option wins). A later line with the required value does not undo
 # an earlier one, so every keyword below is judged on its first line. (Keywords are matched as written and
 # Match blocks are not interpreted: the effective `sshd -T` output is what the per-release modules read.)
 ssh_first_line(keyword) := ssh_config_lines[idx[0]] if {
@@ -239,9 +239,8 @@ ssh_idle_timeout_configured if {
 	interval > 0
 	interval <= 300
 
-	# both must be greater than zero (CIS RHEL 8 v4.0.0 5.1.9 and RHEL 9 v3.0.0 5.1.10: "verify
-	# `ClientAliveInterval` and `ClientAliveCountMax` are greater than zero"); a count of 0 never ends an
-	# unresponsive session
+	# both must be greater than zero (the audit of CIS RHEL 8 v4.0.0 5.1.9 and RHEL 9 v3.0.0 5.1.10); a
+	# count of 0 never ends an unresponsive session
 	count_max > 0
 	count_max <= 3
 }
@@ -252,7 +251,7 @@ default ssh_login_grace_time_limited := false
 ssh_login_grace_time_limited if {
 	grace_time := to_number(split(ssh_first_line("LoginGraceTime"), " ")[1])
 
-	# 1 to 60 seconds (CIS RHEL 8 v4.0.0 5.1.15: "`1` and `60` seconds"); 0 is no limit in sshd
+	# 1 to 60 seconds (CIS RHEL 8 v4.0.0 5.1.15); 0 is no limit in sshd
 	grace_time > 0
 	grace_time <= 60
 }

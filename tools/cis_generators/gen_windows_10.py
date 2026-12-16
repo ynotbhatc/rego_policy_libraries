@@ -129,8 +129,8 @@ REGISTRY_OVERRIDES = {
     "18.10.16.7": ("reg", EQ, 0),            # the audit text gives no value; the title says Disabled
     "18.10.17.1": ("reg", NE, 3),            # anything other than 3 (Internet peering)
     # "or less" / "or fewer" bounds that 0 does not meet, as the Server generators hold them: 0 is the default
-    # for 18.5.12 and means no warning event is generated (the workbook's Default Value: "0%. (No warning event
-    # is generated.)"); 18.9.26.6 accepts 1-365 days (the Microsoft LAPS policy reference the workbook cites),
+    # for 18.5.12 and means no warning event is generated (the workbook's default value says so); 18.9.26.6
+    # accepts 1-365 days (the Microsoft LAPS policy reference the workbook cites),
     # so 0 is not a configured age
     "18.5.12": ("reg", LE_NOT0, 90),
     "18.9.26.6": ("reg", LE_NOT0, 30),

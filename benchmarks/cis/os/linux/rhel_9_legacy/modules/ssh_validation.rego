@@ -531,9 +531,9 @@ violations contains {
 # CIS 5.1.20 - SSH MaxStartups must be explicitly configured
 # =============================================================================
 
-# 10:30:60 or more restrictive, each part compared (CIS RHEL 9 v3.0.0 5.1.18: "verify `MaxStartups` is
-# `10:30:60` or more restrictive", audit: a[1] > 10 || a[2] > 30 || a[3] > 60 is reported). Any value holding
-# a colon passed here before 2026-12-16 (100:100:100 did).
+# 10:30:60 or more restrictive, each part compared (CIS RHEL 9 v3.0.0 5.1.18: the audit reports a start over
+# 10, a rate over 30 or a full count over 60). Any value holding a colon passed here before 2026-12-16
+# (100:100:100 did).
 validate_ssh_max_startups if {
 	is_string(input.ssh.config.MaxStartups)
 	m := regex.find_all_string_submatch_n(`^\s*(\d+):(\d+):(\d+)\s*$`, input.ssh.config.MaxStartups, 1)
