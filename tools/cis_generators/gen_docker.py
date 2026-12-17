@@ -89,8 +89,10 @@ def owner(cid, kw, what, key, grp="root"):
 
 
 def mode(cid, kw, what, key, most, bad):
-    return fact(cid, kw, f"{what} must have mode {most} or stricter", [f'_file_known("{key}")'], f"docker.files.{key}",
-                [f'_mode_ok("{key}", "{most}")'], rep(f"/docker/files/{key}/mode", bad), rm(f"/docker/files/{key}"))
+    c = fact(cid, kw, f"{what} must have mode {most} or stricter", [f'_file_known("{key}")'], f"docker.files.{key}",
+             [f'_mode_ok("{key}", "{most}")'], rep(f"/docker/files/{key}/mode", bad), rm(f"/docker/files/{key}"))
+    c["modes"] = [{"label": f"docker.files.{key}.mode", "expr": f"{D}.files.{key}.mode"}]  # see cis_genlib.emit_control
+    return c
 
 
 # ── per-container / per-image checks: every collected item must satisfy the predicate ────────────────────────────
@@ -229,7 +231,9 @@ C = [
     fact("3.8", "registry certificate", "registry certificate files must have mode 444 or stricter",
          [f"is_array({D}.files.registry_certs)"], "docker.files.registry_certs",
          [f'every f in {D}.files.registry_certs {{ mode_within(f.mode, "444") }}'],
-         rep("/docker/files/registry_certs/0/mode", "644"), rm("/docker/files/registry_certs")),
+         rep("/docker/files/registry_certs/0/mode", "644"), rm("/docker/files/registry_certs"))
+    | {"modes": [{"label": "docker.files.registry_certs[%v].mode", "iter": f"some k, x in {D}.files.registry_certs",
+                  "expr": "x.mode"}]},
     owner("3.9", "ca certificate", "the daemon TLS CA certificate", "tls_ca_cert"),
     mode("3.10", "ca certificate", "the daemon TLS CA certificate", "tls_ca_cert", "444", "644"),
     owner("3.11", "server certificate file", "the daemon TLS server certificate", "tls_server_cert"),
@@ -1028,7 +1032,7 @@ test_stopped_container_skips_runtime_only_checks if {{
 	"old" in r.offenders["5.5"]
 }}
 
-# file modes are octal bit masks
+# file modes are octal bit masks, read from a string only: the JSON numbers 640 and 420 (the stat mode of 0644) are not
 test_mode_within_is_a_bit_mask if {{
 	b.mode_within("644", "644")
 	b.mode_within("0600", "644")
@@ -1041,7 +1045,8 @@ test_mode_within_is_a_bit_mask if {{
 	not b.mode_within("rw-r--r--", "644")
 	not b.mode_within("", "644")
 	not b.mode_within("800", "755")
-	b.mode_within(640, "644")
+	not b.mode_within(640, "644")
+	not b.mode_within(420, "644")
 }}
 
 test_file_absent_on_host_is_not_applicable_but_unknown_is_missing if {{

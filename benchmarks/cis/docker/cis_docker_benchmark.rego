@@ -368,9 +368,12 @@ _mode_ok(k, most) if {
 	mode_within(x.mode, most)
 }
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
@@ -379,6 +382,9 @@ octal(s) := n if {
 
 # true when mode grants nothing beyond most (both octal strings): a bit mask, never a string or decimal comparison
 mode_within(mode, most) if bits.and(octal(mode), bits.and(bits.negate(octal(most)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
 
 # ── daemon ───────────────────────────────────────────────────────────────────
 _d(k, dflt) := object.get(input.docker.daemon, k, dflt)
@@ -1574,10 +1580,26 @@ _v_daemon_files contains "3.2: evidence missing — docker.files.docker_service 
 	not e_3_2
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_2 contains msg if {
+	_applies("3.2")
+	e_3_2
+	not r_3_2
+	v := input.docker.files.docker_service.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.2: evidence invalid — docker.files.docker_service.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_2
+}
+
 _v_daemon_files contains "3.2: the docker.service unit file must have mode 644 or stricter" if {
 	_applies("3.2")
 	e_3_2
 	not r_3_2
+	count(x_3_2) == 0
 }
 
 # 3.3 (Automated, Level 1 - Docker - Linux)
@@ -1622,10 +1644,26 @@ _v_daemon_files contains "3.4: evidence missing — docker.files.docker_socket_u
 	not e_3_4
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_4 contains msg if {
+	_applies("3.4")
+	e_3_4
+	not r_3_4
+	v := input.docker.files.docker_socket_unit.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.4: evidence invalid — docker.files.docker_socket_unit.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_4
+}
+
 _v_daemon_files contains "3.4: the docker.socket unit file must have mode 644 or stricter" if {
 	_applies("3.4")
 	e_3_4
 	not r_3_4
+	count(x_3_4) == 0
 }
 
 # 3.5 (Automated, Level 1 - Docker - Linux)
@@ -1670,10 +1708,26 @@ _v_daemon_files contains "3.6: evidence missing — docker.files.etc_docker not 
 	not e_3_6
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_6 contains msg if {
+	_applies("3.6")
+	e_3_6
+	not r_3_6
+	v := input.docker.files.etc_docker.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.6: evidence invalid — docker.files.etc_docker.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_6
+}
+
 _v_daemon_files contains "3.6: the /etc/docker directory must have mode 755 or stricter" if {
 	_applies("3.6")
 	e_3_6
 	not r_3_6
+	count(x_3_6) == 0
 }
 
 # 3.7 (Manual, Level 1 - Docker - Linux) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -1718,10 +1772,27 @@ _v_daemon_files contains "3.8: evidence missing — docker.files.registry_certs 
 	not e_3_8
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_8 contains msg if {
+	_applies("3.8")
+	e_3_8
+	not r_3_8
+	some k, x in input.docker.files.registry_certs
+	v := x.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.8: evidence invalid — docker.files.registry_certs[%v].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [k, type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_8
+}
+
 _v_daemon_files contains "3.8: registry certificate files must have mode 444 or stricter" if {
 	_applies("3.8")
 	e_3_8
 	not r_3_8
+	count(x_3_8) == 0
 }
 
 # 3.9 (Manual, Level 1 - Docker - Linux) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -1766,10 +1837,26 @@ _v_daemon_files contains "3.10: evidence missing — docker.files.tls_ca_cert no
 	not e_3_10
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_10 contains msg if {
+	_applies("3.10")
+	e_3_10
+	not r_3_10
+	v := input.docker.files.tls_ca_cert.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.10: evidence invalid — docker.files.tls_ca_cert.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_10
+}
+
 _v_daemon_files contains "3.10: the daemon TLS CA certificate must have mode 444 or stricter" if {
 	_applies("3.10")
 	e_3_10
 	not r_3_10
+	count(x_3_10) == 0
 }
 
 # 3.11 (Manual, Level 1 - Docker - Linux) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -1814,10 +1901,26 @@ _v_daemon_files contains "3.12: evidence missing — docker.files.tls_server_cer
 	not e_3_12
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_12 contains msg if {
+	_applies("3.12")
+	e_3_12
+	not r_3_12
+	v := input.docker.files.tls_server_cert.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.12: evidence invalid — docker.files.tls_server_cert.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_12
+}
+
 _v_daemon_files contains "3.12: the daemon TLS server certificate must have mode 444 or stricter" if {
 	_applies("3.12")
 	e_3_12
 	not r_3_12
+	count(x_3_12) == 0
 }
 
 # 3.13 (Manual, Level 1 - Docker - Linux) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -1862,10 +1965,26 @@ _v_daemon_files contains "3.14: evidence missing — docker.files.tls_server_key
 	not e_3_14
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_14 contains msg if {
+	_applies("3.14")
+	e_3_14
+	not r_3_14
+	v := input.docker.files.tls_server_key.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.14: evidence invalid — docker.files.tls_server_key.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_14
+}
+
 _v_daemon_files contains "3.14: the daemon TLS server key must have mode 400 or stricter" if {
 	_applies("3.14")
 	e_3_14
 	not r_3_14
+	count(x_3_14) == 0
 }
 
 # 3.15 (Automated, Level 1 - Docker - Linux)
@@ -1910,10 +2029,26 @@ _v_daemon_files contains "3.16: evidence missing — docker.files.docker_sock no
 	not e_3_16
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_16 contains msg if {
+	_applies("3.16")
+	e_3_16
+	not r_3_16
+	v := input.docker.files.docker_sock.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.16: evidence invalid — docker.files.docker_sock.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_16
+}
+
 _v_daemon_files contains "3.16: the Docker socket must have mode 660 or stricter" if {
 	_applies("3.16")
 	e_3_16
 	not r_3_16
+	count(x_3_16) == 0
 }
 
 # 3.17 (Manual, Level 2 - Docker - Linux) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -1958,10 +2093,26 @@ _v_daemon_files contains "3.18: evidence missing — docker.files.daemon_json no
 	not e_3_18
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_18 contains msg if {
+	_applies("3.18")
+	e_3_18
+	not r_3_18
+	v := input.docker.files.daemon_json.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.18: evidence invalid — docker.files.daemon_json.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_18
+}
+
 _v_daemon_files contains "3.18: the daemon.json file must have mode 644 or stricter" if {
 	_applies("3.18")
 	e_3_18
 	not r_3_18
+	count(x_3_18) == 0
 }
 
 # 3.19 (Manual, Level 2 - Docker - Linux) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -2006,10 +2157,26 @@ _v_daemon_files contains "3.20: evidence missing — docker.files.etc_default_do
 	not e_3_20
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_20 contains msg if {
+	_applies("3.20")
+	e_3_20
+	not r_3_20
+	v := input.docker.files.etc_default_docker.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.20: evidence invalid — docker.files.etc_default_docker.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_20
+}
+
 _v_daemon_files contains "3.20: the /etc/default/docker file must have mode 644 or stricter" if {
 	_applies("3.20")
 	e_3_20
 	not r_3_20
+	count(x_3_20) == 0
 }
 
 # 3.21 (Manual, Level 2 - Docker - Linux) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -2030,10 +2197,26 @@ _v_daemon_files contains "3.21: evidence missing — docker.files.etc_sysconfig_
 	not e_3_21
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_21 contains msg if {
+	_applies("3.21")
+	e_3_21
+	not r_3_21
+	v := input.docker.files.etc_sysconfig_docker.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.21: evidence invalid — docker.files.etc_sysconfig_docker.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_21
+}
+
 _v_daemon_files contains "3.21: the /etc/sysconfig/docker file must have mode 644 or stricter" if {
 	_applies("3.21")
 	e_3_21
 	not r_3_21
+	count(x_3_21) == 0
 }
 
 # 3.22 (Manual, Level 2 - Docker - Linux) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -2102,10 +2285,26 @@ _v_daemon_files contains "3.24: evidence missing — docker.files.containerd_soc
 	not e_3_24
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_24 contains msg if {
+	_applies("3.24")
+	e_3_24
+	not r_3_24
+	v := input.docker.files.containerd_sock.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.24: evidence invalid — docker.files.containerd_sock.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_daemon_files contains msg if {
+	some msg in x_3_24
+}
+
 _v_daemon_files contains "3.24: the containerd socket must have mode 660 or stricter" if {
 	_applies("3.24")
 	e_3_24
 	not r_3_24
+	count(x_3_24) == 0
 }
 
 _ok_4_1(c) if {

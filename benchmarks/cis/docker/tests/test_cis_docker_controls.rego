@@ -610,7 +610,7 @@ test_stopped_container_skips_runtime_only_checks if {
 	"old" in r.offenders["5.5"]
 }
 
-# file modes are octal bit masks
+# file modes are octal bit masks, read from a string only: the JSON numbers 640 and 420 (the stat mode of 0644) are not
 test_mode_within_is_a_bit_mask if {
 	b.mode_within("644", "644")
 	b.mode_within("0600", "644")
@@ -623,7 +623,8 @@ test_mode_within_is_a_bit_mask if {
 	not b.mode_within("rw-r--r--", "644")
 	not b.mode_within("", "644")
 	not b.mode_within("800", "755")
-	b.mode_within(640, "644")
+	not b.mode_within(640, "644")
+	not b.mode_within(420, "644")
 }
 
 test_file_absent_on_host_is_not_applicable_but_unknown_is_missing if {
