@@ -757,6 +757,11 @@
         "id": "cis_debian_11-CIS-4.1.4.1_obj.1",
         "name": "assessment-objective",
         "prose": "Audit log permissions too permissive (mode: %s, should be 0640 or less)"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.1.4.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — auditd.log_permissions.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -1128,20 +1133,30 @@
        {
         "id": "cis_debian_11-CIS-1.4.2_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — grub.config_owner not collected"
+        "prose": "evidence invalid — grub.config_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_debian_11-CIS-1.4.2_obj.3",
         "name": "assessment-objective",
-        "prose": "GRUB configuration file is owned by %s, should be root"
+        "prose": "evidence missing — grub.config_owner not collected"
        },
        {
         "id": "cis_debian_11-CIS-1.4.2_obj.4",
         "name": "assessment-objective",
-        "prose": "GRUB configuration file has mode %s, should be 0400 or 0600"
+        "prose": "GRUB configuration file is owned by %s, should be root"
        },
        {
         "id": "cis_debian_11-CIS-1.4.2_obj.5",
+        "name": "assessment-objective",
+        "prose": "GRUB configuration file has mode %s, should be 0400 or 0600"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.4.2_obj.6",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — initial_setup.grub_config_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.4.2_obj.7",
         "name": "assessment-objective",
         "prose": "GRUB configuration file is not owned by root"
        }
@@ -1818,10 +1833,15 @@
        {
         "id": "cis_debian_11-CIS-5.1.2_obj.4",
         "name": "assessment-objective",
-        "prose": "/etc/crontab owned by %s, should be root"
+        "prose": "evidence invalid — cron.crontab_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_debian_11-CIS-5.1.2_obj.5",
+        "name": "assessment-objective",
+        "prose": "/etc/crontab owned by %s, should be root"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.1.2_obj.6",
         "name": "assessment-objective",
         "prose": "/etc/crontab group is %s, should be root"
        }
@@ -1871,6 +1891,11 @@
        {
         "id": "cis_debian_11-CIS-5.1.3_obj.3",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_hourly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.1.3_obj.4",
+        "name": "assessment-objective",
         "prose": "/etc/cron.hourly owned by %s, should be root"
        }
       ],
@@ -1918,6 +1943,11 @@
        },
        {
         "id": "cis_debian_11-CIS-5.1.4_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_daily_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.1.4_obj.4",
         "name": "assessment-objective",
         "prose": "/etc/cron.daily owned by %s, should be root"
        }
@@ -1967,6 +1997,11 @@
        {
         "id": "cis_debian_11-CIS-5.1.5_obj.3",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_weekly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.1.5_obj.4",
+        "name": "assessment-objective",
         "prose": "/etc/cron.weekly owned by %s, should be root"
        }
       ],
@@ -2015,6 +2050,11 @@
        {
         "id": "cis_debian_11-CIS-5.1.6_obj.3",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_monthly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.1.6_obj.4",
+        "name": "assessment-objective",
         "prose": "/etc/cron.monthly owned by %s, should be root"
        }
       ],
@@ -2062,6 +2102,11 @@
        },
        {
         "id": "cis_debian_11-CIS-5.1.7_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_d_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.1.7_obj.4",
         "name": "assessment-objective",
         "prose": "/etc/cron.d owned by %s, should be root"
        }
@@ -2112,6 +2157,11 @@
         "id": "cis_debian_11-CIS-5.1.8_obj.3",
         "name": "assessment-objective",
         "prose": "/etc/cron.allow has mode %s, should be 0640 or more restrictive"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.1.8_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_allow_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -2160,6 +2210,11 @@
         "id": "cis_debian_11-CIS-5.1.9_obj.3",
         "name": "assessment-objective",
         "prose": "/etc/at.allow has mode %s, should be 0640 or more restrictive"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.1.9_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.at_allow_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -3561,10 +3616,15 @@
        {
         "id": "cis_debian_11-CIS-1.7.1_obj.1",
         "name": "assessment-objective",
-        "prose": "/etc/motd contains sensitive system information"
+        "prose": "evidence invalid — initial_setup.motd_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_debian_11-CIS-1.7.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "/etc/motd contains sensitive system information"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.7.1_obj.3",
         "name": "assessment-objective",
         "prose": "/etc/motd does not exist"
        }
@@ -3609,6 +3669,11 @@
        {
         "id": "cis_debian_11-CIS-1.7.2_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — initial_setup.issue_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.7.2_obj.3",
+        "name": "assessment-objective",
         "prose": "/etc/issue contains sensitive system information"
        }
       ],
@@ -3651,6 +3716,11 @@
        },
        {
         "id": "cis_debian_11-CIS-1.7.3_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — initial_setup.issue_net_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.7.3_obj.3",
         "name": "assessment-objective",
         "prose": "/etc/issue.net contains sensitive system information"
        }
@@ -4230,6 +4300,11 @@
         "id": "cis_debian_11-CIS-4.2.1.4_stmt",
         "name": "statement",
         "prose": "rsyslog FileCreateMode not secure (current: %s, expected: 0640 or 0600)"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.2.1.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — rsyslog.file_create_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -6902,10 +6977,15 @@
        {
         "id": "cis_debian_11-CIS-5.2.1_obj.2",
         "name": "assessment-objective",
-        "prose": "/etc/ssh/sshd_config owned by %s, should be root"
+        "prose": "evidence invalid — ssh.sshd_config_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_debian_11-CIS-5.2.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "/etc/ssh/sshd_config owned by %s, should be root"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.1_obj.4",
         "name": "assessment-objective",
         "prose": "/etc/ssh/sshd_config group is %s, should be root"
        }
@@ -6946,6 +7026,11 @@
         "id": "cis_debian_11-CIS-5.2.2_obj.1",
         "name": "assessment-objective",
         "prose": "SSH private host key %s has mode %s, should be 0600"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — ssh.private_key_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -6984,6 +7069,11 @@
         "id": "cis_debian_11-CIS-5.2.3_obj.1",
         "name": "assessment-objective",
         "prose": "SSH public host key %s has mode %s, should be 0644"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.3_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — ssh.public_key_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -8126,6 +8216,11 @@
         "id": "cis_debian_11-CIS-5.3.8_obj.1",
         "name": "assessment-objective",
         "prose": "/etc/sudoers has mode %s, should be 0440"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.3.8_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — sudo.sudoers_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"

@@ -86,16 +86,20 @@ _truthy(v) if {
 # an organizational attestation (SA / ISSO documentation the check text asks for)
 _attested(key) if input.attest[key] == true
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file. A mode that is
+# not a string of octal digits leaves the rule Open.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
 
 # an offender under /usr/libexec (a path, or an ls -l line ending in one)

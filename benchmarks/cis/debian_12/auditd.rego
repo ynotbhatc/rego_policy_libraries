@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 95
+#     checks: 99
 #     cited: 48
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_debian_12.auditd
 
 # CIS Debian Linux 12 Benchmark v2.0.1, Section 6.2: System Auditing (auditd).
@@ -29,17 +29,24 @@ compliant if count(violations) == 0
 
 controls := ["6.2.1.1", "6.2.1.2", "6.2.1.3", "6.2.1.4", "6.2.2.1", "6.2.2.2", "6.2.2.3", "6.2.2.4", "6.2.3.1", "6.2.3.2", "6.2.3.3", "6.2.3.4", "6.2.3.5", "6.2.3.6", "6.2.3.7", "6.2.3.8", "6.2.3.9", "6.2.3.10", "6.2.3.11", "6.2.3.12", "6.2.3.13", "6.2.3.14", "6.2.3.15", "6.2.3.16", "6.2.3.17", "6.2.3.18", "6.2.3.19", "6.2.3.20", "6.2.3.21", "6.2.3.22", "6.2.3.23", "6.2.3.24", "6.2.3.25", "6.2.3.26", "6.2.3.27", "6.2.3.28", "6.2.3.29", "6.2.3.30", "6.2.4.1", "6.2.4.2", "6.2.4.3", "6.2.4.4", "6.2.4.5", "6.2.4.6", "6.2.4.7", "6.2.4.8", "6.2.4.9", "6.2.4.10"]
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits. Anything else that was
+# sent (a number, a boolean, a list, other text) is evidence a check cannot read, never a pass.
+mode_readable(m) if octal(m) >= 0
 
 # Active (non-blank, non-comment) lines of a configuration text.
 active_lines(text) := [l |
@@ -1207,9 +1214,22 @@ p_6_2_4_1 if {
 
 violations contains "6.2.4.1: evidence missing — auditd.log_dir_permissions.mode not collected" if not e_6_2_4_1
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_6_2_4_1 contains msg if {
+	e_6_2_4_1
+	not p_6_2_4_1
+	v := input.auditd.log_dir_permissions.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("6.2.4.1: evidence invalid — auditd.log_dir_permissions.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_6_2_4_1
+
 violations contains "6.2.4.1: not met — the audit log file directory mode must be explicitly configured" if {
 	e_6_2_4_1
 	not p_6_2_4_1
+	count(x_6_2_4_1) == 0
 }
 
 # 6.2.4.2 (Automated; Level 2 - Server, Level 2 - Workstation)
@@ -1229,9 +1249,23 @@ p_6_2_4_2 if {
 
 violations contains "6.2.4.2: evidence missing — auditd.log_files not collected" if not e_6_2_4_2
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_6_2_4_2 contains msg if {
+	e_6_2_4_2
+	not p_6_2_4_2
+	some f in input.auditd.log_files
+	v := f.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("6.2.4.2: evidence invalid — auditd.log_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_6_2_4_2
+
 violations contains "6.2.4.2: not met — audit log files mode must be explicitly configured" if {
 	e_6_2_4_2
 	not p_6_2_4_2
+	count(x_6_2_4_2) == 0
 }
 
 # 6.2.4.3 (Automated; Level 2 - Server, Level 2 - Workstation)
@@ -1297,9 +1331,23 @@ p_6_2_4_5 if {
 
 violations contains "6.2.4.5: evidence missing — auditd.config_files not collected" if not e_6_2_4_5
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_6_2_4_5 contains msg if {
+	e_6_2_4_5
+	not p_6_2_4_5
+	some f in input.auditd.config_files
+	v := f.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("6.2.4.5: evidence invalid — auditd.config_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_6_2_4_5
+
 violations contains "6.2.4.5: not met — audit configuration files mode must be explicitly configured" if {
 	e_6_2_4_5
 	not p_6_2_4_5
+	count(x_6_2_4_5) == 0
 }
 
 # 6.2.4.6 (Automated; Level 2 - Server, Level 2 - Workstation)
@@ -1363,9 +1411,23 @@ p_6_2_4_8 if {
 
 violations contains "6.2.4.8: evidence missing — auditd.tools (all six tools) not collected" if not e_6_2_4_8
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_6_2_4_8 contains msg if {
+	e_6_2_4_8
+	not p_6_2_4_8
+	some f in input.auditd.tools
+	v := f.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("6.2.4.8: evidence invalid — auditd.tools[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_6_2_4_8
+
 violations contains "6.2.4.8: not met — audit tools mode must be explicitly configured" if {
 	e_6_2_4_8
 	not p_6_2_4_8
+	count(x_6_2_4_8) == 0
 }
 
 # 6.2.4.9 (Automated; Level 2 - Server, Level 2 - Workstation)

@@ -926,14 +926,17 @@ def emit_module(name, ids, recs):
              "default collection_timestamp := null", "",
              "collection_timestamp := input.collection_timestamp", ""]
     lines += R.HELPERS.strip("\n").split("\n") + [""]
+    helper_text = R.HELPERS   # every helper this module carries: where a control's file modes are looked up
     for sec in sorted({getattr(L[r], "rhel_section", None) for r in ids} - {None}):
         t = rhel_extra(sec)
         if t:
             lines += [f"# ── helpers of the RHEL 9 checks reused here ({sec}) ──"] + t.strip("\n").split("\n") + [""]
+            helper_text += t
     if name in AL_EXTRA:
         lines += AL_EXTRA[name].strip("\n").split("\n") + [""]
+        helper_text += AL_EXTRA[name]
     for rid in ids:
-        lines += R.emit_control(rid, recs[rid], L[rid])
+        lines += R.emit_control(rid, recs[rid], L[rid], helper_text)
     return "\n".join(lines).rstrip("\n") + "\n"
 
 

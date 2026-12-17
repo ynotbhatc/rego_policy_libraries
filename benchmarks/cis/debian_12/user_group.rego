@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 20
+#     checks: 22
 #     cited: 10
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_debian_12.user_group
 
 # CIS Debian Linux 12 Benchmark v2.0.1, Section 7.2: Local User and Group Settings.
@@ -29,17 +29,24 @@ compliant if count(violations) == 0
 
 controls := ["7.2.1", "7.2.2", "7.2.3", "7.2.4", "7.2.5", "7.2.6", "7.2.7", "7.2.8", "7.2.9", "7.2.10"]
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits. Anything else that was
+# sent (a number, a boolean, a list, other text) is evidence a check cannot read, never a pass.
+mode_readable(m) if octal(m) >= 0
 
 # Active (non-blank, non-comment) lines of a configuration text.
 active_lines(text) := [l |
@@ -410,9 +417,23 @@ p_7_2_9 if {
 
 violations contains "7.2.9: evidence missing — user_group.interactive_homes not collected" if not e_7_2_9
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_2_9 contains msg if {
+	e_7_2_9
+	not p_7_2_9
+	some h in input.user_group.interactive_homes
+	v := h.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.2.9: evidence invalid — user_group.interactive_homes[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_2_9
+
 violations contains "7.2.9: not met — local interactive user home directories must be explicitly configured" if {
 	e_7_2_9
 	not p_7_2_9
+	count(x_7_2_9) == 0
 }
 
 # 7.2.10 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -431,7 +452,21 @@ p_7_2_10 if {
 
 violations contains "7.2.10: evidence missing — user_group.dotfiles not collected" if not e_7_2_10
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_2_10 contains msg if {
+	e_7_2_10
+	not p_7_2_10
+	some d in input.user_group.dotfiles
+	v := d.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.2.10: evidence invalid — user_group.dotfiles[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_2_10
+
 violations contains "7.2.10: not met — local interactive user dot files access must be explicitly configured" if {
 	e_7_2_10
 	not p_7_2_10
+	count(x_7_2_10) == 0
 }

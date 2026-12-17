@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 25
+#     checks: 26
 #     cited: 14
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_debian_11.logging
 
 # DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README) - Section 4.2: Logging Configuration
@@ -41,17 +41,31 @@ violations := array.concat(
 	[v | some v in log_file_violations],
 )
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
+
+# true for a value that was sent and is not a file mode (a number, a boolean, a list, other text): evidence a
+# check cannot read, never a pass. Undefined for a fact that was not sent or is null: the rules above and below
+# report those as before.
+mode_unreadable(m) if {
+	m != null
+	not mode_readable(m)
+}
 
 has_key(obj, k) if {
 	_ = obj[k]
@@ -102,8 +116,16 @@ journald_violations contains msg if {
 
 # CIS 4.2.1.4: rsyslog default file permissions
 rsyslog_violations contains msg if {
+	not mode_unreadable(object.get(input_doc, ["rsyslog", "file_create_mode"], null))
 	not mode_within(object.get(input_doc, ["rsyslog", "file_create_mode"], ""), "0640")
 	msg := sprintf("CIS 4.2.1.4: rsyslog FileCreateMode not secure (current: %s, expected: 0640 or 0600)", [object.get(input_doc, ["rsyslog", "file_create_mode"], "not collected")])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+rsyslog_violations contains msg if {
+	v := input_doc.rsyslog.file_create_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 4.2.1.4: evidence invalid — rsyslog.file_create_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 # CIS 4.2.1.5: Logging configured

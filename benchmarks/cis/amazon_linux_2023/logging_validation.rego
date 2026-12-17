@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, amazon-linux]
 #   coverage:
-#     checks: 27
+#     checks: 29
 #     cited: 20
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_amazon_linux_2023.logging
 
 # CIS Amazon Linux 2023 Benchmark v1.0.0, Sections 5.1, 5.3: System Logging (rsyslog, journald), logrotate.
@@ -46,17 +46,24 @@ default collection_timestamp := null
 
 collection_timestamp := input.collection_timestamp
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits. Anything else that was
+# sent (a number, a boolean, a list, other text) is evidence a check cannot read, never a pass.
+mode_readable(m) if octal(m) >= 0
 
 # Active (non-blank, non-comment) lines of a configuration text.
 active_lines(text) := [l |
@@ -352,9 +359,22 @@ p_5_1_1_4 if {
 
 violations contains "5.1.1.4: evidence missing — rsyslog.installed/file_create_mode not collected" if not e_5_1_1_4
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_5_1_1_4 contains msg if {
+	e_5_1_1_4
+	not p_5_1_1_4
+	v := input.rsyslog.file_create_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("5.1.1.4: evidence invalid — rsyslog.file_create_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_5_1_1_4
+
 violations contains "5.1.1.4: not met — owner, group, and mode of rsyslog default file must be tightened" if {
 	e_5_1_1_4
 	not p_5_1_1_4
+	count(x_5_1_1_4) == 0
 }
 
 # 5.1.1.5 (Manual; Level 1 - Server)
@@ -581,9 +601,23 @@ p_5_1_3 if {
 
 violations contains "5.1.3: evidence missing — log_file_permissions.analysis not collected" if not e_5_1_3
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_5_1_3 contains msg if {
+	e_5_1_3
+	not p_5_1_3
+	some f in input.log_file_permissions.analysis
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("5.1.3: evidence invalid — log_file_permissions.analysis[].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_5_1_3
+
 violations contains "5.1.3: not met — all logfiles must have appropriate permissions and ownership" if {
 	e_5_1_3
 	not p_5_1_3
+	count(x_5_1_3) == 0
 }
 
 # 5.3 (Manual; Level 1 - Server)

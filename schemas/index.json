@@ -156,7 +156,7 @@
   "cis.rhel_10": {
    "derivation": "paths-only",
    "schema": "schemas/input/cis.rhel_10/schema.json",
-   "known_paths": 26,
+   "known_paths": 28,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/rhel_10/"
@@ -417,7 +417,7 @@
   "cis_rhel10": {
    "derivation": "paths-only",
    "schema": "schemas/input/cis_rhel10/schema.json",
-   "known_paths": 26,
+   "known_paths": 28,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/rhel_10/"

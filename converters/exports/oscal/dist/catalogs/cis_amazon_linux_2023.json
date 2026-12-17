@@ -1563,10 +1563,15 @@
        {
         "id": "cis_amazon_linux_2023-5.2.4.1_obj.1",
         "name": "assessment-objective",
-        "prose": "not met — audit log files must be mode 0640 or less permissive"
+        "prose": "evidence invalid — auditd.log_permissions.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_amazon_linux_2023-5.2.4.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "not met — audit log files must be mode 0640 or less permissive"
+       },
+       {
+        "id": "cis_amazon_linux_2023-5.2.4.1_obj.3",
         "name": "assessment-objective",
         "prose": "audit log files must be mode 0640 or less permissive"
        }
@@ -1704,10 +1709,15 @@
        {
         "id": "cis_amazon_linux_2023-5.2.4.4_obj.1",
         "name": "assessment-objective",
-        "prose": "not met — the audit log directory must be 0750 or more restrictive"
+        "prose": "evidence invalid — auditd.log_dir_permissions.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_amazon_linux_2023-5.2.4.4_obj.2",
+        "name": "assessment-objective",
+        "prose": "not met — the audit log directory must be 0750 or more restrictive"
+       },
+       {
+        "id": "cis_amazon_linux_2023-5.2.4.4_obj.3",
         "name": "assessment-objective",
         "prose": "the audit log directory must be 0750 or more restrictive"
        }
@@ -1751,10 +1761,15 @@
        {
         "id": "cis_amazon_linux_2023-5.2.4.5_obj.1",
         "name": "assessment-objective",
-        "prose": "not met — audit configuration files must be 640 or more restrictive"
+        "prose": "evidence invalid — auditd.config_permissions[].stat.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_amazon_linux_2023-5.2.4.5_obj.2",
+        "name": "assessment-objective",
+        "prose": "not met — audit configuration files must be 640 or more restrictive"
+       },
+       {
+        "id": "cis_amazon_linux_2023-5.2.4.5_obj.3",
         "name": "assessment-objective",
         "prose": "audit configuration files must be 640 or more restrictive"
        }
@@ -1892,10 +1907,15 @@
        {
         "id": "cis_amazon_linux_2023-5.2.4.8_obj.1",
         "name": "assessment-objective",
-        "prose": "not met — audit tools must be 755 or more restrictive"
+        "prose": "evidence invalid — auditd.tools_permissions[].stat.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_amazon_linux_2023-5.2.4.8_obj.2",
+        "name": "assessment-objective",
+        "prose": "not met — audit tools must be 755 or more restrictive"
+       },
+       {
+        "id": "cis_amazon_linux_2023-5.2.4.8_obj.3",
         "name": "assessment-objective",
         "prose": "audit tools must be 755 or more restrictive"
        }
@@ -2198,10 +2218,20 @@
        {
         "id": "cis_amazon_linux_2023-1.4.1_obj.1",
         "name": "assessment-objective",
-        "prose": "not met — owner, group, and mode of bootloader config must be tightened"
+        "prose": "evidence invalid — boot_security.grub_cfg_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_amazon_linux_2023-1.4.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — boot_security.grub_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-1.4.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "not met — owner, group, and mode of bootloader config must be tightened"
+       },
+       {
+        "id": "cis_amazon_linux_2023-1.4.1_obj.4",
         "name": "assessment-objective",
         "prose": "owner, group, and mode of bootloader config must be tightened"
        }
@@ -4745,6 +4775,11 @@
        {
         "id": "cis_amazon_linux_2023-1.7.4_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — initial_setup.motd_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-1.7.4_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/motd must be tightened"
        }
       ],
@@ -4792,6 +4827,11 @@
        {
         "id": "cis_amazon_linux_2023-1.7.5_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — initial_setup.issue_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-1.7.5_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/issue must be tightened"
        }
       ],
@@ -4838,6 +4878,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-1.7.6_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — initial_setup.issue_net_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-1.7.6_obj.3",
         "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/issue.net must be tightened"
        }
@@ -7305,6 +7350,11 @@
        {
         "id": "cis_amazon_linux_2023-4.1.2_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.crontab_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.1.2_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/crontab must be tightened"
        }
       ],
@@ -7351,6 +7401,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-4.1.3_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_hourly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.1.3_obj.3",
         "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/cron.hourly must be tightened"
        }
@@ -7399,6 +7454,11 @@
        {
         "id": "cis_amazon_linux_2023-4.1.4_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_daily_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.1.4_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/cron.daily must be tightened"
        }
       ],
@@ -7445,6 +7505,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-4.1.5_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_weekly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.1.5_obj.3",
         "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/cron.weekly must be tightened"
        }
@@ -7493,6 +7558,11 @@
        {
         "id": "cis_amazon_linux_2023-4.1.6_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_monthly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.1.6_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/cron.monthly must be tightened"
        }
       ],
@@ -7539,6 +7609,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-4.1.7_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_d_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.1.7_obj.3",
         "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/cron.d must be tightened"
        }
@@ -7587,6 +7662,11 @@
        {
         "id": "cis_amazon_linux_2023-4.1.8_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_allow_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.1.8_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — cron must be restricted to authorized users"
        }
       ],
@@ -7634,6 +7714,11 @@
        {
         "id": "cis_amazon_linux_2023-4.1.9_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.at_allow_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.1.9_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — at must be restricted to authorized users"
        }
       ],
@@ -7680,6 +7765,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-4.2.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — ssh.config_permissions.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.2.1_obj.3",
         "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/ssh/sshd_config must be tightened"
        }
@@ -8198,6 +8288,11 @@
        {
         "id": "cis_amazon_linux_2023-4.2.2_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — ssh.private_key_permissions[].stat.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.2.2_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of SSH private host key files must be tightened"
        }
       ],
@@ -8291,6 +8386,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-4.2.3_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — ssh.public_key_permissions[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.2.3_obj.3",
         "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of SSH public host key files must be tightened"
        }
@@ -9776,6 +9876,11 @@
        {
         "id": "cis_amazon_linux_2023-5.1.1.4_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — rsyslog.file_create_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-5.1.1.4_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of rsyslog default file must be tightened"
        }
       ],
@@ -10394,6 +10499,11 @@
        {
         "id": "cis_amazon_linux_2023-5.1.3_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — log_file_permissions.analysis[].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-5.1.3_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — all logfiles must have appropriate permissions and ownership"
        }
       ],
@@ -10482,6 +10592,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-6.1.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/passwd].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-6.1.1_obj.3",
         "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/passwd must be tightened"
        }
@@ -10708,6 +10823,11 @@
        {
         "id": "cis_amazon_linux_2023-6.1.2_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/passwd].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-6.1.2_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/passwd must be tightened"
        }
       ],
@@ -10754,6 +10874,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-6.1.3_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/passwd-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-6.1.3_obj.3",
         "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/passwd- must be tightened"
        }
@@ -10802,6 +10927,11 @@
        {
         "id": "cis_amazon_linux_2023-6.1.4_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/group].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-6.1.4_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/group must be tightened"
        }
       ],
@@ -10848,6 +10978,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-6.1.5_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/group-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-6.1.5_obj.3",
         "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/group- must be tightened"
        }
@@ -10896,6 +11031,11 @@
        {
         "id": "cis_amazon_linux_2023-6.1.6_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/shadow].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-6.1.6_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/shadow must be tightened"
        }
       ],
@@ -10942,6 +11082,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-6.1.7_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/shadow-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-6.1.7_obj.3",
         "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/shadow- must be tightened"
        }
@@ -10990,6 +11135,11 @@
        {
         "id": "cis_amazon_linux_2023-6.1.8_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/gshadow].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-6.1.8_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/gshadow must be tightened"
        }
       ],
@@ -11036,6 +11186,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-6.1.9_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/gshadow-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-6.1.9_obj.3",
         "name": "assessment-objective",
         "prose": "not met — owner, group, and mode of /etc/gshadow- must be tightened"
        }
@@ -11177,6 +11332,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-6.2.11_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — user_group.home_dotfiles[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-6.2.11_obj.3",
         "name": "assessment-objective",
         "prose": "not met — local interactive user dot files access must be explicitly configured"
        }
@@ -11506,6 +11666,11 @@
        },
        {
         "id": "cis_amazon_linux_2023-6.2.8_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — user_group.root_path_entries[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-6.2.8_obj.3",
         "name": "assessment-objective",
         "prose": "not met — checked condition — root PATH Integrity"
        }

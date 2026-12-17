@@ -32,8 +32,7 @@ import rego.v1
 # none), sudo_config.timestamp_timeout is a number of minutes (or a string holding one), interactive_users is
 # a list of objects (empty when the host has none). A fact that is missing or of the wrong type (boolean for
 # a list, null, text for a number) is a finding, never a pass: no finding reads a fact directly, so a missing
-# fact cannot leave a finding undefined. One limit: home_mode_octal (6.2.12) is still read from a JSON number
-# as octal digits (750 as 0750); a mode should be sent as a string.
+# fact cannot leave a finding undefined.
 
 # input.user_accounts when it is an object, otherwise an empty object.
 default ua_facts := {}
@@ -76,17 +75,23 @@ user_field(user, field) := object.get(user, field, "not collected") if {
 	is_object(user)
 } else := "not collected"
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
 
 # =============================================================================
 # CIS 5.3.1 - sudo must be present
@@ -479,6 +484,21 @@ home_mode_shown(user) := user_field(user, "home_mode") if {
 	user_field(user, "home_mode") != "not collected"
 } else := user_field(user, "home_mode_octal")
 
+# what the 6.2.12 finding says: the mode and owner when the mode can be read, the evidence problem when a mode was
+# sent that is not a string of octal digits (a number, a boolean, a list, other text)
+home_directory_finding(user) := msg if {
+	is_object(user)
+	v := object.get(user, "home_mode_octal", null)
+	v != null
+	not mode_readable(v)
+	msg := sprintf("User %v home directory %v: evidence invalid — user_accounts.interactive_users[].home_mode_octal cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [user_field(user, "username"), user_field(user, "home"), type_name(v), json.marshal(v)])
+} else := sprintf("User %v home directory %v: mode=%v owner=%v", [
+	user_field(user, "username"),
+	user_field(user, "home"),
+	home_mode_shown(user),
+	user_field(user, "home_owner"),
+])
+
 # 6.2.12 and 6.2.13 read input.user_accounts.interactive_users. Without the list neither control looked at
 # any account, and both passed.
 interactive_users_missing if not is_array(object.get(ua_facts, "interactive_users", null))
@@ -503,12 +523,7 @@ violations contains {
 	"severity": "medium",
 	"description": "User home directories should be mode 750 or more restrictive and owned by the user",
 	"status": "fail",
-	"finding": sprintf("User %v home directory %v: mode=%v owner=%v", [
-		user_field(user, "username"),
-		user_field(user, "home"),
-		home_mode_shown(user),
-		user_field(user, "home_owner"),
-	]),
+	"finding": home_directory_finding(user),
 	"remediation": sprintf("Run: chmod 750 %v && chown %v:%v %v", [
 		user_field(user, "home"),
 		user_field(user, "username"),

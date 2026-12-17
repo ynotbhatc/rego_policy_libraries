@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, rhel]
 #   coverage:
-#     checks: 21
+#     checks: 32
 #     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_rhel8.cron
 
 # CIS Red Hat Enterprise Linux 8 Benchmark v4.0.0, Section 2.4: Job Schedulers.
@@ -46,17 +46,24 @@ default collection_timestamp := null
 
 collection_timestamp := input.collection_timestamp
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits. Anything else that was
+# sent (a number, a boolean, a list, other text) is evidence a check cannot read, never a pass.
+mode_readable(m) if octal(m) >= 0
 
 # Active (non-blank, non-comment) lines of a configuration text.
 active_lines(text) := [l |
@@ -256,9 +263,22 @@ p_2_4_1_2 if {
 
 violations contains "2.4.1.2: evidence missing — cron.crontab_mode/cron.crontab_owner/cron.crontab_group not collected" if not e_2_4_1_2
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_2_4_1_2 contains msg if {
+	e_2_4_1_2
+	not p_2_4_1_2
+	v := input.cron.crontab_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.4.1.2: evidence invalid — cron.crontab_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_2_4_1_2
+
 violations contains "2.4.1.2: not met — access to /etc/crontab must be explicitly configured" if {
 	e_2_4_1_2
 	not p_2_4_1_2
+	count(x_2_4_1_2) == 0
 }
 
 # 2.4.1.3 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -281,9 +301,22 @@ p_2_4_1_3 if {
 
 violations contains "2.4.1.3: evidence missing — cron.cron_hourly_mode/cron.cron_hourly_owner/cron.cron_hourly_group not collected" if not e_2_4_1_3
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_2_4_1_3 contains msg if {
+	e_2_4_1_3
+	not p_2_4_1_3
+	v := input.cron.cron_hourly_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.4.1.3: evidence invalid — cron.cron_hourly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_2_4_1_3
+
 violations contains "2.4.1.3: not met — access to /etc/cron.hourly must be explicitly configured" if {
 	e_2_4_1_3
 	not p_2_4_1_3
+	count(x_2_4_1_3) == 0
 }
 
 # 2.4.1.4 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -306,9 +339,22 @@ p_2_4_1_4 if {
 
 violations contains "2.4.1.4: evidence missing — cron.cron_daily_mode/cron.cron_daily_owner/cron.cron_daily_group not collected" if not e_2_4_1_4
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_2_4_1_4 contains msg if {
+	e_2_4_1_4
+	not p_2_4_1_4
+	v := input.cron.cron_daily_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.4.1.4: evidence invalid — cron.cron_daily_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_2_4_1_4
+
 violations contains "2.4.1.4: not met — access to /etc/cron.daily must be explicitly configured" if {
 	e_2_4_1_4
 	not p_2_4_1_4
+	count(x_2_4_1_4) == 0
 }
 
 # 2.4.1.5 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -331,9 +377,22 @@ p_2_4_1_5 if {
 
 violations contains "2.4.1.5: evidence missing — cron.cron_weekly_mode/cron.cron_weekly_owner/cron.cron_weekly_group not collected" if not e_2_4_1_5
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_2_4_1_5 contains msg if {
+	e_2_4_1_5
+	not p_2_4_1_5
+	v := input.cron.cron_weekly_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.4.1.5: evidence invalid — cron.cron_weekly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_2_4_1_5
+
 violations contains "2.4.1.5: not met — access to /etc/cron.weekly must be explicitly configured" if {
 	e_2_4_1_5
 	not p_2_4_1_5
+	count(x_2_4_1_5) == 0
 }
 
 # 2.4.1.6 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -356,9 +415,22 @@ p_2_4_1_6 if {
 
 violations contains "2.4.1.6: evidence missing — cron.cron_monthly_mode/cron.cron_monthly_owner/cron.cron_monthly_group not collected" if not e_2_4_1_6
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_2_4_1_6 contains msg if {
+	e_2_4_1_6
+	not p_2_4_1_6
+	v := input.cron.cron_monthly_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.4.1.6: evidence invalid — cron.cron_monthly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_2_4_1_6
+
 violations contains "2.4.1.6: not met — access to /etc/cron.monthly must be explicitly configured" if {
 	e_2_4_1_6
 	not p_2_4_1_6
+	count(x_2_4_1_6) == 0
 }
 
 # 2.4.1.7 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -389,9 +461,22 @@ p_2_4_1_7 if {
 
 violations contains "2.4.1.7: evidence missing — cron.cron_yearly_mode/cron.cron_yearly_owner/cron.cron_yearly_group/cron.cron_yearly_exists not collected" if not e_2_4_1_7
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_2_4_1_7 contains msg if {
+	e_2_4_1_7
+	not p_2_4_1_7
+	v := input.cron.cron_yearly_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.4.1.7: evidence invalid — cron.cron_yearly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_2_4_1_7
+
 violations contains "2.4.1.7: not met — access to /etc/cron.yearly must be explicitly configured" if {
 	e_2_4_1_7
 	not p_2_4_1_7
+	count(x_2_4_1_7) == 0
 }
 
 # 2.4.1.8 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -414,9 +499,22 @@ p_2_4_1_8 if {
 
 violations contains "2.4.1.8: evidence missing — cron.cron_d_mode/cron.cron_d_owner/cron.cron_d_group not collected" if not e_2_4_1_8
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_2_4_1_8 contains msg if {
+	e_2_4_1_8
+	not p_2_4_1_8
+	v := input.cron.cron_d_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.4.1.8: evidence invalid — cron.cron_d_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_2_4_1_8
+
 violations contains "2.4.1.8: not met — access to /etc/cron.d must be explicitly configured" if {
 	e_2_4_1_8
 	not p_2_4_1_8
+	count(x_2_4_1_8) == 0
 }
 
 # 2.4.1.9 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -486,9 +584,31 @@ p_2_4_1_9 if {
 
 violations contains "2.4.1.9: evidence missing — cron.cron_allow_*/cron_deny_* (or packages.cronie) not collected" if not e_2_4_1_9
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_2_4_1_9 contains msg if {
+	e_2_4_1_9
+	not p_2_4_1_9
+	v := input.cron.cron_allow_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.4.1.9: evidence invalid — cron.cron_allow_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+x_2_4_1_9 contains msg if {
+	e_2_4_1_9
+	not p_2_4_1_9
+	v := input.cron.cron_deny_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.4.1.9: evidence invalid — cron.cron_deny_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_2_4_1_9
+
 violations contains "2.4.1.9: not met — access to crontab must be explicitly configured" if {
 	e_2_4_1_9
 	not p_2_4_1_9
+	count(x_2_4_1_9) == 0
 }
 
 # 2.4.2.1 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -558,9 +678,31 @@ p_2_4_2_1 if {
 
 violations contains "2.4.2.1: evidence missing — cron.at_allow_*/at_deny_* (or packages.at) not collected" if not e_2_4_2_1
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_2_4_2_1 contains msg if {
+	e_2_4_2_1
+	not p_2_4_2_1
+	v := input.cron.at_allow_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.4.2.1: evidence invalid — cron.at_allow_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+x_2_4_2_1 contains msg if {
+	e_2_4_2_1
+	not p_2_4_2_1
+	v := input.cron.at_deny_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.4.2.1: evidence invalid — cron.at_deny_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_2_4_2_1
+
 violations contains "2.4.2.1: not met — access to at must be explicitly configured" if {
 	e_2_4_2_1
 	not p_2_4_2_1
+	count(x_2_4_2_1) == 0
 }
 
 # Per-recommendation status for the roll-up's control_results, read from the same predicates as the

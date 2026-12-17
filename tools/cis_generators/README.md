@@ -11,6 +11,15 @@ short description of the check before anything is written. The benchmark
 sentence is not copied into the module, the tests, or the committed keyword
 digest. See CONTRIBUTING.md, "No verbatim CIS benchmark text."
 
+File modes in the Linux generators (2026-12-17). A file mode is read from a string of octal digits only
+("0644", "644", "600"): `octal()` in the `HELPERS` of `gen_rhel_9.py`, `gen_ubuntu_26_04.py` and `gen_suse_16.py`
+no longer formats its argument, because the JSON number 644 and the number 420 (the same file, sent as the stat
+mode) cannot be told apart. `file_mode_evidence.py` writes the `x_<id>` rules for every control whose pass rule
+reads a file mode, directly or through a helper: a mode that was sent as anything else fails the control with
+`<id>: evidence invalid — <fact> cannot be read as a file mode (got <type> <value>): ...` in place of the plain
+"not met" finding. Nothing is declared per control; a `mode_within(...)` call that cannot be followed back to an
+input path aborts the run. A umask follows the same rule (`umask_facts` on the Spec).
+
 Typed evidence (2026-11-24). `cis_genlib.emit_control` takes two optional keys on a control: `typed`, a list of
 Rego set expressions that name wrong-typed facts the check reads (each becomes `<id>: evidence invalid — <path>
 must be <type>, got <value>` and fails the recommendation in place of the plain finding), and `empty`, a

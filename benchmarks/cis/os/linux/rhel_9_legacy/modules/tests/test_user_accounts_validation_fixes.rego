@@ -12,12 +12,12 @@ user(mode) := {"user_accounts": {"interactive_users": [{
 }]}}
 
 test_user_accounts_home_705_flagged if {
-	v := data.cis_rhel9.user_accounts_validation.violations with input as user(705)
+	v := data.cis_rhel9.user_accounts_validation.violations with input as user("705")
 	"6.2.12" in ids(v)
 }
 
 test_user_accounts_home_750_ok if {
-	v := data.cis_rhel9.user_accounts_validation.violations with input as user(750)
+	v := data.cis_rhel9.user_accounts_validation.violations with input as user("750")
 	not "6.2.12" in ids(v)
 }
 
