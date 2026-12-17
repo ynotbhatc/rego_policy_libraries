@@ -133,9 +133,12 @@ controls := {
 
 eks := object.get(input, "cis_eks", {})
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
@@ -144,6 +147,17 @@ octal(s) := n if {
 
 # true when mode grants nothing beyond max (both octal strings)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
+
+# true for a value that was sent and is not a file mode (a number, a boolean, a list, other text): evidence a
+# check cannot read, never a pass. Undefined for a fact that was not sent or is null: the rules around it report
+# those as before.
+mode_unreadable(m) if {
+	m != null
+	not mode_readable(m)
+}
 
 joined(xs) := concat(", ", sort(xs))
 
@@ -339,6 +353,26 @@ _invalid_facts contains [id, msg] if {
 	some [inventory, msg] in _record_problems
 	some id, fields in requires
 	inventory in fields
+}
+
+# File modes the controls read: 3.1.1 the kubeconfig file's (a file the kubelet does not use, exists: false, is out
+# of scope) and 3.1.3 the kubelet config file's. A mode that was sent and is not a string of octal digits (a number,
+# a boolean, a list, other text, "") is invalid evidence: the control reports it and its logic does not run on it.
+_invalid_facts contains [id, msg] if {
+	some i, n in nodes
+	not file_absent(n.kubeconfig_file)
+	v := n.kubeconfig_file.mode
+	mode_unreadable(v)
+	id := "3.1.1"
+	msg := sprintf("nodes[%d].kubeconfig_file.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [i, type_name(v), json.marshal(v)])
+}
+
+_invalid_facts contains [id, msg] if {
+	some i, n in nodes
+	v := n.kubelet_config_file.mode
+	mode_unreadable(v)
+	id := "3.1.3"
+	msg := sprintf("nodes[%d].kubelet_config_file.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [i, type_name(v), json.marshal(v)])
 }
 
 invalid_evidence(id) := sort([msg | some [i, msg] in _invalid_facts; i == id])
