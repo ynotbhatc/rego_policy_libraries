@@ -31,4 +31,6 @@ python3 scripts/gen_bundle_manifest.py "$REV" >/dev/null
   --ignore '.github' \
   --ignore '.git' \
   --ignore '.claude'
+# Every distributed copy carries the source's LICENSE and NOTICE (scripts/archive_license.py).
+python3 scripts/archive_license.py "$OUT" >/dev/null
 echo "bundle: $OUT ($(wc -c < "$OUT" | tr -d ' ') bytes, revision $REV)"

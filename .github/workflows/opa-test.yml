@@ -83,6 +83,10 @@ jobs:
           chmod +x /tmp/opa_linux_amd64_static
           /tmp/opa_linux_amd64_static check . --ignore .github --ignore converters
 
+      - name: Documentation links resolve (every relative link in a tracked .md file)
+        if: matrix.part == 'lint'
+        run: python3 scripts/check_doc_links.py
+
       - name: Count control-level checks (scripts/count_controls.py must run clean)
         if: matrix.part == 'lint'
         run: python3 scripts/count_controls.py --check-readme
@@ -263,16 +267,25 @@ jobs:
           # looks identical to "all tests pass". Fail loudly instead.
           #
           # This is a discovery-collapse tripwire, NOT an exact expected
-          # count. The floor is the pre-existing suite size (348) rather
-          # than the current total, so that a branch which does not carry
-          # this tree's tests still passes. Ratchet it upward deliberately.
-          MIN_TESTS=3000
+          # count. The suite ran 62,993 tests on 2026-12-17; the floor sits
+          # about a tenth below that, so losing one tree of tests fails
+          # here. Ratchet it upward deliberately as the suite grows.
+          MIN_TESTS=56000
           # Reads the summary of the run above instead of running the whole suite a second time.
           count=$(grep -oE 'PASS: [0-9]+' /tmp/opa-test.log | grep -oE '[0-9]+' | tail -1)
           echo "tests run: ${count:-0} (floor: $MIN_TESTS)"
           if [ "${count:-0}" -lt "$MIN_TESTS" ]; then
             echo "ERROR: expected at least $MIN_TESTS tests, ran ${count:-0}."
             echo "Either tests were deleted, or discovery regressed."
+            exit 1
+          fi
+          # Skipped tests are counted, and none is allowed: OPA skips a test named todo_test_*, and a
+          # skipped test reads as a passing suite. This library has no allowed reason for a skip; a
+          # test that cannot run yet belongs in an issue, not in the tree.
+          skipped=$(grep -oE 'SKIPPED: [0-9]+' /tmp/opa-test.log | grep -oE '[0-9]+' | tail -1 || true)
+          echo "tests skipped: ${skipped:-0} (allowed: 0)"
+          if [ "${skipped:-0}" -gt 0 ]; then
+            echo "::error::${skipped} test(s) were skipped (todo_test_*); remove the todo_ prefix or the test"
             exit 1
           fi
 

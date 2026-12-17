@@ -185,6 +185,10 @@ Put new `.rego` files on the right taxonomy path, start them with `import rego.v
 
 A policy that passes when it should not is a security issue. How to report one: [SECURITY.md](SECURITY.md).
 
+## Support
+
+This is a community open-source project, maintained by Tim Coulter and its contributors. It is not a Red Hat product and is not supported by Red Hat; there is no warranty and no support contract. Questions go to [Discussions](https://github.com/ynotbhatc/rego_policy_libraries/discussions), defects to [Issues](https://github.com/ynotbhatc/rego_policy_libraries/issues).
+
 ## License
 
-Apache 2.0
+Apache 2.0. Every published copy (the bundle on GHCR and the archives attached to a release) carries the same [LICENSE](LICENSE) and [NOTICE](NOTICE).

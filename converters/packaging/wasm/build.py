@@ -150,6 +150,8 @@ def build(classes_for_bundle, name, out, by_class):
     cmd += root_args(tops)
     subprocess.run(cmd, check=True, cwd=ROOT)
     check_data_paths(target, tops)
+    # every distributed copy carries the source's LICENSE and NOTICE; added before the hash is taken
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "archive_license.py"), str(target)], check=True, stdout=subprocess.DEVNULL)
     data = target.read_bytes()
     return {"bundle": target.name, "classes": sorted(classes_for_bundle), "entrypoints": sorted(eps),
             "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
