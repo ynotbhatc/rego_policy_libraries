@@ -7,14 +7,21 @@
 #            bad   = optional [(mutation set, message)]: evidence problems inside a row list; the control fails with
 #                    that message instead of "requirement not met".
 #            extra = optional rego rules (missing / mistyped per row) emitted before the control's logic.
+#            modes = optional [(fact as named in the finding, expression under pg)] for every file mode the body
+#                    reads: a mode that was sent as anything but a string of octal digits fails the control with
+#                    "<id>: evidence invalid — <fact> cannot be read as a file mode ..." (see gen_postgresql.py).
 # Manual:    attest key under input.postgresql.attest.
 
 L = "logging."
 
+# the finding of a file mode that was sent and is not a string of octal digits: (fact, type, value as JSON)
+MODE_BAD = ('evidence invalid — %s cannot be read as a file mode (got %s %s): send a string of octal digits such as '
+            '"0644"; a JSON number is not read as octal')
 
-def A(fields, body, fx, fails, bad=(), extra=()):
+
+def A(fields, body, fx, fails, bad=(), extra=(), modes=()):
     return {"kind": "auto", "fields": fields, "body": body, "fx": fx, "fails": fails, "bad": list(bad),
-            "extra": list(extra)}
+            "extra": list(extra), "modes": list(modes)}
 
 
 def row_rules(rid, fact, field, want, test, absent_ok=None):
@@ -68,7 +75,12 @@ SPEC = {
                                                         "group": "root", "mode": "0755"})],
              [[("file_permissions.extension_directory.mode", "0775")],
               [("file_permissions.extension_directory.owner", "postgres")],
-              [("file_permissions.extension_directory.mode", "0700")]]),
+              [("file_permissions.extension_directory.mode", "0700")]],
+             bad=[([("file_permissions.extension_directory.mode", 755)],
+                   MODE_BAD % ("postgresql.file_permissions.extension_directory.mode", "number", "755")),
+                  ([("file_permissions.extension_directory.mode", 493)],
+                   MODE_BAD % ("postgresql.file_permissions.extension_directory.mode", "number", "493"))],
+             modes=[("postgresql.file_permissions.extension_directory.mode", "pg.file_permissions.extension_directory.mode")]),
     "2.3": A([("system.psql_history_files", "arr")],
              ["is_array(pg.system.psql_history_files)", "every f in pg.system.psql_history_files {", '\tf.symlink_target == "/dev/null"', "}"],
              [("system.psql_history_files", [{"path": "/home/doug/.psql_history", "symlink_target": "/dev/null"}])],
@@ -90,7 +102,11 @@ SPEC = {
                [(L + "log_filename", "postgresql-%Y%m%d.log")],
                [[(L + "log_filename", "")], [("policy", {"log_filename": "postgresql-%a.log"})]]),
     "3.1.6": A([(L + "log_file_mode", "val")], ['mode_within(pg.logging.log_file_mode, "0600")'],
-               [(L + "log_file_mode", "0600")], [[(L + "log_file_mode", "0644")], [(L + "log_file_mode", "rw")]]),
+               [(L + "log_file_mode", "0600")], [[(L + "log_file_mode", "0644")]],
+               bad=[([(L + "log_file_mode", "rw")], MODE_BAD % ("postgresql.logging.log_file_mode", "string", '"rw"')),
+                    ([(L + "log_file_mode", 644)], MODE_BAD % ("postgresql.logging.log_file_mode", "number", "644")),
+                    ([(L + "log_file_mode", 420)], MODE_BAD % ("postgresql.logging.log_file_mode", "number", "420"))],
+               modes=[("postgresql.logging.log_file_mode", "pg.logging.log_file_mode")]),
     "3.1.7": on("log_truncate_on_rotation"),
     "3.1.8": A([(L + "log_rotation_age", "val")],
                ["m := _duration_minutes(pg.logging.log_rotation_age)", "m > 0",

@@ -21,6 +21,7 @@ import openpyxl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from postgresql_versions import VERSIONS, spec_for  # noqa: E402
 from neutralize import publish_titles  # noqa: E402
+from cis_genlib import MODE_TAIL  # noqa: E402
 
 # Set per run by configure(); the emitters below read them.
 CFG = {}
@@ -132,9 +133,12 @@ _policy_match(k, _) if not _policy[k]
 
 _policy_match(k, v) if _policy[k] == v
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
@@ -143,6 +147,9 @@ octal(s) := n if {
 
 # true when mode grants nothing beyond max (both octal strings)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
 
 # PostgreSQL time setting to minutes; a bare number is minutes (log_rotation_age's unit).
 _duration_minutes(raw) := m if {
@@ -364,6 +371,15 @@ import rego.v1
         for line in s["body"]:
             out.append("\t" + line)
         out.append("}\n")
+        for fact, expr in s.get("modes", []):
+            # a file mode the body reads, sent as anything but a string of octal digits: the control does not pass
+            # (octal() is undefined on it) and x_<id> names the fact in place of the plain finding
+            xs = "x_" + rid.replace(".", "_")
+            out.append(f"{xs} contains msg if {{\n\tnot {q(rid)} in _met\n\tpg := input.postgresql\n\tv := {expr}\n"
+                       f"\tv != null\n\tnot mode_readable(v)\n"
+                       f'\tmsg := sprintf("{rid}: evidence invalid — {fact} {MODE_TAIL}", [type_name(v), json.marshal(v)])\n}}\n')
+            out.append(f'failures contains {{"id": {q(rid)}, "msg": msg}} if {{\n\tsome msg in {xs}\n}}\n')
+            out.append(f"_mode_invalid_ids contains {q(rid)} if count({xs}) > 0\n")
     out.append('''# ── results ──────────────────────────────────────────────────────────────────
 _missing_ids := {m.id | some m in missing}
 
@@ -391,6 +407,7 @@ failures contains {"id": id, "msg": sprintf("%s: %s — requirement not met", [i
 	c.assessment == "Automated"
 	not id in _missing_ids
 	not id in _mistyped_ids
+	not id in _mode_invalid_ids
 	not id in passed
 }
 
