@@ -198,6 +198,9 @@
     "lockout_attempts": {
      "description": "Read in account_auth.rego."
     },
+    "lockout_time": {
+     "description": "Read in account_auth.rego."
+    },
     "mfa_enabled": {
      "description": "Read in account_auth.rego."
     },
@@ -359,6 +362,7 @@
   "pam_config",
   "pam_config.fail_interval",
   "pam_config.lockout_attempts",
+  "pam_config.lockout_time",
   "pam_config.mfa_enabled",
   "pam_config.password_hash",
   "pam_config.sssd_mfa",

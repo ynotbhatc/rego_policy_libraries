@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 27894,
+ "controls": 27896,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -1470,7 +1470,7 @@
   {
    "framework": "stig_rhel_8",
    "file": "catalogs/stig_rhel_8.json",
-   "controls": 67,
+   "controls": 69,
    "modules": 8,
    "uuid": "681406bb-58f5-5d2d-b9d6-31a8b9b5c6b4"
   },
