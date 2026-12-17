@@ -31,9 +31,12 @@ def cfg(cid, ok, fail, ok2=None):
     return {"id": cid, "kind": "fact", "ev": CFG, "label": CFG_LABEL, "ok": oks, "fail": fail, "miss": CFG_MISS}
 
 
-def fact(cid, ev, label, ok, fail, miss, ok2=None):
+def fact(cid, ev, label, ok, fail, miss, ok2=None, modes=None):
     oks = [ok] + ([ok2] if ok2 else [])
-    return {"id": cid, "kind": "fact", "ev": ev, "label": label, "ok": oks, "fail": fail, "miss": miss}
+    c = {"id": cid, "kind": "fact", "ev": ev, "label": label, "ok": oks, "fail": fail, "miss": miss}
+    if modes:  # the file modes the pass rule reads: see emit_control
+        c["modes"] = modes
+    return c
 
 
 def att(cid, key):
@@ -67,11 +70,14 @@ C = [
          "nginx.files.{dir_modes,file_modes}",
          [f'every _, m in {N}.files.dir_modes {{ mode_within(m, "750") }}',
           f'every _, m in {N}.files.file_modes {{ mode_within(m, "640") }}'],
-         rep("/nginx/files/file_modes/~1etc~1nginx~1nginx.conf", "644"), rm("/nginx/files/file_modes")),
+         rep("/nginx/files/file_modes/~1etc~1nginx~1nginx.conf", "644"), rm("/nginx/files/file_modes"),
+         modes=[{"label": "nginx.files.dir_modes[%v]", "iter": f"some k, v in {N}.files.dir_modes"},
+                {"label": "nginx.files.file_modes[%v]", "iter": f"some k, v in {N}.files.file_modes"}]),
     fact("2.3.3", [f"is_object({N}.pid_file)", f"is_string({N}.pid_file.owner)", f"is_string({N}.pid_file.group)",
                    f"_ = {N}.pid_file.mode"], "nginx.pid_file.{owner,group,mode}",
          [f'{N}.pid_file.owner == "root"', f'{N}.pid_file.group == "root"', f'mode_within({N}.pid_file.mode, "644")'],
-         rep("/nginx/pid_file/mode", "664"), rm("/nginx/pid_file")),
+         rep("/nginx/pid_file/mode", "664"), rm("/nginx/pid_file"),
+         modes=[{"label": "nginx.pid_file.mode", "expr": f"{N}.pid_file.mode"}]),
     fact("2.4.1", [f"is_array({N}.listen_ports)", f"count({N}.listen_ports) > 0"], "nginx.listen_ports",
          [f"every p in {N}.listen_ports {{ is_number(p); p in _authorized_ports }}"],
          rep("/nginx/listen_ports", [80, 443, 8080]), rm("/nginx/listen_ports")),
@@ -113,7 +119,8 @@ C = [
          rep("/nginx/certificates/0/chain_trusted", False), rm("/nginx/certificates")),
     fact("4.1.3", [f"is_object({N}.private_keys)", f"count({N}.private_keys) > 0"], "nginx.private_keys",
          [f'every _, m in {N}.private_keys {{ mode_within(m, "400") }}'],
-         rep("/nginx/private_keys/~1etc~1nginx~1ssl~1site.key", "640"), rm("/nginx/private_keys")),
+         rep("/nginx/private_keys/~1etc~1nginx~1ssl~1site.key", "640"), rm("/nginx/private_keys"),
+         modes=[{"label": "nginx.private_keys[%v]", "iter": f"some k, v in {N}.private_keys"}]),
     cfg("4.1.4", ['_tls13_only("ssl_protocols")', '_proxy_protocols_ok'], d("ssl_protocols", ["TLSv1.2 TLSv1.3"])),
     cfg("4.1.5", ['_tls13_only("ssl_protocols")'], d("ssl_protocols", ["TLSv1.2 TLSv1.3"])),
     cfg("4.1.6", ['_tls13_only("ssl_protocols")'], d("ssl_protocols", ["TLSv1.2 TLSv1.3"]),
@@ -483,9 +490,12 @@ _csp_ok(h) if {
 
 _good_referrer_policies := {"no-referrer", "same-origin", "strict-origin", "strict-origin-when-cross-origin"}
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
@@ -494,6 +504,9 @@ octal(s) := n if {
 
 # true when mode grants nothing beyond max (both octal strings)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
 
 '''
 

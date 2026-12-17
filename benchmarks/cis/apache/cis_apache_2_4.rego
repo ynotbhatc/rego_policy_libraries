@@ -252,9 +252,12 @@ _admin_owner(w) if w.owner == "root"
 
 _admin_owner(w) if w.owner_is_admin == true
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
@@ -263,6 +266,9 @@ octal(s) := n if {
 
 # true when mode grants nothing beyond max (both octal strings)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
 
 # ── <Directory> blocks ───────────────────────────────────────────────────────
 _is_root(x) if x.is_root == true
@@ -1054,10 +1060,26 @@ _v_permissions contains "3.7: evidence missing — apache.core_dump not collecte
 	not e_3_7
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_7 contains msg if {
+	_applies("3.7")
+	e_3_7
+	not r_3_7
+	v := input.apache.core_dump.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.7: evidence invalid — apache.core_dump.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_permissions contains msg if {
+	some msg in x_3_7
+}
+
 _v_permissions contains "3.7: the Core Dump Directory must be Secured" if {
 	_applies("3.7")
 	e_3_7
 	not r_3_7
+	count(x_3_7) == 0
 }
 
 # 3.8 (Manual, Level 1) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -1085,10 +1107,26 @@ _v_permissions contains "3.8: evidence missing — apache.lock_file not collecte
 	not e_3_8
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_8 contains msg if {
+	_applies("3.8")
+	e_3_8
+	not r_3_8
+	v := input.apache.lock_file.dir.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.8: evidence invalid — apache.lock_file.dir.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_permissions contains msg if {
+	some msg in x_3_8
+}
+
 _v_permissions contains "3.8: the Lock File must be Secured" if {
 	_applies("3.8")
 	e_3_8
 	not r_3_8
+	count(x_3_8) == 0
 }
 
 # 3.9 (Manual, Level 1) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -1109,10 +1147,26 @@ _v_permissions contains "3.9: evidence missing — apache.pid_file.dir not colle
 	not e_3_9
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_9 contains msg if {
+	_applies("3.9")
+	e_3_9
+	not r_3_9
+	v := input.apache.pid_file.dir.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.9: evidence invalid — apache.pid_file.dir.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_permissions contains msg if {
+	some msg in x_3_9
+}
+
 _v_permissions contains "3.9: the Pid File must be Secured" if {
 	_applies("3.9")
 	e_3_9
 	not r_3_9
+	count(x_3_9) == 0
 }
 
 # 3.10 (Manual, Level 1) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -1140,10 +1194,26 @@ _v_permissions contains "3.10: evidence missing — apache.scoreboard not collec
 	not e_3_10
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_3_10 contains msg if {
+	_applies("3.10")
+	e_3_10
+	not r_3_10
+	v := input.apache.scoreboard.dir.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.10: evidence invalid — apache.scoreboard.dir.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_permissions contains msg if {
+	some msg in x_3_10
+}
+
 _v_permissions contains "3.10: the ScoreBoard File must be Secured" if {
 	_applies("3.10")
 	e_3_10
 	not r_3_10
+	count(x_3_10) == 0
 }
 
 # 3.11 (Manual, Level 1) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -1988,10 +2058,27 @@ _v_tls contains "7.3: evidence missing — apache.tls.{cert_files_with_private_k
 	not e_7_3
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_3 contains msg if {
+	_applies("7.3")
+	e_7_3
+	not r_7_3
+	some k, x in input.apache.tls.key_files
+	v := x.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.3: evidence invalid — apache.tls.key_files[%v].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [k, type_name(v), json.marshal(v)])
+}
+
+_v_tls contains msg if {
+	some msg in x_7_3
+}
+
 _v_tls contains "7.3: the Server's Private Key must be Protected" if {
 	_applies("7.3")
 	e_7_3
 	not r_7_3
+	count(x_7_3) == 0
 }
 
 # 7.4 (Manual, Level 1) -- Manual in the workbook; decidable from configuration, so checked like Automated

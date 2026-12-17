@@ -165,9 +165,12 @@ _policy_match(k, _) if not _policy[k]
 
 _policy_match(k, v) if _policy[k] == v
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
@@ -176,6 +179,9 @@ octal(s) := n if {
 
 # true when mode grants nothing beyond max (both octal strings)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
 
 # PostgreSQL time setting to minutes; a bare number is minutes (log_rotation_age's unit).
 _duration_minutes(raw) := m if {
@@ -373,6 +379,21 @@ _met contains "2.2" if {
 	octal(d.mode) == octal("0755")
 }
 
+x_2_2 contains msg if {
+	not "2.2" in _met
+	pg := input.postgresql
+	v := pg.file_permissions.extension_directory.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.2: evidence invalid — postgresql.file_permissions.extension_directory.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+failures contains {"id": "2.2", "msg": msg} if {
+	some msg in x_2_2
+}
+
+_mode_invalid_ids contains "2.2" if count(x_2_2) > 0
+
 # 2.3 (Automated)
 missing contains {"id": "2.3", "field": "postgresql.system.psql_history_files"} if not _is_arr(["postgresql", "system", "psql_history_files"])
 
@@ -431,6 +452,21 @@ _met contains "3.1.6" if {
 	pg := input.postgresql
 	mode_within(pg.logging.log_file_mode, "0600")
 }
+
+x_3_1_6 contains msg if {
+	not "3.1.6" in _met
+	pg := input.postgresql
+	v := pg.logging.log_file_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("3.1.6: evidence invalid — postgresql.logging.log_file_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+failures contains {"id": "3.1.6", "msg": msg} if {
+	some msg in x_3_1_6
+}
+
+_mode_invalid_ids contains "3.1.6" if count(x_3_1_6) > 0
 
 # 3.1.7 (Automated)
 missing contains {"id": "3.1.7", "field": "postgresql.logging.log_truncate_on_rotation"} if not _present(["postgresql", "logging", "log_truncate_on_rotation"])
@@ -852,6 +888,7 @@ failures contains {"id": id, "msg": sprintf("%s: %s — requirement not met", [i
 	c.assessment == "Automated"
 	not id in _missing_ids
 	not id in _mistyped_ids
+	not id in _mode_invalid_ids
 	not id in passed
 }
 

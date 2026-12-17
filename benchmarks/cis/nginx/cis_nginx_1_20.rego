@@ -283,9 +283,12 @@ _csp_ok(h) if {
 
 _good_referrer_policies := {"no-referrer", "same-origin", "strict-origin", "strict-origin-when-cross-origin"}
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
@@ -294,6 +297,9 @@ octal(s) := n if {
 
 # true when mode grants nothing beyond max (both octal strings)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
 
 # 1.1.1 (Manual, Level 1 - Webserver; Level 1 - Proxy; Level 1 - Loadbalancer) -- Manual in the workbook; decidable from configuration, so checked like Automated
 default r_1_1_1 := false
@@ -492,10 +498,36 @@ _v_configuration contains "2.3.2: evidence missing — nginx.files.{dir_modes,fi
 	not e_2_3_2
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_2_3_2 contains msg if {
+	_applies("2.3.2")
+	e_2_3_2
+	not r_2_3_2
+	some k, v in input.nginx.files.dir_modes
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.3.2: evidence invalid — nginx.files.dir_modes[%v] cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [k, type_name(v), json.marshal(v)])
+}
+
+x_2_3_2 contains msg if {
+	_applies("2.3.2")
+	e_2_3_2
+	not r_2_3_2
+	some k, v in input.nginx.files.file_modes
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.3.2: evidence invalid — nginx.files.file_modes[%v] cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [k, type_name(v), json.marshal(v)])
+}
+
+_v_configuration contains msg if {
+	some msg in x_2_3_2
+}
+
 _v_configuration contains "2.3.2: access to NGINX directories and files must be restricted" if {
 	_applies("2.3.2")
 	e_2_3_2
 	not r_2_3_2
+	count(x_2_3_2) == 0
 }
 
 # 2.3.3 (Manual, Level 1 - Webserver; Level 1 - Proxy; Level 1 - Loadbalancer) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -521,10 +553,26 @@ _v_configuration contains "2.3.3: evidence missing — nginx.pid_file.{owner,gro
 	not e_2_3_3
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_2_3_3 contains msg if {
+	_applies("2.3.3")
+	e_2_3_3
+	not r_2_3_3
+	v := input.nginx.pid_file.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("2.3.3: evidence invalid — nginx.pid_file.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+_v_configuration contains msg if {
+	some msg in x_2_3_3
+}
+
 _v_configuration contains "2.3.3: the NGINX process ID (PID) file must be secured" if {
 	_applies("2.3.3")
 	e_2_3_3
 	not r_2_3_3
+	count(x_2_3_3) == 0
 }
 
 # 2.4.1 (Manual, Level 1 - Webserver; Level 1 - Proxy; Level 1 - Loadbalancer) -- Manual in the workbook; decidable from configuration, so checked like Automated
@@ -911,10 +959,26 @@ _v_ssl_tls contains "4.1.3: evidence missing — nginx.private_keys not collecte
 	not e_4_1_3
 }
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_4_1_3 contains msg if {
+	_applies("4.1.3")
+	e_4_1_3
+	not r_4_1_3
+	some k, v in input.nginx.private_keys
+	v != null
+	not mode_readable(v)
+	msg := sprintf("4.1.3: evidence invalid — nginx.private_keys[%v] cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [k, type_name(v), json.marshal(v)])
+}
+
+_v_ssl_tls contains msg if {
+	some msg in x_4_1_3
+}
+
 _v_ssl_tls contains "4.1.3: private key permissions must be restricted" if {
 	_applies("4.1.3")
 	e_4_1_3
 	not r_4_1_3
+	count(x_4_1_3) == 0
 }
 
 # 4.1.4 (Manual, Level 1 - Webserver; Level 1 - Proxy; Level 1 - Loadbalancer) -- Manual in the workbook; decidable from configuration, so checked like Automated

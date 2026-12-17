@@ -20,6 +20,15 @@ reads a file mode, directly or through a helper: a mode that was sent as anythin
 "not met" finding. Nothing is declared per control; a `mode_within(...)` call that cannot be followed back to an
 input path aborts the run. A umask follows the same rule (`umask_facts` on the Spec).
 
+File modes in the non-Linux generators (2026-12-18). `gen_nginx.py`, `gen_apache.py` and `gen_docker.py` declare the
+file modes a control reads with the `modes` key of `cis_genlib.emit_control`: `[{"label", "iter", "expr"}]`, written by
+hand per control (a label with `%v` takes the key of the iterated entry). Each entry becomes an `x_<id>` rule that
+fires when the control does not pass and the mode was sent as anything but a string of octal digits
+(`<id>: evidence invalid — <fact> cannot be read as a file mode (got <type> <value>): ...`), forwarded into the
+section set, and the plain finding is suppressed while it fires. `gen_postgresql.py` does the same with the `modes`
+argument of `postgresql_17_spec.A` (shared by 16, 17 and 18). The modules that are not generated (Oracle, EKS,
+MySQL server, Kubernetes master node) carry the same rule by hand.
+
 Typed evidence (2026-11-24). `cis_genlib.emit_control` takes two optional keys on a control: `typed`, a list of
 Rego set expressions that name wrong-typed facts the check reads (each becomes `<id>: evidence invalid — <path>
 must be <type>, got <value>` and fails the recommendation in place of the plain finding), and `empty`, a

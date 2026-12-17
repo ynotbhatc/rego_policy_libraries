@@ -1363,25 +1363,35 @@
        {
         "id": "cis_databases-CIS-1.1_obj.9",
         "name": "assessment-objective",
-        "prose": "ORACLE_HOME permissions %s are too permissive (should be 755 or stricter, or not parseable as an octal mode)"
+        "prose": "evidence invalid — oracle_home.permissions cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_databases-CIS-1.1_obj.10",
         "name": "assessment-objective",
-        "prose": "ORACLE_HOME owner is '%s' (should be 'oracle')"
+        "prose": "evidence invalid — oracle_inventory.permissions cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_databases-CIS-1.1_obj.11",
         "name": "assessment-objective",
-        "prose": "ORACLE_HOME group is '%s' (should be 'dba' or 'oinstall')"
+        "prose": "ORACLE_HOME permissions %s are too permissive (should be 755 or stricter, or not parseable as an octal mode)"
        },
        {
         "id": "cis_databases-CIS-1.1_obj.12",
         "name": "assessment-objective",
-        "prose": "Oracle inventory (oraInventory) does not exist or is not accessible%s"
+        "prose": "ORACLE_HOME owner is '%s' (should be 'oracle')"
        },
        {
         "id": "cis_databases-CIS-1.1_obj.13",
+        "name": "assessment-objective",
+        "prose": "ORACLE_HOME group is '%s' (should be 'dba' or 'oinstall')"
+       },
+       {
+        "id": "cis_databases-CIS-1.1_obj.14",
+        "name": "assessment-objective",
+        "prose": "Oracle inventory (oraInventory) does not exist or is not accessible%s"
+       },
+       {
+        "id": "cis_databases-CIS-1.1_obj.15",
         "name": "assessment-objective",
         "prose": "Oracle inventory permissions %s are too permissive"
        }
@@ -1516,10 +1526,15 @@
        {
         "id": "cis_databases-CIS-2.1_obj.2",
         "name": "assessment-objective",
-        "prose": "evidence missing — listener_ora.%s not collected"
+        "prose": "evidence invalid — listener_ora.file_permissions cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        },
        {
         "id": "cis_databases-CIS-2.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — listener_ora.%s not collected"
+       },
+       {
+        "id": "cis_databases-CIS-2.1_obj.4",
         "name": "assessment-objective",
         "prose": "listener.ora owner is '%s' (should be 'oracle')"
        }

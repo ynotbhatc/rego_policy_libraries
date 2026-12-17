@@ -82,6 +82,10 @@ def body(lines, indent="\t"):
     return "\n".join(indent + ln for ln in lines)
 
 
+MODE_TAIL = ('cannot be read as a file mode (got %s %s): send a string of octal digits such as \\"0644\\"; '
+             "a JSON number is not read as octal")
+
+
 def emit_control(c, wb, setname, applies=None):
     """c: {id, kind: fact|attest, ok: [[lines]...], ev: [lines], label, attest}"""
     cid = c["id"]
@@ -108,6 +112,26 @@ def emit_control(c, wb, setname, applies=None):
     # the control with an "evidence invalid" finding in place of the plain one. c["empty"] = (list expr, wording): the
     # list was collected and holds nothing, which is a failed control with its own wording, not missing evidence.
     gate = []
+    # optional: c["modes"] = the file modes the pass rule reads, written by hand: [{"label": ..., "iter": ..., "expr": ...}].
+    # A mode is a string of octal digits; one that was sent as anything else cannot be read, the control does not pass,
+    # and x_<id> reports "<id>: evidence invalid — <fact> cannot be read as a file mode (got <type> <value>)..." in
+    # place of the plain finding (same form as file_mode_evidence.py writes for the Linux generators). A label with
+    # %v takes the key of an iterated entry ("iter": "some k, v in <object>"; with "expr" the iteration binds another
+    # name and v is taken from expr), one without is a single fact.
+    if c.get("modes"):
+        out += ["# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one"]
+        for m in c["modes"]:
+            keyed = "%v" in m["label"]
+            out += [f"x_{uu} contains msg if {{"] + ["\t" + a for a in app] + [f"\te_{uu}", f"\tnot r_{uu}"]
+            if m.get("iter"):
+                out += ["\t" + m["iter"]]
+            if m.get("expr"):
+                out += [f"\tv := {m['expr']}"]
+            out += ["\tv != null", "\tnot mode_readable(v)"]
+            args = ("k, " if keyed else "") + "type_name(v), json.marshal(v)"
+            out += [f'\tmsg := sprintf("{cid}: evidence invalid — {m["label"]} {MODE_TAIL}", [{args}])', "}", ""]
+        out += [f"{setname} contains msg if {{", f"\tsome msg in x_{uu}", "}", ""]
+        gate.append(f"\tcount(x_{uu}) == 0")
     if c.get("typed"):
         out += [f"x_{uu} := " + " | ".join(c["typed"]), ""]
         out += [f"{setname} contains msg if {{"] + ["\t" + a for a in app] + [

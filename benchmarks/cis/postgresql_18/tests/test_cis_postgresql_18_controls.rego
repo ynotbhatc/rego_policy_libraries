@@ -430,6 +430,26 @@ test_2_2_fail_3 if {
 	"2.2: extension directory must have appropriate ownership and permissions — requirement not met" in vs
 }
 
+test_2_2_bad_evidence_1 if {
+	inp := json.patch(green, [{"op": "add", "path": "/postgresql/file_permissions/extension_directory/mode", "value": 755}])
+	not "2.2" in b.passed with input as inp
+	vs := b.violations with input as inp
+	"2.2: evidence invalid — postgresql.file_permissions.extension_directory.mode cannot be read as a file mode (got number 755): send a string of octal digits such as \"0644\"; a JSON number is not read as octal" in vs
+	not "2.2: extension directory must have appropriate ownership and permissions — requirement not met" in vs
+	r := b.compliance_report with input as inp
+	r.compliant == false
+}
+
+test_2_2_bad_evidence_2 if {
+	inp := json.patch(green, [{"op": "add", "path": "/postgresql/file_permissions/extension_directory/mode", "value": 493}])
+	not "2.2" in b.passed with input as inp
+	vs := b.violations with input as inp
+	"2.2: evidence invalid — postgresql.file_permissions.extension_directory.mode cannot be read as a file mode (got number 493): send a string of octal digits such as \"0644\"; a JSON number is not read as octal" in vs
+	not "2.2: extension directory must have appropriate ownership and permissions — requirement not met" in vs
+	r := b.compliance_report with input as inp
+	r.compliant == false
+}
+
 test_2_2_evidence_missing_1 if {
 	inp := json.patch(green, [{"op": "remove", "path": "/postgresql/file_permissions/extension_directory"}])
 	not "2.2" in b.passed with input as inp
@@ -600,11 +620,34 @@ test_3_1_6_fail_1 if {
 	"3.1.6: the log file permissions must match the approved value — requirement not met" in vs
 }
 
-test_3_1_6_fail_2 if {
+test_3_1_6_bad_evidence_1 if {
 	inp := json.patch(green, [{"op": "add", "path": "/postgresql/logging/log_file_mode", "value": "rw"}])
 	not "3.1.6" in b.passed with input as inp
 	vs := b.violations with input as inp
-	"3.1.6: the log file permissions must match the approved value — requirement not met" in vs
+	"3.1.6: evidence invalid — postgresql.logging.log_file_mode cannot be read as a file mode (got string \"rw\"): send a string of octal digits such as \"0644\"; a JSON number is not read as octal" in vs
+	not "3.1.6: the log file permissions must match the approved value — requirement not met" in vs
+	r := b.compliance_report with input as inp
+	r.compliant == false
+}
+
+test_3_1_6_bad_evidence_2 if {
+	inp := json.patch(green, [{"op": "add", "path": "/postgresql/logging/log_file_mode", "value": 644}])
+	not "3.1.6" in b.passed with input as inp
+	vs := b.violations with input as inp
+	"3.1.6: evidence invalid — postgresql.logging.log_file_mode cannot be read as a file mode (got number 644): send a string of octal digits such as \"0644\"; a JSON number is not read as octal" in vs
+	not "3.1.6: the log file permissions must match the approved value — requirement not met" in vs
+	r := b.compliance_report with input as inp
+	r.compliant == false
+}
+
+test_3_1_6_bad_evidence_3 if {
+	inp := json.patch(green, [{"op": "add", "path": "/postgresql/logging/log_file_mode", "value": 420}])
+	not "3.1.6" in b.passed with input as inp
+	vs := b.violations with input as inp
+	"3.1.6: evidence invalid — postgresql.logging.log_file_mode cannot be read as a file mode (got number 420): send a string of octal digits such as \"0644\"; a JSON number is not read as octal" in vs
+	not "3.1.6: the log file permissions must match the approved value — requirement not met" in vs
+	r := b.compliance_report with input as inp
+	r.compliant == false
 }
 
 test_3_1_6_evidence_missing_1 if {

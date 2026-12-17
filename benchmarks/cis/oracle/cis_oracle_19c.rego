@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [database, oracle]
 #   coverage:
-#     checks: 182
+#     checks: 190
 #     cited: 178
 #     expected: 178
 #     found: 178
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.8.0
 package cis.oracle_19c
 
 import rego.v1
@@ -182,9 +182,12 @@ latest_patches_applied if {
 	patches.security_patches_current == true
 }
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
@@ -193,6 +196,17 @@ octal(s) := n if {
 
 # true when mode grants nothing beyond max (both octal strings). Decisions 2026-10-19: replaces exact-string mode compares.
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
+
+# true for a value that was sent and is not a file mode (a number, a boolean, a list, other text): evidence a
+# check cannot read, never a pass. Undefined for a fact that was not sent or is null: the rules around it report
+# those as before.
+mode_unreadable(m) if {
+	m != null
+	not mode_readable(m)
+}
 
 oracle_home_permissions_restricted if {
 	oracle_home := input.oracle.directories.oracle_home
@@ -1787,6 +1801,73 @@ _oracle_row_problem(v, type) := sprintf("is not a %s (got %s)", [type, type_name
 	v != null
 	type_name(v) != type
 }
+
+# Every file mode the checks read (1.3, 1.4, 1.9-1.12, 2.9, 3.5). A mode is a string of octal digits; one that was sent
+# as anything else (a number, a boolean, a list, other text, "") cannot be read: the recommendation fails (its rule is
+# undefined on it) and x_<id> names the fact. Missing and null are reported as before.
+x_1_3 contains msg if {
+	v := object.get(input, ["oracle", "directories", "oracle_home", "mode"], null)
+	mode_unreadable(v)
+	msg := sprintf("1.3: evidence invalid — oracle.directories.oracle_home.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+oracle_evidence_violations contains msg if some msg in x_1_3
+
+x_1_4 contains msg if {
+	v := object.get(input, ["oracle", "directories", "oracle_base", "mode"], null)
+	mode_unreadable(v)
+	msg := sprintf("1.4: evidence invalid — oracle.directories.oracle_base.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+oracle_evidence_violations contains msg if some msg in x_1_4
+
+x_1_9 contains msg if {
+	v := object.get(input, ["oracle", "inventory", "mode"], null)
+	mode_unreadable(v)
+	msg := sprintf("1.9: evidence invalid — oracle.inventory.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+oracle_evidence_violations contains msg if some msg in x_1_9
+
+x_1_10 contains msg if {
+	v := object.get(input, ["oracle", "network_config", "tnsnames_ora", "mode"], null)
+	mode_unreadable(v)
+	msg := sprintf("1.10: evidence invalid — oracle.network_config.tnsnames_ora.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+oracle_evidence_violations contains msg if some msg in x_1_10
+
+x_1_11 contains msg if {
+	v := object.get(input, ["oracle", "network_config", "sqlnet_ora", "mode"], null)
+	mode_unreadable(v)
+	msg := sprintf("1.11: evidence invalid — oracle.network_config.sqlnet_ora.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+oracle_evidence_violations contains msg if some msg in x_1_11
+
+x_1_12 contains msg if {
+	v := object.get(input, ["oracle", "network_config", "listener_ora", "mode"], null)
+	mode_unreadable(v)
+	msg := sprintf("1.12: evidence invalid — oracle.network_config.listener_ora.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+oracle_evidence_violations contains msg if some msg in x_1_12
+
+x_2_9 contains msg if {
+	v := object.get(input, ["oracle", "listener_log_files", "mode"], null)
+	mode_unreadable(v)
+	msg := sprintf("2.9: evidence invalid — oracle.listener_log_files.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+oracle_evidence_violations contains msg if some msg in x_2_9
+
+x_3_5 contains msg if {
+	v := object.get(input, ["oracle", "audit_files", "mode"], null)
+	mode_unreadable(v)
+	msg := sprintf("3.5: evidence invalid — oracle.audit_files.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+oracle_evidence_violations contains msg if some msg in x_3_5
 
 oracle_evidence_violations contains sprintf("%s: evidence invalid — oracle.%s is not a list (got %s)", [id, name, type_name(v)]) if {
 	some [name, id] in _oracle_collections
