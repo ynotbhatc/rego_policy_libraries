@@ -7,6 +7,7 @@ Fails (exit 1) when:
   - a data file (data.json / data.yaml / data.yml) exists in the tree outside crosswalk/ and outside the
     trees the build ignores: it would be loaded into the bundle as data nobody reviewed;
   - the bundle holds a test module;
+  - the bundle does not carry the repository's LICENSE and NOTICE, byte for byte (scripts/archive_license.py);
   - the bundle's data document has a root other than `crosswalk`, or lacks one of the crosswalk data sets;
   - with the bundle loaded, the crosswalk spine is not loaded, or FedRAMP given a benchmark finding answers
     "crosswalk is not loaded" instead of a verdict taken from the benchmark result.
@@ -87,13 +88,16 @@ def main() -> int:
     opa = os.environ.get("OPA", "opa")
     errs = [f"data file outside crosswalk/: {p}" for p in stray_data_files(ROOT)]
     errs += bundle_problems(bundle)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import archive_license
+    errs += archive_license.problems(bundle)
     if not errs:
         errs += eval_problems(bundle, opa)
     for e in errs:
         print("ERROR:", e)
     if errs:
         return 1
-    print(f"bundle ok: {bundle} carries the crosswalk and no test module; fedramp reads benchmark results from it")
+    print(f"bundle ok: {bundle} carries the crosswalk, LICENSE and NOTICE and no test module; fedramp reads benchmark results from it")
     return 0
 
 
