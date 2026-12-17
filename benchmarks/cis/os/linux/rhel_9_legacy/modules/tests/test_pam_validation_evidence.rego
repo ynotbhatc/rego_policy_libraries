@@ -128,7 +128,7 @@ test_5_2_1_minclass_good_value_passes if {
 # a credit that was not collected does not drop the finding of a module whose minclass is too low
 test_5_2_1_complexity_finding_survives_missing_credits if {
 	inp := {"pam": {"pwquality": {"minlen": 14, "minclass": 3}}}
-	findings(inp, "5.2.1") == {"pwquality complexity settings insufficient: minclass=3 dcredit=<not supplied> ucredit=<not supplied> lcredit=<not supplied> ocredit=<not supplied> (minclass should be a whole number >= 4, or the negative credits should require 4 characters)"}
+	findings(inp, "5.2.1") == {"pwquality complexity settings insufficient: minclass=3 dcredit=<not supplied> ucredit=<not supplied> lcredit=<not supplied> ocredit=<not supplied> (minclass should be a whole number >= 4, or each of dcredit, ucredit, lcredit and ocredit should be a negative whole number)"}
 }
 
 test_5_2_1_credits_of_the_wrong_type_are_not_complexity if {

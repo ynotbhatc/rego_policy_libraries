@@ -173,7 +173,7 @@ violations contains {
 	"severity": "high",
 	"description": "Password complexity requirements should be enforced",
 	"status": "fail",
-	"finding": sprintf("pwquality complexity settings insufficient: minclass=%v dcredit=%v ucredit=%v lcredit=%v ocredit=%v (minclass should be a whole number >= 4, or the negative credits should require 4 characters)", [
+	"finding": sprintf("pwquality complexity settings insufficient: minclass=%v dcredit=%v ucredit=%v lcredit=%v ocredit=%v (minclass should be a whole number >= 4, or each of dcredit, ucredit, lcredit and ocredit should be a negative whole number)", [
 		shown("pwquality", "minclass"),
 		shown("pwquality", "dcredit"),
 		shown("pwquality", "ucredit"),
