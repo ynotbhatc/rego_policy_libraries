@@ -55,7 +55,9 @@ test_control_results_fields_and_statuses if {
 	every c in r.control_results {
 		c.status in {"pass", "fail", "evidence_missing", "not_attested", "not_applicable"}
 		c.basis in {"evidence", "attestation"}
-		(c.in_scope == c.status) != "not_applicable"
+
+		# in_scope is true exactly when the status is not "not_applicable"; a set, so no formatter can regroup it (#451)
+		{c.in_scope, c.status == "not_applicable"} == {true, false}
 		is_array(c.profile)
 		count(c.profile) > 0
 		every k in object.keys(c) { k in {"id", "status", "basis", "in_scope", "profile", "evidence"} }
