@@ -330,6 +330,72 @@
       "class": "security"
      },
      {
+      "id": "stig_rhel_8-RHEL-08-020014",
+      "title": "RHEL 8 must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period.",
+      "props": [
+       {
+        "name": "label",
+        "value": "RHEL-08-020014"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "RHEL-08-020014"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.rhel_8.account_auth"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f6ac0346-a188-57bb-942d-a4c39f1700ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_rhel_8-RHEL-08-020014_stmt",
+        "name": "statement",
+        "prose": "RHEL 8 must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "stig_rhel_8-RHEL-08-020015",
+      "title": "RHEL 8 must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period.",
+      "props": [
+       {
+        "name": "label",
+        "value": "RHEL-08-020015"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "RHEL-08-020015"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "stig.rhel_8.account_auth"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f6ac0346-a188-57bb-942d-a4c39f1700ef",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "stig_rhel_8-RHEL-08-020015_stmt",
+        "name": "statement",
+        "prose": "RHEL 8 must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period."
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "stig_rhel_8-RHEL-08-020260",
       "title": "RHEL 8 account identifiers (individuals, groups, roles, and devices) must be disabled after 35 days of inactivity.",
       "props": [

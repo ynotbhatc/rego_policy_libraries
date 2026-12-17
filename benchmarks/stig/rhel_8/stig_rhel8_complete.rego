@@ -21,9 +21,9 @@ package stig.rhel_8
 # Endpoints: POST http://localhost:8181/v1/data/stig/rhel_8/stig_assessment
 #            POST http://localhost:8181/v1/data/stig/rhel_8/main/compliance_report  (fail-closed alias)
 
-# Implemented: 56 of 371 RHEL 8 V2R9 rules, stamped from the October 2026 SRG-STIG library XCCDF on 2026-11-10 and
+# Implemented: 58 of 371 RHEL 8 V2R9 rules, stamped from the October 2026 SRG-STIG library XCCDF on 2026-11-10 and
 # re-checked against DISA's standalone U_RHEL_8_V2R9_STIG.zip on 2026-11-21 (V2R9 adds RHEL-08-010287, -010293 and
-# -030565 and removes RHEL-08-010471). The remaining 315 are tracked follow-up, not silent absence.
+# -030565 and removes RHEL-08-010471). The remaining 313 are tracked follow-up, not silent absence.
 
 import rego.v1
 
