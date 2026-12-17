@@ -64,6 +64,14 @@
   "duplicate_uids": {
    "description": "Read in account_auth.rego."
   },
+  "faillock_conf": {
+   "description": "Read in account_auth.rego.",
+   "properties": {
+    "unlock_time": {
+     "description": "Read in account_auth.rego."
+    }
+   }
+  },
   "file_permissions": {
    "description": "Read in file_permissions.rego.",
    "properties": {
@@ -198,6 +206,9 @@
     "lockout_attempts": {
      "description": "Read in account_auth.rego."
     },
+    "lockout_time": {
+     "description": "Read in account_auth.rego."
+    },
     "mfa_enabled": {
      "description": "Read in account_auth.rego."
     },
@@ -323,6 +334,8 @@
   "crypto_policy_state.hash",
   "crypto_policy_state.min_rsa_size",
   "duplicate_uids",
+  "faillock_conf",
+  "faillock_conf.unlock_time",
   "file_permissions",
   "file_permissions.insecure_home_dirs",
   "file_permissions.library_files_ok",
@@ -359,6 +372,7 @@
   "pam_config",
   "pam_config.fail_interval",
   "pam_config.lockout_attempts",
+  "pam_config.lockout_time",
   "pam_config.mfa_enabled",
   "pam_config.password_hash",
   "pam_config.sssd_mfa",

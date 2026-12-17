@@ -701,6 +701,11 @@
        {
         "id": "cis_ubuntu_22_04-5.4.3.3_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_ubuntu_22_04-5.4.3.3_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — default user umask must be explicitly configured"
        }
       ],

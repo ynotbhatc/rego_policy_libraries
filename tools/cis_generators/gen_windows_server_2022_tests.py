@@ -377,7 +377,8 @@ def control_results_tests(pkg, recs, head, mixed, compliant, scopes):
            "\tevery c in r.control_results {\n"
            '\t\tc.status in {"pass", "fail", "evidence_missing", "not_attested", "not_applicable"}\n'
            '\t\tc.basis in {"evidence", "attestation"}\n'
-           '\t\tc.in_scope == (c.status != "not_applicable")\n'
+           '\n\t\t# in_scope is true exactly when the status is not "not_applicable"; a set, so no formatter can regroup it (#451)\n'
+           '\t\t{c.in_scope, c.status == "not_applicable"} == {true, false}\n'
            "\t\tis_array(c.profile)\n\t\tcount(c.profile) > 0\n"
            '\t\tevery k in object.keys(c) { k in {"id", "status", "basis", "in_scope", "profile", "evidence", "findings"} }\n'
            "\t}\n}\n"]

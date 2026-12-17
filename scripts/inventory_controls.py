@@ -8,6 +8,9 @@ hand-kept, under exactly the rule scripts/count_controls.py publishes, so sum(ch
   rule bodies          msg := "CIS 1.3.1: AIDE is not installed" -> id "CIS 1.3.1", text after the colon
                        msg := sprintf("CIS 1.4.2: ... %s", ...)  -> id "CIS 1.4.2", format text
 
+A set rule that only forwards an evidence rule of its module (`violations contains msg if some msg in x_<id>`)
+is not a check of its own: the evidence rule's cited message is, under the control id it cites.
+
 A control id is the message prefix up to the first ':' when that prefix looks like a citation; otherwise the
 id is synthesised as <package>#<n>. Messages that share an id are one control with several checks.
 

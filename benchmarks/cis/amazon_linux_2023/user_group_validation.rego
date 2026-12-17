@@ -277,14 +277,32 @@ umask_values(text) := [m[1] |
 	some m in regex.find_all_string_submatch_n(`(?i)^umask\s+(\S+)`, l, 1)
 ]
 
+# A umask is read from a string only: octal digits ("027", "0077") or "who=perms" clauses ("u=rwx,g=rx,o=").
+# A JSON number is not read: 27 prints as "27" and would pass as octal 027, although decimal 27 is octal 033.
 # at least as restrictive as 027 (027 octal = 23)
-umask_ok(u) if bits.and(octal(u), 23) == 23
+umask_ok(u) if {
+	is_string(u)
+	bits.and(octal(u), 23) == 23
+}
+
+# true for a value that is a umask, strict enough or not: octal digits or symbolic clauses, as a string. Anything
+# else sent (a number, a boolean, a list, other text) is evidence this policy cannot read and never a pass.
+umask_readable(u) if {
+	is_string(u)
+	octal(u) >= 0
+}
+
+umask_readable(u) if {
+	is_string(u)
+	regex.match(`^[ugoa]*[-+=][rwx]*(,[ugoa]*[-+=][rwx]*)*$`, u)
+}
 
 # a symbolic umask names the permissions each class keeps. As in the benchmark's audit script, only
 # "who=perms" clauses are evaluated: a relative clause (+ or -) depends on the mask in force before it and is
 # not accepted, and a class no clause names keeps every permission, so group and other must both be named.
 # The last clause that names a class decides it. 027: group keeps no write, other keeps nothing.
 umask_ok(u) if {
+	is_string(u)
 	regex.match(`^[ugoa]+=[rwx]*(,[ugoa]+=[rwx]*)*$`, u)
 	g := umask_symbolic_keeps(u, "g")
 	not contains(g, "w")

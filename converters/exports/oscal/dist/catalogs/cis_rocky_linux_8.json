@@ -10263,6 +10263,11 @@
        {
         "id": "cis_rocky_linux_8-5.4.3.3_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — pam.login_defs_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_rocky_linux_8-5.4.3.3_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — default user umask must be explicitly configured"
        }
       ],

@@ -108276,7 +108276,7 @@
        {
         "uuid": "ba4f6d1c-2876-5c43-98c7-0b97bb021bad",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.5",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): aaa accounting commands must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): aaa accounting commands 15 must be explicitly configured",
         "props": [
          {
           "name": "label",
@@ -108501,7 +108501,7 @@
        {
         "uuid": "73e587ee-aa2a-58cd-9b1e-b9a507215d71",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.14",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): vty exec timeout must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): vty exec-timeout must be 10 minutes or less on every vty line (no line, 'no exec-timeout' or '0 0' fails)",
         "props": [
          {
           "name": "label",
@@ -108576,7 +108576,7 @@
        {
         "uuid": "c15c51a0-231e-5fe8-899f-ab92c65e4d76",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.17",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): console exec timeout must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): console exec-timeout must be 10 minutes or less (no line, 'no exec-timeout' or '0 0' fails)",
         "props": [
          {
           "name": "label",
@@ -108801,7 +108801,7 @@
        {
         "uuid": "13343b5c-2cc3-5dd9-82b9-8fd3f26b5cae",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.26",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): logging trap must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): logging trap must be set to informational",
         "props": [
          {
           "name": "label",
@@ -108951,7 +108951,7 @@
        {
         "uuid": "651342a3-e52e-5837-b19e-33fe58d9f19c",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.32",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): ntp server with key must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): every ntp server must be configured with a key",
         "props": [
          {
           "name": "label",
@@ -132174,7 +132174,7 @@
        {
         "uuid": "f8a99d94-92a6-534e-a476-30c84b7e75e7",
         "control-id": "cis_os-5.2.16",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): user accounts must be locked after 35 days of inactivity",
+        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): user accounts must be locked no more than 45 days after password expiry",
         "props": [
          {
           "name": "label",
@@ -643375,7 +643375,7 @@
      {
       "uuid": "aa54809e-9f39-52ab-9048-a62c6f257d6e",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/stig_rhel_8.json",
-      "description": "Controls of stig_rhel_8 evaluated by the Rego Policy Libraries (67 controls, 8 Rego modules).",
+      "description": "Controls of stig_rhel_8 evaluated by the Rego Policy Libraries (69 controls, 8 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -643567,6 +643567,56 @@
          {
           "name": "label",
           "value": "RHEL-08-020013"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "stig.rhel_8.account_auth"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/stig/rhel_8/account_auth.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "27d5bea2-f6a3-5fef-addf-4b972402e54f",
+        "control-id": "stig_rhel_8-RHEL-08-020014",
+        "description": "Evaluated by Rego package stig.rhel_8.account_auth (benchmarks/stig/rhel_8/account_auth.rego): RHEL 8 must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period.",
+        "props": [
+         {
+          "name": "label",
+          "value": "RHEL-08-020014"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "stig.rhel_8.account_auth"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/stig/rhel_8/account_auth.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "763a93f3-6d96-5fd4-87ef-9f0abf8e6b52",
+        "control-id": "stig_rhel_8-RHEL-08-020015",
+        "description": "Evaluated by Rego package stig.rhel_8.account_auth (benchmarks/stig/rhel_8/account_auth.rego): RHEL 8 must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period.",
+        "props": [
+         {
+          "name": "label",
+          "value": "RHEL-08-020015"
          },
          {
           "name": "rego-package",
@@ -701354,12 +701404,12 @@
        {
         "uuid": "53a5713b-31fb-5c3f-9f09-209736aefa17",
         "control-id": "ac-7",
-        "description": "Evaluated by 38 library checks",
+        "description": "Evaluated by 40 library checks",
         "props": [
          {
           "name": "library-checks",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
+          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_8:RHEL-08-020014;stig_rhel_8:RHEL-08-020015;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
          },
          {
           "name": "mapping-sources",
@@ -709882,12 +709932,12 @@
        {
         "uuid": "512b0c98-0d10-5749-b3b2-7707770b17bf",
         "control-id": "ac-7",
-        "description": "Evaluated by 38 library checks",
+        "description": "Evaluated by 40 library checks",
         "props": [
          {
           "name": "library-checks",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
+          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_8:RHEL-08-020014;stig_rhel_8:RHEL-08-020015;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
          },
          {
           "name": "mapping-sources",
@@ -713328,12 +713378,12 @@
        {
         "uuid": "2a5db1c8-a5aa-5220-a447-ee815759bc17",
         "control-id": "ac-7",
-        "description": "Evaluated by 38 library checks",
+        "description": "Evaluated by 40 library checks",
         "props": [
          {
           "name": "library-checks",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
+          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_8:RHEL-08-020014;stig_rhel_8:RHEL-08-020015;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
          },
          {
           "name": "mapping-sources",
@@ -717192,12 +717242,12 @@
        {
         "uuid": "73efcd9d-59de-55f1-bd1a-f8ef6a53a279",
         "control-id": "ac-7",
-        "description": "Evaluated by 38 library checks",
+        "description": "Evaluated by 40 library checks",
         "props": [
          {
           "name": "library-checks",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
+          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_8:RHEL-08-020014;stig_rhel_8:RHEL-08-020015;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
          },
          {
           "name": "mapping-sources",
@@ -724312,12 +724362,12 @@
        {
         "uuid": "91f7cd3a-85ef-510c-b760-6f1265edac40",
         "control-id": "ac-7",
-        "description": "Evaluated by 38 library checks",
+        "description": "Evaluated by 40 library checks",
         "props": [
          {
           "name": "library-checks",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
+          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_8:RHEL-08-020014;stig_rhel_8:RHEL-08-020015;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
          },
          {
           "name": "mapping-sources",
@@ -732048,12 +732098,12 @@
        {
         "uuid": "41e71d1a-d622-5dba-b668-1706f4db343d",
         "control-id": "ac-7",
-        "description": "Evaluated by 38 library checks",
+        "description": "Evaluated by 40 library checks",
         "props": [
          {
           "name": "library-checks",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
+          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_8:RHEL-08-020014;stig_rhel_8:RHEL-08-020015;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
          },
          {
           "name": "mapping-sources",
@@ -735670,12 +735720,12 @@
        {
         "uuid": "8e7a2baa-fc5f-5cd7-ae1a-f2c0c0b4bd75",
         "control-id": "ac-7",
-        "description": "Evaluated by 38 library checks",
+        "description": "Evaluated by 40 library checks",
         "props": [
          {
           "name": "library-checks",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
+          "value": "cjis:AC-7;nist_sp_800_53:NIST AC-7;stig_almalinux_9:ALMA-09-007500;stig_almalinux_9:ALMA-09-007610;stig_almalinux_9:ALMA-09-007720;stig_almalinux_9:ALMA-09-007830;stig_almalinux_9:ALMA-09-007940;stig_almalinux_9:ALMA-09-008050;stig_almalinux_9:ALMA-09-008160;stig_almalinux_9:ALMA-09-008270;stig_almalinux_9:ALMA-09-008380;stig_apple_macos_26:APPL-26-000022;stig_apple_macos_26:APPL-26-000060;stig_cisco_nx_os_switch_ndm:CISC-ND-000150;stig_f5_big_ip_tmos_ndm:F5BI-DM-300013;stig_juniper_ex_switches_ndm:JUEX-NM-000080;stig_juniper_router_ndm:JUNI-ND-000150;stig_juniper_srx_sg_ndm:JUSX-DM-000030;stig_openshift_4:CNTR-OS-000460;stig_oracle_linux_8:OL08-00-020011;stig_oracle_linux_8:OL08-00-020013;stig_oracle_linux_9:OL09-00-002416;stig_oracle_linux_9:OL09-00-003020;stig_rhel_10:RHEL-10-600410;stig_rhel_10:RHEL-10-600420;stig_rhel_8:RHEL-08-020010;stig_rhel_8:RHEL-08-020012;stig_rhel_8:RHEL-08-020013;stig_rhel_8:RHEL-08-020014;stig_rhel_8:RHEL-08-020015;stig_rhel_9:RHEL-09-411075;stig_rhel_9:RHEL-09-411080;stig_rhel_9:RHEL-09-411085;stig_rhel_9:RHEL-09-411090;stig_rhel_9:RHEL-09-411105;stig_rhel_9:RHEL-09-412045;stig_rhel_9:RHEL-09-431020;stig_rhel_9:RHEL-09-611030;stig_rhel_9:RHEL-09-611035;stig_windows_11:WN11-SO-000075"
          },
          {
           "name": "mapping-sources",

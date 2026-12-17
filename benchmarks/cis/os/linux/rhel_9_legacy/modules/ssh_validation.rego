@@ -26,6 +26,10 @@ import rego.v1
 # benchmarks/cis/rhel_9 (v3.0.0).
 # Its 21 control numbers all exist as recommendation numbers in v3.0.0 (section 5.1, Configure SSH Server),
 # and the MaxStartups check follows v3.0.0 5.1.18. The other checks were not compared with the v3.0.0 text.
+#
+# A setting that is missing or of the wrong type is a finding, never a pass: numeric settings are whole
+# numbers or digit strings (a boolean or null is not a number), Banner is a path, the algorithm directives
+# name at least one algorithm, and every host key entry is an object.
 
 # =============================================================================
 # CIS 5.1.1 - owner, group, and mode of /etc/ssh/sshd_config must be tightened
@@ -86,6 +90,24 @@ ssh_cfg_shown(key) := sprintf("conflicting values under directive names that dif
 
 ssh_cfg_shown(key) := "not set" if count(ssh_cfg_values(key)) == 0
 
+# A whole number given as a number or as a string of digits; undefined for anything else, so a setting of the
+# wrong type never satisfies a limit (to_number alone reads null as 0 and true as 1).
+whole_number(x) := x if {
+	is_number(x)
+	round(x) == x
+}
+
+whole_number(x) := to_number(trim_space(x)) if {
+	is_string(x)
+	regex.match(`^\s*-?[0-9]+\s*$`, x)
+}
+
+# One field of a host key entry for the finding text. An entry that is not an object has no fields; read
+# with object.get alone it raised a type error, the finding was dropped and the entry passed.
+key_field(key, field) := object.get(key, field, "not collected") if {
+	is_object(key)
+} else := "not collected"
+
 # =============================================================================
 # CIS 5.1.2 - owner, group, and mode of SSH private host key files must be tightened
 # =============================================================================
@@ -103,12 +125,12 @@ violations contains {
 	"description": "SSH private host keys must be protected with mode 0600 and owned by root",
 	"status": "fail",
 	"finding": sprintf("Private key %v has incorrect permissions: mode=%v owner=%v group=%v", [
-		object.get(key, "path", "not collected"),
-		object.get(key, "mode", "not collected"),
-		object.get(key, "owner", "not collected"),
-		object.get(key, "group", "not collected"),
+		key_field(key, "path"),
+		key_field(key, "mode"),
+		key_field(key, "owner"),
+		key_field(key, "group"),
 	]),
-	"remediation": sprintf("Run: chown root:root %v && chmod 0600 %v", [object.get(key, "path", "not collected"), object.get(key, "path", "not collected")]),
+	"remediation": sprintf("Run: chown root:root %v && chmod 0600 %v", [key_field(key, "path"), key_field(key, "path")]),
 } if {
 	some key in input.ssh.private_host_keys
 	not validate_ssh_private_key_permissions(key)
@@ -143,12 +165,12 @@ violations contains {
 	"description": "SSH public host keys should have mode 0644 and be owned by root",
 	"status": "fail",
 	"finding": sprintf("Public key %v has incorrect permissions: mode=%v owner=%v group=%v", [
-		object.get(key, "path", "not collected"),
-		object.get(key, "mode", "not collected"),
-		object.get(key, "owner", "not collected"),
-		object.get(key, "group", "not collected"),
+		key_field(key, "path"),
+		key_field(key, "mode"),
+		key_field(key, "owner"),
+		key_field(key, "group"),
 	]),
-	"remediation": sprintf("Run: chown root:root %v && chmod 0644 %v", [object.get(key, "path", "not collected"), object.get(key, "path", "not collected")]),
+	"remediation": sprintf("Run: chown root:root %v && chmod 0644 %v", [key_field(key, "path"), key_field(key, "path")]),
 } if {
 	some key in input.ssh.public_host_keys
 	not validate_ssh_public_key_permissions(key)
@@ -170,20 +192,25 @@ violations contains {
 # CIS 5.1.4 - SSH access must be limited to named principals
 # =============================================================================
 
-validate_ssh_access_limited if {
-	count(ssh_cfg("AllowUsers")) > 0
+# An access directive names at least one principal: text that is not blank, or a list of names that are not
+# blank. A boolean, a number, an object, blank text or a list holding anything else names nobody.
+ssh_names_principals(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+ssh_names_principals(v) if {
+	is_array(v)
+	count(v) > 0
+	every name in v {
+		is_string(name)
+		trim_space(name) != ""
+	}
 }
 
 validate_ssh_access_limited if {
-	count(ssh_cfg("AllowGroups")) > 0
-}
-
-validate_ssh_access_limited if {
-	count(ssh_cfg("DenyUsers")) > 0
-}
-
-validate_ssh_access_limited if {
-	count(ssh_cfg("DenyGroups")) > 0
+	some directive in ["AllowUsers", "AllowGroups", "DenyUsers", "DenyGroups"]
+	ssh_names_principals(ssh_cfg(directive))
 }
 
 violations contains {
@@ -367,6 +394,17 @@ ssh_algorithm_list(v) := v if is_array(v)
 
 ssh_algorithm_list(v) := [trim_space(x) | some x in split(v, ",")] if is_string(v)
 
+# The algorithms a directive names: at least one, each a name. An empty value, an empty list or a list
+# holding anything but names is not evidence that no weak algorithm is offered.
+ssh_algorithms(key) := algos if {
+	algos := ssh_algorithm_list(ssh_cfg(key))
+	count(algos) > 0
+	every a in algos {
+		is_string(a)
+		trim_space(a) != ""
+	}
+}
+
 weak_ciphers := [
 	"3des-cbc",
 	"aes128-cbc",
@@ -380,9 +418,9 @@ weak_ciphers := [
 	"rijndael-cbc@lysator.liu.se",
 ]
 
-# An unset or unparsable Ciphers directive is missing evidence, not a pass.
+# An unset, empty or unparsable Ciphers directive is missing evidence, not a pass.
 validate_ssh_strong_ciphers if {
-	algos := ssh_algorithm_list(ssh_cfg("Ciphers"))
+	algos := ssh_algorithms("Ciphers")
 	count([cipher |
 		some cipher in algos
 		cipher in weak_ciphers
@@ -420,9 +458,9 @@ weak_macs := [
 	"umac-64-etm@openssh.com",
 ]
 
-# An unset or unparsable MACs directive is missing evidence, not a pass.
+# An unset, empty or unparsable MACs directive is missing evidence, not a pass.
 validate_ssh_strong_macs if {
-	algos := ssh_algorithm_list(ssh_cfg("MACs"))
+	algos := ssh_algorithms("MACs")
 	count([mac |
 		some mac in algos
 		mac in weak_macs
@@ -451,9 +489,9 @@ weak_kex := [
 	"diffie-hellman-group-exchange-sha1",
 ]
 
-# An unset or unparsable KexAlgorithms directive is missing evidence, not a pass.
+# An unset, empty or unparsable KexAlgorithms directive is missing evidence, not a pass.
 validate_ssh_strong_kex if {
-	algos := ssh_algorithm_list(ssh_cfg("KexAlgorithms"))
+	algos := ssh_algorithms("KexAlgorithms")
 	count([kex |
 		some kex in algos
 		kex in weak_kex
@@ -477,10 +515,12 @@ violations contains {
 # =============================================================================
 
 validate_ssh_idle_timeout if {
-	to_number(ssh_cfg("ClientAliveInterval")) > 0
-	to_number(ssh_cfg("ClientAliveInterval")) <= 900
-	to_number(ssh_cfg("ClientAliveCountMax")) > 0 # 0 never ends an unresponsive session
-	to_number(ssh_cfg("ClientAliveCountMax")) <= 3
+	interval := whole_number(ssh_cfg("ClientAliveInterval"))
+	interval >= 1
+	interval <= 900
+	count_max := whole_number(ssh_cfg("ClientAliveCountMax"))
+	count_max >= 1 # 0 never ends an unresponsive session
+	count_max <= 3
 }
 
 violations contains {
@@ -503,8 +543,9 @@ violations contains {
 # =============================================================================
 
 validate_ssh_login_grace_time if {
-	to_number(ssh_cfg("LoginGraceTime")) > 0
-	to_number(ssh_cfg("LoginGraceTime")) <= 60
+	seconds := whole_number(ssh_cfg("LoginGraceTime"))
+	seconds >= 1
+	seconds <= 60
 }
 
 violations contains {
@@ -524,8 +565,11 @@ violations contains {
 # =============================================================================
 
 validate_ssh_banner if {
-	ssh_cfg("Banner") != "none"
-	ssh_cfg("Banner") != ""
+	# a path: text that is not blank and not "none" (sshd reads "none" without regard to case)
+	banner := ssh_cfg("Banner")
+	is_string(banner)
+	trim_space(banner) != ""
+	lower(trim_space(banner)) != "none"
 }
 
 violations contains {
@@ -545,8 +589,9 @@ violations contains {
 # =============================================================================
 
 validate_ssh_max_auth_tries if {
-	to_number(ssh_cfg("MaxAuthTries")) <= 4
-	to_number(ssh_cfg("MaxAuthTries")) > 0
+	tries := whole_number(ssh_cfg("MaxAuthTries"))
+	tries >= 1
+	tries <= 4
 }
 
 violations contains {
@@ -593,8 +638,9 @@ violations contains {
 # =============================================================================
 
 validate_ssh_max_sessions if {
-	to_number(ssh_cfg("MaxSessions")) <= 10
-	to_number(ssh_cfg("MaxSessions")) > 0
+	sessions := whole_number(ssh_cfg("MaxSessions"))
+	sessions >= 1
+	sessions <= 10
 }
 
 violations contains {
@@ -616,11 +662,21 @@ violations contains {
 # Collect all SSH violations
 ssh_violations := violations
 
+# The controls of this module: 5.1.1 to 5.1.21
+ssh_control_ids := {sprintf("5.1.%d", [n]) | some n in numbers.range(1, 21)}
+
+# Controls with at least one finding. A control is counted once however many findings it has (5.1.2 and
+# 5.1.3 report one per key file).
+failed_ssh_controls := {v.control_id |
+	some v in violations
+	v.control_id in ssh_control_ids
+}
+
 # Count total SSH controls
-total_ssh_controls := 21
+total_ssh_controls := count(ssh_control_ids)
 
 # Count passed SSH controls
-passed_ssh_controls := total_ssh_controls - count(ssh_violations)
+passed_ssh_controls := total_ssh_controls - count(failed_ssh_controls)
 
 # SSH compliance percentage
 ssh_compliance_percentage := (passed_ssh_controls / total_ssh_controls) * 100

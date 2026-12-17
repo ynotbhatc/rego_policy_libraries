@@ -9556,6 +9556,11 @@
        {
         "id": "cis_amazon_linux_2023-4.6.5_obj.2",
         "name": "assessment-objective",
+        "prose": "evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_amazon_linux_2023-4.6.5_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — default user umask must be 027 or more restrictive"
        }
       ],

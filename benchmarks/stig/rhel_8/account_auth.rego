@@ -6,14 +6,14 @@
 #   source: disa
 #   domains: [linux, rhel]
 #   coverage:
-#     checks: 11
-#     cited: 10
+#     checks: 13
+#     cited: 12
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package stig.rhel_8.account_auth
 
 # DISA STIG for RHEL 8 - Account and Authentication Module
@@ -232,6 +232,97 @@ finding_rhel_08_020013 := {
 	"fix_text": "RHEL 8.2 or newer: set fail_interval = 900 in /etc/security/faillock.conf",
 }
 
+# The faillock lock duration (unlock_time, seconds; 0 = locked until an administrator releases the account).
+# Same source as above (U_RHEL_8_V2R9_STIG.zip, Manual XCCDF, benchmark date 30 Sep 2026):
+#   RHEL-08-020014 ("This check applies to RHEL versions 8.0 and 8.1, if the system is RHEL version 8.2 or
+#     newer, this check is not applicable."): 'If the "unlock_time" option is not set to "0" on the "preauth"
+#     and "authfail" lines with the "pam_faillock.so" module, or is missing from these lines, this is a
+#     finding.'
+#   RHEL-08-020015 (/etc/security/faillock.conf, the file RHEL 8.2 introduced): 'If the "unlock_time" option
+#     is not set to "0", or is missing or commented out, this is a finding.'
+# The V2R9 check text of RHEL-08-020015 carries no "not applicable" note for RHEL 8.0 and 8.1 (RHEL-08-020013
+# has one, this rule does not), so it is never set aside here. The two rules read different sources: 020014
+# the pam_faillock.so lines, 020015 /etc/security/faillock.conf. One fact cannot vouch for both, so on 8.0 and
+# 8.1, where input.pam_config.lockout_time describes the PAM lines, RHEL-08-020015 needs the faillock.conf
+# value named as such (input.faillock_conf.unlock_time) and is Open without it. When the release cannot be
+# read, which source the fact describes is not known: neither rule passes on it (020014 is Open, and 020015
+# passes only on input.faillock_conf.unlock_time). Missing evidence is not a pass. When input.faillock_conf
+# is supplied it is the evidence for 020015 on every release, and a value other than 0 there is Open.
+# The fact is input.pam_config.lockout_time, the name the collector gives the configured unlock_time (a JSON
+# number; the key is left out when the option is missing or commented out). For RHEL-08-020014 the collector
+# reports it only when every preauth and authfail line carries the same value. Only the number 0 passes: a
+# missing key, null, "0", "never" or any other type or value is Open.
+default unlock_time_zero := false
+
+unlock_time_zero if {
+	is_number(input.pam_config.lockout_time)
+	input.pam_config.lockout_time == 0
+}
+
+# faillock.conf evidence named as such: input.faillock_conf.unlock_time, the unlock_time option read from
+# /etc/security/faillock.conf (a JSON number; left out when the option is missing or commented out). It lets
+# RHEL-08-020015 be answered on any release, whatever input.pam_config.lockout_time describes.
+default faillock_conf_unlock_time_zero := false
+
+faillock_conf_unlock_time_zero if {
+	is_number(input.faillock_conf.unlock_time)
+	input.faillock_conf.unlock_time == 0
+}
+
+# input.faillock_conf is present, whatever it holds (false, null and text included): evidence that was sent
+# and cannot be read does not fall back to the other fact.
+faillock_conf_supplied if "faillock_conf" in object.keys(input)
+
+# The release is known to be 8.0 or 8.1, where input.pam_config.lockout_time describes the pam_faillock.so lines.
+default rhel8_before_8_2 := false
+
+rhel8_before_8_2 if {
+	is_number(rhel8_minor)
+	rhel8_minor < 2
+}
+
+# RHEL-08-020014 | V-230336 | CAT II - unlock_time 0, locked until an administrator releases it (RHEL 8.0 and 8.1)
+na_rhel_08_020014 if rhel8_minor >= 2
+
+status_rhel_08_020014 := "Not_Applicable" if na_rhel_08_020014
+
+else := "Not_a_Finding" if {
+	rhel8_before_8_2
+	unlock_time_zero
+}
+
+else := "Open"
+
+finding_rhel_08_020014 := {
+	"vuln_id": "V-230336",
+	"stig_id": "RHEL-08-020014",
+	"severity": "CAT II",
+	"rule_title": "RHEL 8 must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period.",
+	"status": status_rhel_08_020014,
+	"fix_text": "RHEL 8.0 and 8.1: set unlock_time=0 on the pam_faillock.so preauth and authfail lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth",
+}
+
+# RHEL-08-020015 | V-230337 | CAT II - unlock_time 0 in /etc/security/faillock.conf (RHEL 8.2 or newer)
+status_rhel_08_020015 := "Not_a_Finding" if faillock_conf_unlock_time_zero
+
+else := "Not_a_Finding" if {
+	is_number(rhel8_minor)
+	rhel8_minor >= 2
+	unlock_time_zero
+	not faillock_conf_supplied
+}
+
+else := "Open"
+
+finding_rhel_08_020015 := {
+	"vuln_id": "V-230337",
+	"stig_id": "RHEL-08-020015",
+	"severity": "CAT II",
+	"rule_title": "RHEL 8 must automatically lock an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period.",
+	"status": status_rhel_08_020015,
+	"fix_text": "Set unlock_time = 0 in /etc/security/faillock.conf",
+}
+
 # RHEL-08-020260 | V-230373 | CAT II - Inactive accounts lock after 35 days
 default inactive_lock := false
 
@@ -289,6 +380,8 @@ cat_ii_findings := [
 	finding_rhel_08_020200,
 	finding_rhel_08_020012,
 	finding_rhel_08_020013,
+	finding_rhel_08_020014,
+	finding_rhel_08_020015,
 	finding_rhel_08_020260,
 	finding_rhel_08_020240,
 ]

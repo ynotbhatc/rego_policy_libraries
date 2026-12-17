@@ -11099,6 +11099,11 @@
        {
         "id": "cis_rocky_linux_9-5.4.2.6_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — user_group.root_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_rocky_linux_9-5.4.2.6_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — root user umask must be explicitly configured"
        }
       ],
@@ -11289,6 +11294,11 @@
        {
         "id": "cis_rocky_linux_9-5.4.3.3_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — pam.login_defs_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_rocky_linux_9-5.4.3.3_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — default user umask must be explicitly configured in /etc/login.defs"
        }
       ],
@@ -11326,6 +11336,11 @@
        },
        {
         "id": "cis_rocky_linux_9-5.4.3.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_rocky_linux_9-5.4.3.4_obj.2",
         "name": "assessment-objective",
         "prose": "not met — default user umask must be explicitly configured"
        }

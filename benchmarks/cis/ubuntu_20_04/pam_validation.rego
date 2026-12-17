@@ -339,24 +339,41 @@ account_violations contains msg if {
 	msg := "CIS 5.5.x: evidence missing — pam.tmout_value is not a number"
 }
 
+# A umask is read from a string of octal digits only ("027", "0077"). A JSON number is not read: 27 prints as
+# "27" and would pass as octal 027, although decimal 27 is octal 033.
+# at least as restrictive as 027 (group write and all other bits masked; 027 octal = 23)
+umask_ok(u) if {
+	is_string(u)
+	bits.and(octal(u), 23) == 23
+}
+
+# true for a value that is a umask, strict enough or not. Anything else sent (a number, a boolean, a list, other
+# text) is evidence this policy cannot read and never a pass.
+umask_readable(u) if {
+	is_string(u)
+	octal(u) >= 0
+}
+
 # Default umask
-# absent or null is "not collected"; any other value that is not an octal mode is reported by the rule below
+# absent or null is "not collected"; any other value that is not a umask is reported by the rule below
 account_violations contains msg if {
 	is_null(object.get(input_doc, ["pam", "default_umask"], null))
 	msg := "CIS 5.5.x: evidence missing — pam.default_umask not collected"
 }
 
-# a umask that is not an octal mode is not an answer (octal() is undefined on it, which would skip the rule below)
+# sent, and not a umask this check can read
 account_violations contains msg if {
 	v := input.pam.default_umask
 	not is_null(v)
-	not octal(v)
-	msg := sprintf("CIS 5.5.x: Default umask is %v, should be 027 or more restrictive", [v])
+	not umask_readable(v)
+	msg := sprintf("CIS 5.5.x: evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 account_violations contains msg if {
-	not bits.and(octal(input.pam.default_umask), 23) == 23
-	msg := sprintf("CIS 5.5.x: Default umask is %s, should be 027 or more restrictive", [input.pam.default_umask])
+	u := input.pam.default_umask
+	umask_readable(u)
+	not umask_ok(u)
+	msg := sprintf("CIS 5.5.x: Default umask is %s, should be 027 or more restrictive", [u])
 }
 
 # ---------------------------------------------------------------------------
