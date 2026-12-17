@@ -1990,7 +1990,7 @@
    {
     "id": "cis_os-pam_validation",
     "class": "rego-module",
-    "title": "CIS RHEL 9 Benchmark v2.0.0 - Section 5.2: PAM (Pluggable Authentication Modules)",
+    "title": "CIS RHEL 9 Benchmark v3.0.0 values, legacy 5.2.x control numbers - PAM (Pluggable Authentication Modules)",
     "props": [
      {
       "name": "rego-package",
@@ -2516,7 +2516,7 @@
      },
      {
       "id": "cis_os-5.2.16",
-      "title": "user accounts must be locked after 35 days of inactivity",
+      "title": "user accounts must be locked no more than 45 days after password expiry",
       "props": [
        {
         "name": "label",
@@ -2542,7 +2542,7 @@
        {
         "id": "cis_os-5.2.16_stmt",
         "name": "statement",
-        "prose": "user accounts must be locked after 35 days of inactivity"
+        "prose": "user accounts must be locked no more than 45 days after password expiry"
        }
       ],
       "class": "security"
@@ -6589,7 +6589,7 @@
     },
     {
      "uuid": "da46d5c0-61e8-538a-b2ff-8c4604e226f8",
-     "title": "CIS RHEL 9 Benchmark v2.0.0 - Section 5.2: PAM (Pluggable Authentication Modules)",
+     "title": "CIS RHEL 9 Benchmark v3.0.0 values, legacy 5.2.x control numbers - PAM (Pluggable Authentication Modules)",
      "props": [
       {
        "name": "rego-package",

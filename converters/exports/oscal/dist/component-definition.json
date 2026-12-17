@@ -132174,7 +132174,7 @@
        {
         "uuid": "f8a99d94-92a6-534e-a476-30c84b7e75e7",
         "control-id": "cis_os-5.2.16",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): user accounts must be locked after 35 days of inactivity",
+        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): user accounts must be locked no more than 45 days after password expiry",
         "props": [
          {
           "name": "label",
