@@ -506,7 +506,7 @@ x_2_3_2 contains msg if {
 	some k, v in input.nginx.files.dir_modes
 	v != null
 	not mode_readable(v)
-	msg := sprintf("2.3.2: evidence invalid — nginx.files.dir_modes[%s] cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [k, type_name(v), json.marshal(v)])
+	msg := sprintf("2.3.2: evidence invalid — nginx.files.dir_modes[%v] cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [k, type_name(v), json.marshal(v)])
 }
 
 x_2_3_2 contains msg if {
@@ -516,7 +516,7 @@ x_2_3_2 contains msg if {
 	some k, v in input.nginx.files.file_modes
 	v != null
 	not mode_readable(v)
-	msg := sprintf("2.3.2: evidence invalid — nginx.files.file_modes[%s] cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [k, type_name(v), json.marshal(v)])
+	msg := sprintf("2.3.2: evidence invalid — nginx.files.file_modes[%v] cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [k, type_name(v), json.marshal(v)])
 }
 
 _v_configuration contains msg if {
@@ -967,7 +967,7 @@ x_4_1_3 contains msg if {
 	some k, v in input.nginx.private_keys
 	v != null
 	not mode_readable(v)
-	msg := sprintf("4.1.3: evidence invalid — nginx.private_keys[%s] cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [k, type_name(v), json.marshal(v)])
+	msg := sprintf("4.1.3: evidence invalid — nginx.private_keys[%v] cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [k, type_name(v), json.marshal(v)])
 }
 
 _v_ssl_tls contains msg if {

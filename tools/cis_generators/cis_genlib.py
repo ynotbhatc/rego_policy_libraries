@@ -116,17 +116,18 @@ def emit_control(c, wb, setname, applies=None):
     # A mode is a string of octal digits; one that was sent as anything else cannot be read, the control does not pass,
     # and x_<id> reports "<id>: evidence invalid — <fact> cannot be read as a file mode (got <type> <value>)..." in
     # place of the plain finding (same form as file_mode_evidence.py writes for the Linux generators). A label with
-    # %s takes the key of an object entry ("iter": "some k, v in <object>"), one without is a single fact.
+    # %v takes the key of an iterated entry ("iter": "some k, v in <object>"; with "expr" the iteration binds another
+    # name and v is taken from expr), one without is a single fact.
     if c.get("modes"):
         out += ["# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one"]
         for m in c["modes"]:
-            keyed = "%s" in m["label"]
+            keyed = "%v" in m["label"]
             out += [f"x_{uu} contains msg if {{"] + ["\t" + a for a in app] + [f"\te_{uu}", f"\tnot r_{uu}"]
-            out += ["\t" + m["iter"]] if m.get("iter") else []
             if m.get("iter"):
-                out += ["\tv != null", "\tnot mode_readable(v)"]
-            else:
-                out += [f"\tv := {m['expr']}", "\tv != null", "\tnot mode_readable(v)"]
+                out += ["\t" + m["iter"]]
+            if m.get("expr"):
+                out += [f"\tv := {m['expr']}"]
+            out += ["\tv != null", "\tnot mode_readable(v)"]
             args = ("k, " if keyed else "") + "type_name(v), json.marshal(v)"
             out += [f'\tmsg := sprintf("{cid}: evidence invalid — {m["label"]} {MODE_TAIL}", [{args}])', "}", ""]
         out += [f"{setname} contains msg if {{", f"\tsome msg in x_{uu}", "}", ""]
