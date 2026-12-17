@@ -332,7 +332,14 @@ _parameter_findings[id] contains msg if {
 
 _parameter_messages(id) := sort(object.get(_parameter_findings, id, set()))
 
-_parameters_applied(id) := sort([concat(".", p.path) | some p in _parameters; p.id == id])
+# Grouped once per report; a comprehension over every parameter for every row was the largest share of a report.
+_parameter_paths_by_id[id] contains path if {
+	some p in _parameters
+	id := p.id
+	path := concat(".", p.path)
+}
+
+_parameters_applied(id) := sort(object.get(_parameter_paths_by_id, id, set()))
 
 # A control that passed the 800-53 module's check fails here when a GovRAMP parameter is not met; any other status
 # stays (it is not a pass already).

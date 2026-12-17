@@ -236,6 +236,8 @@ jobs:
 
       - name: Run policy tests
         if: matrix.part == 'tests'
+        env:
+          TEST_TIMEOUT: ${{ matrix.opa == '1.10.0' && '600s' || '30s' }}
         run: |
           # Load the WHOLE repo in one run, per CLAUDE.md. Two reasons this
           # is not a per-directory loop:
@@ -253,8 +255,12 @@ jobs:
           # --timeout: the whole-benchmark report tests (Windows 2019/2022, 400 controls) take ~1 s
           # locally and several times that on shared runners; OPA's 5 s default made them flaky.
           # pipefail: the step must take opa's exit status, not tee's. The log feeds the next step.
+          # The 1.10.0 leg gets a longer limit: `opa test` on that version runs every test several times
+          # slower than `opa eval` runs the same query (measured 2026-12-17: one GovRAMP report 0.09 s in
+          # eval, 0.6 s in a test), so the tests that build a report per parameter took minutes there and
+          # main was red from #439 to this change. 30 s stays on 1.23.2, the leg every pull request runs.
           set -o pipefail
-          opa test . --ignore .github --ignore converters --timeout 30s 2>&1 | tee /tmp/opa-test.log
+          opa test . --ignore .github --ignore converters --timeout "${TEST_TIMEOUT}" 2>&1 | tee /tmp/opa-test.log
 
       - name: Guard against silent test-discovery loss
         if: matrix.part == 'tests'
