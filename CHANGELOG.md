@@ -20,6 +20,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   test several times slower than `opa eval` runs the same query, so the four GovRAMP parameter tests, which build a
   report per parameter, passed the 30 s limit there. Pull requests run only the 1.23.2 leg, so #439, #440, #444 and
   #450 were green as pull requests and red on main.
+- **The per-level GovRAMP parameter tests are four tests per level**, each a quarter of the level's parameters,
+  with a test that the quarters add up to the whole table. The slowest single test on OPA 1.10.0 drops to about a
+  third, which leaves room under the limit on a shared runner.
 
 ## [2.8.0] - 2026-12-16
 

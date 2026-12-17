@@ -73,60 +73,65 @@ test_all_pass_fixtures_meet_every_parameter if {
 
 # Every parameter of every level: the organisation's value at GovRAMP's value passes, one step weaker fails that
 # control with a finding that names the fact and the publisher's bracket.
-# One test per level: all three levels in one test took over 30 seconds on a shared CI runner.
-test_each_low_parameter_one_step_weaker_fails_its_control if {
-	doc := _fixtures.low
-	count(parameters.values.low) > 0
-	every p in parameters.values.low {
-		at_bound := main.compliance_report with input as _set(doc, p.path, p.value)
-		_row(at_bound, p.id).status == "pass"
-		weaker := main.compliance_report with input as _set(doc, p.path, _weaker_value(p))
-		not weaker.compliant
-		row := _row(weaker, p.id)
-		row.status == "fail"
-		concat(".", p.path) in row.govramp_parameters_applied
-		some m in row.findings
-		startswith(m, sprintf("GovRAMP %s: the organization-defined value input.%s", [p.id, concat(".", p.path)]))
-		contains(m, sprintf("[%s]", [p.text]))
-		m in weaker.violations
+# Four tests per level, each a quarter of the level's parameters (index modulo 4): every parameter costs two whole
+# reports, and `opa test` on OPA 1.10.0 runs a report several times slower than `opa eval` does, so one test per
+# level took minutes there (main was red on the 1.10.0 leg from #439 to #453). test_slices_cover_every_parameter
+# holds the split to the full table.
+_slices := 4
+
+_slice(lv, k) := [p | some i, p in parameters.values[lv]; i % _slices == k]
+
+_one_step_weaker_fails(lv, p) if {
+	doc := _fixtures[lv]
+	at_bound := main.compliance_report with input as _set(doc, p.path, p.value)
+	_row(at_bound, p.id).status == "pass"
+	weaker := main.compliance_report with input as _set(doc, p.path, _weaker_value(p))
+	not weaker.compliant
+	row := _row(weaker, p.id)
+	row.status == "fail"
+	concat(".", p.path) in row.govramp_parameters_applied
+	some m in row.findings
+	startswith(m, sprintf("GovRAMP %s: the organization-defined value input.%s", [p.id, concat(".", p.path)]))
+	contains(m, sprintf("[%s]", [p.text]))
+	m in weaker.violations
+}
+
+_slice_fails_one_step_weaker(lv, k) if {
+	count(_slice(lv, k)) > 0
+	every p in _slice(lv, k) {
+		_one_step_weaker_fails(lv, p)
 	}
 }
 
-test_each_moderate_parameter_one_step_weaker_fails_its_control if {
-	doc := _fixtures.moderate
-	count(parameters.values.moderate) > 0
-	every p in parameters.values.moderate {
-		at_bound := main.compliance_report with input as _set(doc, p.path, p.value)
-		_row(at_bound, p.id).status == "pass"
-		weaker := main.compliance_report with input as _set(doc, p.path, _weaker_value(p))
-		not weaker.compliant
-		row := _row(weaker, p.id)
-		row.status == "fail"
-		concat(".", p.path) in row.govramp_parameters_applied
-		some m in row.findings
-		startswith(m, sprintf("GovRAMP %s: the organization-defined value input.%s", [p.id, concat(".", p.path)]))
-		contains(m, sprintf("[%s]", [p.text]))
-		m in weaker.violations
+test_slices_cover_every_parameter if {
+	every lv in ["low", "moderate", "high"] {
+		sum([count(_slice(lv, k)) | some k in numbers.range(0, _slices - 1)]) == count(parameters.values[lv])
 	}
 }
 
-test_each_high_parameter_one_step_weaker_fails_its_control if {
-	doc := _fixtures.high
-	count(parameters.values.high) > 0
-	every p in parameters.values.high {
-		at_bound := main.compliance_report with input as _set(doc, p.path, p.value)
-		_row(at_bound, p.id).status == "pass"
-		weaker := main.compliance_report with input as _set(doc, p.path, _weaker_value(p))
-		not weaker.compliant
-		row := _row(weaker, p.id)
-		row.status == "fail"
-		concat(".", p.path) in row.govramp_parameters_applied
-		some m in row.findings
-		startswith(m, sprintf("GovRAMP %s: the organization-defined value input.%s", [p.id, concat(".", p.path)]))
-		contains(m, sprintf("[%s]", [p.text]))
-		m in weaker.violations
-	}
-}
+test_each_low_parameter_one_step_weaker_fails_its_control_slice_0 if _slice_fails_one_step_weaker("low", 0)
+
+test_each_low_parameter_one_step_weaker_fails_its_control_slice_1 if _slice_fails_one_step_weaker("low", 1)
+
+test_each_low_parameter_one_step_weaker_fails_its_control_slice_2 if _slice_fails_one_step_weaker("low", 2)
+
+test_each_low_parameter_one_step_weaker_fails_its_control_slice_3 if _slice_fails_one_step_weaker("low", 3)
+
+test_each_moderate_parameter_one_step_weaker_fails_its_control_slice_0 if _slice_fails_one_step_weaker("moderate", 0)
+
+test_each_moderate_parameter_one_step_weaker_fails_its_control_slice_1 if _slice_fails_one_step_weaker("moderate", 1)
+
+test_each_moderate_parameter_one_step_weaker_fails_its_control_slice_2 if _slice_fails_one_step_weaker("moderate", 2)
+
+test_each_moderate_parameter_one_step_weaker_fails_its_control_slice_3 if _slice_fails_one_step_weaker("moderate", 3)
+
+test_each_high_parameter_one_step_weaker_fails_its_control_slice_0 if _slice_fails_one_step_weaker("high", 0)
+
+test_each_high_parameter_one_step_weaker_fails_its_control_slice_1 if _slice_fails_one_step_weaker("high", 1)
+
+test_each_high_parameter_one_step_weaker_fails_its_control_slice_2 if _slice_fails_one_step_weaker("high", 2)
+
+test_each_high_parameter_one_step_weaker_fails_its_control_slice_3 if _slice_fails_one_step_weaker("high", 3)
 
 # Before the change this document was compliant: a 30-minute device lock with the organisation's own 30-minute
 # parameter passes the 800-53 module's AC-11 check, and GovRAMP sets fifteen minutes.
