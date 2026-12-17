@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, amazon-linux]
 #   coverage:
-#     checks: 31
+#     checks: 32
 #     cited: 17
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_amazon_linux_2023.pam
 
 # CIS Amazon Linux 2023 Benchmark v1.0.0, Sections 4.4-4.6: authselect, PAM, User Accounts and Environment.
@@ -277,14 +277,32 @@ umask_values(text) := [m[1] |
 	some m in regex.find_all_string_submatch_n(`(?i)^umask\s+(\S+)`, l, 1)
 ]
 
+# A umask is read from a string only: octal digits ("027", "0077") or "who=perms" clauses ("u=rwx,g=rx,o=").
+# A JSON number is not read: 27 prints as "27" and would pass as octal 027, although decimal 27 is octal 033.
 # at least as restrictive as 027 (027 octal = 23)
-umask_ok(u) if bits.and(octal(u), 23) == 23
+umask_ok(u) if {
+	is_string(u)
+	bits.and(octal(u), 23) == 23
+}
+
+# true for a value that is a umask, strict enough or not: octal digits or symbolic clauses, as a string. Anything
+# else sent (a number, a boolean, a list, other text) is evidence this policy cannot read and never a pass.
+umask_readable(u) if {
+	is_string(u)
+	octal(u) >= 0
+}
+
+umask_readable(u) if {
+	is_string(u)
+	regex.match(`^[ugoa]*[-+=][rwx]*(,[ugoa]*[-+=][rwx]*)*$`, u)
+}
 
 # a symbolic umask names the permissions each class keeps. As in the benchmark's audit script, only
 # "who=perms" clauses are evaluated: a relative clause (+ or -) depends on the mask in force before it and is
 # not accepted, and a class no clause names keeps every permission, so group and other must both be named.
 # The last clause that names a class decides it. 027: group keeps no write, other keeps nothing.
 umask_ok(u) if {
+	is_string(u)
 	regex.match(`^[ugoa]+=[rwx]*(,[ugoa]+=[rwx]*)*$`, u)
 	g := umask_symbolic_keeps(u, "g")
 	not contains(g, "w")
@@ -638,14 +656,26 @@ e_4_6_5 if {
 default p_4_6_5 := false
 
 p_4_6_5 if {
-	umask_ok(sprintf("%v", [input.pam.default_umask]))
+	umask_ok(input.pam.default_umask)
 }
 
 violations contains "4.6.5: evidence missing — pam.default_umask not collected" if not e_4_6_5
 
+# sent, and not a umask this check can read: the finding names the fact and replaces the plain one
+x_4_6_5 contains msg if {
+	e_4_6_5
+	v := input.pam.default_umask
+	v != null
+	not umask_readable(v)
+	msg := sprintf("4.6.5: evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_4_6_5
+
 violations contains "4.6.5: not met — default user umask must be 027 or more restrictive" if {
 	e_4_6_5
 	not p_4_6_5
+	count(x_4_6_5) == 0
 }
 
 # 4.6.6 (Manual; Level 1 - Server)

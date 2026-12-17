@@ -336,7 +336,7 @@ _um.ev_alts = [['text_collected(input.pam.profile_d_raw)', 'input.pam.default_um
                ['input.pam.collected == true', 'type_name(input.pam.profile_d_raw) == "string"']]
 _um.passes = [['count(umask_values(input.pam.profile_d_raw)) > 0',
                'every u in umask_values(input.pam.profile_d_raw) { umask_ok(u) }',
-               'umask_ok(sprintf("%v", [input.pam.default_umask]))']]
+               'umask_ok(input.pam.default_umask)']]
 _um.reads = _um.reads + [["pam", "collected"]]
 _um.field = "pam.profile_d_raw/pam.default_umask/pam.collected"
 

@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, rhel]
 #   coverage:
-#     checks: 85
+#     checks: 88
 #     cited: 44
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_rhel9.pam
 
 # CIS Red Hat Enterprise Linux 9 Benchmark v3.0.0, Sections 5.3-5.4: Pluggable Authentication Modules, User Accounts and Environment.
@@ -289,14 +289,32 @@ umask_values(text) := [m[1] |
 	some m in regex.find_all_string_submatch_n(`(?i)^umask\s+(\S+)`, l, 1)
 ]
 
+# A umask is read from a string only: octal digits ("027", "0077") or "who=perms" clauses ("u=rwx,g=rx,o=").
+# A JSON number is not read: 27 prints as "27" and would pass as octal 027, although decimal 27 is octal 033.
 # at least as restrictive as 027 (027 octal = 23)
-umask_ok(u) if bits.and(octal(u), 23) == 23
+umask_ok(u) if {
+	is_string(u)
+	bits.and(octal(u), 23) == 23
+}
+
+# true for a value that is a umask, strict enough or not: octal digits or symbolic clauses, as a string. Anything
+# else sent (a number, a boolean, a list, other text) is evidence this policy cannot read and never a pass.
+umask_readable(u) if {
+	is_string(u)
+	octal(u) >= 0
+}
+
+umask_readable(u) if {
+	is_string(u)
+	regex.match(`^[ugoa]*[-+=][rwx]*(,[ugoa]*[-+=][rwx]*)*$`, u)
+}
 
 # a symbolic umask names the permissions each class keeps. As in the benchmark's audit script, only
 # "who=perms" clauses are evaluated: a relative clause (+ or -) depends on the mask in force before it and is
 # not accepted, and a class no clause names keeps every permission, so group and other must both be named.
 # The last clause that names a class decides it. 027: group keeps no write, other keeps nothing.
 umask_ok(u) if {
+	is_string(u)
 	regex.match(`^[ugoa]+=[rwx]*(,[ugoa]+=[rwx]*)*$`, u)
 	g := umask_symbolic_keeps(u, "g")
 	not contains(g, "w")
@@ -1132,6 +1150,11 @@ e_5_4_2_6 if {
 	text_collected(input.user_group.root_umask)
 }
 
+e_5_4_2_6 if {
+	input.user_group.root_umask != null
+	not is_string(input.user_group.root_umask)
+}
+
 default p_5_4_2_6 := false
 
 p_5_4_2_6 if {
@@ -1140,9 +1163,21 @@ p_5_4_2_6 if {
 
 violations contains "5.4.2.6: evidence missing — user_group.root_umask not collected" if not e_5_4_2_6
 
+# sent, and not a umask this check can read: the finding names the fact and replaces the plain one
+x_5_4_2_6 contains msg if {
+	e_5_4_2_6
+	v := input.user_group.root_umask
+	v != null
+	not umask_readable(v)
+	msg := sprintf("5.4.2.6: evidence invalid — user_group.root_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_5_4_2_6
+
 violations contains "5.4.2.6: not met — root user umask must be explicitly configured" if {
 	e_5_4_2_6
 	not p_5_4_2_6
+	count(x_5_4_2_6) == 0
 }
 
 # 5.4.2.7 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -1243,14 +1278,26 @@ e_5_4_3_3 if {
 default p_5_4_3_3 := false
 
 p_5_4_3_3 if {
-	umask_ok(sprintf("%v", [input.pam.login_defs_umask]))
+	umask_ok(input.pam.login_defs_umask)
 }
 
 violations contains "5.4.3.3: evidence missing — pam.login_defs_umask not collected" if not e_5_4_3_3
 
+# sent, and not a umask this check can read: the finding names the fact and replaces the plain one
+x_5_4_3_3 contains msg if {
+	e_5_4_3_3
+	v := input.pam.login_defs_umask
+	v != null
+	not umask_readable(v)
+	msg := sprintf("5.4.3.3: evidence invalid — pam.login_defs_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_5_4_3_3
+
 violations contains "5.4.3.3: not met — default user umask must be explicitly configured in /etc/login.defs" if {
 	e_5_4_3_3
 	not p_5_4_3_3
+	count(x_5_4_3_3) == 0
 }
 
 # 5.4.3.4 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -1264,14 +1311,26 @@ e_5_4_3_4 if {
 default p_5_4_3_4 := false
 
 p_5_4_3_4 if {
-	umask_ok(sprintf("%v", [input.pam.default_umask]))
+	umask_ok(input.pam.default_umask)
 }
 
 violations contains "5.4.3.4: evidence missing — pam.default_umask not collected" if not e_5_4_3_4
 
+# sent, and not a umask this check can read: the finding names the fact and replaces the plain one
+x_5_4_3_4 contains msg if {
+	e_5_4_3_4
+	v := input.pam.default_umask
+	v != null
+	not umask_readable(v)
+	msg := sprintf("5.4.3.4: evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_5_4_3_4
+
 violations contains "5.4.3.4: not met — default user umask must be explicitly configured" if {
 	e_5_4_3_4
 	not p_5_4_3_4
+	count(x_5_4_3_4) == 0
 }
 
 # Per-recommendation status for the roll-up's control_results, read from the same predicates as the

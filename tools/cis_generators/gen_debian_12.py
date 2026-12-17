@@ -242,9 +242,10 @@ PDR = u.PDR
 put("5.4.3.3", "default user umask", custom(
     [f'is_string({ref(PDR)})', 'input.pam.default_umask != null'],
     [[f'count(umask_values({ref(PDR)})) > 0', f'every v in umask_values({ref(PDR)}) {{ umask_ok(v) }}',
-      'umask_ok(sprintf("%v", [input.pam.default_umask]))']],
+      'umask_ok(input.pam.default_umask)']],
     "pam.profile_d_raw/pam.default_umask", {"pam": {"profile_d_raw": "umask 027", "default_umask": "027"}},
-    {"pam": {"profile_d_raw": "umask 022", "default_umask": "027"}}, reads=[PDR, ["pam", "default_umask"]]))
+    {"pam": {"profile_d_raw": "umask 022", "default_umask": "027"}}, reads=[PDR, ["pam", "default_umask"]],
+    umask_facts=["pam.default_umask"]))
 
 # 6.1.2.6: the Debian 12 audit looks for TCP reception only (imtcp, $InputTCPServerRun)
 put("6.1.2.6", "receive logs", u.text_has(u.RC,

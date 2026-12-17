@@ -274,7 +274,7 @@ test_pam_default_umask_absent_null_or_not_octal_fails if {
 	"CIS 5.5.x: evidence missing — pam.default_umask not collected" in null_.violations
 	some bad in [false, "false", "no"]
 	r := data.cis_ubuntu_20_04.pam.report with input as json.patch(pam_good, [{"op": "replace", "path": "/pam/default_umask", "value": bad}])
-	sprintf("CIS 5.5.x: Default umask is %v, should be 027 or more restrictive", [bad]) in r.violations
+	sprintf("CIS 5.5.x: evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal", [type_name(bad), json.marshal(bad)]) in r.violations
 }
 
 # (the auditd test input carries no audit rules, so it is a base for mutation, not an all-pass input)
