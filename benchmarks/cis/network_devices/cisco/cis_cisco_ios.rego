@@ -22,12 +22,44 @@ package cis_cisco_ios
 # (the custom.coverage block above holds the measured count).
 #
 # Benchmark version and control ids: this legacy module is labelled "CIS Cisco IOS Benchmark v4.1.0" (plain
-# Cisco IOS, not IOS XE 17). No workbook for that label was available, so the label is not verified. Where a
-# rule checks a setting that CIS Cisco IOS XE 17.x Benchmark v2.2.2 also has a recommendation for, the finding
-# carries that recommendation's id and the rule applies its value (for example 1.2.7 and 1.2.8: exec-timeout of
-# 10 minutes or less). Rules for settings v2.2.2 has no recommendation for keep the label UNMAPPED-CISCO-<n>;
-# the ids 1.1.1 and 3.1.1 match v2.2.2, and 2.1.1 ('no service finger') is the module's own number, not a
-# v2.2.2 id. The section lists below are the module's own grouping, not the benchmark's sections.
+# Cisco IOS, not IOS XE 17). No workbook for that label was available, so the label is not verified, and the
+# rules it could not be checked against keep the label UNMAPPED-CISCO-<n>. The ids 1.1.1, 2.1.1 and 3.1.1 are
+# the module's own numbers. The section lists below are the module's own grouping.
+#
+# Cross-reference only (these are NOT this module's ids): 30 of the UNMAPPED-CISCO rules check a setting that
+# CIS Cisco IOS XE 17.x Benchmark v2.2.2 also has a recommendation for, and those rules apply that
+# recommendation's value (for example exec-timeout of 10 minutes or less on the console and vty lines):
+#   UNMAPPED-CISCO-1.2   same setting as v2.2.2 1.1.2
+#   UNMAPPED-CISCO-1.4   same setting as v2.2.2 1.1.8
+#   UNMAPPED-CISCO-1.5   same setting as v2.2.2 1.1.6
+#   UNMAPPED-CISCO-1.6   same setting as v2.2.2 1.1.7
+#   UNMAPPED-CISCO-1.7   same setting as v2.2.2 1.1.10
+#   UNMAPPED-CISCO-1.8   same setting as v2.2.2 1.4.1
+#   UNMAPPED-CISCO-1.9   same setting as v2.2.2 1.4.2
+#   UNMAPPED-CISCO-1.10  same setting as v2.2.2 1.3.3
+#   UNMAPPED-CISCO-1.11  same setting as v2.2.2 1.3.2
+#   UNMAPPED-CISCO-1.12  same setting as v2.2.2 1.3.1
+#   UNMAPPED-CISCO-1.13  same setting as v2.2.2 1.2.2
+#   UNMAPPED-CISCO-1.14  same setting as v2.2.2 1.2.8
+#   UNMAPPED-CISCO-1.16  same setting as v2.2.2 1.2.5
+#   UNMAPPED-CISCO-1.17  same setting as v2.2.2 1.2.7
+#   UNMAPPED-CISCO-1.19  same setting as v2.2.2 2.1.1.2
+#   UNMAPPED-CISCO-1.20  same setting as v2.2.2 2.1.1.1.4
+#   UNMAPPED-CISCO-1.21  same setting as v2.2.2 2.1.1.1.5
+#   UNMAPPED-CISCO-1.23  same setting as v2.2.2 2.2.2
+#   UNMAPPED-CISCO-1.24  same setting as v2.2.2 2.2.3
+#   UNMAPPED-CISCO-1.25  same setting as v2.2.2 2.2.4
+#   UNMAPPED-CISCO-1.26  same setting as v2.2.2 2.2.5
+#   UNMAPPED-CISCO-1.28  same setting as v2.2.2 2.2.6
+#   UNMAPPED-CISCO-1.29  same setting as v2.2.2 2.3.1.1
+#   UNMAPPED-CISCO-1.30  same setting as v2.2.2 2.3.1.2
+#   UNMAPPED-CISCO-1.31  same setting as v2.2.2 2.3.1.3
+#   UNMAPPED-CISCO-1.32  same setting as v2.2.2 2.3.1.4
+#   UNMAPPED-CISCO-2.2   same setting as v2.2.2 2.1.7
+#   UNMAPPED-CISCO-2.5   same setting as v2.2.2 2.1.2
+#   UNMAPPED-CISCO-2.7   same setting as v2.2.2 2.1.4
+#   UNMAPPED-CISCO-2.8   same setting as v2.2.2 2.1.3
+# The other 14 UNMAPPED-CISCO rules check settings v2.2.2 has no recommendation for.
 # The module for the current benchmark is benchmarks/cis/network_devices/cisco_ios_xe_17.
 #
 # Input:
@@ -66,37 +98,37 @@ evidence_violations := [
 
 # Section 1: Management Plane
 management_plane_checks := [
-	{"msg": "1.1.2: aaa authentication login must be explicitly configured", "ok": aaa_authentication_login_configured},
+	{"msg": "UNMAPPED-CISCO-1.2: aaa authentication login must be explicitly configured", "ok": aaa_authentication_login_configured},
 	{"msg": "UNMAPPED-CISCO-1.3: aaa authorization exec must be explicitly configured", "ok": aaa_authorization_exec_configured},
-	{"msg": "1.1.8: aaa accounting exec must be explicitly configured", "ok": aaa_accounting_exec_configured},
-	{"msg": "1.1.6: aaa accounting commands 15 must be explicitly configured", "ok": aaa_accounting_commands_configured},
-	{"msg": "1.1.7: aaa accounting connection must be explicitly configured", "ok": aaa_accounting_connection_configured},
-	{"msg": "1.1.10: aaa accounting system must be explicitly configured", "ok": aaa_accounting_system_configured},
-	{"msg": "1.4.1: enable secret must be explicitly configured", "ok": enable_secret_configured},
-	{"msg": "1.4.2: service password encryption must be explicitly configured", "ok": service_password_encryption_configured},
-	{"msg": "1.3.3: banner motd must be explicitly configured", "ok": banner_motd_configured},
-	{"msg": "1.3.2: banner login must be explicitly configured", "ok": banner_login_configured},
-	{"msg": "1.3.1: banner exec must be explicitly configured", "ok": banner_exec_configured},
-	{"msg": "1.2.2: checked condition — vty transport ssh only", "ok": vty_transport_ssh_only},
-	{"msg": "1.2.8: vty exec-timeout must be 10 minutes or less on every vty line (no line, 'no exec-timeout' or '0 0' fails)", "ok": vty_exec_timeout_configured},
+	{"msg": "UNMAPPED-CISCO-1.4: aaa accounting exec must be explicitly configured", "ok": aaa_accounting_exec_configured},
+	{"msg": "UNMAPPED-CISCO-1.5: aaa accounting commands 15 must be explicitly configured", "ok": aaa_accounting_commands_configured},
+	{"msg": "UNMAPPED-CISCO-1.6: aaa accounting connection must be explicitly configured", "ok": aaa_accounting_connection_configured},
+	{"msg": "UNMAPPED-CISCO-1.7: aaa accounting system must be explicitly configured", "ok": aaa_accounting_system_configured},
+	{"msg": "UNMAPPED-CISCO-1.8: enable secret must be explicitly configured", "ok": enable_secret_configured},
+	{"msg": "UNMAPPED-CISCO-1.9: service password encryption must be explicitly configured", "ok": service_password_encryption_configured},
+	{"msg": "UNMAPPED-CISCO-1.10: banner motd must be explicitly configured", "ok": banner_motd_configured},
+	{"msg": "UNMAPPED-CISCO-1.11: banner login must be explicitly configured", "ok": banner_login_configured},
+	{"msg": "UNMAPPED-CISCO-1.12: banner exec must be explicitly configured", "ok": banner_exec_configured},
+	{"msg": "UNMAPPED-CISCO-1.13: checked condition — vty transport ssh only", "ok": vty_transport_ssh_only},
+	{"msg": "UNMAPPED-CISCO-1.14: vty exec-timeout must be 10 minutes or less on every vty line (no line, 'no exec-timeout' or '0 0' fails)", "ok": vty_exec_timeout_configured},
 	{"msg": "UNMAPPED-CISCO-1.15: vty logging synchronous must be explicitly configured", "ok": vty_logging_synchronous_configured},
-	{"msg": "1.2.5: vty access class must be explicitly configured", "ok": vty_access_class_configured},
-	{"msg": "1.2.7: console exec-timeout must be 10 minutes or less (no line, 'no exec-timeout' or '0 0' fails)", "ok": console_exec_timeout_configured},
+	{"msg": "UNMAPPED-CISCO-1.16: vty access class must be explicitly configured", "ok": vty_access_class_configured},
+	{"msg": "UNMAPPED-CISCO-1.17: console exec-timeout must be 10 minutes or less (no line, 'no exec-timeout' or '0 0' fails)", "ok": console_exec_timeout_configured},
 	{"msg": "UNMAPPED-CISCO-1.18: console logging synchronous must be explicitly configured", "ok": console_logging_synchronous_configured},
-	{"msg": "2.1.1.2: ssh version 2 must be explicitly configured", "ok": ssh_version_2_configured},
-	{"msg": "2.1.1.1.4: ssh timeout must be explicitly configured", "ok": ssh_timeout_configured},
-	{"msg": "2.1.1.1.5: ssh auth retries must be explicitly configured", "ok": ssh_auth_retries_configured},
+	{"msg": "UNMAPPED-CISCO-1.19: ssh version 2 must be explicitly configured", "ok": ssh_version_2_configured},
+	{"msg": "UNMAPPED-CISCO-1.20: ssh timeout must be explicitly configured", "ok": ssh_timeout_configured},
+	{"msg": "UNMAPPED-CISCO-1.21: ssh auth retries must be explicitly configured", "ok": ssh_auth_retries_configured},
 	{"msg": "UNMAPPED-CISCO-1.22: logging on must be explicitly configured", "ok": logging_on_configured},
-	{"msg": "2.2.2: logging buffered must be explicitly configured", "ok": logging_buffered_configured},
-	{"msg": "2.2.3: logging console must be explicitly configured", "ok": logging_console_configured},
-	{"msg": "2.2.4: logging host must be explicitly configured", "ok": logging_host_configured},
-	{"msg": "2.2.5: logging trap must be set to informational", "ok": logging_trap_configured},
+	{"msg": "UNMAPPED-CISCO-1.23: logging buffered must be explicitly configured", "ok": logging_buffered_configured},
+	{"msg": "UNMAPPED-CISCO-1.24: logging console must be explicitly configured", "ok": logging_console_configured},
+	{"msg": "UNMAPPED-CISCO-1.25: logging host must be explicitly configured", "ok": logging_host_configured},
+	{"msg": "UNMAPPED-CISCO-1.26: logging trap must be set to informational", "ok": logging_trap_configured},
 	{"msg": "UNMAPPED-CISCO-1.27: service timestamps log must be explicitly configured", "ok": service_timestamps_log_configured},
-	{"msg": "2.2.6: service timestamps debug must be explicitly configured", "ok": service_timestamps_debug_configured},
-	{"msg": "2.3.1.1: ntp authenticate must be explicitly configured", "ok": ntp_authenticate_configured},
-	{"msg": "2.3.1.2: ntp authentication key must be explicitly configured", "ok": ntp_authentication_key_configured},
-	{"msg": "2.3.1.3: ntp trusted key must be explicitly configured", "ok": ntp_trusted_key_configured},
-	{"msg": "2.3.1.4: every ntp server must be configured with a key", "ok": ntp_server_with_key_configured},
+	{"msg": "UNMAPPED-CISCO-1.28: service timestamps debug must be explicitly configured", "ok": service_timestamps_debug_configured},
+	{"msg": "UNMAPPED-CISCO-1.29: ntp authenticate must be explicitly configured", "ok": ntp_authenticate_configured},
+	{"msg": "UNMAPPED-CISCO-1.30: ntp authentication key must be explicitly configured", "ok": ntp_authentication_key_configured},
+	{"msg": "UNMAPPED-CISCO-1.31: ntp trusted key must be explicitly configured", "ok": ntp_trusted_key_configured},
+	{"msg": "UNMAPPED-CISCO-1.32: every ntp server must be configured with a key", "ok": ntp_server_with_key_configured},
 	{"msg": "UNMAPPED-CISCO-1.33: snmp server location must be explicitly configured", "ok": snmp_server_location_configured},
 	{"msg": "UNMAPPED-CISCO-1.34: snmp server contact must be explicitly configured", "ok": snmp_server_contact_configured},
 ]
@@ -369,13 +401,13 @@ snmp_server_contact_configured if {
 
 # Section 2: Control Plane
 control_plane_checks := [
-	{"msg": "2.1.7: service pad must be turned off", "ok": service_pad_disabled},
+	{"msg": "UNMAPPED-CISCO-2.2: service pad must be turned off", "ok": service_pad_disabled},
 	{"msg": "UNMAPPED-CISCO-2.3: service udp small servers must be turned off", "ok": service_udp_small_servers_disabled},
 	{"msg": "UNMAPPED-CISCO-2.4: service tcp small servers must be turned off", "ok": service_tcp_small_servers_disabled},
-	{"msg": "2.1.2: cdp must be turned off", "ok": cdp_disabled},
+	{"msg": "UNMAPPED-CISCO-2.5: cdp must be turned off", "ok": cdp_disabled},
 	{"msg": "UNMAPPED-CISCO-2.6: lldp must be turned off", "ok": lldp_disabled},
-	{"msg": "2.1.4: service dhcp must be turned off", "ok": service_dhcp_disabled},
-	{"msg": "2.1.3: ip bootp server must be turned off", "ok": ip_bootp_server_disabled},
+	{"msg": "UNMAPPED-CISCO-2.7: service dhcp must be turned off", "ok": service_dhcp_disabled},
+	{"msg": "UNMAPPED-CISCO-2.8: ip bootp server must be turned off", "ok": ip_bootp_server_disabled},
 	{"msg": "UNMAPPED-CISCO-2.9: ip http server must be turned off", "ok": ip_http_server_disabled},
 	{"msg": "UNMAPPED-CISCO-2.10: ip http secure server must be turned off", "ok": ip_http_secure_server_disabled},
 	{"msg": "UNMAPPED-CISCO-2.11: infrastructure acl must be explicitly configured", "ok": infrastructure_acl_configured},

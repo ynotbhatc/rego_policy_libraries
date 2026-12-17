@@ -3,12 +3,12 @@ package cis_cisco_ios_test
 import rego.v1
 
 # Issue #437: exec-timeout is read as `exec-timeout <minutes> [seconds]` and held to 10 minutes
-# (CIS Cisco IOS XE 17.x v2.2.2 recommendations 1.2.7 console and 1.2.8 vty), and the rules that carry a
-# v2.2.2 recommendation id apply that recommendation's value.
+# (the same setting as CIS Cisco IOS XE 17.x v2.2.2 recommendations 1.2.7 console and 1.2.8 vty), and the
+# rules cross-referenced to a v2.2.2 recommendation apply that recommendation's value.
 
-vty_msg := "1.2.8: vty exec-timeout must be 10 minutes or less on every vty line (no line, 'no exec-timeout' or '0 0' fails)"
+vty_msg := "UNMAPPED-CISCO-1.14: vty exec-timeout must be 10 minutes or less on every vty line (no line, 'no exec-timeout' or '0 0' fails)"
 
-con_msg := "1.2.7: console exec-timeout must be 10 minutes or less (no line, 'no exec-timeout' or '0 0' fails)"
+con_msg := "UNMAPPED-CISCO-1.17: console exec-timeout must be 10 minutes or less (no line, 'no exec-timeout' or '0 0' fails)"
 
 thr_vty(lines) := _v(json.patch(good_input, [{"op": "replace", "path": "/vty_config", "value": array.concat(["transport input ssh", "logging synchronous", "access-class 10 in"], lines)}]))
 
@@ -79,10 +79,10 @@ test_exec_timeout_section_missing_or_wrong_type_fails if {
 	}
 }
 
-# ── rules that now carry a v2.2.2 id apply that recommendation's value ──
+# ── rules cross-referenced to a v2.2.2 recommendation apply its value ──
 
 test_aaa_accounting_commands_must_be_level_15 if {
-	msg := "1.1.6: aaa accounting commands 15 must be explicitly configured"
+	msg := "UNMAPPED-CISCO-1.5: aaa accounting commands 15 must be explicitly configured"
 	good_input.cisco_config[4] == "aaa accounting commands 15 default start-stop group tacacs+"
 	thr_line(4, "aaa accounting commands 1 default start-stop group tacacs+") == [msg]
 	thr_line(4, "aaa accounting commands 150 default start-stop group tacacs+") == [msg]
@@ -90,7 +90,7 @@ test_aaa_accounting_commands_must_be_level_15 if {
 }
 
 test_logging_trap_must_be_informational if {
-	msg := "2.2.5: logging trap must be set to informational"
+	msg := "UNMAPPED-CISCO-1.26: logging trap must be set to informational"
 	good_input.cisco_config[19] == "logging trap informational"
 	thr_line(19, "logging trap 6") == []
 	every level in ["warnings", "notifications", "errors", "critical", "alerts", "emergencies", "debugging", "true", ""] {
@@ -99,7 +99,7 @@ test_logging_trap_must_be_informational if {
 }
 
 test_every_ntp_server_needs_a_key if {
-	msg := "2.3.1.4: every ntp server must be configured with a key"
+	msg := "UNMAPPED-CISCO-1.32: every ntp server must be configured with a key"
 	good_input.cisco_config[25] == "ntp server 192.0.2.30 key 1"
 	thr_line(25, "ntp server 192.0.2.30") == [msg]
 	thr_line(25, "ntp server keyhost.example.com") == [msg]
@@ -109,15 +109,13 @@ test_every_ntp_server_needs_a_key if {
 	_v(with_keyed) == []
 }
 
-# ── labels: a v2.2.2 id only where v2.2.2 has a recommendation for the same setting ──
+# ── labels: the module keeps its own labels; the v2.2.2 ids are a cross-reference in the header only ──
 
 test_labels_on_an_empty_configuration if {
 	v := _v({"cisco_config": [], "vty_config": [], "console_config": [], "access_lists": []})
 	unmapped := {m | some m in v; startswith(m, "UNMAPPED-CISCO-")}
-	count(unmapped) == 14
+	count(unmapped) == 44
+	count(v) == 47
 	ids := [split(m, ":")[0] | some m in v]
 	count(ids) == count({i | some i in ids})
-	every id in ["1.1.2", "1.1.6", "1.1.7", "1.1.8", "1.1.10", "1.2.2", "1.2.5", "1.2.7", "1.2.8", "1.3.1", "1.3.2", "1.3.3", "1.4.1", "1.4.2", "2.1.1.1.4", "2.1.1.1.5", "2.1.1.2", "2.1.2", "2.1.3", "2.1.4", "2.1.7", "2.2.2", "2.2.3", "2.2.4", "2.2.5", "2.2.6", "2.3.1.1", "2.3.1.2", "2.3.1.3", "2.3.1.4"] {
-		id in ids
-	}
 }

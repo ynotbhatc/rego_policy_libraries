@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 27864,
+ "controls": 27894,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -252,7 +252,7 @@
   {
    "framework": "cis_network_devices",
    "file": "catalogs/cis_network_devices.json",
-   "controls": 293,
+   "controls": 323,
    "modules": 9,
    "uuid": "a38a22f9-3cd8-543c-ac99-7ad38d1428ae"
   },
