@@ -336,10 +336,10 @@ PDR = ["pam", "profile_d_raw"]   # new for this contract (the Ubuntu sibling's):
 put("5.4.3.3", "default user umask", custom(
     [f'text_collected({ref(PDR)})', f'{PA}login_defs_umask != null'],
     [[f'count(umask_values({ref(PDR)})) > 0', f'every u in umask_values({ref(PDR)}) {{ umask_ok(u) }}',
-      f'umask_ok(sprintf("%v", [{PA}login_defs_umask]))']],
+      f'umask_ok({PA}login_defs_umask)']],
     "pam.profile_d_raw/login_defs_umask", {"pam": {"profile_d_raw": "umask 027", "login_defs_umask": "027"}},
     {"pam": {"profile_d_raw": "umask 022", "login_defs_umask": "027"}}, {"pam": {"profile_d_raw": "umask 027"}},
-    reads=[PDR, ["pam", "login_defs_umask"]]))
+    reads=[PDR, ["pam", "login_defs_umask"]], umask_facts=["pam.login_defs_umask"]))
 
 
 # ── 6.1 integrity checking (AIDE): same procedures as RHEL 9 6.3.1-6.3.3 ──

@@ -120,8 +120,12 @@ class Spec:
     passes: list of alternatives, each a list of rego lines (AND); field: evidence-missing message field;
     tp/tf/tm: test inputs that pass / fail / lack evidence; reads: input paths read (for the report)."""
 
-    def __init__(self, ev, passes, field, tp, tf, tm=None, reads=None, ev_alts=None):
+    def __init__(self, ev, passes, field, tp, tf, tm=None, reads=None, ev_alts=None, umask_facts=None):
         self.ev_alts = ev_alts if ev_alts is not None else [ev]
+        # dotted input paths of facts that hold one umask value. Sent with a value that is no umask (a number, a
+        # boolean, text that is neither octal digits nor symbolic clauses) the control fails with an
+        # "evidence invalid" finding that names the fact, in place of the plain "not met" one.
+        self.umask_facts = umask_facts or []
         self.passes = passes
         self.field = field
         self.tp, self.tf = tp, tf
@@ -325,8 +329,8 @@ def attest(name):
     return Attest(name)
 
 
-def custom(ev, passes, field, tp, tf, tm=None, reads=None, ev_alts=None):
-    return Spec(ev, passes, field, tp, tf, tm, reads=reads, ev_alts=ev_alts)
+def custom(ev, passes, field, tp, tf, tm=None, reads=None, ev_alts=None, umask_facts=None):
+    return Spec(ev, passes, field, tp, tf, tm, reads=reads, ev_alts=ev_alts, umask_facts=umask_facts)
 
 
 # ── sshd (effective config; `sshd -T` output preferred, raw sshd_config accepted) ──────────────
@@ -1132,9 +1136,9 @@ L["5.4.2.8"] = custom(
 L["5.4.3.1"] = text_has(SHELLS, "/nologin\\b", False, "/bin/bash\n/bin/sh", SHELLS_TXT)
 L["5.4.3.2"] = custom(['input.pam.tmout != null'], [['num(input.pam.tmout) > 0', 'num(input.pam.tmout) <= 900']], "pam.tmout",
                       {"pam": {"tmout": 900}}, {"pam": {"tmout": 0}}, reads=[["pam", "tmout"]])
-L["5.4.3.3"] = custom(['input.pam.default_umask != null'], [['umask_ok(sprintf("%v", [input.pam.default_umask]))']],
+L["5.4.3.3"] = custom(['input.pam.default_umask != null'], [['umask_ok(input.pam.default_umask)']],
                       "pam.default_umask", {"pam": {"default_umask": "027"}}, {"pam": {"default_umask": "022"}},
-                      reads=[["pam", "default_umask"]])
+                      reads=[["pam", "default_umask"]], umask_facts=["pam.default_umask"])
 # 027 "or more restrictive": every umask line must be at least as strict (077 passes, a later 022 fails)
 PDR = ["pam", "profile_d_raw"]
 L["5.4.3.4"] = custom([f'is_string({ref(PDR)})'],
@@ -1607,14 +1611,32 @@ umask_values(text) := [m[1] |
 	some m in regex.find_all_string_submatch_n(`(?i)^umask\s+(\S+)`, l, 1)
 ]
 
+# A umask is read from a string only: octal digits ("027", "0077") or "who=perms" clauses ("u=rwx,g=rx,o=").
+# A JSON number is not read: 27 prints as "27" and would pass as octal 027, although decimal 27 is octal 033.
 # at least as restrictive as 027 (027 octal = 23)
-umask_ok(u) if bits.and(octal(u), 23) == 23
+umask_ok(u) if {
+	is_string(u)
+	bits.and(octal(u), 23) == 23
+}
+
+# true for a value that is a umask, strict enough or not: octal digits or symbolic clauses, as a string. Anything
+# else sent (a number, a boolean, a list, other text) is evidence this policy cannot read and never a pass.
+umask_readable(u) if {
+	is_string(u)
+	octal(u) >= 0
+}
+
+umask_readable(u) if {
+	is_string(u)
+	regex.match(`^[ugoa]*[-+=][rwx]*(,[ugoa]*[-+=][rwx]*)*$`, u)
+}
 
 # a symbolic umask names the permissions each class keeps. As in the benchmark's audit script, only
 # "who=perms" clauses are evaluated: a relative clause (+ or -) depends on the mask in force before it and is
 # not accepted, and a class no clause names keeps every permission, so group and other must both be named.
 # The last clause that names a class decides it. 027: group keeps no write, other keeps nothing.
 umask_ok(u) if {
+	is_string(u)
 	regex.match(`^[ugoa]+=[rwx]*(,[ugoa]+=[rwx]*)*$`, u)
 	g := umask_symbolic_keeps(u, "g")
 	not contains(g, "w")
@@ -1932,8 +1954,25 @@ def emit_control(rid, rec, spec):
     out += rule_block(f"p_{k}", spec.passes)
     miss = f"{rid}: evidence missing — {spec.field} not collected"
     fail = f"{rid}: not met — {rec['title']}"
-    out += [f"violations contains {J(miss)} if not e_{k}", "",
-            f"violations contains {J(fail)} if {{", f"\te_{k}", f"\tnot p_{k}", "}", ""]
+    out += [f"violations contains {J(miss)} if not e_{k}", ""]
+    gate = []
+    if getattr(spec, "umask_facts", None):
+        out += unreadable_umask(rid, k, spec.umask_facts)
+        gate = [f"\tcount(x_{k}) == 0"]
+    out += [f"violations contains {J(fail)} if {{", f"\te_{k}", f"\tnot p_{k}"] + gate + ["}", ""]
+    return out
+
+
+def unreadable_umask(rid, k, facts):
+    """x_<id>: one finding per umask fact that was sent and is not a umask (see umask_readable in HELPERS)."""
+    out = ["# sent, and not a umask this check can read: the finding names the fact and replaces the plain one"]
+    for path in facts:
+        tail = ('cannot be read as a umask (got %s %s): send a string of octal digits such as \\"027\\"; '
+                "a JSON number is not read as octal")
+        out += [f"x_{k} contains msg if {{", f"\te_{k}", f"\tv := input.{path}", "\tv != null", "\tnot umask_readable(v)",
+                f'\tmsg := sprintf("{rid}: evidence invalid — {path} {tail}", [type_name(v), json.marshal(v)])',
+                "}", ""]
+    out += [f"violations contains msg if some msg in x_{k}", ""]
     return out
 
 

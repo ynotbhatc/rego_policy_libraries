@@ -420,10 +420,23 @@ violations contains {
 # CIS 5.2.14 - default user umask must be explicitly configured
 # =============================================================================
 
+# A umask is read from a string of octal digits only ("027", "0077"). A JSON number is not read: 27 prints as
+# "27" and would pass as octal 027, although decimal 27 is octal 033.
 validate_umask if {
 	# 027 octal is 23: the umask must mask at least every bit 027 masks
+	is_string(input.pam.default_umask)
 	bits.and(octal(input.pam.default_umask), 23) == 23
 }
+
+# what the 5.2.14 finding says: the value when it is a umask, the evidence problem when it is not one or is absent
+umask_finding := sprintf("Default umask: %v (should be 027 or more restrictive)", [input.pam.default_umask]) if {
+	is_string(input.pam.default_umask)
+	octal(input.pam.default_umask) >= 0
+} else := msg if {
+	v := input.pam.default_umask
+	v != null
+	msg := sprintf("evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+} else := "evidence missing — pam.default_umask not collected"
 
 violations contains {
 	"control_id": "5.2.14",
@@ -431,7 +444,7 @@ violations contains {
 	"severity": "medium",
 	"description": "Default umask should be 027 or more restrictive",
 	"status": "fail",
-	"finding": sprintf("Default umask: %v (should be 027 or more restrictive)", [input.pam.default_umask]),
+	"finding": umask_finding,
 	"remediation": "Edit /etc/profile and /etc/bashrc to set umask 027",
 } if {
 	not validate_umask

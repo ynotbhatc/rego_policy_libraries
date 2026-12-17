@@ -9,14 +9,14 @@
 #     checks: 0
 #     cited: 0
 #     expected: 163
-#     found: 422
+#     found: 423
 #     scope: directory
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.8.0
 package cis_debian_11.main
 
 # Bridge: expose cis_debian_11 under the /v1/data/<framework>/main/compliance_report

@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 42
+#     checks: 43
 #     cited: 13
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.8.0
 package cis_debian_11.pam
 
 # DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README) - Sections 5.4-5.5: PAM and Password Policies
@@ -325,14 +325,34 @@ account_violations contains msg if {
 	msg := "CIS 5.5.x: evidence missing — pam.tmout_value is not a number"
 }
 
-# at least as restrictive as 027 (group write and all other bits masked)
-umask_ok(u) if bits.and(octal(u), 23) == 23
+# A umask is read from a string of octal digits only ("027", "0077"). A JSON number is not read: 27 prints as
+# "27" and would pass as octal 027, although decimal 27 is octal 033.
+# at least as restrictive as 027 (group write and all other bits masked; 027 octal = 23)
+umask_ok(u) if {
+	is_string(u)
+	bits.and(octal(u), 23) == 23
+}
 
-# Default umask
+# true for a value that is a umask, strict enough or not. Anything else sent (a number, a boolean, a list, other
+# text) is evidence this policy cannot read and never a pass.
+umask_readable(u) if {
+	is_string(u)
+	octal(u) >= 0
+}
+
+# Default umask (absent is reported by the missing-evidence rule above)
 account_violations contains msg if {
 	u := input.pam.default_umask
+	umask_readable(u)
 	not umask_ok(u)
 	msg := sprintf("CIS 5.5.x: Default umask is %v, should be 027 or more restrictive", [u])
+}
+
+# sent, and not a umask this check can read
+account_violations contains msg if {
+	v := input.pam.default_umask
+	not umask_readable(v)
+	msg := sprintf("CIS 5.5.x: evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 # ---------------------------------------------------------------------------
