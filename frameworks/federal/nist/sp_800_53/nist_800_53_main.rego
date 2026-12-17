@@ -270,8 +270,13 @@ _findings_by_id[id] contains v if {
 	some id in _finding_ids(v)
 }
 
-# object.get reads each grouped rule once as a whole object (a keyed lookup re-evaluates the rule per id).
-_findings_for[id] := sort(object.get(_findings_by_id, id, set())) if some id in evaluated_controls
+# One complete rule: the grouped findings are bound once and then read per id. A rule keyed by id that reads
+# _findings_by_id in its body is evaluated per key on older OPA (1.10.0), which made one report several times
+# slower there.
+_findings_for := result if {
+	grouped := _findings_by_id
+	result := {id: sort(object.get(grouped, id, set())) | some id in evaluated_controls}
+}
 
 # Baseline keys that select each id, built once.
 _baselines_of[id] contains k if {
@@ -299,7 +304,7 @@ _basis(id) := "attestation" if {
 	id in index.attestation_controls
 } else := "evidence"
 
-_status_of[id] := _status(_findings_for[id]) if some id in evaluated_controls
+_status_of := {id: _status(msgs) | some id, msgs in _findings_for}
 
 control_results := [_with_bench(id, {
 	"id": id,

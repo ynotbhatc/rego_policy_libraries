@@ -8,6 +8,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — main was red on OPA 1.10.0 from #439 (2026-12-16); reports are faster on older OPA
+
+- **Faster reports on OPA 1.10.0, same results.** `nist_800_53_main.rego` built the per-control findings and
+  statuses with rules keyed by control id that read a grouped rule in their body; OPA 1.10.0 evaluates such a rule
+  per key. Both are now complete rules that bind the grouped findings once. `govramp_main.rego` grouped the applied
+  parameter paths once per report instead of scanning every parameter for every row. Three GovRAMP reports (Low,
+  Moderate, High) took 1.05 s on OPA 1.10.0 and take 0.28 s; on 1.23.2, 0.26 s and 0.21 s. The reports are
+  byte-identical before and after on both versions.
+- **CI: the OPA 1.10.0 test leg has its own time limit (600 s; 1.23.2 keeps 30 s).** `opa test` on 1.10.0 runs a
+  test several times slower than `opa eval` runs the same query, so the four GovRAMP parameter tests, which build a
+  report per parameter, passed the 30 s limit there. Pull requests run only the 1.23.2 leg, so #439, #440, #444 and
+  #450 were green as pull requests and red on main.
+- **The per-level GovRAMP parameter tests are four tests per level**, each a quarter of the level's parameters,
+  with a test that the quarters add up to the whole table. The slowest single test on OPA 1.10.0 drops to about a
+  third, which leaves room under the limit on a shared runner.
+
 ## [2.8.0] - 2026-12-16
 
 Thresholds and limits read against the standards, one SLSA fact contract, and two more frameworks on the spine. The
