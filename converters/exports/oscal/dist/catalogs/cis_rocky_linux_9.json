@@ -11099,40 +11099,12 @@
        {
         "id": "cis_rocky_linux_9-5.4.2.6_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — user_group.root_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_rocky_linux_9-5.4.2.6_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — root user umask must be explicitly configured"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_rocky_linux_9-cis_rocky_linux_9.pam-1",
-      "title": "Implemented by a Rego rule in benchmarks/cis/rocky_linux_9/pam_validation.rego (package cis_rocky_linux_9.pam); see the rule body.",
-      "props": [
-       {
-        "name": "label",
-        "value": "cis_rocky_linux_9.pam#1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cis_rocky_linux_9.pam#1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_rocky_linux_9.pam"
-       }
-      ],
-      "links": [
-       {
-        "href": "#538e2b78-6d0a-5838-9774-2e24c7cb1f93",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_rocky_linux_9-cis_rocky_linux_9.pam-1_stmt",
-        "name": "statement",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/rocky_linux_9/pam_validation.rego (package cis_rocky_linux_9.pam); see the rule body."
        }
       ],
       "class": "security"
@@ -11322,40 +11294,12 @@
        {
         "id": "cis_rocky_linux_9-5.4.3.3_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — pam.login_defs_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_rocky_linux_9-5.4.3.3_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — default user umask must be explicitly configured in /etc/login.defs"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_rocky_linux_9-cis_rocky_linux_9.pam-2",
-      "title": "Implemented by a Rego rule in benchmarks/cis/rocky_linux_9/pam_validation.rego (package cis_rocky_linux_9.pam); see the rule body.",
-      "props": [
-       {
-        "name": "label",
-        "value": "cis_rocky_linux_9.pam#2"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cis_rocky_linux_9.pam#2"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_rocky_linux_9.pam"
-       }
-      ],
-      "links": [
-       {
-        "href": "#538e2b78-6d0a-5838-9774-2e24c7cb1f93",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_rocky_linux_9-cis_rocky_linux_9.pam-2_stmt",
-        "name": "statement",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/rocky_linux_9/pam_validation.rego (package cis_rocky_linux_9.pam); see the rule body."
        }
       ],
       "class": "security"
@@ -11393,40 +11337,12 @@
        {
         "id": "cis_rocky_linux_9-5.4.3.4_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_rocky_linux_9-5.4.3.4_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — default user umask must be explicitly configured"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_rocky_linux_9-cis_rocky_linux_9.pam-3",
-      "title": "Implemented by a Rego rule in benchmarks/cis/rocky_linux_9/pam_validation.rego (package cis_rocky_linux_9.pam); see the rule body.",
-      "props": [
-       {
-        "name": "label",
-        "value": "cis_rocky_linux_9.pam#3"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cis_rocky_linux_9.pam#3"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_rocky_linux_9.pam"
-       }
-      ],
-      "links": [
-       {
-        "href": "#538e2b78-6d0a-5838-9774-2e24c7cb1f93",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_rocky_linux_9-cis_rocky_linux_9.pam-3_stmt",
-        "name": "statement",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/rocky_linux_9/pam_validation.rego (package cis_rocky_linux_9.pam); see the rule body."
        }
       ],
       "class": "security"

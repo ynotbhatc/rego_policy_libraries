@@ -8,7 +8,8 @@ import rego.v1
 #     to "0" on the "preauth" and "authfail" lines with the "pam_faillock.so" module, or is missing from these
 #     lines, this is a finding.'
 #   RHEL-08-020015: 'If the "unlock_time" option is not set to "0", or is missing or commented out, this is a
-#     finding.' Its check text has no "not applicable" note, so it is evaluated on every release.
+#     finding.' Its check text has no "not applicable" note, so it is evaluated on every release; before
+#     8.2 the collected fact describes the PAM lines, so this rule is Open there.
 # The fact is pam_config.lockout_time, the collector's name for the configured unlock_time.
 
 s14(i) := s if {
@@ -79,20 +80,24 @@ test_020015_unlock_time_wrong_type_is_open if {
 	}
 }
 
-# the check text sets RHEL-08-020015 aside on no release: on 8.0 and 8.1 it is still evaluated
-test_020015_is_never_not_applicable if {
-	s15(host("8.1", 0)) == "Not_a_Finding"
+# The check text sets RHEL-08-020015 aside on no release, so it is never Not_Applicable. On 8.0 and 8.1 the
+# fact describes the pam_faillock.so lines (RHEL-08-020014), not /etc/security/faillock.conf: it cannot vouch
+# for this rule, which stays Open there.
+test_020015_is_open_before_8_2_and_never_not_applicable if {
+	s15(host("8.1", 0)) == "Open"
+	s15(host("8.0", 0)) == "Open"
 	s15(host("8.1", 900)) == "Open"
 	s15({"os_release": {"version_id": "8.0"}}) == "Open"
 }
 
 # --- both ---
 
-# release not collected or not readable: neither rule is set aside
+# release not collected or not readable: neither rule is set aside, and one fact does not pass both (which
+# source it describes is not known, so the faillock.conf rule stays Open)
 test_unknown_release_evaluates_both_rules if {
 	every v in [null, 8, "9.4", "8", "8.x", ""] {
 		s14(host(v, 0)) == "Not_a_Finding"
-		s15(host(v, 0)) == "Not_a_Finding"
+		s15(host(v, 0)) == "Open"
 		s14(host(v, 900)) == "Open"
 		s15(host(v, 900)) == "Open"
 	}

@@ -1894,7 +1894,6 @@ cis_amazon_linux_2023,4.6.2,cis_amazon_linux_2023-4.6.2,evidence missing — pam
 cis_amazon_linux_2023,4.6.3,cis_amazon_linux_2023-4.6.3,evidence missing — pam.tmout/tmout_readonly_exported not collected,security,cis,linux amazon-linux,cis_amazon_linux_2023.pam,benchmarks/cis/amazon_linux_2023/pam_validation.rego
 cis_amazon_linux_2023,4.6.4,cis_amazon_linux_2023-4.6.4,evidence missing — pam.root_gid not collected,security,cis,linux amazon-linux,cis_amazon_linux_2023.pam,benchmarks/cis/amazon_linux_2023/pam_validation.rego
 cis_amazon_linux_2023,4.6.5,cis_amazon_linux_2023-4.6.5,evidence missing — pam.default_umask not collected,security,cis,linux amazon-linux,cis_amazon_linux_2023.pam,benchmarks/cis/amazon_linux_2023/pam_validation.rego
-cis_amazon_linux_2023,cis_amazon_linux_2023.pam#1,cis_amazon_linux_2023-cis_amazon_linux_2023.pam-1,,security,cis,linux amazon-linux,cis_amazon_linux_2023.pam,benchmarks/cis/amazon_linux_2023/pam_validation.rego
 cis_amazon_linux_2023,4.6.6,cis_amazon_linux_2023-4.6.6,manual review not attested — set attest.root_password_set to true once reviewed (root password must be set),security,cis,linux amazon-linux,cis_amazon_linux_2023.pam,benchmarks/cis/amazon_linux_2023/pam_validation.rego
 cis_amazon_linux_2023,compliance_summary,cis_amazon_linux_2023-compliance_summary,,security,cis,linux amazon-linux,cis_amazon_linux_2023.selinux,benchmarks/cis/amazon_linux_2023/selinux_validation.rego
 cis_amazon_linux_2023,1.6.1.1,cis_amazon_linux_2023-1.6.1.1,evidence missing — selinux.installed not collected,security,cis,linux amazon-linux,cis_amazon_linux_2023.selinux,benchmarks/cis/amazon_linux_2023/selinux_validation.rego
@@ -2847,7 +2846,6 @@ cis_debian_12,5.4.2.8,cis_debian_12-5.4.2.8,evidence missing — user_group.pass
 cis_debian_12,5.4.3.1,cis_debian_12-5.4.3.1,evidence missing — user_group.shells_content not collected,security,cis,linux debian,cis_debian_12.accounts,benchmarks/cis/debian_12/accounts.rego
 cis_debian_12,5.4.3.2,cis_debian_12-5.4.3.2,evidence missing — pam.tmout/tmout_readonly/tmout_exported not collected,security,cis,linux debian,cis_debian_12.accounts,benchmarks/cis/debian_12/accounts.rego
 cis_debian_12,5.4.3.3,cis_debian_12-5.4.3.3,evidence missing — pam.profile_d_raw/pam.default_umask not collected,security,cis,linux debian,cis_debian_12.accounts,benchmarks/cis/debian_12/accounts.rego
-cis_debian_12,cis_debian_12.accounts#1,cis_debian_12-cis_debian_12.accounts-1,,security,cis,linux debian,cis_debian_12.accounts,benchmarks/cis/debian_12/accounts.rego
 cis_debian_12,1.3.1.1,cis_debian_12-1.3.1.1,"evidence missing — packages[apparmor,apparmor-utils] not collected",security,cis,linux debian,cis_debian_12.apparmor,benchmarks/cis/debian_12/apparmor.rego
 cis_debian_12,1.3.1.2,cis_debian_12-1.3.1.2,evidence missing — boot_security.grub_cfg_linux_lines not collected,security,cis,linux debian,cis_debian_12.apparmor,benchmarks/cis/debian_12/apparmor.rego
 cis_debian_12,1.3.1.3,cis_debian_12-1.3.1.3,evidence missing — apparmor.profiles/apparmor.processes not collected,security,cis,linux debian,cis_debian_12.apparmor,benchmarks/cis/debian_12/apparmor.rego
@@ -3185,7 +3183,6 @@ cis_debian_13,5.4.2.8,cis_debian_13-5.4.2.8,evidence missing — user_group.pass
 cis_debian_13,5.4.3.1,cis_debian_13-5.4.3.1,evidence missing — user_group.shells_content not collected,security,cis,linux debian,cis_debian_13.accounts,benchmarks/cis/debian_13/accounts.rego
 cis_debian_13,5.4.3.2,cis_debian_13-5.4.3.2,evidence missing — pam.tmout/tmout_readonly/tmout_exported not collected,security,cis,linux debian,cis_debian_13.accounts,benchmarks/cis/debian_13/accounts.rego
 cis_debian_13,5.4.3.3,cis_debian_13-5.4.3.3,evidence missing — pam.profile_d_raw/pam.default_umask not collected,security,cis,linux debian,cis_debian_13.accounts,benchmarks/cis/debian_13/accounts.rego
-cis_debian_13,cis_debian_13.accounts#1,cis_debian_13-cis_debian_13.accounts-1,,security,cis,linux debian,cis_debian_13.accounts,benchmarks/cis/debian_13/accounts.rego
 cis_debian_13,1.3.1.1,cis_debian_13-1.3.1.1,"evidence missing — packages[apparmor,apparmor-utils] not collected",security,cis,linux debian,cis_debian_13.apparmor,benchmarks/cis/debian_13/apparmor.rego
 cis_debian_13,1.3.1.2,cis_debian_13-1.3.1.2,evidence missing — boot_security.grub_cfg_linux_lines/services[apparmor.service]/apparmor.profiles.loaded not collected,security,cis,linux debian,cis_debian_13.apparmor,benchmarks/cis/debian_13/apparmor.rego
 cis_debian_13,1.3.1.3,cis_debian_13-1.3.1.3,evidence missing — apparmor.profiles/apparmor.processes not collected,security,cis,linux debian,cis_debian_13.apparmor,benchmarks/cis/debian_13/apparmor.rego
@@ -6814,7 +6811,6 @@ cis_rhel_8,5.4.2.8,cis_rhel_8-5.4.2.8,evidence missing — user_group.unlocked_a
 cis_rhel_8,5.4.3.1,cis_rhel_8-5.4.3.1,evidence missing — user_group.shells_content not collected,security,cis,linux rhel,cis_rhel8.pam,benchmarks/cis/rhel_8/pam_validation.rego
 cis_rhel_8,5.4.3.2,cis_rhel_8-5.4.3.2,evidence missing — pam.tmout/tmout_readonly_exported not collected,security,cis,linux rhel,cis_rhel8.pam,benchmarks/cis/rhel_8/pam_validation.rego
 cis_rhel_8,5.4.3.3,cis_rhel_8-5.4.3.3,evidence missing — pam.profile_d_raw/login_defs_umask not collected,security,cis,linux rhel,cis_rhel8.pam,benchmarks/cis/rhel_8/pam_validation.rego
-cis_rhel_8,cis_rhel8.pam#1,cis_rhel_8-cis_rhel8.pam-1,,security,cis,linux rhel,cis_rhel8.pam,benchmarks/cis/rhel_8/pam_validation.rego
 cis_rhel_8,compliance_summary,cis_rhel_8-compliance_summary,,security,cis,linux rhel,cis_rhel8.selinux,benchmarks/cis/rhel_8/selinux_validation.rego
 cis_rhel_8,1.3.1.1,cis_rhel_8-1.3.1.1,evidence missing — selinux.installed not collected,security,cis,linux rhel,cis_rhel8.selinux,benchmarks/cis/rhel_8/selinux_validation.rego
 cis_rhel_8,1.3.1.2,cis_rhel_8-1.3.1.2,evidence missing — selinux.grub_cmdline not collected,security,cis,linux rhel,cis_rhel8.selinux,benchmarks/cis/rhel_8/selinux_validation.rego
@@ -7206,15 +7202,12 @@ cis_rhel_9,5.4.2.3,cis_rhel_9-5.4.2.3,evidence missing — user_group.gid_zero_g
 cis_rhel_9,5.4.2.4,cis_rhel_9-5.4.2.4,evidence missing — user_group.root_password_status not collected,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
 cis_rhel_9,5.4.2.5,cis_rhel_9-5.4.2.5,evidence missing — user_group.root_path/root_path_nonexistent_dirs/root_path_writable_dirs/root_path_entries not collected,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
 cis_rhel_9,5.4.2.6,cis_rhel_9-5.4.2.6,evidence missing — user_group.root_umask not collected,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
-cis_rhel_9,cis_rhel9.pam#1,cis_rhel_9-cis_rhel9.pam-1,,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
 cis_rhel_9,5.4.2.7,cis_rhel_9-5.4.2.7,evidence missing — pam.system_accounts_with_login_shell not collected,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
 cis_rhel_9,5.4.2.8,cis_rhel_9-5.4.2.8,evidence missing — user_group.unlocked_accounts_without_shell not collected,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
 cis_rhel_9,5.4.3.1,cis_rhel_9-5.4.3.1,evidence missing — user_group.shells_content not collected,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
 cis_rhel_9,5.4.3.2,cis_rhel_9-5.4.3.2,evidence missing — pam.tmout/tmout_readonly_exported not collected,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
 cis_rhel_9,5.4.3.3,cis_rhel_9-5.4.3.3,evidence missing — pam.login_defs_umask not collected,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
-cis_rhel_9,cis_rhel9.pam#2,cis_rhel_9-cis_rhel9.pam-2,,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
 cis_rhel_9,5.4.3.4,cis_rhel_9-5.4.3.4,evidence missing — pam.default_umask not collected,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
-cis_rhel_9,cis_rhel9.pam#3,cis_rhel_9-cis_rhel9.pam-3,,security,cis,linux rhel,cis_rhel9.pam,benchmarks/cis/rhel_9/pam_validation.rego
 cis_rhel_9,compliance_summary,cis_rhel_9-compliance_summary,,security,cis,linux rhel,cis_rhel9.selinux,benchmarks/cis/rhel_9/selinux_validation.rego
 cis_rhel_9,1.3.1.1,cis_rhel_9-1.3.1.1,evidence missing — selinux.installed not collected,security,cis,linux rhel,cis_rhel9.selinux,benchmarks/cis/rhel_9/selinux_validation.rego
 cis_rhel_9,1.3.1.2,cis_rhel_9-1.3.1.2,evidence missing — selinux.grub_cmdline not collected,security,cis,linux rhel,cis_rhel9.selinux,benchmarks/cis/rhel_9/selinux_validation.rego
@@ -7579,7 +7572,6 @@ cis_rocky_linux_8,5.4.2.8,cis_rocky_linux_8-5.4.2.8,evidence missing — user_gr
 cis_rocky_linux_8,5.4.3.1,cis_rocky_linux_8-5.4.3.1,evidence missing — user_group.shells_content not collected,security,cis,linux rocky,cis_rocky_linux_8.pam,benchmarks/cis/rocky_linux_8/pam_validation.rego
 cis_rocky_linux_8,5.4.3.2,cis_rocky_linux_8-5.4.3.2,evidence missing — pam.tmout/tmout_readonly_exported not collected,security,cis,linux rocky,cis_rocky_linux_8.pam,benchmarks/cis/rocky_linux_8/pam_validation.rego
 cis_rocky_linux_8,5.4.3.3,cis_rocky_linux_8-5.4.3.3,evidence missing — pam.profile_d_raw/login_defs_umask not collected,security,cis,linux rocky,cis_rocky_linux_8.pam,benchmarks/cis/rocky_linux_8/pam_validation.rego
-cis_rocky_linux_8,cis_rocky_linux_8.pam#1,cis_rocky_linux_8-cis_rocky_linux_8.pam-1,,security,cis,linux rocky,cis_rocky_linux_8.pam,benchmarks/cis/rocky_linux_8/pam_validation.rego
 cis_rocky_linux_8,compliance_summary,cis_rocky_linux_8-compliance_summary,,security,cis,linux rocky,cis_rocky_linux_8.selinux,benchmarks/cis/rocky_linux_8/selinux_validation.rego
 cis_rocky_linux_8,1.3.1.1,cis_rocky_linux_8-1.3.1.1,evidence missing — selinux.installed not collected,security,cis,linux rocky,cis_rocky_linux_8.selinux,benchmarks/cis/rocky_linux_8/selinux_validation.rego
 cis_rocky_linux_8,1.3.1.2,cis_rocky_linux_8-1.3.1.2,evidence missing — selinux.grub_cmdline not collected,security,cis,linux rocky,cis_rocky_linux_8.selinux,benchmarks/cis/rocky_linux_8/selinux_validation.rego
@@ -7959,15 +7951,12 @@ cis_rocky_linux_9,5.4.2.3,cis_rocky_linux_9-5.4.2.3,evidence missing — user_gr
 cis_rocky_linux_9,5.4.2.4,cis_rocky_linux_9-5.4.2.4,evidence missing — user_group.root_password_status not collected,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
 cis_rocky_linux_9,5.4.2.5,cis_rocky_linux_9-5.4.2.5,evidence missing — user_group.root_path/root_path_nonexistent_dirs/root_path_writable_dirs/root_path_entries not collected,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
 cis_rocky_linux_9,5.4.2.6,cis_rocky_linux_9-5.4.2.6,evidence missing — user_group.root_umask not collected,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
-cis_rocky_linux_9,cis_rocky_linux_9.pam#1,cis_rocky_linux_9-cis_rocky_linux_9.pam-1,,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
 cis_rocky_linux_9,5.4.2.7,cis_rocky_linux_9-5.4.2.7,evidence missing — pam.system_accounts_with_login_shell not collected,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
 cis_rocky_linux_9,5.4.2.8,cis_rocky_linux_9-5.4.2.8,evidence missing — user_group.unlocked_accounts_without_shell not collected,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
 cis_rocky_linux_9,5.4.3.1,cis_rocky_linux_9-5.4.3.1,evidence missing — user_group.shells_content not collected,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
 cis_rocky_linux_9,5.4.3.2,cis_rocky_linux_9-5.4.3.2,evidence missing — pam.tmout/tmout_readonly_exported not collected,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
 cis_rocky_linux_9,5.4.3.3,cis_rocky_linux_9-5.4.3.3,evidence missing — pam.login_defs_umask not collected,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
-cis_rocky_linux_9,cis_rocky_linux_9.pam#2,cis_rocky_linux_9-cis_rocky_linux_9.pam-2,,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
 cis_rocky_linux_9,5.4.3.4,cis_rocky_linux_9-5.4.3.4,evidence missing — pam.default_umask not collected,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
-cis_rocky_linux_9,cis_rocky_linux_9.pam#3,cis_rocky_linux_9-cis_rocky_linux_9.pam-3,,security,cis,linux rocky,cis_rocky_linux_9.pam,benchmarks/cis/rocky_linux_9/pam_validation.rego
 cis_rocky_linux_9,compliance_summary,cis_rocky_linux_9-compliance_summary,,security,cis,linux rocky,cis_rocky_linux_9.selinux,benchmarks/cis/rocky_linux_9/selinux_validation.rego
 cis_rocky_linux_9,1.3.1.1,cis_rocky_linux_9-1.3.1.1,evidence missing — selinux.installed not collected,security,cis,linux rocky,cis_rocky_linux_9.selinux,benchmarks/cis/rocky_linux_9/selinux_validation.rego
 cis_rocky_linux_9,1.3.1.2,cis_rocky_linux_9-1.3.1.2,evidence missing — selinux.grub_cmdline not collected,security,cis,linux rocky,cis_rocky_linux_9.selinux,benchmarks/cis/rocky_linux_9/selinux_validation.rego
@@ -8451,7 +8440,6 @@ cis_suse_16,5.4.2.8,cis_suse_16-5.4.2.8,evidence missing — user_group.passwd_c
 cis_suse_16,5.4.3.1,cis_suse_16-5.4.3.1,evidence missing — user_group.shells_content not collected,security,cis,linux suse,cis_suse16.accounts,benchmarks/cis/suse_16/accounts.rego
 cis_suse_16,5.4.3.2,cis_suse_16-5.4.3.2,evidence missing — pam.tmout not collected,security,cis,linux suse,cis_suse16.accounts,benchmarks/cis/suse_16/accounts.rego
 cis_suse_16,5.4.3.3,cis_suse_16-5.4.3.3,evidence missing — pam.default_umask not collected,security,cis,linux suse,cis_suse16.accounts,benchmarks/cis/suse_16/accounts.rego
-cis_suse_16,cis_suse16.accounts#1,cis_suse_16-cis_suse16.accounts-1,,security,cis,linux suse,cis_suse16.accounts,benchmarks/cis/suse_16/accounts.rego
 cis_suse_16,5.4.3.4,cis_suse_16-5.4.3.4,evidence missing — pam.profile_d_raw not collected,security,cis,linux suse,cis_suse16.accounts,benchmarks/cis/suse_16/accounts.rego
 cis_suse_16,6.2.1.1,cis_suse_16-6.2.1.1,evidence missing — packages.audit not collected,security,cis,linux suse,cis_suse16.auditd,benchmarks/cis/suse_16/auditd.rego
 cis_suse_16,6.2.1.2,cis_suse_16-6.2.1.2,evidence missing — services not collected,security,cis,linux suse,cis_suse16.auditd,benchmarks/cis/suse_16/auditd.rego
@@ -9027,7 +9015,6 @@ cis_ubuntu_22_04,5.4.2.8,cis_ubuntu_22_04-5.4.2.8,evidence missing — user_grou
 cis_ubuntu_22_04,5.4.3.1,cis_ubuntu_22_04-5.4.3.1,evidence missing — user_group.shells_content not collected,security,cis,linux ubuntu,cis_ubuntu_22_04.accounts,benchmarks/cis/ubuntu_22_04/accounts.rego
 cis_ubuntu_22_04,5.4.3.2,cis_ubuntu_22_04-5.4.3.2,evidence missing — pam.tmout/tmout_readonly/tmout_exported not collected,security,cis,linux ubuntu,cis_ubuntu_22_04.accounts,benchmarks/cis/ubuntu_22_04/accounts.rego
 cis_ubuntu_22_04,5.4.3.3,cis_ubuntu_22_04-5.4.3.3,evidence missing — pam.profile_d_raw/pam.default_umask/pam.collected not collected,security,cis,linux ubuntu,cis_ubuntu_22_04.accounts,benchmarks/cis/ubuntu_22_04/accounts.rego
-cis_ubuntu_22_04,cis_ubuntu_22_04.accounts#1,cis_ubuntu_22_04-cis_ubuntu_22_04.accounts-1,,security,cis,linux ubuntu,cis_ubuntu_22_04.accounts,benchmarks/cis/ubuntu_22_04/accounts.rego
 cis_ubuntu_22_04,1.3.1.1,cis_ubuntu_22_04-1.3.1.1,"evidence missing — packages[apparmor,apparmor-utils] not collected",security,cis,linux ubuntu,cis_ubuntu_22_04.apparmor,benchmarks/cis/ubuntu_22_04/apparmor.rego
 cis_ubuntu_22_04,1.3.1.2,cis_ubuntu_22_04-1.3.1.2,evidence missing — boot_security.grub_cfg_linux_lines not collected,security,cis,linux ubuntu,cis_ubuntu_22_04.apparmor,benchmarks/cis/ubuntu_22_04/apparmor.rego
 cis_ubuntu_22_04,1.3.1.3,cis_ubuntu_22_04-1.3.1.3,evidence missing — apparmor.profiles/apparmor.processes not collected,security,cis,linux ubuntu,cis_ubuntu_22_04.apparmor,benchmarks/cis/ubuntu_22_04/apparmor.rego
@@ -9340,7 +9327,6 @@ cis_ubuntu_24_04,5.4.2.8,cis_ubuntu_24_04-5.4.2.8,evidence missing — user_grou
 cis_ubuntu_24_04,5.4.3.1,cis_ubuntu_24_04-5.4.3.1,evidence missing — user_group.shells_content not collected,security,cis,linux ubuntu,cis_ubuntu_24_04.accounts,benchmarks/cis/ubuntu_24_04/accounts.rego
 cis_ubuntu_24_04,5.4.3.2,cis_ubuntu_24_04-5.4.3.2,evidence missing — pam.tmout/tmout_readonly/tmout_exported not collected,security,cis,linux ubuntu,cis_ubuntu_24_04.accounts,benchmarks/cis/ubuntu_24_04/accounts.rego
 cis_ubuntu_24_04,5.4.3.3,cis_ubuntu_24_04-5.4.3.3,evidence missing — pam.profile_d_raw/pam.default_umask not collected,security,cis,linux ubuntu,cis_ubuntu_24_04.accounts,benchmarks/cis/ubuntu_24_04/accounts.rego
-cis_ubuntu_24_04,cis_ubuntu_24_04.accounts#1,cis_ubuntu_24_04-cis_ubuntu_24_04.accounts-1,,security,cis,linux ubuntu,cis_ubuntu_24_04.accounts,benchmarks/cis/ubuntu_24_04/accounts.rego
 cis_ubuntu_24_04,1.3.1.1,cis_ubuntu_24_04-1.3.1.1,"evidence missing — packages[apparmor,apparmor-utils] not collected",security,cis,linux ubuntu,cis_ubuntu_24_04.apparmor,benchmarks/cis/ubuntu_24_04/apparmor.rego
 cis_ubuntu_24_04,1.3.1.2,cis_ubuntu_24_04-1.3.1.2,evidence missing — boot_security.grub_cfg_linux_lines not collected,security,cis,linux ubuntu,cis_ubuntu_24_04.apparmor,benchmarks/cis/ubuntu_24_04/apparmor.rego
 cis_ubuntu_24_04,1.3.1.3,cis_ubuntu_24_04-1.3.1.3,evidence missing — apparmor.profiles/apparmor.processes not collected,security,cis,linux ubuntu,cis_ubuntu_24_04.apparmor,benchmarks/cis/ubuntu_24_04/apparmor.rego
@@ -9679,7 +9665,6 @@ cis_ubuntu_26_04,5.4.2.8,cis_ubuntu_26_04-5.4.2.8,evidence missing — user_grou
 cis_ubuntu_26_04,5.4.3.1,cis_ubuntu_26_04-5.4.3.1,evidence missing — user_group.shells_content not collected,security,cis,linux ubuntu,cis_ubuntu_26_04.accounts,benchmarks/cis/ubuntu_26_04/accounts.rego
 cis_ubuntu_26_04,5.4.3.2,cis_ubuntu_26_04-5.4.3.2,evidence missing — pam.tmout/tmout_readonly/tmout_exported not collected,security,cis,linux ubuntu,cis_ubuntu_26_04.accounts,benchmarks/cis/ubuntu_26_04/accounts.rego
 cis_ubuntu_26_04,5.4.3.3,cis_ubuntu_26_04-5.4.3.3,evidence missing — pam.profile_d_raw/pam.default_umask not collected,security,cis,linux ubuntu,cis_ubuntu_26_04.accounts,benchmarks/cis/ubuntu_26_04/accounts.rego
-cis_ubuntu_26_04,cis_ubuntu_26_04.accounts#1,cis_ubuntu_26_04-cis_ubuntu_26_04.accounts-1,,security,cis,linux ubuntu,cis_ubuntu_26_04.accounts,benchmarks/cis/ubuntu_26_04/accounts.rego
 cis_ubuntu_26_04,1.3.1.1,cis_ubuntu_26_04-1.3.1.1,"evidence missing — packages[apparmor,apparmor-utils] not collected",security,cis,linux ubuntu,cis_ubuntu_26_04.apparmor,benchmarks/cis/ubuntu_26_04/apparmor.rego
 cis_ubuntu_26_04,1.3.1.2,cis_ubuntu_26_04-1.3.1.2,evidence missing — boot_security.grub_cfg_linux_lines/services[apparmor.service]/apparmor.profiles.loaded not collected,security,cis,linux ubuntu,cis_ubuntu_26_04.apparmor,benchmarks/cis/ubuntu_26_04/apparmor.rego
 cis_ubuntu_26_04,1.3.1.3,cis_ubuntu_26_04-1.3.1.3,evidence missing — apparmor.profiles/apparmor.processes not collected,security,cis,linux ubuntu,cis_ubuntu_26_04.apparmor,benchmarks/cis/ubuntu_26_04/apparmor.rego

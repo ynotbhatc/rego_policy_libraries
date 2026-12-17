@@ -36945,7 +36945,7 @@
      {
       "uuid": "3f8f6529-28f1-5265-a29d-ba6a40a77301",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_amazon_linux_2023.json",
-      "description": "Controls of cis_amazon_linux_2023 evaluated by the Rego Policy Libraries (248 controls, 5 Rego modules).",
+      "description": "Controls of cis_amazon_linux_2023 evaluated by the Rego Policy Libraries (247 controls, 4 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -43122,31 +43122,6 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "benchmarks/cis/amazon_linux_2023/cis_amazon_linux_2023_main.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "ba33098f-e248-59aa-96f0-75fd6ed2220c",
-        "control-id": "cis_amazon_linux_2023-cis_amazon_linux_2023.pam-1",
-        "description": "Evaluated by Rego package cis_amazon_linux_2023.pam (benchmarks/cis/amazon_linux_2023/pam_validation.rego): Implemented by a Rego rule in benchmarks/cis/amazon_linux_2023/pam_validation.rego (package cis_amazon_linux_2023.pam); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_amazon_linux_2023.pam#1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_amazon_linux_2023.pam"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/amazon_linux_2023/pam_validation.rego"
          },
          {
           "name": "implementation-status",
@@ -64546,7 +64521,7 @@
      {
       "uuid": "bfb6e8a9-44cf-5b8b-af7d-31b81794cc85",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_debian_12.json",
-      "description": "Controls of cis_debian_12 evaluated by the Rego Policy Libraries (338 controls, 23 Rego modules).",
+      "description": "Controls of cis_debian_12 evaluated by the Rego Policy Libraries (337 controls, 23 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -64963,31 +64938,6 @@
          {
           "name": "label",
           "value": "5.4.3.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_debian_12.accounts"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/debian_12/accounts.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "53a81384-1767-583c-9bbd-b157ed72dfc2",
-        "control-id": "cis_debian_12-cis_debian_12.accounts-1",
-        "description": "Evaluated by Rego package cis_debian_12.accounts (benchmarks/cis/debian_12/accounts.rego): Implemented by a Rego rule in benchmarks/cis/debian_12/accounts.rego (package cis_debian_12.accounts); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_debian_12.accounts#1"
          },
          {
           "name": "rego-package",
@@ -73010,7 +72960,7 @@
      {
       "uuid": "2d156a2b-8fa5-5ca9-8e91-f724ed0ece22",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_debian_13.json",
-      "description": "Controls of cis_debian_13 evaluated by the Rego Policy Libraries (357 controls, 23 Rego modules).",
+      "description": "Controls of cis_debian_13 evaluated by the Rego Policy Libraries (356 controls, 23 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -73427,31 +73377,6 @@
          {
           "name": "label",
           "value": "5.4.3.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_debian_13.accounts"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/debian_13/accounts.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "9179e438-585f-51ad-a10b-0d5168c124a2",
-        "control-id": "cis_debian_13-cis_debian_13.accounts-1",
-        "description": "Evaluated by Rego package cis_debian_13.accounts (benchmarks/cis/debian_13/accounts.rego): Implemented by a Rego rule in benchmarks/cis/debian_13/accounts.rego (package cis_debian_13.accounts); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_debian_13.accounts#1"
          },
          {
           "name": "rego-package",
@@ -141179,7 +141104,7 @@
      {
       "uuid": "4deee21c-701d-5785-8ac6-00446196b3cc",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_rhel_8.json",
-      "description": "Controls of cis_rhel_8 evaluated by the Rego Policy Libraries (345 controls, 17 Rego modules).",
+      "description": "Controls of cis_rhel_8 evaluated by the Rego Policy Libraries (344 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -147789,31 +147714,6 @@
         ]
        },
        {
-        "uuid": "d8612463-497e-5ced-b511-3f87c2f64da9",
-        "control-id": "cis_rhel_8-cis_rhel8.pam-1",
-        "description": "Evaluated by Rego package cis_rhel8.pam (benchmarks/cis/rhel_8/pam_validation.rego): Implemented by a Rego rule in benchmarks/cis/rhel_8/pam_validation.rego (package cis_rhel8.pam); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_rhel8.pam#1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel8.pam"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rhel_8/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "fc1cfcf6-a28c-52ab-9645-b426d7938da2",
         "control-id": "cis_rhel_8-1.3.1.1",
         "description": "Evaluated by Rego package cis_rhel8.selinux (benchmarks/cis/rhel_8/selinux_validation.rego): evidence missing — selinux.installed not collected",
@@ -149818,7 +149718,7 @@
      {
       "uuid": "51499a8e-c355-5a03-820c-8d344cccd6b0",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_rhel_9.json",
-      "description": "Controls of cis_rhel_9 evaluated by the Rego Policy Libraries (392 controls, 20 Rego modules).",
+      "description": "Controls of cis_rhel_9 evaluated by the Rego Policy Libraries (389 controls, 20 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -157253,31 +157153,6 @@
         ]
        },
        {
-        "uuid": "043ae17f-5c0b-577f-9f70-21313ed9cd92",
-        "control-id": "cis_rhel_9-cis_rhel9.pam-1",
-        "description": "Evaluated by Rego package cis_rhel9.pam (benchmarks/cis/rhel_9/pam_validation.rego): Implemented by a Rego rule in benchmarks/cis/rhel_9/pam_validation.rego (package cis_rhel9.pam); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_rhel9.pam#1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rhel_9/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "d02ffa62-d18a-5aa7-be54-9ec6016693cf",
         "control-id": "cis_rhel_9-5.4.2.7",
         "description": "Evaluated by Rego package cis_rhel9.pam (benchmarks/cis/rhel_9/pam_validation.rego): evidence missing — pam.system_accounts_with_login_shell not collected",
@@ -157403,31 +157278,6 @@
         ]
        },
        {
-        "uuid": "94af8ea5-0200-55e2-b525-19d759f90a57",
-        "control-id": "cis_rhel_9-cis_rhel9.pam-2",
-        "description": "Evaluated by Rego package cis_rhel9.pam (benchmarks/cis/rhel_9/pam_validation.rego): Implemented by a Rego rule in benchmarks/cis/rhel_9/pam_validation.rego (package cis_rhel9.pam); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_rhel9.pam#2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rhel_9/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "ad0a1329-47aa-5ca6-b594-9857dc7f1256",
         "control-id": "cis_rhel_9-5.4.3.4",
         "description": "Evaluated by Rego package cis_rhel9.pam (benchmarks/cis/rhel_9/pam_validation.rego): evidence missing — pam.default_umask not collected",
@@ -157435,31 +157285,6 @@
          {
           "name": "label",
           "value": "5.4.3.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.pam"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rhel_9/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "18d9a48d-55b1-54ac-b9c3-49d6c408e6e8",
-        "control-id": "cis_rhel_9-cis_rhel9.pam-3",
-        "description": "Evaluated by Rego package cis_rhel9.pam (benchmarks/cis/rhel_9/pam_validation.rego): Implemented by a Rego rule in benchmarks/cis/rhel_9/pam_validation.rego (package cis_rhel9.pam); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_rhel9.pam#3"
          },
          {
           "name": "rego-package",
@@ -159632,7 +159457,7 @@
      {
       "uuid": "c78311bb-7031-56cf-b40f-fbe7c46adbc7",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_rocky_linux_8.json",
-      "description": "Controls of cis_rocky_linux_8 evaluated by the Rego Policy Libraries (345 controls, 17 Rego modules).",
+      "description": "Controls of cis_rocky_linux_8 evaluated by the Rego Policy Libraries (344 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -166242,31 +166067,6 @@
         ]
        },
        {
-        "uuid": "6918dee5-4a45-5933-80ce-c8e8a8a844a5",
-        "control-id": "cis_rocky_linux_8-cis_rocky_linux_8.pam-1",
-        "description": "Evaluated by Rego package cis_rocky_linux_8.pam (benchmarks/cis/rocky_linux_8/pam_validation.rego): Implemented by a Rego rule in benchmarks/cis/rocky_linux_8/pam_validation.rego (package cis_rocky_linux_8.pam); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_rocky_linux_8.pam#1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rocky_linux_8.pam"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rocky_linux_8/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "11c9a789-71fe-519e-8365-398319393449",
         "control-id": "cis_rocky_linux_8-1.3.1.1",
         "description": "Evaluated by Rego package cis_rocky_linux_8.selinux (benchmarks/cis/rocky_linux_8/selinux_validation.rego): evidence missing — selinux.installed not collected",
@@ -168271,7 +168071,7 @@
      {
       "uuid": "614d1839-69d5-5804-bc5d-46f8f82e841e",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_rocky_linux_9.json",
-      "description": "Controls of cis_rocky_linux_9 evaluated by the Rego Policy Libraries (377 controls, 17 Rego modules).",
+      "description": "Controls of cis_rocky_linux_9 evaluated by the Rego Policy Libraries (374 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -175431,31 +175231,6 @@
         ]
        },
        {
-        "uuid": "e2ecd098-15f8-59bd-8682-9bcfa784ce2c",
-        "control-id": "cis_rocky_linux_9-cis_rocky_linux_9.pam-1",
-        "description": "Evaluated by Rego package cis_rocky_linux_9.pam (benchmarks/cis/rocky_linux_9/pam_validation.rego): Implemented by a Rego rule in benchmarks/cis/rocky_linux_9/pam_validation.rego (package cis_rocky_linux_9.pam); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_rocky_linux_9.pam#1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rocky_linux_9.pam"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rocky_linux_9/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "485c57d2-2806-5571-805e-2ffdf2025439",
         "control-id": "cis_rocky_linux_9-5.4.2.7",
         "description": "Evaluated by Rego package cis_rocky_linux_9.pam (benchmarks/cis/rocky_linux_9/pam_validation.rego): evidence missing — pam.system_accounts_with_login_shell not collected",
@@ -175581,31 +175356,6 @@
         ]
        },
        {
-        "uuid": "c29d4607-1980-5ff2-bc81-94fc719fe58c",
-        "control-id": "cis_rocky_linux_9-cis_rocky_linux_9.pam-2",
-        "description": "Evaluated by Rego package cis_rocky_linux_9.pam (benchmarks/cis/rocky_linux_9/pam_validation.rego): Implemented by a Rego rule in benchmarks/cis/rocky_linux_9/pam_validation.rego (package cis_rocky_linux_9.pam); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_rocky_linux_9.pam#2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rocky_linux_9.pam"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rocky_linux_9/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "405693c9-37ba-5323-b9f6-302231af8e6f",
         "control-id": "cis_rocky_linux_9-5.4.3.4",
         "description": "Evaluated by Rego package cis_rocky_linux_9.pam (benchmarks/cis/rocky_linux_9/pam_validation.rego): evidence missing — pam.default_umask not collected",
@@ -175613,31 +175363,6 @@
          {
           "name": "label",
           "value": "5.4.3.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rocky_linux_9.pam"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rocky_linux_9/pam_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "acaaeb21-07e1-5361-be19-94f0cbe53e13",
-        "control-id": "cis_rocky_linux_9-cis_rocky_linux_9.pam-3",
-        "description": "Evaluated by Rego package cis_rocky_linux_9.pam (benchmarks/cis/rocky_linux_9/pam_validation.rego): Implemented by a Rego rule in benchmarks/cis/rocky_linux_9/pam_validation.rego (package cis_rocky_linux_9.pam); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_rocky_linux_9.pam#3"
          },
          {
           "name": "rego-package",
@@ -186677,7 +186402,7 @@
      {
       "uuid": "0bd650c5-a918-57bc-90a3-58f2e6561939",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_suse_16.json",
-      "description": "Controls of cis_suse_16 evaluated by the Rego Policy Libraries (343 controls, 24 Rego modules).",
+      "description": "Controls of cis_suse_16 evaluated by the Rego Policy Libraries (342 controls, 24 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -187094,31 +186819,6 @@
          {
           "name": "label",
           "value": "5.4.3.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_suse16.accounts"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/suse_16/accounts.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "a1b0e804-e221-5362-977e-59ee4a20e189",
-        "control-id": "cis_suse_16-cis_suse16.accounts-1",
-        "description": "Evaluated by Rego package cis_suse16.accounts (benchmarks/cis/suse_16/accounts.rego): Implemented by a Rego rule in benchmarks/cis/suse_16/accounts.rego (package cis_suse16.accounts); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_suse16.accounts#1"
          },
          {
           "name": "rego-package",
@@ -200880,7 +200580,7 @@
      {
       "uuid": "81b9a93f-26aa-5925-8f44-5a158f266530",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_ubuntu_22_04.json",
-      "description": "Controls of cis_ubuntu_22_04 evaluated by the Rego Policy Libraries (313 controls, 23 Rego modules).",
+      "description": "Controls of cis_ubuntu_22_04 evaluated by the Rego Policy Libraries (312 controls, 23 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -201297,31 +200997,6 @@
          {
           "name": "label",
           "value": "5.4.3.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_ubuntu_22_04.accounts"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/ubuntu_22_04/accounts.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "e1c7c845-1e7b-5a03-baa3-ccb592758b06",
-        "control-id": "cis_ubuntu_22_04-cis_ubuntu_22_04.accounts-1",
-        "description": "Evaluated by Rego package cis_ubuntu_22_04.accounts (benchmarks/cis/ubuntu_22_04/accounts.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_22_04/accounts.rego (package cis_ubuntu_22_04.accounts); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_ubuntu_22_04.accounts#1"
          },
          {
           "name": "rego-package",
@@ -208719,7 +208394,7 @@
      {
       "uuid": "915bc166-30e6-5386-b2f5-79664cef481e",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_ubuntu_24_04.json",
-      "description": "Controls of cis_ubuntu_24_04 evaluated by the Rego Policy Libraries (339 controls, 23 Rego modules).",
+      "description": "Controls of cis_ubuntu_24_04 evaluated by the Rego Policy Libraries (338 controls, 23 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -209136,31 +208811,6 @@
          {
           "name": "label",
           "value": "5.4.3.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_ubuntu_24_04.accounts"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/ubuntu_24_04/accounts.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "35a451b7-6f3f-5786-a002-b17b4eceee84",
-        "control-id": "cis_ubuntu_24_04-cis_ubuntu_24_04.accounts-1",
-        "description": "Evaluated by Rego package cis_ubuntu_24_04.accounts (benchmarks/cis/ubuntu_24_04/accounts.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_24_04/accounts.rego (package cis_ubuntu_24_04.accounts); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_ubuntu_24_04.accounts#1"
          },
          {
           "name": "rego-package",
@@ -217208,7 +216858,7 @@
      {
       "uuid": "d993062f-1967-5107-bcec-25657efb2b83",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_ubuntu_26_04.json",
-      "description": "Controls of cis_ubuntu_26_04 evaluated by the Rego Policy Libraries (357 controls, 23 Rego modules).",
+      "description": "Controls of cis_ubuntu_26_04 evaluated by the Rego Policy Libraries (356 controls, 23 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -217625,31 +217275,6 @@
          {
           "name": "label",
           "value": "5.4.3.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_ubuntu_26_04.accounts"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/ubuntu_26_04/accounts.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "8a71bed2-f583-5df1-abf3-77e9a3433c10",
-        "control-id": "cis_ubuntu_26_04-cis_ubuntu_26_04.accounts-1",
-        "description": "Evaluated by Rego package cis_ubuntu_26_04.accounts (benchmarks/cis/ubuntu_26_04/accounts.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_26_04/accounts.rego (package cis_ubuntu_26_04.accounts); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "cis_ubuntu_26_04.accounts#1"
          },
          {
           "name": "rego-package",

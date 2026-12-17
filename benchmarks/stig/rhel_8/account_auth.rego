@@ -241,8 +241,10 @@ finding_rhel_08_020013 := {
 #   RHEL-08-020015 (/etc/security/faillock.conf, the file RHEL 8.2 introduced): 'If the "unlock_time" option
 #     is not set to "0", or is missing or commented out, this is a finding.'
 # The V2R9 check text of RHEL-08-020015 carries no "not applicable" note for RHEL 8.0 and 8.1 (RHEL-08-020013
-# has one, this rule does not), so it is never set aside here: it is evaluated on every release, and on 8.0
-# and 8.1 it reports the same value as RHEL-08-020014.
+# has one, this rule does not), so it is never set aside here. The two rules read different sources: 020014
+# the pam_faillock.so lines, 020015 /etc/security/faillock.conf. One fact cannot vouch for both, so on 8.0 and
+# 8.1, where the fact describes the PAM lines, and when the release cannot be read, RHEL-08-020015 is Open:
+# nothing was collected from faillock.conf, and missing evidence is not a pass.
 # The fact is input.pam_config.lockout_time, the name the collector gives the configured unlock_time (a JSON
 # number; the key is left out when the option is missing or commented out). For RHEL-08-020014 the collector
 # reports it only when every preauth and authfail line carries the same value. Only the number 0 passes: a
@@ -273,7 +275,11 @@ finding_rhel_08_020014 := {
 }
 
 # RHEL-08-020015 | V-230337 | CAT II - unlock_time 0 in /etc/security/faillock.conf (RHEL 8.2 or newer)
-status_rhel_08_020015 := "Not_a_Finding" if unlock_time_zero
+status_rhel_08_020015 := "Not_a_Finding" if {
+	is_number(rhel8_minor)
+	rhel8_minor >= 2
+	unlock_time_zero
+}
 
 else := "Open"
 

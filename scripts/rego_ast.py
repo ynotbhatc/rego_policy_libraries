@@ -317,6 +317,25 @@ def _walk_terms(term, out, top_report=False):
             _walk_terms(v, out)
 
 
+def _forwarded_rule(rule):
+    """the local rule name a set rule forwards when it only does that
+    (`violations contains msg if some msg in x_5_4_3_3`), else None."""
+    key = rule["head"].get("key")
+    body = rule.get("body", [])
+    if not key or key["type"] != "var" or len(body) != 1:
+        return None
+    terms = body[0].get("terms")
+    symbols = terms.get("symbols") if isinstance(terms, dict) else None
+    if not symbols or len(symbols) != 1 or symbols[0].get("type") != "call":
+        return None
+    call = symbols[0]["value"]
+    if len(call) != 3 or call[0].get("type") != "ref" or [t.get("value") for t in call[0]["value"]] != ["internal", "member_2"]:
+        return None
+    if call[1] != key or call[2].get("type") != "var":
+        return None
+    return call[2]["value"]
+
+
 def items(ast):
     """Every check a module expresses, as (control id or None, text, shape). The published rule (v3):
       set-rule         a multi-value rule named violations/violation/deny/warn/findings/finding or ending in
@@ -328,11 +347,28 @@ def items(ast):
     Items are later de-duplicated per file by control id: a control evaluated by several rules is one check;
     only set-rules without a citation count individually."""
     out = []
+    # multi-value rules of this module by name, for the forwarding case below
+    local_sets = {}
+    for r in ast.get("rules", []):
+        if "key" in r["head"]:
+            local_sets.setdefault(rule_name(r) or "", []).append(r)
     for r in ast.get("rules", []):
         h = r["head"]; name = rule_name(r) or ""
         if REPORTING.match(name):
             continue
         if "key" in h and (name in BODY_NAMES or name.endswith(SET_SUFFIXES) or name.startswith(("violation_", "violations_", "deny_"))):
+            # A set rule that only forwards an evidence rule of the same module (`x_<id>`, the name the CIS
+            # generators give the rule that reports a fact it cannot read) is plumbing: the check is the
+            # forwarded rule's message, counted under the control id it cites, where it joins that control's
+            # other rules. Without this, `violations contains msg if some msg in x_<id>` became a separate
+            # control with a synthesised id in the exports. Limited to `x_` rules on purpose: other modules
+            # forward whole sections whose controls are already counted from their tables.
+            src = _forwarded_rule(r)
+            if src and src.startswith("x_") and src in local_sets:
+                cited = [split_citation(m) for m in (first_message(x) for x in local_sets[src]) if m]
+                if cited and len(cited) == len(local_sets[src]) and all(c for c, _ in cited):
+                    out.extend((c, t, "set-rule") for c, t in cited)
+                    continue
             obj = _violation_object(r)
             if obj is not None:
                 cid = _id_of(obj); text = _text_of(obj) or _msg_of(obj) or ""

@@ -119,3 +119,40 @@ test_labels_on_an_empty_configuration if {
 	ids := [split(m, ":")[0] | some m in v]
 	count(ids) == count({i | some i in ids})
 }
+
+# Review of #454: a valid line does not vouch for an entry that is not text.
+test_exec_timeout_mixed_valid_and_unreadable_entries_fail if {
+	every bad in [null, 10, true, {"exec-timeout": "10 0"}, ["exec-timeout 10 0"]] {
+		vty_msg in thr_vty(["exec-timeout 10 0", bad])
+		con_msg in thr_con(["exec-timeout 10 0", bad])
+	}
+}
+
+# Review of #454: with `line vty` headers in the evidence each block needs its own timeout.
+test_exec_timeout_is_required_in_every_vty_block if {
+	one_block_bare := ["line vty 0 4", "exec-timeout 10 0", "line vty 5 15", "transport input ssh"]
+	vty_msg in thr_vty(one_block_bare)
+	both := ["line vty 0 4", "exec-timeout 10 0", "line vty 5 15", " exec-timeout 5 0"]
+	not vty_msg in thr_vty(both)
+	second_over := ["line vty 0 4", "exec-timeout 10 0", "line vty 5 15", "exec-timeout 30 0"]
+	vty_msg in thr_vty(second_over)
+	second_never := ["line vty 0 4", "exec-timeout 10 0", "line vty 5 15", "no exec-timeout"]
+	vty_msg in thr_vty(second_never)
+	stray_before_header := ["exec-timeout 0 0", "line vty 0 4", "exec-timeout 10 0"]
+	vty_msg in _v(json.patch(good_input, [{"op": "replace", "path": "/vty_config", "value": stray_before_header}]))
+}
+
+# Review of #454: an ntp server line with leading or repeated blanks is still a server line, and an entry
+# that is not text makes the configuration unreadable for this check.
+test_ntp_server_lines_are_found_whatever_the_spacing_and_unreadable_entries_fail if {
+	msg := "UNMAPPED-CISCO-1.32: every ntp server must be configured with a key"
+	spaced := json.patch(good_input, [{"op": "add", "path": "/cisco_config/-", "value": " ntp server 192.0.2.31"}])
+	msg in _v(spaced)
+	doubled := json.patch(good_input, [{"op": "add", "path": "/cisco_config/-", "value": "ntp  server 192.0.2.31"}])
+	msg in _v(doubled)
+	spaced_keyed := json.patch(good_input, [{"op": "add", "path": "/cisco_config/-", "value": " ntp  server 192.0.2.31 key 1"}])
+	not msg in _v(spaced_keyed)
+	every bad in [null, 7, true, ["ntp server 192.0.2.31 key 1"]] {
+		msg in _v(json.patch(good_input, [{"op": "add", "path": "/cisco_config/-", "value": bad}]))
+	}
+}

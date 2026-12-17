@@ -29,7 +29,9 @@ HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$")
 def slug(text):
     """GitHub's heading anchor: lower case, punctuation dropped, spaces to hyphens."""
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
-    text = re.sub(r"[`*_]", "", text).strip().lower()
+    # emphasis markers go, literal underscores stay: `compliance_report` and snake_case words keep theirs
+    text = re.sub(r"(?<![A-Za-z0-9])_+([^_]+?)_+(?![A-Za-z0-9])", r"\1", text)
+    text = re.sub(r"[`*]", "", text).strip().lower()
     out = []
     for ch in text:
         cat = unicodedata.category(ch)

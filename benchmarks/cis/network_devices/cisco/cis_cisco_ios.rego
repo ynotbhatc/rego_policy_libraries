@@ -246,16 +246,59 @@ exec_timeout_seconds(line) := (to_number(m[0][1]) * 60) + exec_timeout_part(m[0]
 	count(m) > 0
 }
 
-# true when the lines hold at least one exec-timeout line and every one of them is within the limit
-exec_timeout_within_limit(lines) if {
-	is_array(lines)
-	timeout_lines := [l | some l in lines; is_string(l); regex.match(`^\s*(no\s+)?exec-timeout(\s|$)`, l)]
+# one block of line configuration: at least one exec-timeout line, and every one of them within the limit
+exec_timeout_block_ok(lines) if {
+	timeout_lines := [l | some l in lines; regex.match(`^\s*(no\s+)?exec-timeout(\s|$)`, l)]
 	count(timeout_lines) > 0
 	every l in timeout_lines {
 		secs := exec_timeout_seconds(l)
 		secs > 0
 		secs <= exec_timeout_max_seconds
 	}
+}
+
+# positions of the `line vty 0 4` / `line con 0` headers in a list of configuration lines
+line_headers(lines) := [i | some i, l in lines; regex.match(`^\s*line\s+\S`, l)]
+
+# True when the evidence is a list of strings (one entry that is not a string makes the whole list unreadable:
+# a valid line beside it does not vouch for it) and every block of it is within the limit. A list that carries
+# `line ...` headers is read block by block, so one block with a timeout does not cover another without one;
+# a list without headers is one block. Lines before the first header belong to no block and must not hold a
+# timeout that breaks the limit.
+exec_timeout_within_limit(lines) if {
+	is_array(lines)
+	every l in lines {
+		is_string(l)
+	}
+	count(line_headers(lines)) == 0
+	exec_timeout_block_ok(lines)
+}
+
+exec_timeout_within_limit(lines) if {
+	is_array(lines)
+	every l in lines {
+		is_string(l)
+	}
+	starts := line_headers(lines)
+	count(starts) > 0
+	ends := array.concat(array.slice(starts, 1, count(starts)), [count(lines)])
+	every k, st in starts {
+		exec_timeout_block_ok(array.slice(lines, st + 1, ends[k]))
+	}
+	every l in array.slice(lines, 0, starts[0]) {
+		not exec_timeout_out_of_limit(l)
+	}
+}
+
+exec_timeout_out_of_limit(l) if {
+	regex.match(`^\s*(no\s+)?exec-timeout(\s|$)`, l)
+	not exec_timeout_line_ok(l)
+}
+
+exec_timeout_line_ok(l) if {
+	secs := exec_timeout_seconds(l)
+	secs > 0
+	secs <= exec_timeout_max_seconds
 }
 
 default vty_logging_synchronous_configured := false
@@ -379,10 +422,19 @@ ntp_trusted_key_configured if {
 
 default ntp_server_with_key_configured := false
 
+# The configuration must be a list of strings: an entry that is not a string is evidence this check cannot
+# read, and a keyed server beside it does not vouch for it. A server line is `ntp server ...` with any
+# leading or repeated blanks.
 ntp_server_with_key_configured if {
-	servers := [l | some l in input.cisco_config; is_string(l); startswith(l, "ntp server")]
+	is_array(input.cisco_config)
+	every l in input.cisco_config {
+		is_string(l)
+	}
+	servers := [l | some l in input.cisco_config; regex.match(`^\s*ntp\s+server(\s|$)`, l)]
 	count(servers) > 0
-	every l in servers { regex.match(`\skey\s+\d+(\s|$)`, l) }
+	every l in servers {
+		regex.match(`\skey\s+\d+(\s|$)`, l)
+	}
 }
 
 default snmp_server_location_configured := false

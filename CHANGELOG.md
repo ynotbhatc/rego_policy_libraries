@@ -19,8 +19,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **DISA STIG RHEL 8: RHEL-08-020014 and RHEL-08-020015 are evaluated (#441).** Both require faillock
   `unlock_time` 0 (locked until an administrator releases the account), from the V2R9 check text. The fact is
   `input.pam_config.lockout_time`; only the number 0 passes, and a missing or wrongly typed value is Open. 020014
-  applies to RHEL 8.0 and 8.1; 020015 has no applicability note in the check text and is evaluated on every
-  release. An input that met every other rule is non-compliant until the value is 0.
+  applies to RHEL 8.0 and 8.1 and reads the PAM lines; 020015 reads `/etc/security/faillock.conf`, has no
+  applicability note in the check text and is never set aside. One fact does not pass both: before 8.2, and
+  when the release cannot be read, 020015 is Open. An input that met every other rule is non-compliant until
+  the value is 0.
 - **CIS RHEL 9 legacy module follows the v3.0.0 values (#429).** Password history `remember` is 24 or more (was 5);
   the inactivity limit is 45 days in the default and per-account controls (the module said 30, 35 and 30);
   faillock `unlock_time` 0 (never unlock) passes beside 900 or more. In those four controls a missing or wrongly
@@ -28,7 +30,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   module's name is not verified against a benchmark and the header says so.
 - **CIS Cisco IOS legacy module: `exec-timeout` is held to 10 minutes on console and vty (#437).** Any line except
   `0 0` passed before. The value is parsed (`exec-timeout <minutes> [seconds]`), every line in the block must
-  comply, and `0 0`, `no exec-timeout`, an unparsable line and a missing line fail. **Collect with
+  comply, and `0 0`, `no exec-timeout`, an unparsable line and a missing line fail. Evidence with `line ...`
+  headers is read block by block (each block needs its own timeout), and one entry that is not text makes the
+  list unreadable. **Collect with
   `show running-config all`**: a device left at the default shows no line in the plain running configuration.
   Three rules were weaker than the recommendation they check and are tightened: `aaa accounting commands` must be
   level 15, `logging trap` must be informational, and every `ntp server` line needs a key. The findings keep their
@@ -45,6 +49,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   supported OPA versions leave alone, in the tests and in the two generators; no policy defect was behind it.
 - **Oracle legacy: the patch-age finding says what the rule does (#425)**: at most 90 days, and that 90 is this
   library's value, not a CIS number.
+- **Exports: an evidence rule is part of its control.** `violations contains msg if some msg in x_<id>` was
+  exported as a separate control with a synthesised id (`cis_ubuntu_26_04.accounts#1`); the inventory now counts
+  the evidence rule's message under the control it cites.
 - **Every published copy carries LICENSE and NOTICE.** The bundle on GHCR, the WebAssembly bundles and the
   converter archives attached to a release had neither file (v2.8.0 and earlier). `scripts/archive_license.py`
   adds them; `check_bundle.py` and the release workflow fail without them.

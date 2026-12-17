@@ -701,40 +701,12 @@
        {
         "id": "cis_suse_16-5.4.3.3_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_suse_16-5.4.3.3_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — default user umask in /etc/login.defs must be explicitly configured"
-       }
-      ],
-      "class": "security"
-     },
-     {
-      "id": "cis_suse_16-cis_suse16.accounts-1",
-      "title": "Implemented by a Rego rule in benchmarks/cis/suse_16/accounts.rego (package cis_suse16.accounts); see the rule body.",
-      "props": [
-       {
-        "name": "label",
-        "value": "cis_suse16.accounts#1"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "cis_suse16.accounts#1"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cis_suse16.accounts"
-       }
-      ],
-      "links": [
-       {
-        "href": "#2f277563-2375-5387-809c-21db70aa9ab2",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cis_suse_16-cis_suse16.accounts-1_stmt",
-        "name": "statement",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/suse_16/accounts.rego (package cis_suse16.accounts); see the rule body."
        }
       ],
       "class": "security"

@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 27911,
+ "controls": 27896,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -105,8 +105,8 @@
   {
    "framework": "cis_amazon_linux_2023",
    "file": "catalogs/cis_amazon_linux_2023.json",
-   "controls": 248,
-   "modules": 5,
+   "controls": 247,
+   "modules": 4,
    "uuid": "2e84c9bb-1724-5455-98ac-7fa6e5b96b3c"
   },
   {
@@ -168,14 +168,14 @@
   {
    "framework": "cis_debian_12",
    "file": "catalogs/cis_debian_12.json",
-   "controls": 338,
+   "controls": 337,
    "modules": 23,
    "uuid": "a770cf99-8011-5e75-a62f-95260dfa5d44"
   },
   {
    "framework": "cis_debian_13",
    "file": "catalogs/cis_debian_13.json",
-   "controls": 357,
+   "controls": 356,
    "modules": 23,
    "uuid": "00c26109-53f4-564f-9440-5ce5b60986a3"
   },
@@ -322,28 +322,28 @@
   {
    "framework": "cis_rhel_8",
    "file": "catalogs/cis_rhel_8.json",
-   "controls": 345,
+   "controls": 344,
    "modules": 17,
    "uuid": "721f0ec3-4b01-5fd1-b116-137c57dfac29"
   },
   {
    "framework": "cis_rhel_9",
    "file": "catalogs/cis_rhel_9.json",
-   "controls": 392,
+   "controls": 389,
    "modules": 20,
    "uuid": "f2056bac-3ad8-5c39-ac1c-a1eeae3994e4"
   },
   {
    "framework": "cis_rocky_linux_8",
    "file": "catalogs/cis_rocky_linux_8.json",
-   "controls": 345,
+   "controls": 344,
    "modules": 17,
    "uuid": "b6afbcd4-6371-5f16-8184-21c9210e0fba"
   },
   {
    "framework": "cis_rocky_linux_9",
    "file": "catalogs/cis_rocky_linux_9.json",
-   "controls": 377,
+   "controls": 374,
    "modules": 17,
    "uuid": "b67b8f32-c1d1-5c48-a27a-7be58dcafc22"
   },
@@ -371,7 +371,7 @@
   {
    "framework": "cis_suse_16",
    "file": "catalogs/cis_suse_16.json",
-   "controls": 343,
+   "controls": 342,
    "modules": 24,
    "uuid": "81ad423a-3620-5f19-967c-b9798cae8d28"
   },
@@ -385,21 +385,21 @@
   {
    "framework": "cis_ubuntu_22_04",
    "file": "catalogs/cis_ubuntu_22_04.json",
-   "controls": 313,
+   "controls": 312,
    "modules": 23,
    "uuid": "27b26852-ebed-51a1-9715-ca2a52fae963"
   },
   {
    "framework": "cis_ubuntu_24_04",
    "file": "catalogs/cis_ubuntu_24_04.json",
-   "controls": 339,
+   "controls": 338,
    "modules": 23,
    "uuid": "f7235236-16b1-548d-907f-204b25533a83"
   },
   {
    "framework": "cis_ubuntu_26_04",
    "file": "catalogs/cis_ubuntu_26_04.json",
-   "controls": 357,
+   "controls": 356,
    "modules": 23,
    "uuid": "3fbc45d5-0b6c-5f87-8b50-b244f01b1dd7"
   },
