@@ -108276,7 +108276,7 @@
        {
         "uuid": "ba4f6d1c-2876-5c43-98c7-0b97bb021bad",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.5",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): aaa accounting commands must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): aaa accounting commands 15 must be explicitly configured",
         "props": [
          {
           "name": "label",
@@ -108501,7 +108501,7 @@
        {
         "uuid": "73e587ee-aa2a-58cd-9b1e-b9a507215d71",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.14",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): vty exec timeout must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): vty exec-timeout must be 10 minutes or less on every vty line (no line, 'no exec-timeout' or '0 0' fails)",
         "props": [
          {
           "name": "label",
@@ -108576,7 +108576,7 @@
        {
         "uuid": "c15c51a0-231e-5fe8-899f-ab92c65e4d76",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.17",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): console exec timeout must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): console exec-timeout must be 10 minutes or less (no line, 'no exec-timeout' or '0 0' fails)",
         "props": [
          {
           "name": "label",
@@ -108801,7 +108801,7 @@
        {
         "uuid": "13343b5c-2cc3-5dd9-82b9-8fd3f26b5cae",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.26",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): logging trap must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): logging trap must be set to informational",
         "props": [
          {
           "name": "label",
@@ -108951,7 +108951,7 @@
        {
         "uuid": "651342a3-e52e-5837-b19e-33fe58d9f19c",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.32",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): ntp server with key must be explicitly configured",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): every ntp server must be configured with a key",
         "props": [
          {
           "name": "label",
@@ -132174,7 +132174,7 @@
        {
         "uuid": "f8a99d94-92a6-534e-a476-30c84b7e75e7",
         "control-id": "cis_os-5.2.16",
-        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): user accounts must be locked after 35 days of inactivity",
+        "description": "Evaluated by Rego package cis_rhel9.pam_validation (benchmarks/cis/os/linux/rhel_9_legacy/modules/pam_validation.rego): user accounts must be locked no more than 45 days after password expiry",
         "props": [
          {
           "name": "label",

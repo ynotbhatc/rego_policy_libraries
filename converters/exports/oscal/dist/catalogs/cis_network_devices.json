@@ -1788,7 +1788,7 @@
      },
      {
       "id": "cis_network_devices-UNMAPPED-CISCO-1.5",
-      "title": "aaa accounting commands must be explicitly configured",
+      "title": "aaa accounting commands 15 must be explicitly configured",
       "props": [
        {
         "name": "label",
@@ -1814,7 +1814,7 @@
        {
         "id": "cis_network_devices-UNMAPPED-CISCO-1.5_stmt",
         "name": "statement",
-        "prose": "aaa accounting commands must be explicitly configured"
+        "prose": "aaa accounting commands 15 must be explicitly configured"
        }
       ],
       "class": "security"
@@ -2085,7 +2085,7 @@
      },
      {
       "id": "cis_network_devices-UNMAPPED-CISCO-1.14",
-      "title": "vty exec timeout must be explicitly configured",
+      "title": "vty exec-timeout must be 10 minutes or less on every vty line (no line, 'no exec-timeout' or '0 0' fails)",
       "props": [
        {
         "name": "label",
@@ -2111,7 +2111,7 @@
        {
         "id": "cis_network_devices-UNMAPPED-CISCO-1.14_stmt",
         "name": "statement",
-        "prose": "vty exec timeout must be explicitly configured"
+        "prose": "vty exec-timeout must be 10 minutes or less on every vty line (no line, 'no exec-timeout' or '0 0' fails)"
        }
       ],
       "class": "security"
@@ -2184,7 +2184,7 @@
      },
      {
       "id": "cis_network_devices-UNMAPPED-CISCO-1.17",
-      "title": "console exec timeout must be explicitly configured",
+      "title": "console exec-timeout must be 10 minutes or less (no line, 'no exec-timeout' or '0 0' fails)",
       "props": [
        {
         "name": "label",
@@ -2210,7 +2210,7 @@
        {
         "id": "cis_network_devices-UNMAPPED-CISCO-1.17_stmt",
         "name": "statement",
-        "prose": "console exec timeout must be explicitly configured"
+        "prose": "console exec-timeout must be 10 minutes or less (no line, 'no exec-timeout' or '0 0' fails)"
        }
       ],
       "class": "security"
@@ -2481,7 +2481,7 @@
      },
      {
       "id": "cis_network_devices-UNMAPPED-CISCO-1.26",
-      "title": "logging trap must be explicitly configured",
+      "title": "logging trap must be set to informational",
       "props": [
        {
         "name": "label",
@@ -2507,7 +2507,7 @@
        {
         "id": "cis_network_devices-UNMAPPED-CISCO-1.26_stmt",
         "name": "statement",
-        "prose": "logging trap must be explicitly configured"
+        "prose": "logging trap must be set to informational"
        }
       ],
       "class": "security"
@@ -2679,7 +2679,7 @@
      },
      {
       "id": "cis_network_devices-UNMAPPED-CISCO-1.32",
-      "title": "ntp server with key must be explicitly configured",
+      "title": "every ntp server must be configured with a key",
       "props": [
        {
         "name": "label",
@@ -2705,7 +2705,7 @@
        {
         "id": "cis_network_devices-UNMAPPED-CISCO-1.32_stmt",
         "name": "statement",
-        "prose": "ntp server with key must be explicitly configured"
+        "prose": "every ntp server must be configured with a key"
        }
       ],
       "class": "security"

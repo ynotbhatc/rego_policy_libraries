@@ -20,6 +20,55 @@ package cis_cisco_ios
 # Center for Internet Security (CIS) Cisco IOS Benchmark
 # This policy implements checks for Cisco IOS security controls. Full coverage of the benchmark is not claimed
 # (the custom.coverage block above holds the measured count).
+#
+# Benchmark version and control ids: this legacy module is labelled "CIS Cisco IOS Benchmark v4.1.0" (plain
+# Cisco IOS, not IOS XE 17). No workbook for that label was available, so the label is not verified, and the
+# rules it could not be checked against keep the label UNMAPPED-CISCO-<n>. The ids 1.1.1, 2.1.1 and 3.1.1 are
+# the module's own numbers. The section lists below are the module's own grouping.
+#
+# Cross-reference only (these are NOT this module's ids): 30 of the UNMAPPED-CISCO rules check a setting that
+# CIS Cisco IOS XE 17.x Benchmark v2.2.2 also has a recommendation for, and those rules apply that
+# recommendation's value (for example exec-timeout of 10 minutes or less on the console and vty lines):
+#   UNMAPPED-CISCO-1.2   same setting as v2.2.2 1.1.2
+#   UNMAPPED-CISCO-1.4   same setting as v2.2.2 1.1.8
+#   UNMAPPED-CISCO-1.5   same setting as v2.2.2 1.1.6
+#   UNMAPPED-CISCO-1.6   same setting as v2.2.2 1.1.7
+#   UNMAPPED-CISCO-1.7   same setting as v2.2.2 1.1.10
+#   UNMAPPED-CISCO-1.8   same setting as v2.2.2 1.4.1
+#   UNMAPPED-CISCO-1.9   same setting as v2.2.2 1.4.2
+#   UNMAPPED-CISCO-1.10  same setting as v2.2.2 1.3.3
+#   UNMAPPED-CISCO-1.11  same setting as v2.2.2 1.3.2
+#   UNMAPPED-CISCO-1.12  same setting as v2.2.2 1.3.1
+#   UNMAPPED-CISCO-1.13  same setting as v2.2.2 1.2.2
+#   UNMAPPED-CISCO-1.14  same setting as v2.2.2 1.2.8
+#   UNMAPPED-CISCO-1.16  same setting as v2.2.2 1.2.5
+#   UNMAPPED-CISCO-1.17  same setting as v2.2.2 1.2.7
+#   UNMAPPED-CISCO-1.19  same setting as v2.2.2 2.1.1.2
+#   UNMAPPED-CISCO-1.20  same setting as v2.2.2 2.1.1.1.4
+#   UNMAPPED-CISCO-1.21  same setting as v2.2.2 2.1.1.1.5
+#   UNMAPPED-CISCO-1.23  same setting as v2.2.2 2.2.2
+#   UNMAPPED-CISCO-1.24  same setting as v2.2.2 2.2.3
+#   UNMAPPED-CISCO-1.25  same setting as v2.2.2 2.2.4
+#   UNMAPPED-CISCO-1.26  same setting as v2.2.2 2.2.5
+#   UNMAPPED-CISCO-1.28  same setting as v2.2.2 2.2.6
+#   UNMAPPED-CISCO-1.29  same setting as v2.2.2 2.3.1.1
+#   UNMAPPED-CISCO-1.30  same setting as v2.2.2 2.3.1.2
+#   UNMAPPED-CISCO-1.31  same setting as v2.2.2 2.3.1.3
+#   UNMAPPED-CISCO-1.32  same setting as v2.2.2 2.3.1.4
+#   UNMAPPED-CISCO-2.2   same setting as v2.2.2 2.1.7
+#   UNMAPPED-CISCO-2.5   same setting as v2.2.2 2.1.2
+#   UNMAPPED-CISCO-2.7   same setting as v2.2.2 2.1.4
+#   UNMAPPED-CISCO-2.8   same setting as v2.2.2 2.1.3
+# The other 14 UNMAPPED-CISCO rules check settings v2.2.2 has no recommendation for.
+# The module for the current benchmark is benchmarks/cis/network_devices/cisco_ios_xe_17.
+#
+# Input:
+#   cisco_config    list of global configuration lines
+#   vty_config      list of the lines under every `line vty` block
+#   console_config  list of the lines under `line con 0`
+#   access_lists    list of {"type": ..., "name": ...}
+# Collect vty_config and console_config with `show running-config all`: an exec-timeout left at the device
+# default is not shown by plain `show running-config`, and a block with no exec-timeout line is a finding.
 
 import rego.v1
 
@@ -52,7 +101,7 @@ management_plane_checks := [
 	{"msg": "UNMAPPED-CISCO-1.2: aaa authentication login must be explicitly configured", "ok": aaa_authentication_login_configured},
 	{"msg": "UNMAPPED-CISCO-1.3: aaa authorization exec must be explicitly configured", "ok": aaa_authorization_exec_configured},
 	{"msg": "UNMAPPED-CISCO-1.4: aaa accounting exec must be explicitly configured", "ok": aaa_accounting_exec_configured},
-	{"msg": "UNMAPPED-CISCO-1.5: aaa accounting commands must be explicitly configured", "ok": aaa_accounting_commands_configured},
+	{"msg": "UNMAPPED-CISCO-1.5: aaa accounting commands 15 must be explicitly configured", "ok": aaa_accounting_commands_configured},
 	{"msg": "UNMAPPED-CISCO-1.6: aaa accounting connection must be explicitly configured", "ok": aaa_accounting_connection_configured},
 	{"msg": "UNMAPPED-CISCO-1.7: aaa accounting system must be explicitly configured", "ok": aaa_accounting_system_configured},
 	{"msg": "UNMAPPED-CISCO-1.8: enable secret must be explicitly configured", "ok": enable_secret_configured},
@@ -61,10 +110,10 @@ management_plane_checks := [
 	{"msg": "UNMAPPED-CISCO-1.11: banner login must be explicitly configured", "ok": banner_login_configured},
 	{"msg": "UNMAPPED-CISCO-1.12: banner exec must be explicitly configured", "ok": banner_exec_configured},
 	{"msg": "UNMAPPED-CISCO-1.13: checked condition — vty transport ssh only", "ok": vty_transport_ssh_only},
-	{"msg": "UNMAPPED-CISCO-1.14: vty exec timeout must be explicitly configured", "ok": vty_exec_timeout_configured},
+	{"msg": "UNMAPPED-CISCO-1.14: vty exec-timeout must be 10 minutes or less on every vty line (no line, 'no exec-timeout' or '0 0' fails)", "ok": vty_exec_timeout_configured},
 	{"msg": "UNMAPPED-CISCO-1.15: vty logging synchronous must be explicitly configured", "ok": vty_logging_synchronous_configured},
 	{"msg": "UNMAPPED-CISCO-1.16: vty access class must be explicitly configured", "ok": vty_access_class_configured},
-	{"msg": "UNMAPPED-CISCO-1.17: console exec timeout must be explicitly configured", "ok": console_exec_timeout_configured},
+	{"msg": "UNMAPPED-CISCO-1.17: console exec-timeout must be 10 minutes or less (no line, 'no exec-timeout' or '0 0' fails)", "ok": console_exec_timeout_configured},
 	{"msg": "UNMAPPED-CISCO-1.18: console logging synchronous must be explicitly configured", "ok": console_logging_synchronous_configured},
 	{"msg": "UNMAPPED-CISCO-1.19: ssh version 2 must be explicitly configured", "ok": ssh_version_2_configured},
 	{"msg": "UNMAPPED-CISCO-1.20: ssh timeout must be explicitly configured", "ok": ssh_timeout_configured},
@@ -73,13 +122,13 @@ management_plane_checks := [
 	{"msg": "UNMAPPED-CISCO-1.23: logging buffered must be explicitly configured", "ok": logging_buffered_configured},
 	{"msg": "UNMAPPED-CISCO-1.24: logging console must be explicitly configured", "ok": logging_console_configured},
 	{"msg": "UNMAPPED-CISCO-1.25: logging host must be explicitly configured", "ok": logging_host_configured},
-	{"msg": "UNMAPPED-CISCO-1.26: logging trap must be explicitly configured", "ok": logging_trap_configured},
+	{"msg": "UNMAPPED-CISCO-1.26: logging trap must be set to informational", "ok": logging_trap_configured},
 	{"msg": "UNMAPPED-CISCO-1.27: service timestamps log must be explicitly configured", "ok": service_timestamps_log_configured},
 	{"msg": "UNMAPPED-CISCO-1.28: service timestamps debug must be explicitly configured", "ok": service_timestamps_debug_configured},
 	{"msg": "UNMAPPED-CISCO-1.29: ntp authenticate must be explicitly configured", "ok": ntp_authenticate_configured},
 	{"msg": "UNMAPPED-CISCO-1.30: ntp authentication key must be explicitly configured", "ok": ntp_authentication_key_configured},
 	{"msg": "UNMAPPED-CISCO-1.31: ntp trusted key must be explicitly configured", "ok": ntp_trusted_key_configured},
-	{"msg": "UNMAPPED-CISCO-1.32: ntp server with key must be explicitly configured", "ok": ntp_server_with_key_configured},
+	{"msg": "UNMAPPED-CISCO-1.32: every ntp server must be configured with a key", "ok": ntp_server_with_key_configured},
 	{"msg": "UNMAPPED-CISCO-1.33: snmp server location must be explicitly configured", "ok": snmp_server_location_configured},
 	{"msg": "UNMAPPED-CISCO-1.34: snmp server contact must be explicitly configured", "ok": snmp_server_contact_configured},
 ]
@@ -121,7 +170,7 @@ default aaa_accounting_commands_configured := false
 
 aaa_accounting_commands_configured if {
 	config_line := input.cisco_config[_]
-	regex.match("aaa accounting commands \\d+ default", config_line)
+	regex.match(`^\s*aaa accounting commands 15 default(\s|$)`, config_line)
 }
 
 default aaa_accounting_connection_configured := false
@@ -181,10 +230,32 @@ vty_transport_ssh_only if {
 
 default vty_exec_timeout_configured := false
 
-vty_exec_timeout_configured if {
-	vty_line := input.vty_config[_]
-	startswith(vty_line, "exec-timeout")
-	not contains(vty_line, "exec-timeout 0 0")
+vty_exec_timeout_configured if exec_timeout_within_limit(input.vty_config)
+
+# exec-timeout <minutes> [seconds]: the idle time must be above zero and no more than 10 minutes.
+# "exec-timeout 0 0" and "no exec-timeout" both mean the session never times out.
+exec_timeout_max_seconds := 600
+
+exec_timeout_part("") := 0
+
+exec_timeout_part(s) := to_number(s) if s != ""
+
+# idle time of one line in seconds; undefined when the line is not `exec-timeout <minutes> [seconds]`
+exec_timeout_seconds(line) := (to_number(m[0][1]) * 60) + exec_timeout_part(m[0][2]) if {
+	m := regex.find_all_string_submatch_n(`^\s*exec-timeout\s+(\d+)(?:\s+(\d+))?\s*$`, line, 1)
+	count(m) > 0
+}
+
+# true when the lines hold at least one exec-timeout line and every one of them is within the limit
+exec_timeout_within_limit(lines) if {
+	is_array(lines)
+	timeout_lines := [l | some l in lines; is_string(l); regex.match(`^\s*(no\s+)?exec-timeout(\s|$)`, l)]
+	count(timeout_lines) > 0
+	every l in timeout_lines {
+		secs := exec_timeout_seconds(l)
+		secs > 0
+		secs <= exec_timeout_max_seconds
+	}
 }
 
 default vty_logging_synchronous_configured := false
@@ -203,11 +274,7 @@ vty_access_class_configured if {
 
 default console_exec_timeout_configured := false
 
-console_exec_timeout_configured if {
-	console_line := input.console_config[_]
-	startswith(console_line, "exec-timeout")
-	not contains(console_line, "exec-timeout 0 0")
-}
+console_exec_timeout_configured if exec_timeout_within_limit(input.console_config)
 
 default console_logging_synchronous_configured := false
 
@@ -273,7 +340,7 @@ default logging_trap_configured := false
 
 logging_trap_configured if {
 	config_line := input.cisco_config[_]
-	regex.match("logging trap (informational|warnings|notifications|errors|critical|alerts|emergencies)", config_line)
+	regex.match(`^\s*logging trap (informational|6)\s*$`, config_line)
 }
 
 default service_timestamps_log_configured := false
@@ -313,9 +380,9 @@ ntp_trusted_key_configured if {
 default ntp_server_with_key_configured := false
 
 ntp_server_with_key_configured if {
-	config_line := input.cisco_config[_]
-	startswith(config_line, "ntp server")
-	contains(config_line, "key")
+	servers := [l | some l in input.cisco_config; is_string(l); startswith(l, "ntp server")]
+	count(servers) > 0
+	every l in servers { regex.match(`\skey\s+\d+(\s|$)`, l) }
 }
 
 default snmp_server_location_configured := false

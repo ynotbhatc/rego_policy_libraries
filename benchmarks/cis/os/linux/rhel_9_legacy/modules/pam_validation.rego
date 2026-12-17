@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS RHEL 9 Benchmark v2.0.0 (legacy tree, label not verified) - Section 5.2: PAM (Pluggable Authentication Modules)"
+# title: "CIS RHEL 9 Benchmark v3.0.0 values, legacy 5.2.x control numbers - PAM (Pluggable Authentication Modules)"
 # custom:
 #   class: security
 #   framework: cis_os
@@ -24,17 +24,55 @@ violations contains {
 	"severity": "HIGH",
 	"message": "FAIL-CLOSED - facts 'input.pam' were not supplied; PAM controls were not evaluated",
 } if {
-	not input.pam
+	not is_object(object.get(input, "pam", null))
 }
 
-# CIS RHEL 9 Benchmark v2.0.0 - Section 5.2: PAM (Pluggable Authentication Modules)
+# PAM (Pluggable Authentication Modules) - legacy module
 # Validates PAM configuration for secure authentication
 #
-# Version label: this legacy module carries the label "CIS RHEL 9 Benchmark v2.0.0". No v2.0.0 workbook was
-# available to check it against, so the label is not verified. The module for the current benchmark is
-# benchmarks/cis/rhel_9 (v3.0.0).
-# Its control numbers are 5.2.x. In v3.0.0 section 5.2 is privilege escalation and PAM is section 5.3, so
-# these numbers do not follow v3.0.0. They were not renumbered.
+# Benchmark version: the values this module enforces follow CIS RHEL 9 Benchmark v3.0.0. Each was read against
+# the v3.0.0 recommendation for the same setting:
+#   5.2.2  faillock deny 1 to 5 (v3.0.0 5.3.3.1.1); unlock_time 0 (never unlock) or 900 or more (5.3.3.1.2)
+#   5.2.3  pwhistory remember 24 or more (5.3.3.3.1)
+#   5.2.9  default INACTIVE 0 to 45 days (5.4.1.5)
+#   5.2.16 every account with a password: INACTIVE 0 to 45 days (5.4.1.5)
+#   5.2.1 minlen 14 (5.3.3.2.2), 5.2.6 PASS_MIN_DAYS 1 (5.4.1.2), 5.2.7 PASS_MAX_DAYS 1 to 365 (5.4.1.1),
+#   5.2.8 PASS_WARN_AGE 7 (5.4.1.3), 5.2.12 TMOUT 1 to 900 (5.4.3.2), 5.2.14 umask 027 (5.4.3.3)
+# Control numbers: the 5.2.x numbers are this legacy module's own labels (it was first labelled "v2.0.0", which
+# was never verified against a workbook). In v3.0.0 section 5.2 is privilege escalation and PAM is 5.3/5.4, so
+# the numbers are NOT v3.0.0 recommendation numbers. They were not renumbered. The module that carries v3.0.0
+# numbering is benchmarks/cis/rhel_9.
+#
+# Input (input.pam), for the controls listed above:
+#   faillock.deny, faillock.unlock_time   whole numbers (or digit strings) from /etc/security/faillock.conf
+#   pwhistory.remember                    whole number from /etc/security/pwhistory.conf
+#   useradd_defaults.INACTIVE             whole number from `useradd -D`
+#   users_without_inactivity_lock         list of accounts with a password whose shadow INACTIVE field is
+#                                         empty, negative or above 45 (empty list when there are none)
+# A fact that is missing or of the wrong type (boolean, null, text) is a finding, never a pass.
+
+# A whole number given as a number or as a string of digits; undefined for anything else, so a fact of the
+# wrong type never satisfies a limit (to_number alone reads null as 0 and true as 1).
+whole_number(x) := x if {
+	is_number(x)
+	round(x) == x
+}
+
+whole_number(x) := to_number(trim_space(x)) if {
+	is_string(x)
+	regex.match(`^\s*-?[0-9]+\s*$`, x)
+}
+
+# The fact as supplied, for the finding text; a marker when it was not supplied.
+shown(section, key) := object.get(input.pam, [section, key], "<not supplied>")
+
+faillock_deny_max := 5
+
+faillock_unlock_time_min := 900
+
+password_remember_min := 24
+
+inactive_days_max := 45
 
 # Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
 octal(s) := n if {
@@ -115,13 +153,15 @@ violations contains {
 # =============================================================================
 
 validate_faillock_deny if {
-	to_number(input.pam.faillock.deny) > 0
-	to_number(input.pam.faillock.deny) <= 5
+	deny := whole_number(input.pam.faillock.deny)
+	deny >= 1
+	deny <= faillock_deny_max
 }
 
-validate_faillock_unlock_time if {
-	to_number(input.pam.faillock.unlock_time) >= 900
-}
+# 0 keeps the account locked until an administrator resets it, which the benchmark accepts
+validate_faillock_unlock_time if whole_number(input.pam.faillock.unlock_time) == 0
+
+validate_faillock_unlock_time if whole_number(input.pam.faillock.unlock_time) >= faillock_unlock_time_min
 
 violations contains {
 	"control_id": "5.2.2",
@@ -129,11 +169,12 @@ violations contains {
 	"severity": "high",
 	"description": "Account lockout should be configured to prevent brute force attacks",
 	"status": "fail",
-	"finding": sprintf("faillock settings: deny=%v unlock_time=%v", [
-		input.pam.faillock.deny,
-		input.pam.faillock.unlock_time,
+	"finding": sprintf("faillock settings: deny=%v unlock_time=%v (deny should be a whole number from 1 to %d)", [
+		shown("faillock", "deny"),
+		shown("faillock", "unlock_time"),
+		faillock_deny_max,
 	]),
-	"remediation": "Configure pam_faillock in /etc/pam.d/system-auth and /etc/pam.d/password-auth with deny=5 unlock_time=900",
+	"remediation": "Edit /etc/security/faillock.conf and set deny to 5 or less (not 0) and unlock_time to 0 or to 900 or more",
 } if {
 	not validate_faillock_deny
 }
@@ -142,10 +183,10 @@ violations contains {
 	"control_id": "5.2.2",
 	"title": "lockout for failed password attempts must be explicitly configured",
 	"severity": "high",
-	"description": "Account lockout unlock time should be at least 15 minutes (900 seconds)",
+	"description": "Account lockout unlock time should be at least 15 minutes (900 seconds), or 0 (no automatic unlock)",
 	"status": "fail",
-	"finding": sprintf("faillock unlock_time=%v is too short (should be >= 900)", [input.pam.faillock.unlock_time]),
-	"remediation": "Edit /etc/security/faillock.conf and set unlock_time=900",
+	"finding": sprintf("faillock unlock_time=%v (should be 0, or a whole number >= %d)", [shown("faillock", "unlock_time"), faillock_unlock_time_min]),
+	"remediation": "Edit /etc/security/faillock.conf and set unlock_time=900 (or more), or unlock_time=0",
 } if {
 	validate_faillock_deny
 	not validate_faillock_unlock_time
@@ -156,7 +197,7 @@ violations contains {
 # =============================================================================
 
 validate_password_remember if {
-	to_number(input.pam.pwhistory.remember) >= 5
+	whole_number(input.pam.pwhistory.remember) >= password_remember_min
 }
 
 violations contains {
@@ -165,8 +206,8 @@ violations contains {
 	"severity": "medium",
 	"description": "Password history should prevent reuse of recent passwords",
 	"status": "fail",
-	"finding": sprintf("pam_pwhistory remember=%v (should be >= 5)", [input.pam.pwhistory.remember]),
-	"remediation": "Configure pam_pwhistory in /etc/pam.d/system-auth and /etc/pam.d/password-auth with remember=5",
+	"finding": sprintf("pam_pwhistory remember=%v (should be a whole number >= %d)", [shown("pwhistory", "remember"), password_remember_min]),
+	"remediation": "Edit /etc/security/pwhistory.conf and set remember=24 (or more)",
 } if {
 	not validate_password_remember
 }
@@ -277,18 +318,19 @@ violations contains {
 # =============================================================================
 
 validate_inactive_lock if {
-	to_number(input.pam.useradd_defaults.INACTIVE) >= 0
-	to_number(input.pam.useradd_defaults.INACTIVE) <= 30
+	days := whole_number(input.pam.useradd_defaults.INACTIVE)
+	days >= 0
+	days <= inactive_days_max
 }
 
 violations contains {
 	"control_id": "5.2.9",
 	"title": "inactive password lock must be explicitly configured",
 	"severity": "medium",
-	"description": "Accounts should be locked after password expiration period",
+	"description": "Accounts should be locked no more than 45 days after the password expires",
 	"status": "fail",
-	"finding": sprintf("INACTIVE=%v in /etc/default/useradd", [input.pam.useradd_defaults.INACTIVE]),
-	"remediation": "Run: useradd -D -f 30",
+	"finding": sprintf("INACTIVE=%v in /etc/default/useradd (should be a whole number from 0 to %d; -1 turns the lock off)", [shown("useradd_defaults", "INACTIVE"), inactive_days_max]),
+	"remediation": "Run: useradd -D -f 45 (or fewer days)",
 } if {
 	not validate_inactive_lock
 }
@@ -396,21 +438,23 @@ violations contains {
 }
 
 # =============================================================================
-# CIS 5.2.15 - user accounts must be locked after 35 days of inactivity
+# CIS 5.2.16 - every account with a password must lock no more than 45 days after the password expires
+# (the id this control reports is 5.2.16; the module has no 5.2.15)
 # =============================================================================
 
 validate_users_inactivity_lock if {
+	is_array(input.pam.users_without_inactivity_lock)
 	count(input.pam.users_without_inactivity_lock) == 0
 }
 
 violations contains {
 	"control_id": "5.2.16",
-	"title": "user accounts must be locked after 35 days of inactivity",
+	"title": "user accounts must be locked no more than 45 days after password expiry",
 	"severity": "medium",
-	"description": "User accounts should be automatically locked after inactivity period",
+	"description": "User accounts should be locked automatically no more than 45 days after the password expires",
 	"status": "fail",
-	"finding": sprintf("Users without inactivity lock (or > 35 days): %v", [input.pam.users_without_inactivity_lock]),
-	"remediation": "Run: chage --inactive 30 <username> for each affected user",
+	"finding": sprintf("Users without an inactivity lock, or with one above %d days: %v", [inactive_days_max, object.get(input.pam, "users_without_inactivity_lock", "<not supplied>")]),
+	"remediation": "Run: chage --inactive 45 <username> (or fewer days) for each affected user",
 } if {
 	not validate_users_inactivity_lock
 }
