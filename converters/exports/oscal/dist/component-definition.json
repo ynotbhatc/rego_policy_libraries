@@ -107289,7 +107289,7 @@
      {
       "uuid": "f3afe0f5-8199-5a8b-82a8-e923e9c4e68a",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_network_devices.json",
-      "description": "Controls of cis_network_devices evaluated by the Rego Policy Libraries (323 controls, 9 Rego modules).",
+      "description": "Controls of cis_network_devices evaluated by the Rego Policy Libraries (293 controls, 9 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -108199,31 +108199,6 @@
         ]
        },
        {
-        "uuid": "0bb357ff-a9d3-53fc-9f7f-2106625aad76",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.2",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): aaa authentication login must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "UNMAPPED-CISCO-1.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "d4bec0d3-e78f-5687-a20e-98ad0f7ed3b9",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-1.3",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): aaa authorization exec must be explicitly configured",
@@ -108249,88 +108224,13 @@
         ]
        },
        {
-        "uuid": "079e35b1-1765-5709-a50e-0f9f9e209798",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.4",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): aaa accounting exec must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "UNMAPPED-CISCO-1.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "ba4f6d1c-2876-5c43-98c7-0b97bb021bad",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.5",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): aaa accounting commands must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "UNMAPPED-CISCO-1.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "67a25b8c-510b-59e6-8e61-c9c26bcfa845",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.6",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): aaa accounting connection must be explicitly configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "UNMAPPED-CISCO-1.6"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "fabcb14a-24c5-5254-8a47-f3f7775e594c",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.7",
+        "uuid": "f6f2284f-7fdb-547e-a8b8-6b411ebbaf7e",
+        "control-id": "cis_network_devices-1.1.10",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): aaa accounting system must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.7"
+          "value": "1.1.10"
          },
          {
           "name": "rego-package",
@@ -108349,13 +108249,13 @@
         ]
        },
        {
-        "uuid": "7185f1ff-4cf8-5bb0-9c8d-8b4412c644f8",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.8",
+        "uuid": "118f3ebb-9c93-5495-a084-7334f0a246b7",
+        "control-id": "cis_network_devices-1.4.1",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): enable secret must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.8"
+          "value": "1.4.1"
          },
          {
           "name": "rego-package",
@@ -108374,13 +108274,13 @@
         ]
        },
        {
-        "uuid": "b326605c-da4e-5d80-aec5-26870d280b1e",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.9",
+        "uuid": "42494378-c5fb-5e33-9784-e79353d7b16d",
+        "control-id": "cis_network_devices-1.4.2",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): service password encryption must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.9"
+          "value": "1.4.2"
          },
          {
           "name": "rego-package",
@@ -108399,13 +108299,13 @@
         ]
        },
        {
-        "uuid": "391b89d0-c79c-535b-be4a-80369e57ca34",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.10",
+        "uuid": "9279fa66-d4bb-5fea-9b1c-4322552959e1",
+        "control-id": "cis_network_devices-1.3.3",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): banner motd must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.10"
+          "value": "1.3.3"
          },
          {
           "name": "rego-package",
@@ -108424,13 +108324,13 @@
         ]
        },
        {
-        "uuid": "9048ef9e-22b0-5703-8d82-9edb88fa7629",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.11",
+        "uuid": "0d499728-d1d4-5f83-bf10-0f55455a1ade",
+        "control-id": "cis_network_devices-1.3.2",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): banner login must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.11"
+          "value": "1.3.2"
          },
          {
           "name": "rego-package",
@@ -108449,13 +108349,13 @@
         ]
        },
        {
-        "uuid": "19485d20-944d-5b6f-81fe-19ca42f16c6e",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.12",
+        "uuid": "be782c7d-5ec1-534f-9d80-86410acb0b11",
+        "control-id": "cis_network_devices-1.3.1",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): banner exec must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.12"
+          "value": "1.3.1"
          },
          {
           "name": "rego-package",
@@ -108474,13 +108374,13 @@
         ]
        },
        {
-        "uuid": "52b983e3-9030-5e01-b4e2-11e1a828f4c6",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.13",
+        "uuid": "ea3e26fa-6b8e-5471-9e36-46a38e6a2654",
+        "control-id": "cis_network_devices-1.2.2",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): checked condition — vty transport ssh only",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.13"
+          "value": "1.2.2"
          },
          {
           "name": "rego-package",
@@ -108499,13 +108399,13 @@
         ]
        },
        {
-        "uuid": "73e587ee-aa2a-58cd-9b1e-b9a507215d71",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.14",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): vty exec timeout must be explicitly configured",
+        "uuid": "f7d034ad-89c1-537b-ae7a-6fc844da2dd7",
+        "control-id": "cis_network_devices-1.2.8",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): vty exec-timeout must be 10 minutes or less on every vty line (no line, 'no exec-timeout' or '0 0' fails)",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.14"
+          "value": "1.2.8"
          },
          {
           "name": "rego-package",
@@ -108549,13 +108449,13 @@
         ]
        },
        {
-        "uuid": "84998d39-2635-5398-93bb-905900d8368e",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.16",
+        "uuid": "058101fe-dfe4-5e57-bc95-8e2b86e2cf72",
+        "control-id": "cis_network_devices-1.2.5",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): vty access class must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.16"
+          "value": "1.2.5"
          },
          {
           "name": "rego-package",
@@ -108574,13 +108474,13 @@
         ]
        },
        {
-        "uuid": "c15c51a0-231e-5fe8-899f-ab92c65e4d76",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.17",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): console exec timeout must be explicitly configured",
+        "uuid": "003a6166-314e-5d3e-9977-431946b39e1e",
+        "control-id": "cis_network_devices-1.2.7",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): console exec-timeout must be 10 minutes or less (no line, 'no exec-timeout' or '0 0' fails)",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.17"
+          "value": "1.2.7"
          },
          {
           "name": "rego-package",
@@ -108624,13 +108524,13 @@
         ]
        },
        {
-        "uuid": "56833be5-1328-5ca5-92e0-c120573c94b6",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.19",
+        "uuid": "81a6b98c-513f-5d19-99ee-686e6b290d9f",
+        "control-id": "cis_network_devices-2.1.1.2",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): ssh version 2 must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.19"
+          "value": "2.1.1.2"
          },
          {
           "name": "rego-package",
@@ -108649,13 +108549,13 @@
         ]
        },
        {
-        "uuid": "33436eec-3496-567a-9772-f4d38d0c6672",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.20",
+        "uuid": "2bec04a9-1a94-593a-a6b3-b88ec0843e4d",
+        "control-id": "cis_network_devices-2.1.1.1.4",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): ssh timeout must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.20"
+          "value": "2.1.1.1.4"
          },
          {
           "name": "rego-package",
@@ -108674,13 +108574,13 @@
         ]
        },
        {
-        "uuid": "78beb789-8852-5aff-a82c-6c50830128af",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.21",
+        "uuid": "4cf0d65b-d629-533b-8469-d7ee1ce68b8e",
+        "control-id": "cis_network_devices-2.1.1.1.5",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): ssh auth retries must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.21"
+          "value": "2.1.1.1.5"
          },
          {
           "name": "rego-package",
@@ -108724,13 +108624,13 @@
         ]
        },
        {
-        "uuid": "120b9d12-422d-5f0b-a7f4-6e8c08d021ac",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.23",
+        "uuid": "6d42b892-4089-5c3f-92d1-0fea4ae5cd4a",
+        "control-id": "cis_network_devices-2.2.2",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): logging buffered must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.23"
+          "value": "2.2.2"
          },
          {
           "name": "rego-package",
@@ -108749,13 +108649,13 @@
         ]
        },
        {
-        "uuid": "c99f8dbb-30fe-5c6c-b832-562993ffd9df",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.24",
+        "uuid": "d766fc66-9582-5bc0-b208-0c3e1695f927",
+        "control-id": "cis_network_devices-2.2.3",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): logging console must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.24"
+          "value": "2.2.3"
          },
          {
           "name": "rego-package",
@@ -108774,13 +108674,13 @@
         ]
        },
        {
-        "uuid": "d0f1be22-264a-5671-9594-450c874f1c99",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.25",
+        "uuid": "32b46a2d-f903-58c7-9903-0f6da9ac4443",
+        "control-id": "cis_network_devices-2.2.4",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): logging host must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.25"
+          "value": "2.2.4"
          },
          {
           "name": "rego-package",
@@ -108799,13 +108699,13 @@
         ]
        },
        {
-        "uuid": "13343b5c-2cc3-5dd9-82b9-8fd3f26b5cae",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.26",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): logging trap must be explicitly configured",
+        "uuid": "62b8df89-5775-5856-b1f4-97c8fa9719c3",
+        "control-id": "cis_network_devices-2.2.5",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): logging trap must be set to informational",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.26"
+          "value": "2.2.5"
          },
          {
           "name": "rego-package",
@@ -108849,13 +108749,13 @@
         ]
        },
        {
-        "uuid": "d0222414-2108-5002-bbd5-6b48e4d28e50",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.28",
+        "uuid": "b1649b0d-7a60-5090-a619-95eb2b532264",
+        "control-id": "cis_network_devices-2.2.6",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): service timestamps debug must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.28"
+          "value": "2.2.6"
          },
          {
           "name": "rego-package",
@@ -108874,13 +108774,13 @@
         ]
        },
        {
-        "uuid": "a353430d-7edb-5534-b043-3604ff50f1f2",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.29",
+        "uuid": "34f1a43e-e135-5c45-8492-9fe4a747368d",
+        "control-id": "cis_network_devices-2.3.1.1",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): ntp authenticate must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.29"
+          "value": "2.3.1.1"
          },
          {
           "name": "rego-package",
@@ -108899,13 +108799,13 @@
         ]
        },
        {
-        "uuid": "218fc62a-325a-5e62-ba9e-2306a4da7f70",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.30",
+        "uuid": "0bfded4b-0ed9-59b4-9f11-70ed5f635159",
+        "control-id": "cis_network_devices-2.3.1.2",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): ntp authentication key must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.30"
+          "value": "2.3.1.2"
          },
          {
           "name": "rego-package",
@@ -108924,13 +108824,13 @@
         ]
        },
        {
-        "uuid": "4100a843-26ce-5d5a-918f-2266e8d48cde",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.31",
+        "uuid": "efc4b6ad-4bc3-5d60-a321-f93a78c6350c",
+        "control-id": "cis_network_devices-2.3.1.3",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): ntp trusted key must be explicitly configured",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.31"
+          "value": "2.3.1.3"
          },
          {
           "name": "rego-package",
@@ -108949,13 +108849,13 @@
         ]
        },
        {
-        "uuid": "651342a3-e52e-5837-b19e-33fe58d9f19c",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-1.32",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): ntp server with key must be explicitly configured",
+        "uuid": "cd877c1a-18c7-55f6-b391-5ffc49c849a9",
+        "control-id": "cis_network_devices-2.3.1.4",
+        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): every ntp server must be configured with a key",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-1.32"
+          "value": "2.3.1.4"
          },
          {
           "name": "rego-package",
@@ -109024,13 +108924,13 @@
         ]
        },
        {
-        "uuid": "763e204f-9b96-595a-9cc2-de293bce2fa5",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-2.2",
+        "uuid": "02a9ba05-7e83-5c4d-af57-06ec394a0b17",
+        "control-id": "cis_network_devices-2.1.7",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): service pad must be turned off",
         "props": [
          {
           "name": "label",
-          "value": "UNMAPPED-CISCO-2.2"
+          "value": "2.1.7"
          },
          {
           "name": "rego-package",
@@ -109099,31 +108999,6 @@
         ]
        },
        {
-        "uuid": "7cafa2d1-b76b-52fd-be1b-5e7c488937c8",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-2.5",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): cdp must be turned off",
-        "props": [
-         {
-          "name": "label",
-          "value": "UNMAPPED-CISCO-2.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "97440027-6542-5b29-b935-ad62401f9d4d",
         "control-id": "cis_network_devices-UNMAPPED-CISCO-2.6",
         "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): lldp must be turned off",
@@ -109131,56 +109006,6 @@
          {
           "name": "label",
           "value": "UNMAPPED-CISCO-2.6"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "93656653-75cd-5b2b-9152-55b8b0cf57c3",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-2.7",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): service dhcp must be turned off",
-        "props": [
-         {
-          "name": "label",
-          "value": "UNMAPPED-CISCO-2.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "485e0bdd-23eb-58c7-8272-9de1a2309f05",
-        "control-id": "cis_network_devices-UNMAPPED-CISCO-2.8",
-        "description": "Evaluated by Rego package cis_cisco_ios (benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego): ip bootp server must be turned off",
-        "props": [
-         {
-          "name": "label",
-          "value": "UNMAPPED-CISCO-2.8"
          },
          {
           "name": "rego-package",
@@ -109399,31 +109224,6 @@
         ]
        },
        {
-        "uuid": "f6f2284f-7fdb-547e-a8b8-6b411ebbaf7e",
-        "control-id": "cis_network_devices-1.1.10",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): system accounting must be configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "1.1.10"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "ebf63bd6-7bde-5f92-860b-4a4e1e871f3b",
         "control-id": "cis_network_devices-1.2.1",
         "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): every local username must be at privilege level 1 (none above)",
@@ -109456,31 +109256,6 @@
          {
           "name": "label",
           "value": "1.2.10"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "ea3e26fa-6b8e-5471-9e36-46a38e6a2654",
-        "control-id": "cis_network_devices-1.2.2",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): every vty line block must allow only ssh for transport input",
-        "props": [
-         {
-          "name": "label",
-          "value": "1.2.2"
          },
          {
           "name": "rego-package",
@@ -109549,31 +109324,6 @@
         ]
        },
        {
-        "uuid": "058101fe-dfe4-5e57-bc95-8e2b86e2cf72",
-        "control-id": "cis_network_devices-1.2.5",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): every vty line block must set an inbound access-class",
-        "props": [
-         {
-          "name": "label",
-          "value": "1.2.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "206bcac7-633b-5917-ab66-8adc44223227",
         "control-id": "cis_network_devices-1.2.6",
         "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): the aux line exec-timeout must be 1 to 10 minutes (a device with no aux line passes)",
@@ -109581,56 +109331,6 @@
          {
           "name": "label",
           "value": "1.2.6"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "003a6166-314e-5d3e-9977-431946b39e1e",
-        "control-id": "cis_network_devices-1.2.7",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): the console line exec-timeout must be 1 to 10 minutes",
-        "props": [
-         {
-          "name": "label",
-          "value": "1.2.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "f7d034ad-89c1-537b-ae7a-6fc844da2dd7",
-        "control-id": "cis_network_devices-1.2.8",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): every vty line block must have an exec-timeout of 1 to 10 minutes",
-        "props": [
-         {
-          "name": "label",
-          "value": "1.2.8"
          },
          {
           "name": "rego-package",
@@ -109674,81 +109374,6 @@
         ]
        },
        {
-        "uuid": "be782c7d-5ec1-534f-9d80-86410acb0b11",
-        "control-id": "cis_network_devices-1.3.1",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): a exec banner with text must be configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "1.3.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "0d499728-d1d4-5f83-bf10-0f55455a1ade",
-        "control-id": "cis_network_devices-1.3.2",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): a login banner with text must be configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "1.3.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "9279fa66-d4bb-5fea-9b1c-4322552959e1",
-        "control-id": "cis_network_devices-1.3.3",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): a motd banner with text must be configured",
-        "props": [
-         {
-          "name": "label",
-          "value": "1.3.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "0f9dffdd-6d21-5af1-8452-47cf62451b4e",
         "control-id": "cis_network_devices-1.3.4",
         "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): a webauth (auth-proxy) banner must be configured",
@@ -109756,56 +109381,6 @@
          {
           "name": "label",
           "value": "1.3.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "118f3ebb-9c93-5495-a084-7334f0a246b7",
-        "control-id": "cis_network_devices-1.4.1",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): an enable secret of hash type 5, 8 or 9 must be set",
-        "props": [
-         {
-          "name": "label",
-          "value": "1.4.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "42494378-c5fb-5e33-9784-e79353d7b16d",
-        "control-id": "cis_network_devices-1.4.2",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): service password-encryption must be on",
-        "props": [
-         {
-          "name": "label",
-          "value": "1.4.2"
          },
          {
           "name": "rego-package",
@@ -110174,81 +109749,6 @@
         ]
        },
        {
-        "uuid": "2bec04a9-1a94-593a-a6b3-b88ec0843e4d",
-        "control-id": "cis_network_devices-2.1.1.1.4",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): ip ssh time-out must be 1 to 60 seconds",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.1.1.1.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "4cf0d65b-d629-533b-8469-d7ee1ce68b8e",
-        "control-id": "cis_network_devices-2.1.1.1.5",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): ip ssh authentication-retries must be at most 3 (unset is the default 3)",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.1.1.1.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "81a6b98c-513f-5d19-99ee-686e6b290d9f",
-        "control-id": "cis_network_devices-2.1.1.2",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): ip ssh version 2 must be set",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.1.1.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "1712efd1-e236-5876-9ac9-71e7880e409e",
         "control-id": "cis_network_devices-2.1.5",
         "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): service tcp-keepalives-in must be on",
@@ -110299,31 +109799,6 @@
         ]
        },
        {
-        "uuid": "02a9ba05-7e83-5c4d-af57-06ec394a0b17",
-        "control-id": "cis_network_devices-2.1.7",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): the PAD service must be off (no service pad)",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.1.7"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "81b2556c-4833-59f2-8ad7-2f51fb04b943",
         "control-id": "cis_network_devices-2.2.1",
         "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): archive configuration-change logging must be enabled",
@@ -110331,131 +109806,6 @@
          {
           "name": "label",
           "value": "2.2.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "6d42b892-4089-5c3f-92d1-0fea4ae5cd4a",
-        "control-id": "cis_network_devices-2.2.2",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): logging buffered must set a size of at least 64000 bytes",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.2.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "d766fc66-9582-5bc0-b208-0c3e1695f927",
-        "control-id": "cis_network_devices-2.2.3",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): console logging must be limited to level critical",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.2.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "32b46a2d-f903-58c7-9903-0f6da9ac4443",
-        "control-id": "cis_network_devices-2.2.4",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): a syslog host must be set by IP address",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.2.4"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "62b8df89-5775-5856-b1f4-97c8fa9719c3",
-        "control-id": "cis_network_devices-2.2.5",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): logging trap must be at level informational",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.2.5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "b1649b0d-7a60-5090-a619-95eb2b532264",
-        "control-id": "cis_network_devices-2.2.6",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): debug timestamps must carry the date and time",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.2.6"
          },
          {
           "name": "rego-package",
@@ -110506,106 +109856,6 @@
          {
           "name": "label",
           "value": "2.2.8"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "34f1a43e-e135-5c45-8492-9fe4a747368d",
-        "control-id": "cis_network_devices-2.3.1.1",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): ntp authenticate must be on",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.3.1.1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "0bfded4b-0ed9-59b4-9f11-70ed5f635159",
-        "control-id": "cis_network_devices-2.3.1.2",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): an ntp authentication-key must be defined",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.3.1.2"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "efc4b6ad-4bc3-5d60-a321-f93a78c6350c",
-        "control-id": "cis_network_devices-2.3.1.3",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): an ntp trusted-key must be defined",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.3.1.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_cisco_ios_xe_17"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "cd877c1a-18c7-55f6-b391-5ffc49c849a9",
-        "control-id": "cis_network_devices-2.3.1.4",
-        "description": "Evaluated by Rego package cis_cisco_ios_xe_17 (benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego): every ntp server must name an authentication key (at least one server)",
-        "props": [
-         {
-          "name": "label",
-          "value": "2.3.1.4"
          },
          {
           "name": "rego-package",

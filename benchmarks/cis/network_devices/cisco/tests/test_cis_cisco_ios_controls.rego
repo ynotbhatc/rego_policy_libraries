@@ -20,16 +20,16 @@ test_missing_config_is_evidence_violation if {
 test_unwired_controls_now_evaluated if {
 	v := data.cis_cisco_ios.violations with input as {"cisco_config": three}
 	"UNMAPPED-CISCO-1.22: logging on must be explicitly configured" in v
-	"UNMAPPED-CISCO-1.19: ssh version 2 must be explicitly configured" in v
-	"UNMAPPED-CISCO-2.2: service pad must be turned off" in v
+	"2.1.1.2: ssh version 2 must be explicitly configured" in v
+	"2.1.7: service pad must be turned off" in v
 }
 
 test_present_line_clears_violation if {
 	inp := {"cisco_config": array.concat(three, ["logging on", "ip ssh version 2", "no service pad"])}
 	v := data.cis_cisco_ios.violations with input as inp
 	not "UNMAPPED-CISCO-1.22: logging on must be explicitly configured" in v
-	not "UNMAPPED-CISCO-1.19: ssh version 2 must be explicitly configured" in v
-	not "UNMAPPED-CISCO-2.2: service pad must be turned off" in v
+	not "2.1.1.2: ssh version 2 must be explicitly configured" in v
+	not "2.1.7: service pad must be turned off" in v
 }
 
 test_report_populated_when_failing if {
@@ -125,7 +125,7 @@ test_non_string_lines_fail if {
 }
 
 test_numeric_ssh_settings_are_read_from_the_line if {
-	"UNMAPPED-CISCO-1.20: ssh timeout must be explicitly configured" in _v(json.patch(good_input, [{"op": "replace", "path": "/cisco_config/13", "value": "ip ssh time-out 120"}]))
-	"UNMAPPED-CISCO-1.20: ssh timeout must be explicitly configured" in _v(json.patch(good_input, [{"op": "replace", "path": "/cisco_config/13", "value": "ip ssh time-out true"}]))
-	"UNMAPPED-CISCO-1.21: ssh auth retries must be explicitly configured" in _v(json.patch(good_input, [{"op": "replace", "path": "/cisco_config/14", "value": "ip ssh authentication-retries 5"}]))
+	"2.1.1.1.4: ssh timeout must be explicitly configured" in _v(json.patch(good_input, [{"op": "replace", "path": "/cisco_config/13", "value": "ip ssh time-out 120"}]))
+	"2.1.1.1.4: ssh timeout must be explicitly configured" in _v(json.patch(good_input, [{"op": "replace", "path": "/cisco_config/13", "value": "ip ssh time-out true"}]))
+	"2.1.1.1.5: ssh auth retries must be explicitly configured" in _v(json.patch(good_input, [{"op": "replace", "path": "/cisco_config/14", "value": "ip ssh authentication-retries 5"}]))
 }
