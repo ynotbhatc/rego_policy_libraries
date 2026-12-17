@@ -8,6 +8,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: a file mode is read from a string only
+
+- **CIS Linux and STIG Linux: a file mode sent as a number never passes.** The shared `octal()` helper printed
+  its argument and read the digits as octal, so the JSON number 644 passed a 0644 limit, and a collector that
+  sent the stat mode as a real number (420 for the same file) was read as octal 420. A file mode is now a
+  string of octal digits (`"0644"`, `"644"`, `"0o644"`). Anything else that was sent (a number, a boolean, a
+  list, other text) fails the control with `evidence invalid — <fact> cannot be read as a file mode`; missing
+  and null stay `evidence missing`. Covered: RHEL 8, 9 and 10, Rocky 8 and 9, Amazon Linux 2023, Ubuntu 20.04 to
+  26.04, Debian 11 to 13, SUSE 16, the legacy RHEL 9 and Red Hat modules (432 generated controls and the
+  hand-written modules), and the `file_permissions` modules of the RHEL 8, 9 and 10, AlmaLinux 9 and Oracle Linux
+  8 and 9 STIGs, where a mode that is not a string leaves the rule Open. The generators carry the same rule
+  (`tools/cis_generators/file_mode_evidence.py`, `tools/stig_generators/rhel9_rules.py`).
+- **Who is affected.** The AAC collector already sends every mode as a string (`stat -c '%04a'`), so its results
+  do not change. A collector that sends modes as JSON numbers sees those controls fail until it sends strings.
+- **The check count rises from 33,932 to 34,446; the controls do not.** The 514 new entries are the
+  evidence-invalid findings, counted as further checks of controls that already existed. Distinct cited controls
+  stay at 24,536.
+- **Not covered yet:** the same helper in the CIS modules for Apache, NGINX, Docker, EKS, Kubernetes master
+  nodes, Palo Alto, PostgreSQL 16 to 18, Oracle 19c, the Oracle legacy modules and MySQL still reads a number as
+  octal digits.
+
 ### Changed — read first: results change for systems that passed before (issues #425, #429, #430, #431, #437, #441, #451)
 
 - **A umask is read from a string only (#430).** Every CIS Linux module (RHEL 8 and 9, Rocky 8 and 9, Amazon Linux

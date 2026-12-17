@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 40
+#     checks: 44
 #     cited: 20
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.8.0
 package cis_ubuntu_20_04.initial_setup
 
 # CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 1.2, 1.7, 1.8: Initial System Setup

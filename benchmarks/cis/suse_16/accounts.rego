@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, suse]
 #   coverage:
-#     checks: 36
+#     checks: 37
 #     cited: 18
 #     density: sized
 #     basis: size

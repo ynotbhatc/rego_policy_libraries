@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 47
+#     checks: 51
 #     cited: 24
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis_ubuntu_26_04.ssh
 
 # CIS Ubuntu Linux 26.04 LTS Benchmark v1.0.0, Section 5.1: SSH Server.

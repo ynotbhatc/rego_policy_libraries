@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, amazon-linux]
 #   coverage:
-#     checks: 41
+#     checks: 44
 #     cited: 21
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_amazon_linux_2023.ssh
 
 # CIS Amazon Linux 2023 Benchmark v1.0.0, Section 4.2: SSH Server.

@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, rocky]
 #   coverage:
-#     checks: 82
+#     checks: 83
 #     cited: 42
 #     density: sized
 #     basis: size

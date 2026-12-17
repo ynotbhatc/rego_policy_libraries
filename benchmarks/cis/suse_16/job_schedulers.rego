@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, suse]
 #   coverage:
-#     checks: 28
+#     checks: 42
 #     cited: 14
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis_suse16.job_schedulers
 
 # CIS SUSE Linux Enterprise 16 Benchmark v1.0.0, Section 2.4: Job Schedulers.

@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 107
+#     checks: 111
 #     cited: 54
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_debian_13.auditd
 
 # CIS Debian Linux 13 Benchmark v1.1.1, Section 6.2: System Auditing (auditd).

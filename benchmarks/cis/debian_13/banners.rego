@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 24
+#     checks: 29
 #     cited: 12
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_debian_13.banners
 
 # CIS Debian Linux 13 Benchmark v1.1.1, Section 1.6: Command Line Warning Banners.

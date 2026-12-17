@@ -473,6 +473,11 @@
        {
         "id": "cis_debian_12-5.4.2.5_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — user_group.root_path_entries[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-5.4.2.5_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — checked condition — root path integrity"
        }
       ],
@@ -2345,6 +2350,11 @@
        {
         "id": "cis_debian_12-6.2.4.1_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — auditd.log_dir_permissions.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-6.2.4.1_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — the audit log file directory mode must be explicitly configured"
        }
       ],
@@ -2382,6 +2392,11 @@
        },
        {
         "id": "cis_debian_12-6.2.4.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — auditd.log_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-6.2.4.2_obj.2",
         "name": "assessment-objective",
         "prose": "not met — audit log files mode must be explicitly configured"
        }
@@ -2497,6 +2512,11 @@
        {
         "id": "cis_debian_12-6.2.4.5_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — auditd.config_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-6.2.4.5_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — audit configuration files mode must be explicitly configured"
        }
       ],
@@ -2610,6 +2630,11 @@
        },
        {
         "id": "cis_debian_12-6.2.4.8_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — auditd.tools[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-6.2.4.8_obj.2",
         "name": "assessment-objective",
         "prose": "not met — audit tools mode must be explicitly configured"
        }
@@ -2939,6 +2964,11 @@
        {
         "id": "cis_debian_12-1.6.6_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — initial_setup.motd_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.6.6_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/motd must be explicitly configured"
        }
       ],
@@ -2976,6 +3006,11 @@
        },
        {
         "id": "cis_debian_12-1.6.7_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — initial_setup.issue_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.6.7_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to /etc/issue must be explicitly configured"
        }
@@ -3015,6 +3050,11 @@
        {
         "id": "cis_debian_12-1.6.8_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — initial_setup.issue_net_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.6.8_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/issue.net must be explicitly configured"
        }
       ],
@@ -3053,6 +3093,11 @@
        {
         "id": "cis_debian_12-1.6.9_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — initial_setup.pam_motd_file_permissions[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.6.9_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to pam_motd file must be explicitly configured"
        }
       ],
@@ -3090,6 +3135,11 @@
        },
        {
         "id": "cis_debian_12-1.6.10_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — ssh.banner_permissions.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.6.10_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to sshd warning banner must be explicitly configured"
        }
@@ -3190,6 +3240,11 @@
        },
        {
         "id": "cis_debian_12-1.4.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — boot_security.grub_cfg_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.4.2_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to bootloader config must be explicitly configured"
        }
@@ -3504,6 +3559,11 @@
        {
         "id": "cis_debian_12-7.1.1_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/passwd].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.1.1_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/passwd must be explicitly configured"
        }
       ],
@@ -3541,6 +3601,11 @@
        },
        {
         "id": "cis_debian_12-7.1.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/passwd-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.1.2_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to /etc/passwd- must be explicitly configured"
        }
@@ -3580,6 +3645,11 @@
        {
         "id": "cis_debian_12-7.1.3_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/group].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.1.3_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/group must be explicitly configured"
        }
       ],
@@ -3617,6 +3687,11 @@
        },
        {
         "id": "cis_debian_12-7.1.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/group-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.1.4_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to /etc/group- must be explicitly configured"
        }
@@ -3656,6 +3731,11 @@
        {
         "id": "cis_debian_12-7.1.5_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/shadow].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.1.5_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/shadow must be explicitly configured"
        }
       ],
@@ -3693,6 +3773,11 @@
        },
        {
         "id": "cis_debian_12-7.1.6_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/shadow-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.1.6_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to /etc/shadow- must be explicitly configured"
        }
@@ -3732,6 +3817,11 @@
        {
         "id": "cis_debian_12-7.1.7_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/gshadow].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.1.7_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/gshadow must be explicitly configured"
        }
       ],
@@ -3769,6 +3859,11 @@
        },
        {
         "id": "cis_debian_12-7.1.8_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/gshadow-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.1.8_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to /etc/gshadow- must be explicitly configured"
        }
@@ -3808,6 +3903,11 @@
        {
         "id": "cis_debian_12-7.1.9_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/shells].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.1.9_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/shells must be explicitly configured"
        }
       ],
@@ -3845,6 +3945,16 @@
        },
        {
         "id": "cis_debian_12-7.1.10_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/security/opasswd].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.1.10_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — critical_files.analysis[/etc/security/opasswd.old].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.1.10_obj.3",
         "name": "assessment-objective",
         "prose": "not met — access to /etc/security/opasswd must be explicitly configured"
        }
@@ -6122,6 +6232,11 @@
        {
         "id": "cis_debian_12-2.4.1.2_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.crontab_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-2.4.1.2_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/crontab must be explicitly configured"
        }
       ],
@@ -6159,6 +6274,11 @@
        },
        {
         "id": "cis_debian_12-2.4.1.3_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_hourly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-2.4.1.3_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to /etc/cron.hourly must be explicitly configured"
        }
@@ -6198,6 +6318,11 @@
        {
         "id": "cis_debian_12-2.4.1.4_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_daily_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-2.4.1.4_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/cron.daily must be explicitly configured"
        }
       ],
@@ -6235,6 +6360,11 @@
        },
        {
         "id": "cis_debian_12-2.4.1.5_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_weekly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-2.4.1.5_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to /etc/cron.weekly must be explicitly configured"
        }
@@ -6274,6 +6404,11 @@
        {
         "id": "cis_debian_12-2.4.1.6_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_monthly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-2.4.1.6_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/cron.monthly must be explicitly configured"
        }
       ],
@@ -6311,6 +6446,11 @@
        },
        {
         "id": "cis_debian_12-2.4.1.7_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_yearly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-2.4.1.7_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to /etc/cron.yearly must be explicitly configured"
        }
@@ -6350,6 +6490,11 @@
        {
         "id": "cis_debian_12-2.4.1.8_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_d_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-2.4.1.8_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/cron.d must be explicitly configured"
        }
       ],
@@ -6388,6 +6533,16 @@
        {
         "id": "cis_debian_12-2.4.1.9_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_allow_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-2.4.1.9_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.cron_deny_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-2.4.1.9_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — access to crontab must be explicitly configured"
        }
       ],
@@ -6425,6 +6580,16 @@
        },
        {
         "id": "cis_debian_12-2.4.2.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.at_allow_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-2.4.2.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — cron.at_deny_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-2.4.2.1_obj.3",
         "name": "assessment-objective",
         "prose": "not met — access to at must be explicitly configured"
        }
@@ -6820,6 +6985,11 @@
        {
         "id": "cis_debian_12-6.1.2.3_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — rsyslog.file_create_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-6.1.2.3_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — rsyslog log file creation mode must be explicitly configured"
        }
       ],
@@ -7103,6 +7273,11 @@
        },
        {
         "id": "cis_debian_12-6.1.3.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — log_file_permissions.analysis[].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-6.1.3.1_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to all logfiles must have been configured"
        }
@@ -8586,6 +8761,16 @@
        {
         "id": "cis_debian_12-1.2.1.3_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — apt.key_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.2.1.3_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — apt.sources_list_d_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.2.1.3_obj.3",
+        "name": "assessment-objective",
         "prose": "not met — access to gpg key files must be explicitly configured"
        }
       ],
@@ -8623,6 +8808,11 @@
        },
        {
         "id": "cis_debian_12-1.2.1.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — apt.trusted_gpg_d.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.2.1.4_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to /etc/apt/trusted.gpg.d directory must be explicitly configured"
        }
@@ -8662,6 +8852,11 @@
        {
         "id": "cis_debian_12-1.2.1.5_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — apt.auth_conf_d.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.2.1.5_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/apt/auth.conf.d directory must be explicitly configured"
        }
       ],
@@ -8699,6 +8894,11 @@
        },
        {
         "id": "cis_debian_12-1.2.1.6_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — apt.auth_conf_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.2.1.6_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to files in the /etc/apt/auth.conf.d/ directory must be explicitly configured"
        }
@@ -8738,6 +8938,11 @@
        {
         "id": "cis_debian_12-1.2.1.7_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — apt.usr_share_keyrings.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.2.1.7_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /usr/share/keyrings directory must be explicitly configured"
        }
       ],
@@ -8776,6 +8981,11 @@
        {
         "id": "cis_debian_12-1.2.1.8_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — apt.sources_list_d.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.2.1.8_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/apt/sources.list.d directory must be explicitly configured"
        }
       ],
@@ -8813,6 +9023,11 @@
        },
        {
         "id": "cis_debian_12-1.2.1.9_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — apt.sources_list_d_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-1.2.1.9_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to files in /etc/apt/sources.list.d must be explicitly configured"
        }
@@ -11479,6 +11694,11 @@
        {
         "id": "cis_debian_12-5.1.1_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — ssh.config_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-5.1.1_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to /etc/ssh/sshd_config must be explicitly configured"
        }
       ],
@@ -11517,6 +11737,11 @@
        {
         "id": "cis_debian_12-5.1.2_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — ssh.private_key_permissions[].stat.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-5.1.2_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — access to SSH private host key files must be explicitly configured"
        }
       ],
@@ -11554,6 +11779,11 @@
        },
        {
         "id": "cis_debian_12-5.1.3_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — ssh.public_key_permissions[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-5.1.3_obj.2",
         "name": "assessment-objective",
         "prose": "not met — access to SSH public host key files must be explicitly configured"
        }
@@ -13261,6 +13491,11 @@
        {
         "id": "cis_debian_12-7.2.9_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence invalid — user_group.interactive_homes[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.2.9_obj.2",
+        "name": "assessment-objective",
         "prose": "not met — local interactive user home directories must be explicitly configured"
        }
       ],
@@ -13298,6 +13533,11 @@
        },
        {
         "id": "cis_debian_12-7.2.10_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — user_group.dotfiles[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
+       },
+       {
+        "id": "cis_debian_12-7.2.10_obj.2",
         "name": "assessment-objective",
         "prose": "not met — local interactive user dot files access must be explicitly configured"
        }

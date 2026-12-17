@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 24
+#     checks: 25
 #     cited: 10
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis_ubuntu_20_04.boot_security
 
 # CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 1.3-1.5: Boot Security and Process Hardening

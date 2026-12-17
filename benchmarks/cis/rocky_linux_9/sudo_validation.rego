@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, rocky]
 #   coverage:
-#     checks: 25
+#     checks: 28
 #     cited: 13
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_rocky_linux_9.sudo
 
 # CIS Rocky Linux 9 Benchmark v3.0.0, Section 5.2: Privilege Escalation.

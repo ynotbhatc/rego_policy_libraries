@@ -71,7 +71,12 @@
       }
      },
      "additionalProperties": {
-      "description": "Read in cis_rhel_10.rego."
+      "description": "Read in cis_rhel_10.rego.",
+      "properties": {
+       "mode": {
+        "description": "Read in cis_rhel_10.rego."
+       }
+      }
      },
      "x-variable-key": "<filepath>"
     },
@@ -86,7 +91,12 @@
      "x-variable-key": "<_>"
     },
     "grub_config": {
-     "description": "Read in cis_rhel_10.rego."
+     "description": "Read in cis_rhel_10.rego.",
+     "properties": {
+      "mode": {
+       "description": "Read in cis_rhel_10.rego."
+      }
+     }
     },
     "nftables_config": {
      "description": "Read in cis_rhel_10.rego."
@@ -144,9 +154,11 @@
   "ansible_facts.file_permissions",
   "ansible_facts.file_permissions[\"/etc/at.allow\"]",
   "ansible_facts.file_permissions[\"/etc/cron.allow\"]",
+  "ansible_facts.file_permissions[\"<filepath>\"].mode",
   "ansible_facts.firewalld_config",
   "ansible_facts.groups",
   "ansible_facts.grub_config",
+  "ansible_facts.grub_config.mode",
   "ansible_facts.nftables_config",
   "ansible_facts.pam_config",
   "ansible_facts.podman_config",

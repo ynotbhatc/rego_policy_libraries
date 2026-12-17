@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 38
+#     checks: 46
 #     cited: 9
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis_ubuntu_20_04.cron
 
 # CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 5.1: Configure time-based job schedulers

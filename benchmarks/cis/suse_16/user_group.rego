@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, suse]
 #   coverage:
-#     checks: 20
+#     checks: 22
 #     cited: 10
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis_suse16.user_group
 
 # CIS SUSE Linux Enterprise 16 Benchmark v1.0.0, Section 7.2: Local User and Group Settings.

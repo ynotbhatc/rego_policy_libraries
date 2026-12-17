@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 4
+#     checks: 5
 #     cited: 2
 #     density: section
 #     basis: role
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_debian_13.bootloader
 
 # CIS Debian Linux 13 Benchmark v1.1.1, Section 1.4: Bootloader.

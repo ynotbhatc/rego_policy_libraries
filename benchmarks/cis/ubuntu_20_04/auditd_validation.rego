@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 30
+#     checks: 31
 #     cited: 14
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.8.0
 package cis_ubuntu_20_04.auditd
 
 # CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 4.1: Configure System Accounting (auditd)

@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, amazon-linux]
 #   coverage:
-#     checks: 23
+#     checks: 25
 #     cited: 12
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_amazon_linux_2023.user_group
 
 # CIS Amazon Linux 2023 Benchmark v1.0.0, Section 6.2: Local User and Group Settings.

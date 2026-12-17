@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, rhel]
 #   coverage:
-#     checks: 33
+#     checks: 35
 #     cited: 20
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_rhel8.logging
 
 # CIS Red Hat Enterprise Linux 8 Benchmark v4.0.0, Section 6.2: System Logging (journald, rsyslog).
