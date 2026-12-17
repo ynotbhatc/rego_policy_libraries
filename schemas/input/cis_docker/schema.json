@@ -884,7 +884,7 @@
          ]
         },
         "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -930,7 +930,7 @@
          ]
         },
         "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -976,7 +976,7 @@
          ]
         },
         "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -1022,7 +1022,7 @@
          ]
         },
         "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -1068,7 +1068,7 @@
          ]
         },
         "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -1114,7 +1114,7 @@
          ]
         },
         "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -1160,7 +1160,7 @@
          ]
         },
         "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -1206,7 +1206,7 @@
          ]
         },
         "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -1295,7 +1295,7 @@
          ]
         },
         "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -1341,7 +1341,7 @@
          ]
         },
         "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -1387,7 +1387,7 @@
          ]
         },
         "mode": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [

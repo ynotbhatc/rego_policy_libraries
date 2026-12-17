@@ -22,12 +22,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   (`tools/cis_generators/file_mode_evidence.py`, `tools/stig_generators/rhel9_rules.py`).
 - **Who is affected.** The AAC collector already sends every mode as a string (`stat -c '%04a'`), so its results
   do not change. A collector that sends modes as JSON numbers sees those controls fail until it sends strings.
-- **The check count rises from 33,932 to 34,446; the controls do not.** The 514 new entries are the
+- **The check count rises from 33,932 to 34,446 with the Linux modules; the controls do not.** The 514 new entries are the
   evidence-invalid findings, counted as further checks of controls that already existed. Distinct cited controls
   stay at 24,536.
-- **Not covered yet:** the same helper in the CIS modules for Apache, NGINX, Docker, EKS, Kubernetes master
-  nodes, Palo Alto, PostgreSQL 16 to 18, Oracle 19c, the Oracle legacy modules and MySQL still reads a number as
-  octal digits.
+- **The other CIS modules that read file modes follow the same rule:** Apache 2.4 (3.7 to 3.10, 7.3), NGINX
+  (2.3.2, 2.3.3, 4.1.3), Docker (twelve file checks in section 3), EKS (3.1.1, 3.1.3), PostgreSQL 16, 17 and 18
+  (2.2, 3.1.6), Oracle 19c (eight controls), the Oracle legacy `installation_patches` and
+  `listener_configuration` modules, the MySQL server module and the Kubernetes master-node module. A mode sent
+  as a number fails there too; where the module reports finding text it says `evidence invalid`. One result to
+  note: Oracle legacy `listener.ora` permissions sent as the number 640 passed and now fail. Palo Alto has no
+  file-mode check. The generators carry the rule (`modes` in `cis_genlib.emit_control` and in the PostgreSQL
+  spec). The check count is 34,457 (eleven more evidence findings on existing controls).
 
 ### Changed — read first: results change for systems that passed before (issues #425, #429, #430, #431, #437, #441, #451)
 

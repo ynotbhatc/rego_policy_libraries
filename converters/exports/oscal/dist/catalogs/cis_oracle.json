@@ -160,6 +160,11 @@
         "id": "cis_oracle-1.3_stmt",
         "name": "statement",
         "prose": "Oracle Home Directory Permissions must be Restricted"
+       },
+       {
+        "id": "cis_oracle-1.3_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — oracle.directories.oracle_home.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -193,6 +198,11 @@
         "id": "cis_oracle-1.4_stmt",
         "name": "statement",
         "prose": "Oracle Base Directory Permissions must be Restricted"
+       },
+       {
+        "id": "cis_oracle-1.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — oracle.directories.oracle_base.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -358,6 +368,11 @@
         "id": "cis_oracle-1.9_stmt",
         "name": "statement",
         "prose": "Oracle inventory must be secured"
+       },
+       {
+        "id": "cis_oracle-1.9_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — oracle.inventory.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -391,6 +406,11 @@
         "id": "cis_oracle-1.10_stmt",
         "name": "statement",
         "prose": "tnsnames.ora file must be secured"
+       },
+       {
+        "id": "cis_oracle-1.10_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — oracle.network_config.tnsnames_ora.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -424,6 +444,11 @@
         "id": "cis_oracle-1.11_stmt",
         "name": "statement",
         "prose": "sqlnet.ora file must be secured"
+       },
+       {
+        "id": "cis_oracle-1.11_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — oracle.network_config.sqlnet_ora.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -457,6 +482,11 @@
         "id": "cis_oracle-1.12_stmt",
         "name": "statement",
         "prose": "listener.ora file must be secured"
+       },
+       {
+        "id": "cis_oracle-1.12_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — oracle.network_config.listener_ora.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -1282,6 +1312,11 @@
         "id": "cis_oracle-2.9_stmt",
         "name": "statement",
         "prose": "listener log files must be protected"
+       },
+       {
+        "id": "cis_oracle-2.9_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — oracle.listener_log_files.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"
@@ -1744,6 +1779,11 @@
         "id": "cis_oracle-3.5_stmt",
         "name": "statement",
         "prose": "audit files must be protected"
+       },
+       {
+        "id": "cis_oracle-3.5_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — oracle.audit_files.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"

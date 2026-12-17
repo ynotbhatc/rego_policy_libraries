@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [database, oracle]
 #   coverage:
-#     checks: 182
+#     checks: 190
 #     cited: 178
 #     expected: 178
 #     found: 178
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.8.0
 package cis.oracle_19c
 
 import rego.v1
