@@ -47,9 +47,16 @@ test_config_mode_664_fails if {
 }
 
 test_config_mode_640_ok if {
-	inp := json.patch(g, [{"op": "replace", "path": "/nginx/files/file_modes", "value": {"/etc/nginx/nginx.conf": 640}}])
+	inp := json.patch(g, [{"op": "replace", "path": "/nginx/files/file_modes", "value": {"/etc/nginx/nginx.conf": "640"}}])
 	v := pkg.violations with input as inp
 	not _id_in(v, "2.3.2")
+}
+
+# a mode sent as the JSON number 640 is not read (it could be octal 640 or the decimal mode 0o1200)
+test_config_mode_number_640_is_invalid_evidence if {
+	inp := json.patch(g, [{"op": "replace", "path": "/nginx/files/file_modes", "value": {"/etc/nginx/nginx.conf": 640}}])
+	v := pkg.violations with input as inp
+	"2.3.2: evidence invalid — nginx.files.file_modes[/etc/nginx/nginx.conf] cannot be read as a file mode (got number 640): send a string of octal digits such as \"0644\"; a JSON number is not read as octal" in v
 }
 
 # 2.3.3 PID file: 660 is group-writable, beyond 644
