@@ -3921,6 +3921,11 @@
         "id": "cis_os-6.2.12_stmt",
         "name": "statement",
         "prose": "local interactive user home directories must be explicitly configured"
+       },
+       {
+        "id": "cis_os-6.2.12_obj.1",
+        "name": "assessment-objective",
+        "prose": "local interactive user home directories must be explicitly configured"
        }
       ],
       "class": "security"
@@ -3953,6 +3958,11 @@
        {
         "id": "cis_os-6.2.13_stmt",
         "name": "statement",
+        "prose": "local interactive user dot files access must be explicitly configured"
+       },
+       {
+        "id": "cis_os-6.2.13_obj.1",
+        "name": "assessment-objective",
         "prose": "local interactive user dot files access must be explicitly configured"
        }
       ],

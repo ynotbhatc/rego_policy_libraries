@@ -20,19 +20,28 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `unlock_time` 0 (locked until an administrator releases the account), from the V2R9 check text. The fact is
   `input.pam_config.lockout_time`; only the number 0 passes, and a missing or wrongly typed value is Open. 020014
   applies to RHEL 8.0 and 8.1 and reads the PAM lines; 020015 reads `/etc/security/faillock.conf`, has no
-  applicability note in the check text and is never set aside. One fact does not pass both: before 8.2, and
-  when the release cannot be read, 020015 is Open. An input that met every other rule is non-compliant until
-  the value is 0.
+  applicability note in the check text and is never set aside. One fact does not pass both: on 8.2 and newer
+  `lockout_time` is the faillock.conf value; on 8.0 and 8.1 it describes the PAM lines, and 020015 needs
+  `input.faillock_conf.unlock_time` (new, optional; when supplied it is the evidence for 020015 on every
+  release). When the release cannot be read neither rule passes on `lockout_time`. An input that met every
+  other rule is non-compliant until the value is 0.
 - **CIS RHEL 9 legacy module follows the v3.0.0 values (#429).** Password history `remember` is 24 or more (was 5);
   the inactivity limit is 45 days in the default and per-account controls (the module said 30, 35 and 30);
   faillock `unlock_time` 0 (never unlock) passes beside 900 or more. In those four controls a missing or wrongly
   typed fact is a finding; before, it left the finding undefined and the control passed. The "v2.0.0" label in the
   module's name is not verified against a benchmark and the header says so.
+- **Every control of the three legacy RHEL 9 modules fails closed.** In the PAM, SSH and user-accounts modules
+  (40 controls) a missing, null or wrongly typed fact is a finding; before, the finding text read the fact
+  directly, so a missing fact left the finding undefined and the control passed, and `to_number` read null as 0
+  and true as 1. On empty input every control reports. `total_pam_controls` is 15 (the module has 15 controls,
+  it said 16), and the passed-controls counts of all three modules count a failed control once (one finding per
+  account could take them below zero).
 - **CIS Cisco IOS legacy module: `exec-timeout` is held to 10 minutes on console and vty (#437).** Any line except
   `0 0` passed before. The value is parsed (`exec-timeout <minutes> [seconds]`), every line in the block must
   comply, and `0 0`, `no exec-timeout`, an unparsable line and a missing line fail. Evidence with `line ...`
-  headers is read block by block (each block needs its own timeout), and one entry that is not text makes the
-  list unreadable. **Collect with
+  headers is read block by block (each block needs its own timeout, and every header must be of the control's
+  line type), and one entry that is not text makes the list unreadable. A list without headers is read as one
+  block: send the headers when the device has more than one. **Collect with
   `show running-config all`**: a device left at the default shows no line in the plain running configuration.
   Three rules were weaker than the recommendation they check and are tightened: `aaa accounting commands` must be
   level 15, `logging trap` must be informational, and every `ntp server` line needs a key. The findings keep their

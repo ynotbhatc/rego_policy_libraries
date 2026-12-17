@@ -243,8 +243,11 @@ finding_rhel_08_020013 := {
 # The V2R9 check text of RHEL-08-020015 carries no "not applicable" note for RHEL 8.0 and 8.1 (RHEL-08-020013
 # has one, this rule does not), so it is never set aside here. The two rules read different sources: 020014
 # the pam_faillock.so lines, 020015 /etc/security/faillock.conf. One fact cannot vouch for both, so on 8.0 and
-# 8.1, where the fact describes the PAM lines, and when the release cannot be read, RHEL-08-020015 is Open:
-# nothing was collected from faillock.conf, and missing evidence is not a pass.
+# 8.1, where input.pam_config.lockout_time describes the PAM lines, RHEL-08-020015 needs the faillock.conf
+# value named as such (input.faillock_conf.unlock_time) and is Open without it. When the release cannot be
+# read, which source the fact describes is not known: neither rule passes on it (020014 is Open, and 020015
+# passes only on input.faillock_conf.unlock_time). Missing evidence is not a pass. When input.faillock_conf
+# is supplied it is the evidence for 020015 on every release, and a value other than 0 there is Open.
 # The fact is input.pam_config.lockout_time, the name the collector gives the configured unlock_time (a JSON
 # number; the key is left out when the option is missing or commented out). For RHEL-08-020014 the collector
 # reports it only when every preauth and authfail line carries the same value. Only the number 0 passes: a
@@ -256,12 +259,33 @@ unlock_time_zero if {
 	input.pam_config.lockout_time == 0
 }
 
+# faillock.conf evidence named as such: input.faillock_conf.unlock_time, the unlock_time option read from
+# /etc/security/faillock.conf (a JSON number; left out when the option is missing or commented out). It lets
+# RHEL-08-020015 be answered on any release, whatever input.pam_config.lockout_time describes.
+default faillock_conf_unlock_time_zero := false
+
+faillock_conf_unlock_time_zero if {
+	is_number(input.faillock_conf.unlock_time)
+	input.faillock_conf.unlock_time == 0
+}
+
+# The release is known to be 8.0 or 8.1, where input.pam_config.lockout_time describes the pam_faillock.so lines.
+default rhel8_before_8_2 := false
+
+rhel8_before_8_2 if {
+	is_number(rhel8_minor)
+	rhel8_minor < 2
+}
+
 # RHEL-08-020014 | V-230336 | CAT II - unlock_time 0, locked until an administrator releases it (RHEL 8.0 and 8.1)
 na_rhel_08_020014 if rhel8_minor >= 2
 
 status_rhel_08_020014 := "Not_Applicable" if na_rhel_08_020014
 
-else := "Not_a_Finding" if unlock_time_zero
+else := "Not_a_Finding" if {
+	rhel8_before_8_2
+	unlock_time_zero
+}
 
 else := "Open"
 
@@ -275,10 +299,13 @@ finding_rhel_08_020014 := {
 }
 
 # RHEL-08-020015 | V-230337 | CAT II - unlock_time 0 in /etc/security/faillock.conf (RHEL 8.2 or newer)
-status_rhel_08_020015 := "Not_a_Finding" if {
+status_rhel_08_020015 := "Not_a_Finding" if faillock_conf_unlock_time_zero
+
+else := "Not_a_Finding" if {
 	is_number(rhel8_minor)
 	rhel8_minor >= 2
 	unlock_time_zero
+	not input.faillock_conf
 }
 
 else := "Open"

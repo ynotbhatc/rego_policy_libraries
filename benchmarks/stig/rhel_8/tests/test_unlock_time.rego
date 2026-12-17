@@ -92,17 +92,31 @@ test_020015_is_open_before_8_2_and_never_not_applicable if {
 
 # --- both ---
 
-# release not collected or not readable: neither rule is set aside, and one fact does not pass both (which
-# source it describes is not known, so the faillock.conf rule stays Open)
-test_unknown_release_evaluates_both_rules if {
+# release not collected or not readable: neither rule is set aside, and neither passes on a fact whose source
+# is not known (it may describe the PAM lines or faillock.conf)
+test_unknown_release_passes_neither_rule_on_one_fact if {
 	every v in [null, 8, "9.4", "8", "8.x", ""] {
-		s14(host(v, 0)) == "Not_a_Finding"
+		s14(host(v, 0)) == "Open"
 		s15(host(v, 0)) == "Open"
 		s14(host(v, 900)) == "Open"
 		s15(host(v, 900)) == "Open"
 	}
-	s14({"pam_config": {"lockout_time": 0}}) == "Not_a_Finding"
-	s14({"pam_config": {"lockout_time": 900}}) == "Open"
+	s14({"pam_config": {"lockout_time": 0}}) == "Open"
+	s15({"pam_config": {"lockout_time": 0}}) == "Open"
+}
+
+# faillock.conf evidence named as such answers RHEL-08-020015 on every release, 8.0 and 8.1 included, and is
+# the evidence used when it is supplied: a value other than 0 there is Open whatever pam_config says
+test_020015_reads_named_faillock_conf_evidence if {
+	every v in ["8.0", "8.1", "8.2", "8.10", null, "8.x"] {
+		s15(object.union(host(v, 0), {"faillock_conf": {"unlock_time": 0}})) == "Not_a_Finding"
+		s15(object.union(host(v, 900), {"faillock_conf": {"unlock_time": 0}})) == "Not_a_Finding"
+		s15(object.union(host(v, 0), {"faillock_conf": {"unlock_time": 900}})) == "Open"
+		s15(object.union(host(v, 0), {"faillock_conf": {}})) == "Open"
+		every bad in ["0", null, true, [0], {"value": 0}] {
+			s15(object.union(host(v, 0), {"faillock_conf": {"unlock_time": bad}})) == "Open"
+		}
+	}
 }
 
 test_both_rules_are_reported_and_counted if {

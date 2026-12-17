@@ -20,8 +20,9 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parent.parent
 INLINE = re.compile(r"!?\[(?:[^\]\[]|\[[^\]]*\])*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 REFDEF = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*<?(\S+?)>?(?:\s|$)")
-FENCE = re.compile(r"^\s*(```|~~~)")
-CODE = re.compile(r"`[^`]*`")
+FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})(.*)$")
+# an inline code span opens and closes with backtick runs of the same length (`a`, ``a ` b``)
+CODE = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
 SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$")
 
@@ -55,13 +56,17 @@ def anchors(lines):
 
 def prose_lines(text, keep_code=False):
     """(line number, line) outside fenced code blocks; inline code removed unless keep_code."""
-    fenced = False
+    fence = None  # (delimiter character, run length) of the fence that is open
     for i, line in enumerate(text.splitlines(), 1):
-        if FENCE.match(line):
-            fenced = not fenced
-            continue
-        if not fenced:
+        m = FENCE.match(line)
+        if fence is None:
+            if m:
+                fence = (m.group(1)[0], len(m.group(1)))
+                continue
             yield i, (line if keep_code else CODE.sub("", line))
+        elif m and m.group(1)[0] == fence[0] and len(m.group(1)) >= fence[1] and not m.group(2).strip():
+            # a fence closes with the same character, at least as long as the opening run, and no info string
+            fence = None
 
 
 def main():

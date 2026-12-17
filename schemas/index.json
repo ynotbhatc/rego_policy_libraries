@@ -1870,7 +1870,7 @@
   "stig.rhel_8": {
    "derivation": "paths-only",
    "schema": "schemas/input/stig.rhel_8/schema.json",
-   "known_paths": 81,
+   "known_paths": 83,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/rhel_8/"
@@ -2366,7 +2366,7 @@
   "stig_rhel8": {
    "derivation": "paths-only",
    "schema": "schemas/input/stig_rhel8/schema.json",
-   "known_paths": 81,
+   "known_paths": 83,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/rhel_8/"

@@ -230,7 +230,7 @@ vty_transport_ssh_only if {
 
 default vty_exec_timeout_configured := false
 
-vty_exec_timeout_configured if exec_timeout_within_limit(input.vty_config)
+vty_exec_timeout_configured if exec_timeout_within_limit(input.vty_config, "vty")
 
 # exec-timeout <minutes> [seconds]: the idle time must be above zero and no more than 10 minutes.
 # "exec-timeout 0 0" and "no exec-timeout" both mean the session never times out.
@@ -261,11 +261,14 @@ exec_timeout_block_ok(lines) if {
 line_headers(lines) := [i | some i, l in lines; regex.match(`^\s*line\s+\S`, l)]
 
 # True when the evidence is a list of strings (one entry that is not a string makes the whole list unreadable:
-# a valid line beside it does not vouch for it) and every block of it is within the limit. A list that carries
-# `line ...` headers is read block by block, so one block with a timeout does not cover another without one;
-# a list without headers is one block. Lines before the first header belong to no block and must not hold a
-# timeout that breaks the limit.
-exec_timeout_within_limit(lines) if {
+# a valid line beside it does not vouch for it) and every block of it is within the limit. `kind` is the line
+# type the control is about ("vty" or "con"): every `line ...` header in the list must be of that type, so
+# console evidence does not answer the vty control or the reverse. A list that carries headers is read block by
+# block, so one block with a timeout does not cover another without one. A list without headers cannot be
+# split: it is read as one block, which is what the collector attests by sending it that way (send the
+# headers when the device has more than one block). Lines before the first header belong to no block and
+# must not hold a timeout that breaks the limit.
+exec_timeout_within_limit(lines, _) if {
 	is_array(lines)
 	every l in lines {
 		is_string(l)
@@ -274,13 +277,16 @@ exec_timeout_within_limit(lines) if {
 	exec_timeout_block_ok(lines)
 }
 
-exec_timeout_within_limit(lines) if {
+exec_timeout_within_limit(lines, kind) if {
 	is_array(lines)
 	every l in lines {
 		is_string(l)
 	}
 	starts := line_headers(lines)
 	count(starts) > 0
+	every st in starts {
+		regex.match(sprintf(`^\s*line\s+%s(\s|$)`, [kind]), lines[st])
+	}
 	ends := array.concat(array.slice(starts, 1, count(starts)), [count(lines)])
 	every k, st in starts {
 		exec_timeout_block_ok(array.slice(lines, st + 1, ends[k]))
@@ -317,7 +323,7 @@ vty_access_class_configured if {
 
 default console_exec_timeout_configured := false
 
-console_exec_timeout_configured if exec_timeout_within_limit(input.console_config)
+console_exec_timeout_configured if exec_timeout_within_limit(input.console_config, "con(sole)?")
 
 default console_logging_synchronous_configured := false
 

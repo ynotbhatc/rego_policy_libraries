@@ -156,3 +156,17 @@ test_ntp_server_lines_are_found_whatever_the_spacing_and_unreadable_entries_fail
 		msg in _v(json.patch(good_input, [{"op": "add", "path": "/cisco_config/-", "value": bad}]))
 	}
 }
+
+# Second review of #454: a header of the other line type is not evidence for this control.
+test_exec_timeout_headers_must_be_of_the_controls_line_type if {
+	vty_only := _v(json.patch(good_input, [{"op": "replace", "path": "/vty_config", "value": ["line con 0", "exec-timeout 10 0"]}]))
+	vty_msg in vty_only
+	mixed := _v(json.patch(good_input, [{"op": "replace", "path": "/vty_config", "value": ["line vty 0 4", "exec-timeout 10 0", "line con 0", "exec-timeout 10 0"]}]))
+	vty_msg in mixed
+	con_swapped := _v(json.patch(good_input, [{"op": "replace", "path": "/console_config", "value": ["line vty 0 4", "exec-timeout 10 0"]}]))
+	con_msg in con_swapped
+	every hdr in ["line con 0", "line console 0", " line con 0"] {
+		not con_msg in _v(json.patch(good_input, [{"op": "replace", "path": "/console_config", "value": [hdr, "exec-timeout 10 0"]}]))
+	}
+	not vty_msg in _v(json.patch(good_input, [{"op": "replace", "path": "/vty_config", "value": ["line vty 0 4", "exec-timeout 10 0"]}]))
+}

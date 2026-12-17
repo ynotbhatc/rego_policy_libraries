@@ -64,6 +64,14 @@
   "duplicate_uids": {
    "description": "Read in account_auth.rego."
   },
+  "faillock_conf": {
+   "description": "Read in account_auth.rego.",
+   "properties": {
+    "unlock_time": {
+     "description": "Read in account_auth.rego."
+    }
+   }
+  },
   "file_permissions": {
    "description": "Read in file_permissions.rego.",
    "properties": {
@@ -326,6 +334,8 @@
   "crypto_policy_state.hash",
   "crypto_policy_state.min_rsa_size",
   "duplicate_uids",
+  "faillock_conf",
+  "faillock_conf.unlock_time",
   "file_permissions",
   "file_permissions.insecure_home_dirs",
   "file_permissions.library_files_ok",
