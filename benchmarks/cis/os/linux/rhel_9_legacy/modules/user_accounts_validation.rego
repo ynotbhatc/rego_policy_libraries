@@ -32,7 +32,8 @@ import rego.v1
 # none), sudo_config.timestamp_timeout is a number of minutes (or a string holding one), interactive_users is
 # a list of objects (empty when the host has none). A fact that is missing or of the wrong type (boolean for
 # a list, null, text for a number) is a finding, never a pass: no finding reads a fact directly, so a missing
-# fact cannot leave a finding undefined.
+# fact cannot leave a finding undefined. One limit: home_mode_octal (6.2.12) is still read from a JSON number
+# as octal digits (750 as 0750); a mode should be sent as a string.
 
 # input.user_accounts when it is an object, otherwise an empty object.
 default ua_facts := {}

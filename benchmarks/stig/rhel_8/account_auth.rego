@@ -269,6 +269,10 @@ faillock_conf_unlock_time_zero if {
 	input.faillock_conf.unlock_time == 0
 }
 
+# input.faillock_conf is present, whatever it holds (false, null and text included): evidence that was sent
+# and cannot be read does not fall back to the other fact.
+faillock_conf_supplied if "faillock_conf" in object.keys(input)
+
 # The release is known to be 8.0 or 8.1, where input.pam_config.lockout_time describes the pam_faillock.so lines.
 default rhel8_before_8_2 := false
 
@@ -305,7 +309,7 @@ else := "Not_a_Finding" if {
 	is_number(rhel8_minor)
 	rhel8_minor >= 2
 	unlock_time_zero
-	not input.faillock_conf
+	not faillock_conf_supplied
 }
 
 else := "Open"

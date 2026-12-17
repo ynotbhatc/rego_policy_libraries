@@ -134,19 +134,17 @@ validate_pwquality_minlen if {
 }
 
 validate_pwquality_complexity if {
-	# minclass OR (dcredit + ucredit + lcredit + ocredit) >= 4
+	# minclass of 4, or (below) each of dcredit, ucredit, lcredit and ocredit negative
 	whole_number(input.pam.pwquality.minclass) >= 4
 }
 
 validate_pwquality_complexity if {
-	# Only negative credits are requirements ("at least N characters of this class");
-	# positive credits are length bonuses and must not count towards complexity.
-	required_chars := [abs(c) |
-		some key in ["dcredit", "ucredit", "lcredit", "ocredit"]
-		c := whole_number(input.pam.pwquality[key])
-		c < 0
-	]
-	sum(required_chars) >= 4
+	# Every one of the four classes is required: each credit is a negative whole number ("at least N
+	# characters of this class"). A credit of 0 or more is a length bonus, not a requirement, and one class
+	# required four times (dcredit = -4) is one class, not four.
+	every key in ["dcredit", "ucredit", "lcredit", "ocredit"] {
+		whole_number(input.pam.pwquality[key]) < 0
+	}
 }
 
 violations contains {

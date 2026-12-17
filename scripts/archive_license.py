@@ -21,7 +21,10 @@ NAMES = ("LICENSE", "NOTICE")
 
 
 def _base(name):
-    return name.lstrip("./")
+    """the member's path without tar's leading "./" or opa's leading "/" (".NOTICE" stays ".NOTICE")"""
+    while name.startswith("./") or name.startswith("/"):
+        name = name[2:] if name.startswith("./") else name[1:]
+    return name
 
 
 def add(archive: pathlib.Path) -> None:

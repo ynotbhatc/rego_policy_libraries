@@ -183,3 +183,14 @@ test_pam_of_the_wrong_type_is_not_evaluated_as_a_pass if {
 		count(data.cis_rhel9.pam_validation.violations) > 0 with input as {"pam": bad}
 	}
 }
+
+# Third review of #454: one class required four times is not four classes.
+test_complexity_needs_minclass_4_or_every_credit_negative if {
+	data.cis_rhel9.pam_validation.validate_pwquality_complexity with input as {"pam": {"pwquality": {"minclass": 4}}}
+	data.cis_rhel9.pam_validation.validate_pwquality_complexity with input as {"pam": {"pwquality": {"dcredit": -1, "ucredit": -1, "lcredit": -1, "ocredit": -1}}}
+	not data.cis_rhel9.pam_validation.validate_pwquality_complexity with input as {"pam": {"pwquality": {"minclass": 0, "dcredit": -4}}}
+	not data.cis_rhel9.pam_validation.validate_pwquality_complexity with input as {"pam": {"pwquality": {"dcredit": -2, "ucredit": -2}}}
+	not data.cis_rhel9.pam_validation.validate_pwquality_complexity with input as {"pam": {"pwquality": {"dcredit": -1, "ucredit": -1, "lcredit": -1, "ocredit": 0}}}
+	not data.cis_rhel9.pam_validation.validate_pwquality_complexity with input as {"pam": {"pwquality": {"dcredit": -1, "ucredit": -1, "lcredit": -1, "ocredit": "-1x"}}}
+	not data.cis_rhel9.pam_validation.validate_pwquality_complexity with input as {"pam": {"pwquality": {"minclass": 3}}}
+}

@@ -146,3 +146,11 @@ test_module_not_compliant_without_unlock_time if {
 	not data.stig.rhel_8.account_auth.compliant with input as json.patch(good, [{"op": "replace", "path": "/pam_config/lockout_time", "value": "0"}])
 	not data.stig.rhel_8.account_auth.compliant with input as json.patch(good, [{"op": "replace", "path": "/pam_config/lockout_time", "value": 900}])
 }
+
+# Third review of #454: faillock_conf that was sent and cannot be read does not fall back to pam_config.
+test_020015_unreadable_faillock_conf_does_not_fall_back if {
+	every bad in [false, null, "", 0, []] {
+		s15(object.union(host("8.10", 0), {"faillock_conf": bad})) == "Open"
+	}
+	s15(host("8.10", 0)) == "Not_a_Finding"
+}

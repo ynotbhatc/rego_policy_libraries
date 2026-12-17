@@ -35,7 +35,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   directly, so a missing fact left the finding undefined and the control passed, and `to_number` read null as 0
   and true as 1. On empty input every control reports. `total_pam_controls` is 15 (the module has 15 controls,
   it said 16), and the passed-controls counts of all three modules count a failed control once (one finding per
-  account could take them below zero).
+  account could take them below zero). Two limits: 6.2.12 still reads a home-directory mode sent as a JSON
+  number (file modes are the next change), and password complexity (5.2.1) now needs `minclass` 4 or every one
+  of the four credits negative; one class required four times no longer passes.
 - **CIS Cisco IOS legacy module: `exec-timeout` is held to 10 minutes on console and vty (#437).** Any line except
   `0 0` passed before. The value is parsed (`exec-timeout <minutes> [seconds]`), every line in the block must
   comply, and `0 0`, `no exec-timeout`, an unparsable line and a missing line fail. Evidence with `line ...`
