@@ -1333,7 +1333,7 @@
        {
         "id": "cis_databases-CIS-1.1_obj.3",
         "name": "assessment-objective",
-        "prose": "Last patch was applied %d days ago (should be < 90 days)"
+        "prose": "Last patch was applied %d days ago (at most 90 days is allowed; 90 days is this library's value, not a number from the CIS benchmark)"
        },
        {
         "id": "cis_databases-CIS-1.1_obj.4",

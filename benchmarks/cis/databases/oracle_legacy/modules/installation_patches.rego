@@ -88,10 +88,12 @@ installation_violations contains violation if {
 	])
 }
 
+# Patch age: at most 90 days since the last patch was applied (exactly 90 is not a finding, 91 is).
+# The 90 days is this library's value, not a number from the CIS benchmark.
 installation_violations contains violation if {
 	is_number(input.critical_patches.days_since_last_patch)
 	input.critical_patches.days_since_last_patch > 90
-	violation := sprintf("CIS 1.1: Last patch was applied %d days ago (should be < 90 days)", [input.critical_patches.days_since_last_patch])
+	violation := sprintf("CIS 1.1: Last patch was applied %d days ago (at most 90 days is allowed; 90 days is this library's value, not a number from the CIS benchmark)", [input.critical_patches.days_since_last_patch])
 }
 
 installation_violations contains violation if {
