@@ -29,17 +29,24 @@ compliant if count(violations) == 0
 
 controls := ["2.1.1", "2.1.2", "2.1.3", "2.1.4", "2.1.5", "2.1.6", "2.1.7", "2.1.8", "2.1.9", "2.1.10", "2.1.11", "2.1.12", "2.1.13", "2.1.14", "2.1.15", "2.1.16", "2.1.17", "2.1.18", "2.1.19", "2.1.20", "2.1.21", "2.1.22", "2.2.1", "2.2.2", "2.2.3", "2.2.4", "2.2.5"]
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits. Anything else that was
+# sent (a number, a boolean, a list, other text) is evidence a check cannot read, never a pass.
+mode_readable(m) if octal(m) >= 0
 
 # Active (non-blank, non-comment) lines of a configuration text.
 active_lines(text) := [l |

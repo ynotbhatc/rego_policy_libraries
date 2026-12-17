@@ -46,17 +46,24 @@ default collection_timestamp := null
 
 collection_timestamp := input.collection_timestamp
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits. Anything else that was
+# sent (a number, a boolean, a list, other text) is evidence a check cannot read, never a pass.
+mode_readable(m) if octal(m) >= 0
 
 # Active (non-blank, non-comment) lines of a configuration text.
 active_lines(text) := [l |
@@ -315,9 +322,32 @@ p_1_4_1 if {
 
 violations contains "1.4.1: evidence missing — boot_security.grub_cfg_mode/grub_cfg_owner/grub_cfg_group/grub_files not collected" if not e_1_4_1
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_4_1 contains msg if {
+	e_1_4_1
+	not p_1_4_1
+	v := input.boot_security.grub_cfg_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.4.1: evidence invalid — boot_security.grub_cfg_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+x_1_4_1 contains msg if {
+	e_1_4_1
+	not p_1_4_1
+	some f in input.boot_security.grub_files
+	v := f.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.4.1: evidence invalid — boot_security.grub_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_4_1
+
 violations contains "1.4.1: not met — owner, group, and mode of bootloader config must be tightened" if {
 	e_1_4_1
 	not p_1_4_1
+	count(x_1_4_1) == 0
 }
 
 # 1.5.1 (Automated; Level 1 - Server)

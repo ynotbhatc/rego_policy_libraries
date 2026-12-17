@@ -42,17 +42,31 @@ default input_doc := {}
 
 input_doc := input
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
+
+# true for a value that was sent and is not a file mode (a number, a boolean, a list, other text): evidence a
+# check cannot read, never a pass. Undefined for a fact that was not sent or is null: the rules above and below
+# report those as before.
+mode_unreadable(m) if {
+	m != null
+	not mode_readable(m)
+}
 
 has_key(obj, k) if {
 	_ = obj[k]
@@ -125,8 +139,16 @@ violations contains msg if {
 }
 
 violations contains msg if {
+	not mode_unreadable(input.initial_setup.grub_config_mode)
 	not mode_within(input.initial_setup.grub_config_mode, "0600")
 	msg := sprintf("CIS 1.4.2: GRUB configuration file has mode %s, should be 0400 or 0600", [input.initial_setup.grub_config_mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	v := input.initial_setup.grub_config_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 1.4.2: evidence invalid — initial_setup.grub_config_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 violations contains msg if {
@@ -163,8 +185,17 @@ violations contains msg if {
 
 violations contains msg if {
 	input.initial_setup.motd_exists == true
+	not mode_unreadable(input.initial_setup.motd_mode)
 	not mode_within(input.initial_setup.motd_mode, "0644")
 	msg := sprintf("CIS 1.7.1: /etc/motd has mode %s, should be 0644", [input.initial_setup.motd_mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	input.initial_setup.motd_exists == true
+	v := input.initial_setup.motd_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 1.7.1: evidence invalid — initial_setup.motd_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 violations contains msg if {
@@ -179,8 +210,17 @@ violations contains msg if {
 
 violations contains msg if {
 	input.initial_setup.issue_exists == true
+	not mode_unreadable(input.initial_setup.issue_mode)
 	not mode_within(input.initial_setup.issue_mode, "0644")
 	msg := sprintf("CIS 1.7.2: /etc/issue has mode %s, should be 0644", [input.initial_setup.issue_mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	input.initial_setup.issue_exists == true
+	v := input.initial_setup.issue_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 1.7.2: evidence invalid — initial_setup.issue_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 violations contains msg if {
@@ -195,8 +235,17 @@ violations contains msg if {
 
 violations contains msg if {
 	input.initial_setup.issue_net_exists == true
+	not mode_unreadable(input.initial_setup.issue_net_mode)
 	not mode_within(input.initial_setup.issue_net_mode, "0644")
 	msg := sprintf("CIS 1.7.3: /etc/issue.net has mode %s, should be 0644", [input.initial_setup.issue_net_mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	input.initial_setup.issue_net_exists == true
+	v := input.initial_setup.issue_net_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 1.7.3: evidence invalid — initial_setup.issue_net_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 violations contains msg if {

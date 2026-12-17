@@ -77,17 +77,31 @@ approved_list := section.approved_fingerprints if is_array(section.approved_fing
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
+
+# true for a value that was sent and is not a file mode (a number, a boolean, a list, other text): evidence a
+# check cannot read, never a pass. Undefined for a fact that was not sent or is null: the rules above and below
+# report those as before.
+mode_unreadable(m) if {
+	m != null
+	not mode_readable(m)
+}
 
 # group (020) or world (002) write bit set
 group_or_world_writable(mode) if bits.and(octal(mode), 18) != 0
@@ -118,8 +132,17 @@ violations contains msg if {
 # true, when the field is missing, so the field is read with object.get here and in the rules below.)
 violations contains msg if {
 	some entry in input.authorized_keys.files
+	not mode_unreadable(object.get(entry, "mode", null))
 	not octal(object.get(entry, "mode", null))
 	msg := sprintf("CIS 5.1 (extension): %v has unparsable mode %v — cannot verify it is not group/world writable", [entry.path, object.get(entry, "mode", "<not collected>")])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	some entry in input.authorized_keys.files
+	v := entry.mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 5.1 (extension): evidence invalid — authorized_keys.files[].mode of %v cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [entry.path, type_name(v), json.marshal(v)])
 }
 
 # authorized_keys must be owned by the corresponding user
@@ -133,8 +156,17 @@ violations contains msg if {
 }
 
 # .ssh directory must be 700 (only owner can access)
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one below
 violations contains msg if {
 	some dir in input.authorized_keys.ssh_dirs
+	v := dir.mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 5.1 (extension): evidence invalid — authorized_keys.ssh_dirs[].mode of %v cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [dir.path, type_name(v), json.marshal(v)])
+}
+
+violations contains msg if {
+	some dir in input.authorized_keys.ssh_dirs
+	not mode_unreadable(object.get(dir, "mode", null))
 	not mode_within(object.get(dir, "mode", null), "0700")
 	msg := sprintf(
 		"CIS 5.1 (extension): .ssh directory %v has mode %v — must be 700 (owner read/write/execute only)",

@@ -46,17 +46,24 @@ default collection_timestamp := null
 
 collection_timestamp := input.collection_timestamp
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits. Anything else that was
+# sent (a number, a boolean, a list, other text) is evidence a check cannot read, never a pass.
+mode_readable(m) if octal(m) >= 0
 
 # Active (non-blank, non-comment) lines of a configuration text.
 active_lines(text) := [l |
@@ -292,9 +299,22 @@ p_4_2_1 if {
 
 violations contains "4.2.1: evidence missing — ssh.config_permissions not collected" if not e_4_2_1
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_4_2_1 contains msg if {
+	e_4_2_1
+	not p_4_2_1
+	v := input.ssh.config_permissions.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("4.2.1: evidence invalid — ssh.config_permissions.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_4_2_1
+
 violations contains "4.2.1: not met — owner, group, and mode of /etc/ssh/sshd_config must be tightened" if {
 	e_4_2_1
 	not p_4_2_1
+	count(x_4_2_1) == 0
 }
 
 # 4.2.2 (Automated; Level 1 - Server)
@@ -314,9 +334,23 @@ p_4_2_2 if {
 
 violations contains "4.2.2: evidence missing — ssh.private_key_permissions not collected" if not e_4_2_2
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_4_2_2 contains msg if {
+	e_4_2_2
+	not p_4_2_2
+	some k in input.ssh.private_key_permissions
+	v := k.stat.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("4.2.2: evidence invalid — ssh.private_key_permissions[].stat.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_4_2_2
+
 violations contains "4.2.2: not met — owner, group, and mode of SSH private host key files must be tightened" if {
 	e_4_2_2
 	not p_4_2_2
+	count(x_4_2_2) == 0
 }
 
 # 4.2.3 (Automated; Level 1 - Server)
@@ -336,9 +370,23 @@ p_4_2_3 if {
 
 violations contains "4.2.3: evidence missing — ssh.public_key_permissions not collected" if not e_4_2_3
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_4_2_3 contains msg if {
+	e_4_2_3
+	not p_4_2_3
+	some k in input.ssh.public_key_permissions
+	v := k.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("4.2.3: evidence invalid — ssh.public_key_permissions[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_4_2_3
+
 violations contains "4.2.3: not met — owner, group, and mode of SSH public host key files must be tightened" if {
 	e_4_2_3
 	not p_4_2_3
+	count(x_4_2_3) == 0
 }
 
 # 4.2.4 (Automated; Level 1 - Server)

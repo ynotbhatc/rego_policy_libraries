@@ -29,17 +29,24 @@ compliant if count(violations) == 0
 
 controls := ["1.2.1.1", "1.2.1.2", "1.2.1.3", "1.2.1.4", "1.2.1.5", "1.2.1.6", "1.2.1.7", "1.2.1.8", "1.2.1.9", "1.2.2.1"]
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits. Anything else that was
+# sent (a number, a boolean, a list, other text) is evidence a check cannot read, never a pass.
+mode_readable(m) if octal(m) >= 0
 
 # Active (non-blank, non-comment) lines of a configuration text.
 active_lines(text) := [l |
@@ -253,9 +260,33 @@ p_1_2_1_3 if {
 
 violations contains "1.2.1.3: evidence missing — apt.key_files/apt.sources_list_d_files not collected" if not e_1_2_1_3
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_2_1_3 contains msg if {
+	e_1_2_1_3
+	not p_1_2_1_3
+	some f in input.apt.key_files
+	v := f.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.2.1.3: evidence invalid — apt.key_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+x_1_2_1_3 contains msg if {
+	e_1_2_1_3
+	not p_1_2_1_3
+	some f in input.apt.sources_list_d_files
+	v := f.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.2.1.3: evidence invalid — apt.sources_list_d_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_2_1_3
+
 violations contains "1.2.1.3: not met — access to gpg key files must be explicitly configured" if {
 	e_1_2_1_3
 	not p_1_2_1_3
+	count(x_1_2_1_3) == 0
 }
 
 # 1.2.1.4 (Automated; Level 1 - Server, Level 2 - Server)
@@ -278,9 +309,22 @@ p_1_2_1_4 if {
 
 violations contains "1.2.1.4: evidence missing — apt.trusted_gpg_d.mode/apt.trusted_gpg_d.owner/apt.trusted_gpg_d.group not collected" if not e_1_2_1_4
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_2_1_4 contains msg if {
+	e_1_2_1_4
+	not p_1_2_1_4
+	v := input.apt.trusted_gpg_d.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.2.1.4: evidence invalid — apt.trusted_gpg_d.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_2_1_4
+
 violations contains "1.2.1.4: not met — access to /etc/apt/trusted.gpg.d directory must be explicitly configured" if {
 	e_1_2_1_4
 	not p_1_2_1_4
+	count(x_1_2_1_4) == 0
 }
 
 # 1.2.1.5 (Automated; Level 1 - Server, Level 2 - Server)
@@ -303,9 +347,22 @@ p_1_2_1_5 if {
 
 violations contains "1.2.1.5: evidence missing — apt.auth_conf_d.mode/apt.auth_conf_d.owner/apt.auth_conf_d.group not collected" if not e_1_2_1_5
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_2_1_5 contains msg if {
+	e_1_2_1_5
+	not p_1_2_1_5
+	v := input.apt.auth_conf_d.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.2.1.5: evidence invalid — apt.auth_conf_d.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_2_1_5
+
 violations contains "1.2.1.5: not met — access to /etc/apt/auth.conf.d directory must be explicitly configured" if {
 	e_1_2_1_5
 	not p_1_2_1_5
+	count(x_1_2_1_5) == 0
 }
 
 # 1.2.1.6 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -324,9 +381,23 @@ p_1_2_1_6 if {
 
 violations contains "1.2.1.6: evidence missing — apt.auth_conf_files not collected" if not e_1_2_1_6
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_2_1_6 contains msg if {
+	e_1_2_1_6
+	not p_1_2_1_6
+	some f in input.apt.auth_conf_files
+	v := f.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.2.1.6: evidence invalid — apt.auth_conf_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_2_1_6
+
 violations contains "1.2.1.6: not met — access to files in the /etc/apt/auth.conf.d/ directory must be explicitly configured" if {
 	e_1_2_1_6
 	not p_1_2_1_6
+	count(x_1_2_1_6) == 0
 }
 
 # 1.2.1.7 (Automated; Level 1 - Server, Level 2 - Server)
@@ -349,9 +420,22 @@ p_1_2_1_7 if {
 
 violations contains "1.2.1.7: evidence missing — apt.usr_share_keyrings.mode/apt.usr_share_keyrings.owner/apt.usr_share_keyrings.group not collected" if not e_1_2_1_7
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_2_1_7 contains msg if {
+	e_1_2_1_7
+	not p_1_2_1_7
+	v := input.apt.usr_share_keyrings.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.2.1.7: evidence invalid — apt.usr_share_keyrings.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_2_1_7
+
 violations contains "1.2.1.7: not met — access to /usr/share/keyrings directory must be explicitly configured" if {
 	e_1_2_1_7
 	not p_1_2_1_7
+	count(x_1_2_1_7) == 0
 }
 
 # 1.2.1.8 (Automated; Level 1 - Server, Level 2 - Server)
@@ -374,9 +458,22 @@ p_1_2_1_8 if {
 
 violations contains "1.2.1.8: evidence missing — apt.sources_list_d.mode/apt.sources_list_d.owner/apt.sources_list_d.group not collected" if not e_1_2_1_8
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_2_1_8 contains msg if {
+	e_1_2_1_8
+	not p_1_2_1_8
+	v := input.apt.sources_list_d.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.2.1.8: evidence invalid — apt.sources_list_d.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_2_1_8
+
 violations contains "1.2.1.8: not met — access to /etc/apt/sources.list.d directory must be explicitly configured" if {
 	e_1_2_1_8
 	not p_1_2_1_8
+	count(x_1_2_1_8) == 0
 }
 
 # 1.2.1.9 (Automated; Level 1 - Server, Level 2 - Server)
@@ -395,9 +492,23 @@ p_1_2_1_9 if {
 
 violations contains "1.2.1.9: evidence missing — apt.sources_list_d_files not collected" if not e_1_2_1_9
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_2_1_9 contains msg if {
+	e_1_2_1_9
+	not p_1_2_1_9
+	some f in input.apt.sources_list_d_files
+	v := f.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.2.1.9: evidence invalid — apt.sources_list_d_files[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_2_1_9
+
 violations contains "1.2.1.9: not met — access to files in /etc/apt/sources.list.d must be explicitly configured" if {
 	e_1_2_1_9
 	not p_1_2_1_9
+	count(x_1_2_1_9) == 0
 }
 
 # 1.2.2.1 (Manual; Level 1 - Server, Level 1 - Workstation)

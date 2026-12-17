@@ -51,17 +51,31 @@ violations contains msg if {
 	msg := "CIS 5.1.1: cron daemon (cron) is not running"
 }
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits
+mode_readable(m) if octal(m) >= 0
+
+# true for a value that was sent and is not a file mode (a number, a boolean, a list, other text): evidence a
+# check cannot read, never a pass. Undefined for a fact that was not sent or is null: the rules above and below
+# report those as before.
+mode_unreadable(m) if {
+	m != null
+	not mode_readable(m)
+}
 
 has_key(obj, k) if {
 	_ = obj[k]
@@ -85,8 +99,16 @@ violations contains msg if {
 
 violations contains msg if {
 	mode := input.cron.crontab_mode
+	not mode_unreadable(mode)
 	not mode_within(mode, "0600")
 	msg := sprintf("CIS 5.1.2: /etc/crontab has mode %s, should be 0600", [mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	v := input.cron.crontab_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 5.1.2: evidence invalid — cron.crontab_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 violations contains msg if {
@@ -113,8 +135,16 @@ violations contains msg if {
 
 violations contains msg if {
 	mode := input.cron.cron_hourly_mode
+	not mode_unreadable(mode)
 	not mode_within(mode, "0700")
 	msg := sprintf("CIS 5.1.3: /etc/cron.hourly has mode %s, should be 0700", [mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	v := input.cron.cron_hourly_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 5.1.3: evidence invalid — cron.cron_hourly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 violations contains msg if {
@@ -136,8 +166,16 @@ violations contains msg if {
 
 violations contains msg if {
 	mode := input.cron.cron_daily_mode
+	not mode_unreadable(mode)
 	not mode_within(mode, "0700")
 	msg := sprintf("CIS 5.1.4: /etc/cron.daily has mode %s, should be 0700", [mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	v := input.cron.cron_daily_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 5.1.4: evidence invalid — cron.cron_daily_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 violations contains msg if {
@@ -159,8 +197,16 @@ violations contains msg if {
 
 violations contains msg if {
 	mode := input.cron.cron_weekly_mode
+	not mode_unreadable(mode)
 	not mode_within(mode, "0700")
 	msg := sprintf("CIS 5.1.5: /etc/cron.weekly has mode %s, should be 0700", [mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	v := input.cron.cron_weekly_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 5.1.5: evidence invalid — cron.cron_weekly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 violations contains msg if {
@@ -182,8 +228,16 @@ violations contains msg if {
 
 violations contains msg if {
 	mode := input.cron.cron_monthly_mode
+	not mode_unreadable(mode)
 	not mode_within(mode, "0700")
 	msg := sprintf("CIS 5.1.6: /etc/cron.monthly has mode %s, should be 0700", [mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	v := input.cron.cron_monthly_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 5.1.6: evidence invalid — cron.cron_monthly_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 violations contains msg if {
@@ -205,8 +259,16 @@ violations contains msg if {
 
 violations contains msg if {
 	mode := input.cron.cron_d_mode
+	not mode_unreadable(mode)
 	not mode_within(mode, "0700")
 	msg := sprintf("CIS 5.1.7: /etc/cron.d has mode %s, should be 0700", [mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	v := input.cron.cron_d_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 5.1.7: evidence invalid — cron.cron_d_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 violations contains msg if {
@@ -234,8 +296,17 @@ violations contains msg if {
 
 violations contains msg if {
 	input.cron.cron_allow_exists == true
+	not mode_unreadable(input.cron.cron_allow_mode)
 	not mode_within(input.cron.cron_allow_mode, "0640")
 	msg := sprintf("CIS 5.1.8: /etc/cron.allow has mode %s, should be 0640 or more restrictive", [input.cron.cron_allow_mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	input.cron.cron_allow_exists == true
+	v := input.cron.cron_allow_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 5.1.8: evidence invalid — cron.cron_allow_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 # CIS 5.1.9: at must be restricted to authorized users
@@ -257,8 +328,17 @@ violations contains msg if {
 
 violations contains msg if {
 	input.cron.at_allow_exists == true
+	not mode_unreadable(input.cron.at_allow_mode)
 	not mode_within(input.cron.at_allow_mode, "0640")
 	msg := sprintf("CIS 5.1.9: /etc/at.allow has mode %s, should be 0640 or more restrictive", [input.cron.at_allow_mode])
+}
+
+# sent, and not a file mode this check can read: the finding names the fact and replaces the one above
+violations contains msg if {
+	input.cron.at_allow_exists == true
+	v := input.cron.at_allow_mode
+	mode_unreadable(v)
+	msg := sprintf("CIS 5.1.9: evidence invalid — cron.at_allow_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
 }
 
 # ---------------------------------------------------------------------------

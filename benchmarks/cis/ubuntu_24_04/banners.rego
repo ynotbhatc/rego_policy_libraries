@@ -29,17 +29,24 @@ compliant if count(violations) == 0
 
 controls := ["1.6.1", "1.6.2", "1.6.3", "1.6.4", "1.6.5", "1.6.6", "1.6.7", "1.6.8", "1.6.9", "1.6.10"]
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits. Anything else that was
+# sent (a number, a boolean, a list, other text) is evidence a check cannot read, never a pass.
+mode_readable(m) if octal(m) >= 0
 
 # Active (non-blank, non-comment) lines of a configuration text.
 active_lines(text) := [l |
@@ -362,9 +369,22 @@ p_1_6_6 if {
 
 violations contains "1.6.6: evidence missing — initial_setup.motd_mode/initial_setup.motd_owner/initial_setup.motd_group/initial_setup.motd_exists not collected" if not e_1_6_6
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_6_6 contains msg if {
+	e_1_6_6
+	not p_1_6_6
+	v := input.initial_setup.motd_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.6.6: evidence invalid — initial_setup.motd_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_6_6
+
 violations contains "1.6.6: not met — access to /etc/motd must be explicitly configured" if {
 	e_1_6_6
 	not p_1_6_6
+	count(x_1_6_6) == 0
 }
 
 # 1.6.7 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -393,9 +413,22 @@ p_1_6_7 if {
 
 violations contains "1.6.7: evidence missing — initial_setup.issue_mode/initial_setup.issue_owner/initial_setup.issue_group/initial_setup.issue_exists not collected" if not e_1_6_7
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_6_7 contains msg if {
+	e_1_6_7
+	not p_1_6_7
+	v := input.initial_setup.issue_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.6.7: evidence invalid — initial_setup.issue_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_6_7
+
 violations contains "1.6.7: not met — access to /etc/issue must be explicitly configured" if {
 	e_1_6_7
 	not p_1_6_7
+	count(x_1_6_7) == 0
 }
 
 # 1.6.8 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -424,9 +457,22 @@ p_1_6_8 if {
 
 violations contains "1.6.8: evidence missing — initial_setup.issue_net_mode/initial_setup.issue_net_owner/initial_setup.issue_net_group/initial_setup.issue_net_exists not collected" if not e_1_6_8
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_6_8 contains msg if {
+	e_1_6_8
+	not p_1_6_8
+	v := input.initial_setup.issue_net_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.6.8: evidence invalid — initial_setup.issue_net_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_6_8
+
 violations contains "1.6.8: not met — access to /etc/issue.net must be explicitly configured" if {
 	e_1_6_8
 	not p_1_6_8
+	count(x_1_6_8) == 0
 }
 
 # 1.6.9 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -445,9 +491,23 @@ p_1_6_9 if {
 
 violations contains "1.6.9: evidence missing — initial_setup.pam_motd_file_permissions not collected" if not e_1_6_9
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_6_9 contains msg if {
+	e_1_6_9
+	not p_1_6_9
+	some f in input.initial_setup.pam_motd_file_permissions
+	v := f.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.6.9: evidence invalid — initial_setup.pam_motd_file_permissions[].mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_6_9
+
 violations contains "1.6.9: not met — access to pam_motd file must be explicitly configured" if {
 	e_1_6_9
 	not p_1_6_9
+	count(x_1_6_9) == 0
 }
 
 # 1.6.10 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -482,7 +542,20 @@ p_1_6_10 if {
 
 violations contains "1.6.10: evidence missing — ssh.banner_permissions not collected" if not e_1_6_10
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_1_6_10 contains msg if {
+	e_1_6_10
+	not p_1_6_10
+	v := input.ssh.banner_permissions.mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("1.6.10: evidence invalid — ssh.banner_permissions.mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_1_6_10
+
 violations contains "1.6.10: not met — access to sshd warning banner must be explicitly configured" if {
 	e_1_6_10
 	not p_1_6_10
+	count(x_1_6_10) == 0
 }

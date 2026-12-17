@@ -243,7 +243,8 @@ test_sudoers_mode_absent_null_or_wrong_type_fails if {
 	null_ := data.cis_ubuntu_20_04.sudo.report with input as json.patch(sudo_good, [{"op": "replace", "path": "/sudo/sudoers_mode", "value": null}])
 	"CIS 5.3.8: evidence missing — sudo.sudoers_mode not collected" in null_.violations
 	bool := data.cis_ubuntu_20_04.sudo.report with input as json.patch(sudo_good, [{"op": "replace", "path": "/sudo/sudoers_mode", "value": false}])
-	"CIS 5.3.8: /etc/sudoers has mode false, should be 0440 or more restrictive" in bool.violations
+	"CIS 5.3.8: evidence invalid — sudo.sudoers_mode cannot be read as a file mode (got boolean false): send a string of octal digits such as \"0644\"; a JSON number is not read as octal" in bool.violations
+	not "CIS 5.3.8: /etc/sudoers has mode false, should be 0440 or more restrictive" in bool.violations
 }
 
 # ── pam, auditd: collected files are text ──

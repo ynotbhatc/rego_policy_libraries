@@ -29,17 +29,24 @@ compliant if count(violations) == 0
 
 controls := ["7.1.1", "7.1.2", "7.1.3", "7.1.4", "7.1.5", "7.1.6", "7.1.7", "7.1.8", "7.1.9", "7.1.10", "7.1.11", "7.1.12", "7.1.13"]
 
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits. Anything else that was
+# sent (a number, a boolean, a list, other text) is evidence a check cannot read, never a pass.
+mode_readable(m) if octal(m) >= 0
 
 # Active (non-blank, non-comment) lines of a configuration text.
 active_lines(text) := [l |
@@ -209,9 +216,23 @@ p_7_1_1 if {
 
 violations contains "7.1.1: evidence missing — critical_files.analysis[/etc/passwd] not collected" if not e_7_1_1
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_1_1 contains msg if {
+	e_7_1_1
+	not p_7_1_1
+	some f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd"]
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.1.1: evidence invalid — critical_files.analysis[/etc/passwd].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_1_1
+
 violations contains "7.1.1: not met — access to /etc/passwd must be explicitly configured" if {
 	e_7_1_1
 	not p_7_1_1
+	count(x_7_1_1) == 0
 }
 
 # 7.1.2 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -232,9 +253,23 @@ p_7_1_2 if {
 
 violations contains "7.1.2: evidence missing — critical_files.analysis[/etc/passwd-] not collected" if not e_7_1_2
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_1_2 contains msg if {
+	e_7_1_2
+	not p_7_1_2
+	some f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd-"]
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.1.2: evidence invalid — critical_files.analysis[/etc/passwd-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_1_2
+
 violations contains "7.1.2: not met — access to /etc/passwd- must be explicitly configured" if {
 	e_7_1_2
 	not p_7_1_2
+	count(x_7_1_2) == 0
 }
 
 # 7.1.3 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -255,9 +290,23 @@ p_7_1_3 if {
 
 violations contains "7.1.3: evidence missing — critical_files.analysis[/etc/group] not collected" if not e_7_1_3
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_1_3 contains msg if {
+	e_7_1_3
+	not p_7_1_3
+	some f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group"]
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.1.3: evidence invalid — critical_files.analysis[/etc/group].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_1_3
+
 violations contains "7.1.3: not met — access to /etc/group must be explicitly configured" if {
 	e_7_1_3
 	not p_7_1_3
+	count(x_7_1_3) == 0
 }
 
 # 7.1.4 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -278,9 +327,23 @@ p_7_1_4 if {
 
 violations contains "7.1.4: evidence missing — critical_files.analysis[/etc/group-] not collected" if not e_7_1_4
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_1_4 contains msg if {
+	e_7_1_4
+	not p_7_1_4
+	some f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group-"]
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.1.4: evidence invalid — critical_files.analysis[/etc/group-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_1_4
+
 violations contains "7.1.4: not met — access to /etc/group- must be explicitly configured" if {
 	e_7_1_4
 	not p_7_1_4
+	count(x_7_1_4) == 0
 }
 
 # 7.1.5 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -301,9 +364,23 @@ p_7_1_5 if {
 
 violations contains "7.1.5: evidence missing — critical_files.analysis[/etc/shadow] not collected" if not e_7_1_5
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_1_5 contains msg if {
+	e_7_1_5
+	not p_7_1_5
+	some f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow"]
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.1.5: evidence invalid — critical_files.analysis[/etc/shadow].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_1_5
+
 violations contains "7.1.5: not met — access to /etc/shadow must be explicitly configured" if {
 	e_7_1_5
 	not p_7_1_5
+	count(x_7_1_5) == 0
 }
 
 # 7.1.6 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -324,9 +401,23 @@ p_7_1_6 if {
 
 violations contains "7.1.6: evidence missing — critical_files.analysis[/etc/shadow-] not collected" if not e_7_1_6
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_1_6 contains msg if {
+	e_7_1_6
+	not p_7_1_6
+	some f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow-"]
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.1.6: evidence invalid — critical_files.analysis[/etc/shadow-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_1_6
+
 violations contains "7.1.6: not met — access to /etc/shadow- must be explicitly configured" if {
 	e_7_1_6
 	not p_7_1_6
+	count(x_7_1_6) == 0
 }
 
 # 7.1.7 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -347,9 +438,23 @@ p_7_1_7 if {
 
 violations contains "7.1.7: evidence missing — critical_files.analysis[/etc/gshadow] not collected" if not e_7_1_7
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_1_7 contains msg if {
+	e_7_1_7
+	not p_7_1_7
+	some f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow"]
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.1.7: evidence invalid — critical_files.analysis[/etc/gshadow].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_1_7
+
 violations contains "7.1.7: not met — access to /etc/gshadow must be explicitly configured" if {
 	e_7_1_7
 	not p_7_1_7
+	count(x_7_1_7) == 0
 }
 
 # 7.1.8 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -375,9 +480,23 @@ p_7_1_8 if {
 
 violations contains "7.1.8: evidence missing — critical_files.analysis[/etc/gshadow-] not collected" if not e_7_1_8
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_1_8 contains msg if {
+	e_7_1_8
+	not p_7_1_8
+	some f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow-"]
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.1.8: evidence invalid — critical_files.analysis[/etc/gshadow-].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_1_8
+
 violations contains "7.1.8: not met — access to /etc/gshadow- must be explicitly configured" if {
 	e_7_1_8
 	not p_7_1_8
+	count(x_7_1_8) == 0
 }
 
 # 7.1.9 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -398,9 +517,23 @@ p_7_1_9 if {
 
 violations contains "7.1.9: evidence missing — critical_files.analysis[/etc/shells] not collected" if not e_7_1_9
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_1_9 contains msg if {
+	e_7_1_9
+	not p_7_1_9
+	some f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shells"]
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.1.9: evidence invalid — critical_files.analysis[/etc/shells].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_1_9
+
 violations contains "7.1.9: not met — access to /etc/shells must be explicitly configured" if {
 	e_7_1_9
 	not p_7_1_9
+	count(x_7_1_9) == 0
 }
 
 # 7.1.10 (Automated; Level 1 - Server, Level 1 - Workstation)
@@ -446,9 +579,33 @@ p_7_1_10 if {
 
 violations contains "7.1.10: evidence missing — critical_files.analysis[/etc/security/opasswd, /etc/security/opasswd.old] not collected" if not e_7_1_10
 
+# sent, and not a file mode this check can read: the finding names the fact and replaces the plain one
+x_7_1_10 contains msg if {
+	e_7_1_10
+	not p_7_1_10
+	some f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/security/opasswd"]
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.1.10: evidence invalid — critical_files.analysis[/etc/security/opasswd].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+x_7_1_10 contains msg if {
+	e_7_1_10
+	not p_7_1_10
+	some f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/security/opasswd.old"]
+	v := f.actual_mode
+	v != null
+	not mode_readable(v)
+	msg := sprintf("7.1.10: evidence invalid — critical_files.analysis[/etc/security/opasswd.old].actual_mode cannot be read as a file mode (got %s %s): send a string of octal digits such as \"0644\"; a JSON number is not read as octal", [type_name(v), json.marshal(v)])
+}
+
+violations contains msg if some msg in x_7_1_10
+
 violations contains "7.1.10: not met — access to /etc/security/opasswd must be explicitly configured" if {
 	e_7_1_10
 	not p_7_1_10
+	count(x_7_1_10) == 0
 }
 
 # 7.1.11 (Automated; Level 1 - Server, Level 1 - Workstation)

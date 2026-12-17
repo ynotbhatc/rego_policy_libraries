@@ -30,6 +30,7 @@ import sys
 
 import openpyxl
 
+import file_mode_evidence
 from neutralize import publish_titles
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -371,17 +372,24 @@ def conf(path, key_re, cond, good, bad, default=None):
 
 # ── Rego helpers copied into every module (no file may call a function defined in another) ────
 HELPERS = r'''
-# Parse an octal permission string ("644", "0644", "0o644") to an integer; undefined if not octal.
+# Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
+# A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
+# octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
 octal(s) := n if {
-	t := trim_prefix(lower(trim_space(sprintf("%v", [s]))), "0o")
+	is_string(s)
+	t := trim_prefix(lower(trim_space(s)), "0o")
 	regex.match(`^[0-7]{1,4}$`, t)
 	p := concat("", [substring("0000", 0, 4 - count(t)), t])
 	ds := [to_number(substring(p, i, 1)) | some i in numbers.range(0, 3)]
 	n := ((ds[0] * 512) + (ds[1] * 64)) + ((ds[2] * 8) + ds[3])
 }
 
-# true when mode grants nothing beyond max (both octal strings)
+# true when mode grants nothing beyond max (both strings of octal digits)
 mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max)), 4095)) == 0
+
+# true for a value that is a file mode, within a limit or not: a string of octal digits. Anything else that was
+# sent (a number, a boolean, a list, other text) is evidence a check cannot read, never a pass.
+mode_readable(m) if octal(m) >= 0
 
 # Active (non-blank, non-comment) lines of a configuration text.
 active_lines(text) := [l |
@@ -1942,7 +1950,7 @@ def hollow(x):
     return x
 
 
-def emit_control(rid, rec, spec):
+def emit_control(rid, rec, spec, helper_text=None):
     k = idkey(rid)
     out = [f"# {rid} ({rec['assessment']}; {profiles_txt(rec)})", f"# {rec['title']}"]
     if spec.manual:
@@ -1958,6 +1966,11 @@ def emit_control(rid, rec, spec):
     gate = []
     if getattr(spec, "umask_facts", None):
         out += unreadable_umask(rid, k, spec.umask_facts)
+        gate = [f"\tcount(x_{k}) == 0"]
+    # file modes the pass rule reads: sent as anything but a string of octal digits, the same kind of finding
+    modes = file_mode_evidence.evidence(rid, k, spec.passes, (helper_text or HELPERS), spec.field)
+    if modes:
+        out += modes + ([] if gate else [f"violations contains msg if some msg in x_{k}", ""])
         gate = [f"\tcount(x_{k}) == 0"]
     out += [f"violations contains {J(fail)} if {{", f"\te_{k}", f"\tnot p_{k}"] + gate + ["}", ""]
     return out
@@ -1990,7 +2003,7 @@ def emit_module(name, title, ids, recs):
     if name in EXTRA:
         lines += EXTRA[name].strip("\n").split("\n") + [""]
     for rid in ids:
-        lines += emit_control(rid, recs[rid], L[rid])
+        lines += emit_control(rid, recs[rid], L[rid], HELPERS + EXTRA.get(name, ""))
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
