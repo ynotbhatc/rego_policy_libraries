@@ -705,6 +705,39 @@
        }
       ],
       "class": "security"
+     },
+     {
+      "id": "cis_ubuntu_22_04-cis_ubuntu_22_04.accounts-1",
+      "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_22_04/accounts.rego (package cis_ubuntu_22_04.accounts); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_ubuntu_22_04.accounts#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_ubuntu_22_04.accounts#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_ubuntu_22_04.accounts"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b09d274b-5299-5d6a-a967-d9d2db12c40d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_ubuntu_22_04-cis_ubuntu_22_04.accounts-1_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_22_04/accounts.rego (package cis_ubuntu_22_04.accounts); see the rule body."
+       }
+      ],
+      "class": "security"
      }
     ]
    },

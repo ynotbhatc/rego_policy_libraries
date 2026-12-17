@@ -705,6 +705,39 @@
        }
       ],
       "class": "security"
+     },
+     {
+      "id": "cis_debian_12-cis_debian_12.accounts-1",
+      "title": "Implemented by a Rego rule in benchmarks/cis/debian_12/accounts.rego (package cis_debian_12.accounts); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_debian_12.accounts#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_debian_12.accounts#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_debian_12.accounts"
+       }
+      ],
+      "links": [
+       {
+        "href": "#73705bb2-32f8-5e1d-b5de-40497324d23a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_debian_12-cis_debian_12.accounts-1_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/debian_12/accounts.rego (package cis_debian_12.accounts); see the rule body."
+       }
+      ],
+      "class": "security"
      }
     ]
    },

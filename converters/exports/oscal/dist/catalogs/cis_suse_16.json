@@ -707,6 +707,39 @@
       "class": "security"
      },
      {
+      "id": "cis_suse_16-cis_suse16.accounts-1",
+      "title": "Implemented by a Rego rule in benchmarks/cis/suse_16/accounts.rego (package cis_suse16.accounts); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_suse16.accounts#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_suse16.accounts#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_suse16.accounts"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2f277563-2375-5387-809c-21db70aa9ab2",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_suse_16-cis_suse16.accounts-1_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/suse_16/accounts.rego (package cis_suse16.accounts); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "cis_suse_16-5.4.3.4",
       "title": "evidence missing — pam.profile_d_raw not collected",
       "props": [

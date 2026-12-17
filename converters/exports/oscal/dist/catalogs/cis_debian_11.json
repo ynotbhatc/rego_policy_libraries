@@ -5968,6 +5968,11 @@
         "id": "cis_debian_11-CIS-5.5.x_obj.4",
         "name": "assessment-objective",
         "prose": "Default umask is %v, should be 027 or more restrictive"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.5.x_obj.5",
+        "name": "assessment-objective",
+        "prose": "evidence invalid — pam.default_umask cannot be read as a umask (got %s %s): send a string of octal digits such as \"027\"; a JSON number is not read as octal"
        }
       ],
       "class": "security"

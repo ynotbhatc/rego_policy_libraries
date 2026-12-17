@@ -11683,6 +11683,63 @@
       "class": "security"
      }
     ]
+   },
+   {
+    "id": "cis_amazon_linux_2023-pam_validation",
+    "class": "rego-module",
+    "title": "CIS Amazon Linux 2023 Benchmark v1.0.0 — Sections 4.4-4.6: authselect, PAM, User Accounts and Environment",
+    "props": [
+     {
+      "name": "rego-package",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "cis_amazon_linux_2023.pam"
+     },
+     {
+      "name": "rego-file",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "benchmarks/cis/amazon_linux_2023/pam_validation.rego"
+     },
+     {
+      "name": "class",
+      "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+      "value": "security"
+     }
+    ],
+    "controls": [
+     {
+      "id": "cis_amazon_linux_2023-cis_amazon_linux_2023.pam-1",
+      "title": "Implemented by a Rego rule in benchmarks/cis/amazon_linux_2023/pam_validation.rego (package cis_amazon_linux_2023.pam); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_amazon_linux_2023.pam#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_amazon_linux_2023.pam#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_amazon_linux_2023.pam"
+       }
+      ],
+      "links": [
+       {
+        "href": "#a3af4e42-f03f-56c3-982b-dd19cece9400",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_amazon_linux_2023-cis_amazon_linux_2023.pam-1_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/amazon_linux_2023/pam_validation.rego (package cis_amazon_linux_2023.pam); see the rule body."
+       }
+      ],
+      "class": "security"
+     }
+    ]
    }
   ],
   "back-matter": {

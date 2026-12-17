@@ -8,6 +8,54 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: results change for systems that passed before (issues #425, #429, #430, #431, #437, #441, #451)
+
+- **A umask is read from a string only (#430).** Every CIS Linux module (RHEL 8 and 9, Rocky 8 and 9, Amazon Linux
+  2023, Ubuntu 20.04 to 26.04, Debian 11 to 13, SUSE 16, the legacy RHEL 9 module) read a number as octal digits,
+  so the JSON number 27 passed as 027 although decimal 27 is octal 033. A number, a boolean or text that is not a
+  umask is now a finding, `evidence invalid`, that says to send a string such as `"027"`. **Collectors must send
+  `pam.default_umask`, `pam.login_defs_umask` and `user_group.root_umask` as strings.** Debian 11 and Ubuntu 20.04
+  read octal only: a symbolic umask is `evidence invalid` there. The generators carry the same helper.
+- **DISA STIG RHEL 8: RHEL-08-020014 and RHEL-08-020015 are evaluated (#441).** Both require faillock
+  `unlock_time` 0 (locked until an administrator releases the account), from the V2R9 check text. The fact is
+  `input.pam_config.lockout_time`; only the number 0 passes, and a missing or wrongly typed value is Open. 020014
+  applies to RHEL 8.0 and 8.1; 020015 has no applicability note in the check text and is evaluated on every
+  release. An input that met every other rule is non-compliant until the value is 0.
+- **CIS RHEL 9 legacy module follows the v3.0.0 values (#429).** Password history `remember` is 24 or more (was 5);
+  the inactivity limit is 45 days in the default and per-account controls (the module said 30, 35 and 30);
+  faillock `unlock_time` 0 (never unlock) passes beside 900 or more. In those four controls a missing or wrongly
+  typed fact is a finding; before, it left the finding undefined and the control passed. The "v2.0.0" label in the
+  module's name is not verified against a benchmark and the header says so.
+- **CIS Cisco IOS legacy module: `exec-timeout` is held to 10 minutes on console and vty (#437).** Any line except
+  `0 0` passed before. The value is parsed (`exec-timeout <minutes> [seconds]`), every line in the block must
+  comply, and `0 0`, `no exec-timeout`, an unparsable line and a missing line fail. **Collect with
+  `show running-config all`**: a device left at the default shows no line in the plain running configuration.
+  Three rules were weaker than the recommendation they check and are tightened: `aaa accounting commands` must be
+  level 15, `logging trap` must be informational, and every `ntp server` line needs a key. The findings keep their
+  `UNMAPPED-CISCO` labels; the header lists the IOS XE 17.x v2.2.2 recommendation that checks the same setting.
+- **`rhel_9_simple` is compliant only when every check passes (#431).** It reported compliant at 80 percent of
+  checks, a threshold CIS does not define. An organization can lower the bar with
+  `input.policy.minimum_compliance_score_percent`; the summary then says the value is the organization's. Nothing
+  in this library reads the module.
+
+### Fixed
+
+- **Eleven CIS tests asserted nothing about `in_scope` (#451).** `opa fmt` on OPA 1.10.0 drops the brackets in
+  `c.in_scope == (c.status != "not_applicable")`, which then always holds. The assertion is written in a form both
+  supported OPA versions leave alone, in the tests and in the two generators; no policy defect was behind it.
+- **Oracle legacy: the patch-age finding says what the rule does (#425)**: at most 90 days, and that 90 is this
+  library's value, not a CIS number.
+- **Every published copy carries LICENSE and NOTICE.** The bundle on GHCR, the WebAssembly bundles and the
+  converter archives attached to a release had neither file (v2.8.0 and earlier). `scripts/archive_license.py`
+  adds them; `check_bundle.py` and the release workflow fail without them.
+
+### Added
+
+- **README: a Support section** states that this is a community open-source project, not a Red Hat product and
+  not supported by Red Hat.
+- **CI: documentation links are checked** (`scripts/check_doc_links.py`, every relative link in a tracked `.md`
+  file), **skipped tests are counted and none is allowed**, and the test-count floor is 56,000 (was 3,000).
+
 ### Fixed — main was red on OPA 1.10.0 from #439 (2026-12-16); reports are faster on older OPA
 
 - **Faster reports on OPA 1.10.0, same results.** `nist_800_53_main.rego` built the per-control findings and
