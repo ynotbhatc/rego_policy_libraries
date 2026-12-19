@@ -209,7 +209,9 @@ NUM_PROBES = (0, -10**9, 10**9)
 ADVISORY_KEY = re.compile(r"advisor|good_practice", re.I)
 # accepted cases
 MIN_REASON = 25
-ACCEPT_KINDS = ("pass", "fewer-findings", "score-rise")
+# documents that hold no evidence at all: nothing, or every fact null
+NO_EVIDENCE = {"empty", "no_input", "keys_null", "refs_null"}
+ACCEPT_KINDS = ("pass", "fewer-findings", "score-rise", "unassessed-pass")
 TRIVIAL_REASON = re.compile(
     r"^\W*(correct |working |works )?(by design|as designed|as intended|n/?a|none|intended|expected( behaviou?r)?|ok(ay)?|fine|"
     r"accepted|reviewed|see (the )?(report|above|below)|todo|tbd|wont ?fix|won't fix|false positive|"
@@ -551,6 +553,15 @@ def passes(r):
     return n == 0 and r.get("failed_controls", 0) in (0, None)
 
 
+def unassessed_passes(r):
+    """Controls a report counts as passed. The reference and base cases hold no usable evidence, so there it must
+    be none: a total that is larger than what is found missing reads as a score for controls nobody looked at."""
+    t, f, p = (r.get(k) for k in ("total_controls", "failed_controls", "passed_controls"))
+    if not is_num(t):
+        return 0
+    return p if is_num(p) else t - f - (r.get("not_applicable_controls") or 0) if is_num(f) else 0
+
+
 def findings(r):
     """(violations, failed controls) a report holds; None for a count the report does not carry."""
     if not isinstance(r, dict):
@@ -654,6 +665,10 @@ def mutate(fx, family, path, v):
         return setp(fx, path, "true" if v else "false")
     if family == "boolopp":
         return setp(fx, path, "false" if v else "true")
+    if family == "numbool":
+        return setp(fx, path, True)
+    if family == "numnull":
+        return setp(fx, path, None)
     if family == "boolno":
         return setp(fx, path, "no")
     raise ValueError(family)
@@ -684,7 +699,8 @@ def case_specs(fx, src, earlier=(), leaf_cap=None, field_cap=None):
         elif isinstance(v, (int, float)):
             nums.append(p)
     for p in spread(nums, leaf_cap, fmt):
-        specs.append((f"numstr:{fmt(p)}", "numstr", p))
+        for family in ("numstr", "numbool", "numnull"):
+            specs.append((f"{family}:{fmt(p)}", family, p))
     seen = {c for c, _, _ in specs}
     for p in spread(bools, leaf_cap, fmt):
         for family in ("boolstr", "boolopp", "boolno", "null", "drop"):
@@ -994,6 +1010,9 @@ def run(args):
                 elif family is not None:
                     spec[(pkg, cid)] = (e, label, family, path)
                     passed[(pkg, cid)] = r
+            elif cid in NO_EVIDENCE and unassessed_passes(r) > 0:
+                failures[(pkg, cid)] = (f"unassessed-pass: {unassessed_passes(r)} of {r['total_controls']} controls "
+                                        "counted as passed without usable evidence")
             elif base is not None and score(r) is not None and score(r) > base:
                 failures[(pkg, cid)] = f"score-rise: {score(r)} > fixture {base}"
             elif cid.startswith("refs_") and control.get(e, ("", None))[0] == "ok" and fewer(r, control[e][1]):
