@@ -139,10 +139,8 @@ valid_impact_categorization(cat) if cat == "low"
 # R1.1 - High Impact BES Cyber Systems — Attachment 1, Section 1 (the fact keys
 # under attachment1.high_impact_criteria keep their historical criterion_2_* names)
 high_impact_criteria_documented if {
-	# No system of this impact is evidence only when every system carries a valid categorization: a system whose
-	# categorization is missing or null may be of this impact.
-	all_bes_cyber_systems_categorized
 	every system in input.bes_cyber_systems {
+		valid_impact_categorization(object.get(system, "impact_categorization", null)) # an uncategorised system is no evidence
 		system.impact_categorization != "high"
 	}
 } else if {
@@ -160,10 +158,8 @@ high_impact_criteria_documented if {
 # R1.2 - Medium Impact BES Cyber Systems — Attachment 1, Section 2 (the fact keys
 # under attachment1.medium_impact_criteria keep their historical criterion_3_* names)
 medium_impact_criteria_documented if {
-	# No system of this impact is evidence only when every system carries a valid categorization: a system whose
-	# categorization is missing or null may be of this impact.
-	all_bes_cyber_systems_categorized
 	every system in input.bes_cyber_systems {
+		valid_impact_categorization(object.get(system, "impact_categorization", null)) # an uncategorised system is no evidence
 		system.impact_categorization != "medium"
 	}
 } else if {
