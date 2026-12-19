@@ -52,7 +52,7 @@
         "type": "string",
         "x-type-source": "fixture",
         "examples": [
-         "2027-12-19T18:50:59Z"
+         "2027-01-15T12:00:00Z"
         ]
        }
       }
@@ -176,7 +176,7 @@
         "type": "string",
         "x-type-source": "fixture",
         "examples": [
-         "2026-12-18T18:50:59Z"
+         "2026-01-14T12:00:00Z"
         ]
        },
        "secure_storage": {

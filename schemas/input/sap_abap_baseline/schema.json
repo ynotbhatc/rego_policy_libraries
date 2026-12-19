@@ -26,7 +26,7 @@
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
-        "2026-12-19"
+        "2026-01-15"
        ]
       },
       "cryptolib": {
@@ -46,7 +46,7 @@
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
-          "2026-11-19"
+          "2025-12-16"
          ]
         }
        }
@@ -171,7 +171,7 @@
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
-          "Nov 19 2026"
+          "Dec 16 2025"
          ]
         },
         "KERN_PATCHLEVEL": {

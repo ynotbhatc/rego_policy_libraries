@@ -46,7 +46,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "2026-11-19T18:50:59Z"
+      "2025-12-16T12:00:00Z"
      ]
     },
     "remediation_process_documented": {
@@ -351,7 +351,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "2026-11-19T18:50:59Z"
+      "2025-12-16T12:00:00Z"
      ]
     },
     "route_filtering_enabled": {
@@ -480,7 +480,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "2026-11-19T18:50:59Z"
+      "2025-12-16T12:00:00Z"
      ]
     },
     "supervisory_authority_contact_in_jurisdiction": {
@@ -711,7 +711,7 @@
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
-        "2026-11-19T18:50:59Z"
+        "2025-12-16T12:00:00Z"
        ]
       },
       "red_team_frequency_days": {
@@ -773,7 +773,7 @@
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
-        "2026-11-19T18:50:59Z"
+        "2025-12-16T12:00:00Z"
        ]
       }
      }
@@ -795,7 +795,7 @@
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
-        "2026-11-19T18:50:59Z"
+        "2025-12-16T12:00:00Z"
        ]
       },
       "cyber_resilience_training_date": {
@@ -803,7 +803,7 @@
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
-        "2026-11-19T18:50:59Z"
+        "2025-12-16T12:00:00Z"
        ]
       },
       "cyber_resilience_training_frequency_days": {
@@ -841,7 +841,7 @@
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
-        "2026-11-19T18:50:59Z"
+        "2025-12-16T12:00:00Z"
        ]
       },
       "nation_state_scenario_included": {
@@ -917,7 +917,7 @@
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
-        "2026-11-19T18:50:59Z"
+        "2025-12-16T12:00:00Z"
        ]
       }
      }
@@ -939,7 +939,7 @@
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
-        "2026-11-19T18:50:59Z"
+        "2025-12-16T12:00:00Z"
        ]
       },
       "assessment_frequency_days": {
@@ -993,7 +993,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "2026-12-18T18:50:59Z"
+      "2026-01-14T12:00:00Z"
      ]
     },
     "maintained": {
@@ -1102,7 +1102,7 @@
        "type": "string",
        "x-type-source": "fixture",
        "examples": [
-        "2026-12-17T18:50:59Z"
+        "2026-01-13T12:00:00Z"
        ]
       }
      }
@@ -1188,7 +1188,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "2026-11-19T18:50:59Z"
+      "2025-12-16T12:00:00Z"
      ]
     },
     "concentration_risk_threshold_pct": {
@@ -1255,7 +1255,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "2026-11-19T18:50:59Z"
+      "2025-12-16T12:00:00Z"
      ]
     },
     "digital_resilience_test_frequency_days": {
@@ -1295,7 +1295,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "2026-11-19T18:50:59Z"
+      "2025-12-16T12:00:00Z"
      ]
     },
     "ict_risk_framework_review_frequency_days": {
@@ -1311,7 +1311,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "2026-11-19T18:50:59Z"
+      "2025-12-16T12:00:00Z"
      ]
     },
     "ict_risk_management_framework_documented": {
@@ -1394,7 +1394,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "2026-09-10T18:50:59Z"
+      "2025-10-07T12:00:00Z"
      ]
     },
     "tlpt_frequency_years": {
@@ -1733,7 +1733,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "2026-11-19T18:50:59Z"
+      "2025-12-16T12:00:00Z"
      ]
     },
     "regulatory_change_monitoring": {
@@ -2565,7 +2565,7 @@
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
-      "2026-12-14T18:50:59Z"
+      "2026-01-10T12:00:00Z"
      ]
     },
     "maintained": {

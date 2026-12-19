@@ -42,7 +42,7 @@ check-bad-input` starts); the table schemas need none. Schemas live one director
 loads every JSON file under the root as data, by directory: files sharing a directory would collide on `$id`.
 """
 from __future__ import annotations
-import argparse, concurrent.futures as cf, importlib, json, pathlib, re, sys
+import argparse, concurrent.futures as cf, importlib, json, pathlib, re, sys, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -444,6 +444,19 @@ DECLARED_FIXTURES = {
 }
 
 
+# 2026-01-15T12:00:00Z. Many fixtures compute their dates from the evaluation time, so that they never expire. They are
+# searched with the real clock and then read once more at this one, or the examples would change with every run.
+FIXED_NOW_NS = 1768478400000000000
+
+
+def at_fixed_clock(srv, ref, value):
+    q = json.dumps({"query": f"x := {ref} with time.now_ns as {FIXED_NOW_NS}"}).encode()
+    req = urllib.request.Request(f"{srv.base}/v1/query", data=q, method="POST", headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        rows = json.loads(r.read()).get("result") or []
+    return rows[0]["x"] if rows else value
+
+
 def find_fixtures(eps, layout, server=None):
     """{entrypoint: [(data ref of the fixture rule, value)]}: every object-valued test rule the entrypoint passes
     on, largest first (the search check_bad_input_fails.py runs; that script keeps only the largest)."""
@@ -471,13 +484,17 @@ def find_fixtures(eps, layout, server=None):
                 got = sorted({m for x in r["violations"] for m in re.findall(r"CISC-[A-Z]+-\d+", json.dumps(x))[:1]})
                 if got != opens:
                     raise SystemExit(f"{key_of(e)}: the declared fixture leaves {got} open, expected {opens}")
-                declared[e] = (f"data.{ref.replace('/', '.')}", v)
+                ref = f"data.{ref.replace('/', '.')}"
+                declared[e] = (ref, at_fixed_clock(srv, ref, v))
+        passing = [(e, f"data.{c[0].replace('/', '.')}.{c[1]}", v) for (e, c, v), (kind, r) in zip(trials, res)
+                   if kind == "ok" and bad.passes(r)]
+        with cf.ThreadPoolExecutor(bad.WORKERS) as ex:
+            fixed = list(ex.map(lambda t: at_fixed_clock(srv, t[1], t[2]), passing))
     finally:
         srv.stop()
     out = {}
-    for (e, c, v), (kind, r) in zip(trials, res):
-        if kind == "ok" and bad.passes(r):
-            out.setdefault(e, []).append((sum(1 for _ in bad.leaves(v)), f"data.{c[0].replace('/', '.')}.{c[1]}", v))
+    for (e, ref, _), v in zip(passing, fixed):
+        out.setdefault(e, []).append((sum(1 for _ in bad.leaves(v)), ref, v))
     found = {e: [(ref, v) for _, ref, v in sorted(fx, key=lambda t: (-t[0], t[1]))] for e, fx in out.items()}
     return {**{e: [fx] for e, fx in declared.items()}, **found}
 
