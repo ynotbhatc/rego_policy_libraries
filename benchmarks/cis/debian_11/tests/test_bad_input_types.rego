@@ -186,12 +186,15 @@ mixed := json.patch(fx, [
 test_mixed_input_counts_are_consistent if {
 	r := data.cis_debian_11.main.compliance_report with input as mixed
 	r.compliant == false
-	r.failed_controls == 4
-	r.passed_controls == r.total_controls - 4
-	count(r.violations) == 4
+
+	# gdm_installed is read by 1.8.1 to 1.8.4: all four fail, not one
+	r.failed_controls == 7
+	r.passed_controls == r.total_controls - 7
+	count(r.violations) == 7
 	"CIS 5.3.2: sudo is not configured to use pty (Defaults use_pty not found)" in r.violations
 	"CIS 5.1.1: evidence missing — cron.crond_enabled is not a boolean (got string)" in r.violations
 	"CIS 1.8.1: evidence missing — initial_setup.gdm_installed not collected" in r.violations
+	"CIS 1.8.2: evidence missing — initial_setup.gdm_installed not collected" in r.violations
 	"CIS 5.5.2: evidence missing — pam.pass_max_days is not a number" in r.violations
 }
 
