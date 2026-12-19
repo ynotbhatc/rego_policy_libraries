@@ -153,7 +153,8 @@ kmod_unavailable(e) if {
 # ── mounts ──
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
-	count(input.ansible_facts.ansible_mounts) > 0
+	some m in input.ansible_facts.ansible_mounts
+	m.mount == "/"
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -569,6 +570,7 @@ default e_4_6_1_5 := false
 e_4_6_1_5 if {
 	is_array(input.user_group.shadow_entries)
 	count(input.user_group.shadow_entries) > 0
+	every u in input.user_group.shadow_entries { is_boolean(u.has_password) }
 }
 
 default p_4_6_1_5 := false

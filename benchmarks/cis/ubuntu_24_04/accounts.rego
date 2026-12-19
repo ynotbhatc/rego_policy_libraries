@@ -136,7 +136,8 @@ kmod_unavailable(e) if {
 # ── mounts ──
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
-	count(input.ansible_facts.ansible_mounts) > 0
+	some m in input.ansible_facts.ansible_mounts
+	m.mount == "/"
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -393,6 +394,7 @@ default e_5_4_1_6 := false
 e_5_4_1_6 if {
 	is_array(input.user_group.shadow_entries)
 	count(input.user_group.shadow_entries) > 0
+	every u in input.user_group.shadow_entries { is_number(u.last_change) }
 }
 
 default p_5_4_1_6 := false

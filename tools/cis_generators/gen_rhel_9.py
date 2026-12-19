@@ -611,7 +611,8 @@ kmod_unavailable(e) if {
 # ── mounts ──
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
-	count(input.ansible_facts.ansible_mounts) > 0
+	some m in input.ansible_facts.ansible_mounts
+	m.mount == "/"
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -813,13 +814,13 @@ KA = ["boot_security", "kernel_args"]   # new: args= of every boot entry (grubby
 GRUB = ["bootloader", "grub_config"]    # v2.0.0 mapper field: /etc/default/grub
 put("1.4.5", "interactive boot", custom(
     None,
-    [[f'is_array({ref(KA)})', f'count([a | some a in {ref(KA)}; contains(a, "systemd.confirm_spawn")]) == 0'],
+    [['kernel_args_collected', f'count([a | some a in {ref(KA)}; contains(a, "systemd.confirm_spawn")]) == 0'],
      ['not kernel_args_collected', f'not regex_in_text({ref(GRUB)}, `systemd\\.confirm_spawn`)']],
     "boot_security.kernel_args (or bootloader.grub_config)",
     {"boot_security": {"kernel_args": ["ro crashkernel=1G audit=1"]}},
     {"boot_security": {"kernel_args": ["ro systemd.confirm_spawn=1"]}}, {"boot_security": {"aide_installed": True}},
     reads=[KA, GRUB],
-    ev_alts=[[f'is_array({ref(KA)})', f'count({ref(KA)}) > 0'], [f'text_collected({ref(GRUB)})']]))
+    ev_alts=[['kernel_args_collected'], [f'text_collected({ref(GRUB)})']]))
 
 # ── 1.5 process hardening ──
 put("1.5.1", "fs.protected_hardlinks", sysctl("fs.protected_hardlinks", ["1"]))
@@ -1857,7 +1858,11 @@ rescue_auth_required_collected if is_boolean(input.boot_security.rescue_auth_req
 
 emergency_auth_required_collected if is_boolean(input.boot_security.emergency_auth_required)
 
-kernel_args_collected if is_array(input.boot_security.kernel_args)
+kernel_args_collected if {
+	is_array(input.boot_security.kernel_args)
+	count(input.boot_security.kernel_args) > 0
+	every a in input.boot_security.kernel_args { is_string(a) }
+}
 
 grub_max(p) := "0700" if startswith(p, "/boot/efi/")
 

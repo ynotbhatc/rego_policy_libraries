@@ -779,6 +779,7 @@ default e_1_2_4 := false
 
 e_1_2_4 if {
 	is_array(input.panos_config.network.profiles.interface_management)
+	every p in input.panos_config.network.profiles.interface_management { is_string(p.name) }
 }
 
 _v_device_setup contains "1.2.4: evidence missing — panos_config.network.profiles.interface_management not collected" if {
@@ -1721,6 +1722,7 @@ e_5_2 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
 	is_array(input.panos_config.profiles.wildfire_analysis)
+	every p in input.panos_config.profiles.wildfire_analysis { is_string(p.name) }
 }
 
 _v_wildfire contains "5.2: evidence missing — panos_config.{rulebase.security,profiles.wildfire_analysis} not collected" if {
@@ -1898,6 +1900,7 @@ default e_5_8 := false
 
 e_5_8 if {
 	is_array(input.panos_config.profiles.wildfire_analysis)
+	every p in input.panos_config.profiles.wildfire_analysis { is_string(p.name) }
 }
 
 _v_wildfire contains "5.8: evidence missing — panos_config.profiles.wildfire_analysis not collected" if {
@@ -1942,6 +1945,7 @@ default e_6_1 := false
 
 e_6_1 if {
 	is_array(input.panos_config.profiles.virus)
+	every p in input.panos_config.profiles.virus { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.1: evidence missing — panos_config.profiles.virus not collected" if {
@@ -1977,6 +1981,7 @@ e_6_2 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
 	is_array(input.panos_config.profiles.virus)
+	every p in input.panos_config.profiles.virus { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.2: evidence missing — panos_config.{rulebase.security,profiles.virus} not collected" if {
@@ -2022,6 +2027,7 @@ default e_6_3 := false
 
 e_6_3 if {
 	is_array(input.panos_config.profiles.spyware)
+	every p in input.panos_config.profiles.spyware { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.3: evidence missing — panos_config.profiles.spyware not collected" if {
@@ -2058,6 +2064,7 @@ e_6_4 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
 	is_array(input.panos_config.profiles.spyware)
+	every p in input.panos_config.profiles.spyware { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.4: evidence missing — panos_config.{rulebase.security,profiles.spyware} not collected" if {
@@ -2106,6 +2113,7 @@ e_6_5 if {
 	is_array(input.panos_config.site.internet_zones)
 	count(input.panos_config.site.internet_zones) > 0
 	is_array(input.panos_config.profiles.spyware)
+	every p in input.panos_config.profiles.spyware { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.5: evidence missing — panos_config.{rulebase.security,site.internet_zones,profiles.spyware} not collected" if {
@@ -2151,6 +2159,7 @@ default e_6_6 := false
 
 e_6_6 if {
 	is_array(input.panos_config.profiles.vulnerability)
+	every p in input.panos_config.profiles.vulnerability { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.6: evidence missing — panos_config.profiles.vulnerability not collected" if {
@@ -2253,8 +2262,10 @@ default e_6_9 := false
 
 e_6_9 if {
 	is_array(input.panos_config.profiles.url_filtering)
+	every p in input.panos_config.profiles.url_filtering { is_string(p.name) }
 	is_array(input.panos_config.site.url_block_categories)
 	count(input.panos_config.site.url_block_categories) > 0
+	every c in input.panos_config.site.url_block_categories { is_string(c) }
 }
 
 _v_security_profiles contains "6.9: evidence missing — panos_config.{profiles.url_filtering,site.url_block_categories} not collected" if {
@@ -2288,6 +2299,7 @@ default e_6_10 := false
 
 e_6_10 if {
 	is_array(input.panos_config.profiles.url_filtering)
+	every p in input.panos_config.profiles.url_filtering { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.10: evidence missing — panos_config.profiles.url_filtering not collected" if {
@@ -2332,6 +2344,7 @@ default e_6_11 := false
 
 e_6_11 if {
 	is_array(input.panos_config.profiles.url_filtering)
+	every p in input.panos_config.profiles.url_filtering { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.11: evidence missing — panos_config.profiles.url_filtering not collected" if {
@@ -2416,6 +2429,7 @@ default e_6_13 := false
 
 e_6_13 if {
 	is_array(input.panos_config.profiles.data_filtering)
+	every p in input.panos_config.profiles.data_filtering { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.13: evidence missing — panos_config.profiles.data_filtering not collected" if {
@@ -2647,6 +2661,7 @@ default e_6_19 := false
 
 e_6_19 if {
 	is_array(input.panos_config.profiles.url_filtering)
+	every p in input.panos_config.profiles.url_filtering { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.19: evidence missing — panos_config.profiles.url_filtering not collected" if {
@@ -2691,6 +2706,7 @@ default e_6_20 := false
 
 e_6_20 if {
 	is_array(input.panos_config.profiles.virus)
+	every p in input.panos_config.profiles.virus { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.20: evidence missing — panos_config.profiles.virus not collected" if {
@@ -2724,6 +2740,7 @@ default e_6_21 := false
 
 e_6_21 if {
 	is_array(input.panos_config.profiles.virus)
+	every p in input.panos_config.profiles.virus { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.21: evidence missing — panos_config.profiles.virus not collected" if {
@@ -2762,6 +2779,7 @@ default e_6_22 := false
 e_6_22 if {
 	is_array(input.panos_config.licenses)
 	is_array(input.panos_config.profiles.vulnerability)
+	every p in input.panos_config.profiles.vulnerability { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.22: evidence missing — panos_config.{licenses,profiles.vulnerability} not collected" if {
@@ -2811,6 +2829,7 @@ default e_6_23 := false
 e_6_23 if {
 	is_array(input.panos_config.licenses)
 	is_array(input.panos_config.profiles.url_filtering)
+	every p in input.panos_config.profiles.url_filtering { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.23: evidence missing — panos_config.{licenses,profiles.url_filtering} not collected" if {
@@ -2860,6 +2879,7 @@ default e_6_24 := false
 e_6_24 if {
 	is_array(input.panos_config.licenses)
 	is_array(input.panos_config.profiles.spyware)
+	every p in input.panos_config.profiles.spyware { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.24: evidence missing — panos_config.{licenses,profiles.spyware} not collected" if {
@@ -2909,6 +2929,7 @@ default e_6_25 := false
 e_6_25 if {
 	is_array(input.panos_config.licenses)
 	is_array(input.panos_config.profiles.spyware)
+	every p in input.panos_config.profiles.spyware { is_string(p.name) }
 }
 
 _v_security_profiles contains "6.25: evidence missing — panos_config.{licenses,profiles.spyware} not collected" if {

@@ -148,15 +148,33 @@ _daemon_collected if is_object(input.docker.daemon)
 
 default _networks_collected := false
 
-_networks_collected if is_array(input.docker.networks)
+_networks_collected if {
+	is_array(input.docker.networks)
+	every n in input.docker.networks {
+		_nonempty(n.Name)
+		is_string(n.Driver)
+	}
+}
 
 default _containers_collected := false
 
-_containers_collected if is_array(input.docker.containers)
+_containers_collected if {
+	is_array(input.docker.containers)
+	every c in input.docker.containers {
+		is_object(c)
+		_nonempty(c.Id)
+	}
+}
 
 default _images_collected := false
 
-_images_collected if is_array(input.docker.images)
+_images_collected if {
+	is_array(input.docker.images)
+	every i in input.docker.images {
+		is_object(i)
+		_nonempty(i.Id)
+	}
+}
 
 # ── small helpers ────────────────────────────────────────────────────────────
 _nonempty(s) if {

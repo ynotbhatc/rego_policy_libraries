@@ -138,7 +138,7 @@ C += [
          [f'_yes({SYS}.service, "disable_http")', f'_yes({SYS}.service, "disable_telnet")'],
          add("/deviceconfig/system/service/disable_telnet", "no"), rm("/deviceconfig/system/service"),
          typed=[T("deviceconfig.system.service", {"disable_http": YN, "disable_telnet": YN})]),
-    fact("1.2.4", "all management profiles", [f"is_array({P}.network.profiles.interface_management)"],
+    fact("1.2.4", "all management profiles", [f"is_array({P}.network.profiles.interface_management)", f"every p in {P}.network.profiles.interface_management {{ is_string(p.name) }}"],
          "network.profiles.interface_management",
          [f'every p in {P}.network.profiles.interface_management {{ not _yes(p, "http"); not _yes(p, "telnet") }}'],
          add("/network/profiles/interface_management/0/http", "yes"), rm("/network/profiles/interface_management"),
@@ -264,7 +264,7 @@ PR = f"{P}.profiles"
 
 def plist(kind):
     """evidence for a profile list: the key was collected. An empty list is a finding (fact(nonempty=kind)), not missing evidence."""
-    return [f"is_array({PR}.{kind})"]
+    return [f"is_array({PR}.{kind})", f"every p in {PR}.{kind} {{ is_string(p.name) }}"]
 
 
 OWN.update({
@@ -308,7 +308,8 @@ C += [
 
 # ── section 6 (6.1-6.14): security profiles ─────────────────────────────────────────
 LIC = [f"is_array({P}.licenses)"]
-URLC = [f"is_array({P}.site.url_block_categories)", f"count({P}.site.url_block_categories) > 0"]
+URLC = [f"is_array({P}.site.url_block_categories)", f"count({P}.site.url_block_categories) > 0",
+        f"every c in {P}.site.url_block_categories {{ is_string(c) }}"]
 R0 = "/rulebase/security/0/profile_setting/profiles"
 OWN.update({
     "6.1": "antivirus decoders must reset both ends for signature and WildFire actions (imap and pop3 may alert)",

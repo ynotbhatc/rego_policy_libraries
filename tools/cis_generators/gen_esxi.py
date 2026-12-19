@@ -421,7 +421,8 @@ vadv("7.6", "console sharing", '_num(vm.advanced_settings["RemoteDisplay.maxConn
 vclear("7.7", "passthrough", "(?i)^pcipassthru[0-9]*\\\\.present$", "pciPassthru0.present")
 vtrue("7.8", "modification and disconnection", "isolation.device.edit.disable")
 vtrue("7.9", "unauthorized connection of devices", "isolation.device.connectable.disable")
-DEVEV = [f"is_array({VMS})", f"every vm in {VMS} {{ is_array(vm.device_types) }}"]
+DEVEV = [f"is_array({VMS})", f"every vm in {VMS} {{ is_string(vm.name) }}", f"every vm in {VMS} {{ is_array(vm.device_types) }}",
+         f"every vm in {VMS} {{ every t in vm.device_types {{ is_string(t) }} }}"]
 
 
 def vdev(cid, kw, kind):
@@ -666,6 +667,7 @@ _native_vlan := object.get(input.esxi, "native_vlan_id", 1)
 _vm_adv_ev if {
 	is_array(input.esxi.vms)
 	every vm in input.esxi.vms {
+		is_string(vm.name)
 		is_object(vm.advanced_settings)
 	}
 }

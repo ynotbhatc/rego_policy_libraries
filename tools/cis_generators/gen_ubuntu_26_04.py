@@ -491,7 +491,8 @@ kmod_unavailable(e) if {
 # ── mounts ──
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
-	count(input.ansible_facts.ansible_mounts) > 0
+	some m in input.ansible_facts.ansible_mounts
+	m.mount == "/"
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -901,7 +902,7 @@ put("2.3.3.1", "chrony is configured", custom(
     {"chronyd": {"servers_configured": 0, "pools_configured": 2}},
     {"chronyd": {"servers_configured": 0, "pools_configured": 0}}, {},
     reads=[["chronyd", "servers_configured"], ["chronyd", "pools_configured"], ["services"]],
-    ev_alts=[['timesyncd_only'], ['input.chronyd.servers_configured != null', 'input.chronyd.pools_configured != null']]))
+    ev_alts=[['timesyncd_only'], ['num(input.chronyd.servers_configured) >= 0', 'num(input.chronyd.pools_configured) >= 0']]))
 put("2.3.3.2", "_chrony", custom(
     None, [['timesyncd_only'], ['every u in input.chronyd.process_users { u == "_chrony" }']], "chronyd.process_users",
     {"chronyd": {"process_users": ["_chrony"]}}, {"chronyd": {"process_users": ["root"]}}, {},
@@ -1244,7 +1245,7 @@ put("5.4.1.4", "strong password hashing algorithm is configured", custom(['is_st
 put("5.4.1.5", "inactive password lock", shadow_rule(["pam", "inactive_days"], ['v >= 0', 'v <= 45'],
     'u.inactive >= 0; u.inactive <= 45', 45, -1, {"inactive": 30}))
 put("5.4.1.6", "last password change", custom(
-    [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0'],
+    [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ is_number(u.last_change) }}'],
     [[f'every u in {ref(SH)} {{ u.last_change <= today_days }}']], "user_group.shadow_entries",
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 19000}]),
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 9999999}]), reads=[SH]))

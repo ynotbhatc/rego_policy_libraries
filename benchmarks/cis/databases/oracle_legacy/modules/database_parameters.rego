@@ -176,6 +176,13 @@ parameter_violations contains violation if {
 # CIS 2.2.5 - REMOTE_LISTENER
 # =============================================================================
 
+# an empty REMOTE_LISTENER is the empty string: null is a value that was not read, not an empty parameter
+parameter_violations contains violation if {
+	"REMOTE_LISTENER" in object.keys(_parameters)
+	not is_string(_parameters.REMOTE_LISTENER)
+	violation := sprintf("CIS 2.2.5: evidence invalid — REMOTE_LISTENER is not a string (got %s)", [json.marshal(_parameters.REMOTE_LISTENER)])
+}
+
 parameter_violations contains violation if {
 	input.parameters.REMOTE_LISTENER != ""
 	input.parameters.REMOTE_LISTENER != null
