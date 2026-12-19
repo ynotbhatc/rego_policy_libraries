@@ -770,6 +770,17 @@ family_reports[f] := s if {
 
 compliance_report := object.union(_report, _bench_report_part)
 
+# Control counts of the report contract: a row is met when it is attested and no benchmark gap fails it (the row's
+# `satisfied` verdict). A report that is not compliant has at least one failed control, also when only an input-contract
+# or fail-closed finding is open.
+_n_met := count({r.id | some r in control_rows; _satisfied_bool(r.id)})
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+_failed := max([count(control_rows) - _n_met, _at_least])
+
 _report := {
 	"framework": "CMS MARS-E 2.0",
 	"standard": "Minimum Acceptable Risk Standards for Exchanges, Version 2.0 (2015-11-10) — Volume III control catalog",
@@ -778,6 +789,8 @@ _report := {
 	"compliant": compliant,
 	"standard_total": 352, # control and enhancement tables in Volume III (Table 1 .. Table 352)
 	"total_controls": count(control_rows),
+	"failed_controls": _failed,
+	"passed_controls": count(control_rows) - _failed,
 	"controls_attested": count({r.id | some r in control_rows; _true(r.id)}),
 	"security_controls": count({r.id | some r in control_rows; family_parts[r.family] == "security"}),
 	"privacy_controls": count({r.id | some r in control_rows; family_parts[r.family] == "privacy"}),

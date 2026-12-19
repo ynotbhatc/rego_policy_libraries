@@ -431,6 +431,27 @@ part_reports[p] := rpt if {
 	}
 }
 
+# Counts of controls. A duty row is passed only when attested true; an applicable row not attested is failed (a missing
+# attestation is a gap). Not applicable only on positive evidence: the scope flag is declared (a boolean) and false; an
+# undeclared flag is a violation and its rows are failed. An attestation for an id this module does not carry is one more
+# failed control (input contract violation), counted in the total. passed + failed + not applicable = total_controls.
+_unknown_ids := {id | is_object(_duties); some id, _ in _duties; not duties[id]}
+
+_passed_rows := {id | some id; _ = applicable[id]; _attested(id)}
+
+_not_applicable_rows := {r.id |
+	some r in duties_table
+	_flag(r.gate) == false
+}
+
+total_controls := count(duties_table) + count(_unknown_ids)
+
+not_applicable_controls := count(_not_applicable_rows)
+
+failed_controls := ((count(duties_table) - count(_passed_rows)) - count(_not_applicable_rows)) + count(_unknown_ids)
+
+passed_controls := count(_passed_rows)
+
 compliance_report := {
 	"framework": "UK Data Protection Act 2018 (c. 12) — controller and processor duties beyond the UK GDPR",
 	"standard": "Data Protection Act 2018 as revised to 2026-09-30 (legislation.gov.uk), Parts 2, 3 and s.164A",
@@ -438,7 +459,10 @@ compliance_report := {
 	"companion_module": "frameworks/privacy/gdpr (gdpr.main) — UK GDPR Article duties; run both for a UK controller",
 	"id_scheme": "the Act's own numbering: s.<section>(<subsection>), s.<section> for a section without subsections, Sch.<n> para <p>(<sub-paragraph>)",
 	"scope_flags": {k: _flag(k) | some k, _ in _gates},
-	"total_controls": 151,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
+	"not_applicable_controls": not_applicable_controls,
 	"duties_evaluated": count(applicable),
 	"duties_attested": count({id | some id; _ = applicable[id]; _attested(id)}),
 	"parts": part_reports,

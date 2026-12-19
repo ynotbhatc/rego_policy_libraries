@@ -847,6 +847,7 @@ compliance_report := {
 	"overall_compliant": overall_compliant,
 	"total_controls": count(applicable),
 	"failed_controls": count(failed_control_ids),
+	"passed_controls": count([id | some id in _order; _status_of[id] == "pass"]),
 	"failed_control_ids": failed_control_ids,
 	"control_results": control_results,
 	"control_result_counts": control_result_counts,

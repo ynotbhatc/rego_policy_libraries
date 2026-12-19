@@ -286,12 +286,27 @@ _declared_controls := 140
 
 total_controls := max([_declared_controls, count(all_violations)])
 
+# Controls not met: the distinct control ids the findings cite (one control can have several findings).
+# With no input document nothing was assessed: every control fails and none passes.
+_failed_ids := {c | some v in all_violations; c := v.control}
+
+_nothing_assessed if not is_object(input)
+
+_nothing_assessed if count(input) == 0
+
+failed_controls := total_controls if _nothing_assessed
+
+failed_controls := min([total_controls, count(_failed_ids)]) if not _nothing_assessed
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := object.union(report, {
 	"framework_key": "digital_sovereignty",
 	"compliant": _entrypoint_compliant,
 	"violations": all_violations,
 	"violation_count": count(all_violations),
-	"failed_controls": min([total_controls, count(all_violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"total_controls": total_controls,
 })
 

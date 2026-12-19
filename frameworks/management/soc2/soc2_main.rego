@@ -814,6 +814,7 @@ default compliance_report := {
 	"violations": [{"control": "FAIL-CLOSED", "title": "no report produced for soc2; this is not a passing result"}],
 	"violation_count": 1,
 	"failed_controls": 1,
+	"passed_controls": 0,
 	"total_controls": 1,
 }
 
@@ -824,6 +825,7 @@ compliance_report := {
 	"compliant": _soc2_report_compliant,
 	"total_controls": count(control_results),
 	"failed_controls": count(failed_criteria),
+	"passed_controls": count([r | some r in control_results; r.status == "pass"]),
 	"control_results": control_results,
 	"control_result_counts": control_result_counts,
 	"basis_counts": basis_counts,

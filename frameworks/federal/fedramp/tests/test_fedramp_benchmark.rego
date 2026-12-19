@@ -49,7 +49,7 @@ _bench_input := object.union(_low, {"findings": [{"stig_id": "R-1", "status": "N
 # in the pull request, this keeps the sets from growing unnoticed.
 _adapter_keys := {
 	"framework", "regulation", "baseline", "impact_level", "impact_level_normalized", "assessed_at", "compliant",
-	"violations", "violation_count", "failed_controls", "failed_control_ids", "total_controls",
+	"violations", "violation_count", "failed_controls", "passed_controls", "failed_control_ids", "total_controls",
 	"controls_evaluated", "baseline_size", "kev_assessed", "kev_note", "baseline_sizes", "coverage_note",
 	"area_summary",
 }

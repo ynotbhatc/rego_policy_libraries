@@ -53,7 +53,19 @@ total_controls := sum([
 	data.nist_ssdf.rv.controls_evaluated,
 ])
 
-passing_controls := total_controls - count(all_violations)
+# Every finding opens with the id of the SSDF task it is about ("PS.1.1: ..."); one task can have several
+# findings (PS.1.1 has two), so the failed set is the set of ids, not the number of findings.
+_failed_ids := {id |
+	some v in all_violations
+	some m in regex.find_all_string_submatch_n(`^([A-Z]{2}\.[0-9]+\.[0-9]+):`, v, 1)
+	id := m[1]
+}
+
+failed_controls := count(_failed_ids)
+
+passed_controls := total_controls - failed_controls
+
+passing_controls := passed_controls
 
 default compliance_percentage := 0
 
@@ -77,7 +89,9 @@ compliance_report := {
 	"framework_family": "federal",
 	"total_controls": total_controls,
 	"passing_controls": passing_controls,
-	"failing_controls": count(all_violations),
+	"failing_controls": failed_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"compliance_percentage": compliance_percentage,
 	"overall_compliance": _overall,
 	"compliant": compliant,

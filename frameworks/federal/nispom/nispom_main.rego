@@ -902,11 +902,36 @@ section_reports[s] := rep if {
 	}
 }
 
+# Counts of controls. A row is passed only when attested true; an applicable row that is not attested is failed (a
+# missing attestation is a gap). An id the module does not carry is one more failed control (the input contract
+# violation), counted in the total. passed + failed + not applicable = total_controls.
+_unknown_ids := {id | some id, _ in _given; not obligations[id]}
+
+_passed_rows := {id | some id; _ = applicable[id]; _attested(id)}
+
+# Not applicable only on positive evidence: the flag is declared (a boolean) and false. An undeclared flag is a
+# violation and its rows are failed, not skipped.
+_not_applicable_rows := {r.id |
+	some r in _rows
+	_in[r.gate] == false
+}
+
+total_controls := count(_rows) + count(_unknown_ids)
+
+not_applicable_controls := count(_not_applicable_rows)
+
+failed_controls := ((count(_rows) - count(_passed_rows)) - count(_not_applicable_rows)) + count(_unknown_ids)
+
+passed_controls := count(_passed_rows)
+
 compliance_report := {
 	"framework": framework,
 	"source": source,
 	"compliant": compliant,
-	"total_controls": 599, # contractor-obligation rows emitted from §§117.7–117.23 (see header)
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
+	"not_applicable_controls": not_applicable_controls,
 	"evaluated": count(applicable),
 	"attested": count([id | some id; _ = applicable[id]; _attested(id)]),
 	"flags": {k: object.get(_in, k, "undeclared") | some k, _ in _gates},

@@ -165,12 +165,27 @@ section_reports[s] := rep if {
 	}
 }
 
+# Counts of controls. A row is passed only when attested true; an applicable row that is not attested is failed (a
+# missing attestation is a gap). An id the module does not carry is one more failed control (the input contract
+# violation), counted in the total. passed + failed = total_controls.
+_unknown_ids := {id | some id, _ in _given; not paragraphs[id]}
+
+_passed_rows := {id | some id; _ = applicable[id]; _attested(id)}
+
+total_controls := count(_rows) + count(_unknown_ids)
+
+failed_controls := (count(_rows) - count(_passed_rows)) + count(_unknown_ids)
+
+passed_controls := count(_passed_rows)
+
 compliance_report := {
 	"framework": framework,
 	"source": source,
 	"compliant": compliant,
 	"standard_total": 34, # designated paragraphs (a)–(h) and enumerated sub-paragraphs of 10 CFR 73.54
-	"total_controls": count(_rows),
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"dated_obligations": dated_obligations,
 	"evaluated": count(applicable),
 	"attested": count([id | some id; _ = applicable[id]; _attested(id)]),

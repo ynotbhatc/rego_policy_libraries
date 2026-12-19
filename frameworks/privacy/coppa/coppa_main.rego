@@ -304,16 +304,29 @@ default entity_name := "unknown"
 
 entity_name := input.entity_name
 
+# ── Control counts ───────────────────────────────────────────────────────────
+# Each of the 21 controls is one rule that yields exactly one distinct finding
+# when the control is not met, which includes missing or mistyped evidence. A
+# control counts as passed only when its fact was collected and met, so on empty
+# input passed is 0 and failed is the total.
+
+_total_controls := 21
+
+failed_controls := min([_total_controls, count(violations)])
+
+passed_controls := _total_controls - failed_controls
+
 compliance_report := {
 	"framework": "COPPA (Children's Online Privacy Protection Rule)",
 	"version": "16 CFR Part 312, as amended 90 FR 16918 (effective 2025-06-23; compliance date 2026-04-22)",
 	"entity_name": entity_name,
 	"assessed_at": assessment_date,
 	"compliant": compliant,
-	"total_controls": 21,
+	"total_controls": _total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
-	"failed_controls": min([21, count(violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"area_summary": area_summary,
 	"scope_note": "Applies to operators of child-directed sites/services or with actual knowledge of collecting children's personal information. Program-level assessment over attestation/GRC facts; wire an authoritative source before treating results as evidence. Controls marked [2025] encode the 90 FR 16918 amendments.",
 }

@@ -73,6 +73,9 @@ failed_controls := count(f.failed_checks) if _document_supplied
 
 failed_controls := total_controls if not _document_supplied
 
+# Checks of this module met: total minus failed, so 0 when no document was supplied.
+passed_controls := total_controls - failed_controls
+
 # With benchmark results in the input (input.reports / input.findings, see package fedramp) the report gains
 # control_results, control_result_counts and benchmark_evidence, violations carries the benchmark gaps and
 # FAIL-CLOSED findings, and failed_control_ids also lists the baseline controls a benchmark gap fails.
@@ -91,6 +94,7 @@ _report := {
 	"violations": violations,
 	"violation_count": count(violations),
 	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"failed_control_ids": sort(f.failed_checks | {id | some id in f.benchmark_gap_ids}),
 	"total_controls": total_controls,
 	"controls_evaluated": sort(f.applicable_checks),

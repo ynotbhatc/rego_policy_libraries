@@ -298,6 +298,8 @@ compliance_report := {
 	"source": source,
 	"compliant": compliant,
 	"total_controls": count(subcategories),
+	"passed_controls": count({id | some id; _ = subcategories[id]; _true(id)}),
+	"failed_controls": count({id | some id; _ = subcategories[id]; not _true(id)}),
 	"standard_total": 100, # subcategory elements in the CPRT PF_1_0_0 export
 	"subcategories_total": count(subcategories),
 	"subcategories_achieved": count({id | some id; _ = subcategories[id]; _true(id)}),

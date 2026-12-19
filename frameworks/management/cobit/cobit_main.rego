@@ -225,15 +225,52 @@ default entity_name := "unknown"
 
 entity_name := input.entity_name
 
+# Controls are the 18 objective clusters, one rule and one finding each. The id is the text between
+# "COBIT " and the first colon. A cluster with no evidence is a finding (the evidence rule above), so a cluster is
+# passed only when its fact is the boolean true; on empty input every cluster fails and none passes.
+_control_ids := {
+	"EDM01",
+	"EDM02",
+	"EDM03",
+	"EDM04",
+	"EDM05",
+	"APO02",
+	"APO03",
+	"APO12",
+	"APO13",
+	"APO10",
+	"BAI06",
+	"BAI10",
+	"DSS01",
+	"DSS02",
+	"DSS05",
+	"MEA01",
+	"MEA02",
+	"MEA03",
+}
+
+_failed_ids contains id if {
+	some v in violations
+	id := trim_prefix(split(v, ":")[0], "COBIT ")
+	id in _control_ids
+}
+
+total_controls := count(_control_ids)
+
+failed_controls := count(_failed_ids)
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "COBIT 2019 Governance Attestation",
 	"standard": "COBIT 2019 (ISACA)",
 	"entity_name": entity_name,
 	"assessed_at": assessment_date,
 	"compliant": compliant,
-	"total_controls": 18,
+	"total_controls": total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
-	"failed_controls": min([18, count(violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"scope_note": "Attestation of governance-system existence at objective-cluster granularity. COBIT capability-level maturity assessment is not machine-assessable and is not claimed here. Technical substance behind APO13/DSS05 is assessed by the ISO 27001, NIST CSF, and CIS modules.",
 }
