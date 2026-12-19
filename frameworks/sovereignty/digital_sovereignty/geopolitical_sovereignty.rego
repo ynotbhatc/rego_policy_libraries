@@ -81,8 +81,9 @@ geopolitical_risk_register_current if {
 	review_ns := time.parse_rfc3339_ns(input.geopolitical_risk.last_risk_review_date)
 
 	# a date after the evaluation time is not evidence that the review was done
-	review_ns <= time.now_ns()
-	review_ns >= time.now_ns() - max_age_ns
+	now_ns := time.now_ns()
+	review_ns <= now_ns
+	review_ns >= now_ns - max_age_ns
 }
 
 # =============================================================================

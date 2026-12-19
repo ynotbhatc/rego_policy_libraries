@@ -190,8 +190,9 @@ tlpt_compliant if {
 	max_age_years_ns := (((input.dora.tlpt_frequency_years * 365) * 24) * 3600) * 1000000000
 
 	# a date after the evaluation time is not evidence that the test was done
-	tested_ns <= time.now_ns()
-	tested_ns >= time.now_ns() - max_age_years_ns
+	now_ns := time.now_ns()
+	tested_ns <= now_ns
+	tested_ns >= now_ns - max_age_years_ns
 }
 
 # =============================================================================

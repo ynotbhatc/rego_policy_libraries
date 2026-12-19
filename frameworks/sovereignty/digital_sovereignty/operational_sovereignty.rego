@@ -507,7 +507,7 @@ compliant if {
 _controls_without_evidence := {v.control | some v in _unreadable_evidence}
 
 # A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
-_reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
+_reported(id) := false if split(id, "_")[0] in _controls_without_evidence
 
 else := _predicates[id]
 
@@ -533,7 +533,7 @@ _predicates := {
 report := {
 	"domain": "Operational Sovereignty",
 	"compliant": compliant,
-	"controls": {id: _reported(id, ok) | some id, ok in _predicates},
+	"controls": {id: _reported(id) | some id, _ in _predicates},
 	"personnel_summary": {
 		"total_privileged": count([p | p := input.personnel[_]; not object.get(p, "access_level", null) in {"standard", "read_only"}]),
 		"in_jurisdiction": count([p | p := input.personnel[_]; not object.get(p, "access_level", null) in {"standard", "read_only"}; object.get(p, "location_country", "unknown") in input.approved_jurisdictions]),

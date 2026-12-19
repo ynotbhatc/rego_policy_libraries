@@ -91,8 +91,9 @@ redundancy_adequate if {
 	max_age_ns := ((input.cyber_resilience.redundancy.failover_test_frequency_days * 24) * 3600) * 1000000000
 
 	# a date after the evaluation time is not evidence that the activity was done
-	tested_ns <= time.now_ns()
-	tested_ns >= time.now_ns() - max_age_ns
+	now_ns := time.now_ns()
+	tested_ns <= now_ns
+	tested_ns >= now_ns - max_age_ns
 }
 
 # =============================================================================
@@ -106,8 +107,9 @@ recovery_tested_and_met_objectives if {
 	max_age_ns := ((input.cyber_resilience.backup_and_recovery.recovery_test_frequency_days * 24) * 3600) * 1000000000
 
 	# a date after the evaluation time is not evidence that the activity was done
-	tested_ns <= time.now_ns()
-	tested_ns >= time.now_ns() - max_age_ns
+	now_ns := time.now_ns()
+	tested_ns <= now_ns
+	tested_ns >= now_ns - max_age_ns
 }
 
 backup_immutable_and_sovereign if {
@@ -125,8 +127,9 @@ adversarial_testing_current if {
 	max_age_ns := ((input.cyber_resilience.adversarial_testing.red_team_frequency_days * 24) * 3600) * 1000000000
 
 	# a date after the evaluation time is not evidence that the activity was done
-	tested_ns <= time.now_ns()
-	tested_ns >= time.now_ns() - max_age_ns
+	now_ns := time.now_ns()
+	tested_ns <= now_ns
+	tested_ns >= now_ns - max_age_ns
 }
 
 # =============================================================================
@@ -140,8 +143,9 @@ ir_plan_tested_and_current if {
 	max_age_ns := ((input.cyber_resilience.incident_response.ir_plan_test_frequency_days * 24) * 3600) * 1000000000
 
 	# a date after the evaluation time is not evidence that the activity was done
-	tested_ns <= time.now_ns()
-	tested_ns >= time.now_ns() - max_age_ns
+	now_ns := time.now_ns()
+	tested_ns <= now_ns
+	tested_ns >= now_ns - max_age_ns
 }
 
 nation_state_scenario_covered if {
@@ -168,8 +172,9 @@ supply_chain_resilience_current if {
 	max_age_ns := ((input.cyber_resilience.supply_chain_resilience.assessment_frequency_days * 24) * 3600) * 1000000000
 
 	# a date after the evaluation time is not evidence that the activity was done
-	assessed_ns <= time.now_ns()
-	assessed_ns >= time.now_ns() - max_age_ns
+	now_ns := time.now_ns()
+	assessed_ns <= now_ns
+	assessed_ns >= now_ns - max_age_ns
 }
 
 # =============================================================================
@@ -195,8 +200,9 @@ board_oversight_current if {
 	max_age_ns := ((input.cyber_resilience.governance.board_cyber_resilience_review_frequency_days * 24) * 3600) * 1000000000
 
 	# a date after the evaluation time is not evidence that the activity was done
-	reviewed_ns <= time.now_ns()
-	reviewed_ns >= time.now_ns() - max_age_ns
+	now_ns := time.now_ns()
+	reviewed_ns <= now_ns
+	reviewed_ns >= now_ns - max_age_ns
 }
 
 staff_training_current if {
@@ -204,8 +210,9 @@ staff_training_current if {
 	max_age_ns := ((input.cyber_resilience.governance.cyber_resilience_training_frequency_days * 24) * 3600) * 1000000000
 
 	# a date after the evaluation time is not evidence that the activity was done
-	trained_ns <= time.now_ns()
-	trained_ns >= time.now_ns() - max_age_ns
+	now_ns := time.now_ns()
+	trained_ns <= now_ns
+	trained_ns >= now_ns - max_age_ns
 }
 
 # =============================================================================

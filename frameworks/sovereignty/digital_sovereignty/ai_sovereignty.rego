@@ -312,8 +312,9 @@ ai_bias_audit_conducted if {
 	audit_ns := time.parse_rfc3339_ns(input.ai_bias_fairness.last_audit_date)
 
 	# a date after the evaluation time is not evidence that the audit was done
-	audit_ns <= time.now_ns()
-	audit_ns >= time.now_ns() - max_age_ns
+	now_ns := time.now_ns()
+	audit_ns <= now_ns
+	audit_ns >= now_ns - max_age_ns
 }
 
 # Active fairness controls must be in place and monitored (GDPR Art. 13, EU AI Act §6)
@@ -567,7 +568,7 @@ compliant if {
 _controls_without_evidence := {v.control | some v in _unreadable_evidence}
 
 # A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
-_reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
+_reported(id) := false if split(id, "_")[0] in _controls_without_evidence
 
 else := _predicates[id]
 
@@ -593,7 +594,7 @@ _predicates := {
 report := {
 	"domain": "AI/ML Sovereignty",
 	"compliant": compliant,
-	"controls": {id: _reported(id, ok) | some id, ok in _predicates},
+	"controls": {id: _reported(id) | some id, _ in _predicates},
 	"service_summary": {
 		"total_ai_services": count(ai_services),
 		"saas_services": count([s | some s in ai_services; s.deployment_type == "saas"]),

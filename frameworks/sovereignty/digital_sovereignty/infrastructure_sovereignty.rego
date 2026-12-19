@@ -618,7 +618,7 @@ compliant if {
 _controls_without_evidence := {v.control | some v in _unreadable_evidence}
 
 # A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
-_reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
+_reported(id) := false if split(id, "_")[0] in _controls_without_evidence
 
 else := _predicates[id]
 
@@ -647,7 +647,7 @@ _predicates := {
 report := {
 	"domain": "Infrastructure Sovereignty",
 	"compliant": compliant,
-	"controls": {id: _reported(id, ok) | some id, ok in _predicates},
+	"controls": {id: _reported(id) | some id, _ in _predicates},
 	"provider_summary": {
 		"total_providers": count(_arr(object.get(_input, ["cloud_providers"], []))),
 		"foreign_providers": count([p | p := input.cloud_providers[_]; not object.get(p, "hq_country", "") in approved]),
