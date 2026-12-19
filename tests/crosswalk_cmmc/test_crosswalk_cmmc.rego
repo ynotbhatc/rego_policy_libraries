@@ -90,10 +90,52 @@ test_map_and_not_joined_partition_the_110_level_2_practices if {
 }
 
 test_every_entry_is_the_union_of_its_rev_3_requirements_source_controls if {
-	every pid, ctrls in _entry.map {
-		{c | some c in ctrls} == {c | some r3 in _entry.chain[pid].r3; some c in _r3[r3]}
+	every pid, _ in _entry.map {
 		_entry.chain[pid].r2 == substring(pid, 6, -1)
 	}
+	every pid, ctrls in {p: cs | some p, cs in _entry.map; not p in _from_rev2} {
+		count(_entry.chain[pid].r3) > 0
+		{c | some c in ctrls} == {c | some r3 in _entry.chain[pid].r3; some c in _r3[r3]}
+	}
+}
+
+# The eight practices whose Rev 3 requirement in the same slot states a different duty read NIST's controls for the
+# Rev 2 requirement (SP 800-171 Rev 2 Appendix D). Written out here, not derived: this is the table as printed, with
+# AU-2(3) and AU-8(1) carried as NIST's Rev 4 to Rev 5 comparison states.
+_from_rev2 := {p | some p, c in _entry.chain; c.r2_table}
+
+_rev2_expected := {
+	"AC.L2-3.1.1": {"AC-2", "AC-3", "AC-17"},
+	"AU.L2-3.3.1": {"AU-2", "AU-3", "AU-3(1)", "AU-6", "AU-11", "AU-12"},
+	"AU.L2-3.3.2": {"AU-2", "AU-3", "AU-3(1)", "AU-6", "AU-11", "AU-12"},
+	"AU.L2-3.3.3": {"AU-2"},
+	"AU.L2-3.3.7": {"AU-8", "SC-45(1)"},
+	"CM.L2-3.4.8": {"CM-7(4)", "CM-7(5)"},
+	"IA.L2-3.5.1": {"IA-2", "IA-3", "IA-5"},
+	"IA.L2-3.5.2": {"IA-2", "IA-3", "IA-5"},
+}
+
+test_eight_practices_read_rev_2_appendix_d if {
+	_from_rev2 == {p | some p, _ in _rev2_expected}
+	every p, want in _rev2_expected {
+		{c | some c in _entry.map[p]} == want
+		_entry.chain[p].r3 == []
+		count(_entry.chain[p].r3_not_followed) == 1
+	}
+	{p | some p in _entry.meta.read_from_rev2.practices} == _from_rev2
+}
+
+# Audit record generation (AU-12) is Rev 2 3.3.1 and 3.3.2, not 3.3.3 (review and update logged events), although
+# Rev 3 03.03.03 is generation. Before, an Open AU-12 rule failed 3.3.3 and left 3.3.1 and 3.3.2 alone.
+test_an_open_au_12_rule_fails_3_3_1_and_3_3_2_and_not_3_3_3 if {
+	some rule, ["AU-12"] in data.crosswalk.stig_800_53.map
+	r := cmmc.cmmc_compliance_report with input as _with(level_2_facts, rule, "Open")
+	r.benchmark_evidence.gap == ["AU.L2-3.3.1", "AU.L2-3.3.2"]
+	r.failed_practices == ["AU.L2-3.3.1", "AU.L2-3.3.2"]
+	some v in r.violations
+	contains(v, "CMMC AU.L2-3.3.1: benchmark results show a gap on SP 800-53 AU-12")
+	contains(v, "NIST SP 800-171 Rev 2 3.3.1 -> its controls in SP 800-171 Rev 2 Table D-3, page 66")
+	not contains(v, "source controls")
 }
 
 test_not_joined_practices_name_nists_reason_and_no_rev_3_requirement if {
@@ -108,7 +150,7 @@ test_the_meta_says_the_map_is_composed if {
 	contains(_entry.meta.composition, "two hops")
 	_entry.meta.second_hop.map == "nist_800_171_r3"
 	_entry.meta.second_hop.map_sha256 == data.crosswalk.framework_maps.maps.nist_800_171_r3.meta.map_sha256
-	_entry.meta.counts.relationships == {"carried": 77, "carried, renumbered": 1, "incorporated into": 21, "addressed by": 5, "withdrawn, no successor": 6}
+	_entry.meta.counts.relationships == {"Rev 2 Appendix D, not read through Rev 3": 8, "carried": 69, "carried, renumbered": 1, "incorporated into": 21, "addressed by": 5, "withdrawn, no successor": 6}
 }
 
 # Measured reach (docs/SPINE.md): of the 104 joined practices, 58 are reached by at least one STIG rule and 27

@@ -11,7 +11,7 @@ You need `git`, `curl` and Python 3.9 or newer. No lab, no account, no `sudo`.
 ```bash
 # 1. Fork the repository on GitHub, then:
 git clone https://github.com/<you>/rego_policy_libraries.git && cd rego_policy_libraries
-make dev                                  # .venv with OPA and the script dependencies
+make dev                                  # .venv with OPA and the script dependencies, then one module's tests
 source .venv/bin/activate
 
 # 2. See a policy work

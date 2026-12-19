@@ -310266,7 +310266,7 @@
        {
         "uuid": "c92a6f99-de93-598c-8109-b3bdcb0c7c6b",
         "control-id": "cmmc-cmmc-34",
-        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s; NIST's Rev 2 -> Rev 3 analysis, then NIST's Rev 3 source controls): %d mapped STIG rule(s) Open (%s); the practice fails regardless of its domain facts",
+        "description": "Evaluated by Rego package cmmc (frameworks/federal/cmmc/cmmc_main.rego): CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s%s): %d mapped STIG rule(s) Open (%s); the practice fails regardless of its domain facts",
         "props": [
          {
           "name": "label",

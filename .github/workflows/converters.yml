@@ -24,7 +24,13 @@ jobs:
           # needs more than the runner's 16 GB (v2.6.0 shipped with no assets for that reason).
           OPA_VERSION: "v1.23.2"
         run: |
-          curl -sL -o opa "https://github.com/open-policy-agent/opa/releases/download/${OPA_VERSION}/opa_linux_amd64"
+          set -euo pipefail
+          base="https://github.com/open-policy-agent/opa/releases/download/${OPA_VERSION}/opa_linux_amd64"
+          curl -fsSL -o opa_linux_amd64 "$base"
+          curl -fsSL -o opa.sha256 "${base}.sha256"
+          sha256sum -c opa.sha256
+          rm -f opa.sha256
+          mv opa_linux_amd64 opa
           chmod +x opa && sudo mv opa /usr/local/bin/opa && opa version
       - name: "Build"
         run: |

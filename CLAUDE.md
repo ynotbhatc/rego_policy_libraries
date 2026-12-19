@@ -2,13 +2,13 @@
 
 ## Purpose
 
-This repository is the **shared Rego policy library** consumed by every AAC (Ansible Automated Compliance) deployment and by the AAC Customer Portal. Every Rego policy here gets loaded into one of three OPA containers and queried by Ansible playbooks (compliance repo) or directly by the portal API.
+This repository is the **shared Rego policy library** consumed by every AAC (Ansible Automated Compliance) deployment and by the AAC Customer Portal. Every Rego policy here gets loaded into one of three OPA containers and queried by Ansible playbooks (AAC repo) or directly by the portal API.
 
 This is a **library**, not an application. It produces no binaries, runs no servers, and ships no playbooks. Its only deliverable is a tree of `.rego` files plus the unit tests that prove they evaluate correctly.
 
 Consumers pull this repo as a git submodule at a pinned commit. Today there are two consumers in the AAC ecosystem:
 
-- **`ynotbhatc/compliance`** → submodule at `policies/`
+- **`Ansible-Automated-Compliance/aac`** → submodule at `policies/`
 - **`ynotbhatc/AAC_Customer_Portal`** → reads policies via the loader playbook
 
 ## Repository structure
@@ -218,8 +218,8 @@ Don't write generic "compliance check failed" — auditors read these messages, 
 
 Every policy file documents its input shape at the top in a header comment. Inputs come from one of:
 
-- **Ansible fact-gathering modules** (compliance repo) for host-level benchmarks (CIS RHEL, STIG, etc.)
-- **The aac.m365 collection** (compliance repo, Microsoft Graph) for the SaaS benchmarks
+- **Ansible fact-gathering modules** (AAC repo) for host-level benchmarks (CIS RHEL, STIG, etc.)
+- **The aac.m365 collection** (AAC repo, Microsoft Graph) for the SaaS benchmarks
 - **AAP REST API extracts** for ansible/terraform enforcement
 - **The portal's policy_ingestion pipeline** for tenant-uploaded policies
 
@@ -250,20 +250,20 @@ test-count tripwire and the CIS-id checks on every PR. `make check` runs the sam
 plus `make metadata` (`scripts/check_metadata.py`); wiring that script into the workflow is a
 protected-path change and needs the `Approved-By` trailer. PRs are merged when CI is green.
 
-The compliance repo has its own CI that validates the submodule pointer; bumping the submodule there pulls in this library at the SHA you committed.
+The AAC repo has its own CI that validates the submodule pointer; bumping the submodule there pulls in this library at the SHA you committed.
 
 ## Conventions for new contributions
 
 1. Every new package carries the `# METADATA` block (see *Skill: policy metadata*); `make metadata` must pass
 2. New benchmark version: add as a new directory (`benchmarks/cis/rhel_10/`); do NOT mutate the previous version
 3. New framework: pick a parent under `frameworks/` (federal / financial / management / privacy / compliance / sovereignty / critical_infrastructure / regulatory) and ship a `<framework>_main.rego` master
-4. Always update the consumer side: bumping a policy doesn't help anyone until the compliance repo's submodule pointer advances and the loader playbook references it
+4. Always update the consumer side: bumping a policy doesn't help anyone until the AAC repo's submodule pointer advances and the loader playbook references it
 
 ## Cross-cutting conventions (apply across all AAC repos)
 
 - **podman not docker** — every container example here uses `podman`. If a vendor README says `docker run`, translate to `podman run`. No exceptions.
 - **RHEL not Ubuntu/Debian** — when a test fixture or example needs a host OS, default to RHEL 9 unless the policy specifically targets another distro.
-- **No lab IPs in policies or tests** — IPs like `192.168.4.62` (lab AAP) and `192.168.4.26` (lab utility host) are **lab-only**. They must never appear in:
+- **No lab IPs in policies or tests** — the private addresses of a maintainer's lab must never appear in:
   - Rego sample inputs (`sample_*_facts.json`)
   - Test fixtures
   - README examples
@@ -282,5 +282,5 @@ If you produce a customer-facing or auditor-facing document from this repo (comp
 - **OPA Rego language reference**: https://www.openpolicyagent.org/docs/latest/policy-language/
 - **OPA testing docs**: https://www.openpolicyagent.org/docs/latest/policy-testing/
 - **Rego v1 migration guide**: https://www.openpolicyagent.org/docs/latest/opa-1/
-- **Consumer (compliance repo)**: https://github.com/ynotbhatc/compliance
+- **Consumer (AAC repo)**: https://github.com/Ansible-Automated-Compliance/aac
 - **Consumer (portal repo)**: https://github.com/ynotbhatc/AAC_Customer_Portal

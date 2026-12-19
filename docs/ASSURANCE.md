@@ -13,12 +13,13 @@ offers in place of a name is evidence that can be checked.
 
 ## What runs on every change
 
-A pull request merges only when the required check **Check and Test Rego Policies** is green. It runs on the
-oldest supported OPA (1.10.0) and the newest pinned one (1.23.2). A weekly job runs the newest OPA release.
+A pull request merges only when the required check **Check and Test Rego Policies** is green. On a pull request it
+runs on the newest pinned OPA (1.23.2); after every merge it runs again on main with the oldest supported one (1.10.0)
+as well. A weekly job runs the newest OPA release.
 
 | Gate | What it proves | Reproduce |
 |---|---|---|
-| Unit tests | 61,382 tests pass (main at `cb75d518`, 2026-12-07, OPA 1.10.0 and 1.23.0) | `opa test . --ignore .github --ignore converters` |
+| Unit tests | 63,823 tests pass (main at `1acde08c`, 2026-12-19, OPA 1.10.0 and 1.23.2) | `opa test . --ignore .github --ignore converters` |
 | Strict compile on two OPA versions | Every module compiles, including on its own with no other package loaded | `make lint`, `make check-per-file-load` |
 | Bad-input harness | About 70,000 generated cases: a fact that is missing, null, wrongly typed or a string where a boolean is expected never produces a pass | `make check-bad-input` |
 | Empty input | Every framework entrypoint reports `compliant: false` with a `FAIL-CLOSED` reason when given no facts | `make check-no-data` |

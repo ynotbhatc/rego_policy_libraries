@@ -93,7 +93,7 @@ Wiring it into a CI job, Conftest, Gatekeeper or Kubewarden: [docs/INTEGRATIONS.
 
 ## How it works
 
-- **One entrypoint per framework.** `data.<key>.main.compliance_report`, where `<key>` is the framework's name (`cis_rhel9`, `stig_rhel9`, `nist_800_53`, `pci_dss`, `as9100d` …). You do not need to know how a framework is organised inside.
+- **One entrypoint per framework.** For nearly every framework it is `data.<key>.main.compliance_report`, where `<key>` is the framework's name (`cis_rhel9`, `stig_rhel9`, `nist_800_53`, `pci_dss`, `as9100d` …). You do not need to know how a framework is organised inside. [docs/LOOKUP.md](docs/LOOKUP.md) gives the exact entrypoint of each one, including the few that differ.
 - **One report shape.** `compliant`, counts of passed and failed controls, a percentage, and a `violations` list that names each control. Sections are reported separately when a framework has them.
 - **Facts in, decisions out.** Policies read only their input. They perform no I/O, call no services and need no data documents, so they run the same in OPA, Enterprise OPA, Conftest, Gatekeeper, Kubewarden and Trivy.
 - **Fails closed.** Missing facts fail. A control whose evidence is absent fails with an "evidence missing" violation rather than passing by default. The gate catches empty input; sparse or wrongly shaped input still evaluates, so send what the module header asks for.
@@ -167,7 +167,7 @@ For language models and other tools that read plain text, the site publishes a s
 
 ## Machine-readable outputs
 
-The evaluation output and the policy source generate the artefacts an authorisation package needs, validated in CI against the OSCAL 1.2.3 schemas and committed under [`converters/exports/oscal/dist/`](converters/exports/oscal/): catalogs (one per framework, 239 catalogs, 27,896 controls, each with the Rego file that evaluates it), NIST and FedRAMP profiles, a component definition, and assessment results built from any `compliance_report` run. SARIF and OCSF exports sit beside them. Control mappings come only from authoritative tables (DISA's CCI map, NIST's baselines), never by hand. [`converters/README.md`](converters/README.md) lists every packaging target, interchange format and per-engine generator (WASM, signed bundles, Ansible, SCAP, InSpec, Wazuh, CEL/Kyverno, Azure Policy, AWS Config, Steampipe, Sentinel, Sigma, Prowler).
+The evaluation output and the policy source generate the artefacts an authorisation package needs, validated in CI against the OSCAL 1.2.3 schemas and committed under [`converters/exports/oscal/dist/`](converters/exports/oscal/): catalogs (one per framework, 239 catalogs, 27,896 controls, each with the Rego file that evaluates it), NIST and FedRAMP profiles, a component definition, and assessment results built from any `compliance_report` run. SARIF and OCSF exports sit beside them. Control mappings come only from authoritative tables (DISA's CCI map, NIST's baselines), never by hand. [`converters/README.md`](converters/README.md) lists every packaging target and interchange format and says which ones ship. Shipping today: the OPA bundle (unsigned), WASM, Gatekeeper, Kubewarden, Conftest and Terraform platforms. Bundle signing and the per-engine generators (Ansible, SCAP, InSpec, Wazuh, CEL/Kyverno, Azure Policy, AWS Config, Steampipe, Sentinel, Sigma, Prowler) are planned, not built.
 
 ## Requirements
 

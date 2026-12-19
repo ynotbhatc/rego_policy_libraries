@@ -23,8 +23,13 @@ jobs:
         env:
           OPA_VERSION: "1.23.2"
         run: |
-          curl -sL -o opa \
-            "https://github.com/open-policy-agent/opa/releases/download/v${OPA_VERSION}/opa_linux_amd64_static"
+          set -euo pipefail
+          base="https://github.com/open-policy-agent/opa/releases/download/v${OPA_VERSION}/opa_linux_amd64_static"
+          curl -fsSL -o opa_linux_amd64_static "$base"
+          curl -fsSL -o opa.sha256 "${base}.sha256"
+          sha256sum -c opa.sha256
+          rm -f opa.sha256
+          mv opa_linux_amd64_static opa
           chmod +x opa
           sudo mv opa /usr/local/bin/opa
           opa version
@@ -32,11 +37,13 @@ jobs:
       - name: Install oras ${{ env.ORAS_VERSION }}
         env:
           ORAS_VERSION: "1.2.2"
+          ORAS_SHA256: "bff970346470e5ef888e9f2c0bf7f8ee47283f5a45207d6e7a037da1fb0eae0d"
         run: |
-          # pipefail and curl -f: a failed download must stop the step, not leave tar reading an error page
-          set -o pipefail
-          curl -fsSL "https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION}/oras_${ORAS_VERSION}_linux_amd64.tar.gz" \
-            | tar -xz -C /tmp/ oras
+          # a failed download, or one that is not the pinned file, stops the step
+          set -euo pipefail
+          curl -fsSL -o /tmp/oras.tgz "https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION}/oras_${ORAS_VERSION}_linux_amd64.tar.gz"
+          echo "${ORAS_SHA256}  /tmp/oras.tgz" | sha256sum -c -
+          tar -xzf /tmp/oras.tgz -C /tmp/ oras
           sudo mv /tmp/oras /usr/local/bin/oras
           oras version
 

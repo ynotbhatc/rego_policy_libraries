@@ -38,7 +38,7 @@ it does not yet.
 | `nist_csf_2_0` | 106 Subcategories | 736 | NIST OLIR informative reference 186, CSF 2.0 → SP 800-53 Rev 5.2.0 (posted 2025-11-17) | authoritative |
 | `nist_800_171_r3` | 97 requirements | 157 | NIST CPRT export of SP 800-171 Rev 3: each requirement's source controls (published May 2024) | authoritative |
 | `iso_27001_2022` | 91 Annex A controls + 30 clauses | 643 | NIST OLIR informative reference 155, SP 800-53 Rev 5 → ISO/IEC 27001:2022, inverted (posted 2023-11-13) | authoritative |
-| `cmmc_l2_via_800_171_r3` | 104 of 110 CMMC Level 2 practices | 205 | **composed** from two NIST files: the SP 800-171 Rev 2 → Rev 3 change analysis (May 2024), then `nist_800_171_r3` | authoritative (each hop); the composition is the library's |
+| `cmmc_l2_via_800_171_r3` | 104 of 110 CMMC Level 2 practices | 217 | **composed** from NIST files: the SP 800-171 Rev 2 → Rev 3 change analysis (May 2024), then `nist_800_171_r3`; eight practices from SP 800-171 Rev 2 Appendix D | authoritative (each hop); the composition is the library's |
 | `irs_1075_2021` | 376 controls of Pub 1075 Section 4.0 (186 base, 190 enhancements) | identity | IRS Publication 1075 (Rev. 11-2021), Section 4.0, pages 88 to 187 | authoritative |
 | `cms_mars_e_2_0_via_r4_r5` | 337 of 352 MARS-E 2.0 rows | 368 | each row is a SP 800-53 **Rev 4** control (CMS); Rev 4 → Rev 5 from NIST's comparison workbook and NIST's Appendix J mapping | authoritative (NIST's statement per row); CMS states no Rev 5 control |
 | `cis_controls_v8` | 0 shipped | 0 | CIS Controls v8.1 → SP 800-53 Rev 5 workbook, CC BY-NC-ND 4.0 | **pending**: not redistributable here; build it locally (below) |
@@ -68,11 +68,16 @@ What the generator does with the sources, so the numbers can be checked against 
   (`sp800-171r2-to-r3-analysis.xlsx`, sheet "Change Analysis 800-171 R2-R3") marks each Rev 2 requirement No
   Significant Change, Significant Change, Minor Change or Withdrawn (with New ODP where parameters were added), and
   for a withdrawn one gives NIST's reason. The practice takes the source controls of the Rev 3 requirement(s) it is
-  carried into: 77 carried under the same number, 1 renumbered (3.12.4 → 03.15.02), 21 "Incorporated into" one or
+  carried into: 69 carried under the same number, 1 renumbered (3.12.4 → 03.15.02), 21 "Incorporated into" one or
   two requirements, 5 "Addressed by" one to seven (a union: `SC.L2-3.13.3` reads the source controls of 03.01.01 …
   03.01.07). Six are withdrawn with no successor (3.5.6, 3.5.8, 3.5.9 "Consistency with SP 800-53"; 3.7.1, 3.13.2
   "Recategorized as NCO"; 3.13.14 "Technology-specific"): they are in `not_joined` with the reason and never get a
-  verdict. The entry's `chain` keeps, per practice, the Rev 2 id, the Rev 3 id(s) and NIST's label, and
+  verdict. **Eight practices are not read through Rev 3** (3.1.1, 3.3.1, 3.3.2, 3.3.3, 3.3.7, 3.4.8, 3.5.1, 3.5.2):
+  the Rev 3 requirement with the same number states a different duty (Rev 2 3.3.3 is reviewing logged events, Rev 3
+  03.03.03 is generating audit records). They take the controls NIST prints for the Rev 2 requirement in SP 800-171
+  Rev 2, Appendix D. Those tables give 3.1.1/3.1.2, 3.3.1/3.3.2 and 3.5.1/3.5.2 one shared list per pair, so each
+  practice takes the whole list. The tables use Rev 4 ids; AU-2(3) and AU-8(1) are carried to AU-2 and SC-45(1), as
+  NIST's Rev 4 to Rev 5 comparison states. The entry's `chain` keeps, per practice, the Rev 2 id, the Rev 3 id(s) and NIST's label, and
   `meta.chain_sha256` covers it. The withdrawal texts are checked against the CPRT export's: they differ for 03.01.13
   (workbook "Incorporated into 03.01.12.", CPRT "Addressed by 03.13.08."; the map follows the workbook, the hop the
   library chose, and carries the CPRT text on the chain as `final_rev3_cprt_withdraw_reason`) and 03.08.06 (same

@@ -485,7 +485,8 @@ _report := {
 # cmmc_l2_via_800_171_r3 in crosswalk/framework_maps/data.json, generated from two NIST statements: NIST's
 # SP 800-171 Rev 2 -> Rev 3 change analysis names the Rev 3 requirement(s) each Rev 2 requirement (= Level 2
 # practice) is carried into, and the nist_800_171_r3 map gives their source controls. The chain (Rev 2 id,
-# Rev 3 id(s), NIST's change label) is printed with every verdict. The rule NIST SP 800-171 applies:
+# Rev 3 id(s), NIST's change label) is printed with every verdict. Eight practices whose Rev 3 requirement in the same
+# slot states a different duty take NIST's controls for the Rev 2 requirement (SP 800-171 Rev 2 Appendix D) instead. The rule NIST SP 800-171 applies:
 #   1. a gap on any mapped control fails the practice, whatever its domain facts say; a Level 1 practice
 #      fails with every Level 2 requirement it carries (b.1.ix = 3.10.3 + 3.10.4 + 3.10.5);
 #   2. a satisfied verdict is recorded on the practice and changes nothing else;
@@ -574,7 +575,14 @@ _bench_rule_list(rules) := concat(", ", rules) if {
 
 _chain_text(pid) := sprintf("NIST SP 800-171 Rev 2 %s -> Rev 3 %s (%s) -> source controls", [c.r2, concat(", ", c.r3), c.relationship]) if {
 	c := _bench_chain[pid]
+	count(c.r3) > 0
+} else := sprintf("NIST SP 800-171 Rev 2 %s -> its controls in %s", [c.r2, c.r2_table]) if {
+	c := _bench_chain[pid]
 } else := sprintf("%s -> Rev 3 -> source controls (chain not loaded)", [pid])
+
+_chain_source(pid) := "" if {
+	_bench_chain[pid].r2_table
+} else := "; NIST's Rev 2 -> Rev 3 analysis, then NIST's Rev 3 source controls"
 
 practice_findings contains msg if {
 	some x in practice_scope
@@ -582,7 +590,7 @@ practice_findings contains msg if {
 	b := _bench[level_2_id(r)]
 	b.status == "gap"
 	gap_controls := sort([c | some c, st in b.controls; st == "gap"])
-	msg := sprintf("CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s; NIST's Rev 2 -> Rev 3 analysis, then NIST's Rev 3 source controls): %d mapped STIG rule(s) Open (%s); the practice fails regardless of its domain facts", [x.id, concat(", ", gap_controls), _chain_text(level_2_id(r)), count(b.open_rules), _bench_rule_list(b.open_rules)])
+	msg := sprintf("CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s%s): %d mapped STIG rule(s) Open (%s); the practice fails regardless of its domain facts", [x.id, concat(", ", gap_controls), _chain_text(level_2_id(r)), _chain_source(level_2_id(r)), count(b.open_rules), _bench_rule_list(b.open_rules)])
 }
 
 input_contract_findings contains "CMMC benchmark results: FAIL-CLOSED - benchmark results were supplied (input.reports / input.findings) but the crosswalk (crosswalk/correlation.rego, crosswalk/framework_overlay.rego, crosswalk/stig_800_53/data.json and the cmmc_l2_via_800_171_r3 map in crosswalk/framework_maps/data.json) is not loaded, so no technical verdict could be taken; this is not a passing result" if {
@@ -622,7 +630,7 @@ _bench_outside := sort({c | some c, _ in spine.control_evidence; not c in _bench
 
 _bench_rule := "A benchmark gap on any mapped SP 800-53 control fails the practice, and every Level 1 practice that carries the same requirement, regardless of its domain facts. A satisfied benchmark verdict is recorded on the practice and changes nothing else. Benchmark results never turn a practice into a pass."
 
-_bench_source := "crosswalk.framework_overlay: STIG rule id -> CCI -> NIST SP 800-53 (DISA) -> CMMC Level 2 practice through a composed map: NIST's SP 800-171 Rev 2 -> Rev 3 change analysis, then NIST's Rev 3 source controls (CPRT export); base-control granularity"
+_bench_source := "crosswalk.framework_overlay: STIG rule id -> CCI -> NIST SP 800-53 (DISA) -> CMMC Level 2 practice through a composed map: NIST's SP 800-171 Rev 2 -> Rev 3 change analysis, then NIST's Rev 3 source controls (CPRT export), or SP 800-171 Rev 2 Appendix D for eight practices; base-control granularity"
 
 _bench_scope := "Level 2 practices (110), and Level 1 through the Level 2 requirements each carries. Not covered: the 24 Level 3 (SP 800-172) practices, which no map reaches."
 
