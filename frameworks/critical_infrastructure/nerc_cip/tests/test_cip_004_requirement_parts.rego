@@ -336,18 +336,15 @@ test_r6_3_planned_termination_is_still_active if {
 	rep(doc).compliant == true
 }
 
-# TODO(owner): a person whose access_level is absent or not one of the three authorized
-# access levels is treated as having no access, so training, PRA and authorization records
-# are not required (the same pattern as impact_categorization in the other CIP modules). This
-# test locks the current behaviour.
-test_person_with_undeclared_access_level_is_out_of_scope_today if {
+# A person whose access_level is absent or not a string cannot be placed in or out of scope, so the per-person
+# requirements (training, PRA, authorization, review) cannot be judged: they fail, never pass over the person.
+test_person_with_undeclared_access_level_fails_the_per_person_requirements if {
 	doc := json.patch(all_pass, [{"op": "add", "path": "/personnel/-", "value": {"person_id": "p3", "cyber_security_training": {"record_maintained": true}}}])
-	rep(doc).compliant == true
+	rep(doc).compliant == false
 }
 
-# TODO(owner): a person whose employment_status is absent or not "terminated" is not
-# checked for R5.1 or R5.4. This test locks the current behaviour.
-test_person_with_undeclared_employment_status_is_not_terminated_today if {
+# A person with neither an access level nor a termination status cannot be judged: the requirements fail.
+test_person_with_neither_access_level_nor_status_fails if {
 	doc := set_leaf(set_leaf(all_pass, "/personnel/1/employment_status", "<absent>"), "/personnel/1/access_revocation", "<absent>")
-	rep(doc).compliant == true
+	rep(doc).compliant == false
 }

@@ -43,7 +43,15 @@ compliant := f.fedramp_compliant
 impact_level := input.impact_level
 assessed_at := input.assessment_date
 
-violations := f.all_violations
+# With no input document at all every rule that reads `input` is undefined and raises nothing, so the
+# framework reports no finding for most areas. No document is no evidence: every control is failed.
+default _document_supplied := false
+
+_document_supplied if is_object(input)
+
+violations := f.all_violations if _document_supplied
+
+violations := array.concat(f.all_violations, ["FAIL-CLOSED: no input document was supplied; nothing was assessed and this is not a passing result"]) if not _document_supplied
 
 # Per-area summaries — recomputed locally instead of pulling from the
 # upstream report (which is input-dependent).
@@ -59,7 +67,11 @@ default kev_note := "KEV due dates were not assessed: no continuous_monitoring.k
 
 kev_note := "KEV due dates assessed from continuous_monitoring.kev_findings" if f.kev_assessed
 
-failed_controls := count(f.failed_checks)
+default failed_controls := 0
+
+failed_controls := count(f.failed_checks) if _document_supplied
+
+failed_controls := total_controls if not _document_supplied
 
 # With benchmark results in the input (input.reports / input.findings, see package fedramp) the report gains
 # control_results, control_result_counts and benchmark_evidence, violations carries the benchmark gaps and

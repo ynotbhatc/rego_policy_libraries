@@ -537,6 +537,21 @@ default pod_name := "unknown"
 
 pod_name := object.get(input.pod, ["metadata", "name"], "unknown")
 
+# A control, not a finding: "PSS baseline (sysctls): ..." and "PSS restricted (seccomp): ..." name their control, and one
+# control can raise a finding for each offending container. A finding that names none (a manifest that cannot be
+# read) counts as its own.
+_control_key(msg) := m[0][1] if {
+	m := regex.find_all_string_submatch_n(`^PSS (?:baseline|restricted) \(([^)]+)\)`, msg, 1)
+	count(m) > 0
+}
+
+_control_key(msg) := msg if not regex.match(`^PSS (?:baseline|restricted) \(`, msg)
+
+# With no pod manifest nothing was assessed: every control is unassessed, not passed.
+failed_controls := 18 if not pod_present
+
+failed_controls := min([18, count({_control_key(m) | some m in effective_violations})]) if pod_present
+
 compliance_report := {
 	"framework": "Kubernetes Pod Security Standards",
 	"version": "kubernetes.io Pod Security Standards (baseline + restricted; field lists as of 2026-09)",
@@ -548,7 +563,8 @@ compliance_report := {
 	"total_controls": 18,
 	"violations": effective_violations,
 	"violation_count": count(effective_violations),
-	"failed_controls": min([18, count(effective_violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": 18 - failed_controls,
 	"baseline_violation_count": count(baseline_violations),
 	"restricted_additional_violation_count": count(restricted_violations),
 	"scope_note": "Evaluates one Pod manifest (input.pod) or workload pod template. 12 baseline controls + 6 restricted controls; a control may emit multiple findings (one per offending container/volume/field). Default target profile is restricted — pass pss_profile: baseline to opt down explicitly.",

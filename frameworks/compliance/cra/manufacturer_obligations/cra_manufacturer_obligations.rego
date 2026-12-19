@@ -183,10 +183,20 @@ compliant if count(violation) == 0
 # controls_evaluated: the 11 yes/no checks above and the length of the support period (Art.13(8)), one check
 # with two branches that cannot both fire (the five-year floor, or the expected use time when that is shorter).
 # cra.vulnerability_handling counts it the same way.
+# One finding stands for each gate fact that was not stated, but a gate can switch on more than one check. The
+# checks beyond the first cannot be judged either: [gate fact, checks beyond the first it switches on].
+_gated_beyond_first := [[["manufacturer", "support_period", "declared"], 1]]
+
+controls_unassessed := sum(array.concat([0], [n |
+	some [path, n] in _gated_beyond_first
+	not is_boolean(_fact(_root, path))
+]))
+
 compliance_report := {
 	"family": "Article 13",
 	"name": "Manufacturer obligations",
 	"controls_evaluated": 12,
+	"controls_unassessed": controls_unassessed,
 	"violations": violation,
 	"violation_count": count(violation),
 	"good_practice_evaluated": 2,

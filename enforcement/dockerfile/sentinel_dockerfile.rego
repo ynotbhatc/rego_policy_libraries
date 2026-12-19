@@ -298,34 +298,59 @@ violation_df_013 contains msg if {
 # Aggregate
 # ---------------------------------------------------------------------------
 
+# SENTINEL-DF-000 — The Dockerfile must be readable. A document that holds no instruction list is not a Dockerfile:
+# the other rules would find nothing to object to in it, so it is denied, never waved through.
+violation_df_000 contains "SENTINEL-DF-000: Malformed Dockerfile: input.instructions must be a non-empty list of instructions (each an object whose cmd is a Dockerfile instruction); nothing was evaluated" if {
+	not _instructions_readable
+}
+
+default _instructions_readable := false
+
+_instructions_readable if {
+	is_array(object.get(input, "instructions", null))
+	count(input.instructions) > 0
+	every i in input.instructions {
+		is_object(i)
+		upper(object.get(i, "cmd", "")) in dockerfile_instructions
+	}
+}
+
+dockerfile_instructions := {
+	"FROM", "RUN", "CMD", "LABEL", "MAINTAINER", "EXPOSE", "ENV", "ADD", "COPY", "ENTRYPOINT", "VOLUME", "USER", "WORKDIR",
+	"ARG", "ONBUILD", "STOPSIGNAL", "HEALTHCHECK", "SHELL",
+}
+
 all_violations := array.concat(
-	array.concat(
-		[v | some v in violation_df_001],
-		[v | some v in violation_df_002],
-	),
+	[v | some v in violation_df_000],
 	array.concat(
 		array.concat(
-			[v | some v in violation_df_003],
-			[v | some v in violation_df_004],
+			[v | some v in violation_df_001],
+			[v | some v in violation_df_002],
 		),
 		array.concat(
 			array.concat(
-				[v | some v in violation_df_005],
-				[v | some v in violation_df_006],
+				[v | some v in violation_df_003],
+				[v | some v in violation_df_004],
 			),
 			array.concat(
 				array.concat(
-					[v | some v in violation_df_007],
-					[v | some v in violation_df_009],
+					[v | some v in violation_df_005],
+					[v | some v in violation_df_006],
 				),
 				array.concat(
 					array.concat(
-						[v | some v in violation_df_010],
-						[v | some v in violation_df_011],
+						[v | some v in violation_df_007],
+						[v | some v in violation_df_009],
 					),
 					array.concat(
-						[v | some v in violation_df_012],
-						[v | some v in violation_df_013],
+						array.concat(
+							[v | some v in violation_df_010],
+							[v | some v in violation_df_011],
+						),
+						array.concat(
+							[v | some v in violation_df_012],
+							[v | some v in violation_df_013],
+						),
 					),
 				),
 			),

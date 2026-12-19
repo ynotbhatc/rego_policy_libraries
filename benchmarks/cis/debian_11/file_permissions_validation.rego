@@ -36,10 +36,12 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat([v | some v in critical_file_violations], [v | some v in world_writable_violations]),
 	array.concat([v | some v in ownership_violations], [v | some v in suid_sgid_violations]),
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 # CIS 6.1.x: Critical system file permissions
 critical_file_violations contains msg if {
@@ -215,11 +217,18 @@ suid_sgid_violations contains msg if {
 	msg := sprintf("CIS 6.1.13: evidence missing — suid_files.unknown_binaries[%d].%s %s", [i, key, row_flag_problem(row, key)])
 }
 
+# a fact that is present in the input document, whatever it holds (null included): an optional fact that is sent
+# must be what it says it is
+fact_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	_ = parent[path[count(path) - 1]]
+}
+
 # critical_files.non_compliant_count is the collector's own tally of the analysis rows: optional (the rows are
 # judged one by one above), but a number when sent
 critical_file_violations contains msg if {
+	fact_sent(["critical_files", "non_compliant_count"])
 	v := object.get(input_doc, ["critical_files", "non_compliant_count"], null)
-	not is_null(v)
 	not is_number(v)
 	msg := sprintf("CIS 6.1.x: evidence missing — critical_files.non_compliant_count is not a number (got %s)", [type_name(v)])
 }
@@ -343,6 +352,34 @@ text_problem(obj, key) := "is empty" if trim_space(object.get(obj, key, null)) =
 critical_file_violations contains msg if {
 	some i, row in input.critical_files.analysis
 	msg := sprintf("CIS 6.1.x: evidence missing — critical_files.analysis[%d].file %s", [i, text_problem(row, "file")])
+}
+
+# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
+# A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
+control_facts := {
+	"6.1.2": [[["critical_files", "analysis"], []]],
+	"6.1.4": [[["critical_files", "analysis"], []]],
+	"6.1.6": [[["critical_files", "analysis"], []]],
+	"6.1.8": [[["critical_files", "analysis"], []]],
+}
+
+control_facts_violations contains msg if {
+	some id, facts in control_facts
+	some [path, gates] in facts
+	every gate in gates {
+		object.get(input_doc, gate, null) == true
+	}
+	fact_unknown(path)
+	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+fact_unknown(path) if is_null(object.get(input_doc, path, null))
+
+fact_unknown(path) if {
+	[_, x] := walk(object.get(input_doc, path, null))
+	is_null(x)
 }
 
 report := {

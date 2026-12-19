@@ -43,10 +43,12 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat([v | some v in service_violations], [v | some v in config_violations]),
 	array.concat([v | some v in rules_violations], [v | some v in permission_violations]),
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 # CIS 4.1.1.1: audit must be present
 service_violations contains msg if {
@@ -363,6 +365,33 @@ permission_violations contains msg if {
 	some key, ctl in log_permission_fields
 	is_null(object.get(input.auditd.log_permissions, key, null))
 	msg := sprintf("CIS %s: evidence missing — auditd.log_permissions.%s not collected", [ctl, key])
+}
+
+# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
+# A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
+control_facts := {
+	"4.1.2.2": [[["auditd", "config"], []]],
+	"4.1.3.21": [[["auditd", "active_rules"], []]],
+	"4.1.4.2": [[["auditd", "log_permissions"], []]],
+}
+
+control_facts_violations contains msg if {
+	some id, facts in control_facts
+	some [path, gates] in facts
+	every gate in gates {
+		object.get(input_doc, gate, null) == true
+	}
+	fact_unknown(path)
+	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+fact_unknown(path) if is_null(object.get(input_doc, path, null))
+
+fact_unknown(path) if {
+	[_, x] := walk(object.get(input_doc, path, null))
+	is_null(x)
 }
 
 report := {

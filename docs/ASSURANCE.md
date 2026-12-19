@@ -1,7 +1,7 @@
 # Assurance: how this library is checked
 
-**Version:** v1.0
-**Date:** 2026-12-07
+**Version:** v1.1
+**Date:** 2026-12-20
 **Authors:** Tim Coulter (Red Hat) with Claude (Anthropic)
 
 This page is for someone deciding whether to rely on the library. It lists the gates every change passes, the
@@ -31,7 +31,7 @@ as well. A weekly job runs the newest OPA release.
 | Published bundle | The OPA bundle is built and its tests run against the built bundle | `make check-bundle` |
 | No copied benchmark text | CIS recommendation text is not reproduced | `make check-cis-verbatim` |
 
-Each framework key has a generated JSON Schema for the facts it reads (261 under [`schemas/input/`](../schemas/input/)),
+Each framework key has a generated JSON Schema for the facts it reads (277 under [`schemas/input/`](../schemas/input/)),
 so a caller can validate its input before evaluation.
 
 ## Reviews and what they found
@@ -48,21 +48,26 @@ fixed, each fix carries a regression test, and the same defect is then searched 
 | 2026-11-23 | Independent weekly audit | Whole library | Counts, missing-evidence gates, citations, NERC CIP versions | [#359](https://github.com/ynotbhatc/rego_policy_libraries/pull/359) |
 | 2026-11-24 | Independent weekly audit | Whole library | A class of fail-open: string booleans and missing facts could pass. Closed across the library | [#361](https://github.com/ynotbhatc/rego_policy_libraries/pull/361), [#360](https://github.com/ynotbhatc/rego_policy_libraries/pull/360) |
 | 2026-11-30 | Independent weekly audit | Whole library | CSA CCM control ids and IEC 62443-3-2 numbering wrong | [#376](https://github.com/ynotbhatc/rego_policy_libraries/pull/376) |
-| 2026-12-04 | Threshold review against source documents | Numeric thresholds across the library | About 73 findings, concentrated in older modules and regulatory frameworks | Open; see below |
+| 2026-12-04 | Threshold review against source documents | Numeric thresholds across the library | About 73 findings, concentrated in older modules and regulatory frameworks | Closed in 2.8.0: [#439](https://github.com/ynotbhatc/rego_policy_libraries/pull/439) |
 | 2026-12-05 | Independent re-read against DISA check text | 37 new STIGs: every high-severity rule and a seeded sample of the rest | About 74 defects, fixed at the generators before release | [#391](https://github.com/ynotbhatc/rego_policy_libraries/pull/391) |
 | 2026-12-06 | Multi-agent code review (Claude Code ultrareview) | The 800-53 spine: crosswalk, generators and the six modules that read it | 8 findings, all fixed | [#395](https://github.com/ynotbhatc/rego_policy_libraries/pull/395) |
-| 2026-12-07 | Independent weekly audit | Whole library; six frameworks sampled for the first time | 23 NYCRR 500 cited pre-amendment paragraphs with the two retention periods reversed; Cyber Resilience Act citations; the public site two releases behind; seven CSA CCM checks under the wrong control; test timeouts on the oldest OPA | This release |
+| 2026-12-07 | Independent weekly audit | Whole library; six frameworks sampled for the first time | 23 NYCRR 500 cited pre-amendment paragraphs with the two retention periods reversed; Cyber Resilience Act citations; the public site two releases behind; seven CSA CCM checks under the wrong control; test timeouts on the oldest OPA | [#398](https://github.com/ynotbhatc/rego_policy_libraries/pull/398) |
+| 2026-12-14 | Independent weekly audit | Whole library | NIST SP 800-171 Rev 3 duties read from Rev 2, HITRUST ids, NY DFS and DORA inventory evidence | [#412](https://github.com/ynotbhatc/rego_policy_libraries/pull/412), [#439](https://github.com/ynotbhatc/rego_policy_libraries/pull/439) |
+| 2026-12-19 | Grade against a written rubric by a reviewer that did not write the code | Whole repository | Seven Medium findings: release archives without a licence file, CI steps that could hide a failure, claims the labels did not support, eight CMMC practices joined to the wrong duty | [#457](https://github.com/ynotbhatc/rego_policy_libraries/pull/457), [#458](https://github.com/ynotbhatc/rego_policy_libraries/pull/458), [#459](https://github.com/ynotbhatc/rego_policy_libraries/pull/459) |
+| 2026-12-20 | Passing inputs written for every framework, then mutated by the harness | 50 framework keys | Policies that passed on missing evidence, and a report that counted controls it does not check (AI governance, AMI, SAP, digital sovereignty, CIS RHEL 10) | [#461](https://github.com/ynotbhatc/rego_policy_libraries/pull/461) |
+| 2026-12-20 | Second grade against the rubric, a different reviewer | Whole repository | Reports that counted controls nobody assessed as passed, although the verdict was "not compliant"; a Terraform change gate that allowed a write without its planned state; numbers sent as `true` or null | CHANGELOG, Unreleased |
 
 The full account of each fix is in [CHANGELOG.md](../CHANGELOG.md), which marks every change that makes a result
 stricter.
 
 ## What is not verified
 
-- **Thresholds in older modules.** The review of 2026-12-04 found about 73 values or conditions that differ from
-  their source, most in modules written without the publisher's file in hand (CIS Debian 11, Ubuntu 20.04,
-  MySQL 8, Oracle Database 19c, vCenter, Microsoft 365 v7) and in some regulatory frameworks. They are not yet
-  fixed. The current CIS Linux and Windows benchmarks and the STIGs for RHEL 9, RHEL 10 and Oracle Linux matched
-  their sources on every threshold checked.
+- **Some ids and thresholds.** The threshold review of 2026-12-04 is closed, but a few modules still wait for their source
+  document: the numbers in NISTIR 7628 ([#432](https://github.com/ynotbhatc/rego_policy_libraries/issues/432)), the section layout of IRS Publication 1075
+  ([#433](https://github.com/ynotbhatc/rego_policy_libraries/issues/433)) and two SWIFT CSCF controls ([#436](https://github.com/ynotbhatc/rego_policy_libraries/issues/436)). In CI, control ids are compared with
+  the publisher's own list for three CIS benchmarks only.
+- **Most frameworks on real evidence.** [COVERAGE.md](../COVERAGE.md) labels each framework key validated, partial or
+  experimental; most are experimental, which means tested against written inputs and not yet against a real system.
 - **Runs against live systems.** The tests in this repository evaluate fixtures. Evaluation of facts gathered from
   a live system happens in a consumer; the first is
   [Ansible Automated Compliance](https://github.com/Ansible-Automated-Compliance/aac), which gathers the facts with

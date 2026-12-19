@@ -428,6 +428,38 @@ violations contains msg if {
 	msg := flag_evidence("CIS 1.8.1", ["initial_setup", "gdm_installed"])
 }
 
+# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
+# A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
+control_facts := {
+	"1.3.2": [[["initial_setup", "aide_installed"], []]],
+	"1.8.2": [[["initial_setup", "gdm_installed"], []], [["initial_setup", "gui_required"], [["initial_setup", "gdm_installed"]]]],
+	"1.8.3": [[["initial_setup", "gdm_installed"], []], [["initial_setup", "gui_required"], [["initial_setup", "gdm_installed"]]]],
+	"1.8.4": [[["initial_setup", "gdm_installed"], []], [["initial_setup", "gui_required"], [["initial_setup", "gdm_installed"]]]],
+}
+
+control_facts_violations contains msg if {
+	some id, facts in control_facts
+	some [path, gates] in facts
+	every gate in gates {
+		object.get(input_doc, gate, null) == true
+	}
+	fact_unknown(path)
+	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+fact_unknown(path) if is_null(object.get(input_doc, path, null))
+
+fact_unknown(path) if {
+	[_, x] := walk(object.get(input_doc, path, null))
+	is_null(x)
+}
+
+violations contains msg if {
+	some msg in control_facts_violations
+}
+
 report := {
 	"compliant": compliant,
 	"total_violations": count(violations),

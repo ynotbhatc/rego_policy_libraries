@@ -335,6 +335,27 @@ section_reports[s] := rpt if {
 
 _n_applicable := count(applicable)
 
+# A row is not applicable only on positive evidence: every role its gate names is declared false. An undeclared
+# or null role is no evidence, so the row stays unassessed (the module reports it as not met, never as passed).
+_gate_closed("covered_entity") if {
+	every k in {"health_plan", "health_care_provider", "health_care_clearinghouse"} {
+		_scope[k] == false
+	}
+}
+
+_gate_closed("provider_or_plan") if {
+	every k in {"health_plan", "health_care_provider"} {
+		_scope[k] == false
+	}
+}
+
+_gate_closed(g) if {
+	not g in {"", "covered_entity", "provider_or_plan"}
+	_scope[g] == false
+}
+
+_n_not_applicable := count({id | some id, r in obligations; _gate_closed(r.gate)})
+
 _n_satisfied := count({id | some id; _ = applicable[id]; _satisfied(id)})
 
 compliance_report := {
@@ -347,6 +368,7 @@ compliance_report := {
 	"standard_total": 43, # 45 CFR Part 162: obligation paragraphs binding covered entities / business associates
 	"attested": count(obligations),
 	"applicable": _n_applicable,
+	"not_applicable": _n_not_applicable,
 	"satisfied": _n_satisfied,
 	"subparts": section_reports,
 	"obligations": row_status,

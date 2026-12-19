@@ -769,7 +769,10 @@ violations contains msg if {
 	msg := sprintf("DISCL-O_h: Profile parameter: icm/trusted_reverse_proxy_NN, no wildcards (see Note 2052899) (%s)", [pattern_state("profile_parameters", `^icm/trusted_reverse_proxy_.*$`)])
 }
 
-ok_DISCL_O_h if count(facts_matching("profile_parameters", `^icm/trusted_reverse_proxy_.*$`)) == 0
+ok_DISCL_O_h if {
+	store_collected("profile_parameters")
+	count(facts_matching("profile_parameters", `^icm/trusted_reverse_proxy_.*$`)) == 0
+}
 
 ok_DISCL_O_h if {
 	ms := facts_matching("profile_parameters", `^icm/trusted_reverse_proxy_.*$`)
@@ -1676,7 +1679,10 @@ violations contains msg if {
 	msg := sprintf("PWDPOL-A_j.5a: Profile parameter: login/password_change_waittime must be set (rule for password change wait time) (%s)", [state("profile_parameters", "login/password_change_waittime")])
 }
 
-ok_PWDPOL_A_j_5a if not has("profile_parameters", "login/password_change_waittime")
+ok_PWDPOL_A_j_5a if {
+	store_collected("profile_parameters")
+	not has("profile_parameters", "login/password_change_waittime")
+}
 
 ok_PWDPOL_A_j_5a if {
 	v := fact("profile_parameters", "login/password_change_waittime")
@@ -1726,7 +1732,10 @@ violations contains msg if {
 	msg := sprintf("PWDPOL-A_l: Profile parameter: login/password_logon_usergroup maintained if login/disable_password_logon = 1 (rule for groups allowed to logon with passwords) (%s)", [state("profile_parameters", "login/password_logon_usergroup")])
 }
 
-ok_PWDPOL_A_l if not has("profile_parameters", "login/password_logon_usergroup")
+ok_PWDPOL_A_l if {
+	store_collected("profile_parameters")
+	not has("profile_parameters", "login/password_logon_usergroup")
+}
 
 ok_PWDPOL_A_l if {
 	v := fact("profile_parameters", "login/password_logon_usergroup")

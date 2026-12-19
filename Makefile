@@ -3,12 +3,13 @@
 
 OPA ?= opa
 
-.PHONY: dev test lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-test-floor check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
+.PHONY: dev test test-module lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-test-floor check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
 
 help:
 	@echo "Targets:"
 	@echo "  make dev           Contributor setup: .venv with OPA and the script dependencies, then one module's tests (no sudo)"
 	@echo "  make test          Run the full opa test suite (same as CI)"
+	@echo "  make test-module MODULE=<dir>  Test one module directory with the packages it reads"
 	@echo "  make lint          Check syntax of all .rego files"
 	@echo "  make metadata      Verify every package carries a conforming METADATA block"
 	@echo "  make check         lint + test + metadata"
@@ -49,6 +50,11 @@ lint:
 test:
 	@echo "=== Running OPA tests (same suite as .github/workflows/opa-test.yml) ==="
 	$(OPA) test . --ignore .github --ignore converters --timeout 30s
+
+# One module directory, with the directories of the packages its rules and tests refer to.
+test-module:
+	@test -n "$(MODULE)" || { echo 'usage: make test-module MODULE=<module dir>'; exit 2; }
+	@OPA=$(OPA) python3 scripts/test_module.py $(MODULE)
 
 # Mutation testing of one module directory (#306): flips comparisons and booleans, drops a `not` or a body
 # line, and reports which changes the module's own tests did not notice. Slow, so not part of CI.

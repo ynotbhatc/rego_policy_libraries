@@ -189,6 +189,12 @@ section_1_violations contains _invalid_node("1.1.5", ["service", "ssh", "allow-r
 	_node(["service", "ssh", "allow-root"]) == "invalid"
 }
 
+# SSH is judged only where the service tree was collected; without it the four SSH settings cannot be judged
+section_1_violations contains _service_missing(id) if {
+	not _service_collected
+	some id in ["1.1.2", "1.1.3", "1.1.4", "1.1.5"]
+}
+
 section_1_violations contains msg if {
 	not login_banner_configured
 	msg := "1.1.6 Login banner not configured (required for legal notice)"
@@ -346,25 +352,21 @@ section_3_violations contains msg if {
 }
 
 section_3_violations contains msg if {
-	firewall_defined
 	not wan_firewall_applied
 	msg := "3.1.2 WAN interface has no inbound/local firewall ruleset applied"
 }
 
 section_3_violations contains msg if {
-	firewall_defined
 	not default_deny_exists
 	msg := "3.1.3 No ruleset has default-action drop — default-permit is insecure"
 }
 
 section_3_violations contains msg if {
-	firewall_defined
 	not stateful_enabled
 	msg := "3.1.4 No stateful connection tracking rules (ESTABLISHED/RELATED accept)"
 }
 
 section_3_violations contains msg if {
-	firewall_defined
 	not firewall_logging_enabled
 	msg := "3.1.5 No logging on deny rules — blocked traffic not auditable"
 }

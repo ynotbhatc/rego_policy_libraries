@@ -104,6 +104,7 @@ _part(compliant, r) := {
 	"controls": r.controls_total,
 	"applicable": r.applicable,
 	"satisfied": r.satisfied,
+	"not_applicable": r.not_applicable,
 	"violation_count": r.violation_count,
 	"details": r,
 }
@@ -168,12 +169,25 @@ _violations := array.concat(
 
 total_controls := max([sum([s.controls | some _, s in sections]), count(_violations)])
 
+# A control counts as passed when it applies and its evidence satisfies it; as not applicable only when the
+# scope roles declared false close its gate. Every other control (a gate left undeclared, a fact or an
+# attestation missing) is unassessed and counts as failed.
+_passed := sum([s.satisfied | some _, s in sections])
+
+_not_applicable := sum([s.not_applicable | some _, s in sections])
+
+_failed_controls := max([(total_controls - _passed) - _not_applicable, 1]) if count(_violations) > 0
+
+_failed_controls := max([(total_controls - _passed) - _not_applicable, 0]) if count(_violations) == 0
+
 compliance_report := object.union(report, {
 	"framework_key": "hipaa",
 	"compliant": _entrypoint_compliant,
 	"violations": _violations,
 	"violation_count": count(_violations),
-	"failed_controls": min([total_controls, count(_violations)]),
+	"failed_controls": _failed_controls,
+	"passed_controls": _passed,
+	"not_applicable_controls": _not_applicable,
 	"total_controls": total_controls,
 })
 

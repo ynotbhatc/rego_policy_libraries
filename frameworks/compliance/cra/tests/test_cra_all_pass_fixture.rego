@@ -16,21 +16,15 @@ fx := {
 		"tls_required": true,
 		"token_encryption": true,
 	},
-	"artifact": {
-		"is_release": true,
-	},
+	"artifact": {"is_release": true},
 	"assessment_date": "2026-11-27",
-	"authorised_representative": {
-		"manufacturer_outside_eu": false,
-	},
-	"backup": {
-		"encryption": {
-			"enabled": true,
-			"integrity_verification": true,
-			"key_escrow": true,
-			"separate_keys": true,
-		},
-	},
+	"authorised_representative": {"manufacturer_outside_eu": false},
+	"backup": {"encryption": {
+		"enabled": true,
+		"integrity_verification": true,
+		"key_escrow": true,
+		"separate_keys": true,
+	}},
 	"build": {
 		"hardened": true,
 		"hosted": true,
@@ -67,34 +61,24 @@ fx := {
 		"reassessment_on_substantial_modification": true,
 	},
 	"cryptography": {
-		"algorithms_in_use": [
-			"AES-256-GCM",
-		],
-		"approved_algorithms": [
-			"AES-256-GCM",
-		],
+		"algorithms_in_use": ["AES-256-GCM"],
+		"approved_algorithms": ["AES-256-GCM"],
 		"at_rest": {
 			"database_encryption_enabled": true,
 			"disk_encryption_enabled": true,
 		},
-		"ciphers_in_use": [
-			"AES-256-GCM",
-		],
+		"ciphers_in_use": ["AES-256-GCM"],
 		"fips_validated": true,
 		"policy": {
 			"approved": true,
-			"approved_algorithms": [
-				"AES-256-GCM",
-			],
+			"approved_algorithms": ["AES-256-GCM"],
 			"communicated": true,
 			"documented": true,
 			"encryption_requirements": true,
 			"key_management_addressed": true,
 			"regularly_reviewed": true,
 		},
-		"protocols_in_use": [
-			"TLS1.3",
-		],
+		"protocols_in_use": ["TLS1.3"],
 		"quantum_resistance": {
 			"assessment_completed": true,
 			"migration_plan": true,
@@ -119,20 +103,14 @@ fx := {
 		},
 	},
 	"declaration_of_conformity": {
-		"additional_info": {
-			"support_period_stated": true,
-		},
+		"additional_info": {"support_period_stated": true},
 		"authorised_representative": {
 			"name": true,
 			"postal_address": true,
 			"required": true,
 		},
-		"conformity_statement": {
-			"references_cra": true,
-		},
-		"languages": {
-			"translated_for_member_states": true,
-		},
+		"conformity_statement": {"references_cra": true},
+		"languages": {"translated_for_member_states": true},
 		"manufacturer": {
 			"name": true,
 			"postal_address": true,
@@ -143,9 +121,7 @@ fx := {
 			"involved": true,
 			"name": true,
 		},
-		"object_description": {
-			"sufficient_for_traceability": true,
-		},
+		"object_description": {"sufficient_for_traceability": true},
 		"product_identification": {
 			"model_id": true,
 			"serial_or_batch": true,
@@ -162,15 +138,11 @@ fx := {
 		},
 		"statement_of_sole_responsibility": true,
 	},
-	"dependencies": {
-		"packages": [
-			{
-				"name": "a",
-				"version": "1.0.0",
-				"vulnerabilities": [],
-			},
-		],
-	},
+	"dependencies": {"packages": [{
+		"name": "a",
+		"version": "1.0.0",
+		"vulnerabilities": [],
+	}]},
 	"digital_signatures": {
 		"code_signing": true,
 		"document_signing": true,
@@ -192,9 +164,7 @@ fx := {
 			"taken": true,
 			"withdrawal_or_recall": true,
 		},
-		"handling": {
-			"storage_preserves_compliance": true,
-		},
+		"handling": {"storage_preserves_compliance": true},
 		"non_conformity_confirmed": true,
 		"non_conformity_suspected": true,
 		"product_is_imported": true,
@@ -239,9 +209,7 @@ fx := {
 			"authentication_state_of_the_art": true,
 			"identity_access_management": true,
 		},
-		"attack_surface": {
-			"external_interfaces_minimized": true,
-		},
+		"attack_surface": {"external_interfaces_minimized": true},
 		"availability": {
 			"dos_protection": true,
 			"essential_functions_preserved": true,
@@ -250,19 +218,13 @@ fx := {
 			"data_at_rest_encrypted": true,
 			"data_in_transit_encrypted": true,
 		},
-		"data_deletion": {
-			"secure_erase_available": true,
-		},
-		"data_minimization": {
-			"only_necessary_data_processed": true,
-		},
+		"data_deletion": {"secure_erase_available": true},
+		"data_minimization": {"only_necessary_data_processed": true},
 		"default_config": {
 			"allows_reset_to_secure_defaults": true,
 			"secure_out_of_box": true,
 		},
-		"exploitation_mitigation": {
-			"techniques_implemented": true,
-		},
+		"exploitation_mitigation": {"techniques_implemented": true},
 		"integrity": {
 			"code_signing_enforced": true,
 			"tamper_detection": true,
@@ -280,9 +242,7 @@ fx := {
 			"security_updates_distinct": true,
 		},
 	},
-	"foss": {
-		"claimed_exemption": false,
-	},
+	"foss": {"claimed_exemption": false},
 	"hsm": {
 		"available": true,
 		"cryptographic_operations": true,
@@ -302,9 +262,7 @@ fx := {
 			"taken_immediately": true,
 			"withdrawal_or_recall_initiated": true,
 		},
-		"handling": {
-			"storage_transport_preserves_compliance": true,
-		},
+		"handling": {"storage_transport_preserves_compliance": true},
 		"identification": {
 			"name_on_product": true,
 			"postal_address_on_product": true,
@@ -345,11 +303,7 @@ fx := {
 		"users_impacted": true,
 		"vulnerability_notification_sent": true,
 	},
-	"iso27001": {
-		"org_defined": {
-			"max_key_lifetime_days": 365,
-		},
-	},
+	"iso27001": {"org_defined": {"max_key_lifetime_days": 365}},
 	"key_management": {
 		"destruction": {
 			"documented_process": true,
@@ -367,11 +321,7 @@ fx := {
 			"random_source_secure": true,
 			"sufficient_entropy": true,
 		},
-		"key_specifications": {
-			"aes": {
-				"bits": 256,
-			},
-		},
+		"key_specifications": {"aes": {"bits": 256}},
 		"rotation": {
 			"automated_process": true,
 			"emergency_procedures": true,
@@ -391,21 +341,11 @@ fx := {
 		},
 	},
 	"manufacturer": {
-		"eol": {
-			"end_of_support_notification_planned": true,
-		},
-		"essential_requirements": {
-			"met": true,
-		},
-		"governance": {
-			"product_security_role_assigned": true,
-		},
-		"market_surveillance": {
-			"cooperation_committed": true,
-		},
-		"reporting": {
-			"process_to_enisa_documented": true,
-		},
+		"eol": {"end_of_support_notification_planned": true},
+		"essential_requirements": {"met": true},
+		"governance": {"product_security_role_assigned": true},
+		"market_surveillance": {"cooperation_committed": true},
+		"reporting": {"process_to_enisa_documented": true},
 		"risk_assessment": {
 			"in_technical_documentation": true,
 			"performed": true,
@@ -422,9 +362,7 @@ fx := {
 			"instructions_provided": true,
 			"security_relevant_info_included": true,
 		},
-		"vulnerability_handling": {
-			"lifetime_coverage": true,
-		},
+		"vulnerability_handling": {"lifetime_coverage": true},
 	},
 	"network": {
 		"https": {
@@ -448,26 +386,18 @@ fx := {
 		"authority_takedown_order_hours_pending": true,
 		"authority_takedown_order_received": false,
 		"buyers_affected": true,
-		"cooperation": {
-			"with_authorities_documented": true,
-		},
+		"cooperation": {"with_authorities_documented": true},
 		"is_marketplace_provider": true,
 		"listing_removed": true,
 		"manufacturer_notified": true,
 		"non_compliant_listing_identified": true,
-		"process_documentation": {
-			"cra_process_documented": true,
-		},
-		"products_offered": {
-			"includes_products_with_digital_elements": true,
-		},
+		"process_documentation": {"cra_process_documented": true},
+		"products_offered": {"includes_products_with_digital_elements": true},
 		"random_checks": {
 			"performed": true,
 			"sample_size_pct": 10,
 		},
-		"reporting_channel": {
-			"exists_for_consumers": true,
-		},
+		"reporting_channel": {"exists_for_consumers": true},
 		"severity": "low",
 		"single_point_of_contact": {
 			"designated_for_authorities": true,
@@ -492,9 +422,7 @@ fx := {
 			"audited": true,
 			"trusted": true,
 		},
-		"certificate_policies": {
-			"documented": true,
-		},
+		"certificate_policies": {"documented": true},
 		"certificate_revocation": {
 			"crl_available": true,
 			"ocsp_enabled": true,
@@ -507,31 +435,23 @@ fx := {
 	},
 	"product_name": "Example gateway",
 	"provenance": {
-		"build_definition": {
-			"external_parameters": {
-				"ref_type": "tag",
-				"source_uri": "https://github.com/org/repo",
-			},
-		},
+		"build_definition": {"external_parameters": {
+			"ref_type": "tag",
+			"source_uri": "https://github.com/org/repo",
+		}},
 		"predicate_type": "https://slsa.dev/provenance/v1",
 		"present": true,
-		"run_details": {
-			"builder": {
-				"id": "https://github.com/org/repo/.github/workflows/release.yml@refs/tags/v1.0.0",
-			},
-		},
+		"run_details": {"builder": {"id": "https://github.com/org/repo/.github/workflows/release.yml@refs/tags/v1.0.0"}},
 		"signed": true,
 		"unforgeable": true,
 	},
 	"sbom": {
-		"components": [
-			{
-				"license_concluded": "MIT",
-				"license_declared": "MIT",
-				"name": "a",
-				"purl": "pkg:generic/a@1",
-			},
-		],
+		"components": [{
+			"license_concluded": "MIT",
+			"license_declared": "MIT",
+			"name": "a",
+			"purl": "pkg:generic/a@1",
+		}],
 		"creation_timestamp": "2026-01-01T00:00:00Z",
 		"document_namespace": "https://example.org/spdx/a",
 		"format": "SPDX-2.3",
@@ -539,9 +459,7 @@ fx := {
 	},
 	"signing": {
 		"artifacts_signed": true,
-		"identity": {
-			"issuer": "https://token.actions.githubusercontent.com",
-		},
+		"identity": {"issuer": "https://token.actions.githubusercontent.com"},
 		"signature_verified": true,
 	},
 	"source": {
@@ -576,16 +494,12 @@ fx := {
 		"support_period_recommitted": true,
 	},
 	"technical_documentation": {
-		"declaration_of_conformity": {
-			"signed": true,
-		},
+		"declaration_of_conformity": {"signed": true},
 		"design": {
 			"architecture_diagram": true,
 			"cybersecurity_controls_mapped": true,
 		},
-		"product": {
-			"classification": "default",
-		},
+		"product": {"classification": "default"},
 		"product_description": {
 			"documented": true,
 			"intended_purpose": true,
@@ -600,31 +514,21 @@ fx := {
 			"mitigations_documented": true,
 			"threats_identified": true,
 		},
-		"sbom": {
-			"included": true,
-		},
+		"sbom": {"included": true},
 		"testing": {
 			"results_documented": true,
 			"third_party_assessment": true,
 		},
-		"vuln_process": {
-			"documented": true,
-		},
+		"vuln_process": {"documented": true},
 	},
 	"user_information": {
-		"cybersecurity_properties": {
-			"described": true,
-		},
-		"decommissioning": {
-			"guidance_provided": true,
-		},
+		"cybersecurity_properties": {"described": true},
+		"decommissioning": {"guidance_provided": true},
 		"intended_purpose": {
 			"described": true,
 			"security_environment_specified": true,
 		},
-		"languages": {
-			"member_state_languages_covered": true,
-		},
+		"languages": {"member_state_languages_covered": true},
 		"manufacturer": {
 			"contact_for_vulnerability_reports": true,
 			"electronic_contact_provided": true,
@@ -636,18 +540,10 @@ fx := {
 			"type_provided": true,
 			"version_provided": true,
 		},
-		"readability": {
-			"appropriate_for_users": true,
-		},
-		"risks_and_threats": {
-			"documented": true,
-		},
-		"sbom_access": {
-			"disclosed_to_user": true,
-		},
-		"single_point_of_contact": {
-			"published": true,
-		},
+		"readability": {"appropriate_for_users": true},
+		"risks_and_threats": {"documented": true},
+		"sbom_access": {"disclosed_to_user": true},
+		"single_point_of_contact": {"published": true},
 		"support_period": {
 			"disclosed": true,
 			"end_of_support_date_disclosed": true,
@@ -671,16 +567,12 @@ fx := {
 			"public_disclosure_after_patch": true,
 		},
 		"expected_use_years": 5,
-		"mitigation": {
-			"compensating_controls_documented": true,
-		},
+		"mitigation": {"compensating_controls_documented": true},
 		"remediation": {
 			"process_documented": true,
 			"security_updates_provided_free": true,
 		},
-		"reporting_channel": {
-			"exists": true,
-		},
+		"reporting_channel": {"exists": true},
 		"sbom": {
 			"components_documented": true,
 			"machine_readable_format": true,

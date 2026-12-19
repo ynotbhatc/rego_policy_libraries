@@ -36,7 +36,7 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat(
 		[v | some v in autofs_violations],
 		[v | some v in time_sync_violations],
@@ -46,6 +46,8 @@ violations := array.concat(
 		[v | some v in package_violations],
 	),
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 # Missing evidence fails closed.
 # (reported per fact at the end of this file: autofs.installed, the two unnecessary_services lists and
@@ -325,6 +327,35 @@ text_problem(obj, key) := "is empty" if trim_space(object.get(obj, key, null)) =
 unnecessary_service_violations contains msg if {
 	some i, row in input.unnecessary_services.analysis
 	msg := sprintf("CIS 2.2.x: evidence missing — unnecessary_services.analysis[%d].service %s", [i, text_problem(row, "service")])
+}
+
+# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
+# A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
+control_facts := {
+	"2.2.2": [[["unnecessary_services", "analysis"], []]],
+	"2.2.4": [[["unnecessary_services", "analysis"], []]],
+	"2.3.4": [[["unnecessary_services", "analysis"], []], [["client_packages", "analysis"], []]],
+	"2.3.1": [[["client_packages", "analysis"], []]],
+	"2.3.2": [[["client_packages", "analysis"], []]],
+}
+
+control_facts_violations contains msg if {
+	some id, facts in control_facts
+	some [path, gates] in facts
+	every gate in gates {
+		object.get(input_doc, gate, null) == true
+	}
+	fact_unknown(path)
+	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+fact_unknown(path) if is_null(object.get(input_doc, path, null))
+
+fact_unknown(path) if {
+	[_, x] := walk(object.get(input_doc, path, null))
+	is_null(x)
 }
 
 report := {

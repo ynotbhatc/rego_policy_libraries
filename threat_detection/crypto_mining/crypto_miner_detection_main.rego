@@ -61,16 +61,18 @@ _upstream := _t.compliance_assessment
 
 # Control universe for the product's passed = total - failed arithmetic: eight detection rules in security.crypto_miner_detection.
 # Never below the finding count, so a fail-closed run cannot report more failures than controls.
-_declared_controls := 8
+# the seven detection controls of the policy (high_cpu_processes is reported but takes no part in the verdict)
+total_controls := count(object.get(_upstream, "controls", []))
 
-total_controls := max([_declared_controls, count(_violations)])
+_passed := object.get(_upstream, "passed_controls", 0)
 
 compliance_report := object.union(_upstream, {
 	"framework_key": "crypto_miner_detection",
 	"compliant": _compliant,
 	"violations": _violations,
 	"violation_count": count(_violations),
-	"failed_controls": min([total_controls, count(_violations)]),
+	"failed_controls": total_controls - _passed,
+	"passed_controls": _passed,
 	"total_controls": total_controls,
 	"facts_supplied": _facts_supplied,
 })

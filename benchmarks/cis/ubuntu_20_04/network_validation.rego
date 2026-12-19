@@ -35,10 +35,12 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat([v | some v in sysctl_violations], [v | some v in ip_forwarding_violations]),
 	array.concat([v | some v in ipv6_violations], [v | some v in network_interface_violations]),
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 # Missing evidence must not pass: absent collector sections are violations.
 sysctl_violations contains msg if {
@@ -306,10 +308,17 @@ optional_counts := [
 	["CIS 3.3.2", ["wireless_interfaces", "count"]],
 ]
 
+# a fact that is present in the input document, whatever it holds (null included): an optional fact that is sent
+# must be what it says it is
+fact_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	_ = parent[path[count(path) - 1]]
+}
+
 count_violations contains msg if {
 	some [prefix, path] in optional_counts
+	fact_sent(path)
 	v := object.get(input_doc, path, null)
-	not is_null(v)
 	not is_number(v)
 	msg := sprintf("%s: evidence missing — %s is not a number (got %s)", [prefix, concat(".", path), type_name(v)])
 }
@@ -360,6 +369,40 @@ network_interface_violations contains msg if {
 network_interface_violations contains msg if {
 	input.firewall.type == "ufw"
 	msg := sprintf("CIS 3.5.1.1: evidence missing — firewall.default_incoming %s", [text_problem(input.firewall, "default_incoming")])
+}
+
+# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
+# A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
+control_facts := {
+	"3.1.2": [[["sysctl_parameters", "analysis"], []]],
+	"3.2.1": [[["sysctl_parameters", "analysis"], []]],
+	"3.2.2": [[["sysctl_parameters", "analysis"], []]],
+	"3.2.3": [[["sysctl_parameters", "analysis"], []]],
+	"3.2.4": [[["sysctl_parameters", "analysis"], []]],
+	"3.2.5": [[["sysctl_parameters", "analysis"], []]],
+	"3.2.7": [[["sysctl_parameters", "analysis"], []]],
+	"3.2.8": [[["sysctl_parameters", "analysis"], []]],
+	"3.2.9": [[["sysctl_parameters", "analysis"], []]],
+	"3.5.1.1": [[["firewall", "type"], []]],
+}
+
+control_facts_violations contains msg if {
+	some id, facts in control_facts
+	some [path, gates] in facts
+	every gate in gates {
+		object.get(input_doc, gate, null) == true
+	}
+	fact_unknown(path)
+	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+fact_unknown(path) if is_null(object.get(input_doc, path, null))
+
+fact_unknown(path) if {
+	[_, x] := walk(object.get(input_doc, path, null))
+	is_null(x)
 }
 
 report := {

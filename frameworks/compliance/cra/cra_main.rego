@@ -133,6 +133,104 @@ all_violations := array.concat(_o, crypto_v)
 
 violations := all_violations
 
+# Failed controls, module by module. A finding "applicability not determined" (or "not evaluated") stands for the
+# checks that fact switches on, and those checks cannot be judged until it is stated; so a module that holds one
+# counts all its checks as failed, never as passed. Otherwise a finding is a check.
+_unassessed(vs) if {
+	some v in vs
+	regex.match(`applicability not determined|not evaluated`, v)
+}
+
+_failed_in(vs, evaluated, _) := evaluated if _unassessed(vs)
+
+_failed_in(vs, evaluated, unassessed) := min([evaluated, count(vs) + unassessed]) if not _unassessed(vs)
+
+# a module whose upstream package is not loaded has no report: its own findings are then all there is to count
+default _report_of_er := {}
+
+_report_of_er := er.compliance_report
+
+default _report_of_vh := {}
+
+_report_of_vh := vh.compliance_report
+
+default _report_of_ir := {}
+
+_report_of_ir := ir.compliance_report
+
+default _report_of_td := {}
+
+_report_of_td := td.compliance_report
+
+default _report_of_ca := {}
+
+_report_of_ca := ca.compliance_report
+
+default _report_of_mo := {}
+
+_report_of_mo := mo.compliance_report
+
+default _report_of_ar := {}
+
+_report_of_ar := ar.compliance_report
+
+default _report_of_io_ := {}
+
+_report_of_io_ := io_.compliance_report
+
+default _report_of_do_ := {}
+
+_report_of_do_ := do_.compliance_report
+
+default _report_of_oss := {}
+
+_report_of_oss := oss.compliance_report
+
+default _report_of_ui := {}
+
+_report_of_ui := ui.compliance_report
+
+default _report_of_doc := {}
+
+_report_of_doc := doc.compliance_report
+
+default _report_of_sm := {}
+
+_report_of_sm := sm.compliance_report
+
+default _report_of_foss := {}
+
+_report_of_foss := foss.compliance_report
+
+default _report_of_sce := {}
+
+_report_of_sce := sce.compliance_report
+
+default _report_of_crypto := {}
+
+_report_of_crypto := crypto.compliance_report
+
+_modules := [
+	[er_v, object.get(_report_of_er, "controls_evaluated", count(er_v)), object.get(_report_of_er, "controls_unassessed", 0)],
+	[vh_v, object.get(_report_of_vh, "controls_evaluated", count(vh_v)), object.get(_report_of_vh, "controls_unassessed", 0)],
+	[ir_v, object.get(_report_of_ir, "controls_evaluated", count(ir_v)), object.get(_report_of_ir, "controls_unassessed", 0)],
+	[td_v, object.get(_report_of_td, "controls_evaluated", count(td_v)), object.get(_report_of_td, "controls_unassessed", 0)],
+	[ca_v, object.get(_report_of_ca, "controls_evaluated", count(ca_v)), object.get(_report_of_ca, "controls_unassessed", 0)],
+	[mo_v, object.get(_report_of_mo, "controls_evaluated", count(mo_v)), object.get(_report_of_mo, "controls_unassessed", 0)],
+	[ar_v, object.get(_report_of_ar, "controls_evaluated", count(ar_v)), object.get(_report_of_ar, "controls_unassessed", 0)],
+	[io_v, object.get(_report_of_io_, "controls_evaluated", count(io_v)), object.get(_report_of_io_, "controls_unassessed", 0)],
+	[do_v, object.get(_report_of_do_, "controls_evaluated", count(do_v)), object.get(_report_of_do_, "controls_unassessed", 0)],
+	[oss_v, object.get(_report_of_oss, "controls_evaluated", count(oss_v)), object.get(_report_of_oss, "controls_unassessed", 0)],
+	[ui_v, object.get(_report_of_ui, "controls_evaluated", count(ui_v)), object.get(_report_of_ui, "controls_unassessed", 0)],
+	[doc_v, object.get(_report_of_doc, "controls_evaluated", count(doc_v)), object.get(_report_of_doc, "controls_unassessed", 0)],
+	[sm_v, object.get(_report_of_sm, "controls_evaluated", count(sm_v)), object.get(_report_of_sm, "controls_unassessed", 0)],
+	[foss_v, object.get(_report_of_foss, "controls_evaluated", count(foss_v)), object.get(_report_of_foss, "controls_unassessed", 0)],
+	[sce_v, object.get(_report_of_sce, "controls_evaluated", count(sce_v)), object.get(_report_of_sce, "controls_unassessed", 0)],
+	[crypto_v, object.get(_report_of_crypto, "controls_evaluated", count(crypto_v)), object.get(_report_of_crypto, "controls_unassessed", 0)],
+]
+
+failed_controls := min([total_controls, sum([_failed_in(m[0], m[1], m[2]) | some m in _modules])])
+
 # Control counts per module (each module's compliance_report states the same numbers as `controls_evaluated`
 # and `good_practice_evaluated`, and tests/test_cra_main.rego fails when a total here is not their sum): checks
 # of the regulation, and good-practice checks beside them. A check is one requirement tested: a yes/no fact, or
@@ -228,7 +326,8 @@ compliance_report := {
 	"total_controls": total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
-	"failed_controls": min([total_controls, count(violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
 	"good_practice_total": good_practice_total,
 	"good_practice": good_practice,
 	"good_practice_count": count(good_practice),

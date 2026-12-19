@@ -11,7 +11,7 @@
 
 ## Checklist
 
-- [ ] `opa test <changed dirs> -v` passes
+- [ ] `opa test <changed dirs> -v` passes (or `make test-module MODULE=<dir>` where the module reads another package)
 - [ ] `import rego.v1` at the top of every new file
 - [ ] `default <rule> := false` on every rule that can be undefined
 - [ ] Every field of a returned object is defaulted — verified with `opa eval` on

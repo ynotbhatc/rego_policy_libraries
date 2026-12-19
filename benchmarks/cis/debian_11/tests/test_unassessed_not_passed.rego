@@ -1,0 +1,54 @@
+package cis_debian_11.unassessed_test
+
+import rego.v1
+
+# A control nobody could assess is not a passed control: the report counts passed only where the facts a control
+# reads were collected (scripts/check_bad_input_fails.py, kind unassessed-pass).
+
+fx := data.cis_debian_11.all_pass_fixture_test.fixture_compliant
+
+test_passing_fixture_counts_every_control_passed if {
+	r := data.cis_debian_11.main.compliance_report with input as fx
+	r.passed_controls == r.total_controls
+	r.failed_controls == 0
+}
+
+test_all_null_counts_nothing_passed if {
+	r := data.cis_debian_11.main.compliance_report with input as {k: null | some k, _ in fx}
+	r.passed_controls == 0
+	r.failed_controls == r.total_controls
+	r.compliant == false
+}
+
+test_empty_counts_nothing_passed if {
+	r := data.cis_debian_11.main.compliance_report with input as {}
+	r.passed_controls == 0
+	r.compliant == false
+}
+
+# one section left out: every control that reads it fails, not one line for the section
+test_missing_sysctl_section_fails_each_control_that_reads_it if {
+	r := data.cis_debian_11.main.compliance_report with input as object.remove(fx, ["sysctl_parameters"])
+	r.failed_controls == 9
+	r.passed_controls == r.total_controls - 9
+	r.compliant == false
+}
+
+test_missing_ssh_section_fails_each_control_that_reads_it if {
+	r := data.cis_debian_11.main.compliance_report with input as object.remove(fx, ["ssh"])
+	r.failed_controls == 22
+}
+
+test_no_section_can_be_left_out_and_still_pass_every_control if {
+	every k, _ in fx {
+		r := data.cis_debian_11.main.compliance_report with input as object.remove(fx, [k])
+		r.failed_controls >= 1
+		r.compliant == false
+	}
+}
+
+test_failed_report_names_a_failed_control if {
+	r := data.cis_debian_11.main.compliance_report with input as object.remove(fx, ["sysctl_parameters"])
+	r.failed_controls >= 1
+	count(r.violations) >= 1
+}

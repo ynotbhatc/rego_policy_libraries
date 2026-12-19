@@ -73,7 +73,17 @@ _minimum_firmware_problem := "" if {
 	_standards.minimum_firmware_version != null
 } else := " (evidence missing: device_standards.minimum_firmware_version is not supplied)"
 
+# a firmware version is text or a number: null, a boolean or a list is no version, and so is not "0.0.0"
+_version_value(v) if {
+	is_string(v)
+	regex.match(`^[0-9]+(\.[0-9A-Za-z-]+)*`, trim_space(v))
+}
+
+_version_value(v) if is_number(v)
+
 firmware_current(device) if {
+	_version_value(device.firmware.version)
+	_version_value(input.device_standards.minimum_firmware_version)
 	firmware_meets_minimum(device.firmware.version, input.device_standards.minimum_firmware_version)
 }
 
@@ -122,6 +132,10 @@ strong_encryption_only(device) if {
 	# Missing evidence is not a pass: the device must report its algorithms.
 	is_array(device.communications.encryption_algorithms)
 	count(device.communications.encryption_algorithms) > 0
+	every alg in device.communications.encryption_algorithms {
+		is_string(alg)
+		not lower(trim_space(alg)) in {"", "true", "false", "yes", "no", "null", "none"} # a yes/no word is not an algorithm name
+	}
 	device_algorithms := {alg | alg := device.communications.encryption_algorithms[_]}
 	count(device_algorithms & prohibited_algorithms) == 0
 }
@@ -295,10 +309,19 @@ device_violations[device.device_id] := device_all_violations(device) if {
 	device := _device_list[_]
 }
 
-all_violations := [msg |
-	device := _device_list[_]
-	msg := device_all_violations(device)[_]
+# A list entry that is not a device (null, a string) has no findings of its own, so it would pass unseen.
+_malformed_entries := [sprintf("Device list entry %d is not an object (got %s): evidence invalid", [i, type_name(d)]) |
+	some i, d in _device_list
+	not is_object(d)
 ]
+
+all_violations := array.concat(
+	[msg |
+		device := _device_list[_]
+		msg := device_all_violations(device)[_]
+	],
+	_malformed_entries,
+)
 
 critical_violations := [msg |
 	msg := all_violations[_]
@@ -308,6 +331,56 @@ critical_violations := [msg |
 # =============================================================================
 # AGGREGATE COMPLIANCE
 # =============================================================================
+
+# The 16 checks of a device. A check is passed only when its positive condition holds on the evidence the device
+# reported; a check that has no evidence to read (no device list, a field null or missing) is not passed.
+checks_per_device := 16
+
+_check_names := [
+	"firmware_current", "firmware_signed", "ota_updates_signed", "rollback_protection", "cert_not_expired",
+	"cert_not_expiring_soon", "cert_algorithm_strong", "key_rotation_current", "keys_in_secure_storage",
+	"strong_encryption_only", "mutual_auth_enabled", "comms_encrypted", "no_tamper_detected",
+	"tamper_status_reported", "tamper_detection_operational", "secure_boot_enabled",
+]
+
+_check_ok(device, "firmware_current") if firmware_current(device)
+
+_check_ok(device, "firmware_signed") if firmware_signed(device)
+
+_check_ok(device, "ota_updates_signed") if ota_updates_signed(device)
+
+_check_ok(device, "rollback_protection") if rollback_protection_enabled(device)
+
+_check_ok(device, "cert_not_expired") if cert_not_expired(device)
+
+_check_ok(device, "cert_not_expiring_soon") if {
+	cert_not_expired(device)
+	cert_not_expiring_soon(device)
+}
+
+_check_ok(device, "cert_algorithm_strong") if cert_algorithm_strong(device)
+
+_check_ok(device, "key_rotation_current") if key_rotation_current(device)
+
+_check_ok(device, "keys_in_secure_storage") if keys_in_secure_storage(device)
+
+_check_ok(device, "strong_encryption_only") if strong_encryption_only(device)
+
+_check_ok(device, "mutual_auth_enabled") if mutual_auth_enabled(device)
+
+_check_ok(device, "comms_encrypted") if comms_encrypted(device)
+
+_check_ok(device, "no_tamper_detected") if no_tamper_detected(device)
+
+_check_ok(device, "tamper_status_reported") if tamper_status_reported(device)
+
+_check_ok(device, "tamper_detection_operational") if tamper_detection_operational(device)
+
+_check_ok(device, "secure_boot_enabled") if secure_boot_enabled(device)
+
+device_passed_checks(device) := count([n | some n in _check_names; _check_ok(device, n)])
+
+passed_checks := sum(array.concat([0], [device_passed_checks(device) | some device in _device_list]))
 
 default compliant := false
 
@@ -335,6 +408,8 @@ compliance_report := {
 	"framework": "AMI 2.0 Device Compliance",
 	"standards_applied": ["NIST IR 7628", "ANSI C12.22", "IEC 62351"],
 	"total_devices": total_devices,
+	"checks_per_device": checks_per_device,
+	"passed_checks": passed_checks,
 	"compliant_devices": compliant_devices,
 	"non_compliant_devices": total_devices - compliant_devices,
 	"total_violations": count(all_violations),

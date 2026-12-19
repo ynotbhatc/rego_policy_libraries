@@ -36,10 +36,12 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat([v | some v in rsyslog_violations], [v | some v in journald_violations]),
 	[v | some v in log_file_violations],
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 # Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
 # A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
@@ -266,6 +268,35 @@ log_file_violations contains msg if {
 	some i, row in input.log_file_permissions.analysis
 	some key in ["fully_compliant", "exists"]
 	msg := sprintf("CIS 4.2.3: evidence missing — log_file_permissions.analysis[%d].%s %s", [i, key, row_flag_problem(row, key)])
+}
+
+# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
+# A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
+control_facts := {
+	"4.2.1.2": [[["rsyslog", "installed"], []], [["rsyslog", "service_active"], []], [["rsyslog", "service_enabled"], []]],
+	"4.2.1.3": [[["journald", "forward_to_syslog"], []]],
+	"4.2.1.5": [[["rsyslog", "logging_rules_count"], []]],
+	"4.2.2.1": [[["journald", "compress_enabled"], []]],
+	"4.2.2.2": [[["journald", "storage_mode"], []]],
+}
+
+control_facts_violations contains msg if {
+	some id, facts in control_facts
+	some [path, gates] in facts
+	every gate in gates {
+		object.get(input_doc, gate, null) == true
+	}
+	fact_unknown(path)
+	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+fact_unknown(path) if is_null(object.get(input_doc, path, null))
+
+fact_unknown(path) if {
+	[_, x] := walk(object.get(input_doc, path, null))
+	is_null(x)
 }
 
 report := {

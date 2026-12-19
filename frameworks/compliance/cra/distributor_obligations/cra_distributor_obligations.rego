@@ -180,10 +180,23 @@ compliant if count(violation) == 0
 # Good practice (owner decision 2026-12-16). A check with no provision behind it in Regulation (EU) 2024/2847
 # is kept and reported in `good_practice`. It carries no article or annex citation and takes no part in
 # `compliant`, `violation` or `controls_evaluated`; `good_practice_evaluated` counts those checks.
+# One finding stands for each gate fact that was not stated, but a gate can switch on more than one check. The
+# checks beyond the first cannot be judged either: [gate fact, checks beyond the first it switches on].
+_gated_beyond_first := [
+	[["distributor", "non_conformity_suspected"], 1],
+	[["distributor", "non_conformity_confirmed"], 1],
+]
+
+controls_unassessed := sum(array.concat([0], [n |
+	some [path, n] in _gated_beyond_first
+	not is_boolean(_fact(_root, path))
+]))
+
 compliance_report := {
 	"family": "Article 20",
 	"name": "Distributor obligations",
 	"controls_evaluated": 14,
+	"controls_unassessed": controls_unassessed,
 	"violations": violation,
 	"violation_count": count(violation),
 	"good_practice_evaluated": 1,
