@@ -85,7 +85,7 @@ section_declared(name) if is_array(object.get(_input, name, null))
 # reference hoisted outside the negation, so an ABSENT field makes the whole
 # body undefined and the check silently passes. Fields are therefore read with
 # object.get() (absent -> "", which is never an approved jurisdiction) and
-# compared against `approved`, which is [] when ev.approved_jurisdictions is
+# compared against `approved`, which is [] when input.approved_jurisdictions is
 # missing (fail closed).
 approved := ev.approved_jurisdictions
 

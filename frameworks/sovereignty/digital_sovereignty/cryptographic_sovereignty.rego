@@ -82,7 +82,7 @@ section_declared(name) if is_array(object.get(_input, name, null))
 # when the field is ABSENT (the reference is hoisted outside the negation), so an
 # offender with missing evidence used to be skipped. Fields are read with
 # object.get() so absence counts against the resource, and `approved` is []
-# when ev.approved_jurisdictions is missing (fail closed).
+# when input.approved_jurisdictions is missing (fail closed).
 approved := ev.approved_jurisdictions
 
 regulated_classes := {"sensitive", "restricted", "sovereign"}
