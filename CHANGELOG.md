@@ -101,7 +101,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   file), **skipped tests are counted and none is allowed**, and the test-count floor is 56,000 (was 3,000).
 - **CI: a per-module test floor** (`scripts/check_test_floor.py`, `make check-test-floor`, lint part of the
   required check). A policy package that has unit tests fails CI when it loses all of them or drops below half of
-  the count recorded in `scripts/test_floor_baseline.json` (1,088 packages, 63,818 test rules at 3fa4993a).
+  the count recorded in `scripts/test_floor_baseline.txt` (1,088 packages, 63,818 test rules at 3fa4993a).
   Deleting one module's tests used to pass, because the suite-wide floor cannot see 30 tests out of 63,000. After
   a deliberate removal, `--update` rewrites the baseline (CONTRIBUTING.md, "Tests are not removed by accident").
 - **CI: the bad-input harness has a floor.** `check_bad_input_fails.py --check` on a whole run fails below 1,020

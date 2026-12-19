@@ -297,7 +297,7 @@ jobs:
             exit 1
           fi
 
-      - name: Per-module test floor (a module that has tests keeps them; scripts/test_floor_baseline.json)
+      - name: Per-module test floor (a module that has tests keeps them; scripts/test_floor_baseline.txt)
         if: matrix.part == 'lint'
         # The suite-wide MIN_TESTS tripwire below cannot see one module losing its tests (30 of 63,000).
         # Static, about a second. After a deliberate removal: python3 scripts/check_test_floor.py --update.

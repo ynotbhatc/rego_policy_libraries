@@ -18,7 +18,7 @@ help:
 	@echo "  make check-bad-input  Empty / null / string-typed input, string and null facts, and mutated fixtures never pass (known failures listed, accepted cases carry a reason)"
 	@echo "  make check-boolean-rule  Yes/no helper copies match their templates; six named modules stay non-compliant on string facts"
 	@echo "  make check-no-library-tests  No policy file defines a test_* rule (opa test would run it)"
-	@echo "  make check-test-floor  A policy package that has tests keeps them (scripts/test_floor_baseline.json; --update to rebaseline)"
+	@echo "  make check-test-floor  A policy package that has tests keeps them (scripts/test_floor_baseline.txt; --update to rebaseline)"
 	@echo "  make schemas       Regenerate the input schemas (schemas/input/<key>/schema.json); check-generated fails when stale"
 	@echo "  make check-per-file-load  Upload every policy file one at a time into a throwaway OPA server, as the product does"
 	@echo "  make policy-documents  Regenerate the traceability appendices, README table and index.json of policy_documents/; check-generated fails when they are stale"

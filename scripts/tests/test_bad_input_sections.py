@@ -83,6 +83,7 @@ class StaleKnownEntryTest(unittest.TestCase):
                 mock.patch.object(bad, "ACCEPTED", pathlib.Path(d) / "none.txt"), \
                 mock.patch.object(bad, "run", return_value=r), \
                 mock.patch.object(bad, "load_known", return_value=known), \
+                mock.patch.object(bad, "MIN_ENTRYPOINTS", 0), mock.patch.object(bad, "MIN_CASES", 0), \
                 mock.patch.object(sys, "argv", ["check_bad_input_fails.py", *argv]), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
             return bad.main(), out.getvalue()
