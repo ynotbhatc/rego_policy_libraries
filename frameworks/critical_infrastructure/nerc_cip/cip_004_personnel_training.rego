@@ -93,6 +93,12 @@ personnel_roster_present if {
 # The per-person checks below pick people by access level (or by employment status). A person whose level is
 # missing or null is picked by none of them, so the check would pass over them unseen: the requirement is judged
 # only on a roster where every person states it.
+# a status or level is a word; a yes/no word ("true", "false", "no") is a mistyped fact, not a level
+_word(v) if {
+	is_string(v)
+	not lower(v) in {"", "true", "false", "yes", "no", "null"}
+}
+
 personnel_access_known if {
 	personnel_roster_present
 	every person in input.personnel {
@@ -100,7 +106,7 @@ personnel_access_known if {
 	}
 }
 
-_access_stated(person) if is_string(object.get(person, "access_level", null))
+_access_stated(person) if _word(object.get(person, "access_level", null))
 
 # a person who has left holds no access to judge
 _access_stated(person) if object.get(person, "employment_status", null) == "terminated"
@@ -108,7 +114,7 @@ _access_stated(person) if object.get(person, "employment_status", null) == "term
 personnel_status_known if {
 	personnel_roster_present
 	every person in input.personnel {
-		is_string(object.get(person, "employment_status", "active")) # absent reads as active; null is no status
+		_word(object.get(person, "employment_status", "active")) # absent reads as active; null is no status
 	}
 }
 
