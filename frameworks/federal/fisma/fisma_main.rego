@@ -459,7 +459,13 @@ ongoing_risk_assessments_conducted if {
 }
 
 # FISMA Compliance Scoring
-fisma_compliance_score := score if {
+# The share of the seven RMF steps that pass. A malformed input.org_defined block is a finding that makes the
+# report non-compliant without failing a step, so the score is capped at 99 while it stands: 100 means compliant.
+fisma_compliance_score := min([99, _step_score]) if _op_block_not_object
+
+else := _step_score
+
+_step_score := score if {
 	total_checks := 7
 	passed_checks := count([check |
 		checks := [

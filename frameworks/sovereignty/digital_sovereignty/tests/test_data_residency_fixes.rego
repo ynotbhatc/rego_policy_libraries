@@ -11,7 +11,7 @@ dr := data.digital_sovereignty.data_residency
 good := {
 	"approved_jurisdictions": ["DE"],
 	"approved_cloud_regions": ["eu-central-1"],
-	"cloud_resources": [{"resource_id": "r1", "stores_regulated_data": true, "region": "eu-central-1", "country": "DE"}],
+	"cloud_resources": [{"resource_id": "r1", "stores_regulated_data": true, "region": "eu-central-1", "country": "DE", "data_classification": "sensitive", "infrastructure_type": "private_cloud"}],
 	"backup_configurations": [{"resource_id": "r1", "backup_country": "DE"}],
 	"dr_configurations": [{"resource_id": "r1", "dr_country": "DE"}],
 	"data_flows": [],

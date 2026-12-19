@@ -18,6 +18,8 @@ package digital_sovereignty.ai_sovereignty
 
 import rego.v1
 
+import data.digital_sovereignty.evidence as ev
+
 # The input document, or an empty object when the query carries no input document at all (`input` is then
 # undefined and every read of it would leave the report undefined).
 default _input := {}
@@ -99,10 +101,12 @@ ml_models := _list("ml_models")
 # Regulated data must not be sent to foreign-controlled SaaS AI services
 foreign_ai_offenders contains svc if {
 	some svc in ai_services
-	svc.deployment_type == "saas"
+	not object.get(svc, "deployment_type", null) in {"self_hosted", "on_prem", "sovereign_cloud"}
 	not object.get(svc, "provider_hq_country", "") in approved
-	object.get(svc, "data_classification_processed", "") in regulated_classes
-	svc.data_sent_for_inference == true
+	ev.regulated(svc, "data_classification_processed")
+
+	# fail closed: only an explicit false says no data is sent; unrecorded is not "none sent"
+	not svc.data_sent_for_inference == false
 }
 
 default no_regulated_data_to_foreign_ai := false
@@ -115,8 +119,10 @@ no_regulated_data_to_foreign_ai if {
 # Any AI service processing regulated data must be opt-out of training
 training_offenders contains svc if {
 	some svc in ai_services
-	object.get(svc, "data_classification_processed", "") in regulated_classes
-	svc.data_used_for_training == true
+	ev.regulated(svc, "data_classification_processed")
+
+	# fail closed: only an explicit false says the data is not used for training
+	not svc.data_used_for_training == false
 	not object.get(svc, ["opt_out_of_training", "enabled"], false) == true
 }
 
@@ -130,7 +136,7 @@ training_opt_out_enabled if {
 # Provider must not retain regulated data beyond session
 retention_offenders contains svc if {
 	some svc in ai_services
-	object.get(svc, "data_classification_processed", "") in regulated_classes
+	ev.regulated(svc, "data_classification_processed")
 	is_number(svc.data_retention_by_provider_days)
 	svc.data_retention_by_provider_days > 0
 }
@@ -138,7 +144,7 @@ retention_offenders contains svc if {
 # A regulated-data service whose retention period is not a number cannot be verified
 retention_unverified contains svc if {
 	some svc in ai_services
-	object.get(svc, "data_classification_processed", "") in regulated_classes
+	ev.regulated(svc, "data_classification_processed")
 	not is_number(object.get(svc, "data_retention_by_provider_days", null))
 }
 
@@ -153,7 +159,7 @@ no_long_term_ai_data_retention if {
 # AI inference for regulated data must occur in approved jurisdiction
 inference_offenders contains svc if {
 	some svc in ai_services
-	object.get(svc, "data_classification_processed", "") in regulated_classes
+	ev.regulated(svc, "data_classification_processed")
 	not object.get(svc, "inference_location_country", "") in approved
 }
 
@@ -203,7 +209,7 @@ sovereign_data_not_centralised_for_training if {
 # Models of foreign government origin must not be deployed
 foreign_govt_offenders contains m if {
 	some m in ml_models
-	m.origin == "foreign_govt"
+	not object.get(m, "origin", null) in {"internal", "open_source", "commercial"}
 }
 
 default no_foreign_govt_models := false
@@ -304,6 +310,9 @@ ai_bias_audit_conducted if {
 	input.ai_bias_fairness.remediation_process_documented == true
 	max_age_ns := ((input.ai_bias_fairness.audit_frequency_days * 24) * 3600) * 1000000000
 	audit_ns := time.parse_rfc3339_ns(input.ai_bias_fairness.last_audit_date)
+
+	# a date after the evaluation time is not evidence that the audit was done
+	audit_ns <= time.now_ns()
 	audit_ns >= time.now_ns() - max_age_ns
 }
 
@@ -533,9 +542,40 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+_selectors := {
+	"ai_services": {
+		"data_classification_processed": {"allowed": ev.classes, "controls": ["AI-001", "AI-002", "AI-003", "AI-011"]},
+		"deployment_type": {"allowed": {"saas", "self_hosted", "on_prem", "sovereign_cloud"}, "controls": ["AI-001"]},
+		"data_sent_for_inference": {"allowed": {true, false}, "controls": ["AI-001"]},
+		"data_used_for_training": {"allowed": {true, false}, "controls": ["AI-002"]},
+	},
+	"ml_models": {"origin": {"allowed": {"internal", "open_source", "commercial", "foreign_govt"}, "controls": ["AI-005"]}},
+}
+
+# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
+_evidence_findings contains v if {
+	some section, fields in _selectors
+	rows := object.get(_input, section, null)
+	is_array(rows)
+	some i, row in rows
+	some field, spec in fields
+	msg := ev.problem(row, field, spec.allowed)
+	some control in spec.controls
+	v := {
+		"domain": "ai_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
+		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
+	}
+}
+
+violations contains v if some v in _evidence_findings
+
 default compliant := false
 
 compliant if {
+	count(_evidence_findings) == 0
 	no_regulated_data_to_foreign_ai
 	training_opt_out_enabled
 	no_long_term_ai_data_retention
@@ -554,27 +594,36 @@ compliant if {
 	ai_fairness_controls_implemented
 }
 
+_controls_without_evidence := {v.control | some v in _evidence_findings}
+
+# A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
+_reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
+
+else := _predicates[id]
+
+_predicates := {
+	"AI-001_no_regulated_data_to_foreign_ai": no_regulated_data_to_foreign_ai,
+	"AI-002_training_opt_out": training_opt_out_enabled,
+	"AI-003_inference_in_jurisdiction": inference_in_approved_jurisdiction,
+	"AI-004_training_data_in_jurisdiction": training_data_in_jurisdiction,
+	"AI-005_no_foreign_govt_models": no_foreign_govt_models,
+	"AI-006_foreign_models_audited": foreign_models_audited,
+	"AI-007_governance_policy": ai_governance_policy,
+	"AI-008_shadow_ai_controlled": shadow_ai_controlled,
+	"AI-009_bias_audit_conducted": ai_bias_audit_conducted,
+	"AI-010_fairness_controls_implemented": ai_fairness_controls_implemented,
+	"AI-011_no_long_term_data_retention": no_long_term_ai_data_retention,
+	"AI-012_training_infra_in_jurisdiction": training_infra_in_jurisdiction,
+	"AI-013_model_weights_in_jurisdiction": model_weights_in_jurisdiction,
+	"AI-014_human_oversight": human_oversight_implemented,
+	"AI-015_outputs_logged": ai_outputs_logged,
+	"AI-016_output_logs_in_jurisdiction": ai_output_logs_in_jurisdiction,
+}
+
 report := {
 	"domain": "AI/ML Sovereignty",
 	"compliant": compliant,
-	"controls": {
-		"AI-001_no_regulated_data_to_foreign_ai": no_regulated_data_to_foreign_ai,
-		"AI-002_training_opt_out": training_opt_out_enabled,
-		"AI-003_inference_in_jurisdiction": inference_in_approved_jurisdiction,
-		"AI-004_training_data_in_jurisdiction": training_data_in_jurisdiction,
-		"AI-005_no_foreign_govt_models": no_foreign_govt_models,
-		"AI-006_foreign_models_audited": foreign_models_audited,
-		"AI-007_governance_policy": ai_governance_policy,
-		"AI-008_shadow_ai_controlled": shadow_ai_controlled,
-		"AI-009_bias_audit_conducted": ai_bias_audit_conducted,
-		"AI-010_fairness_controls_implemented": ai_fairness_controls_implemented,
-		"AI-011_no_long_term_data_retention": no_long_term_ai_data_retention,
-		"AI-012_training_infra_in_jurisdiction": training_infra_in_jurisdiction,
-		"AI-013_model_weights_in_jurisdiction": model_weights_in_jurisdiction,
-		"AI-014_human_oversight": human_oversight_implemented,
-		"AI-015_outputs_logged": ai_outputs_logged,
-		"AI-016_output_logs_in_jurisdiction": ai_output_logs_in_jurisdiction,
-	},
+	"controls": {id: _reported(id, ok) | some id, ok in _predicates},
 	"service_summary": {
 		"total_ai_services": count(ai_services),
 		"saas_services": count([s | some s in ai_services; s.deployment_type == "saas"]),

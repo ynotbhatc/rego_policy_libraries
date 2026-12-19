@@ -18,10 +18,20 @@ package digital_sovereignty.operational_sovereignty
 
 import rego.v1
 
+import data.digital_sovereignty.evidence as ev
+
 # `not x.field in list` is undefined when x.field is absent (the reference is hoisted outside the negation), so a
 # row without the field used to drop out of the check. Fields are read with object.get() (absent -> "", never an
 # approved value) and the list defaults to [] when missing, so absence counts against the row (fail closed).
 approved := object.get(input, "approved_jurisdictions", [])
+
+# A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
+# another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
+section_declared(name) if is_array(object.get(input, name, null))
+
+_input := input if is_object(input)
+
+default _input := {}
 
 # Digital Sovereignty — Operational Sovereignty
 # Ensures that people operating the environment are trusted, that vendor access
@@ -76,9 +86,10 @@ approved := object.get(input, "approved_jurisdictions", [])
 
 # Privileged/admin personnel must be vetted
 privileged_personnel_vetted if {
+	section_declared("personnel")
 	violations := [p |
 		p := input.personnel[_]
-		p.access_level in ["admin", "privileged"]
+		not object.get(p, "access_level", null) in {"standard", "read_only"}
 		not p.vetting_current == true
 	]
 	count(violations) == 0
@@ -86,9 +97,10 @@ privileged_personnel_vetted if {
 
 # Privileged personnel should work from approved jurisdictions
 privileged_personnel_in_jurisdiction if {
+	section_declared("personnel")
 	violations := [p |
 		p := input.personnel[_]
-		p.access_level in ["admin", "privileged"]
+		not object.get(p, "access_level", null) in {"standard", "read_only"}
 		not object.get(p, "location_country", "") in approved
 	]
 	count(violations) == 0
@@ -96,10 +108,11 @@ privileged_personnel_in_jurisdiction if {
 
 # Personnel with foreign government connections must not have privileged access
 no_foreign_connected_privileged_access if {
+	section_declared("personnel")
 	violations := [p |
 		p := input.personnel[_]
-		p.access_level in ["admin", "privileged"]
-		p.foreign_government_connection == true
+		not object.get(p, "access_level", null) in {"standard", "read_only"}
+		not p.foreign_government_connection == false
 	]
 	count(violations) == 0
 }
@@ -110,15 +123,17 @@ no_foreign_connected_privileged_access if {
 
 # All vendor remote access must be monitored, logged, and recorded
 vendor_access_monitored if {
+	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+		ev.regulated(va, "data_classification_accessed")
 		not va.sessions_monitored == true
 	]
 	count(violations) == 0
 }
 
 vendor_access_logged if {
+	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
 		not va.sessions_logged == true
@@ -128,9 +143,10 @@ vendor_access_logged if {
 
 # Vendor access to sensitive data must require explicit approval
 vendor_access_requires_approval if {
+	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+		ev.regulated(va, "data_classification_accessed")
 		not va.access_requires_approval == true
 	]
 	count(violations) == 0
@@ -138,9 +154,10 @@ vendor_access_requires_approval if {
 
 # Just-in-time access preferred for vendor sessions
 vendor_jit_access_implemented if {
+	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+		ev.regulated(va, "data_classification_accessed")
 		not va.just_in_time_access == true
 	]
 	count(violations) == 0
@@ -148,9 +165,10 @@ vendor_jit_access_implemented if {
 
 # Vendors from foreign-jurisdiction companies accessing sovereign data must be restricted
 foreign_vendor_sovereign_access_controlled if {
+	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		va.data_classification_accessed in ["sovereign", "restricted"]
+		ev.strict(va, "data_classification_accessed")
 		not object.get(va, "vendor_hq_country", "") in approved
 		not va.access_requires_approval == true
 	]
@@ -163,6 +181,7 @@ foreign_vendor_sovereign_access_controlled if {
 
 # Support personnel location should be in approved jurisdiction for sensitive systems
 support_personnel_in_jurisdiction if {
+	section_declared("support_contracts")
 	violations := [sc |
 		sc := input.support_contracts[_]
 		not object.get(sc, "support_personnel_location", "") in approved
@@ -173,6 +192,7 @@ support_personnel_in_jurisdiction if {
 
 # Contracts must include right to refuse foreign government access
 right_to_refuse_foreign_access if {
+	section_declared("support_contracts")
 	violations := [sc |
 		sc := input.support_contracts[_]
 		not sc.right_to_refuse_foreign_access == true
@@ -182,6 +202,7 @@ right_to_refuse_foreign_access if {
 
 # Contracts must specify how foreign government disclosure requests are handled
 foreign_disclosure_clause_in_contracts if {
+	section_declared("support_contracts")
 	violations := [sc |
 		sc := input.support_contracts[_]
 		not sc.foreign_government_disclosure_clause == true
@@ -242,7 +263,7 @@ remote_operations_controlled if {
 violations contains v if {
 	not privileged_personnel_vetted
 	p := input.personnel[_]
-	p.access_level in ["admin", "privileged"]
+	not object.get(p, "access_level", null) in {"standard", "read_only"}
 	not p.vetting_current == true
 	v := {
 		"domain": "operational_sovereignty",
@@ -257,7 +278,7 @@ violations contains v if {
 violations contains v if {
 	not privileged_personnel_in_jurisdiction
 	p := input.personnel[_]
-	p.access_level in ["admin", "privileged"]
+	not object.get(p, "access_level", null) in {"standard", "read_only"}
 	not object.get(p, "location_country", "") in approved
 	v := {
 		"domain": "operational_sovereignty",
@@ -272,8 +293,8 @@ violations contains v if {
 violations contains v if {
 	not no_foreign_connected_privileged_access
 	p := input.personnel[_]
-	p.access_level in ["admin", "privileged"]
-	p.foreign_government_connection == true
+	not object.get(p, "access_level", null) in {"standard", "read_only"}
+	not p.foreign_government_connection == false
 	v := {
 		"domain": "operational_sovereignty",
 		"control": "OS-003",
@@ -287,7 +308,7 @@ violations contains v if {
 violations contains v if {
 	not vendor_access_monitored
 	va := input.vendor_access[_]
-	va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+	ev.regulated(va, "data_classification_accessed")
 	not va.sessions_monitored == true
 	v := {
 		"domain": "operational_sovereignty",
@@ -302,7 +323,7 @@ violations contains v if {
 violations contains v if {
 	not vendor_access_requires_approval
 	va := input.vendor_access[_]
-	va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+	ev.regulated(va, "data_classification_accessed")
 	not va.access_requires_approval == true
 	v := {
 		"domain": "operational_sovereignty",
@@ -389,7 +410,7 @@ violations contains v if {
 violations contains v if {
 	not vendor_jit_access_implemented
 	va := input.vendor_access[_]
-	va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+	ev.regulated(va, "data_classification_accessed")
 	not va.just_in_time_access == true
 	v := {
 		"domain": "operational_sovereignty",
@@ -404,7 +425,7 @@ violations contains v if {
 violations contains v if {
 	not foreign_vendor_sovereign_access_controlled
 	va := input.vendor_access[_]
-	va.data_classification_accessed in ["sovereign", "restricted"]
+	ev.strict(va, "data_classification_accessed")
 	not object.get(va, "vendor_hq_country", "") in approved
 	not va.access_requires_approval == true
 	v := {
@@ -461,9 +482,51 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+violations contains v if {
+	some section, controls in {"personnel": ["OS-001", "OS-002", "OS-003"], "vendor_access": ["OS-004", "OS-005", "OS-011", "OS-012", "OS-013"], "support_contracts": ["OS-006", "OS-014", "OS-015"]}
+	some control in controls
+	not section_declared(section)
+	v := {
+		"domain": "operational_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
+		"remediation": sprintf("Provide %s (an empty list when there is none) so operational sovereignty can be assessed", [section]),
+	}
+}
+
+_selectors := {
+	"personnel": {
+		"access_level": {"allowed": {"admin", "privileged", "standard", "read_only"}, "controls": ["OS-001", "OS-002", "OS-003"]},
+		"foreign_government_connection": {"allowed": {true, false}, "controls": ["OS-003"]},
+	},
+	"vendor_access": {"data_classification_accessed": {"allowed": ev.classes, "controls": ["OS-004", "OS-005", "OS-012", "OS-013"]}},
+}
+
+# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
+_evidence_findings contains v if {
+	some section, fields in _selectors
+	rows := object.get(_input, section, null)
+	is_array(rows)
+	some i, row in rows
+	some field, spec in fields
+	msg := ev.problem(row, field, spec.allowed)
+	some control in spec.controls
+	v := {
+		"domain": "operational_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
+		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
+	}
+}
+
+violations contains v if some v in _evidence_findings
+
 default compliant := false
 
 compliant if {
+	count(_evidence_findings) == 0
 	privileged_personnel_vetted
 	privileged_personnel_in_jurisdiction
 	no_foreign_connected_privileged_access
@@ -482,30 +545,39 @@ compliant if {
 	remote_operations_controlled
 }
 
+_controls_without_evidence := {v.control | some v in _evidence_findings}
+
+# A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
+_reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
+
+else := _predicates[id]
+
+_predicates := {
+	"OS-001_privileged_personnel_vetted": privileged_personnel_vetted,
+	"OS-002_privileged_personnel_in_jurisdiction": privileged_personnel_in_jurisdiction,
+	"OS-003_no_foreign_connected_access": no_foreign_connected_privileged_access,
+	"OS-004_vendor_access_monitored": vendor_access_monitored,
+	"OS-005_vendor_access_approval": vendor_access_requires_approval,
+	"OS-006_right_to_refuse_foreign_access": right_to_refuse_foreign_access,
+	"OS-007_pam_deployed": pam_deployed,
+	"OS-008_foreign_access_request_policy": foreign_access_request_policy,
+	"OS-009_remote_ops_controlled": remote_operations_controlled,
+	"OS-010_privileged_access_review": privileged_access_review_current,
+	"OS-011_vendor_access_logged": vendor_access_logged,
+	"OS-012_vendor_jit_access": vendor_jit_access_implemented,
+	"OS-013_foreign_vendor_access_controlled": foreign_vendor_sovereign_access_controlled,
+	"OS-014_support_personnel_in_jurisdiction": support_personnel_in_jurisdiction,
+	"OS-015_foreign_disclosure_clause": foreign_disclosure_clause_in_contracts,
+	"OS-016_jit_provisioning": jit_provisioning_enabled,
+}
+
 report := {
 	"domain": "Operational Sovereignty",
 	"compliant": compliant,
-	"controls": {
-		"OS-001_privileged_personnel_vetted": privileged_personnel_vetted,
-		"OS-002_privileged_personnel_in_jurisdiction": privileged_personnel_in_jurisdiction,
-		"OS-003_no_foreign_connected_access": no_foreign_connected_privileged_access,
-		"OS-004_vendor_access_monitored": vendor_access_monitored,
-		"OS-005_vendor_access_approval": vendor_access_requires_approval,
-		"OS-006_right_to_refuse_foreign_access": right_to_refuse_foreign_access,
-		"OS-007_pam_deployed": pam_deployed,
-		"OS-008_foreign_access_request_policy": foreign_access_request_policy,
-		"OS-009_remote_ops_controlled": remote_operations_controlled,
-		"OS-010_privileged_access_review": privileged_access_review_current,
-		"OS-011_vendor_access_logged": vendor_access_logged,
-		"OS-012_vendor_jit_access": vendor_jit_access_implemented,
-		"OS-013_foreign_vendor_access_controlled": foreign_vendor_sovereign_access_controlled,
-		"OS-014_support_personnel_in_jurisdiction": support_personnel_in_jurisdiction,
-		"OS-015_foreign_disclosure_clause": foreign_disclosure_clause_in_contracts,
-		"OS-016_jit_provisioning": jit_provisioning_enabled,
-	},
+	"controls": {id: _reported(id, ok) | some id, ok in _predicates},
 	"personnel_summary": {
-		"total_privileged": count([p | p := input.personnel[_]; p.access_level in ["admin", "privileged"]]),
-		"in_jurisdiction": count([p | p := input.personnel[_]; p.access_level in ["admin", "privileged"]; object.get(p, "location_country", "unknown") in input.approved_jurisdictions]),
+		"total_privileged": count([p | p := input.personnel[_]; not object.get(p, "access_level", null) in {"standard", "read_only"}]),
+		"in_jurisdiction": count([p | p := input.personnel[_]; not object.get(p, "access_level", null) in {"standard", "read_only"}; object.get(p, "location_country", "unknown") in input.approved_jurisdictions]),
 		"vetted": count([p | p := input.personnel[_]; p.vetting_current == true]),
 	},
 	"violations": violations,

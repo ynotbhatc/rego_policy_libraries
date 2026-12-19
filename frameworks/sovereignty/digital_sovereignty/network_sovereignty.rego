@@ -18,6 +18,16 @@ package digital_sovereignty.network_sovereignty
 
 import rego.v1
 
+import data.digital_sovereignty.evidence as ev
+
+# A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
+# another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
+section_declared(name) if is_array(object.get(input, name, null))
+
+_input := input if is_object(input)
+
+default _input := {}
+
 # Digital Sovereignty — Network Sovereignty
 # Ensures network traffic does not traverse foreign jurisdictions uncontrolled,
 # DNS is under organisational control, and communication paths are known.
@@ -215,6 +225,7 @@ sensitive_traffic_private if {
 
 # All network segments must have routing policies documented
 network_segments_documented if {
+	section_declared("network_segments")
 	violations := [seg |
 		seg := input.network_segments[_]
 		not seg.routing_policy_documented == true
@@ -224,9 +235,10 @@ network_segments_documented if {
 
 # Segments handling regulated data must encrypt traffic
 regulated_segments_encrypted if {
+	section_declared("network_segments")
 	violations := [seg |
 		seg := input.network_segments[_]
-		seg.handles_regulated_data == true
+		not seg.handles_regulated_data == false
 		not seg.encrypted_in_transit == true
 	]
 	count(violations) == 0
@@ -238,13 +250,16 @@ regulated_segments_encrypted if {
 # country is read with object.get so an unrecorded location counts against it.
 segment_location_offenders contains seg if {
 	some seg in object.get(input, "network_segments", [])
-	seg.handles_regulated_data == true
+	not seg.handles_regulated_data == false
 	not object.get(seg, "location_country", "") in object.get(input, "approved_jurisdictions", [])
 }
 
 default segments_in_approved_jurisdictions := false
 
-segments_in_approved_jurisdictions if count(segment_location_offenders) == 0
+segments_in_approved_jurisdictions if {
+	section_declared("network_segments")
+	count(segment_location_offenders) == 0
+}
 
 # =============================================================================
 # VIOLATIONS
@@ -376,9 +391,45 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+violations contains v if {
+	some section, controls in {"network_segments": ["NS-011"]}
+	some control in controls
+	not section_declared(section)
+	v := {
+		"domain": "network_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
+		"remediation": sprintf("Provide %s (an empty list when there is none) so network sovereignty can be assessed", [section]),
+	}
+}
+
+_selectors := {"network_segments": {"handles_regulated_data": {"allowed": {true, false}, "controls": ["NS-011"]}}}
+
+# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
+_evidence_findings contains v if {
+	some section, fields in _selectors
+	rows := object.get(_input, section, null)
+	is_array(rows)
+	some i, row in rows
+	some field, spec in fields
+	msg := ev.problem(row, field, spec.allowed)
+	some control in spec.controls
+	v := {
+		"domain": "network_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
+		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
+	}
+}
+
+violations contains v if some v in _evidence_findings
+
 default compliant := false
 
 compliant if {
+	count(_evidence_findings) == 0
 	dns_under_org_control
 	dns_resolver_in_jurisdiction
 	dnssec_enabled
@@ -401,22 +452,31 @@ compliant if {
 	segments_in_approved_jurisdictions
 }
 
+_controls_without_evidence := {v.control | some v in _evidence_findings}
+
+# A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
+_reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
+
+else := _predicates[id]
+
+_predicates := {
+	"NS-001_dns_org_controlled": dns_under_org_control,
+	"NS-002_dns_in_jurisdiction": dns_resolver_in_jurisdiction,
+	"NS-003_dnssec_enabled": dnssec_enabled,
+	"NS-004_public_dns_blocked": public_dns_blocked,
+	"NS-005_rpki_deployed": rpki_deployed,
+	"NS-006_sensitive_traffic_protected": sensitive_traffic_protected,
+	"NS-007_egress_controlled": egress_controlled,
+	"NS-008_egress_in_jurisdiction": egress_in_jurisdiction,
+	"NS-009_netflow_monitoring": netflow_monitoring,
+	"NS-010_foreign_destination_alerting": foreign_destination_alerting,
+	"NS-011_segments_in_jurisdiction": segments_in_approved_jurisdictions,
+}
+
 report := {
 	"domain": "Network Sovereignty",
 	"compliant": compliant,
-	"controls": {
-		"NS-001_dns_org_controlled": dns_under_org_control,
-		"NS-002_dns_in_jurisdiction": dns_resolver_in_jurisdiction,
-		"NS-003_dnssec_enabled": dnssec_enabled,
-		"NS-004_public_dns_blocked": public_dns_blocked,
-		"NS-005_rpki_deployed": rpki_deployed,
-		"NS-006_sensitive_traffic_protected": sensitive_traffic_protected,
-		"NS-007_egress_controlled": egress_controlled,
-		"NS-008_egress_in_jurisdiction": egress_in_jurisdiction,
-		"NS-009_netflow_monitoring": netflow_monitoring,
-		"NS-010_foreign_destination_alerting": foreign_destination_alerting,
-		"NS-011_segments_in_jurisdiction": segments_in_approved_jurisdictions,
-	},
+	"controls": {id: _reported(id, ok) | some id, ok in _predicates},
 	"violations": violations,
 	"violation_count": count(violations),
 }

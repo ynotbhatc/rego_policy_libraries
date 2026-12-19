@@ -78,6 +78,9 @@ geopolitical_risk_register_current if {
 	input.geopolitical_risk.designated_sovereign_risk_owner == true
 	max_age_ns := ((input.geopolitical_risk.review_frequency_days * 24) * 3600) * 1000000000
 	review_ns := time.parse_rfc3339_ns(input.geopolitical_risk.last_risk_review_date)
+
+	# a date after the evaluation time is not evidence that the review was done
+	review_ns <= time.now_ns()
 	review_ns >= time.now_ns() - max_age_ns
 }
 
@@ -88,6 +91,7 @@ geopolitical_risk_register_current if {
 # All defined event trigger types must have documented procedures and
 # activation criteria so the organisation can act without ambiguity
 geopolitical_event_triggers_documented if {
+	is_array(input.geopolitical_risk.geopolitical_event_triggers)
 	undocumented := [t |
 		t := input.geopolitical_risk.geopolitical_event_triggers[_]
 		not t.response_procedure_documented == true
@@ -106,6 +110,7 @@ geopolitical_event_triggers_documented if {
 
 # Every listed country must have a data egress + infrastructure withdrawal plan
 country_exit_procedures_documented if {
+	is_array(input.geopolitical_risk.country_exit_procedures)
 	incomplete := [p |
 		p := input.geopolitical_risk.country_exit_procedures[_]
 		not p.data_egress_procedure_documented == true
@@ -138,6 +143,7 @@ supply_chain_geopolitical_assessed if {
 regulatory_change_monitoring_active if {
 	input.geopolitical_risk.regulatory_change_monitoring.process_documented == true
 	input.geopolitical_risk.regulatory_change_monitoring.notification_mechanism == true
+	is_array(input.geopolitical_risk.regulatory_change_monitoring.jurisdictions_monitored)
 	count(input.geopolitical_risk.regulatory_change_monitoring.jurisdictions_monitored) > 0
 }
 
@@ -235,6 +241,18 @@ violations contains v if {
 # =============================================================================
 # OVERALL COMPLIANCE
 # =============================================================================
+
+violations contains v if {
+	some name, control in {"geopolitical_event_triggers": "GT-002", "country_exit_procedures": "GT-003"}
+	not is_array(object.get(object.get(_input, "geopolitical_risk", {}), name, null))
+	v := {
+		"domain": "geopolitical_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence missing — geopolitical_risk.%s not declared", [control, name]),
+		"remediation": sprintf("Provide geopolitical_risk.%s (an empty list when there is none) so geopolitical sovereignty can be assessed", [name]),
+	}
+}
 
 default compliant := false
 

@@ -18,11 +18,17 @@ package digital_sovereignty.software_sovereignty
 
 import rego.v1
 
+import data.digital_sovereignty.evidence as ev
+
 # The input document, or an empty object when the query carries no input document at all (`input` is then
 # undefined and every read of it would leave the report undefined).
 default _input := {}
 
 _input := input if is_object(input)
+
+# A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
+# another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
+section_declared(name) if is_array(object.get(_input, name, null))
 
 # Digital Sovereignty — Software Sovereignty
 # Ensures the organisation controls its software stack: auditable source,
@@ -108,9 +114,10 @@ sbom_includes_transitive_deps if {
 default critical_software_provenance_acceptable := false
 
 critical_software_provenance_acceptable if {
+	section_declared("software_components")
 	violations := [c |
 		c := input.software_components[_]
-		c.component_type in ["os", "middleware", "firmware"]
+		not object.get(c, "component_type", null) in {"application", "library"}
 		not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
 		not c.source_available == true
 		not c.audited == true
@@ -122,9 +129,10 @@ critical_software_provenance_acceptable if {
 default critical_software_auditable := false
 
 critical_software_auditable if {
+	section_declared("software_components")
 	violations := [c |
 		c := input.software_components[_]
-		c.component_type in ["os", "middleware"]
+		not object.get(c, "component_type", null) in {"application", "library", "firmware"}
 		not c.source_available == true
 		not c.audited == true
 	]
@@ -139,9 +147,10 @@ critical_software_auditable if {
 default no_uncontrolled_vendor_updates := false
 
 no_uncontrolled_vendor_updates if {
+	section_declared("update_mechanisms")
 	violations := [u |
 		u := input.update_mechanisms[_]
-		u.update_type == "vendor_pushed"
+		not object.get(u, "update_type", null) in {"automatic", "manual", "airgapped"}
 		not u.requires_approval_before_update == true
 	]
 	count(violations) == 0
@@ -151,6 +160,7 @@ no_uncontrolled_vendor_updates if {
 default update_sources_in_jurisdiction := false
 
 update_sources_in_jurisdiction if {
+	section_declared("update_mechanisms")
 	violations := [u |
 		u := input.update_mechanisms[_]
 		object.get(u, "update_type", "") != "airgapped"
@@ -163,9 +173,10 @@ update_sources_in_jurisdiction if {
 default forced_updates_managed := false
 
 forced_updates_managed if {
+	section_declared("software_components")
 	violations := [c |
 		c := input.software_components[_]
-		c.forced_update_mechanism == true
+		not c.forced_update_mechanism == false
 		not c.forced_update_mitigation_documented == true
 	]
 	count(violations) == 0
@@ -179,9 +190,10 @@ forced_updates_managed if {
 default vendor_telemetry_controlled := false
 
 vendor_telemetry_controlled if {
+	section_declared("software_components")
 	violations := [c |
 		c := input.software_components[_]
-		c.telemetry_to_vendor == true
+		not c.telemetry_to_vendor == false
 		not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
 		not c.telemetry_can_be_disabled == true
 		not c.telemetry_scoped_to_non_regulated == true
@@ -243,6 +255,7 @@ dependency_vulnerability_scanning if {
 default code_repos_in_jurisdiction := false
 
 code_repos_in_jurisdiction if {
+	section_declared("code_repositories")
 	violations := [r |
 		r := input.code_repositories[_]
 		not object.get(r, "location_country", "") in object.get(_input, "approved_jurisdictions", [])
@@ -255,6 +268,7 @@ code_repos_in_jurisdiction if {
 default repo_access_controls_adequate := false
 
 repo_access_controls_adequate if {
+	section_declared("code_repositories")
 	violations := [r |
 		r := input.code_repositories[_]
 		not r.access_controls_adequate == true
@@ -270,9 +284,10 @@ repo_access_controls_adequate if {
 default open_source_license_reviewed := false
 
 open_source_license_reviewed if {
+	section_declared("software_components")
 	violations := [c |
 		c := input.software_components[_]
-		c.license_type == "open_source"
+		not object.get(c, "license_type", null) in {"proprietary", "dual"}
 		not c.license_reviewed == true
 	]
 	count(violations) == 0
@@ -318,7 +333,7 @@ violations contains v if {
 violations contains v if {
 	not critical_software_provenance_acceptable
 	c := input.software_components[_]
-	c.component_type in ["os", "middleware", "firmware"]
+	not object.get(c, "component_type", null) in {"application", "library"}
 	not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
 	not c.source_available == true
 	not c.audited == true
@@ -335,7 +350,7 @@ violations contains v if {
 violations contains v if {
 	not no_uncontrolled_vendor_updates
 	u := input.update_mechanisms[_]
-	u.update_type == "vendor_pushed"
+	not object.get(u, "update_type", null) in {"automatic", "manual", "airgapped"}
 	not u.requires_approval_before_update == true
 	v := {
 		"domain": "software_sovereignty",
@@ -350,7 +365,7 @@ violations contains v if {
 violations contains v if {
 	not vendor_telemetry_controlled
 	c := input.software_components[_]
-	c.telemetry_to_vendor == true
+	not c.telemetry_to_vendor == false
 	not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
 	not c.telemetry_can_be_disabled == true
 	v := {
@@ -505,9 +520,72 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+violations contains v if {
+	some section, controls in {"software_components": ["SS-004", "SS-006", "SS-013", "SS-017", "SS-018"], "update_mechanisms": ["SS-005", "SS-012"], "code_repositories": ["SS-010", "SS-016"]}
+	some control in controls
+	not section_declared(section)
+	v := {
+		"domain": "software_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
+		"remediation": sprintf("Provide %s (an empty list when there is none) so software sovereignty can be assessed", [section]),
+	}
+}
+
+_selectors := {
+	"software_components": {
+		"component_type": {"allowed": {"os", "middleware", "application", "library", "firmware"}, "controls": ["SS-004", "SS-017"]},
+		"forced_update_mechanism": {"allowed": {true, false}, "controls": ["SS-013"]},
+		"telemetry_to_vendor": {"allowed": {true, false}, "controls": ["SS-006"]},
+		"license_type": {"allowed": {"open_source", "proprietary", "dual"}, "controls": ["SS-018"]},
+	},
+	"update_mechanisms": {"update_type": {"allowed": {"automatic", "manual", "vendor_pushed", "airgapped"}, "controls": ["SS-005", "SS-012"]}},
+}
+
+# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
+_evidence_findings contains v if {
+	some section, fields in _selectors
+	rows := object.get(_input, section, null)
+	is_array(rows)
+	some i, row in rows
+	some field, spec in fields
+	msg := ev.problem(row, field, spec.allowed)
+	some control in spec.controls
+	v := {
+		"domain": "software_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
+		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
+	}
+}
+
+violations contains v if some v in _evidence_findings
+
+_row_sections := {"update_mechanisms": ["SS-005", "SS-012"]}
+
+# A row that is not an object cannot be assessed: evidence invalid, never skipped.
+_evidence_findings contains v if {
+	some section, controls in _row_sections
+	rows := object.get(_input, section, null)
+	is_array(rows)
+	some i, row in rows
+	not is_object(row)
+	some control in controls
+	v := {
+		"domain": "software_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence invalid — %s[%d] is not an object", [control, section, i]),
+		"remediation": sprintf("Send every %s row as an object", [section]),
+	}
+}
+
 default compliant := false
 
 compliant if {
+	count(_evidence_findings) == 0
 	sbom_maintained
 	sbom_current
 	sbom_coverage_adequate
@@ -528,29 +606,38 @@ compliant if {
 	open_source_license_reviewed
 }
 
+_controls_without_evidence := {v.control | some v in _evidence_findings}
+
+# A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
+_reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
+
+else := _predicates[id]
+
+_predicates := {
+	"SS-001_sbom_maintained": sbom_maintained,
+	"SS-002_sbom_current": sbom_current,
+	"SS-003_sbom_coverage": sbom_coverage_adequate,
+	"SS-004_provenance_acceptable": critical_software_provenance_acceptable,
+	"SS-005_no_uncontrolled_updates": no_uncontrolled_vendor_updates,
+	"SS-006_telemetry_controlled": vendor_telemetry_controlled,
+	"SS-007_artifacts_signed": all_artifacts_signed,
+	"SS-008_private_registry": private_registry_used,
+	"SS-009_vuln_scanning": dependency_vulnerability_scanning,
+	"SS-010_repos_in_jurisdiction": code_repos_in_jurisdiction,
+	"SS-011_sbom_transitive_deps": sbom_includes_transitive_deps,
+	"SS-012_update_sources_in_jurisdiction": update_sources_in_jurisdiction,
+	"SS-013_forced_updates_managed": forced_updates_managed,
+	"SS-014_integrity_verified_on_deploy": integrity_verified_on_deploy,
+	"SS-015_dependencies_pinned": dependencies_pinned,
+	"SS-016_repo_access_controls": repo_access_controls_adequate,
+	"SS-017_critical_software_auditable": critical_software_auditable,
+	"SS-018_open_source_license_reviewed": open_source_license_reviewed,
+}
+
 report := {
 	"domain": "Software Sovereignty",
 	"compliant": compliant,
-	"controls": {
-		"SS-001_sbom_maintained": sbom_maintained,
-		"SS-002_sbom_current": sbom_current,
-		"SS-003_sbom_coverage": sbom_coverage_adequate,
-		"SS-004_provenance_acceptable": critical_software_provenance_acceptable,
-		"SS-005_no_uncontrolled_updates": no_uncontrolled_vendor_updates,
-		"SS-006_telemetry_controlled": vendor_telemetry_controlled,
-		"SS-007_artifacts_signed": all_artifacts_signed,
-		"SS-008_private_registry": private_registry_used,
-		"SS-009_vuln_scanning": dependency_vulnerability_scanning,
-		"SS-010_repos_in_jurisdiction": code_repos_in_jurisdiction,
-		"SS-011_sbom_transitive_deps": sbom_includes_transitive_deps,
-		"SS-012_update_sources_in_jurisdiction": update_sources_in_jurisdiction,
-		"SS-013_forced_updates_managed": forced_updates_managed,
-		"SS-014_integrity_verified_on_deploy": integrity_verified_on_deploy,
-		"SS-015_dependencies_pinned": dependencies_pinned,
-		"SS-016_repo_access_controls": repo_access_controls_adequate,
-		"SS-017_critical_software_auditable": critical_software_auditable,
-		"SS-018_open_source_license_reviewed": open_source_license_reviewed,
-	},
+	"controls": {id: _reported(id, ok) | some id, ok in _predicates},
 	"sbom_summary": {
 		"maintained": object.get(_input, ["sbom", "maintained"], false),
 		"coverage_pct": object.get(_input, ["sbom", "coverage_pct"], 0),
