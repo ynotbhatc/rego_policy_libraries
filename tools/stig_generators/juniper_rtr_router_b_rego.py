@@ -32,18 +32,14 @@ _rt_ext_dd(n) if {
 }
 
 # source / destination addresses a filter term matches (except entries excluded)
-_rt_addrs(t, k) := {_rt_str(a) | some a in _rt_raw(_rt_from(t), [k]); not _rt_except(a)} if _rt_all_readable(t, k)
-
-_rt_all_readable(t, k) if {
-	every a in _rt_raw(_rt_from(t), [k]) { _rt_str(a) }
-}
+_rt_addrs(t, k) := {_rt_str(a) | some a in _rt_raw(_rt_from(t), [k]); not _rt_except(a)}
 
 _rt_except(a) if {
 	is_object(a)
 	_get(a, ["except"])
 }
 
-_rt_excepts(t, k) := {_rt_str(a) | some a in _rt_raw(_rt_from(t), [k]); _rt_except(a)} if _rt_all_readable(t, k)
+_rt_excepts(t, k) := {_rt_str(a) | some a in _rt_raw(_rt_from(t), [k]); _rt_except(a)}
 
 _rt_src_set(t) := _rt_addrs(t, "source-address") | {x | some pl in _rt_items(_rt_from(t), ["source-prefix-list"]); some x in _rt_prefix_items(pl)}
 

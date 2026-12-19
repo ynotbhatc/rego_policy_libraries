@@ -270,6 +270,89 @@ HELPERS = r'''
 # evidence present: the value exists at the path (an explicit null counts as not collected)
 _collected(path) if object.get(input, path, null) != null
 
+# ── readability of input.config: one document-level gate. Every status below depends on it, so an unreadable
+# configuration leaves no rule Not_a_Finding or Not_Applicable, absence rules and Not_Applicable clauses included.
+# Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
+# boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
+# a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
+_config_readable if count(_unreadable_paths) == 0
+
+_unreadable_paths contains _cfg_path(p, k) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	is_object(x)
+	some k, v in x
+	_unreadable_member(k, v)
+}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	is_array(x)
+	some i, v in x
+	_unreadable_element(x, v)
+}
+
+_unreadable_member(_, v) if v == null
+
+_unreadable_member(k, v) if {
+	is_boolean(v)
+	k != "inactive"
+}
+
+_unreadable_member(k, v) if {
+	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
+	not _ident_ok(v)
+}
+
+_unreadable_member("key", v) if {
+	not is_array(v)
+	not is_object(v)
+	not _ident_ok(v)
+}
+
+_unreadable_member("key", v) if v == {}
+
+_unreadable_member("key", v) if v == []
+
+_unreadable_element(x, v) if {
+	v == null
+	count(x) != 1
+}
+
+_unreadable_element(_, v) if is_boolean(v)
+
+_unreadable_element(_, v) if v == ""
+
+_unreadable_element(_, v) if {
+	is_object(v)
+	not _cfg_has_value(v)
+}
+
+_unreadable_element(x, v) if {
+	v != null
+	not is_object(v)
+	some w in x
+	is_object(w)
+}
+
+_ident_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+_ident_ok(v) if is_number(v)
+
+# an object has a leaf that is not null
+_cfg_has_value(v) if {
+	walk(v, [_, y])
+	not is_object(y)
+	not is_array(y)
+	y != null
+}
+
+_cfg_path(p, k) := concat(".", array.concat([sprintf("%v", [s]) | some s in p], [sprintf("%v", [k])]))
+
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
@@ -323,18 +406,8 @@ _entries_in(obj, path) := r if {
 	l := _raw_list(obj, path)
 	every e in l {
 		is_object(e)
-		_entry_has_value(e)
 	}
 	r := [e | some e in l; not _entry_inactive(e)]
-}
-
-# an entry whose every leaf is null (or that is empty) is a slot that was never filled: the whole list is then
-# undefined, so no absence, count or every rule concludes from the entries that are left
-_entry_has_value(e) if {
-	walk(e, [_, y])
-	not is_object(y)
-	not is_array(y)
-	y != null
 }
 
 _entries(path) := _entries_in(_cfg, path)
@@ -395,12 +468,7 @@ _str_in(obj, path) := v if {
 	is_string(v)
 }
 
-_name(e) := _ident(e.name)
-
-# an identifier (a name, a key id, a VLAN id) is a string or a number: true and null never name anything
-_ident(x) := x if is_string(x)
-
-_ident(x) := sprintf("%v", [x]) if is_number(x)
+_name(e) := sprintf("%v", [e.name])
 
 # ── syslog ─────────────────────────────────────────────────────────────────────────────────────
 _syslog_hosts := [h | some h in _entries(["system", "syslog", "host"]); not _name(h) in {"other-routing-engine", "scc-master"}]
@@ -570,13 +638,13 @@ _ntp_servers := _entries(["system", "ntp", "server"])
 
 _ntp_keys := _entries(["system", "ntp", "authentication-key"])
 
-_ntp_trusted := {_ident(k) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
+_ntp_trusted := {sprintf("%v", [k]) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
 
 # every NTP server is authenticated with a trusted key of an allowed type
 _ntp_authenticated(types) if {
 	count(_ntp_servers) > 0
 	every s in _ntp_servers {
-		k := _ident(_get(s, ["key"]))
+		k := sprintf("%v", [_get(s, ["key"])])
 		k in _ntp_trusted
 		some key in _ntp_keys
 		_name(key) == k

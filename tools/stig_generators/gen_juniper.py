@@ -83,6 +83,155 @@ REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
 CATS = os.path.join(HERE, "catalogs")
 
 
+UNREADABLE_TEST = r'''package stig.{key}_unreadable_config_test
+
+import data.stig.{key}_test.green_fixture
+import rego.v1
+
+# One document-level gate (_config_readable in core.rego): damage an identifier or a number of the green fixture at
+# every place it occurs, with null, true, {{}} and "", and no rule may be Not_a_Finding or Not_Applicable.
+
+_ident_keys := {{"name", "vlan-id", "native-vlan-id", "list_name", "key"}}
+
+_scalar(v) if {{
+	not is_object(v)
+	not is_array(v)
+}}
+
+_number_places contains p if {{
+	walk(green_fixture.config, [p, v])
+	is_number(v)
+}}
+
+_ident_places contains p if {{
+	walk(green_fixture.config, [p, v])
+	_scalar(v)
+	v != null
+	count(p) > 0
+	p[count(p) - 1] in _ident_keys
+}}
+
+_ident_places contains p if {{
+	walk(green_fixture.config, [p, v])
+	_scalar(v)
+	"trusted-key" in p
+}}
+
+_ptr(p) := concat("/", array.concat(["", "config"], [replace(replace(sprintf("%v", [k]), "~", "~0"), "/", "~1") | some k in p]))
+
+_damaged(p, d) := json.patch(green_fixture, [{{"op": "replace", "path": _ptr(p), "value": d}}])
+
+# a number that is the only member of its list, damaged to null, reads as [null] (Junos' valueless statement): that
+# shape cannot be told from a flag, so only true damages such a place
+_sole_in_list(p) if {{
+	is_number(p[count(p) - 1])
+	parent := array.slice(p, 0, count(p) - 1)
+	count(object.get(green_fixture.config, parent, [])) == 1
+}}
+
+_cases contains [p, d] if {{
+	some p in _number_places
+	not _sole_in_list(p)
+	some d in [null, true]
+}}
+
+_cases contains [p, true] if {{
+	some p in _number_places
+	_sole_in_list(p)
+}}
+
+_cases contains [p, d] if {{
+	some p in _ident_places
+	some d in [null, true, {{}}, ""]
+}}
+
+test_green_fixture_is_readable if {{
+	data.stig.{key}.core._config_readable with input as green_fixture
+}}
+
+# a valueless statement is [null] in Junos JSON and stays readable
+test_valueless_statement_is_readable if {{
+	data.stig.{key}.core._config_readable with input as object.union(green_fixture, {{"config": {{"valueless-statement": [null]}}}})
+}}
+
+_sorted := sort([c | some c in _cases])
+
+_part(r) := {{c | some i, c in _sorted; i % 8 == r}}
+
+# damaged documents, one eighth of them per test (every eighth case of the sorted list; a test runs five seconds at most)
+test_damage_leaves_no_rule_passed_or_not_applicable_part_0 if {{
+	count(_cases) > 0
+	every c in _part(0) {{
+		fs := data.stig.{key}.core.findings with input as _damaged(c[0], c[1])
+		count([f | some f in fs; f.status != "Open"]) == 0
+	}}
+}}
+
+# damaged documents, one eighth of them per test (every eighth case of the sorted list; a test runs five seconds at most)
+test_damage_leaves_no_rule_passed_or_not_applicable_part_1 if {{
+	count(_cases) > 0
+	every c in _part(1) {{
+		fs := data.stig.{key}.core.findings with input as _damaged(c[0], c[1])
+		count([f | some f in fs; f.status != "Open"]) == 0
+	}}
+}}
+
+# damaged documents, one eighth of them per test (every eighth case of the sorted list; a test runs five seconds at most)
+test_damage_leaves_no_rule_passed_or_not_applicable_part_2 if {{
+	count(_cases) > 0
+	every c in _part(2) {{
+		fs := data.stig.{key}.core.findings with input as _damaged(c[0], c[1])
+		count([f | some f in fs; f.status != "Open"]) == 0
+	}}
+}}
+
+# damaged documents, one eighth of them per test (every eighth case of the sorted list; a test runs five seconds at most)
+test_damage_leaves_no_rule_passed_or_not_applicable_part_3 if {{
+	count(_cases) > 0
+	every c in _part(3) {{
+		fs := data.stig.{key}.core.findings with input as _damaged(c[0], c[1])
+		count([f | some f in fs; f.status != "Open"]) == 0
+	}}
+}}
+
+# damaged documents, one eighth of them per test (every eighth case of the sorted list; a test runs five seconds at most)
+test_damage_leaves_no_rule_passed_or_not_applicable_part_4 if {{
+	count(_cases) > 0
+	every c in _part(4) {{
+		fs := data.stig.{key}.core.findings with input as _damaged(c[0], c[1])
+		count([f | some f in fs; f.status != "Open"]) == 0
+	}}
+}}
+
+# damaged documents, one eighth of them per test (every eighth case of the sorted list; a test runs five seconds at most)
+test_damage_leaves_no_rule_passed_or_not_applicable_part_5 if {{
+	count(_cases) > 0
+	every c in _part(5) {{
+		fs := data.stig.{key}.core.findings with input as _damaged(c[0], c[1])
+		count([f | some f in fs; f.status != "Open"]) == 0
+	}}
+}}
+
+# damaged documents, one eighth of them per test (every eighth case of the sorted list; a test runs five seconds at most)
+test_damage_leaves_no_rule_passed_or_not_applicable_part_6 if {{
+	count(_cases) > 0
+	every c in _part(6) {{
+		fs := data.stig.{key}.core.findings with input as _damaged(c[0], c[1])
+		count([f | some f in fs; f.status != "Open"]) == 0
+	}}
+}}
+
+# damaged documents, one eighth of them per test (every eighth case of the sorted list; a test runs five seconds at most)
+test_damage_leaves_no_rule_passed_or_not_applicable_part_7 if {{
+	count(_cases) > 0
+	every c in _part(7) {{
+		fs := data.stig.{key}.core.findings with input as _damaged(c[0], c[1])
+		count([f | some f in fs; f.status != "Open"]) == 0
+	}}
+}}
+'''
+
+
 def platforms():
     import gen_juniper_ndm as ndm
     out = dict(ndm.PLATFORMS)
@@ -250,10 +399,12 @@ def emit(key, cfg):
                 lines += [f"fna_{i} if {{"] + rego_lines(alt) + ["}", ""]
         fail_word = "not attested" if s["kind"] == "attestation" else "check failed"
         # a Not Applicable clause stated by DISA (on an explicit declaration) decides before the check
-        st, dt = [], []
+        # an unreadable configuration is Open for every rule: no Not_a_Finding / Not_Applicable without a readable tree
+        st = [f'status_{i} := "Open" if not _config_readable']
+        dt = [f'detail_{i} := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["{sid}", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable']
         if s.get("na"):
-            st.append(f'status_{i} := "Not_Applicable" if na_{i}')
-            dt.append(f'detail_{i} := "{sid}: Not_Applicable — {esc(s["na_expect"])}" if na_{i}')
+            st.append(f'else := "Not_Applicable" if na_{i}')
+            dt.append(f'else := "{sid}: Not_Applicable — {esc(s["na_expect"])}" if na_{i}')
         if s.get("fna"):        # feature absent (library reading; see the module header)
             st.append(("else := " if st else f"status_{i} := ") + f'"Not_Applicable" if fna_{i}')
             dt.append(("else := " if dt else f"detail_{i} := ") + f'"{sid}: Not_Applicable — {esc(s["fna_expect"])}" if fna_{i}')
@@ -283,7 +434,7 @@ def emit(key, cfg):
             raise SystemExit(f"{key}: {sid} has no fail mutation")
         for n, b in enumerate(s["bads"], 1):
             tests += [f"test_{i}_fail_{n} if {{", f"\tf := {m}.finding_{i} with input as {mut_expr(green, b)}",
-                      '\tf.status == "Open"', f'\tcontains(f.detail, "{fail_word}")', "}", ""]
+                      '\tf.status == "Open"', f'\tregex.match("{fail_word}|evidence invalid", f.detail)', "}", ""]
         for n, p in enumerate(s["ev"], 1):
             tests += [f"test_{i}_evidence_missing_{n} if {{",
                       f"\tf := {m}.finding_{i} with input as json.remove(green_fixture, [{json.dumps('/'.join(p))}])",
@@ -407,6 +558,7 @@ def emit(key, cfg):
         t += [f"test_differential_{n:02d}_{rego_ident(sid)} if {{",
               f'\t{pkg}.core.status_{rego_ident(sid)} == "{want}" with input as {mut_expr(green, m)}', "}", ""]
     open(os.path.join(outdir, "tests", f"test_stig_{key}.rego"), "w").write("\n".join(t).rstrip() + "\n")
+    open(os.path.join(outdir, "tests", "test_unreadable_config.rego"), "w").write(UNREADABLE_TEST.format(key=key))
     mmeta = "\n".join(meta[:1] + [f'# title: "Wrapper exposing the {cfg["platform"]} STIG compliance report at the package path"'] + meta[2:])
     open(os.path.join(outdir, f"stig_{key}_main.rego"), "w").write(
         MAIN_TMPL.format(name=cfg["platform"], pkg=pkg, meta=mmeta).replace("gen_k8s.py", "gen_juniper.py")

@@ -45,27 +45,23 @@ _rt_raw(obj, path) := v if {
 	v := _get(obj, path)
 } else := []
 
-# every active item must read as an identifier: one that does not leaves the list undefined, never shorter
-_rt_items(obj, path) := [_rt_str(x) | some x in items] if {
-	items := [x | some x in _rt_raw(obj, path); not _rt_inactive_item(x)]
-	every x in items { _rt_str(x) }
-}
+_rt_items(obj, path) := [_rt_str(x) | some x in _rt_raw(obj, path); not _rt_inactive_item(x)]
 
 _rt_inactive_item(x) if {
 	is_object(x)
 	_entry_inactive(x)
 }
 
-_rt_str(x) := _ident(x.name) if is_object(x)
+_rt_str(x) := sprintf("%v", [x.name]) if is_object(x)
 
 # a list reference in a policy term (prefix-list-filter / route-filter-list) may carry its name as
 # list_name (the Junos XML element name); an object with neither name nor list_name is undefined (fails closed)
-_rt_str(x) := _ident(x.list_name) if {
+_rt_str(x) := sprintf("%v", [x.list_name]) if {
 	is_object(x)
 	not x.name
 }
 
-_rt_str(x) := _ident(x) if not is_object(x)
+_rt_str(x) := sprintf("%v", [x]) if not is_object(x)
 
 # ── RTR: firewall filters, in the order they are applied ────────────────────────────────────────
 _rt_all_filters(fam) := array.concat(_entries(["firewall", "family", fam, "filter"]), _rt_legacy(fam))

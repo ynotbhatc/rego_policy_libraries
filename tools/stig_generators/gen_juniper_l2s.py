@@ -67,7 +67,7 @@ _member_list(e) := v if {
 _vlans := _entries(["vlans", "vlan"])
 
 # names and ids a member reference can mean
-_vlan_id(v) := _ident(_get(v, ["vlan-id"]))
+_vlan_id(v) := sprintf("%v", [_get(v, ["vlan-id"])])
 
 _member_is(mem, vname) if mem == vname
 
@@ -179,17 +179,7 @@ _oam_or_lag(n) if {
 	startswith(_str_in(i, ["ether-options", "802.3ad"]), "ae")
 }
 
-# trunk interfaces that carry a native-vlan-id key (a null value counts as present: it is unreadable, not absent)
-_native_ifaces := [i | some i in _l2_ifaces; object.get(i, "native-vlan-id", "~absent") != "~absent"]
-
-# every such interface has a native VLAN id that reads as a string or a number
-_native_ids_readable if {
-	every i in _native_ifaces {
-		_ident(_get(i, ["native-vlan-id"]))
-	}
-}
-
-_native_ids := {_ident(_get(i, ["native-vlan-id"])) | some i in _native_ifaces}
+_native_ids := {sprintf("%v", [_get(i, ["native-vlan-id"])]) | some i in _l2_ifaces; _get(i, ["native-vlan-id"])}
 
 _vlan_has_id(vname, id) if {
 	some v in _vlans
@@ -432,15 +422,15 @@ def l2s_rules():
                              "no declared user-facing interface may be configured as a trunk",
                              [S("interfaces.interface.ge-0/0/1.unit.0.family.ethernet-switching.interface-mode", "trunk")],
                              ["user_facing_interfaces"], reads="interfaces[].unit[].family.ethernet-switching.interface-mode"),
-        "JUEX-L2-000240": M([["count(_native_ifaces) == 0"],
-                             ['_native_ids_readable', 'every id in _native_ids {\n\t\tid != "1"\n\t\tsome v in _vlans\n\t\t_vlan_id(v) == id\n\t}',
+        "JUEX-L2-000240": M([["count(_native_ids) == 0"],
+                             ['every id in _native_ids {\n\t\tid != "1"\n\t\tsome v in _vlans\n\t\t_vlan_id(v) == id\n\t}',
                               "input.attest.native_vlan_ids_unique == true"]],
                             "no native-vlan-id on trunks, or each native VLAN is configured, is not VLAN 1, and is attested unique",
                             [S("interfaces.interface.ae0.native-vlan-id", 1),
                              lambda g: {**g, "attest": {**g.get("attest", {}), "native_vlan_ids_unique": False}}],
                             green={"attest": {"native_vlan_ids_unique": True}}, full=True, reads="interfaces[].native-vlan-id, vlans.vlan[]",
                             pass_cases=[D("interfaces.interface.ae0.native-vlan-id")]),
-        "JUEX-L2-000250": M([['_native_ids_readable', 'every id in _native_ids {\n\t\tevery x in _access_units {\n\t\t\tnot _unit_in_vlan_id(x[2], id)\n\t\t}\n\t}']],
+        "JUEX-L2-000250": M([['every id in _native_ids {\n\t\tevery x in _access_units {\n\t\t\tnot _unit_in_vlan_id(x[2], id)\n\t\t}\n\t}']],
                             "no access interface may be in a VLAN configured as native on any trunk",
                             [S("interfaces.interface.ge-0/0/1.unit.0.family.ethernet-switching.vlan.members", ["native99"]),
                              S("interfaces.interface.ge-0/0/1.unit.0.family.ethernet-switching.vlan.members", ["99"])],

@@ -438,25 +438,25 @@ test_r_juex_l2_000010_pass if {
 test_r_juex_l2_000010_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000010 with input as object.union(green_fixture, {"config": {"system": {"services": {"ftp": [null]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000010_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000010 with input as object.union(green_fixture, {"config": {"system": {"services": {"rest": {"http": [null]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000010_fail_3 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000010 with input as object.union(green_fixture, {"config": {"system": {"services": {"web-management": {"https": [null]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000010_fail_4 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000010 with input as object.union(green_fixture, {"attest": {"unnecessary_services_disabled": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000010_evidence_missing_1 if {
@@ -482,13 +482,13 @@ test_r_juex_l2_000020_pass if {
 test_r_juex_l2_000020_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000020 with input as object.union(green_fixture, {"config": {"protocols": {"dot1x": {"authenticator": {"interface": [{"name": "ge-0/0/0.0", "supplicant": "single-secure"}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000020_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000020 with input as json.remove(green_fixture, ["config/access"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000020_evidence_missing_1 if {
@@ -524,7 +524,7 @@ test_r_juex_l2_000030_pass if {
 test_r_juex_l2_000030_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000030 with input as object.union(green_fixture, {"config": {"protocols": {"mvrp": {"interface": [{"name": "ae0"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000030_evidence_missing_1 if {
@@ -546,19 +546,19 @@ test_r_juex_l2_000040_pass if {
 test_r_juex_l2_000040_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000040 with input as json.remove(green_fixture, ["config/class-of-service"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000040_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000040 with input as json.remove(green_fixture, ["config/class-of-service/interfaces"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000040_fail_3 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000040 with input as object.union(green_fixture, {"attest": {"qos_policy_meets_mission_priorities": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000040_evidence_missing_1 if {
@@ -574,13 +574,13 @@ test_r_juex_l2_000050_pass if {
 test_r_juex_l2_000050_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000050 with input as json.remove(green_fixture, ["config/forwarding-options/analyzer"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000050_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000050 with input as object.union(green_fixture, {"config": {"forwarding-options": {"analyzer": [{"name": "session-mon", "input": {"ingress": {"interface": [{"name": "ge-0/0/0.0"}]}}, "output": {"interface": [{"name": "ge-0/0/9.0"}]}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000050_evidence_missing_1 if {
@@ -606,13 +606,13 @@ test_r_juex_l2_000060_pass if {
 test_r_juex_l2_000060_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000060 with input as json.remove(green_fixture, ["config/forwarding-options/analyzer"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000060_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000060 with input as object.union(green_fixture, {"config": {"forwarding-options": {"analyzer": [{"name": "session-mon", "input": {"ingress": {"interface": [{"name": "ge-0/0/0.0"}]}, "egress": {"interface": [{"name": "ge-0/0/0.0"}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000060_evidence_missing_1 if {
@@ -638,13 +638,13 @@ test_r_juex_l2_000070_pass if {
 test_r_juex_l2_000070_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000070 with input as object.union(green_fixture, {"config": {"protocols": {"dot1x": {"authenticator": {"interface": [{"name": "ge-0/0/1.0", "mac-radius": {"restrict": [null]}}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000070_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000070 with input as json.remove(green_fixture, ["config/access"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000070_evidence_missing_1 if {
@@ -684,7 +684,7 @@ test_r_juex_l2_000080_pass if {
 test_r_juex_l2_000080_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000080 with input as object.union(green_fixture, {"config": {"protocols": {"mstp": {"interface": [{"name": "ge-0/0/0", "edge": [null]}, {"name": "ge-0/0/1", "edge": [null]}, {"name": "ge-0/0/20"}, {"name": "ae0", "bpdu-timeout-action": {"block": [null]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000080_evidence_missing_1 if {
@@ -720,13 +720,13 @@ test_r_juex_l2_000090_pass if {
 test_r_juex_l2_000090_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000090 with input as json.remove(green_fixture, ["config/protocols/mstp/bpdu-block-on-edge"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000090_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000090 with input as object.union(green_fixture, {"config": {"protocols": {"mstp": {"interface": [{"name": "ge-0/0/0", "edge": [null]}, {"name": "ge-0/0/1"}, {"name": "ge-0/0/20", "no-root-port": [null]}, {"name": "ae0", "bpdu-timeout-action": {"block": [null]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000090_evidence_missing_1 if {
@@ -748,7 +748,7 @@ test_r_juex_l2_000100_pass if {
 test_r_juex_l2_000100_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000100 with input as object.union(green_fixture, {"config": {"protocols": {"mstp": {"interface": [{"name": "ge-0/0/0", "edge": [null]}, {"name": "ge-0/0/1", "edge": [null]}, {"name": "ge-0/0/20", "no-root-port": [null]}, {"name": "ae0"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000100_evidence_missing_1 if {
@@ -784,7 +784,7 @@ test_r_juex_l2_000120_pass if {
 test_r_juex_l2_000120_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000120 with input as object.union(green_fixture, {"config": {"vlans": {"vlan": [{"name": "default", "vlan-id": 1}, {"name": "users", "vlan-id": 10}, {"name": "servers", "vlan-id": 20}, {"name": "native99", "vlan-id": 99}, {"name": "vlan_disabled", "vlan-id": 999}, {"name": "mgmt", "vlan-id": 50, "l3-interface": "irb.50"}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000120_evidence_missing_1 if {
@@ -810,7 +810,7 @@ test_r_juex_l2_000130_pass if {
 test_r_juex_l2_000130_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000130 with input as object.union(green_fixture, {"config": {"vlans": {"vlan": [{"name": "default", "vlan-id": 1}, {"name": "users", "vlan-id": 10, "forwarding-options": {"dhcp-security": {"arp-inspection": [null]}}}, {"name": "servers", "vlan-id": 20}, {"name": "native99", "vlan-id": 99}, {"name": "vlan_disabled", "vlan-id": 999}, {"name": "mgmt", "vlan-id": 50, "l3-interface": "irb.50"}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000130_evidence_missing_1 if {
@@ -836,7 +836,7 @@ test_r_juex_l2_000140_pass if {
 test_r_juex_l2_000140_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000140 with input as object.union(green_fixture, {"config": {"vlans": {"vlan": [{"name": "default", "vlan-id": 1}, {"name": "users", "vlan-id": 10, "forwarding-options": {"dhcp-security": {"ip-source-guard": [null]}}}, {"name": "servers", "vlan-id": 20}, {"name": "native99", "vlan-id": 99}, {"name": "vlan_disabled", "vlan-id": 999}, {"name": "mgmt", "vlan-id": 50, "l3-interface": "irb.50"}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000140_evidence_missing_1 if {
@@ -862,19 +862,19 @@ test_r_juex_l2_000150_pass if {
 test_r_juex_l2_000150_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000150 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000150_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000150 with input as object.union(green_fixture, {"config": {"forwarding-options": {"storm-control-profiles": [{"name": "sc-level", "all": {"bandwidth-level": 5000, "no-broadcast": [null]}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000150_fail_3 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000150 with input as object.union(green_fixture, {"attest": {"storm_control_thresholds_appropriate": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000150_evidence_missing_1 if {
@@ -910,13 +910,13 @@ test_r_juex_l2_000160_pass if {
 test_r_juex_l2_000160_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000160 with input as json.remove(green_fixture, ["config/protocols/igmp-snooping"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000160_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000160 with input as object.union(green_fixture, {"config": {"protocols": {"igmp-snooping": {"vlan": [{"name": "users"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000160_evidence_missing_1 if {
@@ -936,7 +936,7 @@ test_r_juex_l2_000170_pass if {
 test_r_juex_l2_000170_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000170 with input as object.union(json.remove(green_fixture, ["config/protocols/mstp"]), {"config": {"protocols": {"stp": {"bridge-priority": "32k"}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000170_evidence_missing_1 if {
@@ -972,13 +972,13 @@ test_r_juex_l2_000180_pass if {
 test_r_juex_l2_000180_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000180 with input as json.remove(green_fixture, ["config/protocols/oam"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000180_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000180 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0"}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000180_evidence_missing_1 if {
@@ -1014,13 +1014,13 @@ test_r_juex_l2_000190_pass if {
 test_r_juex_l2_000190_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000190 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000190_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000190 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "vlan_disabled"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000190_evidence_missing_1 if {
@@ -1048,7 +1048,7 @@ test_r_juex_l2_000200_pass if {
 test_r_juex_l2_000200_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000200 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["servers"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000200_evidence_missing_1 if {
@@ -1090,13 +1090,13 @@ test_r_juex_l2_000210_pass if {
 test_r_juex_l2_000210_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000210 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "default"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000210_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000210 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["all"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000210_evidence_missing_1 if {
@@ -1141,7 +1141,7 @@ test_r_juex_l2_000220_pass if {
 test_r_juex_l2_000220_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000220 with input as object.union(green_fixture, {"config": {"vlans": {"vlan": [{"name": "default", "vlan-id": 1, "l3-interface": "irb.0"}, {"name": "users", "vlan-id": 10, "forwarding-options": {"dhcp-security": {"ip-source-guard": [null], "arp-inspection": [null]}}}, {"name": "servers", "vlan-id": 20}, {"name": "native99", "vlan-id": 99}, {"name": "vlan_disabled", "vlan-id": 999}, {"name": "mgmt", "vlan-id": 50, "l3-interface": "irb.50"}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000220_evidence_missing_1 if {
@@ -1163,7 +1163,7 @@ test_r_juex_l2_000230_pass if {
 test_r_juex_l2_000230_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000230 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level", "interface-mode": "trunk"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000230_evidence_missing_1 if {
@@ -1199,13 +1199,13 @@ test_r_juex_l2_000240_pass if {
 test_r_juex_l2_000240_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000240 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 1, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000240_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000240 with input as object.union(green_fixture, {"attest": {"native_vlan_ids_unique": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000240_evidence_missing_1 if {
@@ -1231,13 +1231,13 @@ test_r_juex_l2_000250_pass if {
 test_r_juex_l2_000250_fail_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000250 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["native99"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000250_fail_2 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000250 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["99"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_l2_000250_evidence_missing_1 if {
