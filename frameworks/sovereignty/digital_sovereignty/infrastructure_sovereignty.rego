@@ -236,7 +236,11 @@ dns_in_jurisdiction if {
 # CDN caches must only be in approved regions for regulated data
 default cdn_in_approved_regions := false
 
+# No CDN is a finding of "not applicable" only when network_infrastructure was collected (a non-empty object) and
+# states no CDN; an absent or null network_infrastructure says nothing about a CDN.
 cdn_in_approved_regions if {
+	is_object(input.network_infrastructure)
+	count(input.network_infrastructure) > 0
 	not input.network_infrastructure.cdn
 } else if {
 	input.network_infrastructure.cdn.content_cached_in_approved_regions == true

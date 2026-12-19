@@ -352,7 +352,7 @@ algorithm_compliance if {
 	count(input.cryptography.algorithms_in_use) > 0
 	count(input.cryptography.approved_algorithms) > 0
 
-	# An algorithm named by null, a boolean or "" is no algorithm: [null] in use matched [null] approved.
+	# An algorithm named by null, a boolean, "" or a yes/no word is no algorithm: [null] in use matched [null] approved.
 	every a in input.cryptography.algorithms_in_use {
 		_alg_named(a)
 	}
@@ -364,7 +364,7 @@ algorithm_compliance if {
 
 _alg_named(a) if {
 	is_string(a)
-	trim_space(a) != ""
+	not lower(trim_space(a)) in {"", "true", "false", "yes", "no", "null"}
 }
 
 _norm_alg(a) := lower(replace(replace(replace(sprintf("%v", [a]), "-", ""), "_", ""), " ", ""))
