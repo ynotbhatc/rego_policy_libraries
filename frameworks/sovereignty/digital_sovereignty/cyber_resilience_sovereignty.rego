@@ -89,6 +89,9 @@ redundancy_adequate if {
 	input.cyber_resilience.redundancy.critical_systems_have_active_redundancy == true
 	tested_ns := time.parse_rfc3339_ns(input.cyber_resilience.redundancy.failover_tested_date)
 	max_age_ns := ((input.cyber_resilience.redundancy.failover_test_frequency_days * 24) * 3600) * 1000000000
+
+	# a date after the evaluation time is not evidence that the activity was done
+	tested_ns <= time.now_ns()
 	tested_ns >= time.now_ns() - max_age_ns
 }
 
@@ -101,6 +104,9 @@ recovery_tested_and_met_objectives if {
 	input.cyber_resilience.backup_and_recovery.recovery_test_met_rpo == true
 	tested_ns := time.parse_rfc3339_ns(input.cyber_resilience.backup_and_recovery.recovery_tested_date)
 	max_age_ns := ((input.cyber_resilience.backup_and_recovery.recovery_test_frequency_days * 24) * 3600) * 1000000000
+
+	# a date after the evaluation time is not evidence that the activity was done
+	tested_ns <= time.now_ns()
 	tested_ns >= time.now_ns() - max_age_ns
 }
 
@@ -117,6 +123,9 @@ adversarial_testing_current if {
 	input.cyber_resilience.adversarial_testing.red_team_conducted == true
 	tested_ns := time.parse_rfc3339_ns(input.cyber_resilience.adversarial_testing.red_team_date)
 	max_age_ns := ((input.cyber_resilience.adversarial_testing.red_team_frequency_days * 24) * 3600) * 1000000000
+
+	# a date after the evaluation time is not evidence that the activity was done
+	tested_ns <= time.now_ns()
 	tested_ns >= time.now_ns() - max_age_ns
 }
 
@@ -129,6 +138,9 @@ ir_plan_tested_and_current if {
 	input.cyber_resilience.incident_response.roles_formally_assigned == true
 	tested_ns := time.parse_rfc3339_ns(input.cyber_resilience.incident_response.ir_plan_tested_date)
 	max_age_ns := ((input.cyber_resilience.incident_response.ir_plan_test_frequency_days * 24) * 3600) * 1000000000
+
+	# a date after the evaluation time is not evidence that the activity was done
+	tested_ns <= time.now_ns()
 	tested_ns >= time.now_ns() - max_age_ns
 }
 
@@ -154,6 +166,9 @@ supply_chain_resilience_current if {
 	input.cyber_resilience.supply_chain_resilience.critical_suppliers_have_alternatives == true
 	assessed_ns := time.parse_rfc3339_ns(input.cyber_resilience.supply_chain_resilience.assessment_date)
 	max_age_ns := ((input.cyber_resilience.supply_chain_resilience.assessment_frequency_days * 24) * 3600) * 1000000000
+
+	# a date after the evaluation time is not evidence that the activity was done
+	assessed_ns <= time.now_ns()
 	assessed_ns >= time.now_ns() - max_age_ns
 }
 
@@ -178,12 +193,18 @@ mttr_within_threshold if {
 board_oversight_current if {
 	reviewed_ns := time.parse_rfc3339_ns(input.cyber_resilience.governance.board_review_date)
 	max_age_ns := ((input.cyber_resilience.governance.board_cyber_resilience_review_frequency_days * 24) * 3600) * 1000000000
+
+	# a date after the evaluation time is not evidence that the activity was done
+	reviewed_ns <= time.now_ns()
 	reviewed_ns >= time.now_ns() - max_age_ns
 }
 
 staff_training_current if {
 	trained_ns := time.parse_rfc3339_ns(input.cyber_resilience.governance.cyber_resilience_training_date)
 	max_age_ns := ((input.cyber_resilience.governance.cyber_resilience_training_frequency_days * 24) * 3600) * 1000000000
+
+	# a date after the evaluation time is not evidence that the activity was done
+	trained_ns <= time.now_ns()
 	trained_ns >= time.now_ns() - max_age_ns
 }
 

@@ -136,7 +136,6 @@ _infrastructure := {
 			"component_id": "app-cluster-2",
 			"data_classification": "sensitive",
 			"deployment_type": "private_cloud",
-			"subject_to_foreign_surveillance_law": true,
 			"mitigation": {"encryption_before_upload": true},
 			"foreign_government_access_risk": "none",
 		},
@@ -384,7 +383,6 @@ _enrich := {
 		"audited_for_backdoors": true,
 		"model_weights_location_country": "DE",
 	}],
-	"ml_training": {"federated_learning_used": true, "training_data_classification": "sovereign"},
 	"ai_bias_fairness": {"last_audit_date": _recent, "audit_frequency_days": 365},
 }
 
@@ -532,4 +530,25 @@ test_digital_sovereignty_all_pass_unrecorded_training_use_names_ai002 if {
 	r := main.compliance_report with input as object.union(digital_sovereignty_all_pass, {"ai_services": [row]})
 	r.compliant == false
 	count([v | some v in r.violations; v.control == "AI-002"]) == 1
+}
+
+# A date later than the evaluation time is not evidence that the activity was done (threshold review 2026-12-04, G8,
+# for the domains that had no such test): each of these passed with a date a month ahead.
+test_digital_sovereignty_all_pass_future_dated_evidence_is_not_a_pass if {
+	every path in [
+		["ai_bias_fairness", "last_audit_date"],
+		["dora", "tlpt_date"],
+		["geopolitical_risk", "last_risk_review_date"],
+		["cyber_resilience", "adversarial_testing", "red_team_date"],
+		["cyber_resilience", "backup_and_recovery", "recovery_tested_date"],
+		["cyber_resilience", "governance", "board_review_date"],
+		["cyber_resilience", "governance", "cyber_resilience_training_date"],
+		["cyber_resilience", "incident_response", "ir_plan_tested_date"],
+		["cyber_resilience", "redundancy", "failover_tested_date"],
+		["cyber_resilience", "supply_chain_resilience", "assessment_date"],
+	] {
+		inp := json.patch(digital_sovereignty_all_pass, [{"op": "replace", "path": concat("/", array.concat([""], path)), "value": _at(30)}])
+		r := main.compliance_report with input as inp
+		r.compliant == false
+	}
 }
