@@ -83,8 +83,11 @@ _covers(rule, port) if {
 	rule.port_max >= port
 }
 
-# a rule with no port range covers every port
+# a rule with no port range covers every port, and so does one that lacks either bound: a range read from one bound
+# only cannot be shown to leave the port closed
 _covers(rule, _) if object.get(rule, "port_min", null) == null
+
+_covers(rule, _) if object.get(rule, "port_max", null) == null
 
 # a bound that is not a number cannot be compared, so the rule is read as covering the port
 _covers(rule, _) if {
