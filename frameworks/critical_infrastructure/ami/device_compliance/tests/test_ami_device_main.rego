@@ -32,8 +32,9 @@ test_report_meets_product_contract_on_empty_input if {
 test_empty_input_fails_closed_with_a_finding if {
 	r := m.compliance_report with input as {}
 	r.facts_supplied == false
-	r.violation_count == 1
-	r.violations[0].control == "FAIL-CLOSED"
+	r.violation_count == 2 # the fail-closed finding and the missing device list
+	some v in r.violations
+	v.control == "FAIL-CLOSED"
 }
 
 test_good_fleet_is_compliant if {
