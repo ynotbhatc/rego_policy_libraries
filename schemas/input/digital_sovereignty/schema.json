@@ -2,312 +2,983 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/digital_sovereignty/schema.json",
  "title": "Input facts for digital_sovereignty",
- "description": "Input paths referenced in the sources of frameworks/sovereignty/digital_sovereignty/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/sovereignty/digital_sovereignty/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "digital_sovereignty",
  "x-entrypoint": "data.digital_sovereignty.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/sovereignty/digital_sovereignty/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.digital_sovereignty.all_pass_test.digital_sovereignty_all_pass",
  "type": "object",
  "properties": {
   "ai_bias_fairness": {
    "description": "Read in ai_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "audit_findings_documented": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "audit_frequency_days": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      365
+     ]
     },
     "bias_audit_policy_documented": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "last_audit_date": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-11-19T18:50:59Z"
+     ]
     },
     "remediation_process_documented": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "ai_fairness_controls": {
    "description": "Read in ai_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "disparate_impact_tested": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "fairness_metrics_defined": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "fairness_monitoring_ongoing": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "fairness_thresholds_enforced": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "remediation_applied_when_breached": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "ai_governance": {
    "description": "Read in ai_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "approved_ai_services_list": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "data_handling_procedures": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "human_oversight_for_decisions": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "policy_documented": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "shadow_ai_controls": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "ai_output_controls": {
    "description": "Read in ai_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "output_jurisdiction": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "DE"
+     ]
     },
     "output_logging_enabled": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
+  "ai_services": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "data_classification_processed": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "sensitive"
+      ]
+     },
+     "data_retention_by_provider_days": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "number",
+      "x-type-source": "fixture",
+      "examples": [
+       0
+      ]
+     },
+     "data_sent_for_inference": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       false
+      ]
+     },
+     "data_used_for_training": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "deployment_type": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "saas"
+      ]
+     },
+     "inference_location_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "opt_out_of_training": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "enabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       }
+      }
+     },
+     "provider_hq_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "US"
+      ]
+     },
+     "service_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "svc-1"
+      ]
+     },
+     "service_name": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Example inference service"
+      ]
+     }
+    }
+   }
+  },
+  "approved_cloud_regions": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "string",
+    "x-type-source": "fixture",
+    "examples": [
+     "eu-central-1"
+    ]
+   },
+   "examples": [
+    [
+     "eu-central-1"
+    ]
+   ]
+  },
   "approved_jurisdictions": {
-   "description": "Read in breach_notification_sovereignty.rego, infrastructure_sovereignty.rego, network_sovereignty.rego, operational_sovereignty.rego."
+   "description": "Read in breach_notification_sovereignty.rego, infrastructure_sovereignty.rego, network_sovereignty.rego, operational_sovereignty.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "string",
+    "x-type-source": "fixture",
+    "examples": [
+     "DE"
+    ]
+   },
+   "examples": [
+    [
+     "DE",
+     "FR"
+    ]
+   ]
+  },
+  "backup_configurations": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "backup_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "offsite_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "resource_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "r1"
+      ]
+     }
+    }
+   }
   },
   "bgp_configuration": {
    "description": "Read in network_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "peer_list_reviewed_date": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-11-19T18:50:59Z"
+     ]
     },
     "route_filtering_enabled": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "route_origin_validation": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "routes_documented": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "rpki_deployed": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "breach_notification": {
    "description": "Read in breach_notification_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "breach_comms_encrypted": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "breach_register_maintained": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "data_processor_notification_procedure": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "early_warning_timeline_hours": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      12
+     ]
     },
     "forensic_evidence_jurisdiction": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "DE"
+     ]
     },
     "law_enforcement_disclosure_controlled": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "notification_channel_in_jurisdiction": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "notification_timeline_hours": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      48
+     ]
     },
     "notification_vendor_hq_country": {
      "description": "Read in breach_notification_sovereignty.rego."
     },
     "policy_documented": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "procedure_test_frequency_days": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      365
+     ]
     },
     "procedure_tested_date": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-11-19T18:50:59Z"
+     ]
     },
     "supervisory_authority_contact_in_jurisdiction": {
-     "description": "Read in breach_notification_sovereignty.rego."
+     "description": "Read in breach_notification_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "cloud_providers": {
    "description": "Read in infrastructure_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in infrastructure_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in infrastructure_sovereignty.rego.",
+    "type": "object",
+    "properties": {
+     "data_processed_pct": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "number",
+      "x-type-source": "fixture",
+      "examples": [
+       20
+      ]
+     },
+     "hq_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "provider_name": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Provider A"
+      ]
+     },
+     "subject_to_cloud_act": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     }
+    }
+   }
+  },
+  "cloud_resources": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "data_classification": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "sovereign"
+      ]
+     },
+     "infrastructure_type": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "private_cloud"
+      ]
+     },
+     "region": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "eu-central-1"
+      ]
+     },
+     "resource_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "r1"
+      ]
+     },
+     "stores_regulated_data": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     }
+    }
+   }
   },
   "code_repositories": {
    "description": "Read in software_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in software_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in software_sovereignty.rego.",
+    "type": "object",
+    "properties": {
+     "access_controls_adequate": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "hosting_provider_jurisdiction": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "location_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "repo_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "repo-1"
+      ]
+     }
+    }
+   }
   },
   "code_signing": {
    "description": "Read in cryptographic_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "implemented": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "key_location_country": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "DE"
+     ]
     },
     "private_key_in_approved_jurisdiction": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "concentration_limits": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "max_foreign_provider_pct": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      50
+     ]
+    },
+    "max_single_provider_pct": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      70
+     ]
     }
    }
   },
   "cyber_resilience": {
    "description": "Read in cyber_resilience_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "adversarial_testing": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "red_team_conducted": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "red_team_date": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-11-19T18:50:59Z"
+       ]
       },
       "red_team_frequency_days": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
       }
      }
     },
     "backup_and_recovery": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "backup_immutability_enforced": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "backup_location_sovereign": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "recovery_test_frequency_days": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
       },
       "recovery_test_met_rpo": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "recovery_test_met_rto": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "recovery_tested_date": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-11-19T18:50:59Z"
+       ]
       }
      }
     },
     "governance": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "board_cyber_resilience_review_frequency_days": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        90
+       ]
       },
       "board_review_date": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-11-19T18:50:59Z"
+       ]
       },
       "cyber_resilience_training_date": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-11-19T18:50:59Z"
+       ]
       },
       "cyber_resilience_training_frequency_days": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
       }
      }
     },
     "incident_response": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "ir_plan_documented": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "ir_plan_test_frequency_days": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
       },
       "ir_plan_tested_date": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-11-19T18:50:59Z"
+       ]
       },
       "nation_state_scenario_included": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "roles_formally_assigned": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "metrics": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "mttr_hours": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        4
+       ]
       },
       "mttr_threshold_hours": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        24
+       ]
       },
       "mttr_tracked": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "redundancy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "critical_systems_have_active_redundancy": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "failover_test_frequency_days": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
       },
       "failover_tested_date": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-11-19T18:50:59Z"
+       ]
       }
      }
     },
     "supply_chain_resilience": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "assessment_conducted": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "assessment_date": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-11-19T18:50:59Z"
+       ]
       },
       "assessment_frequency_days": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
       },
       "critical_suppliers_have_alternatives": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "threat_intelligence": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "feeds_active": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "feeds_integrated_into_soc": {
-       "description": "Read in cyber_resilience_sovereignty.rego."
+       "description": "Read in cyber_resilience_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -315,35 +986,124 @@
   },
   "data_flow_inventory": {
    "description": "Read in data_residency.rego.",
+   "type": "object",
    "properties": {
     "last_review_date": {
-     "description": "Read in data_residency.rego."
+     "description": "Read in data_residency.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-12-18T18:50:59Z"
+     ]
     },
     "maintained": {
-     "description": "Read in data_residency.rego."
+     "description": "Read in data_residency.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "data_flows": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "data_classification": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "sensitive"
+      ]
+     },
+     "destination_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "FR"
+      ]
+     },
+     "flow_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "flow-1"
+      ]
+     },
+     "source_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "transfer_mechanism_documented": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     }
     }
    }
   },
   "dependency_management": {
    "description": "Read in software_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "dependency_pinning_enforced": {
-     "description": "Read in software_sovereignty.rego."
+     "description": "Read in software_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "private_registry_used": {
-     "description": "Read in software_sovereignty.rego."
+     "description": "Read in software_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "registry_in_approved_jurisdiction": {
-     "description": "Read in software_sovereignty.rego."
+     "description": "Read in software_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "vulnerability_scanning": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in software_sovereignty.rego."
+       "description": "Read in software_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "last_scan_date": {
-       "description": "Read in software_sovereignty.rego."
+       "description": "Read in software_sovereignty.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-12-17T18:50:59Z"
+       ]
       }
      }
     }
@@ -351,195 +1111,715 @@
   },
   "dns_configuration": {
    "description": "Read in network_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "dns_logs_retained_days": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      365
+     ]
     },
     "dnssec_enabled": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "public_dns_providers_blocked": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "resolver_location_country": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "DE"
+     ]
     },
     "resolver_under_org_control": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "zone_transfers_controlled": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "dora": {
    "description": "Read in dora_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "business_continuity_plan_documented": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "business_continuity_test_frequency_days": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      365
+     ]
     },
     "business_continuity_tested_date": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-11-19T18:50:59Z"
+     ]
+    },
+    "concentration_risk_threshold_pct": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      50
+     ]
+    },
+    "critical_ict_providers": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "contractual_requirements_met": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "exit_strategy_documented": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "pct_critical_functions": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         30
+        ]
+       },
+       "provider_name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Provider A"
+        ]
+       }
+      }
+     }
     },
     "critical_ict_providers_register_maintained": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "digital_resilience_test_date": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-11-19T18:50:59Z"
+     ]
     },
     "digital_resilience_test_frequency_days": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      365
+     ]
     },
     "digital_resilience_testing_conducted": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "ict_asset_register_maintained": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "ict_asset_register_review_frequency_days": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      365
+     ]
     },
     "ict_asset_register_reviewed_date": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-11-19T18:50:59Z"
+     ]
     },
     "ict_risk_framework_review_frequency_days": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      365
+     ]
     },
     "ict_risk_framework_reviewed_date": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-11-19T18:50:59Z"
+     ]
     },
     "ict_risk_management_framework_documented": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "initial_notification_hours_from_awareness": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      12
+     ]
     },
     "initial_notification_timeline_hours": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      4
+     ]
     },
     "intermediate_report_timeline_hours": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      72
+     ]
     },
     "is_microenterprise": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "major_classification_later_than_24h_after_awareness": {
      "description": "Read in dora_sovereignty.rego."
     },
     "major_incident_classification_defined": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "rpo_defined": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "rto_defined": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "tlpt_conducted": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "tlpt_date": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-09-10T18:50:59Z"
+     ]
     },
     "tlpt_frequency_years": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
     },
     "tlpt_required": {
-     "description": "Read in dora_sovereignty.rego."
+     "description": "Read in dora_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
+  },
+  "dr_configurations": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "dr_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "resource_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "r1"
+      ]
+     }
+    }
+   }
+  },
+  "encrypted_resources": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "algorithm": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "AES-256"
+      ]
+     },
+     "data_classification": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "sovereign"
+      ]
+     },
+     "hyok_enabled": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "key_location_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "key_management": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "customer_managed"
+      ]
+     },
+     "resource_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "vol-1"
+      ]
+     }
+    }
+   }
+  },
+  "encrypted_resources_in_transit": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "cipher_suite": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "TLS_AES_256_GCM_SHA384"
+      ]
+     },
+     "connection_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "conn-1"
+      ]
+     },
+     "involves_regulated_data": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "tls_version": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "1.3"
+      ]
+     }
+    }
+   }
+  },
+  "encryption_standards": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "algorithms_approved": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "AES-256"
+      ]
+     },
+     "examples": [
+      [
+       "AES-256"
+      ]
+     ]
+    },
+    "prohibited_algorithms": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DES"
+      ]
+     },
+     "examples": [
+      [
+       "DES"
+      ]
+     ]
     }
    }
   },
   "exit_strategy": {
    "description": "Read in infrastructure_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "data_portability_format_open": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "documented": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "estimated_migration_days": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      60
+     ]
     },
     "portability_tested": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "foreign_access_requests": {
    "description": "Read in operational_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "legal_review_required": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "notification_to_data_owner": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "policy_documented": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "right_to_challenge": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "geopolitical_risk": {
    "description": "Read in geopolitical_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "country_exit_procedures": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "additionalProperties": {
-      "description": "Read in geopolitical_sovereignty.rego."
-     },
-     "x-variable-key": "<_>"
+     "description": "Read in geopolitical_sovereignty.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "Read in geopolitical_sovereignty.rego.",
+      "type": "object",
+      "properties": {
+       "data_egress_procedure_documented": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "infrastructure_withdrawal_plan": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       }
+      }
+     }
     },
     "designated_sovereign_risk_owner": {
-     "description": "Read in geopolitical_sovereignty.rego."
+     "description": "Read in geopolitical_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "geopolitical_event_triggers": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "additionalProperties": {
-      "description": "Read in geopolitical_sovereignty.rego."
-     },
-     "x-variable-key": "<_>"
+     "description": "Read in geopolitical_sovereignty.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "Read in geopolitical_sovereignty.rego.",
+      "type": "object",
+      "properties": {
+       "activation_criteria_defined": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "response_procedure_documented": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       }
+      }
+     }
     },
     "last_risk_review_date": {
-     "description": "Read in geopolitical_sovereignty.rego."
+     "description": "Read in geopolitical_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-11-19T18:50:59Z"
+     ]
     },
     "regulatory_change_monitoring": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "jurisdictions_monitored": {
-       "description": "Read in geopolitical_sovereignty.rego."
+       "description": "Read in geopolitical_sovereignty.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "DE"
+        ]
+       },
+       "examples": [
+        [
+         "DE",
+         "FR"
+        ]
+       ]
       },
       "notification_mechanism": {
-       "description": "Read in geopolitical_sovereignty.rego."
+       "description": "Read in geopolitical_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "process_documented": {
-       "description": "Read in geopolitical_sovereignty.rego."
+       "description": "Read in geopolitical_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "review_frequency_days": {
-     "description": "Read in geopolitical_sovereignty.rego."
+     "description": "Read in geopolitical_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      180
+     ]
     },
     "risk_register_maintained": {
-     "description": "Read in geopolitical_sovereignty.rego."
+     "description": "Read in geopolitical_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "supply_chain_geopolitical_assessment": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "alternative_suppliers_identified": {
-       "description": "Read in geopolitical_sovereignty.rego."
+       "description": "Read in geopolitical_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "conducted": {
-       "description": "Read in geopolitical_sovereignty.rego."
+       "description": "Read in geopolitical_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "critical_suppliers_mapped": {
-       "description": "Read in geopolitical_sovereignty.rego."
+       "description": "Read in geopolitical_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -547,105 +1827,394 @@
   },
   "hardware_components": {
    "description": "Read in infrastructure_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in infrastructure_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in infrastructure_sovereignty.rego.",
+    "type": "object",
+    "properties": {
+     "component_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "srv-1"
+      ]
+     },
+     "component_type": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "server"
+      ]
+     },
+     "firmware_origin_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "known_vulnerabilities": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "hardware_backdoor": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         false
+        ]
+       }
+      }
+     },
+     "manufacturer_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "supply_chain_audited": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     }
+    }
+   }
   },
   "hsm_configuration": {
    "description": "Read in cryptographic_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "deployed": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "key_material_leaves_hsm": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "location_country": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "DE"
+     ]
     },
     "type": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "fips_140_3"
+     ]
     },
     "vendor_access_possible": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     }
    }
   },
   "infrastructure_components": {
    "description": "Read in infrastructure_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in infrastructure_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in infrastructure_sovereignty.rego.",
+    "type": "object",
+    "properties": {
+     "component_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "app-cluster-1"
+      ]
+     },
+     "data_classification": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "sovereign"
+      ]
+     },
+     "deployment_type": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "sovereign_cloud"
+      ]
+     },
+     "foreign_government_access_risk": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "low"
+      ]
+     },
+     "mitigation": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "encryption_before_upload": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "sovereign_cloud_used": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       }
+      }
+     },
+     "subject_to_foreign_surveillance_law": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     }
+    }
+   }
   },
   "internet_egress": {
    "description": "Read in network_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "allowed_destinations_documented": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "blocked_destinations_documented": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "egress_country": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "DE"
+     ]
     },
     "single_controlled_egress_point": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "traffic_inspected_at_egress": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "key_management_policies": {
    "description": "Read in cryptographic_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "dual_control_enforced": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "escrow": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "exists": {
-       "description": "Read in cryptographic_sovereignty.rego."
+       "description": "Read in cryptographic_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "foreign_entity_holds_keys": {
-       "description": "Read in cryptographic_sovereignty.rego."
+       "description": "Read in cryptographic_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
       }
      }
     },
     "key_ceremony_documented": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "rotation_frequency_days": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      90
+     ]
     },
     "rotation_policy_documented": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "split_knowledge_enforced": {
-     "description": "Read in cryptographic_sovereignty.rego."
+     "description": "Read in cryptographic_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "metadata_storage": {
    "description": "Read in data_residency.rego.",
+   "type": "object",
    "properties": {
     "in_approved_jurisdiction": {
-     "description": "Read in data_residency.rego."
+     "description": "Read in data_residency.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "location_country": {
-     "description": "Read in data_residency.rego."
+     "description": "Read in data_residency.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "DE"
+     ]
+    }
+   }
+  },
+  "ml_models": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "audited_for_backdoors": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "model_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "model-1"
+      ]
+     },
+     "model_name": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Example classifier"
+      ]
+     },
+     "model_weights_location_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "origin": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "commercial"
+      ]
+     },
+     "origin_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "US"
+      ]
+     }
     }
    }
   },
   "ml_training": {
    "description": "Read in ai_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "data_leaves_jurisdiction_for_training": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "federated_learning_used": {
      "description": "Read in ai_sovereignty.rego."
@@ -654,32 +2223,60 @@
      "description": "Read in ai_sovereignty.rego."
     },
     "training_data_location_country": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "DE"
+     ]
     },
     "training_infrastructure_country": {
-     "description": "Read in ai_sovereignty.rego."
+     "description": "Read in ai_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "DE"
+     ]
     }
    }
   },
   "network_infrastructure": {
    "description": "Read in infrastructure_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "cdn": {
      "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "object",
      "properties": {
       "content_cached_in_approved_regions": {
-       "description": "Read in infrastructure_sovereignty.rego."
+       "description": "Read in infrastructure_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "dns_provider": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "location_country": {
-       "description": "Read in infrastructure_sovereignty.rego."
+       "description": "Read in infrastructure_sovereignty.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "DE"
+       ]
       },
       "under_foreign_jurisdiction": {
-       "description": "Read in infrastructure_sovereignty.rego."
+       "description": "Read in infrastructure_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
       }
      }
     }
@@ -687,43 +2284,159 @@
   },
   "network_monitoring": {
    "description": "Read in network_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "anomaly_detection_enabled": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "foreign_destination_alerting": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "netflow_collection_enabled": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "retention_days": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      180
+     ]
     }
    }
   },
   "network_segments": {
    "description": "Read in network_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in network_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in network_sovereignty.rego.",
+    "type": "object",
+    "properties": {
+     "encrypted_in_transit": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "handles_regulated_data": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "location_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "routing_policy_documented": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "segment_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "seg-core"
+      ]
+     }
+    }
+   }
   },
   "personnel": {
    "description": "Read in operational_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in operational_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in operational_sovereignty.rego.",
+    "type": "object",
+    "properties": {
+     "access_level": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "admin"
+      ]
+     },
+     "foreign_government_connection": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       false
+      ]
+     },
+     "location_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "DE"
+      ]
+     },
+     "person_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "u1"
+      ]
+     },
+     "vetting_current": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     }
+    }
+   }
   },
   "private_connectivity": {
    "description": "Read in network_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "dedicated_links_for_sensitive": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "used": {
-       "description": "Read in network_sovereignty.rego."
+       "description": "Read in network_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
@@ -737,90 +2450,294 @@
   },
   "privileged_access_management": {
    "description": "Read in operational_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "credential_vaulting_enabled": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "just_in_time_provisioning": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "pam_solution_deployed": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "privileged_access_review_current": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "review_frequency_days": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      90
+     ]
     },
     "session_recording_enabled": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "remote_operations": {
    "description": "Read in operational_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "jump_host_in_jurisdiction": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "remote_from_approved_countries_only": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "vpn_in_jurisdiction": {
-     "description": "Read in operational_sovereignty.rego."
+     "description": "Read in operational_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "sbom": {
    "description": "Read in software_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "coverage_pct": {
-     "description": "Read in software_sovereignty.rego."
+     "description": "Read in software_sovereignty.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      98
+     ]
     },
     "format": {
-     "description": "Read in software_sovereignty.rego."
+     "description": "Read in software_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "spdx"
+     ]
     },
     "includes_transitive_dependencies": {
-     "description": "Read in software_sovereignty.rego."
+     "description": "Read in software_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "last_updated": {
-     "description": "Read in software_sovereignty.rego."
+     "description": "Read in software_sovereignty.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-12-14T18:50:59Z"
+     ]
     },
     "maintained": {
-     "description": "Read in software_sovereignty.rego."
+     "description": "Read in software_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "software_components": {
    "description": "Read in software_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in software_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in software_sovereignty.rego.",
+    "type": "object",
+    "properties": {
+     "audited": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "component_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "os-1"
+      ]
+     },
+     "component_type": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "os"
+      ]
+     },
+     "forced_update_mechanism": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "forced_update_mitigation_documented": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "license_reviewed": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "license_type": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "open_source"
+      ]
+     },
+     "name": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Operating system"
+      ]
+     },
+     "source_available": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "telemetry_can_be_disabled": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "telemetry_scoped_to_non_regulated": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "telemetry_to_vendor": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "vendor_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "US"
+      ]
+     }
+    }
+   }
   },
   "software_provenance": {
    "description": "Read in software_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "signing": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "all_artifacts_signed": {
-       "description": "Read in software_sovereignty.rego."
+       "description": "Read in software_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "key_in_approved_jurisdiction": {
-       "description": "Read in software_sovereignty.rego."
+       "description": "Read in software_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "verification": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "hash_validation": {
-       "description": "Read in software_sovereignty.rego."
+       "description": "Read in software_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "integrity_checked_on_deploy": {
-       "description": "Read in software_sovereignty.rego."
+       "description": "Read in software_sovereignty.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -828,91 +2745,325 @@
   },
   "support_contracts": {
    "description": "Read in operational_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in operational_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in operational_sovereignty.rego.",
+    "type": "object",
+    "properties": {
+     "contract_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "sc1"
+      ]
+     },
+     "data_handling_agreement": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "foreign_government_disclosure_clause": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "right_to_refuse_foreign_access": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "support_personnel_location": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "US"
+      ]
+     }
+    }
+   }
   },
   "surveillance_law_response": {
    "description": "Read in infrastructure_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "challenge_mechanism_available": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "cloud_act_specific_procedure": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "fisa_702_specific_procedure": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "legal_counsel_on_retainer": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "notification_to_data_owner_required": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "procedure_documented": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "telemetry_and_logs": {
    "description": "Read in data_residency.rego.",
+   "type": "object",
    "properties": {
     "in_approved_jurisdiction": {
-     "description": "Read in data_residency.rego."
+     "description": "Read in data_residency.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "location_country": {
-     "description": "Read in data_residency.rego."
+     "description": "Read in data_residency.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "DE"
+     ]
     },
     "vendor_access_to_logs": {
-     "description": "Read in data_residency.rego."
+     "description": "Read in data_residency.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     }
    }
   },
   "traffic_routing": {
    "description": "Read in network_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "encrypted_if_transits_foreign": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "sensitive_traffic_transits_foreign_country": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "traffic_routed_over_approved_paths": {
-     "description": "Read in network_sovereignty.rego."
+     "description": "Read in network_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "update_mechanisms": {
    "description": "Read in software_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in software_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in software_sovereignty.rego.",
+    "type": "object",
+    "properties": {
+     "requires_approval_before_update": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "software_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "os-1"
+      ]
+     },
+     "update_source_in_jurisdiction": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "update_type": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "vendor_pushed"
+      ]
+     }
+    }
+   }
   },
   "vendor_access": {
    "description": "Read in operational_sovereignty.rego.",
-   "additionalProperties": {
-    "description": "Read in operational_sovereignty.rego."
-   },
-   "x-variable-key": "<_>"
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "Read in operational_sovereignty.rego.",
+    "type": "object",
+    "properties": {
+     "access_requires_approval": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "data_classification_accessed": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "sovereign"
+      ]
+     },
+     "just_in_time_access": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "sessions_logged": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "sessions_monitored": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "vendor_hq_country": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "US"
+      ]
+     },
+     "vendor_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "v1"
+      ]
+     }
+    }
+   }
   },
   "vendor_lock_in_assessment": {
    "description": "Read in infrastructure_sovereignty.rego.",
+   "type": "object",
    "properties": {
     "conducted": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "exit_cost_acceptable": {
-     "description": "Read in infrastructure_sovereignty.rego."
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "proprietary_api_dependencies": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "additionalProperties": {
-      "description": "Read in infrastructure_sovereignty.rego."
-     },
-     "x-variable-key": "<_>"
+     "description": "Read in infrastructure_sovereignty.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "Read in infrastructure_sovereignty.rego.",
+      "type": "object",
+      "properties": {
+       "mitigation_documented": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "Proprietary storage API"
+        ]
+       }
+      }
+     }
     }
    }
   }
@@ -940,7 +3091,24 @@
   "ai_output_controls",
   "ai_output_controls.output_jurisdiction",
   "ai_output_controls.output_logging_enabled",
+  "ai_services",
+  "ai_services[].data_classification_processed",
+  "ai_services[].data_retention_by_provider_days",
+  "ai_services[].data_sent_for_inference",
+  "ai_services[].data_used_for_training",
+  "ai_services[].deployment_type",
+  "ai_services[].inference_location_country",
+  "ai_services[].opt_out_of_training",
+  "ai_services[].opt_out_of_training.enabled",
+  "ai_services[].provider_hq_country",
+  "ai_services[].service_id",
+  "ai_services[].service_name",
+  "approved_cloud_regions",
   "approved_jurisdictions",
+  "backup_configurations",
+  "backup_configurations[].backup_country",
+  "backup_configurations[].offsite_country",
+  "backup_configurations[].resource_id",
   "bgp_configuration",
   "bgp_configuration.peer_list_reviewed_date",
   "bgp_configuration.route_filtering_enabled",
@@ -962,11 +3130,29 @@
   "breach_notification.procedure_tested_date",
   "breach_notification.supervisory_authority_contact_in_jurisdiction",
   "cloud_providers",
+  "cloud_providers[].data_processed_pct",
+  "cloud_providers[].hq_country",
+  "cloud_providers[].provider_name",
+  "cloud_providers[].subject_to_cloud_act",
+  "cloud_resources",
+  "cloud_resources[].country",
+  "cloud_resources[].data_classification",
+  "cloud_resources[].infrastructure_type",
+  "cloud_resources[].region",
+  "cloud_resources[].resource_id",
+  "cloud_resources[].stores_regulated_data",
   "code_repositories",
+  "code_repositories[].access_controls_adequate",
+  "code_repositories[].hosting_provider_jurisdiction",
+  "code_repositories[].location_country",
+  "code_repositories[].repo_id",
   "code_signing",
   "code_signing.implemented",
   "code_signing.key_location_country",
   "code_signing.private_key_in_approved_jurisdiction",
+  "concentration_limits",
+  "concentration_limits.max_foreign_provider_pct",
+  "concentration_limits.max_single_provider_pct",
   "cyber_resilience",
   "cyber_resilience.adversarial_testing",
   "cyber_resilience.adversarial_testing.red_team_conducted",
@@ -1009,6 +3195,12 @@
   "data_flow_inventory",
   "data_flow_inventory.last_review_date",
   "data_flow_inventory.maintained",
+  "data_flows",
+  "data_flows[].data_classification",
+  "data_flows[].destination_country",
+  "data_flows[].flow_id",
+  "data_flows[].source_country",
+  "data_flows[].transfer_mechanism_documented",
   "dependency_management",
   "dependency_management.dependency_pinning_enforced",
   "dependency_management.private_registry_used",
@@ -1027,6 +3219,12 @@
   "dora.business_continuity_plan_documented",
   "dora.business_continuity_test_frequency_days",
   "dora.business_continuity_tested_date",
+  "dora.concentration_risk_threshold_pct",
+  "dora.critical_ict_providers",
+  "dora.critical_ict_providers[].contractual_requirements_met",
+  "dora.critical_ict_providers[].exit_strategy_documented",
+  "dora.critical_ict_providers[].pct_critical_functions",
+  "dora.critical_ict_providers[].provider_name",
   "dora.critical_ict_providers_register_maintained",
   "dora.digital_resilience_test_date",
   "dora.digital_resilience_test_frequency_days",
@@ -1049,6 +3247,24 @@
   "dora.tlpt_date",
   "dora.tlpt_frequency_years",
   "dora.tlpt_required",
+  "dr_configurations",
+  "dr_configurations[].dr_country",
+  "dr_configurations[].resource_id",
+  "encrypted_resources",
+  "encrypted_resources[].algorithm",
+  "encrypted_resources[].data_classification",
+  "encrypted_resources[].hyok_enabled",
+  "encrypted_resources[].key_location_country",
+  "encrypted_resources[].key_management",
+  "encrypted_resources[].resource_id",
+  "encrypted_resources_in_transit",
+  "encrypted_resources_in_transit[].cipher_suite",
+  "encrypted_resources_in_transit[].connection_id",
+  "encrypted_resources_in_transit[].involves_regulated_data",
+  "encrypted_resources_in_transit[].tls_version",
+  "encryption_standards",
+  "encryption_standards.algorithms_approved",
+  "encryption_standards.prohibited_algorithms",
   "exit_strategy",
   "exit_strategy.data_portability_format_open",
   "exit_strategy.documented",
@@ -1061,8 +3277,12 @@
   "foreign_access_requests.right_to_challenge",
   "geopolitical_risk",
   "geopolitical_risk.country_exit_procedures",
+  "geopolitical_risk.country_exit_procedures[].data_egress_procedure_documented",
+  "geopolitical_risk.country_exit_procedures[].infrastructure_withdrawal_plan",
   "geopolitical_risk.designated_sovereign_risk_owner",
   "geopolitical_risk.geopolitical_event_triggers",
+  "geopolitical_risk.geopolitical_event_triggers[].activation_criteria_defined",
+  "geopolitical_risk.geopolitical_event_triggers[].response_procedure_documented",
   "geopolitical_risk.last_risk_review_date",
   "geopolitical_risk.regulatory_change_monitoring",
   "geopolitical_risk.regulatory_change_monitoring.jurisdictions_monitored",
@@ -1075,6 +3295,13 @@
   "geopolitical_risk.supply_chain_geopolitical_assessment.conducted",
   "geopolitical_risk.supply_chain_geopolitical_assessment.critical_suppliers_mapped",
   "hardware_components",
+  "hardware_components[].component_id",
+  "hardware_components[].component_type",
+  "hardware_components[].firmware_origin_country",
+  "hardware_components[].known_vulnerabilities",
+  "hardware_components[].known_vulnerabilities.hardware_backdoor",
+  "hardware_components[].manufacturer_country",
+  "hardware_components[].supply_chain_audited",
   "hsm_configuration",
   "hsm_configuration.deployed",
   "hsm_configuration.key_material_leaves_hsm",
@@ -1082,6 +3309,14 @@
   "hsm_configuration.type",
   "hsm_configuration.vendor_access_possible",
   "infrastructure_components",
+  "infrastructure_components[].component_id",
+  "infrastructure_components[].data_classification",
+  "infrastructure_components[].deployment_type",
+  "infrastructure_components[].foreign_government_access_risk",
+  "infrastructure_components[].mitigation",
+  "infrastructure_components[].mitigation.encryption_before_upload",
+  "infrastructure_components[].mitigation.sovereign_cloud_used",
+  "infrastructure_components[].subject_to_foreign_surveillance_law",
   "internet_egress",
   "internet_egress.allowed_destinations_documented",
   "internet_egress.blocked_destinations_documented",
@@ -1100,6 +3335,13 @@
   "metadata_storage",
   "metadata_storage.in_approved_jurisdiction",
   "metadata_storage.location_country",
+  "ml_models",
+  "ml_models[].audited_for_backdoors",
+  "ml_models[].model_id",
+  "ml_models[].model_name",
+  "ml_models[].model_weights_location_country",
+  "ml_models[].origin",
+  "ml_models[].origin_country",
   "ml_training",
   "ml_training.data_leaves_jurisdiction_for_training",
   "ml_training.federated_learning_used",
@@ -1118,7 +3360,17 @@
   "network_monitoring.netflow_collection_enabled",
   "network_monitoring.retention_days",
   "network_segments",
+  "network_segments[].encrypted_in_transit",
+  "network_segments[].handles_regulated_data",
+  "network_segments[].location_country",
+  "network_segments[].routing_policy_documented",
+  "network_segments[].segment_id",
   "personnel",
+  "personnel[].access_level",
+  "personnel[].foreign_government_connection",
+  "personnel[].location_country",
+  "personnel[].person_id",
+  "personnel[].vetting_current",
   "private_connectivity",
   "private_connectivity.dedicated_links_for_sensitive",
   "private_connectivity.dedicated_links_for_sensitive.used",
@@ -1142,6 +3394,19 @@
   "sbom.last_updated",
   "sbom.maintained",
   "software_components",
+  "software_components[].audited",
+  "software_components[].component_id",
+  "software_components[].component_type",
+  "software_components[].forced_update_mechanism",
+  "software_components[].forced_update_mitigation_documented",
+  "software_components[].license_reviewed",
+  "software_components[].license_type",
+  "software_components[].name",
+  "software_components[].source_available",
+  "software_components[].telemetry_can_be_disabled",
+  "software_components[].telemetry_scoped_to_non_regulated",
+  "software_components[].telemetry_to_vendor",
+  "software_components[].vendor_country",
   "software_provenance",
   "software_provenance.signing",
   "software_provenance.signing.all_artifacts_signed",
@@ -1150,6 +3415,11 @@
   "software_provenance.verification.hash_validation",
   "software_provenance.verification.integrity_checked_on_deploy",
   "support_contracts",
+  "support_contracts[].contract_id",
+  "support_contracts[].data_handling_agreement",
+  "support_contracts[].foreign_government_disclosure_clause",
+  "support_contracts[].right_to_refuse_foreign_access",
+  "support_contracts[].support_personnel_location",
   "surveillance_law_response",
   "surveillance_law_response.challenge_mechanism_available",
   "surveillance_law_response.cloud_act_specific_procedure",
@@ -1166,10 +3436,23 @@
   "traffic_routing.sensitive_traffic_transits_foreign_country",
   "traffic_routing.traffic_routed_over_approved_paths",
   "update_mechanisms",
+  "update_mechanisms[].requires_approval_before_update",
+  "update_mechanisms[].software_id",
+  "update_mechanisms[].update_source_in_jurisdiction",
+  "update_mechanisms[].update_type",
   "vendor_access",
+  "vendor_access[].access_requires_approval",
+  "vendor_access[].data_classification_accessed",
+  "vendor_access[].just_in_time_access",
+  "vendor_access[].sessions_logged",
+  "vendor_access[].sessions_monitored",
+  "vendor_access[].vendor_hq_country",
+  "vendor_access[].vendor_id",
   "vendor_lock_in_assessment",
   "vendor_lock_in_assessment.conducted",
   "vendor_lock_in_assessment.exit_cost_acceptable",
-  "vendor_lock_in_assessment.proprietary_api_dependencies"
+  "vendor_lock_in_assessment.proprietary_api_dependencies",
+  "vendor_lock_in_assessment.proprietary_api_dependencies[].mitigation_documented",
+  "vendor_lock_in_assessment.proprietary_api_dependencies[].name"
  ]
 }

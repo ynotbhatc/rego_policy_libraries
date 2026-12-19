@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [sovereignty, data-residency]
 #   coverage:
-#     checks: 24
-#     cited: 12
+#     checks: 23
+#     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package digital_sovereignty.cryptographic_sovereignty
 
 import rego.v1
@@ -467,32 +467,7 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
-_selectors := {
-	"encrypted_resources": {"data_classification": {"allowed": ev.classes, "controls": ["CS-001", "CS-002", "CS-003", "CS-004"]}},
-	"encrypted_resources_in_transit": {"involves_regulated_data": {"allowed": {true, false}, "controls": ["CS-010"]}},
-}
-
-# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
-_evidence_findings contains v if {
-	some section, fields in _selectors
-	rows := object.get(_input, section, null)
-	is_array(rows)
-	some i, row in rows
-	some field, spec in fields
-	msg := ev.problem(row, field, spec.allowed)
-	some control in spec.controls
-	v := {
-		"domain": "cryptographic_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
-		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
-	}
-}
-
-violations contains v if some v in _evidence_findings
-
-_evidence_findings contains v if {
+_cipher_evidence contains v if {
 	rows := object.get(_input, "encrypted_resources_in_transit", null)
 	is_array(rows)
 	some i, row in rows
@@ -510,7 +485,7 @@ _evidence_findings contains v if {
 default compliant := false
 
 compliant if {
-	count(_evidence_findings) == 0
+	count(_unreadable_evidence) == 0
 	sensitive_data_uses_customer_managed_keys
 	sovereign_data_uses_hyok
 	no_unencrypted_regulated_data
@@ -531,7 +506,7 @@ compliant if {
 	code_signing_implemented
 }
 
-_controls_without_evidence := {v.control | some v in _evidence_findings}
+_controls_without_evidence := {v.control | some v in _unreadable_evidence}
 
 # A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
 _reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
@@ -568,3 +543,14 @@ default hsm_deployed := false
 default key_rotation_policy := false
 
 default no_hsm_vendor_backdoor := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := union({
+	ev.unreadable_rows("cryptographic_sovereignty", _input, [
+		["encrypted_resources", "data_classification", ev.classes, ["CS-001", "CS-002", "CS-003", "CS-004"]],
+		["encrypted_resources_in_transit", "involves_regulated_data", {true, false}, ["CS-010"]],
+	]),
+	_cipher_evidence,
+})
+
+violations contains v if some v in _unreadable_evidence

@@ -8,15 +8,12 @@
 #   coverage:
 #     checks: 0
 #     cited: 0
-#     expected: 312
-#     found: 25
-#     scope: directory
-#     density: sparse
-#     basis: declared-total
+#     density: orchestrator
+#     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis.rhel_10.main
 
 # Bridge: expose cis.rhel_10 under the /v1/data/<framework>/main/compliance_report

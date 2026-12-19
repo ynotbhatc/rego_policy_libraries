@@ -3196,7 +3196,7 @@
    "entrypoints": [
     "data.digital_sovereignty.main.compliance_report"
    ],
-   "policy_files": 12,
+   "policy_files": 13,
    "label": "experimental",
    "example": null,
    "gaps": []

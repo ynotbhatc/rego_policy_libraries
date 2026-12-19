@@ -2,135 +2,2734 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/dora/schema.json",
  "title": "Input facts for dora",
- "description": "Input paths referenced in the sources of frameworks/financial/dora/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/financial/dora/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "dora",
  "x-entrypoint": "data.dora.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/financial/dora/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.dora.all_pass_test.dora_all_pass",
  "type": "object",
  "properties": {
   "assessment_date": {
-   "description": "Read in dora_main.rego."
+   "description": "Read in dora_main.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "2026-12-01"
+   ]
   },
   "dora": {
    "description": "Read in dora_rts_ict_risk.rego.",
+   "type": "object",
    "properties": {
     "rts": {
      "description": "Read in dora_rts_ict_risk.rego.",
+     "type": "object",
      "properties": {
+      "central_counterparty": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "central_securities_depository": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "microenterprise": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
       "obligations": {
-       "description": "Read in dora_rts_ict_risk.rego."
+       "description": "Read in dora_rts_ict_risk.rego.",
+       "type": "object",
+       "properties": {
+        "Art.10(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(2)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(2)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(2)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(2)(h)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(3)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(4)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(4)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(4)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.10(4)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(2)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(2)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(2)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(2)(h)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(2)(i)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(2)(j)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.11(2)(k)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.12(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.12(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.12(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.12(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.12(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.12(2)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.12(2)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(h)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(i)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(j)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(k)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(l)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.13(1)(m)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.14(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.14(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.14(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.14(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(3)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(3)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(3)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(3)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(3)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(3)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(3)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(4)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(5)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.15(5)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(2), second subparagraph": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(2), third subparagraph": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(3)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(3)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(3)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(4)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(5)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(5)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(7)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(8)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.16(9)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.17(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.17(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.17(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.17(1)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.17(1)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.17(1)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.17(1)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.17(1)(h)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.17(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.17(2), second subparagraph": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.17(2), third subparagraph": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.18(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.18(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.18(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.18(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.18(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.18(2)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.19(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.19(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(1)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(2)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(2)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(2)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(2)(h)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(2)(i)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(2)(j)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.2(2)(k)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.20(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.20(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.20(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.21(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.21(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.21(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.21(1)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.21(1)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.21(1)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.21(1)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.22(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.22(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.22(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.22(1)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.22(1)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(3)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(4)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(4)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(4)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(5)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(5)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(5)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(5)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.23(6)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.24(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.24(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.24(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.24(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.24(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.24(3)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.24(3)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.24(4)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.24(4)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(2)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(3)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(3)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(3)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(4)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(4)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(4)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(4)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(4)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.25(5)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(1)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(1)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(1)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(2)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(2)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(2)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(2)(h)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(2)(i)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(3)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.26(4)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(h)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(i)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(j)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(k)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.27(2)(l)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(2)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(2)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(2)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(2)(h)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(2)(i)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(4)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(5)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.28(6)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.29(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.29(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.3(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.3(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.3(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.3(1)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.3(1)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.3(1)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.30(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.30(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.31(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.31(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.31(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.31(1)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.31(1)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.31(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.31(3)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.31(4)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.32(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.32(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.32(3)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.33(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.33(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.33(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.33(1)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.33(1)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.34(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.34(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.34(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.34(1)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.34(1)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.34(1)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.34(1)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.34(1)(h)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.34(1)(i)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.35(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.35(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.35(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.35(1)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.35(1)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.35(1)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.35(1)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.36(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.36(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.36(3)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.37(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.37(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.37(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.38(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.38(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.39(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.39(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.39(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.39(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.39(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.39(2)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.39(2)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.39(2)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.39(2)(h)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.39(2)(i)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.39(2)(j)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.4(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.4(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.4(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.4(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.40(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.40(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.40(3)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.41(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.41(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.41(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.41(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.41(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.41(2)(e)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.41(2)(f)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.41(2)(g)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.41(2)(h)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.5(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.5(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.5(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.6(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.6(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.6(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.6(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.6(2)(d)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.6(3)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.6(4)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.6(5)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.7(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.7(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.7(3)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.7(4)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.7(5)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.8(1)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.8(2)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.8(2)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.8(2)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.9(1)(a)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.9(1)(b)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.9(1)(c)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "Art.9(2)": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       }
       },
       "simplified_framework": {
-       "description": "Read in dora_rts_ict_risk.rego."
+       "description": "Read in dora_rts_ict_risk.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
+      },
+      "trading_venue": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
       }
      }
     }
    }
   },
   "entity_name": {
-   "description": "Read in dora_main.rego."
+   "description": "Read in dora_main.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "Example Bank AG"
+   ]
   },
   "entity_type": {
-   "description": "Read in dora_main.rego."
+   "description": "Read in dora_main.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "credit_institution"
+   ]
   },
   "ict_risk_management": {
    "description": "Read in dora_main.rego.",
+   "type": "object",
    "properties": {
     "annual_review": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "completed": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "asset_inventory": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "maintained": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "backup_policy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "documented": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "encryption": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "at_rest": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "in_transit": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "governance_framework": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "documented": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "mfa": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "patch_management": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "process_exists": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "privileged_access": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "managed": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "recovery_objectives": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "rpo_defined": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "rto_defined": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "risk_appetite": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "defined": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "threat_intelligence": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "process_exists": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -138,52 +2737,89 @@
   },
   "incident_reporting": {
    "description": "Read in dora_main.rego.",
+   "type": "object",
    "properties": {
     "classification_process": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "documented": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "final_report": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "within_1_month": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "incident_register": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "maintained": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "initial_notification": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "within_4_hours": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "intermediate_report": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "within_72_hours": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "root_cause_analysis": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "performed": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -191,203 +2827,470 @@
   },
   "information_sharing": {
    "description": "Read in dora_main.rego.",
+   "type": "object",
    "properties": {
     "arrangements": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "in_place": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
    }
   },
   "pqc": {
-   "description": "Read in dora_crypto_inventory.rego."
+   "description": "Read in dora_crypto_inventory.rego.",
+   "type": "object",
+   "properties": {
+    "assessment_date": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2026-12-01"
+     ]
+    },
+    "crypto_inventory": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "algorithm": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ECDHE-P256"
+        ]
+       },
+       "asset": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "payments-api-tls"
+        ]
+       },
+       "usage": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "key_establishment"
+        ]
+       }
+      }
+     }
+    },
+    "inventory": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "migration_plan_exists": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "reviewed_date": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-06-30"
+       ]
+      }
+     }
+    }
+   }
   },
   "resilience_testing": {
    "description": "Read in dora_main.rego, dora_rts_tlpt.rego.",
+   "type": "object",
    "properties": {
     "basic_testing": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "annual": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "continuity_drills": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "conducted": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "test_results": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "remediated": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "tlpt": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "attestation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "obtained": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "closure": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "blue_team_report_10_weeks": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "purple_teaming_conducted": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "red_team_report_4_weeks": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "summary_report_8_weeks": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "conducted": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "frequency": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "three_year_cycle_met": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "internal_testers": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "authority_approved_and_disclosed": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "policy_established": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "organisation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "control_team_lead_appointed": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "secrecy_controls_established": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "preparation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "control_team_established": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "initiation_submitted_3_months": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "providers_contracted_before_testing": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "scope_spec_approved_by_board": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "providers": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "compliance_documented": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "prohibited_activities_defined": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "red_team_requirements_met": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "restoration_procedures_agreed": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "selection_evidence_collected": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "ti_team_requirements_met": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "red_team": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "active_phase_min_12_weeks": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "legup_and_suspension_procedures": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "test_plan_approved": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "weekly_reporting": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "remediation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "plan_submitted_8_weeks": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "risk_management": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "live_system_risk_assessed": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "pooled_joint_assessed": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "scope_determination": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "performed": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "threat_intelligence": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "min_three_scenarios_selected": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "report_approved": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "targeted_scenarios_produced": {
-         "description": "Read in dora_rts_tlpt.rego."
+         "description": "Read in dora_rts_tlpt.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -397,178 +3300,377 @@
   },
   "third_party_risk": {
    "description": "Read in dora_main.rego, dora_rts_subcontracting.rego.",
+   "type": "object",
    "properties": {
     "concentration_risk": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "assessed": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "contracts": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "audit_rights": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "exit_strategy": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "sla_defined": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "critical_providers": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "identified": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "due_diligence": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "performed": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "register": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "maintained": {
-       "description": "Read in dora_main.rego."
+       "description": "Read in dora_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "subcontracting": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "contract": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "audit_rights_flow_down": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "chain_continuity_required": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "data_location_specified": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "eligible_services_specified": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "flow_down_obligations": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "material_change_notification_clause": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "monitoring_reporting_obligations": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "provider_responsibility_clause": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "remediation_timeline_documented": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "security_standards_specified": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "termination_rights_clause": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "due_diligence": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "access_rights_parity_verified": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "concentration_risk_assessed": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "entity_monitoring_capacity_verified": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "failure_impact_assessed": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "full_chain_identified": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "location_risk_assessed": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "provider_monitoring_capacity_verified": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "provider_vetting_capability_verified": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "regulatory_compliance_enabled": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "supervisory_access_obstacles_assessed": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "group_consistency": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "ensured": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "material_changes": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "approval_before_implementation": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "notice_period_defined": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "risk_tolerance_objection_process": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "permissibility_decision": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "risk_assessment": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "covers_chain_complexity": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "independent_of_provider": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "periodic_review_performed": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "termination": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "triggers_defined": {
-         "description": "Read in dora_rts_subcontracting.rego."
+         "description": "Read in dora_rts_subcontracting.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -582,8 +3684,320 @@
   "assessment_date",
   "dora",
   "dora.rts",
+  "dora.rts.central_counterparty",
+  "dora.rts.central_securities_depository",
+  "dora.rts.microenterprise",
   "dora.rts.obligations",
+  "dora.rts.obligations[\"Art.10(1)\"]",
+  "dora.rts.obligations[\"Art.10(2)(a)\"]",
+  "dora.rts.obligations[\"Art.10(2)(b)\"]",
+  "dora.rts.obligations[\"Art.10(2)(c)\"]",
+  "dora.rts.obligations[\"Art.10(2)(d)\"]",
+  "dora.rts.obligations[\"Art.10(2)(e)\"]",
+  "dora.rts.obligations[\"Art.10(2)(f)\"]",
+  "dora.rts.obligations[\"Art.10(2)(g)\"]",
+  "dora.rts.obligations[\"Art.10(2)(h)\"]",
+  "dora.rts.obligations[\"Art.10(3)\"]",
+  "dora.rts.obligations[\"Art.10(4)(a)\"]",
+  "dora.rts.obligations[\"Art.10(4)(b)\"]",
+  "dora.rts.obligations[\"Art.10(4)(c)\"]",
+  "dora.rts.obligations[\"Art.10(4)(d)\"]",
+  "dora.rts.obligations[\"Art.11(1)\"]",
+  "dora.rts.obligations[\"Art.11(2)(a)\"]",
+  "dora.rts.obligations[\"Art.11(2)(b)\"]",
+  "dora.rts.obligations[\"Art.11(2)(c)\"]",
+  "dora.rts.obligations[\"Art.11(2)(d)\"]",
+  "dora.rts.obligations[\"Art.11(2)(e)\"]",
+  "dora.rts.obligations[\"Art.11(2)(f)\"]",
+  "dora.rts.obligations[\"Art.11(2)(g)\"]",
+  "dora.rts.obligations[\"Art.11(2)(h)\"]",
+  "dora.rts.obligations[\"Art.11(2)(i)\"]",
+  "dora.rts.obligations[\"Art.11(2)(j)\"]",
+  "dora.rts.obligations[\"Art.11(2)(k)\"]",
+  "dora.rts.obligations[\"Art.12(1)\"]",
+  "dora.rts.obligations[\"Art.12(2)(a)\"]",
+  "dora.rts.obligations[\"Art.12(2)(b)\"]",
+  "dora.rts.obligations[\"Art.12(2)(c)\"]",
+  "dora.rts.obligations[\"Art.12(2)(d)\"]",
+  "dora.rts.obligations[\"Art.12(2)(e)\"]",
+  "dora.rts.obligations[\"Art.12(2)(f)\"]",
+  "dora.rts.obligations[\"Art.13(1)(a)\"]",
+  "dora.rts.obligations[\"Art.13(1)(b)\"]",
+  "dora.rts.obligations[\"Art.13(1)(c)\"]",
+  "dora.rts.obligations[\"Art.13(1)(d)\"]",
+  "dora.rts.obligations[\"Art.13(1)(e)\"]",
+  "dora.rts.obligations[\"Art.13(1)(f)\"]",
+  "dora.rts.obligations[\"Art.13(1)(g)\"]",
+  "dora.rts.obligations[\"Art.13(1)(h)\"]",
+  "dora.rts.obligations[\"Art.13(1)(i)\"]",
+  "dora.rts.obligations[\"Art.13(1)(j)\"]",
+  "dora.rts.obligations[\"Art.13(1)(k)\"]",
+  "dora.rts.obligations[\"Art.13(1)(l)\"]",
+  "dora.rts.obligations[\"Art.13(1)(m)\"]",
+  "dora.rts.obligations[\"Art.14(1)(a)\"]",
+  "dora.rts.obligations[\"Art.14(1)(b)\"]",
+  "dora.rts.obligations[\"Art.14(1)(c)\"]",
+  "dora.rts.obligations[\"Art.14(2)\"]",
+  "dora.rts.obligations[\"Art.15(1)\"]",
+  "dora.rts.obligations[\"Art.15(2)\"]",
+  "dora.rts.obligations[\"Art.15(3)(a)\"]",
+  "dora.rts.obligations[\"Art.15(3)(b)\"]",
+  "dora.rts.obligations[\"Art.15(3)(c)\"]",
+  "dora.rts.obligations[\"Art.15(3)(d)\"]",
+  "dora.rts.obligations[\"Art.15(3)(e)\"]",
+  "dora.rts.obligations[\"Art.15(3)(f)\"]",
+  "dora.rts.obligations[\"Art.15(3)(g)\"]",
+  "dora.rts.obligations[\"Art.15(4)\"]",
+  "dora.rts.obligations[\"Art.15(5)(a)\"]",
+  "dora.rts.obligations[\"Art.15(5)(b)\"]",
+  "dora.rts.obligations[\"Art.16(1)(a)\"]",
+  "dora.rts.obligations[\"Art.16(1)(b)\"]",
+  "dora.rts.obligations[\"Art.16(1)(c)\"]",
+  "dora.rts.obligations[\"Art.16(2)\"]",
+  "dora.rts.obligations[\"Art.16(2), second subparagraph\"]",
+  "dora.rts.obligations[\"Art.16(2), third subparagraph\"]",
+  "dora.rts.obligations[\"Art.16(3)(a)\"]",
+  "dora.rts.obligations[\"Art.16(3)(b)\"]",
+  "dora.rts.obligations[\"Art.16(3)(c)\"]",
+  "dora.rts.obligations[\"Art.16(4)\"]",
+  "dora.rts.obligations[\"Art.16(5)(a)\"]",
+  "dora.rts.obligations[\"Art.16(5)(b)\"]",
+  "dora.rts.obligations[\"Art.16(7)\"]",
+  "dora.rts.obligations[\"Art.16(8)\"]",
+  "dora.rts.obligations[\"Art.16(9)\"]",
+  "dora.rts.obligations[\"Art.17(1)(a)\"]",
+  "dora.rts.obligations[\"Art.17(1)(b)\"]",
+  "dora.rts.obligations[\"Art.17(1)(c)\"]",
+  "dora.rts.obligations[\"Art.17(1)(d)\"]",
+  "dora.rts.obligations[\"Art.17(1)(e)\"]",
+  "dora.rts.obligations[\"Art.17(1)(f)\"]",
+  "dora.rts.obligations[\"Art.17(1)(g)\"]",
+  "dora.rts.obligations[\"Art.17(1)(h)\"]",
+  "dora.rts.obligations[\"Art.17(2)\"]",
+  "dora.rts.obligations[\"Art.17(2), second subparagraph\"]",
+  "dora.rts.obligations[\"Art.17(2), third subparagraph\"]",
+  "dora.rts.obligations[\"Art.18(1)\"]",
+  "dora.rts.obligations[\"Art.18(2)(a)\"]",
+  "dora.rts.obligations[\"Art.18(2)(b)\"]",
+  "dora.rts.obligations[\"Art.18(2)(c)\"]",
+  "dora.rts.obligations[\"Art.18(2)(d)\"]",
+  "dora.rts.obligations[\"Art.18(2)(e)\"]",
+  "dora.rts.obligations[\"Art.19(1)(a)\"]",
+  "dora.rts.obligations[\"Art.19(1)(b)\"]",
+  "dora.rts.obligations[\"Art.2(1)(a)\"]",
+  "dora.rts.obligations[\"Art.2(1)(b)\"]",
+  "dora.rts.obligations[\"Art.2(1)(c)\"]",
+  "dora.rts.obligations[\"Art.2(1)(d)\"]",
+  "dora.rts.obligations[\"Art.2(2)(a)\"]",
+  "dora.rts.obligations[\"Art.2(2)(b)\"]",
+  "dora.rts.obligations[\"Art.2(2)(c)\"]",
+  "dora.rts.obligations[\"Art.2(2)(d)\"]",
+  "dora.rts.obligations[\"Art.2(2)(e)\"]",
+  "dora.rts.obligations[\"Art.2(2)(f)\"]",
+  "dora.rts.obligations[\"Art.2(2)(g)\"]",
+  "dora.rts.obligations[\"Art.2(2)(h)\"]",
+  "dora.rts.obligations[\"Art.2(2)(i)\"]",
+  "dora.rts.obligations[\"Art.2(2)(j)\"]",
+  "dora.rts.obligations[\"Art.2(2)(k)\"]",
+  "dora.rts.obligations[\"Art.20(1)\"]",
+  "dora.rts.obligations[\"Art.20(2)(a)\"]",
+  "dora.rts.obligations[\"Art.20(2)(b)\"]",
+  "dora.rts.obligations[\"Art.21(1)(a)\"]",
+  "dora.rts.obligations[\"Art.21(1)(b)\"]",
+  "dora.rts.obligations[\"Art.21(1)(c)\"]",
+  "dora.rts.obligations[\"Art.21(1)(d)\"]",
+  "dora.rts.obligations[\"Art.21(1)(e)\"]",
+  "dora.rts.obligations[\"Art.21(1)(f)\"]",
+  "dora.rts.obligations[\"Art.21(1)(g)\"]",
+  "dora.rts.obligations[\"Art.22(1)(a)\"]",
+  "dora.rts.obligations[\"Art.22(1)(b)\"]",
+  "dora.rts.obligations[\"Art.22(1)(c)\"]",
+  "dora.rts.obligations[\"Art.22(1)(d)\"]",
+  "dora.rts.obligations[\"Art.22(1)(e)\"]",
+  "dora.rts.obligations[\"Art.23(1)\"]",
+  "dora.rts.obligations[\"Art.23(2)(a)\"]",
+  "dora.rts.obligations[\"Art.23(2)(b)\"]",
+  "dora.rts.obligations[\"Art.23(2)(c)\"]",
+  "dora.rts.obligations[\"Art.23(2)(d)\"]",
+  "dora.rts.obligations[\"Art.23(3)\"]",
+  "dora.rts.obligations[\"Art.23(4)(a)\"]",
+  "dora.rts.obligations[\"Art.23(4)(b)\"]",
+  "dora.rts.obligations[\"Art.23(4)(c)\"]",
+  "dora.rts.obligations[\"Art.23(5)(a)\"]",
+  "dora.rts.obligations[\"Art.23(5)(b)\"]",
+  "dora.rts.obligations[\"Art.23(5)(c)\"]",
+  "dora.rts.obligations[\"Art.23(5)(d)\"]",
+  "dora.rts.obligations[\"Art.23(6)\"]",
+  "dora.rts.obligations[\"Art.24(1)(a)\"]",
+  "dora.rts.obligations[\"Art.24(1)(b)\"]",
+  "dora.rts.obligations[\"Art.24(2)(a)\"]",
+  "dora.rts.obligations[\"Art.24(2)(b)\"]",
+  "dora.rts.obligations[\"Art.24(2)(c)\"]",
+  "dora.rts.obligations[\"Art.24(3)(a)\"]",
+  "dora.rts.obligations[\"Art.24(3)(b)\"]",
+  "dora.rts.obligations[\"Art.24(4)(a)\"]",
+  "dora.rts.obligations[\"Art.24(4)(b)\"]",
+  "dora.rts.obligations[\"Art.25(1)\"]",
+  "dora.rts.obligations[\"Art.25(2)(a)\"]",
+  "dora.rts.obligations[\"Art.25(2)(b)\"]",
+  "dora.rts.obligations[\"Art.25(2)(c)\"]",
+  "dora.rts.obligations[\"Art.25(2)(d)\"]",
+  "dora.rts.obligations[\"Art.25(2)(e)\"]",
+  "dora.rts.obligations[\"Art.25(3)(a)\"]",
+  "dora.rts.obligations[\"Art.25(3)(b)\"]",
+  "dora.rts.obligations[\"Art.25(3)(c)\"]",
+  "dora.rts.obligations[\"Art.25(4)(a)\"]",
+  "dora.rts.obligations[\"Art.25(4)(b)\"]",
+  "dora.rts.obligations[\"Art.25(4)(c)\"]",
+  "dora.rts.obligations[\"Art.25(4)(d)\"]",
+  "dora.rts.obligations[\"Art.25(4)(e)\"]",
+  "dora.rts.obligations[\"Art.25(5)\"]",
+  "dora.rts.obligations[\"Art.26(1)(a)\"]",
+  "dora.rts.obligations[\"Art.26(1)(b)\"]",
+  "dora.rts.obligations[\"Art.26(1)(c)\"]",
+  "dora.rts.obligations[\"Art.26(1)(d)\"]",
+  "dora.rts.obligations[\"Art.26(1)(e)\"]",
+  "dora.rts.obligations[\"Art.26(1)(f)\"]",
+  "dora.rts.obligations[\"Art.26(2)(a)\"]",
+  "dora.rts.obligations[\"Art.26(2)(b)\"]",
+  "dora.rts.obligations[\"Art.26(2)(c)\"]",
+  "dora.rts.obligations[\"Art.26(2)(d)\"]",
+  "dora.rts.obligations[\"Art.26(2)(e)\"]",
+  "dora.rts.obligations[\"Art.26(2)(f)\"]",
+  "dora.rts.obligations[\"Art.26(2)(g)\"]",
+  "dora.rts.obligations[\"Art.26(2)(h)\"]",
+  "dora.rts.obligations[\"Art.26(2)(i)\"]",
+  "dora.rts.obligations[\"Art.26(3)\"]",
+  "dora.rts.obligations[\"Art.26(4)\"]",
+  "dora.rts.obligations[\"Art.27(1)\"]",
+  "dora.rts.obligations[\"Art.27(2)(a)\"]",
+  "dora.rts.obligations[\"Art.27(2)(b)\"]",
+  "dora.rts.obligations[\"Art.27(2)(c)\"]",
+  "dora.rts.obligations[\"Art.27(2)(d)\"]",
+  "dora.rts.obligations[\"Art.27(2)(e)\"]",
+  "dora.rts.obligations[\"Art.27(2)(f)\"]",
+  "dora.rts.obligations[\"Art.27(2)(g)\"]",
+  "dora.rts.obligations[\"Art.27(2)(h)\"]",
+  "dora.rts.obligations[\"Art.27(2)(i)\"]",
+  "dora.rts.obligations[\"Art.27(2)(j)\"]",
+  "dora.rts.obligations[\"Art.27(2)(k)\"]",
+  "dora.rts.obligations[\"Art.27(2)(l)\"]",
+  "dora.rts.obligations[\"Art.28(1)\"]",
+  "dora.rts.obligations[\"Art.28(2)(a)\"]",
+  "dora.rts.obligations[\"Art.28(2)(b)\"]",
+  "dora.rts.obligations[\"Art.28(2)(c)\"]",
+  "dora.rts.obligations[\"Art.28(2)(d)\"]",
+  "dora.rts.obligations[\"Art.28(2)(e)\"]",
+  "dora.rts.obligations[\"Art.28(2)(f)\"]",
+  "dora.rts.obligations[\"Art.28(2)(g)\"]",
+  "dora.rts.obligations[\"Art.28(2)(h)\"]",
+  "dora.rts.obligations[\"Art.28(2)(i)\"]",
+  "dora.rts.obligations[\"Art.28(4)\"]",
+  "dora.rts.obligations[\"Art.28(5)\"]",
+  "dora.rts.obligations[\"Art.28(6)\"]",
+  "dora.rts.obligations[\"Art.29(1)\"]",
+  "dora.rts.obligations[\"Art.29(2)\"]",
+  "dora.rts.obligations[\"Art.3(1)(a)\"]",
+  "dora.rts.obligations[\"Art.3(1)(b)\"]",
+  "dora.rts.obligations[\"Art.3(1)(c)\"]",
+  "dora.rts.obligations[\"Art.3(1)(d)\"]",
+  "dora.rts.obligations[\"Art.3(1)(e)\"]",
+  "dora.rts.obligations[\"Art.3(1)(f)\"]",
+  "dora.rts.obligations[\"Art.30(1)\"]",
+  "dora.rts.obligations[\"Art.30(2)\"]",
+  "dora.rts.obligations[\"Art.31(1)(a)\"]",
+  "dora.rts.obligations[\"Art.31(1)(b)\"]",
+  "dora.rts.obligations[\"Art.31(1)(c)\"]",
+  "dora.rts.obligations[\"Art.31(1)(d)\"]",
+  "dora.rts.obligations[\"Art.31(1)(e)\"]",
+  "dora.rts.obligations[\"Art.31(2)\"]",
+  "dora.rts.obligations[\"Art.31(3)\"]",
+  "dora.rts.obligations[\"Art.31(4)\"]",
+  "dora.rts.obligations[\"Art.32(1)\"]",
+  "dora.rts.obligations[\"Art.32(2)\"]",
+  "dora.rts.obligations[\"Art.32(3)\"]",
+  "dora.rts.obligations[\"Art.33(1)(a)\"]",
+  "dora.rts.obligations[\"Art.33(1)(b)\"]",
+  "dora.rts.obligations[\"Art.33(1)(c)\"]",
+  "dora.rts.obligations[\"Art.33(1)(d)\"]",
+  "dora.rts.obligations[\"Art.33(1)(e)\"]",
+  "dora.rts.obligations[\"Art.34(1)(a)\"]",
+  "dora.rts.obligations[\"Art.34(1)(b)\"]",
+  "dora.rts.obligations[\"Art.34(1)(c)\"]",
+  "dora.rts.obligations[\"Art.34(1)(d)\"]",
+  "dora.rts.obligations[\"Art.34(1)(e)\"]",
+  "dora.rts.obligations[\"Art.34(1)(f)\"]",
+  "dora.rts.obligations[\"Art.34(1)(g)\"]",
+  "dora.rts.obligations[\"Art.34(1)(h)\"]",
+  "dora.rts.obligations[\"Art.34(1)(i)\"]",
+  "dora.rts.obligations[\"Art.35(1)(a)\"]",
+  "dora.rts.obligations[\"Art.35(1)(b)\"]",
+  "dora.rts.obligations[\"Art.35(1)(c)\"]",
+  "dora.rts.obligations[\"Art.35(1)(d)\"]",
+  "dora.rts.obligations[\"Art.35(1)(e)\"]",
+  "dora.rts.obligations[\"Art.35(1)(f)\"]",
+  "dora.rts.obligations[\"Art.35(1)(g)\"]",
+  "dora.rts.obligations[\"Art.36(1)\"]",
+  "dora.rts.obligations[\"Art.36(2)\"]",
+  "dora.rts.obligations[\"Art.36(3)\"]",
+  "dora.rts.obligations[\"Art.37(1)(a)\"]",
+  "dora.rts.obligations[\"Art.37(1)(b)\"]",
+  "dora.rts.obligations[\"Art.37(1)(c)\"]",
+  "dora.rts.obligations[\"Art.38(1)\"]",
+  "dora.rts.obligations[\"Art.38(2)\"]",
+  "dora.rts.obligations[\"Art.39(1)\"]",
+  "dora.rts.obligations[\"Art.39(2)(a)\"]",
+  "dora.rts.obligations[\"Art.39(2)(b)\"]",
+  "dora.rts.obligations[\"Art.39(2)(c)\"]",
+  "dora.rts.obligations[\"Art.39(2)(d)\"]",
+  "dora.rts.obligations[\"Art.39(2)(e)\"]",
+  "dora.rts.obligations[\"Art.39(2)(f)\"]",
+  "dora.rts.obligations[\"Art.39(2)(g)\"]",
+  "dora.rts.obligations[\"Art.39(2)(h)\"]",
+  "dora.rts.obligations[\"Art.39(2)(i)\"]",
+  "dora.rts.obligations[\"Art.39(2)(j)\"]",
+  "dora.rts.obligations[\"Art.4(1)\"]",
+  "dora.rts.obligations[\"Art.4(2)(a)\"]",
+  "dora.rts.obligations[\"Art.4(2)(b)\"]",
+  "dora.rts.obligations[\"Art.4(2)(c)\"]",
+  "dora.rts.obligations[\"Art.40(1)\"]",
+  "dora.rts.obligations[\"Art.40(2)\"]",
+  "dora.rts.obligations[\"Art.40(3)\"]",
+  "dora.rts.obligations[\"Art.41(1)\"]",
+  "dora.rts.obligations[\"Art.41(2)(a)\"]",
+  "dora.rts.obligations[\"Art.41(2)(b)\"]",
+  "dora.rts.obligations[\"Art.41(2)(c)\"]",
+  "dora.rts.obligations[\"Art.41(2)(d)\"]",
+  "dora.rts.obligations[\"Art.41(2)(e)\"]",
+  "dora.rts.obligations[\"Art.41(2)(f)\"]",
+  "dora.rts.obligations[\"Art.41(2)(g)\"]",
+  "dora.rts.obligations[\"Art.41(2)(h)\"]",
+  "dora.rts.obligations[\"Art.5(1)\"]",
+  "dora.rts.obligations[\"Art.5(2)(a)\"]",
+  "dora.rts.obligations[\"Art.5(2)(b)\"]",
+  "dora.rts.obligations[\"Art.6(1)\"]",
+  "dora.rts.obligations[\"Art.6(2)(a)\"]",
+  "dora.rts.obligations[\"Art.6(2)(b)\"]",
+  "dora.rts.obligations[\"Art.6(2)(c)\"]",
+  "dora.rts.obligations[\"Art.6(2)(d)\"]",
+  "dora.rts.obligations[\"Art.6(3)\"]",
+  "dora.rts.obligations[\"Art.6(4)\"]",
+  "dora.rts.obligations[\"Art.6(5)\"]",
+  "dora.rts.obligations[\"Art.7(1)\"]",
+  "dora.rts.obligations[\"Art.7(2)\"]",
+  "dora.rts.obligations[\"Art.7(3)\"]",
+  "dora.rts.obligations[\"Art.7(4)\"]",
+  "dora.rts.obligations[\"Art.7(5)\"]",
+  "dora.rts.obligations[\"Art.8(1)\"]",
+  "dora.rts.obligations[\"Art.8(2)(a)\"]",
+  "dora.rts.obligations[\"Art.8(2)(b)\"]",
+  "dora.rts.obligations[\"Art.8(2)(c)\"]",
+  "dora.rts.obligations[\"Art.9(1)(a)\"]",
+  "dora.rts.obligations[\"Art.9(1)(b)\"]",
+  "dora.rts.obligations[\"Art.9(1)(c)\"]",
+  "dora.rts.obligations[\"Art.9(2)\"]",
   "dora.rts.simplified_framework",
+  "dora.rts.trading_venue",
   "entity_name",
   "entity_type",
   "ict_risk_management",
@@ -628,6 +4042,14 @@
   "information_sharing.arrangements",
   "information_sharing.arrangements.in_place",
   "pqc",
+  "pqc.assessment_date",
+  "pqc.crypto_inventory",
+  "pqc.crypto_inventory[].algorithm",
+  "pqc.crypto_inventory[].asset",
+  "pqc.crypto_inventory[].usage",
+  "pqc.inventory",
+  "pqc.inventory.migration_plan_exists",
+  "pqc.inventory.reviewed_date",
   "resilience_testing",
   "resilience_testing.basic_testing",
   "resilience_testing.basic_testing.annual",

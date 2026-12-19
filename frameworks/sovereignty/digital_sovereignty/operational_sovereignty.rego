@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [sovereignty, data-residency]
 #   coverage:
-#     checks: 34
-#     cited: 18
+#     checks: 33
+#     cited: 17
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package digital_sovereignty.operational_sovereignty
 
 import rego.v1
@@ -482,51 +482,10 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
-violations contains v if {
-	some section, controls in {"personnel": ["OS-001", "OS-002", "OS-003"], "vendor_access": ["OS-004", "OS-005", "OS-011", "OS-012", "OS-013"], "support_contracts": ["OS-006", "OS-014", "OS-015"]}
-	some control in controls
-	not section_declared(section)
-	v := {
-		"domain": "operational_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
-		"remediation": sprintf("Provide %s (an empty list when there is none) so operational sovereignty can be assessed", [section]),
-	}
-}
-
-_selectors := {
-	"personnel": {
-		"access_level": {"allowed": {"admin", "privileged", "standard", "read_only"}, "controls": ["OS-001", "OS-002", "OS-003"]},
-		"foreign_government_connection": {"allowed": {true, false}, "controls": ["OS-003"]},
-	},
-	"vendor_access": {"data_classification_accessed": {"allowed": ev.classes, "controls": ["OS-004", "OS-005", "OS-012", "OS-013"]}},
-}
-
-# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
-_evidence_findings contains v if {
-	some section, fields in _selectors
-	rows := object.get(_input, section, null)
-	is_array(rows)
-	some i, row in rows
-	some field, spec in fields
-	msg := ev.problem(row, field, spec.allowed)
-	some control in spec.controls
-	v := {
-		"domain": "operational_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
-		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
-	}
-}
-
-violations contains v if some v in _evidence_findings
-
 default compliant := false
 
 compliant if {
-	count(_evidence_findings) == 0
+	count(_unreadable_evidence) == 0
 	privileged_personnel_vetted
 	privileged_personnel_in_jurisdiction
 	no_foreign_connected_privileged_access
@@ -545,7 +504,7 @@ compliant if {
 	remote_operations_controlled
 }
 
-_controls_without_evidence := {v.control | some v in _evidence_findings}
+_controls_without_evidence := {v.control | some v in _unreadable_evidence}
 
 # A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
 _reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
@@ -616,3 +575,15 @@ default pam_deployed := false
 default privileged_access_review_current := false
 
 default remote_operations_controlled := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := union({
+	ev.unreadable_rows("operational_sovereignty", _input, [
+		["personnel", "access_level", {"admin", "privileged", "standard", "read_only"}, ["OS-001", "OS-002", "OS-003"]],
+		["personnel", "foreign_government_connection", {true, false}, ["OS-003"]],
+		["vendor_access", "data_classification_accessed", ev.classes, ["OS-004", "OS-005", "OS-012", "OS-013"]],
+	]),
+	ev.undeclared_lists("operational_sovereignty", _input, [["personnel", ["OS-001", "OS-002", "OS-003"]], ["vendor_access", ["OS-004", "OS-005", "OS-011", "OS-012", "OS-013"]], ["support_contracts", ["OS-006", "OS-014", "OS-015"]]]),
+})
+
+violations contains v if some v in _unreadable_evidence

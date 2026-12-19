@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [sovereignty, data-residency]
 #   coverage:
-#     checks: 38
-#     cited: 21
+#     checks: 37
+#     cited: 20
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package digital_sovereignty.infrastructure_sovereignty
 
 import rego.v1
@@ -590,78 +590,10 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
-violations contains v if {
-	some section, controls in {"cloud_providers": ["IS-003", "IS-004"], "hardware_components": ["IS-005", "IS-006", "IS-014"], "infrastructure_components": ["IS-001", "IS-002", "IS-007", "IS-017"]}
-	some control in controls
-	not section_declared(section)
-	v := {
-		"domain": "infrastructure_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
-		"remediation": sprintf("Provide %s (an empty list when there is none) so infrastructure sovereignty can be assessed", [section]),
-	}
-}
-
-violations contains v if {
-	not is_array(object.get(object.get(_input, "vendor_lock_in_assessment", {}), "proprietary_api_dependencies", null))
-	v := {
-		"domain": "infrastructure_sovereignty",
-		"control": "IS-018",
-		"severity": "high",
-		"description": "IS-018: evidence missing — vendor_lock_in_assessment.proprietary_api_dependencies not declared",
-		"remediation": "Provide vendor_lock_in_assessment.proprietary_api_dependencies (an empty list when there is none) so API lock-in can be assessed",
-	}
-}
-
-_selectors := {
-	"infrastructure_components": {"data_classification": {"allowed": ev.classes, "controls": ["IS-001", "IS-002", "IS-007", "IS-017"]}},
-	"hardware_components": {"component_type": {"allowed": {"server", "network_device", "storage_controller", "hsm"}, "controls": ["IS-005", "IS-014"]}},
-}
-
-# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
-_evidence_findings contains v if {
-	some section, fields in _selectors
-	rows := object.get(_input, section, null)
-	is_array(rows)
-	some i, row in rows
-	some field, spec in fields
-	msg := ev.problem(row, field, spec.allowed)
-	some control in spec.controls
-	v := {
-		"domain": "infrastructure_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
-		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
-	}
-}
-
-violations contains v if some v in _evidence_findings
-
-_row_sections := {"cloud_providers": ["IS-003", "IS-004"]}
-
-# A row that is not an object cannot be assessed: evidence invalid, never skipped.
-_evidence_findings contains v if {
-	some section, controls in _row_sections
-	rows := object.get(_input, section, null)
-	is_array(rows)
-	some i, row in rows
-	not is_object(row)
-	some control in controls
-	v := {
-		"domain": "infrastructure_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: evidence invalid — %s[%d] is not an object", [control, section, i]),
-		"remediation": sprintf("Send every %s row as an object", [section]),
-	}
-}
-
 default compliant := false
 
 compliant if {
-	count(_evidence_findings) == 0
+	count(_unreadable_evidence) == 0
 	cloud_act_risk_mitigated
 	sovereign_workloads_not_at_risk
 	provider_concentration_within_limits
@@ -683,7 +615,7 @@ compliant if {
 	migration_timeline_acceptable
 }
 
-_controls_without_evidence := {v.control | some v in _evidence_findings}
+_controls_without_evidence := {v.control | some v in _unreadable_evidence}
 
 # A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
 _reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
@@ -739,3 +671,15 @@ default fisa_702_response_procedure_documented := false
 default foreign_provider_concentration_within_limits := false
 
 default vendor_lockin_cost_assessed := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := union({
+	ev.unreadable_rows("infrastructure_sovereignty", _input, [
+		["infrastructure_components", "data_classification", ev.classes, ["IS-001", "IS-002", "IS-007", "IS-017"]],
+		["hardware_components", "component_type", {"server", "network_device", "storage_controller", "hsm"}, ["IS-005", "IS-014"]],
+	]),
+	ev.malformed_rows("infrastructure_sovereignty", _input, [["cloud_providers", ["IS-003", "IS-004"]]]),
+	ev.undeclared_lists("infrastructure_sovereignty", _input, [["cloud_providers", ["IS-003", "IS-004"]], ["hardware_components", ["IS-005", "IS-006", "IS-014"]], ["infrastructure_components", ["IS-001", "IS-002", "IS-007", "IS-017"]], ["vendor_lock_in_assessment.proprietary_api_dependencies", ["IS-018"]]]),
+})
+
+violations contains v if some v in _unreadable_evidence

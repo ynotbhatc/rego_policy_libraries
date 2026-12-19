@@ -349093,31 +349093,6 @@
         ]
        },
        {
-        "uuid": "4fd4de04-405e-5a84-be6f-838a55d1cf7e",
-        "control-id": "digital_sovereignty-controls",
-        "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego (package digital_sovereignty.ai_sovereignty); see the rule body.",
-        "props": [
-         {
-          "name": "label",
-          "value": "controls"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "digital_sovereignty.ai_sovereignty"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "3c404cdb-b636-5b5d-80ae-e2e8bdd30cb9",
         "control-id": "digital_sovereignty-service_summary",
         "description": "Evaluated by Rego package digital_sovereignty.ai_sovereignty (frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego): Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego (package digital_sovereignty.ai_sovereignty); see the rule body.",
@@ -349625,6 +349600,31 @@
          {
           "name": "label",
           "value": "digital_sovereignty.breach_notification_sovereignty#10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "digital_sovereignty.breach_notification_sovereignty"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/sovereignty/digital_sovereignty/breach_notification_sovereignty.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4fd4de04-405e-5a84-be6f-838a55d1cf7e",
+        "control-id": "digital_sovereignty-controls",
+        "description": "Evaluated by Rego package digital_sovereignty.breach_notification_sovereignty (frameworks/sovereignty/digital_sovereignty/breach_notification_sovereignty.rego): Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/breach_notification_sovereignty.rego (package digital_sovereignty.breach_notification_sovereignty); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "controls"
          },
          {
           "name": "rego-package",
@@ -552420,7 +552420,7 @@
        {
         "uuid": "22ea6794-f8cf-570b-9807-f878b1752339",
         "control-id": "sap_abap_baseline-DISCL-O_b.2",
-        "description": "Evaluated by Rego package sap_abap_baseline.main (benchmarks/sap/abap/sap_abap_baseline_checks.rego): Profile parameter: wdisp/permission_table has path to permission table file (SAP_BASIS lower 7.40) (%s)",
+        "description": "Evaluated by Rego package sap_abap_baseline.main (benchmarks/sap/abap/sap_abap_baseline_checks.rego): Profile parameter: wdisp/permission_table names the table file below SAP_BASIS 7.40 and is NOT used from 7.40 (needs software_components.SAP_BASIS) (%s)",
         "props": [
          {
           "name": "label",

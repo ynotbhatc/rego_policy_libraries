@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [sovereignty, data-residency]
 #   coverage:
-#     checks: 38
-#     cited: 20
+#     checks: 37
+#     cited: 19
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package digital_sovereignty.software_sovereignty
 
 import rego.v1
@@ -520,72 +520,10 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
-violations contains v if {
-	some section, controls in {"software_components": ["SS-004", "SS-006", "SS-013", "SS-017", "SS-018"], "update_mechanisms": ["SS-005", "SS-012"], "code_repositories": ["SS-010", "SS-016"]}
-	some control in controls
-	not section_declared(section)
-	v := {
-		"domain": "software_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
-		"remediation": sprintf("Provide %s (an empty list when there is none) so software sovereignty can be assessed", [section]),
-	}
-}
-
-_selectors := {
-	"software_components": {
-		"component_type": {"allowed": {"os", "middleware", "application", "library", "firmware"}, "controls": ["SS-004", "SS-017"]},
-		"forced_update_mechanism": {"allowed": {true, false}, "controls": ["SS-013"]},
-		"telemetry_to_vendor": {"allowed": {true, false}, "controls": ["SS-006"]},
-		"license_type": {"allowed": {"open_source", "proprietary", "dual"}, "controls": ["SS-018"]},
-	},
-	"update_mechanisms": {"update_type": {"allowed": {"automatic", "manual", "vendor_pushed", "airgapped"}, "controls": ["SS-005", "SS-012"]}},
-}
-
-# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
-_evidence_findings contains v if {
-	some section, fields in _selectors
-	rows := object.get(_input, section, null)
-	is_array(rows)
-	some i, row in rows
-	some field, spec in fields
-	msg := ev.problem(row, field, spec.allowed)
-	some control in spec.controls
-	v := {
-		"domain": "software_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
-		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
-	}
-}
-
-violations contains v if some v in _evidence_findings
-
-_row_sections := {"update_mechanisms": ["SS-005", "SS-012"]}
-
-# A row that is not an object cannot be assessed: evidence invalid, never skipped.
-_evidence_findings contains v if {
-	some section, controls in _row_sections
-	rows := object.get(_input, section, null)
-	is_array(rows)
-	some i, row in rows
-	not is_object(row)
-	some control in controls
-	v := {
-		"domain": "software_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: evidence invalid — %s[%d] is not an object", [control, section, i]),
-		"remediation": sprintf("Send every %s row as an object", [section]),
-	}
-}
-
 default compliant := false
 
 compliant if {
-	count(_evidence_findings) == 0
+	count(_unreadable_evidence) == 0
 	sbom_maintained
 	sbom_current
 	sbom_coverage_adequate
@@ -606,7 +544,7 @@ compliant if {
 	open_source_license_reviewed
 }
 
-_controls_without_evidence := {v.control | some v in _evidence_findings}
+_controls_without_evidence := {v.control | some v in _unreadable_evidence}
 
 # A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
 _reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
@@ -659,3 +597,18 @@ default sbom_coverage_adequate := false
 default sbom_current := false
 
 default sbom_maintained := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := union({
+	ev.unreadable_rows("software_sovereignty", _input, [
+		["software_components", "component_type", {"os", "middleware", "application", "library", "firmware"}, ["SS-004", "SS-017"]],
+		["software_components", "forced_update_mechanism", {true, false}, ["SS-013"]],
+		["software_components", "telemetry_to_vendor", {true, false}, ["SS-006"]],
+		["software_components", "license_type", {"open_source", "proprietary", "dual"}, ["SS-018"]],
+		["update_mechanisms", "update_type", {"automatic", "manual", "vendor_pushed", "airgapped"}, ["SS-005", "SS-012"]],
+	]),
+	ev.malformed_rows("software_sovereignty", _input, [["update_mechanisms", ["SS-005", "SS-012"]]]),
+	ev.undeclared_lists("software_sovereignty", _input, [["software_components", ["SS-004", "SS-006", "SS-013", "SS-017", "SS-018"]], ["update_mechanisms", ["SS-005", "SS-012"]], ["code_repositories", ["SS-010", "SS-016"]]]),
+})
+
+violations contains v if some v in _unreadable_evidence

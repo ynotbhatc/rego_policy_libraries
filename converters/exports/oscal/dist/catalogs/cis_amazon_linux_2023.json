@@ -8810,7 +8810,7 @@
        {
         "id": "cis_amazon_linux_2023-4.3.3_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing — sudo.sudoers_content/logfile_exists not collected"
+        "prose": "evidence missing — sudo.sudoers_content not collected"
        },
        {
         "id": "cis_amazon_linux_2023-4.3.3_obj.2",

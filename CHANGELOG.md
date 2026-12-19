@@ -63,6 +63,9 @@ Found while writing a passing test input for every framework that had none. Each
   `iso_42005`, `mas_trm`, `meti_csm`, `nist.sp800_171_r2`, `owasp_llm`, `provider_change`, `sap_abap_baseline`. Nothing
   was removed. Microsoft 365 (`cis_m365_v7`) still has no `compliant`, by design.
 
+- The check count is 34,450 (was 34,457): seven entries named `controls` in the digital sovereignty exports were a report
+  field, not checks. Every other exported control id is unchanged.
+
 ### Added — input schemas with types for every framework key
 
 - No schema is `paths-only` any more (50 were): each framework has a test input that passes it, which gives the nested

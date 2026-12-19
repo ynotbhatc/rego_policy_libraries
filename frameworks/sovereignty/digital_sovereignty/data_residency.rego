@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [sovereignty, data-residency]
 #   coverage:
-#     checks: 25
-#     cited: 14
+#     checks: 24
+#     cited: 13
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package digital_sovereignty.data_residency
 
 import rego.v1
@@ -455,57 +455,10 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
-_selectors := {
-	"cloud_resources": {
-		"data_classification": {"allowed": ev.classes, "controls": ["DR-002"]},
-		"infrastructure_type": {"allowed": {"on_prem", "private_cloud", "sovereign_cloud", "public_cloud"}, "controls": ["DR-002"]},
-	},
-	"data_flows": {"data_classification": {"allowed": ev.classes, "controls": ["DR-008", "DR-009"]}},
-}
-
-# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
-_evidence_findings contains v if {
-	some section, fields in _selectors
-	rows := object.get(_input, section, null)
-	is_array(rows)
-	some i, row in rows
-	some field, spec in fields
-	msg := ev.problem(row, field, spec.allowed)
-	some control in spec.controls
-	v := {
-		"domain": "data_residency",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
-		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
-	}
-}
-
-violations contains v if some v in _evidence_findings
-
-_row_sections := {"backup_configurations": ["DR-003", "DR-012"], "dr_configurations": ["DR-004"]}
-
-# A row that is not an object cannot be assessed: evidence invalid, never skipped.
-_evidence_findings contains v if {
-	some section, controls in _row_sections
-	rows := object.get(_input, section, null)
-	is_array(rows)
-	some i, row in rows
-	not is_object(row)
-	some control in controls
-	v := {
-		"domain": "data_residency",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: evidence invalid — %s[%d] is not an object", [control, section, i]),
-		"remediation": sprintf("Send every %s row as an object", [section]),
-	}
-}
-
 default compliant := false
 
 compliant if {
-	count(_evidence_findings) == 0
+	count(_unreadable_evidence) == 0
 	regulated_data_in_approved_regions
 	regulated_data_in_approved_jurisdictions
 	sovereign_data_not_in_public_cloud
@@ -520,7 +473,7 @@ compliant if {
 	data_flow_inventory_maintained
 }
 
-_controls_without_evidence := {v.control | some v in _evidence_findings}
+_controls_without_evidence := {v.control | some v in _unreadable_evidence}
 
 # A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
 _reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
@@ -563,3 +516,15 @@ default metadata_in_jurisdiction := false
 default no_vendor_log_access := false
 
 default telemetry_in_jurisdiction := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := union({
+	ev.unreadable_rows("data_residency", _input, [
+		["cloud_resources", "data_classification", ev.classes, ["DR-002"]],
+		["cloud_resources", "infrastructure_type", {"on_prem", "private_cloud", "sovereign_cloud", "public_cloud"}, ["DR-002"]],
+		["data_flows", "data_classification", ev.classes, ["DR-008", "DR-009"]],
+	]),
+	ev.malformed_rows("data_residency", _input, [["backup_configurations", ["DR-003", "DR-012"]], ["dr_configurations", ["DR-004"]]]),
+})
+
+violations contains v if some v in _unreadable_evidence

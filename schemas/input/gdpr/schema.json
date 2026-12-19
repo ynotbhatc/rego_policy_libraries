@@ -2,51 +2,78 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/gdpr/schema.json",
  "title": "Input facts for gdpr",
- "description": "Input paths referenced in the sources of frameworks/privacy/gdpr/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/privacy/gdpr/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "gdpr",
  "x-entrypoint": "data.gdpr.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/privacy/gdpr/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.gdpr.all_pass_test.gdpr_all_pass_scc_route",
  "type": "object",
  "properties": {
   "cookies": {
    "description": "Read in gdpr_cookies_tracking.rego.",
+   "type": "object",
    "properties": {
     "categories": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "marketing": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "consent_required": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "necessary": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "no_consent_required": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "preferences": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "consent_required": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "statistics": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "consent_required": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -54,47 +81,83 @@
     },
     "cmp": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "consent_expiry": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "configured": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "consent_string": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "stored_and_passed": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "iab_tcf_or_equivalent": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "compliant": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "implemented": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "re_consent": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "triggered_on_material_change": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "vendor_list": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "current": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -102,98 +165,197 @@
     },
     "consent": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "freely_given": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "granular": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "per_purpose_or_per_cookie": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "informed": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "mechanism": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "clearly_displayed": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "cookie_wall": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "not_used": {
-           "description": "Read in gdpr_cookies_tracking.rego."
+           "description": "Read in gdpr_cookies_tracking.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "decline_as_easy_as_accept": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "implemented": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "prior_to_placement": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "records": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "choices_stored": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "cmp_version": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "stored": {
-           "description": "Read in gdpr_cookies_tracking.rego."
+           "description": "Read in gdpr_cookies_tracking.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "retention_months": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          24
+         ]
         },
         "timestamp": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "stored": {
-           "description": "Read in gdpr_cookies_tracking.rego."
+           "description": "Read in gdpr_cookies_tracking.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "user_id_or_session": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "stored": {
-           "description": "Read in gdpr_cookies_tracking.rego."
+           "description": "Read in gdpr_cookies_tracking.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
        }
       },
       "records_maintained": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "specific": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "unambiguous_affirmative_act": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "withdrawal": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "easy": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "effects_honored": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -201,74 +363,133 @@
     },
     "fingerprinting": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "consent": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "obtained": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "privacy_notice": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "disclosed": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "purpose": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "used": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "inventory": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "all_cookies": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "listed": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "categories": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "classified": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "maintained": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "regularly_reviewed": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "retention_period": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "third_party_cookies": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "identified": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -276,18 +497,35 @@
     },
     "local_storage": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "classified": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "consent_required_where_non_essential": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "retention": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "managed": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -295,45 +533,85 @@
     },
     "notice": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "available": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "duration_of_each_cookie": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "explained": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "how_to_withdraw_consent": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "explained": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "link_from_banner": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "plain_language": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "purpose_of_each_cookie": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "explained": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "third_parties": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "identified": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -341,50 +619,95 @@
     },
     "org_defined": {
      "description": "Read in gdpr_cookies_tracking.rego.",
+     "type": "object",
      "properties": {
       "consent_record_retention_months": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        24
+       ]
       }
      }
     },
     "strictly_necessary": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "documented": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "identified": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "not_used_for_tracking": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "only_essential_functionality": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "tracking_pixels": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "consent": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "obtained": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "third_parties": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "disclosed": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "used": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -392,55 +715,93 @@
   },
   "gdpr": {
    "description": "Read in gdpr_compliance.rego, gdpr_controller_processor.rego, gdpr_cookies_tracking.rego, gdpr_data_transfers.rego.",
+   "type": "object",
    "properties": {
     "breach_notification": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "data_subjects": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "notified_when_high_risk": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "detection": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "controls_in_place": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "policy": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "register": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "maintained": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "risk_assessment": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "performed": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "supervisory_authority": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "within_72_hours": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -448,134 +809,271 @@
     },
     "childrens_data": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "age_verification": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "implemented": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "behavioural_advertising": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "not_to_children": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "parental_consent": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "required_under_16": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "verification": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "privacy_notice": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "child_friendly": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "profiling": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "not_to_children": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "services_directed_at_children": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "consent": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "freely_given": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "informed": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "pre_ticked_boxes": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "not_used": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "records_maintained": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "specific": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "unambiguous": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "withdrawal_as_easy_as_giving": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "controller": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "compliance_demonstrable": {
-       "description": "Read in gdpr_controller_processor.rego."
+       "description": "Read in gdpr_controller_processor.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "data_protection_policy": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "approved_by_management": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "communicated": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "covers_all_processing": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "documented": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "reviewed_annually": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "measures_proportionate_to_processing_risk": {
-       "description": "Read in gdpr_controller_processor.rego."
+       "description": "Read in gdpr_controller_processor.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "policies": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "implemented": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "reviewed_regularly": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "technical_organisational_measures": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "implemented": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -583,18 +1081,35 @@
     },
     "data_minimisation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "collection_limited_to_purpose": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "fields_reviewed_regularly": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "unnecessary_data": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "not_collected": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -602,79 +1117,161 @@
     },
     "data_subject_rights": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access": {
        "description": "Read in gdpr_compliance.rego.",
+       "type": "object",
        "properties": {
         "free_of_charge": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "identity_verification": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "process_defined": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "response_within_one_month": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "erasure": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "backups_addressed": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "process_defined": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "secure_deletion_implemented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "third_parties_notified": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "objection": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "direct_marketing": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "always_honoured": {
-           "description": "Read in gdpr_compliance.rego."
+           "description": "Read in gdpr_compliance.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "process_defined": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "portability": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "common_format_used": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "machine_readable": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "structured_format_available": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "rectification": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "process_defined": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "third_parties_notified": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -682,52 +1279,89 @@
     },
     "dpia": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "dpo": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "consulted": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "high_risk_processing": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "triggers_dpia": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "large_scale_monitoring": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "triggers_dpia": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "new_technologies": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "triggers_dpia": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "policy": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "results": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -735,37 +1369,71 @@
     },
     "dpo": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "appointed": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "contact_details": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "notified_to_supervisory_authority": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "published": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "independence": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "guaranteed": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "mandatory": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "resources": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "adequate": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -773,34 +1441,63 @@
     },
     "international_transfers": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "adequacy_decision_or_safeguards": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "data_subjects": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "informed": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "mechanism": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "occur": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "scc_or_bcr": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "implemented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -808,42 +1505,77 @@
     },
     "joint_controllers": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "agreement": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "essence_available_to_data_subjects": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "arrangement_exists": {
-       "description": "Read in gdpr_controller_processor.rego."
+       "description": "Read in gdpr_controller_processor.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "contact_point": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "designated": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "data_subjects": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "can_exercise_rights_against_either": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "responsibilities": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "defined": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -851,58 +1583,105 @@
     },
     "lawful_basis": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "documented": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "recorded_per_processing_activity": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "reviewed_regularly": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "privacy_by_default": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "limited_to_minimum_necessary": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "data_collection": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "minimum_required": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "opt_in": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "required_not_opt_out": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "retention": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "shortest_necessary": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "settings": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "most_private_by_default": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -910,80 +1689,149 @@
     },
     "privacy_by_design": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access_controls": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "privacy_protective_defaults": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "data_minimisation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "technical_controls": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "default_settings": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "privacy_protective": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "encryption": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "default_for_personal_data": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "implemented_at_design_phase": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "principles": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "data_minimisation": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "purpose_limitation": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "storage_limitation": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "pseudonymisation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "default_where_possible": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "purpose_limitation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "technical_enforcement": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "sdlc_integrated": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "storage_limitation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "automated_deletion": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -991,66 +1839,115 @@
     },
     "processors": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "contract": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "audit_rights": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "controller_can_audit": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "confidentiality": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "staff_bound": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "data_subject_rights": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "assistance_provided": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "deletion_return": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "on_contract_end": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "information": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "provided_to_controller": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "processing_only_on_instructions": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "security_measures": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "article_32_compliant": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "sub_processors": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "prior_authorisation_required": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
@@ -1058,21 +1955,43 @@
       },
       "contracts": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "article_28_compliant": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "processing_instructions_documented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "required": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "sub_processor_approval": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "required": {
-           "description": "Read in gdpr_compliance.rego."
+           "description": "Read in gdpr_compliance.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
@@ -1080,51 +1999,101 @@
       },
       "due_diligence": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "performed": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "inventory": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "maintained": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "selection": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented_assessment": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "only_gdpr_compliant_processors": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "security_capabilities_assessed": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "technical_measures_verified": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "staff": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "confidentiality_bound": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "processing_only_on_instructions": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "training": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "gdpr_awareness": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
@@ -1134,83 +2103,157 @@
     },
     "records_of_processing": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "controller_record": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "complete": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "includes": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "data_categories": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "purposes": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "recipients": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "retention_periods": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "security_measures": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "maintained": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "regularly_reviewed": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "retention": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "automated_deletion": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "implemented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "legal_hold": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "process_defined": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "periods": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "defined_per_category": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "policy": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "review": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "regular": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -1218,79 +2261,135 @@
     },
     "rop": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "controller": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "categories_of_data_subjects": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "categories_of_personal_data": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "dpo_contact": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "name_and_contact": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "purposes": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "recipients": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "retention_periods": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "security_measures": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "third_country_transfers": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
@@ -1298,44 +2397,75 @@
       },
       "processor": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "categories_of_processing": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "controllers_processed_for": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "name_and_contact": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "security_measures": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "third_country_transfers": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_controller_processor.rego."
+           "description": "Read in gdpr_controller_processor.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
@@ -1345,84 +2475,145 @@
     },
     "security": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "availability": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "ensured": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "confidentiality": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "ensured": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "effectiveness": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "regularly_tested": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "encryption": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "implemented": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "integrity": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "ensured": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "measures": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "proportionate_to_risk": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "pseudonymisation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "implemented": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "resilience": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "ensured": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "restore_capability": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "tested": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "risk_assessment": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "performed": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -1430,79 +2621,139 @@
     },
     "special_category_data": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "additional_safeguards": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "implemented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "dpia": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "conducted": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "explicit_consent": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "legal_basis": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "processed": {
-       "description": "Read in gdpr_compliance.rego."
+       "description": "Read in gdpr_compliance.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "sub_processors": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "authorisation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "controller_approval": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "changes": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "controller_notified": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "contracts": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "same_obligations_as_processor": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "inventory": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "maintained": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "liability": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "processor_remains_liable": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -1510,28 +2761,47 @@
     },
     "supervisory_authority": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "cooperation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "policy": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "investigations": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "documented_process": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "requests": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "response_procedure": {
-         "description": "Read in gdpr_controller_processor.rego."
+         "description": "Read in gdpr_controller_processor.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -1539,82 +2809,147 @@
     },
     "technical_measures": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "anonymisation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "process_defined": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "availability": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "backup_and_recovery": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "confidentiality": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "access_controls": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "encryption": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "personal_data_at_rest": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "personal_data_in_transit": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "integrity": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "checksums_or_signatures": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "pseudonymisation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "implemented": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "resilience": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "systems_resilient": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "restore": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "timely_restoration_capability": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "testing": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "effectiveness_evaluated": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "regular_security_testing": {
-         "description": "Read in gdpr_compliance.rego."
+         "description": "Read in gdpr_compliance.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -1622,21 +2957,39 @@
     },
     "transfers": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "adequacy": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "countries_verified": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "list_current": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "monitoring": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "for_withdrawal": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
@@ -1644,44 +2997,92 @@
       },
       "bcr": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "approved_by_lead_dpa": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "covers_all_entities": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "dpo_responsible": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "enforceable_by_data_subjects": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "legally_binding": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "published": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "used": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "derogations": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "basis": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "contract_performance": {
            "description": "Read in gdpr_data_transfers.rego."
           },
           "documented": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           },
           "explicit_consent": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           },
           "legal_claims": {
            "description": "Read in gdpr_data_transfers.rego."
@@ -1695,32 +3096,70 @@
          }
         },
         "used": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "destination_countries": {
-       "description": "Read in gdpr_data_transfers.rego."
+       "description": "Read in gdpr_data_transfers.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "India"
+        ]
+       },
+       "examples": [
+        [
+         "India"
+        ]
+       ]
       },
       "general": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "adequacy_or_safeguards": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "in_place": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "compliance_documented": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "onward_transfers": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "restricted": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
@@ -1728,66 +3167,119 @@
       },
       "inventory": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "all_third_country_flows": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "maintained": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "mechanism_per_transfer": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "documented": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "regularly_reviewed": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "log": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "data_categories": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "recorded": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "date": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "recorded": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "legal_basis": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "recorded": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "maintained": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "recipient": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "recorded": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
@@ -1795,51 +3287,101 @@
       },
       "scc": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "eu_commission_approved_version": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "not_amended_invalidly": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "signed_by_parties": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "transfer_impact_assessment": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "performed": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "used": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "supplementary_measures": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "contractual": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "additional_commitments": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "effective": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "technical": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "end_to_end_encryption": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           },
           "pseudonymisation": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
@@ -1847,66 +3389,119 @@
       },
       "tia": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "destination_country_laws": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "assessed": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "documented": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "performed": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "public_authority_access": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "assessed": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "supplementary_measures": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "identified_if_needed": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "supplementary_measures_required": {
-         "description": "Read in gdpr_data_transfers.rego."
+         "description": "Read in gdpr_data_transfers.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "transparency": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "countries": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "identified": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "privacy_notice": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "mentions_transfers": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "safeguards": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "mentioned": {
-           "description": "Read in gdpr_data_transfers.rego."
+           "description": "Read in gdpr_data_transfers.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
@@ -1914,9 +3509,11 @@
       },
       "us_transfers": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "dpf_certification": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "verified": {
            "description": "Read in gdpr_data_transfers.rego."
@@ -1925,6 +3522,7 @@
         },
         "mechanism": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "eu_us_dpf_or_scc": {
            "description": "Read in gdpr_data_transfers.rego."
@@ -1936,6 +3534,7 @@
         },
         "recipient": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "certified_or_scc_signed": {
            "description": "Read in gdpr_data_transfers.rego."
@@ -1950,90 +3549,157 @@
   },
   "marketing": {
    "description": "Read in gdpr_cookies_tracking.rego.",
+   "type": "object",
    "properties": {
     "behavioural_advertising": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "consent": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "obtained": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "opt_out": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "easy": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "profiling": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "disclosed": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "sensitive_categories": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "not_targeted": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "used": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "email": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "double_opt_in": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "implemented": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "existing_customers": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "soft_opt_in_if_similar_products": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "opt_in": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "required": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "records": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "maintained": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "unsubscribe": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "honored_within_10_days": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "in_every_email": {
-         "description": "Read in gdpr_cookies_tracking.rego."
+         "description": "Read in gdpr_cookies_tracking.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -2043,42 +3709,77 @@
   },
   "profiling": {
    "description": "Read in gdpr_cookies_tracking.rego.",
+   "type": "object",
    "properties": {
     "data_subjects": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "informed": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "right_to_contest": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "right_to_human_review": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "lawful_basis": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "one_of_three_bases": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "solely_automated_with_legal_effect": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "used": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "special_category_data": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "not_used_without_explicit_consent": {
-       "description": "Read in gdpr_cookies_tracking.rego."
+       "description": "Read in gdpr_cookies_tracking.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }

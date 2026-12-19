@@ -224,7 +224,12 @@ paragraph_rollup[s] := r if {
 
 # Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
 # that is not compliant has at least one failed control, also when only an input-contract finding is open.
-_rows := count(applicable)
+# With no role or gate declared no row can be scoped: then the whole standard is open, not zero controls.
+_rows := count(applicable) if {
+	count(applicable) > 0
+} else := 35 if {
+	not compliant
+} else := 0
 
 _open := _rows - count([id | some id; _ = applicable[id]; _true(id)])
 

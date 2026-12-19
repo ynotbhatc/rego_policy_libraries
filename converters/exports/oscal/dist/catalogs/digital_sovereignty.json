@@ -1155,129 +1155,6 @@
       "class": "compliance"
      },
      {
-      "id": "digital_sovereignty-controls",
-      "title": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego (package digital_sovereignty.ai_sovereignty); see the rule body.",
-      "props": [
-       {
-        "name": "label",
-        "value": "controls"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "controls"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "digital_sovereignty.ai_sovereignty"
-       }
-      ],
-      "links": [
-       {
-        "href": "#8f999390-0f5c-5f95-87cb-62f98da94010",
-        "rel": "implementation"
-       },
-       {
-        "href": "#3d3b483f-30b3-5afa-81aa-1ee3f7e86f03",
-        "rel": "implementation"
-       },
-       {
-        "href": "#24b8750e-8726-5295-8026-14a163ca6633",
-        "rel": "implementation"
-       },
-       {
-        "href": "#665fd6dc-8ec0-5a3f-8072-b50329ca4b9d",
-        "rel": "implementation"
-       },
-       {
-        "href": "#9141e8ec-ef64-5633-a6b3-f1f0f1879bb5",
-        "rel": "implementation"
-       },
-       {
-        "href": "#f7a8ad4a-1d64-53e6-aed9-c95226aaa376",
-        "rel": "implementation"
-       },
-       {
-        "href": "#59a37e93-55f4-5657-bf6d-97380f42b522",
-        "rel": "implementation"
-       },
-       {
-        "href": "#e9814d94-82ad-5ae0-8971-ca37a54f1edb",
-        "rel": "implementation"
-       },
-       {
-        "href": "#57ed35e1-6e36-5b30-89f0-37eb96d146e6",
-        "rel": "implementation"
-       },
-       {
-        "href": "#0c8982c7-7768-5695-acce-c5d0565d8a5e",
-        "rel": "implementation"
-       },
-       {
-        "href": "#6d682098-beb7-5c92-9b18-e2181f9119ae",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "digital_sovereignty-controls_stmt",
-        "name": "statement",
-        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego (package digital_sovereignty.ai_sovereignty); see the rule body."
-       },
-       {
-        "id": "digital_sovereignty-controls_obj.1",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/breach_notification_sovereignty.rego (package digital_sovereignty.breach_notification_sovereignty); see the rule body."
-       },
-       {
-        "id": "digital_sovereignty-controls_obj.2",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego (package digital_sovereignty.cryptographic_sovereignty); see the rule body."
-       },
-       {
-        "id": "digital_sovereignty-controls_obj.3",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/cyber_resilience_sovereignty.rego (package digital_sovereignty.cyber_resilience_sovereignty); see the rule body."
-       },
-       {
-        "id": "digital_sovereignty-controls_obj.4",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/data_residency.rego (package digital_sovereignty.data_residency); see the rule body."
-       },
-       {
-        "id": "digital_sovereignty-controls_obj.5",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/dora_sovereignty.rego (package digital_sovereignty.dora_sovereignty); see the rule body."
-       },
-       {
-        "id": "digital_sovereignty-controls_obj.6",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/geopolitical_sovereignty.rego (package digital_sovereignty.geopolitical_sovereignty); see the rule body."
-       },
-       {
-        "id": "digital_sovereignty-controls_obj.7",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/infrastructure_sovereignty.rego (package digital_sovereignty.infrastructure_sovereignty); see the rule body."
-       },
-       {
-        "id": "digital_sovereignty-controls_obj.8",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/network_sovereignty.rego (package digital_sovereignty.network_sovereignty); see the rule body."
-       },
-       {
-        "id": "digital_sovereignty-controls_obj.9",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/operational_sovereignty.rego (package digital_sovereignty.operational_sovereignty); see the rule body."
-       },
-       {
-        "id": "digital_sovereignty-controls_obj.10",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/software_sovereignty.rego (package digital_sovereignty.software_sovereignty); see the rule body."
-       }
-      ],
-      "class": "compliance"
-     },
-     {
       "id": "digital_sovereignty-service_summary",
       "title": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/ai_sovereignty.rego (package digital_sovereignty.ai_sovereignty); see the rule body.",
       "props": [
@@ -1990,6 +1867,66 @@
         "id": "digital_sovereignty-digital_sovereignty.breach_notification_sovereignty-10_stmt",
         "name": "statement",
         "prose": "BN-010 foreign le controlled"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
+      "id": "digital_sovereignty-controls",
+      "title": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/breach_notification_sovereignty.rego (package digital_sovereignty.breach_notification_sovereignty); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "controls"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "controls"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "digital_sovereignty.breach_notification_sovereignty"
+       }
+      ],
+      "links": [
+       {
+        "href": "#3d3b483f-30b3-5afa-81aa-1ee3f7e86f03",
+        "rel": "implementation"
+       },
+       {
+        "href": "#665fd6dc-8ec0-5a3f-8072-b50329ca4b9d",
+        "rel": "implementation"
+       },
+       {
+        "href": "#f7a8ad4a-1d64-53e6-aed9-c95226aaa376",
+        "rel": "implementation"
+       },
+       {
+        "href": "#59a37e93-55f4-5657-bf6d-97380f42b522",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "digital_sovereignty-controls_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/breach_notification_sovereignty.rego (package digital_sovereignty.breach_notification_sovereignty); see the rule body."
+       },
+       {
+        "id": "digital_sovereignty-controls_obj.1",
+        "name": "assessment-objective",
+        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/cyber_resilience_sovereignty.rego (package digital_sovereignty.cyber_resilience_sovereignty); see the rule body."
+       },
+       {
+        "id": "digital_sovereignty-controls_obj.2",
+        "name": "assessment-objective",
+        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/dora_sovereignty.rego (package digital_sovereignty.dora_sovereignty); see the rule body."
+       },
+       {
+        "id": "digital_sovereignty-controls_obj.3",
+        "name": "assessment-objective",
+        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/geopolitical_sovereignty.rego (package digital_sovereignty.geopolitical_sovereignty); see the rule body."
        }
       ],
       "class": "compliance"

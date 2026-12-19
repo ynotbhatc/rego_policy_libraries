@@ -2,32 +2,263 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/ami_device/schema.json",
  "title": "Input facts for ami_device",
- "description": "Input paths referenced in the sources of frameworks/critical_infrastructure/ami/device_compliance/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/critical_infrastructure/ami/device_compliance/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "ami_device",
  "x-entrypoint": "data.ami_device.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/critical_infrastructure/ami/device_compliance/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.ami_device.all_pass_test.all_pass_fleet",
  "type": "object",
  "properties": {
   "device_standards": {
    "description": "Read in ami_device_compliance.rego.",
+   "type": "object",
    "properties": {
     "minimum_firmware_version": {
-     "description": "Read in ami_device_compliance.rego."
+     "description": "Read in ami_device_compliance.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2.0.0"
+     ]
     }
    }
   },
   "devices": {
-   "description": "Read in ami_device_compliance.rego."
+   "description": "Read in ami_device_compliance.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "certificate": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "algorithm": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ECDSA-P256"
+        ]
+       },
+       "expiry_date": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "2027-12-19T18:50:59Z"
+        ]
+       }
+      }
+     },
+     "communications": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "encrypted": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "encryption_algorithms": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "AES-256"
+         ]
+        },
+        "examples": [
+         [
+          "AES-256"
+         ]
+        ]
+       },
+       "encryption_mode": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "AES-256-GCM"
+        ]
+       },
+       "mutual_authentication": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       }
+      }
+     },
+     "device_id": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "meter-0001"
+      ]
+     },
+     "firmware": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "ota_update_signing_required": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "rollback_protection": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "signature_algorithm": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ECDSA-P256"
+        ]
+       },
+       "signature_valid": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "unsigned_updates_blocked": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "version": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "2.1.0"
+        ]
+       }
+      }
+     },
+     "key_management": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "last_rotation_date": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "2026-12-18T18:50:59Z"
+        ]
+       },
+       "secure_storage": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "TPM"
+        ]
+       }
+      }
+     },
+     "security": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "secure_boot": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "tamper_detection_enabled": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "tamper_detection_status": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "operational"
+        ]
+       },
+       "tamper_status": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ok"
+        ]
+       }
+      }
+     }
+    }
+   }
   }
  },
  "additionalProperties": true,
  "x-known-paths": [
   "device_standards",
   "device_standards.minimum_firmware_version",
-  "devices"
+  "devices",
+  "devices[].certificate",
+  "devices[].certificate.algorithm",
+  "devices[].certificate.expiry_date",
+  "devices[].communications",
+  "devices[].communications.encrypted",
+  "devices[].communications.encryption_algorithms",
+  "devices[].communications.encryption_mode",
+  "devices[].communications.mutual_authentication",
+  "devices[].device_id",
+  "devices[].firmware",
+  "devices[].firmware.ota_update_signing_required",
+  "devices[].firmware.rollback_protection",
+  "devices[].firmware.signature_algorithm",
+  "devices[].firmware.signature_valid",
+  "devices[].firmware.unsigned_updates_blocked",
+  "devices[].firmware.version",
+  "devices[].key_management",
+  "devices[].key_management.last_rotation_date",
+  "devices[].key_management.secure_storage",
+  "devices[].security",
+  "devices[].security.secure_boot",
+  "devices[].security.tamper_detection_enabled",
+  "devices[].security.tamper_detection_status",
+  "devices[].security.tamper_status"
  ]
 }

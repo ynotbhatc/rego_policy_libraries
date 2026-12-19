@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [sovereignty, data-residency]
 #   coverage:
-#     checks: 23
-#     cited: 12
+#     checks: 22
+#     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package digital_sovereignty.network_sovereignty
 
 import rego.v1
@@ -391,45 +391,10 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
-violations contains v if {
-	some section, controls in {"network_segments": ["NS-011"]}
-	some control in controls
-	not section_declared(section)
-	v := {
-		"domain": "network_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
-		"remediation": sprintf("Provide %s (an empty list when there is none) so network sovereignty can be assessed", [section]),
-	}
-}
-
-_selectors := {"network_segments": {"handles_regulated_data": {"allowed": {true, false}, "controls": ["NS-011"]}}}
-
-# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
-_evidence_findings contains v if {
-	some section, fields in _selectors
-	rows := object.get(_input, section, null)
-	is_array(rows)
-	some i, row in rows
-	some field, spec in fields
-	msg := ev.problem(row, field, spec.allowed)
-	some control in spec.controls
-	v := {
-		"domain": "network_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
-		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
-	}
-}
-
-violations contains v if some v in _evidence_findings
-
 default compliant := false
 
 compliant if {
-	count(_evidence_findings) == 0
+	count(_unreadable_evidence) == 0
 	dns_under_org_control
 	dns_resolver_in_jurisdiction
 	dnssec_enabled
@@ -452,7 +417,7 @@ compliant if {
 	segments_in_approved_jurisdictions
 }
 
-_controls_without_evidence := {v.control | some v in _evidence_findings}
+_controls_without_evidence := {v.control | some v in _unreadable_evidence}
 
 # A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
 _reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
@@ -499,3 +464,13 @@ default netflow_monitoring := false
 default public_dns_blocked := false
 
 default rpki_deployed := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := union({
+	ev.unreadable_rows("network_sovereignty", _input, [
+		["network_segments", "handles_regulated_data", {true, false}, ["NS-011"]],
+	]),
+	ev.undeclared_lists("network_sovereignty", _input, [["network_segments", ["NS-011"]]]),
+})
+
+violations contains v if some v in _unreadable_evidence

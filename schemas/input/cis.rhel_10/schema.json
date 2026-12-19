@@ -2,28 +2,93 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/cis.rhel_10/schema.json",
  "title": "Input facts for cis.rhel_10",
- "description": "Input paths referenced in the sources of benchmarks/cis/rhel_10/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in benchmarks/cis/rhel_10/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "cis.rhel_10",
  "x-entrypoint": "data.cis.rhel_10.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "benchmarks/cis/rhel_10/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.cis.rhel_10.all_pass_fixture_test.fixture_compliant",
  "type": "object",
  "properties": {
   "ansible_facts": {
    "description": "Read in cis_rhel_10.rego.",
+   "type": "object",
    "properties": {
     "ansible_interfaces": {
-     "description": "Read in cis_rhel_10.rego."
+     "description": "Read in cis_rhel_10.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "ipv6": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "address": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "2001:db8::10"
+           ]
+          },
+          "prefix": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "64"
+           ]
+          }
+         }
+        }
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "eth0"
+        ]
+       }
+      }
+     }
     },
     "ansible_modprobe_config": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "additionalProperties": {
-      "description": "Read in cis_rhel_10.rego."
-     },
-     "x-variable-key": "<_>"
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "Read in cis_rhel_10.rego.",
+      "type": "object",
+      "properties": {
+       "filesystem": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "squashfs"
+        ]
+       },
+       "state": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "disabled"
+        ]
+       }
+      }
+     }
     },
     "ansible_mounts": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -34,6 +99,23 @@
     },
     "ansible_packages": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "audit": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "version": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "4.0.2"
+         ]
+        }
+       }
+      }
+     },
      "additionalProperties": {
       "description": "Read in cis_rhel_10.rego."
      },
@@ -41,20 +123,158 @@
     },
     "ansible_services": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "crond": {
-       "description": "Read in cis_rhel_10.rego."
+       "description": "Read in cis_rhel_10.rego.",
+       "type": "object",
+       "properties": {
+        "enabled": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "state": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "running"
+         ]
+        }
+       }
       }
      }
     },
     "ansible_sysctl": {
-     "description": "Read in cis_rhel_10.rego."
+     "description": "Read in cis_rhel_10.rego.",
+     "type": "object",
+     "properties": {
+      "fs.suid_dumpable": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "0"
+       ]
+      },
+      "net.ipv6.conf.all.disable_ipv6": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "0"
+       ]
+      },
+      "net.ipv6.conf.default.disable_ipv6": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "0"
+       ]
+      }
+     }
     },
     "audit_rules": {
      "description": "Read in cis_rhel_10.rego."
     },
     "directory_permissions": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "/usr/bin": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        },
+        "world_writable": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "/usr/local/bin": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        },
+        "world_writable": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "/usr/local/sbin": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        },
+        "world_writable": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      },
+      "/usr/sbin": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        },
+        "world_writable": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
+        }
+       }
+      }
+     },
      "additionalProperties": {
       "description": "Read in cis_rhel_10.rego."
      },
@@ -62,12 +282,67 @@
     },
     "file_permissions": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "/etc/at.allow": {
-       "description": "Read in cis_rhel_10.rego."
+       "description": "Read in cis_rhel_10.rego.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        },
+        "mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0600"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        }
+       }
       },
       "/etc/cron.allow": {
-       "description": "Read in cis_rhel_10.rego."
+       "description": "Read in cis_rhel_10.rego.",
+       "type": "object",
+       "properties": {
+        "group": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        },
+        "mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0600"
+         ]
+        },
+        "owner": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "root"
+         ]
+        }
+       }
       }
      },
      "additionalProperties": {
@@ -92,46 +367,386 @@
     },
     "grub_config": {
      "description": "Read in cis_rhel_10.rego.",
+     "type": "object",
      "properties": {
+      "group": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "root"
+       ]
+      },
       "mode": {
-       "description": "Read in cis_rhel_10.rego."
+       "description": "Read in cis_rhel_10.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "0600"
+       ]
+      },
+      "owner": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "root"
+       ]
       }
      }
     },
     "nftables_config": {
-     "description": "Read in cis_rhel_10.rego."
+     "description": "Read in cis_rhel_10.rego.",
+     "type": "object",
+     "properties": {
+      "rules": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "action": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "accept"
+          ]
+         },
+         "connection_state": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "established"
+          ]
+         },
+         "interface": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "lo"
+          ]
+         }
+        }
+       }
+      },
+      "tables": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "chains": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "array",
+          "x-type-source": "fixture",
+          "items": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "input"
+           ]
+          },
+          "examples": [
+           [
+            "input",
+            "forward",
+            "output"
+           ]
+          ]
+         },
+         "forward_policy": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "drop"
+          ]
+         },
+         "input_policy": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "drop"
+          ]
+         },
+         "name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "filter"
+          ]
+         },
+         "output_policy": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "drop"
+          ]
+         }
+        }
+       }
+      }
+     }
     },
     "pam_config": {
-     "description": "Read in cis_rhel_10.rego."
+     "description": "Read in cis_rhel_10.rego.",
+     "type": "object",
+     "properties": {
+      "faillock": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "configured": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "deny": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          5
+         ]
+        },
+        "unlock_time": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          900
+         ]
+        }
+       }
+      },
+      "pwquality": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "minclass": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          4
+         ]
+        },
+        "minlen": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          14
+         ]
+        }
+       }
+      },
+      "su_restricted": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     },
     "podman_config": {
-     "description": "Read in cis_rhel_10.rego."
+     "description": "Read in cis_rhel_10.rego.",
+     "type": "object",
+     "properties": {
+      "network_policy_enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "rootless_mode": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "seccomp_enabled": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     },
     "postfix_config": {
-     "description": "Read in cis_rhel_10.rego."
+     "description": "Read in cis_rhel_10.rego.",
+     "type": "object",
+     "properties": {
+      "inet_interfaces": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "localhost"
+       ]
+      }
+     }
     },
     "root_path": {
-     "description": "Read in cis_rhel_10.rego."
+     "description": "Read in cis_rhel_10.rego.",
+     "type": "object",
+     "properties": {
+      "directories": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "/usr/local/sbin"
+        ]
+       },
+       "examples": [
+        [
+         "/usr/local/sbin",
+         "/usr/local/bin",
+         "/usr/sbin"
+        ]
+       ]
+      }
+     }
     },
     "security_limits": {
-     "description": "Read in cis_rhel_10.rego."
+     "description": "Read in cis_rhel_10.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "domain": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "*"
+        ]
+       },
+       "limit_item": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "core"
+        ]
+       },
+       "limit_type": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "hard"
+        ]
+       },
+       "value": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "0"
+        ]
+       }
+      }
+     }
     },
     "shell_timeout": {
-     "description": "Read in cis_rhel_10.rego."
+     "description": "Read in cis_rhel_10.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      900
+     ]
     },
     "system_files": {
      "description": "Read in cis_rhel_10.rego.",
-     "additionalProperties": {
-      "description": "Read in cis_rhel_10.rego."
-     },
-     "x-variable-key": "<_>"
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "Read in cis_rhel_10.rego.",
+      "type": "object",
+      "properties": {
+       "path": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "/etc/passwd"
+        ]
+       },
+       "permissions_correct": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       }
+      }
+     }
     },
     "systemd_services": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "additionalProperties": {
-      "description": "Read in cis_rhel_10.rego."
-     },
-     "x-variable-key": "<_>"
+     "description": "Read in cis_rhel_10.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "Read in cis_rhel_10.rego.",
+      "type": "object",
+      "properties": {
+       "custom": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "name": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "app.service"
+        ]
+       },
+       "user_directive": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       }
+      }
+     }
     },
     "trusted_registries": {
      "description": "Read in cis_rhel_10.rego."
@@ -143,31 +758,96 @@
  "x-known-paths": [
   "ansible_facts",
   "ansible_facts.ansible_interfaces",
+  "ansible_facts.ansible_interfaces[].ipv6",
+  "ansible_facts.ansible_interfaces[].ipv6[].address",
+  "ansible_facts.ansible_interfaces[].ipv6[].prefix",
+  "ansible_facts.ansible_interfaces[].name",
   "ansible_facts.ansible_modprobe_config",
+  "ansible_facts.ansible_modprobe_config[].filesystem",
+  "ansible_facts.ansible_modprobe_config[].state",
   "ansible_facts.ansible_mounts",
   "ansible_facts.ansible_packages",
+  "ansible_facts.ansible_packages.audit",
+  "ansible_facts.ansible_packages.audit.version",
   "ansible_facts.ansible_services",
   "ansible_facts.ansible_services.crond",
+  "ansible_facts.ansible_services.crond.enabled",
+  "ansible_facts.ansible_services.crond.state",
   "ansible_facts.ansible_sysctl",
+  "ansible_facts.ansible_sysctl[\"fs.suid_dumpable\"]",
+  "ansible_facts.ansible_sysctl[\"net.ipv6.conf.all.disable_ipv6\"]",
+  "ansible_facts.ansible_sysctl[\"net.ipv6.conf.default.disable_ipv6\"]",
   "ansible_facts.audit_rules",
   "ansible_facts.directory_permissions",
+  "ansible_facts.directory_permissions[\"/usr/bin\"]",
+  "ansible_facts.directory_permissions[\"/usr/bin\"].owner",
+  "ansible_facts.directory_permissions[\"/usr/bin\"].world_writable",
+  "ansible_facts.directory_permissions[\"/usr/local/bin\"]",
+  "ansible_facts.directory_permissions[\"/usr/local/bin\"].owner",
+  "ansible_facts.directory_permissions[\"/usr/local/bin\"].world_writable",
+  "ansible_facts.directory_permissions[\"/usr/local/sbin\"]",
+  "ansible_facts.directory_permissions[\"/usr/local/sbin\"].owner",
+  "ansible_facts.directory_permissions[\"/usr/local/sbin\"].world_writable",
+  "ansible_facts.directory_permissions[\"/usr/sbin\"]",
+  "ansible_facts.directory_permissions[\"/usr/sbin\"].owner",
+  "ansible_facts.directory_permissions[\"/usr/sbin\"].world_writable",
   "ansible_facts.file_permissions",
   "ansible_facts.file_permissions[\"/etc/at.allow\"]",
+  "ansible_facts.file_permissions[\"/etc/at.allow\"].group",
+  "ansible_facts.file_permissions[\"/etc/at.allow\"].mode",
+  "ansible_facts.file_permissions[\"/etc/at.allow\"].owner",
   "ansible_facts.file_permissions[\"/etc/cron.allow\"]",
+  "ansible_facts.file_permissions[\"/etc/cron.allow\"].group",
+  "ansible_facts.file_permissions[\"/etc/cron.allow\"].mode",
+  "ansible_facts.file_permissions[\"/etc/cron.allow\"].owner",
   "ansible_facts.file_permissions[\"<filepath>\"].mode",
   "ansible_facts.firewalld_config",
   "ansible_facts.groups",
   "ansible_facts.grub_config",
+  "ansible_facts.grub_config.group",
   "ansible_facts.grub_config.mode",
+  "ansible_facts.grub_config.owner",
   "ansible_facts.nftables_config",
+  "ansible_facts.nftables_config.rules",
+  "ansible_facts.nftables_config.rules[].action",
+  "ansible_facts.nftables_config.rules[].connection_state",
+  "ansible_facts.nftables_config.rules[].interface",
+  "ansible_facts.nftables_config.tables",
+  "ansible_facts.nftables_config.tables[].chains",
+  "ansible_facts.nftables_config.tables[].forward_policy",
+  "ansible_facts.nftables_config.tables[].input_policy",
+  "ansible_facts.nftables_config.tables[].name",
+  "ansible_facts.nftables_config.tables[].output_policy",
   "ansible_facts.pam_config",
+  "ansible_facts.pam_config.faillock",
+  "ansible_facts.pam_config.faillock.configured",
+  "ansible_facts.pam_config.faillock.deny",
+  "ansible_facts.pam_config.faillock.unlock_time",
+  "ansible_facts.pam_config.pwquality",
+  "ansible_facts.pam_config.pwquality.minclass",
+  "ansible_facts.pam_config.pwquality.minlen",
+  "ansible_facts.pam_config.su_restricted",
   "ansible_facts.podman_config",
+  "ansible_facts.podman_config.network_policy_enabled",
+  "ansible_facts.podman_config.rootless_mode",
+  "ansible_facts.podman_config.seccomp_enabled",
   "ansible_facts.postfix_config",
+  "ansible_facts.postfix_config.inet_interfaces",
   "ansible_facts.root_path",
+  "ansible_facts.root_path.directories",
   "ansible_facts.security_limits",
+  "ansible_facts.security_limits[].domain",
+  "ansible_facts.security_limits[].limit_item",
+  "ansible_facts.security_limits[].limit_type",
+  "ansible_facts.security_limits[].value",
   "ansible_facts.shell_timeout",
   "ansible_facts.system_files",
+  "ansible_facts.system_files[].path",
+  "ansible_facts.system_files[].permissions_correct",
   "ansible_facts.systemd_services",
+  "ansible_facts.systemd_services[].custom",
+  "ansible_facts.systemd_services[].name",
+  "ansible_facts.systemd_services[].user_directive",
   "ansible_facts.trusted_registries"
  ]
 }

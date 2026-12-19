@@ -2,26 +2,187 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/estate_continuity/schema.json",
  "title": "Input facts for estate_continuity",
- "description": "Input paths referenced in the sources of governance/estate_continuity/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in governance/estate_continuity/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "estate_continuity",
  "x-entrypoint": "data.estate_continuity.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "governance/estate_continuity/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.estate_continuity.main_test.all_pass_input",
  "type": "object",
  "properties": {
   "config": {
-   "description": "Read in estate_continuity_main.rego."
+   "description": "Read in estate_continuity_main.rego.",
+   "type": "object",
+   "properties": {
+    "freshness_hours": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      26
+     ]
+    },
+    "stale_after_hours": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      52
+     ]
+    },
+    "stopped_in_scope": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    }
+   }
   },
   "hosts": {
-   "description": "Read in estate_continuity_main.rego."
+   "description": "Read in estate_continuity_main.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "hours_since_evaluated": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "number",
+      "x-type-source": "fixture",
+      "examples": [
+       3
+      ]
+     },
+     "hours_since_first_seen": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "number",
+      "x-type-source": "fixture",
+      "examples": [
+       10
+      ]
+     },
+     "in_inventory": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       true
+      ]
+     },
+     "last_attempt": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "hours_ago": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         60
+        ]
+       },
+       "outcome": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ok"
+        ]
+       }
+      }
+     },
+     "name": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "web-01"
+      ]
+     },
+     "provider": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "aws_ec2"
+      ]
+     },
+     "provider_state": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "running"
+      ]
+     },
+     "retirement": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "by": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ops-lead"
+        ]
+       },
+       "declared": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "boolean",
+        "x-type-source": "fixture",
+        "examples": [
+         true
+        ]
+       },
+       "hours_ago": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "number",
+        "x-type-source": "fixture",
+        "examples": [
+         30
+        ]
+       },
+       "ref": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "CHG0012"
+        ]
+       }
+      }
+     }
+    }
+   }
   }
  },
  "additionalProperties": true,
  "x-known-paths": [
   "config",
-  "hosts"
+  "config.freshness_hours",
+  "config.stale_after_hours",
+  "config.stopped_in_scope",
+  "hosts",
+  "hosts[].hours_since_evaluated",
+  "hosts[].hours_since_first_seen",
+  "hosts[].in_inventory",
+  "hosts[].last_attempt",
+  "hosts[].last_attempt.hours_ago",
+  "hosts[].last_attempt.outcome",
+  "hosts[].name",
+  "hosts[].provider",
+  "hosts[].provider_state",
+  "hosts[].retirement",
+  "hosts[].retirement.by",
+  "hosts[].retirement.declared",
+  "hosts[].retirement.hours_ago",
+  "hosts[].retirement.ref"
  ]
 }

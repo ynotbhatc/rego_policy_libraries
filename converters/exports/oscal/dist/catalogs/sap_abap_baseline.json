@@ -1486,7 +1486,7 @@
      },
      {
       "id": "sap_abap_baseline-DISCL-O_b.2",
-      "title": "Profile parameter: wdisp/permission_table has path to permission table file (SAP_BASIS lower 7.40) (%s)",
+      "title": "Profile parameter: wdisp/permission_table names the table file below SAP_BASIS 7.40 and is NOT used from 7.40 (needs software_components.SAP_BASIS) (%s)",
       "props": [
        {
         "name": "label",
@@ -1512,7 +1512,7 @@
        {
         "id": "sap_abap_baseline-DISCL-O_b.2_stmt",
         "name": "statement",
-        "prose": "Profile parameter: wdisp/permission_table has path to permission table file (SAP_BASIS lower 7.40) (%s)"
+        "prose": "Profile parameter: wdisp/permission_table names the table file below SAP_BASIS 7.40 and is NOT used from 7.40 (needs software_components.SAP_BASIS) (%s)"
        }
       ],
       "class": "security"

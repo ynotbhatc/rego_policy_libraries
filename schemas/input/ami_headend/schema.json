@@ -2,87 +2,185 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/ami_headend/schema.json",
  "title": "Input facts for ami_headend",
- "description": "Input paths referenced in the sources of frameworks/critical_infrastructure/ami/headend/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/critical_infrastructure/ami/headend/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "ami_headend",
  "x-entrypoint": "data.ami_headend.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/critical_infrastructure/ami/headend/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.ami_headend.all_pass_test.all_pass_headend",
  "type": "object",
  "properties": {
   "mdms": {
    "description": "Read in ami_headend_security.rego.",
+   "type": "object",
    "properties": {
     "api_gateway": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "authentication": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "jwt_expiry_minutes": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          60
+         ]
         },
         "mfa_enabled": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "mfa_method": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "hardware_token"
+         ]
         },
         "mfa_required_for_admin": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "oauth2_enabled": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "refresh_token_rotation": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "authorization": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "default_deny": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "rbac_enabled": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "roles": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "operator"
+          ]
+         },
+         "examples": [
+          [
+           "operator",
+           "auditor"
+          ]
+         ]
         }
        }
       },
       "protection": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "input_validation": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "rate_limiting_enabled": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "request_size_limit_enforced": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "transport": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "ssl_disabled": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "tls_1_0_disabled": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "tls_1_1_disabled": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "tls_minimum_version": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "TLS_1.2"
+         ]
         }
        }
       }
@@ -90,88 +188,201 @@
     },
     "audit_logging": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "alert_on_critical_events": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "encrypted": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "events_logged": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "additionalProperties": {
-        "description": "Read in ami_headend_security.rego."
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "Read in ami_headend_security.rego.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "user_login"
+        ]
        },
-       "x-variable-key": "<_>"
+       "examples": [
+        [
+         "user_login",
+         "user_logout",
+         "failed_authentication"
+        ]
+       ]
       },
       "integrity_protection": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "HMAC_SHA256"
+       ]
       },
       "real_time_alerting": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "retention_days": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
       },
       "siem_integrated": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "write_once_storage": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "database": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "access": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "least_privilege_per_account": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "per_application_accounts": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "shared_admin_account_disabled": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "encryption": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "algorithm": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "AES-256"
+         ]
         },
         "at_rest": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "key_management": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "HSM"
+         ]
         },
         "tde_enabled": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "network": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "connection_tls_version": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "TLS_1.3"
+         ]
         },
         "default_port_changed": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "isolated_to_private_subnet": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "public_access_disabled": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "ssl_required_for_connections": {
-         "description": "Read in ami_headend_security.rego."
+         "description": "Read in ami_headend_security.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -179,38 +390,85 @@
     },
     "network": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "bastion_host_required": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "direct_ssh_blocked": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "dmz_used": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "firewall_between_zones": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "internet_facing": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        false
+       ]
       },
       "ot_it_separation": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "patching": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "critical_patch_max_days": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
       },
       "high_patch_max_days": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        60
+       ]
       },
       "vulnerability_scanning_enabled": {
-       "description": "Read in ami_headend_security.rego."
+       "description": "Read in ami_headend_security.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }

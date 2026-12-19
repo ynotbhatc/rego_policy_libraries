@@ -13,9 +13,10 @@
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package digital_sovereignty.geopolitical_sovereignty
 
+import data.digital_sovereignty.evidence as ev
 import rego.v1
 
 # The input document, or an empty object when the query carries no input document at all (`input` is then
@@ -242,18 +243,6 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
-violations contains v if {
-	some name, control in {"geopolitical_event_triggers": "GT-002", "country_exit_procedures": "GT-003"}
-	not is_array(object.get(object.get(_input, "geopolitical_risk", {}), name, null))
-	v := {
-		"domain": "geopolitical_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: evidence missing — geopolitical_risk.%s not declared", [control, name]),
-		"remediation": sprintf("Provide geopolitical_risk.%s (an empty list when there is none) so geopolitical sovereignty can be assessed", [name]),
-	}
-}
-
 default compliant := false
 
 compliant if {
@@ -293,3 +282,10 @@ default country_exit_procedures_documented := false
 default regulatory_change_monitoring_active := false
 
 default supply_chain_geopolitical_assessed := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := union({
+	ev.undeclared_lists("geopolitical_sovereignty", _input, [["geopolitical_risk.geopolitical_event_triggers", ["GT-002"]], ["geopolitical_risk.country_exit_procedures", ["GT-003"]]]),
+})
+
+violations contains v if some v in _unreadable_evidence

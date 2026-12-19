@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [sovereignty, data-residency]
 #   coverage:
-#     checks: 35
-#     cited: 18
+#     checks: 34
+#     cited: 17
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package digital_sovereignty.ai_sovereignty
 
 import rego.v1
@@ -542,40 +542,10 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
-_selectors := {
-	"ai_services": {
-		"data_classification_processed": {"allowed": ev.classes, "controls": ["AI-001", "AI-002", "AI-003", "AI-011"]},
-		"deployment_type": {"allowed": {"saas", "self_hosted", "on_prem", "sovereign_cloud"}, "controls": ["AI-001"]},
-		"data_sent_for_inference": {"allowed": {true, false}, "controls": ["AI-001"]},
-		"data_used_for_training": {"allowed": {true, false}, "controls": ["AI-002"]},
-	},
-	"ml_models": {"origin": {"allowed": {"internal", "open_source", "commercial", "foreign_govt"}, "controls": ["AI-005"]}},
-}
-
-# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
-_evidence_findings contains v if {
-	some section, fields in _selectors
-	rows := object.get(_input, section, null)
-	is_array(rows)
-	some i, row in rows
-	some field, spec in fields
-	msg := ev.problem(row, field, spec.allowed)
-	some control in spec.controls
-	v := {
-		"domain": "ai_sovereignty",
-		"control": control,
-		"severity": "high",
-		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
-		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
-	}
-}
-
-violations contains v if some v in _evidence_findings
-
 default compliant := false
 
 compliant if {
-	count(_evidence_findings) == 0
+	count(_unreadable_evidence) == 0
 	no_regulated_data_to_foreign_ai
 	training_opt_out_enabled
 	no_long_term_ai_data_retention
@@ -594,7 +564,7 @@ compliant if {
 	ai_fairness_controls_implemented
 }
 
-_controls_without_evidence := {v.control | some v in _evidence_findings}
+_controls_without_evidence := {v.control | some v in _unreadable_evidence}
 
 # A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
 _reported(id, _) := false if split(id, "_")[0] in _controls_without_evidence
@@ -641,3 +611,16 @@ default ai_fairness_controls_implemented := false
 default ai_governance_policy := false
 
 default shadow_ai_controlled := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := union({
+	ev.unreadable_rows("ai_sovereignty", _input, [
+		["ai_services", "data_classification_processed", ev.classes, ["AI-001", "AI-002", "AI-003", "AI-011"]],
+		["ai_services", "deployment_type", {"saas", "self_hosted", "on_prem", "sovereign_cloud"}, ["AI-001"]],
+		["ai_services", "data_sent_for_inference", {true, false}, ["AI-001"]],
+		["ai_services", "data_used_for_training", {true, false}, ["AI-002"]],
+		["ml_models", "origin", {"internal", "open_source", "commercial", "foreign_govt"}, ["AI-005"]],
+	]),
+})
+
+violations contains v if some v in _unreadable_evidence
