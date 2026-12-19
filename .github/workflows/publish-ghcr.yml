@@ -33,7 +33,9 @@ jobs:
         env:
           ORAS_VERSION: "1.2.2"
         run: |
-          curl -sL "https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION}/oras_${ORAS_VERSION}_linux_amd64.tar.gz" \
+          # pipefail and curl -f: a failed download must stop the step, not leave tar reading an error page
+          set -o pipefail
+          curl -fsSL "https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION}/oras_${ORAS_VERSION}_linux_amd64.tar.gz" \
             | tar -xz -C /tmp/ oras
           sudo mv /tmp/oras /usr/local/bin/oras
           oras version
@@ -68,6 +70,9 @@ jobs:
           REVISION=$(python3 -c 'import json;print(json.load(open(".manifest"))["revision"])')
           bash scripts/build_bundle.sh bundle.tar.gz "$REVISION"
           python3 scripts/check_bundle.py bundle.tar.gz
+          # The README promises LICENSE and NOTICE in every published copy: refuse to push a bundle without them
+          # (check_bundle.py checks the same; this line keeps the promise visible next to the push).
+          python3 scripts/archive_license.py --check bundle.tar.gz
           echo "Bundle size: $(du -sh bundle.tar.gz)"
           echo "Rego files: $(tar -tzf bundle.tar.gz | grep -c '\.rego')"
           echo "Manifest roots: $(tar -xzf bundle.tar.gz -O /.manifest | python3 -c 'import sys,json;print(len(json.load(sys.stdin)["roots"]))')"

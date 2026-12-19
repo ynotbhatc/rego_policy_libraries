@@ -142,6 +142,8 @@ jobs:
 
       - name: Bad-input harness (a missing, null or wrongly typed fact never produces a pass)
         if: matrix.part == 'harness'
+        # --check also fails when the run finds fewer entrypoints or builds fewer cases than the floors
+        # MIN_ENTRYPOINTS / MIN_CASES in scripts/check_bad_input_fails.py (a discovery collapse reads as a clean run).
         run: make check-bad-input
 
       - name: Validate workflow YAML (a bad workflow file registers silently and never runs)
@@ -294,6 +296,12 @@ jobs:
             echo "::error::${skipped} test(s) were skipped (todo_test_*); remove the todo_ prefix or the test"
             exit 1
           fi
+
+      - name: Per-module test floor (a module that has tests keeps them; scripts/test_floor_baseline.json)
+        if: matrix.part == 'lint'
+        # The suite-wide MIN_TESTS tripwire below cannot see one module losing its tests (30 of 63,000).
+        # Static, about a second. After a deliberate removal: python3 scripts/check_test_floor.py --update.
+        run: python3 scripts/check_test_floor.py --check
 
       - name: Reject verbatim CIS recommendation titles
         if: matrix.part == 'lint'

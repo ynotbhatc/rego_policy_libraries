@@ -3,7 +3,7 @@
 
 OPA ?= opa
 
-.PHONY: dev test lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
+.PHONY: dev test lint metadata check count mutation wasm wasm-classes wasm-all coverage check-no-data check-no-library-tests check-bad-input check-test-floor check-boolean-rule check-generated check-bundle check-coverage check-coverage-static check-per-file-load schemas oscal crosswalk xccdf check-converters check-cis-verbatim check-standards standards-releases policy-documents policy-documents-docx load-security load-compliance load-ot help
 
 help:
 	@echo "Targets:"
@@ -18,6 +18,7 @@ help:
 	@echo "  make check-bad-input  Empty / null / string-typed input, string and null facts, and mutated fixtures never pass (known failures listed, accepted cases carry a reason)"
 	@echo "  make check-boolean-rule  Yes/no helper copies match their templates; six named modules stay non-compliant on string facts"
 	@echo "  make check-no-library-tests  No policy file defines a test_* rule (opa test would run it)"
+	@echo "  make check-test-floor  A policy package that has tests keeps them (scripts/test_floor_baseline.json; --update to rebaseline)"
 	@echo "  make schemas       Regenerate the input schemas (schemas/input/<key>/schema.json); check-generated fails when stale"
 	@echo "  make check-per-file-load  Upload every policy file one at a time into a throwaway OPA server, as the product does"
 	@echo "  make policy-documents  Regenerate the traceability appendices, README table and index.json of policy_documents/; check-generated fails when they are stale"
@@ -128,6 +129,10 @@ check-bad-input:
 	@OPA=$(OPA) python3 -m unittest discover -s scripts/tests -q
 	@OPA=$(OPA) python3 scripts/check_bad_input_fails.py --check
 
+# a policy package that has unit tests keeps them (committed baseline; --update after a deliberate removal). Static.
+check-test-floor:
+	@python3 scripts/check_test_floor.py --check
+
 # the yes/no evidence rule does not drift: every local copy of the helper matches its reviewed template
 # (scripts/boolean_rule_templates/), no helper-named rule is unregistered, and HITRUST, CSA CCM, CCPA, SWIFT CSP,
 # NYDFS and the EU CRA stay non-compliant, keep every finding boolean false produces and name the problem when every
@@ -230,7 +235,7 @@ metadata:
 check-cis-verbatim:
 	@python3 scripts/check_cis_verbatim.py benchmarks/cis
 
-check: lint test metadata check-no-data check-coverage check-per-file-load check-cis-verbatim
+check: lint test metadata check-no-data check-coverage check-per-file-load check-cis-verbatim check-test-floor
 
 OPA_SECURITY_URL  ?= http://localhost:8181
 OPA_COMPLIANCE_URL ?= http://localhost:8182

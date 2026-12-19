@@ -111,6 +111,15 @@ class DocumentTest(unittest.TestCase):
                                  "refs_null": {"a": {"b": None}}})
 
 
+class DiscoveryFloorTest(unittest.TestCase):
+    def test_a_collapsed_run_fails_and_a_normal_one_does_not(self):
+        self.assertEqual(bad.discovery_floor({"entrypoints": bad.MIN_ENTRYPOINTS, "cases": bad.MIN_CASES}), [])
+        self.assertEqual(len(bad.discovery_floor({"entrypoints": bad.MIN_ENTRYPOINTS - 1, "cases": bad.MIN_CASES})), 1)
+        self.assertEqual(len(bad.discovery_floor({"entrypoints": bad.MIN_ENTRYPOINTS, "cases": bad.MIN_CASES - 1})), 1)
+        self.assertEqual(len(bad.discovery_floor({"entrypoints": 0, "cases": 0})), 2)
+        self.assertEqual(len(bad.discovery_floor({})), 2)
+
+
 class VerdictTest(unittest.TestCase):
     def test_passes(self):
         self.assertTrue(bad.passes({"compliant": True, "violations": ["x"]}))
