@@ -92,9 +92,21 @@ role_name(r) := n if {
 	is_string(n)
 } else := nm(r)
 
+# A role is collected when its permissions are objects whose actions are strings and its assignable scopes
+# are strings: a list of nulls says nothing about what the role grants or where.
 role_collected(r) if {
 	is_array(p(r, "permissions"))
+	every perm in p(r, "permissions") {
+		is_object(perm)
+		is_array(object.get(perm, "actions", null))
+		every act in perm.actions {
+			is_string(act)
+		}
+	}
 	is_array(p(r, "assignableScopes"))
+	every s in p(r, "assignableScopes") {
+		is_string(s)
+	}
 }
 
 sp_name(x) := n if {
@@ -515,6 +527,18 @@ gateway_ssl_policies(g) := array.concat(
 	[pol | pol := p(g, "sslPolicy"); is_object(pol)],
 	[pol | some prof in p(g, "sslProfiles"); pol := p(prof, "sslPolicy"); is_object(pol)],
 )
+
+# The gateway's own SSL policy names a protocol version or a predefined policy. A gateway with no policy values runs the
+# platform default, which the facts do not say, so 7.2.2 cannot judge it.
+gateway_policy_collected(g) if {
+	pol := p(g, "sslPolicy")
+	is_string(object.get(pol, "minProtocolVersion", null))
+}
+
+gateway_policy_collected(g) if {
+	pol := p(g, "sslPolicy")
+	is_string(object.get(pol, "policyName", null))
+}
 
 weak_ssl_policy(pol) if lower(pol.minProtocolVersion) in {"tlsv1_0", "tlsv1_1"}
 
