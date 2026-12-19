@@ -182,3 +182,62 @@ test_dora_all_pass_unattested_rts_row_is_named if {
 	r.compliant == false
 	r.failed_controls == 1
 }
+
+# The same entity declared as a central counterparty, a central securities depository and a trading venue:
+# the role-specific RTS 2024/1774 rows (Art.16(2), 17(2), 24(2)-(4), 25(3)-(4)) are open and attested.
+dora_all_roles_all_pass := object.union(dora_all_pass, {"dora": {"rts": {
+	"central_counterparty": true,
+	"central_securities_depository": true,
+	"trading_venue": true,
+}}})
+
+test_dora_all_roles_all_pass_is_compliant if {
+	r := main.compliance_report with input as dora_all_roles_all_pass
+	r.compliant == true
+	r.violation_count == 0
+	r.compliance_score == 100
+	r.total_controls > main.compliance_report.total_controls with input as dora_all_pass
+}
+
+test_dora_all_roles_unattested_role_row_is_named if {
+	inp := object.union(dora_all_roles_all_pass, {"dora": {"rts": {"obligations": {"Art.24(4)(b)": false}}}})
+	r := main.compliance_report with input as inp
+	r.compliant == false
+	r.failed_controls == 1
+	count([m | some m in r.violations; contains(m, "Art.24(4)(b)")]) == 1
+}
+
+# An input-contract finding (gate undeclared) is not a control; the score must not read 100 beside compliant: false.
+test_dora_undeclared_gate_caps_the_score_below_100 if {
+	inp := json.remove(dora_all_pass, ["dora/rts/simplified_framework"])
+	r := main.compliance_report with input as inp
+	r.compliant == false
+	r.input_contract_violations == 1
+	r.compliance_score == 99
+}
+
+test_dora_undeclared_microenterprise_caps_the_score_below_100 if {
+	inp := object.union(dora_all_pass, {"dora": {"rts": {"microenterprise": "true"}}})
+	r := main.compliance_report with input as inp
+	r.compliant == false
+	r.compliance_score == 99
+}
+
+# The simplified ICT risk management framework (Title III, entities under Article 16(1)): the 80 Title III rows
+# are the ones evaluated, the roles are not read.
+dora_title_iii_all_pass := object.union(dora_all_pass, {"dora": {"rts": {"simplified_framework": true}}})
+
+test_dora_title_iii_all_pass_is_compliant if {
+	r := main.compliance_report with input as dora_title_iii_all_pass
+	r.compliant == true
+	r.violation_count == 0
+	r.compliance_score == 100
+	r.control_summary.rts_2024_1774_ict_risk_management.title_evaluated == "III"
+}
+
+test_dora_title_iii_unattested_row_is_named if {
+	inp := object.union(dora_title_iii_all_pass, {"dora": {"rts": {"obligations": {"Art.35(1)(c)": false}}}})
+	r := main.compliance_report with input as inp
+	r.compliant == false
+	count([m | some m in r.violations; contains(m, "Art.35(1)(c)")]) == 1
+}
