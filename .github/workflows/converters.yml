@@ -28,11 +28,14 @@ jobs:
           chmod +x opa && sudo mv opa /usr/local/bin/opa && opa version
       - name: "Build"
         run: |
+          # pipefail: without it the step takes tee's exit status and a failed round trip passes. The SKIP test is an
+          # explicit `if`: a negated command (`! grep ...`) that is not the last one never stops a `bash -e` step.
+          set -o pipefail
           python3 -m pip install -q jsonschema
           make wasm
           make oscal
           bash converters/exports/oscal/test/roundtrip.sh | tee /tmp/oscal.log
-          ! grep -q "^SKIP" /tmp/oscal.log
+          if grep -q '^SKIP' /tmp/oscal.log; then echo "::error::the OSCAL round trip skipped a check (jsonschema missing?)"; exit 1; fi
           (cd converters/exports/oscal && tar -czf "$GITHUB_WORKSPACE/oscal-catalogs.tar.gz" dist/catalogs dist/component-definition.json out/all.json)
           tar -czf "$GITHUB_WORKSPACE/crosswalk-csv.tar.gz" -C converters/exports crosswalk_csv/dist xccdf_ids/dist
       - name: "Round-trip test (must not skip here)"
@@ -40,20 +43,45 @@ jobs:
           out="$(bash converters/packaging/wasm/test/roundtrip.sh)"; echo "$out"
           echo "$out" | grep -q '^SKIP' && { echo "::error::wasm engine missing in CI"; exit 1; }
           echo "$out" | grep -q '^FAIL' && exit 1 || true
+      - name: "Package the release assets"
+        run: |
+          set -euo pipefail
+          # Each build is its own command: `build.py && (tar ...)` does not stop a `bash -e` step when build.py fails.
+          python3 converters/packaging/gatekeeper/build.py >/dev/null
+          (cd converters/packaging/gatekeeper/out && tar -czf "$GITHUB_WORKSPACE/gatekeeper-templates.tar.gz" templates constraints)
+          python3 converters/packaging/kubewarden/build.py >/dev/null
+          (cd converters/packaging/kubewarden/out && tar -czf "$GITHUB_WORKSPACE/kubewarden-policies.tar.gz" .)
+          python3 converters/packaging/terraform_platforms/build.py >/dev/null
+          (cd converters/packaging/terraform_platforms/out && tar -czf "$GITHUB_WORKSPACE/terraform-cloud-policy-set.tar.gz" policy-set)
+          # build.py already put LICENSE and NOTICE in the wasm bundles (before their hashes were taken); these five get them here
+          python3 scripts/archive_license.py gatekeeper-templates.tar.gz kubewarden-policies.tar.gz terraform-cloud-policy-set.tar.gz oscal-catalogs.tar.gz crosswalk-csv.tar.gz
+          mkdir -p release-assets
+          for f in converters/packaging/wasm/out/*.tar.gz; do cp "$f" "release-assets/wasm-$(basename "$f")"; done
+          cp converters/packaging/wasm/out/manifest.json release-assets/wasm-manifest.json
+          mv gatekeeper-templates.tar.gz kubewarden-policies.tar.gz terraform-cloud-policy-set.tar.gz oscal-catalogs.tar.gz crosswalk-csv.tar.gz release-assets/
+          ls -l release-assets
+
+      - name: "Every release archive carries LICENSE and NOTICE (README, License: every published copy)"
+        run: |
+          set -euo pipefail
+          # Every wasm bundle the manifest names, and the five converter archives, must be there...
+          python3 - <<'PY'
+          import json, pathlib, sys
+          d = pathlib.Path("release-assets")
+          want = ["wasm-" + b["bundle"] for b in json.loads((d / "wasm-manifest.json").read_text()).get("bundles", [])]
+          want += ["gatekeeper-templates.tar.gz", "kubewarden-policies.tar.gz", "terraform-cloud-policy-set.tar.gz",
+                   "oscal-catalogs.tar.gz", "crosswalk-csv.tar.gz"]
+          missing = [w for w in want if not (d / w).is_file()]
+          if missing or not any(w.startswith("wasm-") for w in want):
+              sys.exit(f"::error::release assets missing: {missing or 'no wasm bundle in the manifest'}")
+          print(f"{len(want)} archives expected, all present")
+          PY
+          # ...and every archive that will be uploaded holds the repository's LICENSE and NOTICE, byte for byte.
+          python3 scripts/archive_license.py --check release-assets/*.tar.gz
+
       - name: "Attach to the release"
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd converters/packaging/wasm/out
-          for f in *.tar.gz; do mv "$f" "wasm-${f}"; done
-          mv manifest.json wasm-manifest.json
-          # every archive that leaves the repository carries its LICENSE and NOTICE (build.py adds them to the wasm bundles)
-          python3 "$GITHUB_WORKSPACE/scripts/archive_license.py" --check wasm-*.tar.gz
-          gh release upload "${GITHUB_REF_NAME}" wasm-*.tar.gz wasm-manifest.json --clobber --repo "${GITHUB_REPOSITORY}"
-          cd "$GITHUB_WORKSPACE"
-          python3 converters/packaging/gatekeeper/build.py >/dev/null && (cd converters/packaging/gatekeeper/out && tar -czf ../../../../gatekeeper-templates.tar.gz templates constraints)
-          python3 converters/packaging/kubewarden/build.py >/dev/null && (cd converters/packaging/kubewarden/out && tar -czf ../../../../kubewarden-policies.tar.gz .)
-          python3 converters/packaging/terraform_platforms/build.py >/dev/null && (cd converters/packaging/terraform_platforms/out && tar -czf ../../../../terraform-cloud-policy-set.tar.gz policy-set)
-          python3 scripts/archive_license.py gatekeeper-templates.tar.gz kubewarden-policies.tar.gz terraform-cloud-policy-set.tar.gz oscal-catalogs.tar.gz crosswalk-csv.tar.gz
-          gh release upload "${GITHUB_REF_NAME}" gatekeeper-templates.tar.gz kubewarden-policies.tar.gz terraform-cloud-policy-set.tar.gz oscal-catalogs.tar.gz crosswalk-csv.tar.gz --clobber --repo "${GITHUB_REPOSITORY}"
+          gh release upload "${GITHUB_REF_NAME}" release-assets/* --clobber --repo "${GITHUB_REPOSITORY}"

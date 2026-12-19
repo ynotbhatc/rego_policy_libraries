@@ -151,8 +151,9 @@ Two lists, and a case is never in both:
       that is no entrypoint, or is also in the known list. The file's header repeats these rules.
 
     python3 scripts/check_bad_input_fails.py                 # report
-    python3 scripts/check_bad_input_fails.py --check         # exit 1 on an unlisted failure, a stale known entry
-                                                             # or a bad accepted entry
+    python3 scripts/check_bad_input_fails.py --check         # exit 1 on an unlisted failure, a stale known entry,
+                                                             # a bad accepted entry, or (whole run only) fewer
+                                                             # entrypoints or cases than MIN_ENTRYPOINTS / MIN_CASES
     python3 scripts/check_bad_input_fails.py --no-sections   # framework entrypoints only
     python3 scripts/check_bad_input_fails.py --write-known   # rewrite the known-failures list (accepted left out)
     python3 scripts/check_bad_input_fails.py --lint-accepted # form of the accepted file only; no OPA
@@ -1263,7 +1264,31 @@ def main():
                "accepted_unneeded_lines": sorted({int(m.group(1)) for m in (re.search(r" line (\d+): .*remove the line", e)
                                                                            for e in acc_errors) if m})}
         pathlib.Path(args.json).write_text(json.dumps(doc, indent=1) + "\n")
-    return 1 if args.check and (new or acc_errors or stale) else 0
+    floor_errors = discovery_floor(stats) if args.check and whole else []
+    for msg in floor_errors:
+        print(f"  FLOOR {msg}")
+    return 1 if args.check and (new or acc_errors or stale or floor_errors) else 0
+
+
+# Discovery-collapse tripwire for --check on a whole run (the bad-input twin of MIN_TESTS in
+# .github/workflows/opa-test.yml). A harness that finds fewer entrypoints or builds fewer cases reports
+# "0 new failures" exactly like a clean run, so the counts themselves are checked. These are floors, not
+# expected counts: about a tenth below the run of 2026-12-19 at 3fa4993a (1,136 entrypoints, 72,219
+# cases), so losing a tree of entrypoints fails while ordinary growth and small refactors do not. Raise
+# them deliberately as the library grows; lower them only with the change that removes the entrypoints.
+MIN_ENTRYPOINTS = 1020
+MIN_CASES = 65000
+
+
+def discovery_floor(stats):
+    errs = []
+    if stats.get("entrypoints", 0) < MIN_ENTRYPOINTS:
+        errs.append(f"{stats.get('entrypoints', 0)} entrypoints, floor {MIN_ENTRYPOINTS}: entrypoint discovery lost "
+                    "modules (or entrypoints were removed; then lower MIN_ENTRYPOINTS in the same change)")
+    if stats.get("cases", 0) < MIN_CASES:
+        errs.append(f"{stats.get('cases', 0)} cases, floor {MIN_CASES}: case generation collapsed (or entrypoints "
+                    "were removed; then lower MIN_CASES in the same change)")
+    return errs
 
 
 if __name__ == "__main__":
