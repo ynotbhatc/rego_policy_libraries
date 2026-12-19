@@ -27,3 +27,13 @@ test_failed_controls_counts_distinct_control_ids if {
 		with data.cis.rhel_10.violations as ["CIS 5.2.1: first finding", "CIS 5.2.1: second finding", "CIS 5.2.2: other control"]
 	report.failed_controls == 2
 }
+
+# The totals are what the module evaluates. 312 is the size of the benchmark, and counting it made every
+# recommendation nobody assessed a pass.
+test_totals_count_only_what_is_evaluated if {
+	r := data.cis.rhel_10.main.compliance_report with input as {"hostname": "x"}
+	r.total_controls == data.cis.rhel_10.total_controls
+	r.total_controls < 50
+	r.benchmark_recommendations == 312
+	r.passed_controls + r.failed_controls == r.total_controls
+}

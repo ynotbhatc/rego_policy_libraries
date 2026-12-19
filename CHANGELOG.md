@@ -43,6 +43,15 @@ Found while writing a passing test input for every framework that had none. Each
 - **NCSC CAF (`ncsc_caf`):** B3.b needs `unencrypted_protocols_in_use` as a list; an empty text passed as "none".
 - **Estate continuity (`estate_continuity`):** a retired host whose last successful answer has no readable time is
   `invalid_record`, not `retired`.
+- **CIS RHEL 10 (`cis_rhel10`):** the report counted 312 controls although the module makes 25 checks, so everything it
+  does not assess was counted as passed and a host with three findings read 99 percent. `total_controls` is now 25;
+  `benchmark_recommendations` (312) says how large the benchmark is. Three checks also passed on missing or partial
+  evidence: 6.2 needs every directory of root's PATH to be secure (one was enough), 8.1.1 needs the unit list, and
+  3.1.1 the interface list.
+- **CIS Debian 12 and 13, SUSE 16, Ubuntu 22.04, 24.04 and 26.04, control 5.4.1.3:** a password warning period sent as
+  text passed whatever its value. It must be a number.
+- **CIS Amazon Linux 2023:** 4.3.3 reads the `Defaults logfile=` line only, so an empty path no longer passes; 2.2.15
+  needs `mta.has_mta` as true or false when it is sent.
 - **DORA and FISMA:** `compliance_score` was 100 beside `compliant: false` when only an input-contract finding was open.
   It is at most 99 then.
 

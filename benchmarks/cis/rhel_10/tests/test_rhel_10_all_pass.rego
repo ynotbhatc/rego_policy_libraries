@@ -7,153 +7,127 @@ import rego.v1
 # scripts/check_bad_input_fails.py finds this object by evaluation and mutates it fact by fact;
 # schemas/input/ takes its types from it.
 
-fixture_compliant := {
-	"ansible_facts": {
-		"ansible_modprobe_config": [
+fixture_compliant := {"ansible_facts": {
+	"ansible_modprobe_config": [{
+		"filesystem": "squashfs",
+		"state": "disabled",
+	}],
+	"grub_config": {
+		"owner": "root",
+		"group": "root",
+		"mode": "0600",
+	},
+	"ansible_sysctl": {
+		"fs.suid_dumpable": "0",
+		"net.ipv6.conf.all.disable_ipv6": "0",
+		"net.ipv6.conf.default.disable_ipv6": "0",
+	},
+	"security_limits": [{
+		"domain": "*",
+		"limit_type": "hard",
+		"limit_item": "core",
+		"value": "0",
+	}],
+	"ansible_interfaces": [{
+		"name": "eth0",
+		"ipv6": [{
+			"address": "2001:db8::10",
+			"prefix": "64",
+		}],
+	}],
+	"ansible_packages": {"audit": {"version": "4.0.2"}},
+	"postfix_config": {"inet_interfaces": "localhost"},
+	"nftables_config": {
+		"tables": [{
+			"name": "filter",
+			"chains": [
+				"input",
+				"forward",
+				"output",
+			],
+			"input_policy": "drop",
+			"forward_policy": "drop",
+			"output_policy": "drop",
+		}],
+		"rules": [
 			{
-				"filesystem": "squashfs",
-				"state": "disabled",
+				"interface": "lo",
+				"action": "accept",
+			},
+			{
+				"connection_state": "established",
+				"action": "accept",
 			},
 		],
-		"grub_config": {
+	},
+	"ansible_services": {"crond": {
+		"state": "running",
+		"enabled": true,
+	}},
+	"file_permissions": {
+		"/etc/cron.allow": {
 			"owner": "root",
 			"group": "root",
 			"mode": "0600",
 		},
-		"ansible_sysctl": {
-			"fs.suid_dumpable": "0",
-			"net.ipv6.conf.all.disable_ipv6": "0",
-			"net.ipv6.conf.default.disable_ipv6": "0",
+		"/etc/at.allow": {
+			"owner": "root",
+			"group": "root",
+			"mode": "0600",
 		},
-		"security_limits": [
-			{
-				"domain": "*",
-				"limit_type": "hard",
-				"limit_item": "core",
-				"value": "0",
-			},
-		],
-		"ansible_interfaces": [
-			{
-				"name": "eth0",
-				"ipv6": [
-					{
-						"address": "2001:db8::10",
-						"prefix": "64",
-					},
-				],
-			},
-		],
-		"ansible_packages": {
-			"audit": {
-				"version": "4.0.2",
-			},
-		},
-		"postfix_config": {
-			"inet_interfaces": "localhost",
-		},
-		"nftables_config": {
-			"tables": [
-				{
-					"name": "filter",
-					"chains": [
-						"input",
-						"forward",
-						"output",
-					],
-					"input_policy": "drop",
-					"forward_policy": "drop",
-					"output_policy": "drop",
-				},
-			],
-			"rules": [
-				{
-					"interface": "lo",
-					"action": "accept",
-				},
-				{
-					"connection_state": "established",
-					"action": "accept",
-				},
-			],
-		},
-		"ansible_services": {
-			"crond": {
-				"state": "running",
-				"enabled": true,
-			},
-		},
-		"file_permissions": {
-			"/etc/cron.allow": {
-				"owner": "root",
-				"group": "root",
-				"mode": "0600",
-			},
-			"/etc/at.allow": {
-				"owner": "root",
-				"group": "root",
-				"mode": "0600",
-			},
-		},
-		"pam_config": {
-			"faillock": {
-				"deny": 5,
-				"unlock_time": 900,
-				"configured": true,
-			},
-			"pwquality": {
-				"minlen": 14,
-				"minclass": 4,
-			},
-			"su_restricted": true,
-		},
-		"shell_timeout": 900,
-		"system_files": [
-			{
-				"path": "/etc/passwd",
-				"permissions_correct": true,
-			},
-		],
-		"root_path": {
-			"directories": [
-				"/usr/local/sbin",
-				"/usr/local/bin",
-				"/usr/sbin",
-				"/usr/bin",
-			],
-		},
-		"directory_permissions": {
-			"/usr/local/sbin": {
-				"owner": "root",
-				"world_writable": false,
-			},
-			"/usr/local/bin": {
-				"owner": "root",
-				"world_writable": false,
-			},
-			"/usr/sbin": {
-				"owner": "root",
-				"world_writable": false,
-			},
-			"/usr/bin": {
-				"owner": "root",
-				"world_writable": false,
-			},
-		},
-		"podman_config": {
-			"rootless_mode": true,
-			"seccomp_enabled": true,
-			"network_policy_enabled": true,
-		},
-		"systemd_services": [
-			{
-				"name": "app.service",
-				"custom": true,
-				"user_directive": true,
-			},
-		],
 	},
-}
+	"pam_config": {
+		"faillock": {
+			"deny": 5,
+			"unlock_time": 900,
+			"configured": true,
+		},
+		"pwquality": {
+			"minlen": 14,
+			"minclass": 4,
+		},
+		"su_restricted": true,
+	},
+	"shell_timeout": 900,
+	"system_files": [{
+		"path": "/etc/passwd",
+		"permissions_correct": true,
+	}],
+	"root_path": {"directories": [
+		"/usr/local/sbin",
+		"/usr/local/bin",
+		"/usr/sbin",
+		"/usr/bin",
+	]},
+	"directory_permissions": {
+		"/usr/local/sbin": {
+			"owner": "root",
+			"world_writable": false,
+		},
+		"/usr/local/bin": {
+			"owner": "root",
+			"world_writable": false,
+		},
+		"/usr/sbin": {
+			"owner": "root",
+			"world_writable": false,
+		},
+		"/usr/bin": {
+			"owner": "root",
+			"world_writable": false,
+		},
+	},
+	"podman_config": {
+		"rootless_mode": true,
+		"seccomp_enabled": true,
+		"network_policy_enabled": true,
+	},
+	"systemd_services": [{
+		"name": "app.service",
+		"custom": true,
+		"user_directive": true,
+	}],
+}}
 
 test_cis_rhel10_all_pass_fixture_is_compliant if {
 	r := data.cis_rhel10.main.compliance_report with input as fixture_compliant

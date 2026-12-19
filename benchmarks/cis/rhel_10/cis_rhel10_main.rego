@@ -78,7 +78,13 @@ default _summary := {}
 
 _summary := bench.compliance_summary
 
-_total_controls := 312
+# What this module evaluates, not the size of the benchmark: the report said 312 until 2026-12, so about 290
+# recommendations nothing had looked at were counted as passed.
+_benchmark_recommendations := 312
+
+default _total_controls := 1
+
+_total_controls := bench.total_controls
 
 _violations := array.concat(_bench_violations, [_no_facts_msg]) if not _facts_supplied
 
@@ -112,7 +118,8 @@ compliance_report := {
 	"benchmark": "CIS Red Hat Enterprise Linux 10 Benchmark v1.0.1",
 	"version": "v1.0.1",
 	"total_controls": _total_controls,
-	"controls_basis": "controls declared by this benchmark policy set",
+	"controls_basis": "checks this policy set evaluates; the benchmark has more recommendations (benchmark_recommendations), which are not assessed",
+	"benchmark_recommendations": _benchmark_recommendations,
 	"passed_controls": _passed,
 	"failed_controls": _failed,
 	"compliance_percentage": _percentage,
