@@ -139,7 +139,7 @@ regulated_data_in_approved_jurisdictions if {
 # Sovereign/restricted data must not be placed in public cloud at all
 public_cloud_offenders contains r if {
 	some r in resources
-	ev.strict(r, "data_classification")
+	not object.get(r, "data_classification", null) in ev.not_strict_classes
 	not object.get(r, "infrastructure_type", null) in {"on_prem", "private_cloud", "sovereign_cloud"}
 }
 
@@ -247,7 +247,7 @@ no_vendor_log_access if {
 transfer_offenders contains f if {
 	some f in flows
 	object.get(f, "source_country", "unknown source") != object.get(f, "destination_country", "unknown destination")
-	ev.regulated(f, "data_classification")
+	not object.get(f, "data_classification", null) in ev.unregulated_classes
 	not f.transfer_mechanism_documented == true
 }
 
@@ -261,7 +261,7 @@ cross_border_transfers_controlled if {
 # No regulated data flows to non-approved countries
 unapproved_flow_offenders contains f if {
 	some f in flows
-	ev.regulated(f, "data_classification")
+	not object.get(f, "data_classification", null) in ev.unregulated_classes
 	not object.get(f, "destination_country", "") in approved
 }
 
@@ -518,13 +518,6 @@ default no_vendor_log_access := false
 default telemetry_in_jurisdiction := false
 
 # Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
-_unreadable_evidence := union({
-	ev.unreadable_rows("data_residency", _input, [
-		["cloud_resources", "data_classification", ev.classes, ["DR-002"]],
-		["cloud_resources", "infrastructure_type", {"on_prem", "private_cloud", "sovereign_cloud", "public_cloud"}, ["DR-002"]],
-		["data_flows", "data_classification", ev.classes, ["DR-008", "DR-009"]],
-	]),
-	ev.malformed_rows("data_residency", _input, [["backup_configurations", ["DR-003", "DR-012"]], ["dr_configurations", ["DR-004"]]]),
-})
+_unreadable_evidence := ev.by_domain.data_residency
 
 violations contains v if some v in _unreadable_evidence

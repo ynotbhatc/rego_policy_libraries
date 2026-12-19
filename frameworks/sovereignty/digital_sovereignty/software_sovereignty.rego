@@ -599,16 +599,6 @@ default sbom_current := false
 default sbom_maintained := false
 
 # Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
-_unreadable_evidence := union({
-	ev.unreadable_rows("software_sovereignty", _input, [
-		["software_components", "component_type", {"os", "middleware", "application", "library", "firmware"}, ["SS-004", "SS-017"]],
-		["software_components", "forced_update_mechanism", {true, false}, ["SS-013"]],
-		["software_components", "telemetry_to_vendor", {true, false}, ["SS-006"]],
-		["software_components", "license_type", {"open_source", "proprietary", "dual"}, ["SS-018"]],
-		["update_mechanisms", "update_type", {"automatic", "manual", "vendor_pushed", "airgapped"}, ["SS-005", "SS-012"]],
-	]),
-	ev.malformed_rows("software_sovereignty", _input, [["update_mechanisms", ["SS-005", "SS-012"]]]),
-	ev.undeclared_lists("software_sovereignty", _input, [["software_components", ["SS-004", "SS-006", "SS-013", "SS-017", "SS-018"]], ["update_mechanisms", ["SS-005", "SS-012"]], ["code_repositories", ["SS-010", "SS-016"]]]),
-})
+_unreadable_evidence := ev.by_domain.software_sovereignty
 
 violations contains v if some v in _unreadable_evidence

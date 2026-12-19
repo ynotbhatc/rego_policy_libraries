@@ -97,7 +97,7 @@ transit := _list("encrypted_resources_in_transit")
 # All resources containing sensitive or higher data must use customer-managed keys
 cmk_offenders contains r if {
 	some r in resources
-	ev.regulated(r, "data_classification")
+	not object.get(r, "data_classification", null) in ev.unregulated_classes
 	object.get(r, "key_management", "") != "customer_managed"
 }
 
@@ -111,7 +111,7 @@ sensitive_data_uses_customer_managed_keys if {
 # Sovereign/restricted data must use HYOK (Hold Your Own Key — on-prem root)
 hyok_offenders contains r if {
 	some r in resources
-	ev.strict(r, "data_classification")
+	not object.get(r, "data_classification", null) in ev.not_strict_classes
 	not r.hyok_enabled == true
 }
 
@@ -126,7 +126,7 @@ sovereign_data_uses_hyok if {
 # no recorded classification is not assumed to be public.
 unencrypted_offenders contains r if {
 	some r in resources
-	ev.class(r, "data_classification") != "public"
+	not object.get(r, "data_classification", null) == "public"
 	r.key_management == "unencrypted"
 }
 
@@ -140,7 +140,7 @@ no_unencrypted_regulated_data if {
 # Encryption keys for regulated data must be physically located in approved jurisdiction
 key_location_offenders contains r if {
 	some r in resources
-	ev.regulated(r, "data_classification")
+	not object.get(r, "data_classification", null) in ev.unregulated_classes
 	r.key_management == "customer_managed"
 	not object.get(r, "key_location_country", "") in approved
 }
@@ -545,12 +545,6 @@ default key_rotation_policy := false
 default no_hsm_vendor_backdoor := false
 
 # Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
-_unreadable_evidence := union({
-	ev.unreadable_rows("cryptographic_sovereignty", _input, [
-		["encrypted_resources", "data_classification", ev.classes, ["CS-001", "CS-002", "CS-003", "CS-004"]],
-		["encrypted_resources_in_transit", "involves_regulated_data", {true, false}, ["CS-010"]],
-	]),
-	_cipher_evidence,
-})
+_unreadable_evidence := ev.by_domain.cryptographic_sovereignty | _cipher_evidence
 
 violations contains v if some v in _unreadable_evidence

@@ -466,11 +466,6 @@ default public_dns_blocked := false
 default rpki_deployed := false
 
 # Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
-_unreadable_evidence := union({
-	ev.unreadable_rows("network_sovereignty", _input, [
-		["network_segments", "handles_regulated_data", {true, false}, ["NS-011"]],
-	]),
-	ev.undeclared_lists("network_sovereignty", _input, [["network_segments", ["NS-011"]]]),
-})
+_unreadable_evidence := ev.by_domain.network_sovereignty
 
 violations contains v if some v in _unreadable_evidence

@@ -126,7 +126,7 @@ vendor_access_monitored if {
 	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		ev.regulated(va, "data_classification_accessed")
+		not object.get(va, "data_classification_accessed", null) in ev.unregulated_classes
 		not va.sessions_monitored == true
 	]
 	count(violations) == 0
@@ -146,7 +146,7 @@ vendor_access_requires_approval if {
 	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		ev.regulated(va, "data_classification_accessed")
+		not object.get(va, "data_classification_accessed", null) in ev.unregulated_classes
 		not va.access_requires_approval == true
 	]
 	count(violations) == 0
@@ -157,7 +157,7 @@ vendor_jit_access_implemented if {
 	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		ev.regulated(va, "data_classification_accessed")
+		not object.get(va, "data_classification_accessed", null) in ev.unregulated_classes
 		not va.just_in_time_access == true
 	]
 	count(violations) == 0
@@ -168,7 +168,7 @@ foreign_vendor_sovereign_access_controlled if {
 	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		ev.strict(va, "data_classification_accessed")
+		not object.get(va, "data_classification_accessed", null) in ev.not_strict_classes
 		not object.get(va, "vendor_hq_country", "") in approved
 		not va.access_requires_approval == true
 	]
@@ -308,7 +308,7 @@ violations contains v if {
 violations contains v if {
 	not vendor_access_monitored
 	va := input.vendor_access[_]
-	ev.regulated(va, "data_classification_accessed")
+	not object.get(va, "data_classification_accessed", null) in ev.unregulated_classes
 	not va.sessions_monitored == true
 	v := {
 		"domain": "operational_sovereignty",
@@ -323,7 +323,7 @@ violations contains v if {
 violations contains v if {
 	not vendor_access_requires_approval
 	va := input.vendor_access[_]
-	ev.regulated(va, "data_classification_accessed")
+	not object.get(va, "data_classification_accessed", null) in ev.unregulated_classes
 	not va.access_requires_approval == true
 	v := {
 		"domain": "operational_sovereignty",
@@ -410,7 +410,7 @@ violations contains v if {
 violations contains v if {
 	not vendor_jit_access_implemented
 	va := input.vendor_access[_]
-	ev.regulated(va, "data_classification_accessed")
+	not object.get(va, "data_classification_accessed", null) in ev.unregulated_classes
 	not va.just_in_time_access == true
 	v := {
 		"domain": "operational_sovereignty",
@@ -425,7 +425,7 @@ violations contains v if {
 violations contains v if {
 	not foreign_vendor_sovereign_access_controlled
 	va := input.vendor_access[_]
-	ev.strict(va, "data_classification_accessed")
+	not object.get(va, "data_classification_accessed", null) in ev.not_strict_classes
 	not object.get(va, "vendor_hq_country", "") in approved
 	not va.access_requires_approval == true
 	v := {
@@ -577,13 +577,6 @@ default privileged_access_review_current := false
 default remote_operations_controlled := false
 
 # Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
-_unreadable_evidence := union({
-	ev.unreadable_rows("operational_sovereignty", _input, [
-		["personnel", "access_level", {"admin", "privileged", "standard", "read_only"}, ["OS-001", "OS-002", "OS-003"]],
-		["personnel", "foreign_government_connection", {true, false}, ["OS-003"]],
-		["vendor_access", "data_classification_accessed", ev.classes, ["OS-004", "OS-005", "OS-012", "OS-013"]],
-	]),
-	ev.undeclared_lists("operational_sovereignty", _input, [["personnel", ["OS-001", "OS-002", "OS-003"]], ["vendor_access", ["OS-004", "OS-005", "OS-011", "OS-012", "OS-013"]], ["support_contracts", ["OS-006", "OS-014", "OS-015"]]]),
-})
+_unreadable_evidence := ev.by_domain.operational_sovereignty
 
 violations contains v if some v in _unreadable_evidence

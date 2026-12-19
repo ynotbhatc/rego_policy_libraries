@@ -285,8 +285,6 @@ default regulatory_change_monitoring_active := false
 default supply_chain_geopolitical_assessed := false
 
 # Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
-_unreadable_evidence := union({
-	ev.undeclared_lists("geopolitical_sovereignty", _input, [["geopolitical_risk.geopolitical_event_triggers", ["GT-002"]], ["geopolitical_risk.country_exit_procedures", ["GT-003"]]]),
-})
+_unreadable_evidence := ev.by_domain.geopolitical_sovereignty
 
 violations contains v if some v in _unreadable_evidence

@@ -115,7 +115,7 @@ _pct(p) := object.get(p, "data_processed_pct", null)
 # surveillance-law flag is explicitly false; an unrecorded flag is not "no exposure".
 cloud_act_offenders contains c if {
 	some c in object.get(_input, "infrastructure_components", [])
-	ev.regulated(c, "data_classification")
+	not object.get(c, "data_classification", null) in ev.unregulated_classes
 	not c.subject_to_foreign_surveillance_law == false
 	not c.mitigation.encryption_before_upload == true
 	not c.mitigation.sovereign_cloud_used == true
@@ -133,7 +133,7 @@ cloud_act_risk_mitigated if {
 # is undefined when f is absent, so the rating is read with object.get.)
 foreign_access_offenders contains c if {
 	some c in object.get(_input, "infrastructure_components", [])
-	ev.strict(c, "data_classification")
+	not object.get(c, "data_classification", null) in ev.not_strict_classes
 	not object.get(c, "foreign_government_access_risk", "") in ["none", "low"]
 }
 
@@ -253,7 +253,7 @@ sovereign_data_on_sovereign_infra if {
 	section_declared("infrastructure_components")
 	violations := [c |
 		c := input.infrastructure_components[_]
-		ev.strict(c, "data_classification")
+		not object.get(c, "data_classification", null) in ev.not_strict_classes
 		not object.get(c, "deployment_type", "") in ["on_prem", "sovereign_cloud", "private_cloud"]
 	]
 	count(violations) == 0
@@ -266,7 +266,7 @@ all_components_classified if {
 	section_declared("infrastructure_components")
 	violations := [c |
 		c := input.infrastructure_components[_]
-		not ev.recognised_class(c, "data_classification")
+		not object.get(c, "data_classification", null) in ev.classes
 	]
 	count(violations) == 0
 }
@@ -437,7 +437,7 @@ violations contains v if {
 violations contains v if {
 	not sovereign_data_on_sovereign_infra
 	c := input.infrastructure_components[_]
-	ev.strict(c, "data_classification")
+	not object.get(c, "data_classification", null) in ev.not_strict_classes
 	not object.get(c, "deployment_type", "") in ["on_prem", "sovereign_cloud", "private_cloud"]
 	v := {
 		"domain": "infrastructure_sovereignty",
@@ -673,13 +673,6 @@ default foreign_provider_concentration_within_limits := false
 default vendor_lockin_cost_assessed := false
 
 # Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
-_unreadable_evidence := union({
-	ev.unreadable_rows("infrastructure_sovereignty", _input, [
-		["infrastructure_components", "data_classification", ev.classes, ["IS-001", "IS-002", "IS-007", "IS-017"]],
-		["hardware_components", "component_type", {"server", "network_device", "storage_controller", "hsm"}, ["IS-005", "IS-014"]],
-	]),
-	ev.malformed_rows("infrastructure_sovereignty", _input, [["cloud_providers", ["IS-003", "IS-004"]]]),
-	ev.undeclared_lists("infrastructure_sovereignty", _input, [["cloud_providers", ["IS-003", "IS-004"]], ["hardware_components", ["IS-005", "IS-006", "IS-014"]], ["infrastructure_components", ["IS-001", "IS-002", "IS-007", "IS-017"]], ["vendor_lock_in_assessment.proprietary_api_dependencies", ["IS-018"]]]),
-})
+_unreadable_evidence := ev.by_domain.infrastructure_sovereignty
 
 violations contains v if some v in _unreadable_evidence

@@ -103,7 +103,7 @@ foreign_ai_offenders contains svc if {
 	some svc in ai_services
 	not object.get(svc, "deployment_type", null) in {"self_hosted", "on_prem", "sovereign_cloud"}
 	not object.get(svc, "provider_hq_country", "") in approved
-	ev.regulated(svc, "data_classification_processed")
+	not object.get(svc, "data_classification_processed", null) in ev.unregulated_classes
 
 	# fail closed: only an explicit false says no data is sent; unrecorded is not "none sent"
 	not svc.data_sent_for_inference == false
@@ -119,7 +119,7 @@ no_regulated_data_to_foreign_ai if {
 # Any AI service processing regulated data must be opt-out of training
 training_offenders contains svc if {
 	some svc in ai_services
-	ev.regulated(svc, "data_classification_processed")
+	not object.get(svc, "data_classification_processed", null) in ev.unregulated_classes
 
 	# fail closed: only an explicit false says the data is not used for training
 	not svc.data_used_for_training == false
@@ -136,7 +136,7 @@ training_opt_out_enabled if {
 # Provider must not retain regulated data beyond session
 retention_offenders contains svc if {
 	some svc in ai_services
-	ev.regulated(svc, "data_classification_processed")
+	not object.get(svc, "data_classification_processed", null) in ev.unregulated_classes
 	is_number(svc.data_retention_by_provider_days)
 	svc.data_retention_by_provider_days > 0
 }
@@ -144,7 +144,7 @@ retention_offenders contains svc if {
 # A regulated-data service whose retention period is not a number cannot be verified
 retention_unverified contains svc if {
 	some svc in ai_services
-	ev.regulated(svc, "data_classification_processed")
+	not object.get(svc, "data_classification_processed", null) in ev.unregulated_classes
 	not is_number(object.get(svc, "data_retention_by_provider_days", null))
 }
 
@@ -159,7 +159,7 @@ no_long_term_ai_data_retention if {
 # AI inference for regulated data must occur in approved jurisdiction
 inference_offenders contains svc if {
 	some svc in ai_services
-	ev.regulated(svc, "data_classification_processed")
+	not object.get(svc, "data_classification_processed", null) in ev.unregulated_classes
 	not object.get(svc, "inference_location_country", "") in approved
 }
 
@@ -614,14 +614,6 @@ default ai_governance_policy := false
 default shadow_ai_controlled := false
 
 # Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
-_unreadable_evidence := union({
-	ev.unreadable_rows("ai_sovereignty", _input, [
-		["ai_services", "data_classification_processed", ev.classes, ["AI-001", "AI-002", "AI-003", "AI-011"]],
-		["ai_services", "deployment_type", {"saas", "self_hosted", "on_prem", "sovereign_cloud"}, ["AI-001"]],
-		["ai_services", "data_sent_for_inference", {true, false}, ["AI-001"]],
-		["ai_services", "data_used_for_training", {true, false}, ["AI-002"]],
-		["ml_models", "origin", {"internal", "open_source", "commercial", "foreign_govt"}, ["AI-005"]],
-	]),
-})
+_unreadable_evidence := ev.by_domain.ai_sovereignty
 
 violations contains v if some v in _unreadable_evidence

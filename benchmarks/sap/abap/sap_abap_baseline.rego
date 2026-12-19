@@ -237,7 +237,8 @@ _status(id, c) := "not_assessable" if {
 } else := "violation" if {
 	id in _violated_ids
 } else := "not_applicable" if {
-	id in not_applicable_ids
+	# by its full path: the rules are in sap_abap_baseline_checks.rego, which may be uploaded after this file
+	id in data.sap_abap_baseline.main.not_applicable_ids
 } else := "compliant"
 
 # One row per violation with the registry's level and severity, for consumers that store evidence rows
