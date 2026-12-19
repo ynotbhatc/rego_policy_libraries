@@ -47,7 +47,7 @@ test_short_minlen_flagged_last_value_wins if {
 test_missing_raw_files_flagged if {
 	inp := {"pam": json.remove(good_pam, ["pwquality_conf_raw", "common_password_raw", "default_umask"])}
 	v := data.cis_ubuntu_20_04.pam.violations with input as inp
-	count({m | some m in v; contains(m, "evidence missing")}) == 3
+	count({m | some m in v; contains(m, "evidence missing")}) == 5
 }
 
 test_umask_equivalent_forms_accepted if {

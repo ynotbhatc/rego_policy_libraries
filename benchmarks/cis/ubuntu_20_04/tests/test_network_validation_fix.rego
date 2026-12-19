@@ -20,7 +20,9 @@ test_good_input_compliant if {
 test_empty_input_not_compliant if {
 	not data.cis_ubuntu_20_04.network.compliant with input as {}
 	r := data.cis_ubuntu_20_04.network.report with input as {}
-	r.total_violations == 7
+
+	# 7 findings of the network section + 10 controls that read sysctl_parameters.analysis or firewall.type, one each
+	r.total_violations == 17
 }
 
 test_inactive_firewall_without_type_flagged if {

@@ -64,8 +64,16 @@ required_evidence := {
 
 violations contains msg if {
 	some key, ctl in required_evidence
-	is_null(object.get(input_doc, ["user_group", key], null))
+	fact_unknown(["user_group", key])
 	msg := sprintf("CIS %s: evidence missing — user_group.%s not collected", [ctl, key])
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+fact_unknown(path) if is_null(object.get(input_doc, path, null))
+
+fact_unknown(path) if {
+	walk(object.get(input_doc, path, null), [_, x])
+	is_null(x)
 }
 
 # CIS 6.2.1: password hashes must be stored outside /etc/passwd
