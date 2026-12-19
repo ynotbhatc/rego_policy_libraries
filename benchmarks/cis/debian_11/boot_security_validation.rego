@@ -36,10 +36,12 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat([v | some v in aide_violations], [v | some v in grub_violations]),
 	array.concat([v | some v in process_hardening_violations], [v | some v in apparmor_boot_violations]),
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 # Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
 # A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
@@ -285,6 +287,31 @@ apparmor_boot_violations contains msg if {
 	input.apparmor.bootloader_enabled == true
 	not is_string(object.get(input_doc, ["apparmor", "grub_cmdline"], null))
 	msg := "CIS 1.6.1.2: evidence missing — apparmor.grub_cmdline not collected"
+}
+
+# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
+# A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
+control_facts := {
+	"1.3.2": [[["aide", "installed"], []]],
+}
+
+control_facts_violations contains msg if {
+	some id, facts in control_facts
+	some [path, gates] in facts
+	every gate in gates {
+		object.get(input_doc, gate, null) == true
+	}
+	fact_unknown(path)
+	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+fact_unknown(path) if is_null(object.get(input_doc, path, null))
+
+fact_unknown(path) if {
+	walk(object.get(input_doc, path, null), [_, x])
+	is_null(x)
 }
 
 report := {

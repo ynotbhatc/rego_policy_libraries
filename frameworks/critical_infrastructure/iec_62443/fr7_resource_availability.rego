@@ -453,6 +453,10 @@ violations contains "IEC 62443 FR 7 (RA): evidence missing - input.target_sl not
 	not is_number(object.get(_input, "target_sl", null))
 }
 
+violations contains "IEC 62443 SR 7.5 (RA): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
+	not is_number(object.get(_input, "target_sl", null))
+}
+
 compliant if count(violations) == 0
 
 fr7_passing_srs := count([sr |

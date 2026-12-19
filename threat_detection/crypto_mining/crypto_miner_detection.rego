@@ -297,6 +297,55 @@ violations contains "FAIL-CLOSED - no facts supplied (running_processes, install
 # Fail closed: compliant only when the rule below proves it. (Was
 # `default compliant := true` overridden by a false-if-violations rule, which
 # was safe only while the missing-facts violation existed.)
+# The seven detection controls, each read from one list of facts. A control is passed only when the list was
+# collected (a list of objects whose fields the control reads hold the right type) and nothing was detected in it;
+# a list that is missing, null or full of nulls is not evidence of a clean host.
+control_facts := {
+	"miner_processes": ["running_processes", {"name"}],
+	"miner_packages": ["installed_packages", {"name"}],
+	"mining_pool_connections": ["network_connections", {"remote_host"}],
+	"suspicious_connections": ["network_connections", {"remote_port"}],
+	"miner_services": ["systemd_services", {"name"}],
+	"miner_cron_jobs": ["cron_jobs", {"command"}],
+	"miner_config_files": ["suspicious_files", {"path"}],
+}
+
+# {fact: {field: expected type}} from fact_fields
+field_types := {fact: {field: type |
+	some [f, field, type] in fact_fields
+	f == fact
+} |
+	some [fact, _, _] in fact_fields
+}
+
+collected_controls contains c if {
+	some c, spec in control_facts
+	fact := spec[0]
+	is_array(input[fact])
+	every item in input[fact] {
+		is_object(item)
+		every field in spec[1] {
+			type_name(item[field]) == field_types[fact][field]
+		}
+	}
+}
+
+clear_controls contains "miner_processes" if count(miner_process_detected) == 0
+
+clear_controls contains "miner_packages" if count(miner_package_detected) == 0
+
+clear_controls contains "mining_pool_connections" if count(mining_pool_connection) == 0
+
+clear_controls contains "suspicious_connections" if count(suspicious_port_connection) == 0
+
+clear_controls contains "miner_services" if count(miner_service_detected) == 0
+
+clear_controls contains "miner_cron_jobs" if count(miner_cron_detected) == 0
+
+clear_controls contains "miner_config_files" if count(miner_config_detected) == 0
+
+passed_controls := count(collected_controls & clear_controls)
+
 default compliant := false
 
 compliant if {
@@ -364,6 +413,8 @@ compliance_assessment := {
 	"compliant": compliant,
 	"risk_level": risk_level,
 	"total_violations": count(violations),
+	"controls": sort([c | some c, _ in control_facts]),
+	"passed_controls": passed_controls,
 	"violations": violations,
 	"findings": {
 		"miner_processes": miner_process_detected,

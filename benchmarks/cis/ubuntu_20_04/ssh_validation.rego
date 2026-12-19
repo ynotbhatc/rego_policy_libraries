@@ -43,10 +43,12 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat([v | some v in config_violations], [v | some v in crypto_violations]),
 	[v | some v in permission_violations],
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 # Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
 # A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
@@ -442,6 +444,49 @@ permission_violations contains msg if {
 	some i, key in input.ssh[lst]
 	not is_object(key)
 	msg := sprintf("CIS %s: evidence missing — ssh.%s[%d] is not an object (got %s)", [ctl, lst, i, type_name(key)])
+}
+
+# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
+# A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
+control_facts := {
+	"5.2.4": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.5": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.6": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.7": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.8": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.9": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.10": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.11": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.12": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.13": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.14": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.15": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.16": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.17": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.18": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.19": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.20": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.21": [[["ssh", "sshd_config_raw"], []]],
+	"5.2.22": [[["ssh", "sshd_config_raw"], []]],
+}
+
+control_facts_violations contains msg if {
+	some id, facts in control_facts
+	some [path, gates] in facts
+	every gate in gates {
+		object.get(input_doc, gate, null) == true
+	}
+	fact_unknown(path)
+	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+fact_unknown(path) if is_null(object.get(input_doc, path, null))
+
+fact_unknown(path) if {
+	walk(object.get(input_doc, path, null), [_, x])
+	is_null(x)
 }
 
 report := {

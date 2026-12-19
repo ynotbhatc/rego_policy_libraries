@@ -268,14 +268,33 @@ evidence := {
 
 _object_keys := {"iam_policy", "compute_project"}
 
-# A project IAM policy always carries bindings; {} is not evidence.
-present("iam_policy") if count(object.get(object.get(input, "iam_policy", {}), "bindings", [])) > 0
+# A row (or an object) holds evidence when at least one of its leaves is a value: a resource whose every field is
+# null was not collected, whatever shape the collector gave it.
+_has_value(x) if {
+	walk(x, [_, leaf])
+	not is_object(leaf)
+	not is_array(leaf)
+	leaf != null
+}
 
-present("compute_project") if is_object(input.compute_project)
+# A project IAM policy always carries bindings, each with a role; {} is not evidence.
+present("iam_policy") if {
+	some b in object.get(object.get(input, "iam_policy", {}), "bindings", [])
+	object.get(b, "role", null) != null
+}
 
+present("compute_project") if {
+	is_object(input.compute_project)
+	_has_value(input.compute_project)
+}
+
+# A list is evidence when every element is a resource with a value (the empty list is "no resources of this kind").
 present(k) if {
 	not k in _object_keys
 	is_array(input[k])
+	every row in input[k] {
+		_has_value(row)
+	}
 }
 
 missing_evidence contains [id, k] if {

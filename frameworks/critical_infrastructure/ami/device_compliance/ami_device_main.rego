@@ -66,18 +66,25 @@ _upstream := _t.compliance_report
 # (2), communications (3), tamper and secure boot (4). Keep in step with the
 # module. One control set per device assessed, one set when nothing was, and
 # never fewer controls than findings: the store derives passed = total - failed.
-_controls_per_device := 16
+_controls_per_device := object.get(_upstream, "checks_per_device", 16)
 
 _devices := object.get(_upstream, "total_devices", 0)
 
 total_controls := max([_controls_per_device * max([_devices, 1]), count(_violations)])
+
+# A check passes only on the evidence its device reported (the module counts them per device); with no device list
+# nothing was assessed and every check counts as failed. The finding count is the floor of the failed count.
+_passed := min([object.get(_upstream, "passed_checks", 0), total_controls - min([total_controls, count(_violations)])])
+
+_failed := total_controls - _passed
 
 compliance_report := object.union(_upstream, {
 	"framework_key": "ami_device",
 	"compliant": _compliant,
 	"violations": _violations,
 	"violation_count": count(_violations),
-	"failed_controls": min([total_controls, count(_violations)]),
+	"failed_controls": _failed,
+	"passed_controls": _passed,
 	"total_controls": total_controls,
 	"facts_supplied": _facts_supplied,
 })

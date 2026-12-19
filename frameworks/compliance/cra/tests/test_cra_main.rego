@@ -1003,7 +1003,8 @@ test_main_report_is_defined_and_not_compliant_on_degenerate_input if {
 		r.compliant == false
 		r.total_controls == 194
 		r.violation_count == 142
-		r.failed_controls == 142
+		r.failed_controls == 194
+		r.passed_controls == 0
 		r.good_practice_count == 22
 		r.good_practice_met == false
 	}

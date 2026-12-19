@@ -204,3 +204,20 @@ test_sysctl_without_a_name_fails_baseline if {
 	r := main.compliance_report with input as bad
 	r.baseline_compliant == false
 }
+
+# A control nobody could assess is not a passed control (scripts/check_bad_input_fails.py, unassessed-pass).
+test_no_pod_manifest_counts_every_control_failed if {
+	every inp in [{}, {"pod": null}, {"pod": {"spec": null}}] {
+		r := data.k8s_pss.main.compliance_report with input as inp
+		r.failed_controls == 18
+		r.passed_controls == 0
+		r.compliant == false
+	}
+}
+
+# one control raises a finding per offending container but is one failed control
+test_failed_controls_count_controls_not_findings if {
+	r := data.k8s_pss.main.compliance_report with input as {"pod": {"spec": {"containers": [{"name": "a"}, {"name": "b"}]}}}
+	r.violation_count > r.failed_controls
+	r.failed_controls <= 18
+}

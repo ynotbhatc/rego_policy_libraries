@@ -93,7 +93,31 @@ default _sections := {}
 
 _sections := bench.module_status
 
-_total_controls := 163
+# The control ids this policy set evaluates (every id a finding of the modules can carry; a section line such as
+# "CIS 3.x" is not one). The total is this set, so a control that no finding can fail is not counted as passed.
+_control_ids := {
+	"1.1.1", "1.1.2", "1.1.22", "1.1.24", "1.2.1", "1.2.2", "1.3.1", "1.3.2",
+	"1.4.1", "1.4.2", "1.4.3", "1.5.1", "1.5.2", "1.5.3", "1.5.4", "1.6.1.1",
+	"1.6.1.2", "1.6.1.3", "1.6.1.4", "1.7.1", "1.7.2", "1.7.3", "1.7.4", "1.7.5",
+	"1.7.6", "1.8.1", "1.8.2", "1.8.3", "1.8.4", "2.1.1", "2.2.1", "2.2.2",
+	"2.2.4", "2.2.12", "2.3.1", "2.3.2", "2.3.4", "3.1.1", "3.1.2", "3.2.1",
+	"3.2.2", "3.2.3", "3.2.4", "3.2.5", "3.2.7", "3.2.8", "3.2.9", "3.3.1",
+	"3.3.2", "3.5.1.1", "4.1.1.1", "4.1.1.2", "4.1.1.3", "4.1.1.4", "4.1.2.1", "4.1.2.2",
+	"4.1.2.3", "4.1.3.21", "4.1.4.1", "4.1.4.2", "4.2.1.1", "4.2.1.2", "4.2.1.3", "4.2.1.4",
+	"4.2.1.5", "4.2.1.6", "4.2.2.1", "4.2.2.2", "4.2.2.3", "4.2.3", "5.1.1", "5.1.2",
+	"5.1.3", "5.1.4", "5.1.5", "5.1.6", "5.1.7", "5.1.8", "5.1.9", "5.2.1",
+	"5.2.2", "5.2.3", "5.2.4", "5.2.5", "5.2.6", "5.2.7", "5.2.8", "5.2.9",
+	"5.2.10", "5.2.11", "5.2.12", "5.2.13", "5.2.14", "5.2.15", "5.2.16", "5.2.17",
+	"5.2.18", "5.2.19", "5.2.20", "5.2.21", "5.2.22", "5.3.1", "5.3.2", "5.3.3",
+	"5.3.4", "5.3.5", "5.3.6", "5.3.7", "5.3.8", "5.4.1.1", "5.4.1.2", "5.4.2",
+	"5.4.3", "5.4.4", "5.5.1", "5.5.2", "5.5.3", "5.5.4", "5.5.5", "5.6",
+	"6.1.2", "6.1.4", "6.1.6", "6.1.8", "6.1.10", "6.1.11", "6.1.12", "6.1.13",
+	"6.1.14", "6.2.1", "6.2.2", "6.2.3", "6.2.4", "6.2.5", "6.2.6", "6.2.7",
+	"6.2.8", "6.2.9", "6.2.10", "6.2.11", "6.2.12", "6.2.13", "6.2.14", "6.2.15",
+	"6.2.16",
+}
+
+_total_controls := count(_control_ids)
 
 _violations := array.concat(_bench_violations, [_no_facts_msg]) if not _facts_supplied
 
@@ -108,12 +132,28 @@ _violation_control_id(v) := m[0][1] if {
 
 _violation_control_id(v) := v if not regex.match(`^(?:CIS\s+)?(?:L[12]\s+)?[0-9]+`, v)
 
-_failing_control_ids := {_violation_control_id(v) | some v in _bench_violations}
+_failing_control_ids := {id |
+	some v in _bench_violations
+	id := _violation_control_id(v)
+	id in _control_ids
+}
 
 # No facts => every control is unverified, which counts as failed, not passed.
+default _failed := 0
+
 _failed := _total_controls if not _facts_supplied
 
-_failed := min([_total_controls, count(_failing_control_ids)]) if _facts_supplied
+_failed := count(_failing_control_ids) if {
+	_facts_supplied
+	count(_failing_control_ids) > 0
+}
+
+# Findings that name no control of the set (a section line such as "CIS 3.x") still fail the report.
+_failed := 1 if {
+	_facts_supplied
+	count(_failing_control_ids) == 0
+	count(_bench_violations) > 0
+}
 
 # Clamp: more violations than known controls must not yield a negative count.
 _passed := max([0, _total_controls - _failed])
