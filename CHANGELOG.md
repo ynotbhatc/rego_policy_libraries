@@ -8,6 +8,59 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: policies that passed on missing or unfinished evidence, and the SAP baseline
+
+Found while writing a passing test input for every framework that had none. Each change has tests.
+
+**What a collector or caller must send**
+
+- **SAP ABAP baseline:** `input.sap.abap.software_components.SAP_BASIS` (the release, `"757"`). Without it
+  `DISCL-O_b.2` fails and the release-bound checks all stay in scope.
+- **Digital sovereignty:** every list section as a list, empty when there is none (`software_components`,
+  `update_mechanisms`, `code_repositories`, `personnel`, `vendor_access`, `support_contracts`, `network_segments`,
+  `cloud_providers`, `hardware_components`, `infrastructure_components`,
+  `vendor_lock_in_assessment.proprietary_api_dependencies`, `geopolitical_risk.geopolitical_event_triggers`,
+  `geopolitical_risk.country_exit_procedures`), and on each row its classification and yes/no facts.
+
+**Results that were wrong**
+
+- **AI governance (`ai_governance`):** a medium, high or critical action with no approval yet (`pending_approval`) was
+  reported compliant. Only `allow` and `allow_with_logging` pass now. A scope or rate limit sent as text passed any
+  count; it must be a number.
+- **AMI device compliance (`ami_device`):** without `device_standards.minimum_firmware_version` the firmware finding
+  disappeared and the fleet was compliant. It is now `evidence missing`.
+- **SAP ABAP baseline (`sap_abap_baseline`):** the importer dropped the join that says which systems a check is for.
+  - USRCTR-A_a.1 to .4 are two alternatives and were all required, so no system could be compliant at profile standard
+    or extended. One parameter `ALL` and the other `OFF` or empty now passes, either way round.
+  - Checks for one release range failed systems outside it. They are `not_applicable` when the facts show that;
+    `results` has this new value, projections list it, and the report counts `not_applicable_controls`. A missing or
+    unreadable release sets nothing aside.
+  - `DISCL-O_b.2` passed for any value, and `SSO-A_d` accepted `1` on kernel 916 and later. Each of SAP's variants now
+    counts only on its own release.
+- **Digital sovereignty (`digital_sovereignty`):** an absent list, a row without its classification or flag, and a date
+  in the future no longer pass. An unrecognised classification is read as the strictest. The `controls` map shows
+  `false` for a control that has an evidence finding.
+- **NCSC CAF (`ncsc_caf`):** B3.b needs `unencrypted_protocols_in_use` as a list; an empty text passed as "none".
+- **Estate continuity (`estate_continuity`):** a retired host whose last successful answer has no readable time is
+  `invalid_record`, not `retired`.
+- **DORA and FISMA:** `compliance_score` was 100 beside `compliant: false` when only an input-contract finding was open.
+  It is at most 99 then.
+
+### Changed — every framework report carries the control counts
+
+- **`total_controls`, `failed_controls` and `passed_controls` are in 22 more reports**, so every framework key has the
+  report shape the README describes: `aca_155_260`, `apra_cps234`, `bnm_rmit`, `c2m2`, `cert_in`, `cis_mcp_server`,
+  `cisa_ssdaf`, `dcc`, `dfars_7012`, `dpdp`, `eo_14028`, `far_cyber`, `fedramp_20x`, `ftc_red_flags`, `hkma_trm`,
+  `iso_42005`, `mas_trm`, `meti_csm`, `nist.sp800_171_r2`, `owasp_llm`, `provider_change`, `sap_abap_baseline`. Nothing
+  was removed. Microsoft 365 (`cis_m365_v7`) still has no `compliant`, by design.
+
+### Added — input schemas with types for every framework key
+
+- No schema is `paths-only` any more (50 were): each framework has a test input that passes it, which gives the nested
+  names and types. Two Cisco NX-OS STIGs have a rule DISA's text leaves open on every device; their types come from the
+  input that passes every other rule.
+- The bad-input harness mutates these inputs too, which is how the defects above were found.
+
 ### Changed — read first: eight CMMC Level 2 practices read benchmark results through their own Rev 2 controls
 
 - **The composed map `cmmc_l2_via_800_171_r3` put some benchmark gaps on the wrong practice.** It joined a practice (an
