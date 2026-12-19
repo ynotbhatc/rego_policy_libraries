@@ -210,7 +210,7 @@ ADVISORY_KEY = re.compile(r"advisor|good_practice", re.I)
 # accepted cases
 MIN_REASON = 25
 # documents that hold no evidence at all: nothing, or every fact null
-NO_EVIDENCE = {"empty", "no_input", "keys_null", "refs_null"}
+NO_EVIDENCE = {"empty", "no_input", "unrelated_key", "keys_null", "refs_null"}
 ACCEPT_KINDS = ("pass", "fewer-findings", "score-rise", "unassessed-pass")
 TRIVIAL_REASON = re.compile(
     r"^\W*(correct |working |works )?(by design|as designed|as intended|n/?a|none|intended|expected( behaviou?r)?|ok(ay)?|fine|"
@@ -803,7 +803,7 @@ def module_refs(eps, layout, ev):
 
 
 def base_cases(keys):
-    cases = [("empty", {}), ("no_input", None)]
+    cases = [("empty", {}), ("no_input", None), ("unrelated_key", {"unrelated_key_the_module_never_reads": 1})]
     if keys:
         cases += [("keys_null", {k: None for k in keys}), ("keys_str_true", {k: "true" for k in keys}),
                   ("keys_str_num", {k: "1" for k in keys})]
