@@ -59,12 +59,23 @@ default _upstream := {}
 
 _upstream := _t.compliance_report
 
+# Control counts come from the upstream report (per control, never from the finding count). Without facts nothing was
+# assessed: every control is failed and none passed. A non-compliant report counts at least one failed control.
+_total := object.get(_upstream, "total_controls", 0)
+
+_failed := _total if not _facts_supplied
+
+_failed := max([object.get(_upstream, "failed_controls", 0), min([1, count(_violations)])]) if _facts_supplied
+
+_passed := (_total - _failed) - object.get(_upstream, "not_applicable_controls", 0)
+
 compliance_report := object.union(_upstream, {
 	"framework_key": "nist_ai_rmf",
 	"compliant": _compliant,
 	"violations": _violations,
 	"violation_count": count(_violations),
-	"failed_controls": min([object.get(_upstream, "total_controls", count(_violations)), count(_violations)]),
+	"failed_controls": _failed,
+	"passed_controls": _passed,
 	"facts_supplied": _facts_supplied,
 })
 

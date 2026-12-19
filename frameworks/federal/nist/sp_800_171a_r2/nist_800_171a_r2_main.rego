@@ -1516,6 +1516,8 @@ compliance_report := {
 	"source": source,
 	"compliant": compliant,
 	"total_controls": count(determinations),
+	"passed_controls": count({id | some id; _ = determinations[id]; _true(id)}),
+	"failed_controls": count({id | some id; _ = determinations[id]; not _true(id)}),
 	"standard_total": 320, # measured in the PDF (297 labelled + 23 unlabelled); the PDF itself states no total
 	"determinations_total": count(determinations),
 	"determinations_satisfied": count({id | some id; _ = determinations[id]; _true(id)}),

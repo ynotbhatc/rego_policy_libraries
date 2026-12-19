@@ -47,7 +47,7 @@ _gap := _ev("gap", ["R-1", "R-2"], ["R-2"])
 
 # The keys of the report before benchmark results existed; with none supplied it must have exactly these.
 _report_keys := {
-	"framework", "version", "source", "assessed_at", "compliant", "total_controls", "standard_total",
+	"framework", "version", "source", "assessed_at", "compliant", "total_controls", "failed_controls", "passed_controls", "standard_total",
 	"subcategories_satisfied", "basis_counts", "functions_total", "categories_total", "withdrawn_subcategories",
 	"withdrawn_categories", "functions", "categories", "subcategories", "function_summary", "legacy_fact_checks",
 	"violation_count", "violations",

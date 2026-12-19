@@ -254,6 +254,10 @@ failed_control_ids := {id |
 
 failed_controls := count(failed_control_ids & evaluated_controls)
 
+# Passed: the evaluated ids whose per-control status is "pass" (no finding; every family check is fail-closed, so a
+# missing fact is a finding). passed + failed = total; on empty input passed is 0.
+passed_controls := count([id | some id, st in _status_of; st == "pass"])
+
 compliant if count(violations) == 0
 
 # Per-control results: one row per evaluated id, passes included, in natural id order.
@@ -351,6 +355,7 @@ compliance_report := object.union(
 		"assessed_at": assessed_at,
 		"total_controls": total_controls,
 		"failed_controls": failed_controls,
+		"passed_controls": passed_controls,
 		"failed_control_ids": sort(failed_control_ids),
 		"coverage": {
 			"catalog": "NIST SP 800-53 Rev 5, OSCAL release 5.2.0",

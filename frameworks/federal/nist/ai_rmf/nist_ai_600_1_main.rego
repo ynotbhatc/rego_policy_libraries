@@ -1559,6 +1559,22 @@ risk_rollup[t] := r if {
 # actions whose printed risk tags do not resolve to the 12 Section 2 risks (kept verbatim, not in risk_rollup)
 other_tags := {aid: a.other_tags | some aid, a in actions; a.other_tags}
 
+# Control counts: one control per suggested action. Out of scope (gate declared false) every action is not
+# applicable: it is in neither passed nor failed. With the gate undeclared the profile cannot be scoped and every
+# action is failed. In scope, an action passes only when its attestation is true. A finding that names no action
+# (unknown action id) still makes the report non-compliant, so at least one control is then counted as failed.
+not_applicable_controls := count(actions) if not_applicable
+
+else := 0
+
+_attested_actions := count({aid | some aid, _ in actions; _satisfied(aid)})
+
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([(count(actions) - not_applicable_controls) - _attested_actions, _failed_floor])
+
+passed_controls := (count(actions) - not_applicable_controls) - failed_controls
+
 compliance_report := {
 	"framework": "NIST AI 600-1 Generative AI Profile",
 	"version": "July 2024",
@@ -1567,6 +1583,9 @@ compliance_report := {
 	"applicable": _status == "applicable",
 	"compliant": compliant,
 	"total_controls": count(actions),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
+	"not_applicable_controls": not_applicable_controls,
 	"standard_total": 212, # suggested actions in AI 600-1 Section 3
 	"actions_satisfied": count({aid | some aid; _ = actions[aid]; _satisfied(aid)}),
 	"gai_risks_total": count(gai_risks),

@@ -204,6 +204,8 @@ compliance_report := {
 	"source": source,
 	"compliant": compliant,
 	"total_controls": count(tasks),
+	"passed_controls": count({id | some id; _ = tasks[id]; _true(id)}),
+	"failed_controls": count({id | some id; _ = tasks[id]; not _true(id)}),
 	"standard_total": 12, # TASK 1-1 .. TASK 4-2 printed in Chapter 3 and Appendix E
 	"tasks_satisfied": count({id | some id; _ = tasks[id]; _true(id)}),
 	"tiers": ["Tier 1 - Organization", "Tier 2 - Mission / Business Processes", "Tier 3 - Information Systems"],

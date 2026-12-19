@@ -21,7 +21,7 @@ _bench_input := object.union(fully_compliant_input, {"findings": [{"stig_id": "R
 # The report's keys before benchmark results existed; the byte-for-byte comparison with the previous release
 # is in the pull request, this keeps the set from growing unnoticed.
 _report_keys := {
-	"framework", "version", "release", "regulation", "assessed_at", "total_controls", "failed_controls", "failed_control_ids",
+	"framework", "version", "release", "regulation", "assessed_at", "total_controls", "failed_controls", "passed_controls", "failed_control_ids",
 	"coverage", "control_results", "control_result_counts", "baseline_results", "violations", "violation_count",
 	"compliant", "families_evaluated", "family_summary",
 }

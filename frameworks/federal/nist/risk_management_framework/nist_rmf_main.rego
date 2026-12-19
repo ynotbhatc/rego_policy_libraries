@@ -789,12 +789,25 @@ step_reports[s] := r if {
 	}
 }
 
+# Control counts: a control is a task. Not applicable (its gate declared false) is in neither passed nor failed. A
+# finding that names no task (undeclared gate, unknown task id) still makes the report non-compliant, so at least
+# one control is then counted as failed.
+_not_applicable_n := count({id | some id, _ in tasks; _status(id) == "not_applicable"})
+
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count({id | some id, _ in tasks; _status(id) == "not_satisfied"}), _failed_floor])
+
+passed_controls := (count(tasks) - _not_applicable_n) - failed_controls
+
 compliance_report := {
 	"framework": "NIST SP 800-37 Rev 2 Risk Management Framework",
 	"standard": "NIST SP 800-37 Rev 2 — Risk Management Framework for Information Systems and Organizations (December 2018), Chapter 3 tasks",
 	"source": source,
 	"compliant": compliant,
 	"total_controls": count(tasks),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"standard_total": 47, # RMF tasks printed in Chapter 3 (P-1..P-18, C-1..C-3, S-1..S-6, I-1..I-2, A-1..A-6, R-1..R-5, M-1..M-7)
 	"tasks_satisfied": count({id | some id; _ = tasks[id]; _status(id) == "satisfied"}),
 	"tasks_not_applicable": count({id | some id; _ = tasks[id]; _status(id) == "not_applicable"}),
