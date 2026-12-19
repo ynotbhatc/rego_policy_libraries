@@ -81,6 +81,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **README and the site no longer call the policies "production-ready".** COVERAGE.md labels 267 of the 277
+  framework keys experimental (not yet run on real evidence), so the claim did not hold. The count line now reads
+  "**1,253 Rego policies**" and points to COVERAGE.md for each framework's label. The site's header prints
+  the label counts, generated from `scripts/coverage_labels.json`. `count_controls.py --check-readme` and
+  `build_site.py` read the new wording, and `build_site.py` now fails instead of printing an old fallback count
+  when the README line is missing.
+- **CIS RHEL 9: the docs described a default profile that the module does not have.** `README.md` and
+  `examples/rhel9/README.md` said a run without a profile was scoped to Level 1 server (263 controls). The module
+  has had no default since the profile change listed below: an absent profile puts all 352 recommendations
+  in scope, reports `"profile": "unrecognised"`, and is never compliant. With facts but no profile it also reports
+  `PROFILE NOT SELECTED`. The docs are corrected. The module is unchanged. `examples/rhel9/check.sh`, which CI
+  runs, now asserts the no-facts run (352 of 352 failed), the sample without a profile (352 in scope, 25
+  failed) and the sample at `level1_server` (263, 19 failed).
+
 - **Eleven CIS tests asserted nothing about `in_scope` (#451).** `opa fmt` on OPA 1.10.0 drops the brackets in
   `c.in_scope == (c.status != "not_applicable")`, which then always holds. The assertion is written in a form both
   supported OPA versions leave alone, in the tests and in the two generators; no policy defect was behind it.

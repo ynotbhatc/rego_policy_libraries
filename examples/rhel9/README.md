@@ -15,7 +15,7 @@ opa eval -d benchmarks/cis/rhel_9 -i examples/rhel9/facts.json -f pretty 'data.c
 ## What the output means
 
 - `compliant` is `false`: at least one control failed.
-- `total_controls` is 352, every recommendation in CIS RHEL 9 v3.0.0, because the file sets `"profile": "level2_server"`. Remove that line and you get the default, Level 1 server (263 controls).
+- `total_controls` is 352, every recommendation in CIS RHEL 9 v3.0.0, because the file sets `"profile": "level2_server"`. There is no default profile: remove that line and every recommendation stays in scope (352), the report says `"profile": "unrecognised"`, adds a `PROFILE NOT SELECTED` violation and is never compliant. Set `"profile": "level1_server"` to get Level 1 server, 263 controls (19 of them fail on this host).
 - `failed_controls` is 25 and `passed_controls` is 327.
 - `violations` has one line per failing control, starting with the control id.
 - `section_results` gives the same picture per section. `sections_not_assessed` is empty because every section received input. `missing_inputs` names older, alternative input keys; a section needs only one of its keys, so entries there are not findings.

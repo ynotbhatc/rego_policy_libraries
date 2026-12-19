@@ -4,7 +4,7 @@ Ready-to-run compliance checks for [Open Policy Agent](https://www.openpolicyage
 
 It covers the benchmarks and regulations most teams are asked about: CIS Benchmarks and DISA STIGs for Linux, Windows, cloud, containers, databases and network gear; NIST, ISO 27001, SOC 2, PCI DSS, HIPAA, GDPR, NERC CIP, IEC 62443, FedRAMP, CMMC, the EU AI Act, and regional rules from the UK, EU, India, Japan, Singapore, Malaysia, Hong Kong and Australia. The full list is in [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md).
 
-**1,253 production-ready Rego policies** (3,241 including tests) holding **34,457 control-level checks** across 239 framework catalogs. CI recounts these numbers on every merge and fails if this line drifts. The check count is a per-file measure, not a count of distinct requirements in the standards: [what it is and is not](docs/COMPARISON.md#what-the-count-is-and-is-not). How that compares with other open libraries: [docs/COMPARISON.md](docs/COMPARISON.md).
+**1,253 Rego policies** (3,241 including tests) holding **34,457 control-level checks** across 239 framework catalogs. CI recounts these numbers on every merge and fails if this line drifts. The check count is a per-file measure, not a count of distinct requirements in the standards: [what it is and is not](docs/COMPARISON.md#what-the-count-is-and-is-not). How that compares with other open libraries: [docs/COMPARISON.md](docs/COMPARISON.md). Most frameworks have not yet been run against real systems. [COVERAGE.md](COVERAGE.md) gives each one a label (validated, partial or experimental) and lists the policy files that still have no unit tests; treat the results of an experimental framework as unverified.
 
 [![control-level checks](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fynotbhatc%2Frego_policy_libraries%2Fmain%2Fdocs%2Fmetrics.json)](docs/COMPARISON.md)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -66,8 +66,9 @@ opa eval -d benchmarks/cis/rhel_9 -f pretty 'data.cis_rhel9.main.compliance_repo
 
 ```
 "compliant": false,
-"failed_controls": 263,
-"total_controls": 263,
+"failed_controls": 352,
+"profile": "unrecognised",
+"total_controls": 352,
 "violations": [
   "1.1.1.1: evidence missing — disabled_filesystem_modules.modules[cramfs] not collected",
   ...
@@ -75,7 +76,7 @@ opa eval -d benchmarks/cis/rhel_9 -f pretty 'data.cis_rhel9.main.compliance_repo
 ]
 ```
 
-That is the one rule every framework here follows: no facts means non-compliant with a reason, never a silent pass. (The count is 263 here because the default profile is Level 1 server; the sample asks for Level 2 server, all 352 recommendations.)
+That is the one rule every framework here follows: no facts means non-compliant with a reason, never a silent pass. (There is no default profile. With no `profile` in the input every recommendation is in scope, all 352, and the report says `"profile": "unrecognised"`. Send `"profile": "level1_server"` to get the 263 Level 1 server recommendations; the sample sends `level2_server`.)
 
 Prefer a running server? Pull the pre-built bundle instead of cloning:
 
