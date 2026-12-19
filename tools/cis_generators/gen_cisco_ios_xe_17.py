@@ -128,7 +128,7 @@ def R(x):
     return "`" + x + "`"
 
 
-LN_EV = [f"is_array({P}.lines)", f"count({P}.lines) > 0"]
+LN_EV = [f"is_array({P}.lines)", f"count({P}.lines) > 0", f"every l in {P}.lines {{ is_string(l) }}"]
 SEC_EV = [f"is_array({P}.sections)"]
 VTY_EV = SEC_EV + ["count(_vty) > 0"]
 LN, SEC = "ios_xe_config.lines", "ios_xe_config.sections"

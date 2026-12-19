@@ -254,6 +254,7 @@ default e_1_1_1 := false
 e_1_1_1 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.1.1: evidence missing — ios_xe_config.lines not collected" if {
@@ -279,6 +280,7 @@ default e_1_1_2 := false
 e_1_1_2 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.1.2: evidence missing — ios_xe_config.lines not collected" if {
@@ -304,6 +306,7 @@ default e_1_1_3 := false
 e_1_1_3 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.1.3: evidence missing — ios_xe_config.lines not collected" if {
@@ -358,6 +361,7 @@ default e_1_1_5 := false
 e_1_1_5 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.1.5: evidence missing — ios_xe_config.lines not collected" if {
@@ -383,6 +387,7 @@ default e_1_1_6 := false
 e_1_1_6 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.1.6: evidence missing — ios_xe_config.lines not collected" if {
@@ -408,6 +413,7 @@ default e_1_1_7 := false
 e_1_1_7 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.1.7: evidence missing — ios_xe_config.lines not collected" if {
@@ -433,6 +439,7 @@ default e_1_1_8 := false
 e_1_1_8 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.1.8: evidence missing — ios_xe_config.lines not collected" if {
@@ -458,6 +465,7 @@ default e_1_1_9 := false
 e_1_1_9 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.1.9: evidence missing — ios_xe_config.lines not collected" if {
@@ -483,6 +491,7 @@ default e_1_1_10 := false
 e_1_1_10 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.1.10: evidence missing — ios_xe_config.lines not collected" if {
@@ -508,6 +517,7 @@ default e_1_2_1 := false
 e_1_2_1 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.2.1: evidence missing — ios_xe_config.lines not collected" if {
@@ -712,6 +722,7 @@ default e_1_2_9 := false
 e_1_2_9 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.2.9: evidence missing — ios_xe_config.lines not collected" if {
@@ -744,6 +755,7 @@ default e_1_2_10 := false
 e_1_2_10 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.2.10: evidence missing — ios_xe_config.lines not collected" if {
@@ -841,6 +853,7 @@ default e_1_3_4 := false
 e_1_3_4 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.3.4: evidence missing — ios_xe_config.lines not collected" if {
@@ -866,6 +879,7 @@ default e_1_4_1 := false
 e_1_4_1 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.4.1: evidence missing — ios_xe_config.lines not collected" if {
@@ -891,6 +905,7 @@ default e_1_4_2 := false
 e_1_4_2 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.4.2: evidence missing — ios_xe_config.lines not collected" if {
@@ -916,6 +931,7 @@ default e_1_4_3 := false
 e_1_4_3 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.4.3: evidence missing — ios_xe_config.lines not collected" if {
@@ -953,6 +969,7 @@ default e_1_5_2 := false
 e_1_5_2 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.5.2: evidence missing — ios_xe_config.lines not collected" if {
@@ -978,6 +995,7 @@ default e_1_5_3 := false
 e_1_5_3 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.5.3: evidence missing — ios_xe_config.lines not collected" if {
@@ -1003,6 +1021,7 @@ default e_1_5_4 := false
 e_1_5_4 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.5.4: evidence missing — ios_xe_config.lines not collected" if {
@@ -1028,6 +1047,7 @@ default e_1_5_5 := false
 e_1_5_5 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.5.5: evidence missing — ios_xe_config.lines not collected" if {
@@ -1069,6 +1089,7 @@ default e_1_5_7 := false
 e_1_5_7 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.5.7: evidence missing — ios_xe_config.lines not collected" if {
@@ -1098,6 +1119,7 @@ default e_1_5_8 := false
 e_1_5_8 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.5.8: evidence missing — ios_xe_config.lines not collected" if {
@@ -1123,6 +1145,7 @@ default e_1_5_9 := false
 e_1_5_9 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_management_plane contains "1.5.9: evidence missing — ios_xe_config.lines not collected" if {
@@ -1161,6 +1184,7 @@ default e_2_1_1_1_1 := false
 e_2_1_1_1_1 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.1.1.1.1: evidence missing — ios_xe_config.lines not collected" if {
@@ -1187,6 +1211,7 @@ default e_2_1_1_1_2 := false
 e_2_1_1_1_2 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.1.1.1.2: evidence missing — ios_xe_config.lines not collected" if {
@@ -1227,6 +1252,7 @@ default e_2_1_1_1_4 := false
 e_2_1_1_1_4 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.1.1.1.4: evidence missing — ios_xe_config.lines not collected" if {
@@ -1252,6 +1278,7 @@ default e_2_1_1_1_5 := false
 e_2_1_1_1_5 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.1.1.1.5: evidence missing — ios_xe_config.lines not collected" if {
@@ -1277,6 +1304,7 @@ default e_2_1_1_2 := false
 e_2_1_1_2 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.1.1.2: evidence missing — ios_xe_config.lines not collected" if {
@@ -1302,6 +1330,7 @@ default e_2_1_2 := false
 e_2_1_2 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.1.2: evidence missing — ios_xe_config.lines not collected" if {
@@ -1327,6 +1356,7 @@ default e_2_1_3 := false
 e_2_1_3 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.1.3: evidence missing — ios_xe_config.lines not collected" if {
@@ -1352,6 +1382,7 @@ default e_2_1_4 := false
 e_2_1_4 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.1.4: evidence missing — ios_xe_config.lines not collected" if {
@@ -1377,6 +1408,7 @@ default e_2_1_5 := false
 e_2_1_5 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.1.5: evidence missing — ios_xe_config.lines not collected" if {
@@ -1402,6 +1434,7 @@ default e_2_1_6 := false
 e_2_1_6 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.1.6: evidence missing — ios_xe_config.lines not collected" if {
@@ -1427,6 +1460,7 @@ default e_2_1_7 := false
 e_2_1_7 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.1.7: evidence missing — ios_xe_config.lines not collected" if {
@@ -1479,6 +1513,7 @@ default e_2_2_2 := false
 e_2_2_2 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.2.2: evidence missing — ios_xe_config.lines not collected" if {
@@ -1504,6 +1539,7 @@ default e_2_2_3 := false
 e_2_2_3 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.2.3: evidence missing — ios_xe_config.lines not collected" if {
@@ -1529,6 +1565,7 @@ default e_2_2_4 := false
 e_2_2_4 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.2.4: evidence missing — ios_xe_config.lines not collected" if {
@@ -1554,6 +1591,7 @@ default e_2_2_5 := false
 e_2_2_5 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.2.5: evidence missing — ios_xe_config.lines not collected" if {
@@ -1579,6 +1617,7 @@ default e_2_2_6 := false
 e_2_2_6 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.2.6: evidence missing — ios_xe_config.lines not collected" if {
@@ -1604,6 +1643,7 @@ default e_2_2_7 := false
 e_2_2_7 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.2.7: evidence missing — ios_xe_config.lines not collected" if {
@@ -1630,6 +1670,7 @@ default e_2_2_8 := false
 e_2_2_8 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.2.8: evidence missing — ios_xe_config.lines not collected" if {
@@ -1655,6 +1696,7 @@ default e_2_3_1_1 := false
 e_2_3_1_1 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.3.1.1: evidence missing — ios_xe_config.lines not collected" if {
@@ -1680,6 +1722,7 @@ default e_2_3_1_2 := false
 e_2_3_1_2 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.3.1.2: evidence missing — ios_xe_config.lines not collected" if {
@@ -1705,6 +1748,7 @@ default e_2_3_1_3 := false
 e_2_3_1_3 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.3.1.3: evidence missing — ios_xe_config.lines not collected" if {
@@ -1731,6 +1775,7 @@ default e_2_3_1_4 := false
 e_2_3_1_4 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.3.1.4: evidence missing — ios_xe_config.lines not collected" if {
@@ -1756,6 +1801,7 @@ default e_2_3_2 := false
 e_2_3_2 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.3.2: evidence missing — ios_xe_config.lines not collected" if {
@@ -1840,6 +1886,7 @@ default e_2_4_3 := false
 e_2_4_3 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.4.3: evidence missing — ios_xe_config.lines not collected" if {
@@ -1865,6 +1912,7 @@ default e_2_4_4 := false
 e_2_4_4 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_control_plane contains "2.4.4: evidence missing — ios_xe_config.lines not collected" if {
@@ -1890,6 +1938,7 @@ default e_3_1_1 := false
 e_3_1_1 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_data_plane contains "3.1.1: evidence missing — ios_xe_config.lines not collected" if {
@@ -1940,6 +1989,7 @@ default e_3_1_3 := false
 e_3_1_3 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 }
 
 _v_data_plane contains "3.1.3: evidence missing — ios_xe_config.lines not collected" if {

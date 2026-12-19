@@ -252,6 +252,7 @@ _native_vlan := object.get(input.esxi, "native_vlan_id", 1)
 _vm_adv_ev if {
 	is_array(input.esxi.vms)
 	every vm in input.esxi.vms {
+		is_string(vm.name)
 		is_object(vm.advanced_settings)
 	}
 }
@@ -2600,7 +2601,11 @@ default e_7_10 := false
 
 e_7_10 if {
 	is_array(input.esxi.vms)
-	every vm in input.esxi.vms { is_array(vm.device_types) }
+	every vm in input.esxi.vms {
+		is_string(vm.name)
+		is_array(vm.device_types)
+		every t in vm.device_types { is_string(t) }
+	}
 }
 
 _v_virtual_machines contains "7.10: evidence missing — esxi.vms[].device_types not collected" if {
@@ -2709,7 +2714,11 @@ default e_7_15 := false
 
 e_7_15 if {
 	is_array(input.esxi.vms)
-	every vm in input.esxi.vms { is_array(vm.device_types) }
+	every vm in input.esxi.vms {
+		is_string(vm.name)
+		is_array(vm.device_types)
+		every t in vm.device_types { is_string(t) }
+	}
 }
 
 _v_virtual_machines contains "7.15: evidence missing — esxi.vms[].device_types not collected" if {

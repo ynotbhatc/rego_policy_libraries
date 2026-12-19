@@ -279,15 +279,33 @@ _daemon_collected if is_object(input.docker.daemon)
 
 default _networks_collected := false
 
-_networks_collected if is_array(input.docker.networks)
+_networks_collected if {
+	is_array(input.docker.networks)
+	every n in input.docker.networks {
+		_nonempty(n.Name)
+		is_string(n.Driver)
+	}
+}
 
 default _containers_collected := false
 
-_containers_collected if is_array(input.docker.containers)
+_containers_collected if {
+	is_array(input.docker.containers)
+	every c in input.docker.containers {
+		is_object(c)
+		_nonempty(c.Id)
+	}
+}
 
 default _images_collected := false
 
-_images_collected if is_array(input.docker.images)
+_images_collected if {
+	is_array(input.docker.images)
+	every i in input.docker.images {
+		is_object(i)
+		_nonempty(i.Id)
+	}
+}
 
 # ── small helpers ────────────────────────────────────────────────────────────
 _nonempty(s) if {
@@ -625,6 +643,8 @@ default e_1_1_2 := false
 e_1_1_2 if {
 	is_array(input.docker.docker_group.members)
 	is_array(input.docker.docker_group.approved_members)
+	every m in input.docker.docker_group.members { is_string(m) }
+	every m in input.docker.docker_group.approved_members { is_string(m) }
 }
 
 _v_host_configuration contains "1.1.2: evidence missing — docker.docker_group.{members,approved_members} not collected" if {
@@ -1257,7 +1277,13 @@ _v_daemon_configuration contains "2.8: a daemon listening on TCP must verify cli
 default r_2_9 := false
 
 r_2_9 if {
+	is_object(_d("default-ulimits", null))
 	count(_d("default-ulimits", {})) > 0
+	every n, u in _d("default-ulimits", {}) {
+		is_string(n)
+		is_number(u.Soft)
+		is_number(u.Hard)
+	}
 }
 
 r_2_9 if {
