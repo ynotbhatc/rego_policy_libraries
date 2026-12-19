@@ -214,7 +214,9 @@ sudo_defaults_has(re) if {
 	regex.match(re, l)
 }
 
-sudo_logfile if sudo_defaults_has(`(^|[\s,])logfile\s*=`)
+# a Defaults line that sets logfile to a non-empty path (the audit procedure's own test; `logfile=` with no
+# value sets nothing)
+sudo_logfile if sudo_defaults_has(`(^|[\s,])logfile\s*=\s*["']?[^\s"',]`)
 
 # every timestamp_timeout on an active Defaults line, in minutes. sudoers takes a decimal fraction (2.5) and
 # a quoted value ("5"), and both are read as written, so 15.5 is over the limit. A value that is not a
@@ -296,10 +298,9 @@ default p_4_3_3 := false
 
 p_4_3_3 if {
 	sudo_logfile
-	not input.sudo.logfile_exists == false
 }
 
-violations contains "4.3.3: evidence missing — sudo.sudoers_content/logfile_exists not collected" if not e_4_3_3
+violations contains "4.3.3: evidence missing — sudo.sudoers_content not collected" if not e_4_3_3
 
 violations contains "4.3.3: not met — a log file for sudo must exist" if {
 	e_4_3_3

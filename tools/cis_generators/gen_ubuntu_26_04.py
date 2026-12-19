@@ -1237,7 +1237,7 @@ def shadow_rule(defs_path, defs_cond, user_cond, good_def, bad_def, good_user):
 put("5.4.1.1", "password expiration is", shadow_rule(["pam", "pass_max_days"], ['v >= 1', 'v <= 365'],
     'u.max_days >= 1; u.max_days <= 365', 365, 99999, {"max_days": 365}))
 put("5.4.1.2", "minimum password days", attest("minimum_password_days_reviewed"))
-put("5.4.1.3", "warning days", shadow_rule(["pam", "pass_warn_age"], ['v >= 7'], 'u.warn_days >= 7', 7, 3, {"warn_days": 7}))
+put("5.4.1.3", "warning days", shadow_rule(["pam", "pass_warn_age"], ['v >= 7'], 'is_number(u.warn_days); u.warn_days >= 7', 7, 3, {"warn_days": 7}))
 put("5.4.1.4", "strong password hashing algorithm is configured", custom(['is_string(input.pam.encrypt_method)'],
     [['upper(input.pam.encrypt_method) in {"SHA512", "YESCRYPT"}']], "pam.encrypt_method",
     {"pam": {"encrypt_method": "YESCRYPT"}}, {"pam": {"encrypt_method": "MD5"}}, reads=[["pam", "encrypt_method"]]))

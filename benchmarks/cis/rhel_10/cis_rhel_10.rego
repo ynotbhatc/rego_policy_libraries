@@ -191,14 +191,22 @@ network_checks := [
 	{"msg": "UNMAPPED-RHEL10-3.5: nftables default deny must be explicitly configured", "ok": nftables_default_deny_configured},
 ]
 
+# An absent interface list is not evidence that IPv6 is off: the control is decided only on collected evidence.
 network_violations := array.concat(
-	[
-	"3.1.1: Verify if IPv6 is enabled on the system" |
-		ipv6_enabled
-		not ipv6_properly_configured
-	],
+	array.concat(
+		["3.1.1: evidence missing — ansible_facts.ansible_interfaces not collected" | not interfaces_collected],
+		[
+		"3.1.1: Verify if IPv6 is enabled on the system" |
+			ipv6_enabled
+			not ipv6_properly_configured
+		],
+	),
 	[c.msg | some c in network_checks; not c.ok],
 )
+
+default interfaces_collected := false
+
+interfaces_collected if is_array(input.ansible_facts.ansible_interfaces)
 
 ipv6_enabled if {
 	interfaces := input.ansible_facts.ansible_interfaces
@@ -478,18 +486,21 @@ group_exists(gid) if {
 
 default root_path_secure := false
 
+# Every directory of root's PATH must be secure, not one of them: a world-writable directory among secure ones fails.
 root_path_secure if {
 	path := input.ansible_facts.root_path
+	is_array(path.directories)
+	count(path.directories) > 0
 	not "." in path.directories
 	not "" in path.directories
-	directory := path.directories[_]
-	directory_secure(directory)
+	every directory in path.directories { directory_secure(directory) }
 }
 
+# world_writable is a boolean: only false passes (the string "false" is not false).
 directory_secure(directory) if {
 	dir_info := input.ansible_facts.directory_permissions[directory]
 	dir_info.owner == "root"
-	not dir_info.world_writable
+	dir_info.world_writable == false
 }
 
 directory_exists(path) if {
@@ -527,12 +538,28 @@ container_network_policies_configured if {
 }
 
 # Section 8: Systemd Security (New for RHEL 10)
-systemd_security_violations := [
-"8.1.1: checked condition — systemd services use User= directive" |
-	service := input.ansible_facts.systemd_services[_]
-	service.custom == true
-	not service.user_directive
-]
+default systemd_services_collected := false
+
+systemd_services_collected if is_array(input.ansible_facts.systemd_services)
+
+# Evidence of the unit list is required; `custom` and `user_directive` are booleans (true when the unit sets User=):
+# a value of another type is reported, never read as true or false.
+systemd_security_violations := array.concat(
+	array.concat(
+		["8.1.1: evidence missing — ansible_facts.systemd_services not collected" | not systemd_services_collected],
+		[sprintf("8.1.1: evidence invalid — ansible_facts.systemd_services[%d].custom must be a boolean (got %s %s)", [i, type_name(v), json.marshal(v)]) |
+			some i, service in input.ansible_facts.systemd_services
+			v := object.get(service, "custom", null)
+			not is_boolean(v)
+		],
+	),
+	[
+	"8.1.1: checked condition — systemd services use User= directive" |
+		service := input.ansible_facts.systemd_services[_]
+		service.custom == true
+		not service.user_directive == true
+	],
+)
 
 # Compliance summary for reporting
 # Totals count the checks this module implements: one base check per section

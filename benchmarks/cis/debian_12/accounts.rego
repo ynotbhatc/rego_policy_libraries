@@ -329,7 +329,7 @@ default p_5_4_1_3 := false
 p_5_4_1_3 if {
 	v := num(input.pam.pass_warn_age)
 	v >= 7
-	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { u.warn_days >= 7 }
+	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { is_number(u.warn_days); u.warn_days >= 7}
 }
 
 violations contains "5.4.1.3: evidence missing — pam.pass_warn_age/user_group.shadow_entries not collected" if not e_5_4_1_3

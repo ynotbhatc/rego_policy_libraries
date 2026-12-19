@@ -43,23 +43,23 @@ test_4_3_2_hollow_evidence_not_a_pass if {
 }
 
 test_4_3_3_pass if {
-	vs := data.cis_amazon_linux_2023.sudo.violations with input as {"sudo": {"sudoers_content": "Defaults logfile=\"/var/log/sudo.log\"", "logfile_exists": true}}
+	vs := data.cis_amazon_linux_2023.sudo.violations with input as {"sudo": {"sudoers_content": "Defaults logfile=\"/var/log/sudo.log\""}}
 	count([v | some v in vs; startswith(v, "4.3.3: ")]) == 0
 }
 
 test_4_3_3_fail if {
 	vs := data.cis_amazon_linux_2023.sudo.violations with input as {"sudo": {"sudoers_content": "# Defaults logfile=/var/log/sudo.log"}}
 	count([v | some v in vs; startswith(v, "4.3.3: ")]) > 0
-	not "4.3.3: evidence missing — sudo.sudoers_content/logfile_exists not collected" in vs
+	not "4.3.3: evidence missing — sudo.sudoers_content not collected" in vs
 }
 
 test_4_3_3_evidence_missing if {
 	vs := data.cis_amazon_linux_2023.sudo.violations with input as {}
-	"4.3.3: evidence missing — sudo.sudoers_content/logfile_exists not collected" in vs
+	"4.3.3: evidence missing — sudo.sudoers_content not collected" in vs
 }
 
 test_4_3_3_hollow_evidence_not_a_pass if {
-	vs := data.cis_amazon_linux_2023.sudo.violations with input as {"sudo": {"sudoers_content": "", "logfile_exists": true}}
+	vs := data.cis_amazon_linux_2023.sudo.violations with input as {"sudo": {"sudoers_content": ""}}
 	count([v | some v in vs; startswith(v, "4.3.3: ")]) > 0
 }
 
@@ -128,7 +128,7 @@ test_4_3_6_hollow_evidence_not_a_pass if {
 
 # every recommendation of the section satisfied at once (the inputs above merged)
 test_sudo_section_compliant_on_merged_good_input if {
-	vs := data.cis_amazon_linux_2023.sudo.violations with input as {"sudo": {"installed": true, "sudoers_content": "Defaults use_pty\nroot ALL=(ALL) ALL\nDefaults logfile=\"/var/log/sudo.log\"\nDefaults use_pty\nDefaults timestamp_timeout=15", "logfile_exists": true}, "pam": {"su_config_raw": "auth required pam_wheel.so use_uid group=sugroup"}, "user_group": {"group_members": {"sugroup": []}}}
+	vs := data.cis_amazon_linux_2023.sudo.violations with input as {"sudo": {"installed": true, "sudoers_content": "Defaults use_pty\nroot ALL=(ALL) ALL\nDefaults logfile=\"/var/log/sudo.log\"\nDefaults use_pty\nDefaults timestamp_timeout=15"}, "pam": {"su_config_raw": "auth required pam_wheel.so use_uid group=sugroup"}, "user_group": {"group_members": {"sugroup": []}}}
 	count(vs) == 0
 }
 
