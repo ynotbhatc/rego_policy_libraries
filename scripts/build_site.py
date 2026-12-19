@@ -119,7 +119,8 @@ def figures():
     m_ver = re.search(r"^## \[(\d+\.\d+\.\d+)\]", (ROOT / "CHANGELOG.md").read_text(errors="ignore"), re.M)
     return {
         "checks": checks or "24,009",
-        "files": grab(r"\*\*([0-9][0-9,]+) production-ready Rego policies") or "953",
+        # no fallback: a stale number on the site is worse than a failed build (count_controls.py checks the line)
+        "files": grab(r"\*\*([0-9][0-9,]+) Rego policies\*\*") or sys.exit("README.md no longer states '**N Rego policies**'"),
         "catalogs": grab(r"control-level checks\*{0,2} across ([0-9]+) framework catalogs"),
         "stig_platforms": grab(r"DISA STIGs — ([0-9]+) platforms"),
         "version": m_ver.group(1) if m_ver else None,
