@@ -129,8 +129,21 @@ violation contains msg if {
 # The same check again, reached through a dependency list that was not collected at all: the SLSA gate says
 # "Dependencies: evidence missing - input.dependencies.packages not collected", and nothing about the components
 # and their known vulnerabilities was judged.
+# SLSA says "evidence missing" for a list that was not sent and "evidence invalid" for one that is null or not a list
+_deps_evidence_absent if slsa_finding("Dependencies: evidence missing")
+
+_deps_evidence_absent if slsa_finding("Dependencies: evidence invalid")
+
+# a component list that is null, or holds a null where a component or a score belongs, is no usable evidence either
+_deps_evidence_absent if is_null(object.get(_document, ["dependencies", "packages"], null))
+
+_deps_evidence_absent if {
+	walk(object.get(_document, ["dependencies", "packages"], null), [_, x])
+	is_null(x)
+}
+
 violation contains msg if {
-	slsa_finding("Dependencies: evidence missing")
+	_deps_evidence_absent
 	msg := "CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the list of third-party components (dependencies.packages) was not collected, so due diligence on components and their known vulnerabilities could not be judged; send an empty list when there is none"
 }
 
@@ -177,6 +190,15 @@ violation contains msg if {
 # Every finding above is read from data.supply_chain.slsa_governance. When that package is not loaded, `slsa.violations` is
 # undefined and none of the rules above can fire; the bridge would report zero findings and the CRA would read
 # "supply chain: compliant". No evidence is not evidence of compliance: say so.
+# The checks that cannot be judged because the evidence they read is absent: when SLSA reports no SBOM, the SBOM
+# format and emptiness checks have nothing to read (2 checks); no signature leaves the verification check (1); no
+# component list leaves the known-CVE, unscored-CVE and critical-CVE checks (3); no provenance leaves the source
+# URI check (1). The finding that says the evidence is absent counts for itself; these count for the rest.
+_unassessed_checks := sum(array.concat(
+	array.concat([2 | slsa_finding("SBOM: No SBOM attached")], [1 | slsa_finding("Signing: Artifact is not signed")]),
+	array.concat([3 | _deps_evidence_absent], [1 | slsa_finding("SLSA: Build provenance attestation is missing")]),
+))
+
 _slsa_loaded if is_set(slsa.violations)
 
 violation contains "CRA Annex I Part II (1), Art.13(6) (via SLSA): supply-chain evidence not evaluated — data.supply_chain.slsa_governance is not loaded, so no SBOM, signing, provenance or dependency finding could be produced" if {
@@ -198,6 +220,7 @@ compliance_report := {
 	"family": "Supply-chain evidence integration",
 	"name": "CRA × SLSA findings bridge",
 	"controls_evaluated": 10,
+	"controls_unassessed": _unassessed_checks,
 	"violations": violation,
 	"violation_count": count(violation),
 	"good_practice_evaluated": 4,
