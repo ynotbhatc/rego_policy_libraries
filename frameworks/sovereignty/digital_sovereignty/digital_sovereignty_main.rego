@@ -319,7 +319,7 @@ _failed := count(_unmet_control_ids)
 
 failed_controls := _failed if report.overall_compliant == true
 
-failed_controls := max([_failed, 1]) if report.overall_compliant != true
+else := max([_failed, 1])
 
 compliance_report := object.union(report, {
 	"framework_key": "digital_sovereignty",
