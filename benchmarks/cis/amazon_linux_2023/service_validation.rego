@@ -153,7 +153,8 @@ kmod_unavailable(e) if {
 # ── mounts ──
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
-	count(input.ansible_facts.ansible_mounts) > 0
+	some m in input.ansible_facts.ansible_mounts
+	m.mount == "/"
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -276,8 +277,8 @@ violations contains "2.1.1: not met — time synchronization must be in use" if 
 default e_2_1_2 := false
 
 e_2_1_2 if {
-	input.chronyd.servers_configured != null
-	input.chronyd.pools_configured != null
+	num(input.chronyd.servers_configured) >= 0
+	num(input.chronyd.pools_configured) >= 0
 }
 
 default p_2_1_2 := false

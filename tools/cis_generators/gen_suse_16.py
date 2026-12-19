@@ -479,7 +479,8 @@ kmod_unavailable(e) if {
 # ── mounts ──
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
-	count(input.ansible_facts.ansible_mounts) > 0
+	some m in input.ansible_facts.ansible_mounts
+	m.mount == "/"
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -797,7 +798,7 @@ L["2.2.5"] = pkg_absent(["tftp"])
 
 # 2.3 chrony
 L["2.3.1.1"] = custom(
-    ['input.chronyd.servers_configured != null', 'input.chronyd.pools_configured != null'],
+    ['num(input.chronyd.servers_configured) >= 0', 'num(input.chronyd.pools_configured) >= 0'],
     [['num(input.chronyd.servers_configured) > 0'], ['num(input.chronyd.pools_configured) > 0']],
     "chronyd.servers_configured/pools_configured",
     {"chronyd": {"servers_configured": 0, "pools_configured": 2}},
@@ -1089,7 +1090,7 @@ L["5.4.1.4"] = custom(['is_string(input.pam.encrypt_method)'], [['upper(input.pa
 L["5.4.1.5"] = shadow_rule(["pam", "inactive_days"], ['v >= 0', 'v <= 45'], 'u.inactive >= 0; u.inactive <= 45',
                            45, -1, {"inactive": 30}, "inactive")
 L["5.4.1.6"] = custom(
-    [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0'],
+    [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ is_number(u.last_change) }}'],
     [[f'every u in {ref(SH)} {{ u.last_change <= today_days }}']], "user_group.shadow_entries",
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 19000}]),
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 9999999}]), reads=[SH])

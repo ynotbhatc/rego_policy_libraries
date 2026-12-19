@@ -611,7 +611,8 @@ kmod_unavailable(e) if {
 # ── mounts ──
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
-	count(input.ansible_facts.ansible_mounts) > 0
+	some m in input.ansible_facts.ansible_mounts
+	m.mount == "/"
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -819,7 +820,7 @@ put("1.4.5", "interactive boot", custom(
     {"boot_security": {"kernel_args": ["ro crashkernel=1G audit=1"]}},
     {"boot_security": {"kernel_args": ["ro systemd.confirm_spawn=1"]}}, {"boot_security": {"aide_installed": True}},
     reads=[KA, GRUB],
-    ev_alts=[[f'is_array({ref(KA)})', f'count({ref(KA)}) > 0'], [f'text_collected({ref(GRUB)})']]))
+    ev_alts=[[f'is_array({ref(KA)})', f'count({ref(KA)}) > 0', f'every a in {ref(KA)} {{ is_string(a) }}'], [f'text_collected({ref(GRUB)})']]))
 
 # ── 1.5 process hardening ──
 put("1.5.1", "fs.protected_hardlinks", sysctl("fs.protected_hardlinks", ["1"]))

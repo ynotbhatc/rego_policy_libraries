@@ -166,7 +166,8 @@ kmod_unavailable(e) if {
 # ── mounts ──
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
-	count(input.ansible_facts.ansible_mounts) > 0
+	some m in input.ansible_facts.ansible_mounts
+	m.mount == "/"
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -384,6 +385,7 @@ default e_1_4_5 := false
 e_1_4_5 if {
 	is_array(input.boot_security.kernel_args)
 	count(input.boot_security.kernel_args) > 0
+	every a in input.boot_security.kernel_args { is_string(a) }
 }
 
 e_1_4_5 if {
