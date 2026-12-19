@@ -120,7 +120,7 @@ _geopolitical := {"geopolitical_risk": {
 _infrastructure := {
 	"concentration_limits": {"max_single_provider_pct": 70, "max_foreign_provider_pct": 50},
 	"cloud_providers": [
-		{"provider_name": "Provider A", "hq_country": "DE", "data_processed_pct": 40},
+		{"provider_name": "Provider A", "hq_country": "DE"},
 		{"provider_name": "Provider B", "hq_country": "US", "data_processed_pct": 20, "subject_to_cloud_act": true},
 	],
 	"infrastructure_components": [
@@ -129,7 +129,7 @@ _infrastructure := {
 			"data_classification": "sovereign",
 			"deployment_type": "sovereign_cloud",
 			"subject_to_foreign_surveillance_law": true,
-			"mitigation": {"encryption_before_upload": false, "sovereign_cloud_used": true},
+			"mitigation": {"sovereign_cloud_used": true},
 			"foreign_government_access_risk": "low",
 		},
 		{
@@ -137,7 +137,14 @@ _infrastructure := {
 			"data_classification": "sensitive",
 			"deployment_type": "private_cloud",
 			"subject_to_foreign_surveillance_law": true,
-			"mitigation": {"encryption_before_upload": true, "sovereign_cloud_used": false},
+			"mitigation": {"encryption_before_upload": true},
+			"foreign_government_access_risk": "none",
+		},
+		{
+			"component_id": "app-cluster-3",
+			"data_classification": "restricted",
+			"deployment_type": "on_prem",
+			"subject_to_foreign_surveillance_law": false,
 			"foreign_government_access_risk": "none",
 		},
 	],
@@ -283,7 +290,6 @@ _software := {
 			"forced_update_mitigation_documented": true,
 			"telemetry_to_vendor": true,
 			"telemetry_can_be_disabled": true,
-			"telemetry_scoped_to_non_regulated": false,
 			"license_type": "open_source",
 			"license_reviewed": true,
 		},
@@ -293,10 +299,7 @@ _software := {
 			"component_type": "middleware",
 			"vendor_country": "US",
 			"source_available": true,
-			"audited": false,
-			"forced_update_mechanism": false,
 			"telemetry_to_vendor": true,
-			"telemetry_can_be_disabled": false,
 			"telemetry_scoped_to_non_regulated": true,
 			"license_type": "commercial",
 		},
