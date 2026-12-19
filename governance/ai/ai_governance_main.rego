@@ -37,11 +37,18 @@ _no_facts_finding := {
 
 default _target_compliant := false
 
-_target_compliant if _t.decision != "deny"
+# Only an allow is a pass. `pending_approval` (a medium/high/critical action with no approval yet) is not
+# approved: it used to count as compliant, so an unapproved remediation reported a pass.
+_allowed_decisions := {"allow", "allow_with_logging"}
+
+_target_compliant if _t.decision in _allowed_decisions
 
 default _target_violations := []
 
-_target_violations := [v | _t.decision == "deny"; v := {"control": "ai_governance.decision", "title": "decision was deny", "decision": _t.decision}]
+_target_violations := [v |
+	not _t.decision in _allowed_decisions
+	v := {"control": "ai_governance.decision", "title": sprintf("decision was %s, not an allow", [_t.decision]), "decision": _t.decision}
+]
 
 _violations := array.concat(_target_violations, [_no_facts_finding]) if not _facts_supplied
 
