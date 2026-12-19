@@ -226,7 +226,11 @@ rescue_auth_required_collected if is_boolean(input.boot_security.rescue_auth_req
 
 emergency_auth_required_collected if is_boolean(input.boot_security.emergency_auth_required)
 
-kernel_args_collected if is_array(input.boot_security.kernel_args)
+kernel_args_collected if {
+	is_array(input.boot_security.kernel_args)
+	count(input.boot_security.kernel_args) > 0
+	every a in input.boot_security.kernel_args { is_string(a) }
+}
 
 grub_max(p) := "0700" if startswith(p, "/boot/efi/")
 
