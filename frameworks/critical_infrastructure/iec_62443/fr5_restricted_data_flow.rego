@@ -292,6 +292,10 @@ violations contains "IEC 62443 FR 5 (RDF): evidence missing - input.target_sl no
 	not is_number(object.get(_input, "target_sl", null))
 }
 
+violations contains "IEC 62443 SR 5.3 (RDF): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
+	not is_number(object.get(_input, "target_sl", null))
+}
+
 compliant if count(violations) == 0
 
 fr5_passing_srs := count([sr |
