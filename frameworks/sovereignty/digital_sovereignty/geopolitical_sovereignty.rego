@@ -143,6 +143,7 @@ supply_chain_geopolitical_assessed if {
 regulatory_change_monitoring_active if {
 	input.geopolitical_risk.regulatory_change_monitoring.process_documented == true
 	input.geopolitical_risk.regulatory_change_monitoring.notification_mechanism == true
+	is_array(input.geopolitical_risk.regulatory_change_monitoring.jurisdictions_monitored)
 	count(input.geopolitical_risk.regulatory_change_monitoring.jurisdictions_monitored) > 0
 }
 

@@ -18,6 +18,8 @@ package digital_sovereignty.operational_sovereignty
 
 import rego.v1
 
+import data.digital_sovereignty.evidence as ev
+
 # `not x.field in list` is undefined when x.field is absent (the reference is hoisted outside the negation), so a
 # row without the field used to drop out of the check. Fields are read with object.get() (absent -> "", never an
 # approved value) and the list defaults to [] when missing, so absence counts against the row (fail closed).
@@ -26,6 +28,10 @@ approved := object.get(input, "approved_jurisdictions", [])
 # A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
 # another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
 section_declared(name) if is_array(object.get(input, name, null))
+
+_input := input if is_object(input)
+
+default _input := {}
 
 # Digital Sovereignty — Operational Sovereignty
 # Ensures that people operating the environment are trusted, that vendor access
@@ -83,7 +89,7 @@ privileged_personnel_vetted if {
 	section_declared("personnel")
 	violations := [p |
 		p := input.personnel[_]
-		p.access_level in ["admin", "privileged"]
+		not object.get(p, "access_level", null) in {"standard", "read_only"}
 		not p.vetting_current == true
 	]
 	count(violations) == 0
@@ -94,7 +100,7 @@ privileged_personnel_in_jurisdiction if {
 	section_declared("personnel")
 	violations := [p |
 		p := input.personnel[_]
-		p.access_level in ["admin", "privileged"]
+		not object.get(p, "access_level", null) in {"standard", "read_only"}
 		not object.get(p, "location_country", "") in approved
 	]
 	count(violations) == 0
@@ -105,8 +111,8 @@ no_foreign_connected_privileged_access if {
 	section_declared("personnel")
 	violations := [p |
 		p := input.personnel[_]
-		p.access_level in ["admin", "privileged"]
-		p.foreign_government_connection == true
+		not object.get(p, "access_level", null) in {"standard", "read_only"}
+		not p.foreign_government_connection == false
 	]
 	count(violations) == 0
 }
@@ -120,7 +126,7 @@ vendor_access_monitored if {
 	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+		ev.regulated(va, "data_classification_accessed")
 		not va.sessions_monitored == true
 	]
 	count(violations) == 0
@@ -140,7 +146,7 @@ vendor_access_requires_approval if {
 	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+		ev.regulated(va, "data_classification_accessed")
 		not va.access_requires_approval == true
 	]
 	count(violations) == 0
@@ -151,7 +157,7 @@ vendor_jit_access_implemented if {
 	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+		ev.regulated(va, "data_classification_accessed")
 		not va.just_in_time_access == true
 	]
 	count(violations) == 0
@@ -162,7 +168,7 @@ foreign_vendor_sovereign_access_controlled if {
 	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
-		va.data_classification_accessed in ["sovereign", "restricted"]
+		ev.strict(va, "data_classification_accessed")
 		not object.get(va, "vendor_hq_country", "") in approved
 		not va.access_requires_approval == true
 	]
@@ -257,7 +263,7 @@ remote_operations_controlled if {
 violations contains v if {
 	not privileged_personnel_vetted
 	p := input.personnel[_]
-	p.access_level in ["admin", "privileged"]
+	not object.get(p, "access_level", null) in {"standard", "read_only"}
 	not p.vetting_current == true
 	v := {
 		"domain": "operational_sovereignty",
@@ -272,7 +278,7 @@ violations contains v if {
 violations contains v if {
 	not privileged_personnel_in_jurisdiction
 	p := input.personnel[_]
-	p.access_level in ["admin", "privileged"]
+	not object.get(p, "access_level", null) in {"standard", "read_only"}
 	not object.get(p, "location_country", "") in approved
 	v := {
 		"domain": "operational_sovereignty",
@@ -287,8 +293,8 @@ violations contains v if {
 violations contains v if {
 	not no_foreign_connected_privileged_access
 	p := input.personnel[_]
-	p.access_level in ["admin", "privileged"]
-	p.foreign_government_connection == true
+	not object.get(p, "access_level", null) in {"standard", "read_only"}
+	not p.foreign_government_connection == false
 	v := {
 		"domain": "operational_sovereignty",
 		"control": "OS-003",
@@ -302,7 +308,7 @@ violations contains v if {
 violations contains v if {
 	not vendor_access_monitored
 	va := input.vendor_access[_]
-	va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+	ev.regulated(va, "data_classification_accessed")
 	not va.sessions_monitored == true
 	v := {
 		"domain": "operational_sovereignty",
@@ -317,7 +323,7 @@ violations contains v if {
 violations contains v if {
 	not vendor_access_requires_approval
 	va := input.vendor_access[_]
-	va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+	ev.regulated(va, "data_classification_accessed")
 	not va.access_requires_approval == true
 	v := {
 		"domain": "operational_sovereignty",
@@ -404,7 +410,7 @@ violations contains v if {
 violations contains v if {
 	not vendor_jit_access_implemented
 	va := input.vendor_access[_]
-	va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
+	ev.regulated(va, "data_classification_accessed")
 	not va.just_in_time_access == true
 	v := {
 		"domain": "operational_sovereignty",
@@ -419,7 +425,7 @@ violations contains v if {
 violations contains v if {
 	not foreign_vendor_sovereign_access_controlled
 	va := input.vendor_access[_]
-	va.data_classification_accessed in ["sovereign", "restricted"]
+	ev.strict(va, "data_classification_accessed")
 	not object.get(va, "vendor_hq_country", "") in approved
 	not va.access_requires_approval == true
 	v := {
@@ -489,9 +495,38 @@ violations contains v if {
 	}
 }
 
+_selectors := {
+	"personnel": {
+		"access_level": {"allowed": {"admin", "privileged", "standard", "read_only"}, "controls": ["OS-001", "OS-002", "OS-003"]},
+		"foreign_government_connection": {"allowed": {true, false}, "controls": ["OS-003"]},
+	},
+	"vendor_access": {"data_classification_accessed": {"allowed": ev.classes, "controls": ["OS-004", "OS-005", "OS-012", "OS-013"]}},
+}
+
+# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
+_evidence_findings contains v if {
+	some section, fields in _selectors
+	rows := object.get(_input, section, null)
+	is_array(rows)
+	some i, row in rows
+	some field, spec in fields
+	msg := ev.problem(row, field, spec.allowed)
+	some control in spec.controls
+	v := {
+		"domain": "operational_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
+		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
+	}
+}
+
+violations contains v if some v in _evidence_findings
+
 default compliant := false
 
 compliant if {
+	count(_evidence_findings) == 0
 	privileged_personnel_vetted
 	privileged_personnel_in_jurisdiction
 	no_foreign_connected_privileged_access
@@ -532,8 +567,8 @@ report := {
 		"OS-016_jit_provisioning": jit_provisioning_enabled,
 	},
 	"personnel_summary": {
-		"total_privileged": count([p | p := input.personnel[_]; p.access_level in ["admin", "privileged"]]),
-		"in_jurisdiction": count([p | p := input.personnel[_]; p.access_level in ["admin", "privileged"]; object.get(p, "location_country", "unknown") in input.approved_jurisdictions]),
+		"total_privileged": count([p | p := input.personnel[_]; not object.get(p, "access_level", null) in {"standard", "read_only"}]),
+		"in_jurisdiction": count([p | p := input.personnel[_]; not object.get(p, "access_level", null) in {"standard", "read_only"}; object.get(p, "location_country", "unknown") in input.approved_jurisdictions]),
 		"vetted": count([p | p := input.personnel[_]; p.vetting_current == true]),
 	},
 	"violations": violations,

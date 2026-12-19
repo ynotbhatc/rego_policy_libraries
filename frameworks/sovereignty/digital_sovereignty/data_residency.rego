@@ -18,6 +18,8 @@ package digital_sovereignty.data_residency
 
 import rego.v1
 
+import data.digital_sovereignty.evidence as ev
+
 # Digital Sovereignty — Data Residency
 # Ensures regulated data physically resides within approved jurisdictions,
 # backups and DR remain in-country, and cross-border transfers are controlled.
@@ -137,8 +139,8 @@ regulated_data_in_approved_jurisdictions if {
 # Sovereign/restricted data must not be placed in public cloud at all
 public_cloud_offenders contains r if {
 	some r in resources
-	r.data_classification in ["sovereign", "restricted"]
-	r.infrastructure_type == "public_cloud"
+	ev.strict(r, "data_classification")
+	not object.get(r, "infrastructure_type", null) in {"on_prem", "private_cloud", "sovereign_cloud"}
 }
 
 default sovereign_data_not_in_public_cloud := false
@@ -245,7 +247,7 @@ no_vendor_log_access if {
 transfer_offenders contains f if {
 	some f in flows
 	object.get(f, "source_country", "unknown source") != object.get(f, "destination_country", "unknown destination")
-	f.data_classification in regulated_classes
+	ev.regulated(f, "data_classification")
 	not f.transfer_mechanism_documented == true
 }
 
@@ -259,7 +261,7 @@ cross_border_transfers_controlled if {
 # No regulated data flows to non-approved countries
 unapproved_flow_offenders contains f if {
 	some f in flows
-	f.data_classification in regulated_classes
+	ev.regulated(f, "data_classification")
 	not object.get(f, "destination_country", "") in approved
 }
 
@@ -453,9 +455,38 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+_selectors := {
+	"cloud_resources": {
+		"data_classification": {"allowed": ev.classes, "controls": ["DR-002"]},
+		"infrastructure_type": {"allowed": {"on_prem", "private_cloud", "sovereign_cloud", "public_cloud"}, "controls": ["DR-002"]},
+	},
+	"data_flows": {"data_classification": {"allowed": ev.classes, "controls": ["DR-008", "DR-009"]}},
+}
+
+# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
+_evidence_findings contains v if {
+	some section, fields in _selectors
+	rows := object.get(_input, section, null)
+	is_array(rows)
+	some i, row in rows
+	some field, spec in fields
+	msg := ev.problem(row, field, spec.allowed)
+	some control in spec.controls
+	v := {
+		"domain": "data_residency",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
+		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
+	}
+}
+
+violations contains v if some v in _evidence_findings
+
 default compliant := false
 
 compliant if {
+	count(_evidence_findings) == 0
 	regulated_data_in_approved_regions
 	regulated_data_in_approved_jurisdictions
 	sovereign_data_not_in_public_cloud

@@ -18,6 +18,8 @@ package digital_sovereignty.infrastructure_sovereignty
 
 import rego.v1
 
+import data.digital_sovereignty.evidence as ev
+
 # The input document, or an empty object when the query carries no input document at all (`input` is then
 # undefined and every read of it would leave the report undefined).
 default _input := {}
@@ -38,6 +40,11 @@ approved := object.get(_input, "approved_jurisdictions", [])
 # A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
 # another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
 section_declared(name) if is_array(object.get(_input, name, null))
+
+# A hardware row without a usable component_type stays in scope (the type is the selector of the checks).
+_type_in_scope(h, _) if not is_string(object.get(h, "component_type", null))
+
+_type_in_scope(h, types) if object.get(h, "component_type", null) in types
 
 _foreign(p) if not object.get(p, "hq_country", "") in approved
 
@@ -108,7 +115,7 @@ _pct(p) := object.get(p, "data_processed_pct", null)
 # surveillance-law flag is explicitly false; an unrecorded flag is not "no exposure".
 cloud_act_offenders contains c if {
 	some c in object.get(_input, "infrastructure_components", [])
-	c.data_classification in ["sensitive", "restricted", "sovereign"]
+	ev.regulated(c, "data_classification")
 	not c.subject_to_foreign_surveillance_law == false
 	not c.mitigation.encryption_before_upload == true
 	not c.mitigation.sovereign_cloud_used == true
@@ -126,7 +133,7 @@ cloud_act_risk_mitigated if {
 # is undefined when f is absent, so the rating is read with object.get.)
 foreign_access_offenders contains c if {
 	some c in object.get(_input, "infrastructure_components", [])
-	c.data_classification in ["sovereign", "restricted"]
+	ev.strict(c, "data_classification")
 	not object.get(c, "foreign_government_access_risk", "") in ["none", "low"]
 }
 
@@ -176,7 +183,7 @@ hardware_supply_chain_acceptable if {
 	section_declared("hardware_components")
 	violations := [h |
 		h := input.hardware_components[_]
-		h.component_type in ["server", "network_device", "storage_controller", "hsm"]
+		_type_in_scope(h, ["server", "network_device", "storage_controller", "hsm"])
 		not object.get(h, "manufacturer_country", "") in approved
 		not h.supply_chain_audited == true
 	]
@@ -204,7 +211,7 @@ firmware_origin_acceptable if {
 	section_declared("hardware_components")
 	violations := [h |
 		h := input.hardware_components[_]
-		h.component_type in ["server", "network_device", "storage_controller"]
+		_type_in_scope(h, ["server", "network_device", "storage_controller"])
 		not object.get(h, "firmware_origin_country", "") in approved
 		not h.supply_chain_audited == true
 	]
@@ -246,7 +253,7 @@ sovereign_data_on_sovereign_infra if {
 	section_declared("infrastructure_components")
 	violations := [c |
 		c := input.infrastructure_components[_]
-		c.data_classification in ["sovereign", "restricted"]
+		ev.strict(c, "data_classification")
 		not object.get(c, "deployment_type", "") in ["on_prem", "sovereign_cloud", "private_cloud"]
 	]
 	count(violations) == 0
@@ -259,7 +266,7 @@ all_components_classified if {
 	section_declared("infrastructure_components")
 	violations := [c |
 		c := input.infrastructure_components[_]
-		not c.data_classification
+		not ev.recognised_class(c, "data_classification")
 	]
 	count(violations) == 0
 }
@@ -400,7 +407,7 @@ violations contains v if {
 violations contains v if {
 	not hardware_supply_chain_acceptable
 	h := input.hardware_components[_]
-	h.component_type in ["server", "network_device", "storage_controller", "hsm"]
+	_type_in_scope(h, ["server", "network_device", "storage_controller", "hsm"])
 	not object.get(h, "manufacturer_country", "") in approved
 	not h.supply_chain_audited == true
 	v := {
@@ -430,7 +437,7 @@ violations contains v if {
 violations contains v if {
 	not sovereign_data_on_sovereign_infra
 	c := input.infrastructure_components[_]
-	c.data_classification in ["sovereign", "restricted"]
+	ev.strict(c, "data_classification")
 	not object.get(c, "deployment_type", "") in ["on_prem", "sovereign_cloud", "private_cloud"]
 	v := {
 		"domain": "infrastructure_sovereignty",
@@ -607,9 +614,35 @@ violations contains v if {
 	}
 }
 
+_selectors := {
+	"infrastructure_components": {"data_classification": {"allowed": ev.classes, "controls": ["IS-001", "IS-002", "IS-007", "IS-017"]}},
+	"hardware_components": {"component_type": {"allowed": {"server", "network_device", "storage_controller", "hsm"}, "controls": ["IS-005", "IS-014"]}},
+}
+
+# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
+_evidence_findings contains v if {
+	some section, fields in _selectors
+	rows := object.get(_input, section, null)
+	is_array(rows)
+	some i, row in rows
+	some field, spec in fields
+	msg := ev.problem(row, field, spec.allowed)
+	some control in spec.controls
+	v := {
+		"domain": "infrastructure_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
+		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
+	}
+}
+
+violations contains v if some v in _evidence_findings
+
 default compliant := false
 
 compliant if {
+	count(_evidence_findings) == 0
 	cloud_act_risk_mitigated
 	sovereign_workloads_not_at_risk
 	provider_concentration_within_limits

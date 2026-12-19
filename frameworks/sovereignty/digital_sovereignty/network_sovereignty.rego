@@ -18,9 +18,15 @@ package digital_sovereignty.network_sovereignty
 
 import rego.v1
 
+import data.digital_sovereignty.evidence as ev
+
 # A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
 # another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
 section_declared(name) if is_array(object.get(input, name, null))
+
+_input := input if is_object(input)
+
+default _input := {}
 
 # Digital Sovereignty — Network Sovereignty
 # Ensures network traffic does not traverse foreign jurisdictions uncontrolled,
@@ -232,7 +238,7 @@ regulated_segments_encrypted if {
 	section_declared("network_segments")
 	violations := [seg |
 		seg := input.network_segments[_]
-		seg.handles_regulated_data == true
+		not seg.handles_regulated_data == false
 		not seg.encrypted_in_transit == true
 	]
 	count(violations) == 0
@@ -244,7 +250,7 @@ regulated_segments_encrypted if {
 # country is read with object.get so an unrecorded location counts against it.
 segment_location_offenders contains seg if {
 	some seg in object.get(input, "network_segments", [])
-	seg.handles_regulated_data == true
+	not seg.handles_regulated_data == false
 	not object.get(seg, "location_country", "") in object.get(input, "approved_jurisdictions", [])
 }
 
@@ -398,9 +404,32 @@ violations contains v if {
 	}
 }
 
+_selectors := {"network_segments": {"handles_regulated_data": {"allowed": {true, false}, "controls": ["NS-011"]}}}
+
+# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
+_evidence_findings contains v if {
+	some section, fields in _selectors
+	rows := object.get(_input, section, null)
+	is_array(rows)
+	some i, row in rows
+	some field, spec in fields
+	msg := ev.problem(row, field, spec.allowed)
+	some control in spec.controls
+	v := {
+		"domain": "network_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
+		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
+	}
+}
+
+violations contains v if some v in _evidence_findings
+
 default compliant := false
 
 compliant if {
+	count(_evidence_findings) == 0
 	dns_under_org_control
 	dns_resolver_in_jurisdiction
 	dnssec_enabled

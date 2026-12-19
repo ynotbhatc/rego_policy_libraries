@@ -18,6 +18,8 @@ package digital_sovereignty.cryptographic_sovereignty
 
 import rego.v1
 
+import data.digital_sovereignty.evidence as ev
+
 # The input document, or an empty object when the query carries no input document at all (`input` is then
 # undefined and every read of it would leave the report undefined).
 default _input := {}
@@ -95,7 +97,7 @@ transit := _list("encrypted_resources_in_transit")
 # All resources containing sensitive or higher data must use customer-managed keys
 cmk_offenders contains r if {
 	some r in resources
-	object.get(r, "data_classification", "") in regulated_classes
+	ev.regulated(r, "data_classification")
 	object.get(r, "key_management", "") != "customer_managed"
 }
 
@@ -109,7 +111,7 @@ sensitive_data_uses_customer_managed_keys if {
 # Sovereign/restricted data must use HYOK (Hold Your Own Key — on-prem root)
 hyok_offenders contains r if {
 	some r in resources
-	object.get(r, "data_classification", "") in {"sovereign", "restricted"}
+	ev.strict(r, "data_classification")
 	not r.hyok_enabled == true
 }
 
@@ -124,7 +126,7 @@ sovereign_data_uses_hyok if {
 # no recorded classification is not assumed to be public.
 unencrypted_offenders contains r if {
 	some r in resources
-	object.get(r, "data_classification", "") != "public"
+	ev.class(r, "data_classification") != "public"
 	r.key_management == "unencrypted"
 }
 
@@ -138,7 +140,7 @@ no_unencrypted_regulated_data if {
 # Encryption keys for regulated data must be physically located in approved jurisdiction
 key_location_offenders contains r if {
 	some r in resources
-	object.get(r, "data_classification", "") in regulated_classes
+	ev.regulated(r, "data_classification")
 	r.key_management == "customer_managed"
 	not object.get(r, "key_location_country", "") in approved
 }
@@ -258,7 +260,7 @@ tls_minimum_version_enforced if {
 	section_declared("encrypted_resources_in_transit")
 	violations := [conn |
 		conn := transit[_]
-		conn.involves_regulated_data == true
+		not conn.involves_regulated_data == false
 		not tls_version_acceptable(object.get(conn, "tls_version", ""))
 	]
 	count(violations) == 0
@@ -273,7 +275,7 @@ no_weak_cipher_suites if {
 	section_declared("encrypted_resources_in_transit")
 	violations := [conn |
 		conn := transit[_]
-		conn.involves_regulated_data == true
+		not conn.involves_regulated_data == false
 		some weak in weak_ciphers
 		contains(conn.cipher_suite, weak)
 	]
@@ -425,7 +427,7 @@ violations contains v if {
 violations contains v if {
 	not tls_minimum_version_enforced
 	conn := transit[_]
-	conn.involves_regulated_data == true
+	not conn.involves_regulated_data == false
 	not tls_version_acceptable(object.get(conn, "tls_version", ""))
 	v := {
 		"domain": "cryptographic_sovereignty",
@@ -452,9 +454,35 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+_selectors := {
+	"encrypted_resources": {"data_classification": {"allowed": ev.classes, "controls": ["CS-001", "CS-002", "CS-003", "CS-004"]}},
+	"encrypted_resources_in_transit": {"involves_regulated_data": {"allowed": {true, false}, "controls": ["CS-010"]}},
+}
+
+# Row selectors that are missing, null or of the wrong type: evidence findings, one per control that reads the selector.
+_evidence_findings contains v if {
+	some section, fields in _selectors
+	rows := object.get(_input, section, null)
+	is_array(rows)
+	some i, row in rows
+	some field, spec in fields
+	msg := ev.problem(row, field, spec.allowed)
+	some control in spec.controls
+	v := {
+		"domain": "cryptographic_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: %s in %s[%d]", [control, msg, section, i]),
+		"remediation": sprintf("Record %s on every %s row so the row can be assessed; an unrecorded or unrecognised value is read as the strictest case", [field, section]),
+	}
+}
+
+violations contains v if some v in _evidence_findings
+
 default compliant := false
 
 compliant if {
+	count(_evidence_findings) == 0
 	sensitive_data_uses_customer_managed_keys
 	sovereign_data_uses_hyok
 	no_unencrypted_regulated_data

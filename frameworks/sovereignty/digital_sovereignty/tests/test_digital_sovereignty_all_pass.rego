@@ -300,7 +300,8 @@ _software := {
 			"source_available": true,
 			"telemetry_to_vendor": true,
 			"telemetry_scoped_to_non_regulated": true,
-			"license_type": "commercial",
+			"license_type": "proprietary",
+			"forced_update_mechanism": false,
 		},
 	],
 	"update_mechanisms": [{
@@ -513,7 +514,10 @@ test_digital_sovereignty_all_pass_unrecorded_data_sent_to_foreign_ai_names_ai001
 	}
 	r := main.compliance_report with input as object.union(digital_sovereignty_all_pass, {"ai_services": [row]})
 	r.compliant == false
-	count([v | some v in r.violations; v.control == "AI-001"]) == 1
+
+	# the offender finding and the evidence-missing finding, both on the control
+	count([v | some v in r.violations; v.control == "AI-001"]) == 2
+	count([v | some v in r.violations; v.control == "AI-001"; contains(v.description, "evidence missing — data_sent_for_inference not recorded in ai_services[0]")]) == 1
 }
 
 test_digital_sovereignty_all_pass_unrecorded_training_use_names_ai002 if {
@@ -529,7 +533,10 @@ test_digital_sovereignty_all_pass_unrecorded_training_use_names_ai002 if {
 	}
 	r := main.compliance_report with input as object.union(digital_sovereignty_all_pass, {"ai_services": [row]})
 	r.compliant == false
-	count([v | some v in r.violations; v.control == "AI-002"]) == 1
+
+	# the offender finding and the evidence-missing finding, both on the control
+	count([v | some v in r.violations; v.control == "AI-002"]) == 2
+	count([v | some v in r.violations; v.control == "AI-002"; contains(v.description, "evidence missing — data_used_for_training not recorded in ai_services[0]")]) == 1
 }
 
 # A date later than the evaluation time is not evidence that the activity was done (threshold review 2026-12-04, G8,
@@ -551,4 +558,65 @@ test_digital_sovereignty_all_pass_future_dated_evidence_is_not_a_pass if {
 		r := main.compliance_report with input as inp
 		r.compliant == false
 	}
+}
+
+# A row whose selector (classification, flag, type, access level ...) is missing, null or of the wrong type stays in
+# scope: the report is not compliant and carries an evidence finding that names the control and the row. An
+# offender flag tested for true needs an explicit false to clear it.
+_selector_cases := [
+	["ai_services", 0, "data_classification_processed", "AI-001"],
+	["ai_services", 0, "deployment_type", "AI-001"],
+	["ai_services", 0, "data_sent_for_inference", "AI-001"],
+	["ai_services", 0, "data_used_for_training", "AI-002"],
+	["ml_models", 0, "origin", "AI-005"],
+	["encrypted_resources", 0, "data_classification", "CS-001"],
+	["encrypted_resources_in_transit", 0, "involves_regulated_data", "CS-010"],
+	["cloud_resources", 0, "data_classification", "DR-002"],
+	["cloud_resources", 0, "infrastructure_type", "DR-002"],
+	["data_flows", 0, "data_classification", "DR-008"],
+	["infrastructure_components", 0, "data_classification", "IS-001"],
+	["hardware_components", 0, "component_type", "IS-005"],
+	["network_segments", 0, "handles_regulated_data", "NS-011"],
+	["personnel", 0, "access_level", "OS-001"],
+	["personnel", 0, "foreign_government_connection", "OS-003"],
+	["vendor_access", 0, "data_classification_accessed", "OS-004"],
+	["software_components", 0, "component_type", "SS-004"],
+	["software_components", 0, "forced_update_mechanism", "SS-013"],
+	["software_components", 0, "telemetry_to_vendor", "SS-006"],
+	["software_components", 0, "license_type", "SS-018"],
+	["update_mechanisms", 0, "update_type", "SS-005"],
+]
+
+test_digital_sovereignty_all_pass_selector_missing_null_or_wrong_type_is_evidence_finding if {
+	every c in _selector_cases {
+		every bad in [null, 7, "bogus", [], {}] {
+			inp := json.patch(digital_sovereignty_all_pass, [{"op": "replace", "path": sprintf("/%s/%d/%s", [c[0], c[1], c[2]]), "value": bad}])
+			r := main.compliance_report with input as inp
+			r.compliant == false
+			some v in r.violations
+			v.control == c[3]
+			contains(v.description, sprintf("%s[%d]", [c[0], c[1]]))
+			contains(v.description, c[2])
+			contains(v.description, "evidence")
+		}
+		inp := json.remove(digital_sovereignty_all_pass, [sprintf("/%s/%d/%s", [c[0], c[1], c[2]])])
+		r := main.compliance_report with input as inp
+		r.compliant == false
+		some v in r.violations
+		v.control == c[3]
+		contains(v.description, "evidence missing")
+	}
+}
+
+test_digital_sovereignty_all_pass_unrecognised_classification_is_the_strictest_class if {
+	row := {"resource_id": "r1", "region": "eu-central-1", "country": "DE", "stores_regulated_data": true, "data_classification": "top-secret", "infrastructure_type": "public_cloud"}
+	r := main.compliance_report with input as object.union(digital_sovereignty_all_pass, {"cloud_resources": [row]})
+	r.compliant == false
+	count([v | some v in r.violations; v.control == "DR-002"; not contains(v.description, "evidence")]) == 1
+}
+
+test_digital_sovereignty_all_pass_geopolitical_jurisdictions_must_be_a_list if {
+	inp := json.patch(digital_sovereignty_all_pass, [{"op": "replace", "path": "/geopolitical_risk/regulatory_change_monitoring/jurisdictions_monitored", "value": "DE"}])
+	r := main.compliance_report with input as inp
+	r.compliant == false
 }
