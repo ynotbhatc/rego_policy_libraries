@@ -172,13 +172,18 @@ total_controls := max([sum([s.controls | some _, s in sections]), count(_violati
 # A control counts as passed when it applies and its evidence satisfies it; as not applicable only when the
 # scope roles declared false close its gate. Every other control (a gate left undeclared, a fact or an
 # attestation missing) is unassessed and counts as failed.
-_passed := sum([s.satisfied | some _, s in sections])
+_satisfied := sum([s.satisfied | some _, s in sections])
 
 _not_applicable := sum([s.not_applicable | some _, s in sections])
 
-_failed_controls := max([(total_controls - _passed) - _not_applicable, 1]) if count(_violations) > 0
+# A finding that no row reads (an input-contract finding: an advisory fact of the wrong type, say) still fails the
+# report, so at least one control is failed; passed is what is left, so passed + failed + not applicable is the total
+# in every case.
+_failed_controls := max([(total_controls - _satisfied) - _not_applicable, 1]) if count(_violations) > 0
 
-_failed_controls := max([(total_controls - _passed) - _not_applicable, 0]) if count(_violations) == 0
+_failed_controls := max([(total_controls - _satisfied) - _not_applicable, 0]) if count(_violations) == 0
+
+_passed := (total_controls - _not_applicable) - _failed_controls
 
 compliance_report := object.union(report, {
 	"framework_key": "hipaa",
