@@ -818,14 +818,22 @@ default compliance_report := {
 	"total_controls": 1,
 }
 
+# A finding that names no criterion (an unknown attestation key, a missing description prerequisite) still makes the report
+# non-compliant, so at least one criterion is then failed and passed is what remains.
+default _failed_floor := 0
+
+_failed_floor := min([1, count(control_results)]) if not _soc2_report_compliant
+
+_failed_controls := max([count(failed_criteria), _failed_floor])
+
 compliance_report := {
 	"framework_key": "soc2",
 	"standard": "SOC 2 - AICPA Trust Services Criteria (TSP section 100, 2017, points of focus revised 2022)",
 	"scope_note": "Evaluates all 33 common criteria (10 from evidence, 23 by signed attestation) plus all 28 criteria of the optional categories in scope; evidence_missing and not_attested are never a pass; category-module verdicts are advisory",
 	"compliant": _soc2_report_compliant,
 	"total_controls": count(control_results),
-	"failed_controls": count(failed_criteria),
-	"passed_controls": count([r | some r in control_results; r.status == "pass"]),
+	"failed_controls": _failed_controls,
+	"passed_controls": count(control_results) - _failed_controls,
 	"control_results": control_results,
 	"control_result_counts": control_result_counts,
 	"basis_counts": basis_counts,

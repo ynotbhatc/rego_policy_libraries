@@ -252,11 +252,15 @@ failed_control_ids := {id |
 	some id in _finding_ids(v)
 }
 
-failed_controls := count(failed_control_ids & evaluated_controls)
+# A finding that names no evaluated control (a benchmark gap on a control outside this module, a fail-closed line) still
+# makes the report non-compliant, so at least one control is then failed.
+_failed_floor := min([1, count(violations)])
 
-# Passed: the evaluated ids whose per-control status is "pass" (no finding; every family check is fail-closed, so a
+failed_controls := max([count(failed_control_ids & evaluated_controls), _failed_floor])
+
+# Passed: what is left of the evaluated ids once the failed ones are taken (no finding; every family check is fail-closed, so a
 # missing fact is a finding). passed + failed = total; on empty input passed is 0.
-passed_controls := count([id | some id, st in _status_of; st == "pass"])
+passed_controls := total_controls - failed_controls
 
 compliant if count(violations) == 0
 

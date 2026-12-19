@@ -230,9 +230,13 @@ _unloaded_rows := sum([_family_rows[f] | some f in _families; not f in _loaded])
 # violations (a fact row lists every gap), so the failed count is the module's failed rows, not count(violations).
 total_controls := _sum("total") + _unloaded_rows
 
-failed_controls := _sum("failed") + _unloaded_rows
+# A finding that names no clause row (unknown clause id, input-contract error, as_of that does not parse) still makes the report
+# non-compliant, so at least one control is then failed and passed is what remains.
+_failed_floor := min([1, count(violations)])
 
-passed_controls := _sum("passed")
+failed_controls := max([_sum("failed") + _unloaded_rows, _failed_floor])
+
+passed_controls := total_controls - failed_controls
 
 default _as_of := "evaluation clock"
 

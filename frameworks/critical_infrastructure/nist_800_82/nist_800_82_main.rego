@@ -350,12 +350,15 @@ sector := input.sector
 # ── Control counts ───────────────────────────────────────────────────────────
 # 35 controls: each is one rule that yields one distinct finding when it is not
 # met, which includes missing or mistyped evidence. The target_impact profile
-# error is not a control and is left out of the count. A control counts as passed
+# error is not a control and is left out of the per-control count, but it still makes the
+# report non-compliant, so then at least one control is failed. A control counts as passed
 # only when its fact was collected and true, so on empty input passed is 0.
 
 _total_controls := 35
 
-failed_controls := count(violations - _profile_violations)
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count(violations - _profile_violations), _failed_floor])
 
 passed_controls := _total_controls - failed_controls
 

@@ -106,13 +106,15 @@ test_nist_800_82_counts if {
 	e.failed_controls == e.total_controls
 }
 
-# A target_impact error is a profile finding, not a control: it is not counted as a failed control.
+# A target_impact error is a profile finding, not a control: no control is failed by it, but the
+# report is non-compliant, so at least one control counts as failed and the sum still holds.
 test_nist_800_82_profile_error_is_not_a_control if {
 	good := data.nist_800_82.main_evidence_test.all_pass
 	r := data.nist_800_82.main.compliance_report with input as object.union(good, {"nist_800_82": {"target_impact": "bogus"}})
 	r.compliant == false
 	r.violation_count == 1
-	r.failed_controls == 0
+	r.failed_controls == 1
+	r.passed_controls == r.total_controls - 1
 }
 
 # ---- NSA/CISA Kubernetes ----

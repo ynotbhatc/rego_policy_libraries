@@ -292,14 +292,22 @@ csf_relationship_counts[k] := n if {
 	n := count({id | some id; s := subcategories[id]; s.csf_relationship == k})
 }
 
+# A finding that names no control (unknown id, input-contract error, fail-closed line) still makes the report non-compliant, so at
+# least one control is then failed and passed is what remains.
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count({id | some id; _ = subcategories[id]; not _true(id)}), _failed_floor])
+
+passed_controls := count(subcategories) - failed_controls
+
 compliance_report := {
 	"framework": "NIST Privacy Framework 1.0",
 	"standard": "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management, Version 1.0 — Core",
 	"source": source,
 	"compliant": compliant,
 	"total_controls": count(subcategories),
-	"passed_controls": count({id | some id; _ = subcategories[id]; _true(id)}),
-	"failed_controls": count({id | some id; _ = subcategories[id]; not _true(id)}),
+	"passed_controls": passed_controls,
+	"failed_controls": failed_controls,
 	"standard_total": 100, # subcategory elements in the CPRT PF_1_0_0 export
 	"subcategories_total": count(subcategories),
 	"subcategories_achieved": count({id | some id; _ = subcategories[id]; _true(id)}),

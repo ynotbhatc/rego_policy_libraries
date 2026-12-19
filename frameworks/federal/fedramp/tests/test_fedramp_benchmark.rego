@@ -262,7 +262,8 @@ test_only_unmapped_rules_is_a_fail_closed_finding if {
 	r.benchmark_evidence.unmapped_rules == ["R-1", "R-9"]
 	r.benchmark_evidence.satisfied == []
 	r.benchmark_evidence.baseline_controls_reached == 0
-	r.failed_controls == 0
+	r.failed_controls == 1 # the fail-closed line names no control, but a non-compliant report fails at least one
+	r.passed_controls == r.total_controls - 1
 	every x in r.control_results {
 		x.benchmark.status == "not_evaluated"
 	}

@@ -1510,14 +1510,22 @@ family_reports[f] := s if {
 	}
 }
 
+# A finding that names no control (unknown id, input-contract error, fail-closed line) still makes the report non-compliant, so at
+# least one control is then failed and passed is what remains.
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count({id | some id; _ = determinations[id]; not _true(id)}), _failed_floor])
+
+passed_controls := count(determinations) - failed_controls
+
 compliance_report := {
 	"framework": "NIST SP 800-171A (Rev 2 assessment procedures)",
 	"standard": "NIST SP 800-171A (June 2018) — Assessing Security Requirements for Controlled Unclassified Information",
 	"source": source,
 	"compliant": compliant,
 	"total_controls": count(determinations),
-	"passed_controls": count({id | some id; _ = determinations[id]; _true(id)}),
-	"failed_controls": count({id | some id; _ = determinations[id]; not _true(id)}),
+	"passed_controls": passed_controls,
+	"failed_controls": failed_controls,
 	"standard_total": 320, # measured in the PDF (297 labelled + 23 unlabelled); the PDF itself states no total
 	"determinations_total": count(determinations),
 	"determinations_satisfied": count({id | some id; _ = determinations[id]; _true(id)}),

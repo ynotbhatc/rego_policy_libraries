@@ -191,7 +191,7 @@ test_only_unmapped_rules_is_a_fail_closed_finding if {
 	r.violations == ["FAIL-CLOSED: none of the 2 benchmark rule id(s) supplied is in the crosswalk, so no technical verdict could be taken; this is not a passing result"]
 	r.benchmark_evidence.unmapped_rules == ["R-1", "R-9"]
 	r.benchmark_evidence.satisfied == []
-	r.failed_controls == 0
+	r.failed_controls == 1
 	every x in r.control_results {
 		x.benchmark.status == "not_evaluated"
 	}
@@ -255,6 +255,8 @@ test_gap_on_a_control_the_module_does_not_evaluate_still_fails if {
 	count(r.violations) == 1
 	startswith(r.violations[0], "NIST ZZ-1: benchmark results show a gap")
 
-	# failed_controls counts evaluated ids only, so it stays within total_controls
-	r.failed_controls == 0
+	# failed_controls counts evaluated ids only, so it stays within total_controls; the report is not compliant,
+	# so at least one control counts as failed and the sum holds
+	r.failed_controls == 1
+	r.passed_controls == r.total_controls - 1
 }
