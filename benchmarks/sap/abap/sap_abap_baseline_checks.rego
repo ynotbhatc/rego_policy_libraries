@@ -21,6 +21,13 @@ ok_MSGSRV_A_d_1 if {
 	regex.match(`(\w:)?([\/\\]usr[\/\\]sap|[\/\\]sapmnt)[\/\\](\w{3})([\/\\]SYS)?[\/\\]global[\/\\]ms_acl(_info)?(\.DAT|\.dat|\.txt)?`, v)
 }
 
+not_applicable_ids contains "MSGSRV-A_d.1" if {
+	j := fact("profile_parameters", "system/secure_communication")
+	j == "ON"
+}
+
+ok_MSGSRV_A_d_1 if "MSGSRV-A_d.1" in not_applicable_ids
+
 # NETENC-A_e [critical] Profile parameter: system/secure_communication = ON ≥ 7.40 (see SAP Notes 2040644, 2362078)
 violations contains msg if {
 	level_in_profile("critical")
@@ -32,6 +39,14 @@ ok_NETENC_A_e if {
 	v := fact("profile_parameters", "system/secure_communication")
 	upper(v) == "ON"
 }
+
+not_applicable_ids contains "NETENC-A_e" if {
+	j := fact("software_components", "SAP_BASIS")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) < 740
+}
+
+ok_NETENC_A_e if "NETENC-A_e" in not_applicable_ids
 
 # PWDPOL-A_a.1 [critical] Profile parameter: login/min_password_lng ≥ 12 (Password Policy)
 violations contains msg if {
@@ -105,6 +120,14 @@ ok_RFCGW_A_c_1 if {
 	v in {"15", "31", "47", "63", "79", "95", "111", "127", "143", "159", "175", "191", "207", "223", "239", "255"}
 }
 
+not_applicable_ids contains "RFCGW-A_c.1" if {
+	j := fact("kernel", "KERN_REL")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) >= 740
+}
+
+ok_RFCGW_A_c_1 if "RFCGW-A_c.1" in not_applicable_ids
+
 # RFCGW-A_c.2 [critical] Profile parameter: gw/reg_no_conn_info = 255 (recommended) or uneven (Gateway security options Kernel ≥ 7.40, see Note 2776748)
 violations contains msg if {
 	level_in_profile("critical")
@@ -116,6 +139,14 @@ ok_RFCGW_A_c_2 if {
 	v := fact("profile_parameters", "gw/reg_no_conn_info")
 	v in {"1", "65", "129", "255"}
 }
+
+not_applicable_ids contains "RFCGW-A_c.2" if {
+	j := fact("kernel", "KERN_REL")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) < 740
+}
+
+ok_RFCGW_A_c_2 if "RFCGW-A_c.2" in not_applicable_ids
 
 # RFCGW-A_d [critical] Profile parameter: gw/acl_mode = 1 (Mode for non existing ACL file)
 violations contains msg if {
@@ -189,6 +220,14 @@ ok_STDUSR_A_a_7 if {
 	v == "1"
 }
 
+not_applicable_ids contains "STDUSR-A_a.7" if {
+	j := fact("kernel", "KERN_REL")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) < 790
+}
+
+ok_STDUSR_A_a_7 if "STDUSR-A_a.7" in not_applicable_ids
+
 # AUDIT-A_a.1p [standard] Profile parameters: rsau/enable = 1 (lt 740)
 violations contains msg if {
 	level_in_profile("standard")
@@ -200,6 +239,14 @@ ok_AUDIT_A_a_1p if {
 	v := fact("profile_parameters", "rsau/enable")
 	v == "1"
 }
+
+not_applicable_ids contains "AUDIT-A_a.1p" if {
+	j := fact("software_components", "SAP_BASIS")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) >= 740
+}
+
+ok_AUDIT_A_a_1p if "AUDIT-A_a.1p" in not_applicable_ids
 
 # AUDIT-A_a.3p [standard] Profile parameter: rsau/selection_slots ≥ 10 (lt 740)
 violations contains msg if {
@@ -213,6 +260,14 @@ ok_AUDIT_A_a_3p if {
 	num_ge(v, 10)
 }
 
+not_applicable_ids contains "AUDIT-A_a.3p" if {
+	j := fact("software_components", "SAP_BASIS")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) >= 740
+}
+
+ok_AUDIT_A_a_3p if "AUDIT-A_a.3p" in not_applicable_ids
+
 # AUDIT-A_a.4p [standard] Profile parameter: rsau/integrity = 1 (lt 740)
 violations contains msg if {
 	level_in_profile("standard")
@@ -224,6 +279,14 @@ ok_AUDIT_A_a_4p if {
 	v := fact("profile_parameters", "rsau/integrity")
 	v == "1"
 }
+
+not_applicable_ids contains "AUDIT-A_a.4p" if {
+	j := fact("software_components", "SAP_BASIS")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) >= 740
+}
+
+ok_AUDIT_A_a_4p if "AUDIT-A_a.4p" in not_applicable_ids
 
 # AUDIT-A_a.5p [standard] Profile parameter: rsau/log_peer_address = 1 (lt 740)
 violations contains msg if {
@@ -237,6 +300,14 @@ ok_AUDIT_A_a_5p if {
 	v == "1"
 }
 
+not_applicable_ids contains "AUDIT-A_a.5p" if {
+	j := fact("software_components", "SAP_BASIS")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) >= 740
+}
+
+ok_AUDIT_A_a_5p if "AUDIT-A_a.5p" in not_applicable_ids
+
 # AUDIT-A_a.6p [standard] Profile parameter: rsau/user_selection = 1 (lt 740)
 violations contains msg if {
 	level_in_profile("standard")
@@ -248,6 +319,14 @@ ok_AUDIT_A_a_6p if {
 	v := fact("profile_parameters", "rsau/user_selection")
 	v == "1"
 }
+
+not_applicable_ids contains "AUDIT-A_a.6p" if {
+	j := fact("software_components", "SAP_BASIS")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) >= 740
+}
+
+ok_AUDIT_A_a_6p if "AUDIT-A_a.6p" in not_applicable_ids
 
 # AUDIT-A_c.1a [standard] Profile parameter: icm/HTTP/logging_0 exists
 violations contains msg if {
@@ -562,6 +641,14 @@ ok_DISCL_O_b_1_row(v) if {
 	regex.match(`^.*PERMFILE=.*$`, v)
 }
 
+not_applicable_ids contains "DISCL-O_b.1" if {
+	j := fact("software_components", "SAP_BASIS")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) < 740
+}
+
+ok_DISCL_O_b_1 if "DISCL-O_b.1" in not_applicable_ids
+
 # DISCL-O_b.2 [standard] Profile parameter: wdisp/permission_table has path to permission table file (SAP_BASIS lower 7.40)
 # SAP publishes 2 variants of this check; a value that satisfies any of them passes.
 violations contains msg if {
@@ -626,6 +713,14 @@ ok_DISCL_O_e if {
 	v := fact("profile_parameters", "rdisp/TRACE_HIDE_SEC_DATA")
 	lower(v) == "on"
 }
+
+not_applicable_ids contains "DISCL-O_e" if {
+	j := fact("kernel", "KERN_REL")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) >= 916
+}
+
+ok_DISCL_O_e if "DISCL-O_e" in not_applicable_ids
 
 # DISCL-O_f [standard] Profile parameter: icm/trace_secured_data = FALSE or 0 (see Note 634262)
 violations contains msg if {
@@ -1008,6 +1103,13 @@ ok_USRCTR_A_a_1 if {
 	v == "ALL"
 }
 
+not_applicable_ids contains "USRCTR-A_a.1" if {
+	j := fact("profile_parameters", "dynp/confirmskip1screen")
+	j == "ALL"
+}
+
+ok_USRCTR_A_a_1 if "USRCTR-A_a.1" in not_applicable_ids
+
 # USRCTR-A_a.2 [standard] Profile parameter: dynp/checkskip1screen value != ALL IF dynp/confirmskip1screen value = 'ALL' (User Control of Action) (see Note 2999707)
 violations contains msg if {
 	level_in_profile("standard")
@@ -1019,6 +1121,13 @@ ok_USRCTR_A_a_2 if {
 	v := fact("profile_parameters", "dynp/checkskip1screen")
 	v != "ALL"
 }
+
+not_applicable_ids contains "USRCTR-A_a.2" if {
+	j := fact("profile_parameters", "dynp/confirmskip1screen")
+	j in {"OFF", ""}
+}
+
+ok_USRCTR_A_a_2 if "USRCTR-A_a.2" in not_applicable_ids
 
 # USRCTR-A_a.3 [standard] Profile parameter: dynp/confirmskip1screen value = ALL and dynp/checkskip1screen value = OFF or not set (User Control of Action) (see Note 1956086)
 violations contains msg if {
@@ -1032,6 +1141,13 @@ ok_USRCTR_A_a_3 if {
 	v == "ALL"
 }
 
+not_applicable_ids contains "USRCTR-A_a.3" if {
+	j := fact("profile_parameters", "dynp/checkskip1screen")
+	j == "ALL"
+}
+
+ok_USRCTR_A_a_3 if "USRCTR-A_a.3" in not_applicable_ids
+
 # USRCTR-A_a.4 [standard] Profile parameter: dynp/confirmskip1screen value != ALL IF dynp/checkskip1screen value = 'ALL' (User Control of Action) (see Note 1956086)
 violations contains msg if {
 	level_in_profile("standard")
@@ -1043,6 +1159,13 @@ ok_USRCTR_A_a_4 if {
 	v := fact("profile_parameters", "dynp/confirmskip1screen")
 	v != "ALL"
 }
+
+not_applicable_ids contains "USRCTR-A_a.4" if {
+	j := fact("profile_parameters", "dynp/checkskip1screen")
+	j in {"OFF", ""}
+}
+
+ok_USRCTR_A_a_4 if "USRCTR-A_a.4" in not_applicable_ids
 
 # USRCTR-A_b [standard] Profile parameter: auth/check/calltransaction = 2 or 3 (recommended) (User Control of Action) (see Note 515130)
 violations contains msg if {
@@ -1243,6 +1366,13 @@ ok_MSGSRV_A_d_3 if {
 	regex.match(`(\w:)?([\/\\]usr[\/\\]sap|[\/\\]sapmnt)[\/\\](\w{3})([\/\\]SYS)?[\/\\]global[\/\\]ms_acl(_info)?(\.DAT|\.dat|\.txt)?`, v)
 }
 
+not_applicable_ids contains "MSGSRV-A_d.3" if {
+	j := fact("profile_parameters", "system/secure_communication")
+	j == "OFF"
+}
+
+ok_MSGSRV_A_d_3 if "MSGSRV-A_d.3" in not_applicable_ids
+
 # NETENC-A_c.1 [extended] Profile parameter: snc/accept_insecure_gui = U (or 0) (accept insecure SAPGUI logins to SNC-enabled Server)
 violations contains msg if {
 	level_in_profile("extended")
@@ -1293,6 +1423,13 @@ ok_NETENC_A_c_2b if {
 	v := fact("profile_parameters", "snc/accept_insecure_r3int_rfc")
 	v == "1"
 }
+
+not_applicable_ids contains "NETENC-A_c.2b" if {
+	j := fact("profile_parameters", "snc/accept_insecure_rfc")
+	j in {"1", "U"}
+}
+
+ok_NETENC_A_c_2b if "NETENC-A_c.2b" in not_applicable_ids
 
 # NETENC-A_c.3 [extended] Profile parameter: snc/only_encrypted_gui = 1 (accept only encrypted GUI connections to SNC-enabled Server)
 violations contains msg if {
@@ -1587,6 +1724,13 @@ ok_PWDPOL_A_l if {
 	count(v) > 0
 }
 
+not_applicable_ids contains "PWDPOL-A_l" if {
+	j := fact("profile_parameters", "login/disable_password_logon")
+	j in {"0", "2"}
+}
+
+ok_PWDPOL_A_l if "PWDPOL-A_l" in not_applicable_ids
+
 # RFCGW-A_g [extended] Profile parameter: gw/rem_start = DISABLED or SSH_SHELL (acceptable method to start programs via the RFC Gateway, see Note 2776748)
 violations contains msg if {
 	level_in_profile("extended")
@@ -1668,6 +1812,13 @@ ok_SCRIPT_A_a_3 if {
 	v := fact("profile_parameters", "sapgui/user_scripting_per_user")
 	v == "TRUE"
 }
+
+not_applicable_ids contains "SCRIPT-A_a.3" if {
+	j := fact("profile_parameters", "sapgui/user_scripting")
+	j == "FALSE"
+}
+
+ok_SCRIPT_A_a_3 if "SCRIPT-A_a.3" in not_applicable_ids
 
 # SCRIPT-A_a.4 [extended] Profile parameter: sapgui/user_scripting_per_user = TRUE (Scripting Protection)
 violations contains msg if {

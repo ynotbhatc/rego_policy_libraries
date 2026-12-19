@@ -55,6 +55,8 @@ import data.sap_abap_baseline.registry
 #                        from TP_DOMAIN_<SID>.PFL / tp parameters
 #   kernel               { "KERN_REL": "793_REL", "KERN_PATCHLEVEL": "150", "KERN_COMP_TIME": "Jan 15 2026" }
 #                        from `disp+work -version` (names follow SAP's SAP_KERNEL store)
+#   software_components  { "SAP_BASIS": "757" }  release of the SAP_BASIS component (optional). Some checks apply only
+#                        below or from release 740; without it they all stay in scope.
 #   cryptolib            { "CCL": "8.5.50", "CCL_DATE": "2025-11-03" }  CommonCryptoLib version and build date
 #   gateway              { "secinfo":  { "present": true, "lines": ["P TP=* USER=* HOST=* USER-HOST=*", ...] },
 #                          "reginfo":  { "present": true, "lines": [...] },
@@ -68,7 +70,9 @@ import data.sap_abap_baseline.registry
 #   violations           "<check id>: <SAP requirement text> (<state>)"
 #   violation_details    [{id, level, severity, requirement, message}] — the same, with the registry's severity
 #   not_assessable       every check the library does not evaluate, with the reason
-#   results              {check id: compliant | violation | not_assessable | out_of_profile}
+#   results              {check id: compliant | violation | not_applicable | not_assessable | out_of_profile}
+#                        not_applicable: SAP states the check for other systems (a join in its policy) and the
+#                        facts show this one is not among them; missing evidence never sets a check aside
 #   projections          per-framework views (Baseline requirements, DSAG S/4HANA audit guide sections,
 #                        NIST CSF 2.0 subcategories) derived from the same results through the mapping tables
 #
@@ -232,6 +236,8 @@ _status(id, c) := "not_assessable" if {
 	not id in _evaluated_ids
 } else := "violation" if {
 	id in _violated_ids
+} else := "not_applicable" if {
+	id in not_applicable_ids
 } else := "compliant"
 
 # One row per violation with the registry's level and severity, for consumers that store evidence rows
@@ -272,6 +278,7 @@ _projection_row(ref) := {
 	"violations": vio,
 	"compliant": comp,
 	"not_assessable": [id | some id in ref.canonical; results[id] == "not_assessable"],
+	"not_applicable": [id | some id in ref.canonical; results[id] == "not_applicable"],
 	"out_of_profile": [id | some id in ref.canonical; results[id] == "out_of_profile"],
 } if {
 	vio := [id | some id in ref.canonical; results[id] == "violation"]
@@ -299,6 +306,7 @@ compliance_report := {
 	"source": sprintf("SAP-samples/frun-csa-policies-best-practices @ %s (Apache-2.0)", [registry.source_commit]),
 	"profile": profile,
 	"controls_evaluated": count(_evaluated_ids),
+	"not_applicable_controls": count({id | some id, "not_applicable" in results}),
 	"registry_total": count(registry.checks),
 	"assessable_total": count(_assessable_ids),
 	"not_assessable_count": count(not_assessable),

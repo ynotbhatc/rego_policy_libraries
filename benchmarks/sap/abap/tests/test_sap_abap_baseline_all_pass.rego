@@ -1,16 +1,9 @@
-# Near-pass fixture for sap_abap_baseline.main (profile extended): every one of the 138 assessable checks
-# passes except two of the four USRCTR-A_a checks, which no input can satisfy together.
-#
-# USRCTR-A_a.1 needs dynp/checkskip1screen == "ALL" and USRCTR-A_a.2 needs it != "ALL" (SAP's own conditions are
-# conditional on dynp/confirmskip1screen, the importer reads only the checked parameter); .3 and .4 are the same
-# pair for dynp/confirmskip1screen. Whatever the two parameters hold, at least two of the four violate, so
-# compliant is unreachable at profile standard or extended. See test_usrctr_a_a_cannot_all_pass below and the
-# report that came with this file; until the checks are modelled as the alternatives they are, there is no
-# all-pass fixture and the input schema stays paths-only.
+# All-pass fixture for sap_abap_baseline.main (profile extended, all 138 assessable checks), and the tests of the
+# applicability conditions SAP states as joins (scripts/import_sap_baseline.py, JOINS).
 #
 # Dates are computed from the evaluation time (collected_at is today; the kernel and CommonCryptoLib builds are
 # 30 days old), so the fixture never expires.
-package sap_abap_baseline.near_pass_test
+package sap_abap_baseline.all_pass_test
 
 import data.sap_abap_baseline.main
 import rego.v1
@@ -19,7 +12,7 @@ _day_ns := 86400000000000
 
 _ago(days, layout) := time.format([time.now_ns() - (days * _day_ns), "UTC", layout])
 
-near_pass_extended := {"sap": {"abap": {
+all_pass_extended := {"sap": {"abap": {
 	"profile": "extended",
 	"collected_at": _ago(0, "2006-01-02"),
 	"profile_parameters": {
@@ -181,32 +174,73 @@ _ids(vs) := {id |
 	id := substring(msg, 0, indexof(msg, ": "))
 }
 
-test_near_pass_violates_only_usrctr_a_a if {
-	r := main.compliance_report with input as near_pass_extended
-	r.controls_evaluated > 130
-	_ids(r.violations) == {"USRCTR-A_a.2", "USRCTR-A_a.3"}
+test_all_pass_is_compliant if {
+	r := main.compliance_report with input as all_pass_extended
+	r.compliant == true
+	r.violations == set()
+	r.controls_evaluated == 138
 }
 
-# No value of the two parameters (or their absence) leaves fewer than two of USRCTR-A_a.1-4 violated.
-test_usrctr_a_a_cannot_all_pass if {
-	values := ["ALL", "OFF", "0", "1", "ON", ""]
-	every a in values {
-		every b in values {
-			doc := json.patch(near_pass_extended, [
-				{"op": "add", "path": "/sap/abap/profile_parameters/dynp~1checkskip1screen", "value": a},
-				{"op": "add", "path": "/sap/abap/profile_parameters/dynp~1confirmskip1screen", "value": b},
-			])
-			r := main.compliance_report with input as doc
-			count({id | some id in _ids(r.violations); startswith(id, "USRCTR-A_a")}) >= 2
-		}
-	}
+_params(m) := json.patch(all_pass_extended, [op |
+	some k, v in m
+	op := {"op": "add", "path": sprintf("/sap/abap/profile_parameters/%s", [replace(k, "/", "~1")]), "value": v}
+])
+
+_dynp(a, b) := ids if {
+	r := main.compliance_report with input as _params({"dynp/checkskip1screen": a, "dynp/confirmskip1screen": b})
+	ids := {id | some id in _ids(r.violations); startswith(id, "USRCTR-A_a")}
 }
 
-test_usrctr_a_a_absent_parameters_violate if {
-	doc := json.patch(near_pass_extended, [
+# One of the two parameters is ALL and the other OFF or empty: SAP accepts either way round, and nothing else passes.
+# Before 2026-12 the four checks were evaluated without their conditions, and no system could meet them all.
+test_the_dynp_pair_passes_in_either_direction_only if {
+	values := ["ALL", "OFF", "", "0", "1", "ON"]
+	passing := {[a, b] | some a in values; some b in values; count(_dynp(a, b)) == 0}
+	passing == {["ALL", "OFF"], ["ALL", ""], ["OFF", "ALL"], ["", "ALL"]}
+}
+
+test_absent_dynp_parameters_violate if {
+	doc := json.patch(all_pass_extended, [
 		{"op": "remove", "path": "/sap/abap/profile_parameters/dynp~1checkskip1screen"},
 		{"op": "remove", "path": "/sap/abap/profile_parameters/dynp~1confirmskip1screen"},
 	])
 	r := main.compliance_report with input as doc
-	count({id | some id in _ids(r.violations); startswith(id, "USRCTR-A_a")}) >= 2
+	count({id | some id in _ids(r.violations); startswith(id, "USRCTR-A_a")}) == 4
+}
+
+# The release-bound audit parameters (rsau/*, below 7.40) are set aside on 7.57 and reported as such, not as compliant.
+test_audit_parameters_below_740_are_not_applicable_on_757 if {
+	old := _params({"rsau/enable": "0"})
+	r := main.compliance_report with input as object.union(old, {"sap": {"abap": {"software_components": {"SAP_BASIS": "757"}}}})
+	r.compliant
+	r.results["AUDIT-A_a.1p"] == "not_applicable"
+	r.not_applicable_controls > 0
+}
+
+test_audit_parameters_stay_in_scope_below_740_or_without_a_readable_release if {
+	every v in ["731", "", "latest", "7", null, true] {
+		doc := object.union(_params({"rsau/enable": "0"}), {"sap": {"abap": {"software_components": {"SAP_BASIS": v}}}})
+		r := main.compliance_report with input as doc
+		"AUDIT-A_a.1p" in _ids(r.violations)
+	}
+	r2 := main.compliance_report with input as _params({"rsau/enable": "0"})
+	"AUDIT-A_a.1p" in _ids(r2.violations)
+}
+
+test_gateway_option_follows_the_kernel_release if {
+	new := object.union(_params({"gw/reg_no_conn_info": "1"}), {"sap": {"abap": {"kernel": {"KERN_REL": "793_REL"}}}})
+	r := main.compliance_report with input as new
+	r.results["RFCGW-A_c.1"] == "not_applicable"
+	r.results["RFCGW-A_c.2"] == "compliant"
+	unknown := json.patch(new, [{"op": "replace", "path": "/sap/abap/kernel/KERN_REL", "value": "unknown"}])
+	r2 := main.compliance_report with input as unknown
+	"RFCGW-A_c.1" in _ids(r2.violations)
+}
+
+# Empty input sets nothing aside.
+test_empty_input_sets_nothing_aside if {
+	r := main.compliance_report with input as {}
+	r.not_applicable_controls == 0
+	not r.compliant
+	count(_ids(r.violations)) > 100
 }
