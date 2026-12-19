@@ -25,7 +25,9 @@ git push origin fix/the-thing
 gh pr create                              # or open the pull request in the browser
 ```
 
-**Test one directory, not the tree.** `make test` loads every policy at once and needs several
+**Test one directory, not the tree.** About twenty modules (CMMC, NIST SP 800-53, FedRAMP, the Cyber Resilience Act
+and others) read another package, and `opa test <directory>` fails on them although nothing is wrong. Use
+`make test-module MODULE=<directory>` there: it loads what the module reads and nothing else. `make test` loads every policy at once and needs several
 gigabytes of memory. CI runs the whole suite, and every check in the list below, on your pull
 request; a red check there tells you what to fix and is not a mark against you.
 
@@ -179,7 +181,8 @@ test_compliant_when_all_controls_pass if {
 
 Run tests locally:
 ```bash
-opa test benchmarks/cis/os/linux/rhel_9/ -v
+opa test benchmarks/cis/rhel_9 -v
+make test-module MODULE=frameworks/federal/cmmc   # when the module or its tests read another package
 ```
 
 The CI pipeline (`.github/workflows/opa-test.yml`) runs all tests on every PR.

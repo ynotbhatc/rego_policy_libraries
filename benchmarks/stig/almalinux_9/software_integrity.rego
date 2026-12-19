@@ -144,6 +144,14 @@ _alma_sysctl_all(key, want) if {
 	}
 }
 
+# a repository's own repo_gpgcheck: unset (null, the global value applies) or one of dnf's spellings of yes. Anything else
+# ("0", "no", "off", "False", false, an unreadable value) turns the check off or is no evidence that it is on
+_repo_gpgcheck_on(r) if object.get(r, "repo_gpgcheck", null) == null
+
+_repo_gpgcheck_on(r) if lower(_str_val(r.repo_gpgcheck)) in {"1", "yes", "true", "on"}
+
+_repo_gpgcheck_on(r) if r.repo_gpgcheck == true
+
 # a fingerprint as gpg prints it, spaces removed, upper case
 _alma_fpr(s) := upper(replace(s, " ", "")) if is_string(s)
 
@@ -366,7 +374,7 @@ alma_repo_gpgcheck if {
 	_str(["dnf_config", "repo_gpgcheck"]) == "1"
 	repos := input.yum_repos
 	is_array(repos)
-	count([r | some r in repos; _str_val(object.get(r, "repo_gpgcheck", null)) == "0"]) == 0
+	count([r | some r in repos; not _repo_gpgcheck_on(r)]) == 0
 }
 
 alma_repo_gpgcheck if {

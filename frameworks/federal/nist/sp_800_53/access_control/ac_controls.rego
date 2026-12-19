@@ -125,6 +125,13 @@ ac7_evidence_missing contains "input.ac_controls.logon_attempts.odp.max_attempts
 	not is_number(_ac7_odp_max)
 }
 
+# The organization's lockout period is optional (the action may be another one), but once sent it is a number: a value
+# of another type was ignored, and the lockout was then not compared with anything.
+ac7_evidence_missing contains "input.ac_controls.logon_attempts.odp.lockout_duration (sent, but not a number of minutes)" if {
+	_ac7_odp_lock != null
+	not is_number(_ac7_odp_lock)
+}
+
 ac7_evidence_missing contains "input.ac_controls.logon_attempts.maximum_attempts" if {
 	not is_number(object.get(_ac7, "maximum_attempts", null))
 }
@@ -138,7 +145,7 @@ ac7_evidence_missing contains "input.ac_controls.logon_attempts.lockout_duration
 	not is_number(object.get(_ac7, "lockout_duration", null))
 }
 
-_ac7_lock_ok if not is_number(_ac7_odp_lock)
+_ac7_lock_ok if _ac7_odp_lock == null
 
 _ac7_lock_ok if {
 	is_number(_ac7_odp_lock)

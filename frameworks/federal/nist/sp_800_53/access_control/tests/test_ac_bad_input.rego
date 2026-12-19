@@ -40,3 +40,16 @@ test_ac14_group_list_is_evidence_missing if {
 	r.compliant == false
 	count(_finding(r, "AC-14")) == 1
 }
+
+# An organization lockout period sent as text was ignored, so any lockout passed.
+test_ac7_an_unreadable_organization_lockout_period_is_evidence_missing if {
+	every bad in ["30", true, [], {}] {
+		doc := {"ac_controls": {"logon_attempts": {"lockout_configured": true, "maximum_attempts": 3, "lockout_duration": 1, "odp": {"max_attempts": 5, "lockout_duration": bad}}}}
+		not data.nist.sp800_53.access_control.unsuccessful_logon_attempts with input as doc
+		missing := data.nist.sp800_53.access_control.ac7_evidence_missing with input as doc
+		some m in missing
+		contains(m, "odp.lockout_duration")
+	}
+	ok := {"ac_controls": {"logon_attempts": {"lockout_configured": true, "maximum_attempts": 3, "lockout_duration": 30, "odp": {"max_attempts": 5}}}}
+	data.nist.sp800_53.access_control.unsuccessful_logon_attempts with input as ok
+}

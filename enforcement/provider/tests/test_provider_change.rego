@@ -764,3 +764,27 @@ test_rule_catalog_titles_match_reason_prefixes if {
 test_well_formed_helper_is_gone if {
 	not main.well_formed
 }
+
+# ---- a write without its planned state is denied: nothing in it can be judged
+test_a_write_without_planned_state_is_denied if {
+	every action in ["create", "update", "replace"] {
+		every type in ["aws_security_group_rule", "aws_vpc_security_group_ingress_rule", "aws_s3_bucket_acl", "azurerm_network_security_rule", "some_other_type"] {
+			every state in [null, {}, [], "x", true] {
+				doc := {"kind": "provider_change", "version": 1, "action": action, "resource_type": type, "planned_state": state}
+				d := main.decision with input as doc
+				d.allow == false
+				some r in d.reasons
+				contains(r, "planned_state must be a non-empty object")
+			}
+			bare := main.decision with input as {"kind": "provider_change", "version": 1, "action": action, "resource_type": type}
+			bare.allow == false
+		}
+	}
+}
+
+test_a_delete_or_no_op_needs_no_planned_state if {
+	every action in ["delete", "no-op"] {
+		d := main.decision with input as {"kind": "provider_change", "version": 1, "action": action, "resource_type": "some_other_type", "planned_state": null}
+		every r in d.reasons { not contains(r, "planned_state") }
+	}
+}

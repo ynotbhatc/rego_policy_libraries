@@ -76,7 +76,8 @@ What the generator does with the sources, so the numbers can be checked against 
   the Rev 3 requirement with the same number states a different duty (Rev 2 3.3.3 is reviewing logged events, Rev 3
   03.03.03 is generating audit records). They take the controls NIST prints for the Rev 2 requirement in SP 800-171
   Rev 2, Appendix D. Those tables give 3.1.1/3.1.2, 3.3.1/3.3.2 and 3.5.1/3.5.2 one shared list per pair, so each
-  practice takes the whole list. The tables use Rev 4 ids; AU-2(3) and AU-8(1) are carried to AU-2 and SC-45(1), as
+  practice takes the whole list. 3.1.2 shares the cell of 3.1.1 and is still read through Rev 3: its Rev 3 requirement
+  states the same duty and names AC-3. The tables use Rev 4 ids; AU-2(3) and AU-8(1) are carried to AU-2 and SC-45(1), as
   NIST's Rev 4 to Rev 5 comparison states. The entry's `chain` keeps, per practice, the Rev 2 id, the Rev 3 id(s) and NIST's label, and
   `meta.chain_sha256` covers it. The withdrawal texts are checked against the CPRT export's: they differ for 03.01.13
   (workbook "Incorporated into 03.01.12.", CPRT "Addressed by 03.13.08."; the map follows the workbook, the hop the
