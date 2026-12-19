@@ -122,6 +122,13 @@ fact(key, name) := v if {
 	v := sprintf("%v", [raw])
 }
 
+# A fact store (profile_parameters, ...) is collected when it holds at least one usable fact. "Parameter not found"
+# is a positive answer only on a store that was collected; on an empty, null or all-null store it says nothing.
+store_collected(key) if {
+	some name, _ in input.sap.abap[key]
+	fact(key, name)
+}
+
 state(key, name) := s if {
 	v := fact(key, name)
 	s := sprintf("is %q", [v])
