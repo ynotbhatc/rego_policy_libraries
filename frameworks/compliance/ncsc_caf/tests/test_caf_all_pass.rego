@@ -204,3 +204,13 @@ test_caf_all_pass_unencrypted_protocol_in_use_is_named if {
 	r.compliant == false
 	count([m | some m in r.violations; startswith(m, "NCSC CAF B3.")]) > 0
 }
+
+# count("") and count({}) are 0: only an empty list says no unencrypted protocol is in use.
+test_caf_all_pass_unencrypted_protocols_must_be_a_list if {
+	every bad in ["", {}, "none", null, 0] {
+		inp := object.union(caf_all_pass, {"data_in_transit": {"unencrypted_protocols_in_use": bad}})
+		r := main.compliance_report with input as inp
+		r.compliant == false
+		"NCSC CAF B3.b: contributing outcome is partially achieved" in r.violations
+	}
+}
