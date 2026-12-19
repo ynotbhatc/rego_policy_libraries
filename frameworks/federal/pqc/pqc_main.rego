@@ -1760,11 +1760,19 @@ _inventory_unusable if not is_array(_inv_raw)
 
 _inventory_unusable if _inv_raw == []
 
+# With no input document at all every rule that reads `input` is undefined and raises no finding, so nothing would
+# be counted as failed. No document is no evidence: every control is failed.
+default _input_supplied := false
+
+_input_supplied if is_object(input)
+
+_failed_control_ids := _controls if not _input_supplied
+
 _failed_control_ids := {f.control | some f in _findings} | {c |
 	_inventory_unusable
 	some c in _controls
 	startswith(c, "data.")
-}
+} if _input_supplied
 
 _failed_controls := count(_failed_control_ids & _controls)
 
