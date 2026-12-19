@@ -511,7 +511,7 @@ default _authentication_collected := false
 _authentication_collected if {
 	is_object(object.get(_input, "authentication", null))
 	some leaf in [x |
-		walk(_input.authentication, [_, x])
+		[_, x] := walk(_input.authentication)
 		not is_object(x)
 		not is_array(x)
 		x != null

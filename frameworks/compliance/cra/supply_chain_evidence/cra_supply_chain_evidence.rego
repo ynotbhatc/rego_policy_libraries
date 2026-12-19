@@ -138,7 +138,7 @@ _deps_evidence_absent if slsa_finding("Dependencies: evidence invalid")
 _deps_evidence_absent if is_null(object.get(_document, ["dependencies", "packages"], null))
 
 _deps_evidence_absent if {
-	walk(object.get(_document, ["dependencies", "packages"], null), [_, x])
+	[_, x] := walk(object.get(_document, ["dependencies", "packages"], null))
 	is_null(x)
 }
 
