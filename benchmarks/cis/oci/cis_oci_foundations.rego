@@ -553,9 +553,27 @@ sections := {
 
 level_2 := {"1.15", "3.1", "3.2", "4.13", "4.17", "5.1.2", "5.1.3", "5.2.1", "5.2.2", "5.3.1"}
 
+# Controls not met: the distinct recommendation ids the findings cite (several
+# findings can cite one id). Without input.oci nothing was assessed: all 54 fail.
+_failed_ids contains id if {
+	some v in violations
+	ms := regex.find_all_string_submatch_n(`^([0-9]+(?:\.[0-9]+)+): `, v, 1)
+	id := ms[0][1]
+}
+
+_total_controls := 54
+
+failed_controls := _total_controls if not input.oci
+
+failed_controls := count(_failed_ids) if input.oci
+
+passed_controls := _total_controls - failed_controls
+
 compliance_report := {
 	"benchmark": "CIS Oracle Cloud Infrastructure Foundations Benchmark v3.1",
-	"total_controls": 54,
+	"total_controls": _total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"standard_total": 54,
 	"standard_total_source": "CIS OCI Foundations Benchmark v3.1.0, 54 recommendations (Prowler mapping cis_3.1_oraclecloud.json)",
 	"level_2_recommendations": level_2,

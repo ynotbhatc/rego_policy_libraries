@@ -367,6 +367,24 @@ default organization_role := "unknown"
 
 organization_role := input.organization_role
 
+# ── Control counts ───────────────────────────────────────────────────────────
+# 38 controls: each _not_true rule is one control and yields one distinct finding.
+# The organization-role rule is a second finding on control 4.1, so a report that
+# fails both 4.1 findings counts control 4.1 once. A control counts as passed
+# only when its fact was collected and true; on empty input passed is 0 and
+# failed is the total.
+
+_total_controls := 38
+
+_clause_4_1_double := 1 if {
+	_not_true(["context", "internal_external_issues_determined"])
+	_role_problem
+} else := 0
+
+failed_controls := count(violations) - _clause_4_1_double
+
+passed_controls := _total_controls - failed_controls
+
 compliance_report := {
 	"framework": "ISO/IEC 42001 AI Management System",
 	"standard": "ISO/IEC 42001:2023",
@@ -374,8 +392,9 @@ compliance_report := {
 	"organization_role": organization_role,
 	"assessed_at": assessment_date,
 	"compliant": compliant,
-	"total_controls": 38,
+	"total_controls": _total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
-	"failed_controls": min([38, count(violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 }

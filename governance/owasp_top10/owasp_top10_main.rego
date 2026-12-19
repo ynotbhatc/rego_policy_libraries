@@ -225,6 +225,8 @@ compliance_report := {
 	"source": source,
 	"compliant": compliant,
 	"total_controls": count(categories),
+	"passed_controls": count({id | some id; _ = categories[id]; _true(id)}),
+	"failed_controls": count({id | some id; _ = categories[id]; not _true(id)}),
 	"standard_total": 10, # categories A01:2025 to A10:2025
 	"categories_total": count(categories),
 	"categories_attested": count({id | some id; _ = categories[id]; _true(id)}),

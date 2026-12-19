@@ -328,6 +328,8 @@ total_controls := count([r | some r in control_results; r.in_scope])
 
 failed_controls := count([r | some r in control_results; r.in_scope; r.status in FAILING_STATUSES])
 
+passed_controls := count([r | some r in control_results; r.in_scope; r.status == "pass"])
+
 control_result_counts := {s: n |
 	some s in CONTROL_STATUSES
 	n := count([x | some x in _control_result_statuses; x == s])
@@ -340,6 +342,7 @@ compliance_report := {
 	"benchmark_total_controls": BENCHMARK_TOTAL_CONTROLS,
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	# what was evaluated for this input (decided pass or fail from evidence)
 	"controls_evaluated": controls_evaluated,
 	"controls_not_evaluated": controls_not_evaluated,

@@ -228,6 +228,16 @@ all_violations := array.concat(
 # Gate messages first: when they are present they explain every other number.
 violations := array.concat(gate_violations, all_violations)
 
+# The five modules are the report's controls. An applicable module passes only when the gate is open (facts
+# supplied and a tier set) and its own verdict is compliant; an applicable module that does not pass is failed,
+# so passed + failed + not applicable = total_controls = 5. A module outside the tier is not applicable.
+_passed_modules := {m |
+	_facts_supplied
+	_classified
+	some m in applicable_modules
+	module_compliant_map[m] == true
+}
+
 # =============================================================================
 # Top-level compliance report
 # =============================================================================
@@ -237,7 +247,9 @@ compliance_report := {
 	"total_controls": 5,
 	"violations": violations,
 	"violation_count": count(violations),
-	"failed_controls": min([5, count(violations)]),
+	"failed_controls": count(applicable_modules) - count(_passed_modules),
+	"passed_controls": count(_passed_modules),
+	"not_applicable_controls": count(module_compliant_map) - count(applicable_modules),
 	"standard": "EU Artificial Intelligence Act — Regulation (EU) 2024/1689",
 	"compliant": compliant,
 	"overall_compliant": overall_compliant,

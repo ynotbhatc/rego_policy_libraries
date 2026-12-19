@@ -66,18 +66,26 @@ default _upstream := {}
 
 _upstream := {"framework_key": "ai_governance"}
 
-# Control universe for the product's passed = total - failed arithmetic: the bridge reports the upstream allow/deny decision as one control.
-# Never below the finding count, so a fail-closed run cannot report more failures than controls.
+# The bridge reports the upstream allow/deny decision as one control, so the totals are per control, not per finding:
+# the control is met only when the decision is an allow on supplied facts, and a fail-closed run (several findings)
+# is still one failed control. passed_controls is 0 unless the decision was an allow.
 _declared_controls := 1
 
-total_controls := max([_declared_controls, count(_violations)])
+total_controls := _declared_controls
+
+default _failed_controls := 1
+
+_failed_controls := 0 if _compliant
+
+passed_controls := _declared_controls - _failed_controls
 
 compliance_report := object.union(_upstream, {
 	"framework_key": "ai_governance",
 	"compliant": _compliant,
 	"violations": _violations,
 	"violation_count": count(_violations),
-	"failed_controls": min([total_controls, count(_violations)]),
+	"failed_controls": _failed_controls,
+	"passed_controls": passed_controls,
 	"total_controls": total_controls,
 	"facts_supplied": _facts_supplied,
 })

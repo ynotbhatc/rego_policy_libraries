@@ -393,11 +393,31 @@ state_counts := {s: n |
 	n := count([1 | some r in host_results; r.state == s])
 }
 
+# One control per host record. Failed: a finding state, or a name that appears more than once.
+# Passed: evaluated within stale_after_hours (active or late) and not a duplicate. Not applicable:
+# retired and stopped_out_of_scope. Pending (advisory, nothing yet to judge): new, stopped,
+# retirement_incomplete. passed + failed + not applicable + pending = total.
+_failed_row(r) if r.finding
+
+_failed_row(r) if r.name in duplicate_names
+
+failed_controls := count([1 | some r in host_results; _failed_row(r)])
+
+passed_controls := count([1 | some r in host_results; not _failed_row(r); r.state in {"active", "late"}])
+
+not_applicable_controls := count([1 | some r in host_results; not _failed_row(r); r.state in {"retired", "stopped_out_of_scope"}])
+
+pending_controls := count([1 | some r in host_results; not _failed_row(r); r.state in {"new", "stopped", "retirement_incomplete"}])
+
 compliance_report := {
 	"framework": "estate_continuity",
 	"name": "Estate continuity — every expected asset is evaluated, explained or retired",
 	"version": "1.0.0",
 	"total_controls": count(hosts),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"pending_controls": pending_controls,
 	"hosts_evaluated": count(hosts),
 	"states": state_counts,
 	"hosts": host_results,

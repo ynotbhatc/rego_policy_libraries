@@ -25,7 +25,6 @@ frameworks/management/cert_rmm/cert_rmm_main.rego	violations	neg-call	not _true(
 frameworks/privacy/cms_mars_e/cms_mars_e_main.rego	violations	neg-call	not _true(r.id)
 
 # reason: input-contract validator: it reports a present-but-invalid value (a line earlier in the rule reads the same field, or the module documents the default); an absent value takes the documented default, or is reported by the module's own evidence-missing rule
-frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego	violations	neg-var	not v in _impacts
 frameworks/federal/fedramp_20x/fedramp_20x_main.rego	violations	neg-var	not cls in {"b", "c"}
 frameworks/federal/fedramp_20x/fedramp_20x_main.rego	violations	neg-var	not is_object(ks)
 frameworks/federal/nist/sp_800_171/nist_800_171_main.rego	retired_rev2_input_findings	cmp	type_name(value) != fact.type
