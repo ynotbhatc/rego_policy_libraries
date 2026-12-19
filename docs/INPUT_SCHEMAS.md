@@ -36,6 +36,9 @@ Read the level before relying on a schema:
 - A `static-scan+fixture` schema names what the scan and the fixture can see. A module that reads through a
   local alias (`cfg := input.ssh_config`, then `cfg.PermitRootLogin`) contributes those nested names only if
   its fixture carries them. Validation finds misnamed keys and wrong types; it cannot say evidence is complete.
+- Two Cisco NX-OS switch STIGs (NDM and RTR) have a rule that DISA's own text leaves open on every device, so no
+  fixture passes them whole. Their types come from the fixture that passes every other rule; the generator checks
+  that only the named rules are open on it (`DECLARED_FIXTURES`).
 - A `paths-only` schema is a list of names, often only the top-level ones. It catches a misspelt top-level key
   and little else.
 

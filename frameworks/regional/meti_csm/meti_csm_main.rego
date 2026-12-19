@@ -149,6 +149,22 @@ group_reports[g] := r if {
 	}
 }
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := count(items)
+
+_open := _rows - count([id | some id; _ = items[id]; _attested(id)])
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "METI Cybersecurity Management Guidelines Ver. 3.0 (Japan)",
 	"standard": "Ministry of Economy, Trade and Industry / IPA, March 2023 (English 31 May 2023) — Appendix A-1 (3 principles, 9 items) and A-2 (10 directions, 40 items)",
@@ -159,6 +175,9 @@ compliance_report := {
 	"directions_attested": count([id | some id; it := items[id]; startswith(it.g, "D"); _attested(id)]),
 	"groups": group_reports,
 	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violation_count": count(violations),
 	"violations": violations,
 }

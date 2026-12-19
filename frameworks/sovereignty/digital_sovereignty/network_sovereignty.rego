@@ -6,17 +6,27 @@
 #   source: aac
 #   domains: [sovereignty, data-residency]
 #   coverage:
-#     checks: 23
-#     cited: 12
+#     checks: 22
+#     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package digital_sovereignty.network_sovereignty
 
 import rego.v1
+
+import data.digital_sovereignty.evidence as ev
+
+# A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
+# another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
+section_declared(name) if is_array(object.get(input, name, null))
+
+_input := input if is_object(input)
+
+default _input := {}
 
 # Digital Sovereignty — Network Sovereignty
 # Ensures network traffic does not traverse foreign jurisdictions uncontrolled,
@@ -215,6 +225,7 @@ sensitive_traffic_private if {
 
 # All network segments must have routing policies documented
 network_segments_documented if {
+	section_declared("network_segments")
 	violations := [seg |
 		seg := input.network_segments[_]
 		not seg.routing_policy_documented == true
@@ -224,9 +235,10 @@ network_segments_documented if {
 
 # Segments handling regulated data must encrypt traffic
 regulated_segments_encrypted if {
+	section_declared("network_segments")
 	violations := [seg |
 		seg := input.network_segments[_]
-		seg.handles_regulated_data == true
+		not seg.handles_regulated_data == false
 		not seg.encrypted_in_transit == true
 	]
 	count(violations) == 0
@@ -238,13 +250,16 @@ regulated_segments_encrypted if {
 # country is read with object.get so an unrecorded location counts against it.
 segment_location_offenders contains seg if {
 	some seg in object.get(input, "network_segments", [])
-	seg.handles_regulated_data == true
+	not seg.handles_regulated_data == false
 	not object.get(seg, "location_country", "") in object.get(input, "approved_jurisdictions", [])
 }
 
 default segments_in_approved_jurisdictions := false
 
-segments_in_approved_jurisdictions if count(segment_location_offenders) == 0
+segments_in_approved_jurisdictions if {
+	section_declared("network_segments")
+	count(segment_location_offenders) == 0
+}
 
 # =============================================================================
 # VIOLATIONS
@@ -379,6 +394,7 @@ violations contains v if {
 default compliant := false
 
 compliant if {
+	count(_unreadable_evidence) == 0
 	dns_under_org_control
 	dns_resolver_in_jurisdiction
 	dnssec_enabled
@@ -401,22 +417,31 @@ compliant if {
 	segments_in_approved_jurisdictions
 }
 
+_controls_without_evidence := {v.control | some v in _unreadable_evidence}
+
+# A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
+_reported(id) := false if split(id, "_")[0] in _controls_without_evidence
+
+else := _predicates[id]
+
+_predicates := {
+	"NS-001_dns_org_controlled": dns_under_org_control,
+	"NS-002_dns_in_jurisdiction": dns_resolver_in_jurisdiction,
+	"NS-003_dnssec_enabled": dnssec_enabled,
+	"NS-004_public_dns_blocked": public_dns_blocked,
+	"NS-005_rpki_deployed": rpki_deployed,
+	"NS-006_sensitive_traffic_protected": sensitive_traffic_protected,
+	"NS-007_egress_controlled": egress_controlled,
+	"NS-008_egress_in_jurisdiction": egress_in_jurisdiction,
+	"NS-009_netflow_monitoring": netflow_monitoring,
+	"NS-010_foreign_destination_alerting": foreign_destination_alerting,
+	"NS-011_segments_in_jurisdiction": segments_in_approved_jurisdictions,
+}
+
 report := {
 	"domain": "Network Sovereignty",
 	"compliant": compliant,
-	"controls": {
-		"NS-001_dns_org_controlled": dns_under_org_control,
-		"NS-002_dns_in_jurisdiction": dns_resolver_in_jurisdiction,
-		"NS-003_dnssec_enabled": dnssec_enabled,
-		"NS-004_public_dns_blocked": public_dns_blocked,
-		"NS-005_rpki_deployed": rpki_deployed,
-		"NS-006_sensitive_traffic_protected": sensitive_traffic_protected,
-		"NS-007_egress_controlled": egress_controlled,
-		"NS-008_egress_in_jurisdiction": egress_in_jurisdiction,
-		"NS-009_netflow_monitoring": netflow_monitoring,
-		"NS-010_foreign_destination_alerting": foreign_destination_alerting,
-		"NS-011_segments_in_jurisdiction": segments_in_approved_jurisdictions,
-	},
+	"controls": {id: _reported(id) | some id, _ in _predicates},
 	"violations": violations,
 	"violation_count": count(violations),
 }
@@ -439,3 +464,8 @@ default netflow_monitoring := false
 default public_dns_blocked := false
 
 default rpki_deployed := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := ev.by_domain.network_sovereignty
+
+violations contains v if some v in _unreadable_evidence

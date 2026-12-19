@@ -50,7 +50,8 @@ import rego.v1
 #                      container missing, unknown id). They are findings, not controls: they make the report
 #                      non-compliant and are in violations / violation_count, but not in total or failed.
 #                      So violation_count == failed_controls + input_contract_violations.
-#   compliance_score = floor(100 * passed / (total - not applicable)); 100 only when every evaluated check passed.
+#   compliance_score = floor(100 * passed / (total - not applicable)); 100 only when every evaluated check passed
+#                      and there is no input-contract finding (a finding caps the score at 99).
 #
 # A Level-1 check passes only on boolean true. Absent, null, a string ("true", "yes") or a number is not
 # evidence and fails. A check is one `violations contains` rule with its own message, so one Level-1
@@ -335,7 +336,14 @@ not_applicable_controls := _crypto.not_applicable_controls
 
 passed_controls := (total_controls - failed_controls) - not_applicable_controls
 
-compliance_score := floor((passed_controls * 100) / (total_controls - not_applicable_controls))
+# An input-contract finding (gate or role undeclared, obligations container missing, unknown id) makes the report
+# non-compliant but is not a control, so the control ratio alone would read 100 beside compliant: false. The score
+# is capped at 99 while any such finding stands: 100 means compliant.
+compliance_score := min([99, _control_score]) if _rts_1774.input_contract_violations > 0
+
+else := _control_score
+
+_control_score := floor((passed_controls * 100) / (total_controls - not_applicable_controls))
 
 _counts(r) := {
 	"total_controls": r.total_controls,

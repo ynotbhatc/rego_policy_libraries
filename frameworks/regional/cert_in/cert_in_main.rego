@@ -205,6 +205,25 @@ violations contains msg if {
 
 # ── Report ───────────────────────────────────────────────────────────────
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+# Every check in scope: the findings a document with only the scope flags would have.
+_rows := n if {
+	n := count(violations) with input as {"cert_in": object.filter(_in, object.keys(_flags))}
+}
+
+_open := count(violations)
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "CERT-In Directions under section 70B(6) of the IT Act, 2000 (28 April 2022)",
 	"standard": "No. 20(3)/2022-CERT-In — cyber incident practices, reporting and logging; effective 2022-06-27",
@@ -215,6 +234,9 @@ compliance_report := {
 	"annexure_i_types": count(annexure_i),
 	"annexure_i_covered": count([id | some id; _ = annexure_i[id]; _in.incident_reporting.reportable_types[id] == true]),
 	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violation_count": count(violations),
 	"violations": violations,
 }

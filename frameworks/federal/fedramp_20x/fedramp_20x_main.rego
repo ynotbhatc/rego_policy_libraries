@@ -106,6 +106,22 @@ violations contains msg if {
 
 _attested_count := count([id | some id in applicable; _attested(id)])
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := count(applicable)
+
+_open := _rows - _attested_count
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "FedRAMP 20x Key Security Indicators",
 	"source": "FedRAMP Consolidated Rules for 2026 (KSI set stable since 2026-06-24)",
@@ -113,6 +129,9 @@ compliance_report := {
 	"ksis_evaluated": count(applicable),
 	"ksis_attested": _attested_count,
 	"rev5_sunset": "Consolidated Rules mandatory 2027-01-01; no new Rev5 certifications after 2027-06-11; Class D/High remains Rev5 pending the Phase 4 pilot",
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violations": violations,
 	"violation_count": count(violations),
 	"compliant": compliant,

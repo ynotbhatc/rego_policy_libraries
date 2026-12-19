@@ -364,6 +364,10 @@ def items(ast):
             # control with a synthesised id in the exports. Limited to `x_` rules on purpose: other modules
             # forward whole sections whose controls are already counted from their tables.
             src = _forwarded_rule(r)
+            # The evidence findings a module takes from a shared helper each name a control that has its own rule in
+            # the module, so forwarding them adds no check.
+            if src == "_unreadable_evidence":
+                continue
             if src and src.startswith("x_") and src in local_sets:
                 cited = [split_citation(m) for m in (first_message(x) for x in local_sets[src]) if m]
                 if cited and len(cited) == len(local_sets[src]) and all(c for c, _ in cited):

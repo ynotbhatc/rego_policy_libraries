@@ -2,24 +2,974 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/cisa_tic3/schema.json",
  "title": "Input facts for cisa_tic3",
- "description": "Input paths referenced in the sources of frameworks/federal/cisa_tic3/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/federal/cisa_tic3/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "cisa_tic3",
  "x-entrypoint": "data.cisa_tic3.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/federal/cisa_tic3/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.cisa_tic3.main_test.all_pass_input",
  "type": "object",
  "properties": {
   "cisa_tic3": {
    "description": "Read in cisa_tic3_main.rego.",
+   "type": "object",
    "properties": {
     "capabilities": {
-     "description": "Read in cisa_tic3_main.rego."
+     "description": "Read in cisa_tic3_main.rego.",
+     "type": "object",
+     "properties": {
+      "3.PEP.DA.ACONT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.DA.DAUTE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.DA.DINVE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.DA.DLABE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.DA.DLPRE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.DA.PDRES": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.DA.PDTRA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.DO.DNMON": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.DO.DNSIN": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.DO.DNVAC": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.DO.DNVAD": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.DO.PDSER": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.AEPRO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.APPRO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.ARCHA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.ASPRO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.CFILT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.DLPRE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.DSOEM": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.DSVIE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.EDRPR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.EETRA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.ELABE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.EOEMA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.LCTPR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.MCQUE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.MFPRO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.MLPRO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.PDPRO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.SDENY": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.UDSOE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EM.UTIPP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EN.ACONT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EN.CMONI": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EN.RDACC": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EN.SITDE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EN.SOARE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.EN.VPNET": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.FI.AMALW": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.FI.CDREC": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.FI.DCHAM": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.FI.DLPRE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.ID.AAUTH": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.ID.BBASE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.ID.CAUTH": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.ID.EIAMA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.ID.EINVE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.ID.MAUTH": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.ID.SIDEN": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.ID.SMANA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.IN.AACON": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.IN.CTLMO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.IN.DPLAT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.IN.EDRES": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.IN.IDPSY": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.IN.NDRES": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.NE.ACONT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.NE.HCONT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.NE.IADEN": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.NE.MICRO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.NE.NSEGM": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.NE.RCONT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.RE.DDSPR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.RE.EEXPS": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.RE.RDELI": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.SE.ACMIT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.SE.ACONT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.SE.DLPRE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.SE.MCFIL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.SE.PCENF": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.UN.APPRO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.UN.CTERM": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.UN.DLPRE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.UN.ECOMM": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.UN.IVERI": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.UN.LCTPR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.UN.MFPRO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.UN.MLPRO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.ACMIT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.ACONT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.APROX": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.BCONT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.BINSP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.CDENY": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.CFILT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.DCFIL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.DLPRE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.DREPF": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.DRESF": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.MCFIL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.PEP.WE.PCENF": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.AACCO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.BRECO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.CLMAN": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.CMANA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.DTDIS": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.ETINT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.EUSSE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.IDMRP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.INVENT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.IRPIH": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.LPRIV": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.PEPAR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.PMANA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.RESIL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.SADMI": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.SAUTH": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.SAWAR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.TSYNC": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.UATRA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNI.VMANG": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNL.CMREP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNL.GPAUD": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNL.RLMAN": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNL.SCRMA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "3.UNL.STEXE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     },
     "pep_groups_in_scope": {
-     "description": "Read in cisa_tic3_main.rego."
+     "description": "Read in cisa_tic3_main.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "data_protection"
+      ]
+     },
+     "examples": [
+      [
+       "data_protection",
+       "dns",
+       "email"
+      ]
+     ]
     }
    }
   }
@@ -28,6 +978,122 @@
  "x-known-paths": [
   "cisa_tic3",
   "cisa_tic3.capabilities",
+  "cisa_tic3.capabilities[\"3.PEP.DA.ACONT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.DA.DAUTE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.DA.DINVE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.DA.DLABE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.DA.DLPRE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.DA.PDRES\"]",
+  "cisa_tic3.capabilities[\"3.PEP.DA.PDTRA\"]",
+  "cisa_tic3.capabilities[\"3.PEP.DO.DNMON\"]",
+  "cisa_tic3.capabilities[\"3.PEP.DO.DNSIN\"]",
+  "cisa_tic3.capabilities[\"3.PEP.DO.DNVAC\"]",
+  "cisa_tic3.capabilities[\"3.PEP.DO.DNVAD\"]",
+  "cisa_tic3.capabilities[\"3.PEP.DO.PDSER\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.AEPRO\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.APPRO\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.ARCHA\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.ASPRO\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.CFILT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.DLPRE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.DSOEM\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.DSVIE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.EDRPR\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.EETRA\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.ELABE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.EOEMA\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.LCTPR\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.MCQUE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.MFPRO\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.MLPRO\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.PDPRO\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.SDENY\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.UDSOE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EM.UTIPP\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EN.ACONT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EN.CMONI\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EN.RDACC\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EN.SITDE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EN.SOARE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.EN.VPNET\"]",
+  "cisa_tic3.capabilities[\"3.PEP.FI.AMALW\"]",
+  "cisa_tic3.capabilities[\"3.PEP.FI.CDREC\"]",
+  "cisa_tic3.capabilities[\"3.PEP.FI.DCHAM\"]",
+  "cisa_tic3.capabilities[\"3.PEP.FI.DLPRE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.ID.AAUTH\"]",
+  "cisa_tic3.capabilities[\"3.PEP.ID.BBASE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.ID.CAUTH\"]",
+  "cisa_tic3.capabilities[\"3.PEP.ID.EIAMA\"]",
+  "cisa_tic3.capabilities[\"3.PEP.ID.EINVE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.ID.MAUTH\"]",
+  "cisa_tic3.capabilities[\"3.PEP.ID.SIDEN\"]",
+  "cisa_tic3.capabilities[\"3.PEP.ID.SMANA\"]",
+  "cisa_tic3.capabilities[\"3.PEP.IN.AACON\"]",
+  "cisa_tic3.capabilities[\"3.PEP.IN.CTLMO\"]",
+  "cisa_tic3.capabilities[\"3.PEP.IN.DPLAT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.IN.EDRES\"]",
+  "cisa_tic3.capabilities[\"3.PEP.IN.IDPSY\"]",
+  "cisa_tic3.capabilities[\"3.PEP.IN.NDRES\"]",
+  "cisa_tic3.capabilities[\"3.PEP.NE.ACONT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.NE.HCONT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.NE.IADEN\"]",
+  "cisa_tic3.capabilities[\"3.PEP.NE.MICRO\"]",
+  "cisa_tic3.capabilities[\"3.PEP.NE.NSEGM\"]",
+  "cisa_tic3.capabilities[\"3.PEP.NE.RCONT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.RE.DDSPR\"]",
+  "cisa_tic3.capabilities[\"3.PEP.RE.EEXPS\"]",
+  "cisa_tic3.capabilities[\"3.PEP.RE.RDELI\"]",
+  "cisa_tic3.capabilities[\"3.PEP.SE.ACMIT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.SE.ACONT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.SE.DLPRE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.SE.MCFIL\"]",
+  "cisa_tic3.capabilities[\"3.PEP.SE.PCENF\"]",
+  "cisa_tic3.capabilities[\"3.PEP.UN.APPRO\"]",
+  "cisa_tic3.capabilities[\"3.PEP.UN.CTERM\"]",
+  "cisa_tic3.capabilities[\"3.PEP.UN.DLPRE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.UN.ECOMM\"]",
+  "cisa_tic3.capabilities[\"3.PEP.UN.IVERI\"]",
+  "cisa_tic3.capabilities[\"3.PEP.UN.LCTPR\"]",
+  "cisa_tic3.capabilities[\"3.PEP.UN.MFPRO\"]",
+  "cisa_tic3.capabilities[\"3.PEP.UN.MLPRO\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.ACMIT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.ACONT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.APROX\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.BCONT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.BINSP\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.CDENY\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.CFILT\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.DCFIL\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.DLPRE\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.DREPF\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.DRESF\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.MCFIL\"]",
+  "cisa_tic3.capabilities[\"3.PEP.WE.PCENF\"]",
+  "cisa_tic3.capabilities[\"3.UNI.AACCO\"]",
+  "cisa_tic3.capabilities[\"3.UNI.BRECO\"]",
+  "cisa_tic3.capabilities[\"3.UNI.CLMAN\"]",
+  "cisa_tic3.capabilities[\"3.UNI.CMANA\"]",
+  "cisa_tic3.capabilities[\"3.UNI.DTDIS\"]",
+  "cisa_tic3.capabilities[\"3.UNI.ETINT\"]",
+  "cisa_tic3.capabilities[\"3.UNI.EUSSE\"]",
+  "cisa_tic3.capabilities[\"3.UNI.IDMRP\"]",
+  "cisa_tic3.capabilities[\"3.UNI.INVENT\"]",
+  "cisa_tic3.capabilities[\"3.UNI.IRPIH\"]",
+  "cisa_tic3.capabilities[\"3.UNI.LPRIV\"]",
+  "cisa_tic3.capabilities[\"3.UNI.PEPAR\"]",
+  "cisa_tic3.capabilities[\"3.UNI.PMANA\"]",
+  "cisa_tic3.capabilities[\"3.UNI.RESIL\"]",
+  "cisa_tic3.capabilities[\"3.UNI.SADMI\"]",
+  "cisa_tic3.capabilities[\"3.UNI.SAUTH\"]",
+  "cisa_tic3.capabilities[\"3.UNI.SAWAR\"]",
+  "cisa_tic3.capabilities[\"3.UNI.TSYNC\"]",
+  "cisa_tic3.capabilities[\"3.UNI.UATRA\"]",
+  "cisa_tic3.capabilities[\"3.UNI.VMANG\"]",
+  "cisa_tic3.capabilities[\"3.UNL.CMREP\"]",
+  "cisa_tic3.capabilities[\"3.UNL.GPAUD\"]",
+  "cisa_tic3.capabilities[\"3.UNL.RLMAN\"]",
+  "cisa_tic3.capabilities[\"3.UNL.SCRMA\"]",
+  "cisa_tic3.capabilities[\"3.UNL.STEXE\"]",
   "cisa_tic3.pep_groups_in_scope"
  ]
 }

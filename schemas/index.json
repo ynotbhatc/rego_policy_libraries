@@ -5,8 +5,7 @@
  "by_derivation": {
   "table": 6,
   "manifest": 8,
-  "static-scan+fixture": 213,
-  "paths-only": 50
+  "static-scan+fixture": 263
  },
  "schemas": {
   "aca_155_260": {
@@ -19,7 +18,7 @@
    ]
   },
   "ai_governance": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/ai_governance/schema.json",
    "known_paths": 22,
    "required_paths": 0,
@@ -28,16 +27,16 @@
    ]
   },
   "ami_device": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/ami_device/schema.json",
-   "known_paths": 3,
+   "known_paths": 27,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/ami/device_compliance/"
    ]
   },
   "ami_headend": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/ami_headend/schema.json",
    "known_paths": 58,
    "required_paths": 0,
@@ -46,9 +45,9 @@
    ]
   },
   "ami_nist_ir7628": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/ami_nist_ir7628/schema.json",
-   "known_paths": 127,
+   "known_paths": 131,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/ami/nist_ir_7628/"
@@ -73,9 +72,9 @@
    ]
   },
   "bnm_rmit": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/bnm_rmit/schema.json",
-   "known_paths": 2,
+   "known_paths": 105,
    "required_paths": 0,
    "source": [
     "frameworks/financial/bnm_rmit/"
@@ -91,9 +90,9 @@
    ]
   },
   "c2m2": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/c2m2/schema.json",
-   "known_paths": 3,
+   "known_paths": 359,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/c2m2/"
@@ -118,9 +117,9 @@
    ]
   },
   "cert_rmm": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cert_rmm/schema.json",
-   "known_paths": 2,
+   "known_paths": 250,
    "required_paths": 0,
    "source": [
     "frameworks/management/cert_rmm/"
@@ -154,9 +153,9 @@
    ]
   },
   "cis.rhel_10": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis.rhel_10/schema.json",
-   "known_paths": 28,
+   "known_paths": 93,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/rhel_10/"
@@ -199,9 +198,9 @@
    ]
   },
   "cis_amazon_linux_2023": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_amazon_linux_2023/schema.json",
-   "known_paths": 302,
+   "known_paths": 394,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/amazon_linux_2023/"
@@ -253,18 +252,18 @@
    ]
   },
   "cis_debian_12": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_debian_12/schema.json",
-   "known_paths": 369,
+   "known_paths": 483,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/debian_12/"
    ]
   },
   "cis_debian_13": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_debian_13/schema.json",
-   "known_paths": 389,
+   "known_paths": 514,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/debian_13/"
@@ -379,9 +378,9 @@
    ]
   },
   "cis_postgresql": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_postgresql/schema.json",
-   "known_paths": 167,
+   "known_paths": 206,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/postgresql/"
@@ -415,9 +414,9 @@
    ]
   },
   "cis_rhel10": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_rhel10/schema.json",
-   "known_paths": 28,
+   "known_paths": 93,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/rhel_10/"
@@ -460,9 +459,9 @@
    ]
   },
   "cis_suse16": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_suse16/schema.json",
-   "known_paths": 336,
+   "known_paths": 441,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/suse_16/"
@@ -487,45 +486,45 @@
    ]
   },
   "cis_ubuntu_2204": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_2204/schema.json",
-   "known_paths": 334,
+   "known_paths": 445,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_22_04/"
    ]
   },
   "cis_ubuntu_22_04": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_22_04/schema.json",
-   "known_paths": 334,
+   "known_paths": 445,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_22_04/"
    ]
   },
   "cis_ubuntu_2404": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_2404/schema.json",
-   "known_paths": 370,
+   "known_paths": 484,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_24_04/"
    ]
   },
   "cis_ubuntu_24_04": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_24_04/schema.json",
-   "known_paths": 370,
+   "known_paths": 484,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_24_04/"
    ]
   },
   "cis_ubuntu_26_04": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_26_04/schema.json",
-   "known_paths": 389,
+   "known_paths": 514,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_26_04/"
@@ -649,9 +648,9 @@
    ]
   },
   "cisa_tic3": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/cisa_tic3/schema.json",
-   "known_paths": 3,
+   "known_paths": 119,
    "required_paths": 0,
    "source": [
     "frameworks/federal/cisa_tic3/"
@@ -748,27 +747,27 @@
    ]
   },
   "dfars_7012": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/dfars_7012/schema.json",
-   "known_paths": 2,
+   "known_paths": 34,
    "required_paths": 0,
    "source": [
     "frameworks/federal/dfars_7012/"
    ]
   },
   "digital_sovereignty": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/digital_sovereignty/schema.json",
-   "known_paths": 252,
+   "known_paths": 384,
    "required_paths": 0,
    "source": [
     "frameworks/sovereignty/digital_sovereignty/"
    ]
   },
   "dora": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/dora/schema.json",
-   "known_paths": 152,
+   "known_paths": 472,
    "required_paths": 0,
    "source": [
     "frameworks/financial/dora/"
@@ -793,27 +792,27 @@
    ]
   },
   "eo_14028": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/eo_14028/schema.json",
-   "known_paths": 2,
+   "known_paths": 48,
    "required_paths": 0,
    "source": [
     "frameworks/federal/eo_14028/"
    ]
   },
   "essential_eight": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/essential_eight/schema.json",
-   "known_paths": 18,
+   "known_paths": 114,
    "required_paths": 0,
    "source": [
     "frameworks/regional/essential_eight/"
    ]
   },
   "estate_continuity": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/estate_continuity/schema.json",
-   "known_paths": 2,
+   "known_paths": 19,
    "required_paths": 0,
    "source": [
     "governance/estate_continuity/"
@@ -829,9 +828,9 @@
    ]
   },
   "far_cyber": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/far_cyber/schema.json",
-   "known_paths": 2,
+   "known_paths": 29,
    "required_paths": 0,
    "source": [
     "frameworks/federal/far_cyber/"
@@ -847,9 +846,9 @@
    ]
   },
   "fedramp_20x": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/fedramp_20x/schema.json",
-   "known_paths": 3,
+   "known_paths": 49,
    "required_paths": 0,
    "source": [
     "frameworks/federal/fedramp_20x/"
@@ -865,25 +864,25 @@
    ]
   },
   "fisma": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/fisma/schema.json",
-   "known_paths": 519,
+   "known_paths": 540,
    "required_paths": 0,
    "source": [
     "frameworks/federal/fisma/"
    ]
   },
   "ftc_red_flags": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/ftc_red_flags/schema.json",
-   "known_paths": 2,
+   "known_paths": 16,
    "required_paths": 0,
    "source": [
     "frameworks/financial/ftc_red_flags/"
    ]
   },
   "gdpr": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/gdpr/schema.json",
    "known_paths": 534,
    "required_paths": 0,
@@ -928,9 +927,9 @@
    ]
   },
   "hkma_trm": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/hkma_trm/schema.json",
-   "known_paths": 2,
+   "known_paths": 72,
    "required_paths": 0,
    "source": [
     "frameworks/financial/hkma_trm/"
@@ -1045,34 +1044,34 @@
    ]
   },
   "maritime_33cfr101f": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/maritime_33cfr101f/schema.json",
-   "known_paths": 2,
+   "known_paths": 107,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/maritime_33cfr101f/"
    ]
   },
   "mas_trm": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/mas_trm/schema.json",
-   "known_paths": 3,
+   "known_paths": 240,
    "required_paths": 0,
    "source": [
     "frameworks/financial/mas_trm/"
    ]
   },
   "meti_csm": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/meti_csm/schema.json",
-   "known_paths": 2,
+   "known_paths": 51,
    "required_paths": 0,
    "source": [
     "frameworks/regional/meti_csm/"
    ]
   },
   "ncsc_caf": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/ncsc_caf/schema.json",
    "known_paths": 139,
    "required_paths": 0,
@@ -1099,9 +1098,9 @@
    ]
   },
   "nispom": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/nispom/schema.json",
-   "known_paths": 2,
+   "known_paths": 619,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nispom/"
@@ -1153,9 +1152,9 @@
    ]
   },
   "nist.sp800_171_r2": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist.sp800_171_r2/schema.json",
-   "known_paths": 2,
+   "known_paths": 112,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist/sp_800_171_r2/"
@@ -1189,9 +1188,9 @@
    ]
   },
   "nist.sp800_39": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/nist.sp800_39/schema.json",
-   "known_paths": 2,
+   "known_paths": 14,
    "required_paths": 0,
    "source": [
     "frameworks/federal/nist/sp_800_39/"
@@ -1270,9 +1269,9 @@
    ]
   },
   "nrc_73_54": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/nrc_73_54/schema.json",
-   "known_paths": 2,
+   "known_paths": 36,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/nrc_73_54/"
@@ -1342,18 +1341,18 @@
    ]
   },
   "provider_change": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/provider_change/schema.json",
-   "known_paths": 9,
+   "known_paths": 37,
    "required_paths": 0,
    "source": [
     "enforcement/provider/"
    ]
   },
   "sap_abap_baseline": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/sap_abap_baseline/schema.json",
-   "known_paths": 9,
+   "known_paths": 141,
    "required_paths": 0,
    "source": [
     "benchmarks/sap/abap/"
@@ -1387,9 +1386,9 @@
    ]
   },
   "sentinel_dockerfile": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/sentinel_dockerfile/schema.json",
-   "known_paths": 2,
+   "known_paths": 4,
    "required_paths": 0,
    "source": [
     "enforcement/dockerfile/"
@@ -1568,18 +1567,18 @@
    ]
   },
   "stig.cisco_nx_os_switch_ndm": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.cisco_nx_os_switch_ndm/schema.json",
-   "known_paths": 14,
+   "known_paths": 34,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/cisco_nx_os_switch_ndm/"
    ]
   },
   "stig.cisco_nx_os_switch_rtr": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.cisco_nx_os_switch_rtr/schema.json",
-   "known_paths": 42,
+   "known_paths": 96,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/cisco_nx_os_switch_rtr/"
@@ -1868,9 +1867,9 @@
    ]
   },
   "stig.rhel_8": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.rhel_8/schema.json",
-   "known_paths": 83,
+   "known_paths": 87,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/rhel_8/"
@@ -2112,18 +2111,18 @@
    ]
   },
   "stig_cisco_nx_os_switch_ndm": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_cisco_nx_os_switch_ndm/schema.json",
-   "known_paths": 14,
+   "known_paths": 34,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/cisco_nx_os_switch_ndm/"
    ]
   },
   "stig_cisco_nx_os_switch_rtr": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_cisco_nx_os_switch_rtr/schema.json",
-   "known_paths": 42,
+   "known_paths": 96,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/cisco_nx_os_switch_rtr/"
@@ -2364,9 +2363,9 @@
    ]
   },
   "stig_rhel8": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_rhel8/schema.json",
-   "known_paths": 83,
+   "known_paths": 87,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/rhel_8/"
@@ -2491,9 +2490,9 @@
    ]
   },
   "uk_dpa_2018": {
-   "derivation": "paths-only",
+   "derivation": "static-scan+fixture",
    "schema": "schemas/input/uk_dpa_2018/schema.json",
-   "known_paths": 3,
+   "known_paths": 165,
    "required_paths": 0,
    "source": [
     "frameworks/privacy/uk_dpa_2018/"

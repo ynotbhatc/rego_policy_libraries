@@ -187,12 +187,22 @@ answered_after_retirement(h) if {
 	h.last_attempt.hours_ago < h.retirement.hours_ago
 }
 
+# A decommission record is only believed when the host's last successful answer can be dated: without a numeric
+# hours_ago, "answered after the retirement" cannot be decided, and the zombie check must not silently vanish.
+retirement_check_possible(h) if not declared(h)
+
+retirement_check_possible(h) if outcome(h) != "ok"
+
+retirement_check_possible(h) if is_number(h.last_attempt.hours_ago)
+
 removed_by_actor(h) if non_empty_string(h.removal_event.by)
 
 # ── Classification (first match wins) ───────────────────────────────────────
 
 state(h) := "invalid_record" if {
 	not valid_host(h)
+} else := "invalid_record" if {
+	not retirement_check_possible(h)
 } else := "zombie" if {
 	declared(h)
 	answered_after_retirement(h)
@@ -248,7 +258,7 @@ age(h) := sprintf("%v h ago", [evaluated_hours(h)]) if evaluated_hours(h)
 else := "never"
 
 reason(_, label, "invalid_record") := sprintf(
-	"AAC estate continuity: %s is malformed (needs a non-empty name and a boolean in_inventory) — it cannot be classified, so it is a finding",
+	"AAC estate continuity: %s is malformed (needs a non-empty name, a boolean in_inventory and, on a retired host whose last attempt succeeded, a numeric last_attempt.hours_ago) — it cannot be classified, so it is a finding",
 	[label],
 )
 

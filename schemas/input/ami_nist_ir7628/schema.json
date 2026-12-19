@@ -2,86 +2,168 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/ami_nist_ir7628/schema.json",
  "title": "Input facts for ami_nist_ir7628",
- "description": "Input paths referenced in the sources of frameworks/critical_infrastructure/ami/nist_ir_7628/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/critical_infrastructure/ami/nist_ir_7628/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "ami_nist_ir7628",
  "x-entrypoint": "data.ami_nist_ir7628.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/critical_infrastructure/ami/nist_ir_7628/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.ami_nist_ir7628.all_pass_test.all_pass_ami",
  "type": "object",
  "properties": {
   "access_control": {
    "description": "Read in nist_ir7628_access_control.rego.",
+   "type": "object",
    "properties": {
     "accounts": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "formal_deprovisioning": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "formal_provisioning": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "periodic_review": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "enforcement": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "default_deny": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "least_privilege": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "privilege_separation": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "policy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approved": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "documented": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "last_review_date": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2025-12-16T12:00:00Z"
+       ]
       }
      }
     },
     "remote_access": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "encrypted_channel": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "mfa_required": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "vpn_required": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "sessions": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "concurrent_sessions_limited": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "secure_tokens": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "timeout_minutes": {
-       "description": "Read in nist_ir7628_access_control.rego."
+       "description": "Read in nist_ir7628_access_control.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        30
+       ]
       }
      }
     }
@@ -89,62 +171,139 @@
   },
   "audit": {
    "description": "Read in nist_ir7628_audit.rego.",
+   "type": "object",
    "properties": {
     "events_logged": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-     "additionalProperties": {
-      "description": "Read in nist_ir7628_audit.rego."
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "Read in nist_ir7628_audit.rego.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "user_login"
+      ]
      },
-     "x-variable-key": "<_>"
+     "examples": [
+      [
+       "user_login",
+       "user_logout",
+       "failed_authentication"
+      ]
+     ]
     },
     "protection": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "encrypted": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "integrity_mechanism": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "HMAC_SHA256"
+       ]
       },
       "write_protected": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "siem": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "centralized_logging": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "correlation_enabled": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "real_time_alerting": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "storage": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "alert_threshold_percent": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        80
+       ]
       },
       "auto_archive_enabled": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "capacity_monitoring_enabled": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "failure_alerting_enabled": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "failure_response_documented": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "retention_days": {
-       "description": "Read in nist_ir7628_audit.rego."
+       "description": "Read in nist_ir7628_audit.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
       }
      }
     }
@@ -152,80 +311,193 @@
   },
   "config_management": {
    "description": "Read in nist_ir7628_config_management.rego.",
+   "type": "object",
    "properties": {
     "baseline": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "components_covered": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "meter"
+        ]
+       },
+       "examples": [
+        [
+         "meter",
+         "head-end",
+         "network"
+        ]
+       ]
       },
       "documented": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "last_review_date": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2025-12-16T12:00:00Z"
+       ]
       },
       "version_controlled": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "change_control": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approval_required": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "formal_process": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "rollback_capability": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "testing_required": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "hardening": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "default_passwords_changed": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "secure_protocols_only": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "unnecessary_ports_closed": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "unnecessary_services_disabled": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "inventory": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "components": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "meter-0001"
+        ]
+       },
+       "examples": [
+        [
+         "meter-0001"
+        ]
+       ]
       },
       "last_updated": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-01-14T12:00:00Z"
+       ]
       }
      }
     },
     "least_functionality": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "application_whitelisting": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "firmware_locked": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "unnecessary_software_removed": {
-       "description": "Read in nist_ir7628_config_management.rego."
+       "description": "Read in nist_ir7628_config_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -233,71 +505,171 @@
   },
   "identification_auth": {
    "description": "Read in nist_ir7628_identification_auth.rego.",
+   "type": "object",
    "properties": {
     "cryptography": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "fips_validated": {
-       "description": "Read in nist_ir7628_identification_auth.rego."
+       "description": "Read in nist_ir7628_identification_auth.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "validation_level": {
-       "description": "Read in nist_ir7628_identification_auth.rego."
+       "description": "Read in nist_ir7628_identification_auth.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        2
+       ]
       }
      }
     },
     "devices": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "authentication_required": {
-       "description": "Read in nist_ir7628_identification_auth.rego."
+       "description": "Read in nist_ir7628_identification_auth.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "credential_inventory": {
        "description": "Read in nist_ir7628_identification_auth.rego.",
-       "additionalProperties": {
-        "description": "Read in nist_ir7628_identification_auth.rego."
-       },
-       "x-variable-key": "<_>"
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "Read in nist_ir7628_identification_auth.rego.",
+        "type": "object",
+        "properties": {
+         "device_id": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "meter-0001"
+          ]
+         },
+         "last_key_rotation_date": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "2026-01-14T12:00:00Z"
+          ]
+         }
+        }
+       }
       },
       "unauthenticated_devices_blocked": {
-       "description": "Read in nist_ir7628_identification_auth.rego."
+       "description": "Read in nist_ir7628_identification_auth.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "unique_identity_per_device": {
-       "description": "Read in nist_ir7628_identification_auth.rego."
+       "description": "Read in nist_ir7628_identification_auth.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "mfa": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled": {
-       "description": "Read in nist_ir7628_identification_auth.rego."
+       "description": "Read in nist_ir7628_identification_auth.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "required_for_privileged": {
-       "description": "Read in nist_ir7628_identification_auth.rego."
+       "description": "Read in nist_ir7628_identification_auth.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "second_factor": {
-       "description": "Read in nist_ir7628_identification_auth.rego."
+       "description": "Read in nist_ir7628_identification_auth.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "hardware_token"
+       ]
       }
      }
     },
     "pki": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "certificate_algorithm": {
-       "description": "Read in nist_ir7628_identification_auth.rego."
+       "description": "Read in nist_ir7628_identification_auth.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "ECDSA-P256"
+       ]
       },
       "certificate_authority_trusted": {
-       "description": "Read in nist_ir7628_identification_auth.rego."
+       "description": "Read in nist_ir7628_identification_auth.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "certificate_revocation_checking": {
-       "description": "Read in nist_ir7628_identification_auth.rego."
+       "description": "Read in nist_ir7628_identification_auth.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "device_certificates": {
        "description": "Read in nist_ir7628_identification_auth.rego.",
-       "additionalProperties": {
-        "description": "Read in nist_ir7628_identification_auth.rego."
-       },
-       "x-variable-key": "<_>"
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "Read in nist_ir7628_identification_auth.rego.",
+        "type": "object",
+        "properties": {
+         "device_id": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "meter-0001"
+          ]
+         },
+         "expiry_date": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "2027-01-15T12:00:00Z"
+          ]
+         }
+        }
+       }
       }
      }
     }
@@ -305,83 +677,173 @@
   },
   "incident_response": {
    "description": "Read in nist_ir7628_incident_response.rego.",
+   "type": "object",
    "properties": {
     "detection": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "anomaly_detection_enabled": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "automated_alerting": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "tamper_detection_integrated": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "plan": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "scenarios_covered": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "additionalProperties": {
-        "description": "Read in nist_ir7628_incident_response.rego."
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "Read in nist_ir7628_incident_response.rego.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "mass_meter_compromise"
+        ]
        },
-       "x-variable-key": "<_>"
+       "examples": [
+        [
+         "mass_meter_compromise",
+         "head_end_breach",
+         "rf_network_jamming"
+        ]
+       ]
       }
      }
     },
     "policy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "ami_specific_procedures": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "approved": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "documented": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "last_review_date": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2025-12-16T12:00:00Z"
+       ]
       }
      }
     },
     "reporting": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "external_reporting_contacts_current": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "internal_escalation_path_defined": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "reporting_timeframe_hours": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        24
+       ]
       }
      }
     },
     "testing": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "last_test_date": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2025-12-16T12:00:00Z"
+       ]
       },
       "type": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "tabletop"
+       ]
       }
      }
     },
     "training": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "ami_scenarios_covered": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "last_date": {
-       "description": "Read in nist_ir7628_incident_response.rego."
+       "description": "Read in nist_ir7628_incident_response.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2025-12-16T12:00:00Z"
+       ]
       }
      }
     }
@@ -389,97 +851,202 @@
   },
   "system_comms": {
    "description": "Read in nist_ir7628_system_comms.rego.",
+   "type": "object",
    "properties": {
     "encryption": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "enabled_ciphers": {
        "description": "Read in nist_ir7628_system_comms.rego.",
-       "additionalProperties": {
-        "description": "Read in nist_ir7628_system_comms.rego."
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "Read in nist_ir7628_system_comms.rego.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "AES-256-GCM"
+        ]
        },
-       "x-variable-key": "<_>"
+       "examples": [
+        [
+         "AES-256-GCM",
+         "CHACHA20-POLY1305"
+        ]
+       ]
       },
       "tls_version": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "TLS_1.3"
+       ]
       }
      }
     },
     "key_management": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "hsm_used": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "key_escrow_policy_defined": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "master_key_rotation_days": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "number",
+       "x-type-source": "fixture",
+       "examples": [
+        365
+       ]
       }
      }
     },
     "network": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "ami_isolated_from_internet": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "firewall_between_zones": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "ot_it_segmented": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "pki": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "crl_or_ocsp_enabled": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "intermediate_ca_online": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "root_ca_offline": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "policy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approved": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "documented": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     },
     "rf_mesh": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "encrypted": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "encryption_algorithm": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "AES-256-CCM"
+       ]
       }
      }
     },
     "storage": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "encryption_algorithm": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "AES-256"
+       ]
       },
       "key_management_integrated": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "mdms_encrypted": {
-       "description": "Read in nist_ir7628_system_comms.rego."
+       "description": "Read in nist_ir7628_system_comms.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       }
      }
     }
@@ -556,6 +1123,8 @@
   "identification_auth.devices",
   "identification_auth.devices.authentication_required",
   "identification_auth.devices.credential_inventory",
+  "identification_auth.devices.credential_inventory[].device_id",
+  "identification_auth.devices.credential_inventory[].last_key_rotation_date",
   "identification_auth.devices.unauthenticated_devices_blocked",
   "identification_auth.devices.unique_identity_per_device",
   "identification_auth.mfa",
@@ -567,6 +1136,8 @@
   "identification_auth.pki.certificate_authority_trusted",
   "identification_auth.pki.certificate_revocation_checking",
   "identification_auth.pki.device_certificates",
+  "identification_auth.pki.device_certificates[].device_id",
+  "identification_auth.pki.device_certificates[].expiry_date",
   "incident_response",
   "incident_response.detection",
   "incident_response.detection.anomaly_detection_enabled",

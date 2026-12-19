@@ -2,27 +2,156 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/sap_abap_baseline/schema.json",
  "title": "Input facts for sap_abap_baseline",
- "description": "Input paths referenced in the sources of benchmarks/sap/abap/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in benchmarks/sap/abap/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "sap_abap_baseline",
  "x-entrypoint": "data.sap_abap_baseline.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "benchmarks/sap/abap/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.sap_abap_baseline.all_pass_test.all_pass_extended",
  "type": "object",
  "properties": {
   "sap": {
    "description": "Read in sap_abap_baseline.rego, sap_abap_baseline_manual.rego.",
+   "type": "object",
    "properties": {
     "abap": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "collected_at": {
-       "description": "Read in sap_abap_baseline_manual.rego."
+       "description": "Read in sap_abap_baseline_manual.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "2026-01-15"
+       ]
+      },
+      "cryptolib": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "CCL": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "10"
+         ]
+        },
+        "CCL_DATE": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "2025-12-16"
+         ]
+        }
+       }
       },
       "gateway": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "prxyinfo": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "lines": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "P SOURCE=app1.example.com DEST=app2.example.com"
+            ]
+           },
+           "examples": [
+            [
+             "P SOURCE=app1.example.com DEST=app2.example.com"
+            ]
+           ]
+          },
+          "present": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          }
+         }
+        },
+        "reginfo": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "lines": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "P TP=* HOST=app1.example.com ACCESS=internal CANCEL=internal"
+            ]
+           },
+           "examples": [
+            [
+             "P TP=* HOST=app1.example.com ACCESS=internal CANCEL=internal"
+            ]
+           ]
+          },
+          "present": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          }
+         }
+        },
+        "secinfo": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
+         "properties": {
+          "lines": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "P TP=* USER=* HOST=app1.example.com USER-HOST=internal"
+            ]
+           },
+           "examples": [
+            [
+             "P TP=* USER=* HOST=app1.example.com USER-HOST=internal"
+            ]
+           ]
+          },
+          "present": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
+          }
+         }
+        }
+       },
        "additionalProperties": {
         "description": "Read in sap_abap_baseline_manual.rego.",
         "properties": {
@@ -33,21 +162,995 @@
        },
        "x-variable-key": "<file>"
       },
+      "kernel": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "KERN_COMP_TIME": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "Dec 16 2025"
+         ]
+        },
+        "KERN_PATCHLEVEL": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "500"
+         ]
+        },
+        "KERN_REL": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "793_REL"
+         ]
+        }
+       }
+      },
       "message_server": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "acl": {
          "description": "Read in sap_abap_baseline_manual.rego.",
+         "type": "object",
          "properties": {
+          "lines": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "HOST=*.example.com"
+            ]
+           },
+           "examples": [
+            [
+             "HOST=*.example.com"
+            ]
+           ]
+          },
           "present": {
-           "description": "Read in sap_abap_baseline_manual.rego."
+           "description": "Read in sap_abap_baseline_manual.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
        }
       },
       "profile": {
-       "description": "Read in sap_abap_baseline.rego."
+       "description": "Read in sap_abap_baseline.rego.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "extended"
+       ]
+      },
+      "profile_parameters": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "abap/ext_debugging_possible": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "2"
+         ]
+        },
+        "abap/path_norm_Windows": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "abap/path_normalization": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/sap/ABC/SYS/global/x"
+         ]
+        },
+        "auth/check/calltransaction": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "2"
+         ]
+        },
+        "auth/no_check_in_some_cases": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "Y"
+         ]
+        },
+        "auth/object_disabling_active": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "N"
+         ]
+        },
+        "auth/rfc_authority_check": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "dbs/dba/ccms_maintenance": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "dbs/dba/ccms_security_level": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "dynp/checkskip1screen": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ALL"
+         ]
+        },
+        "dynp/confirmskip1screen": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "OFF"
+         ]
+        },
+        "gw/acl_mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "gw/acl_mode_proxy": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "gw/monitor": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "gw/prxy_info": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/sap/ABC/SYS/global/prxyinfo"
+         ]
+        },
+        "gw/reg_info": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/sap/ABC/SYS/global/x"
+         ]
+        },
+        "gw/reg_no_conn_info": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "255"
+         ]
+        },
+        "gw/rem_start": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "DISABLED"
+         ]
+        },
+        "gw/sec_info": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/sap/ABC/SYS/global/x"
+         ]
+        },
+        "gw/sim_mode": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "icf/reject_expired_passwd": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "icf/set_HTTPonly_flag_on_cookies": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/sap/ABC/SYS/global/x"
+         ]
+        },
+        "icm/HTTP/admin_0": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "PREFIX=/sap/admin,CLIENTHOST=host.example.com,ALLOWPUB=FALSE,PORT=8443"
+         ]
+        },
+        "icm/HTTP/auth_0": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "PREFIX=/,FILTER=SAP,PERMFILE=/usr/sap/ABC/SYS/global/permfile"
+         ]
+        },
+        "icm/HTTP/error_templ_path": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/sap/ABC/D00/data/icmandir/error_templates"
+         ]
+        },
+        "icm/HTTP/logging_0": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "PREFIX=/,LOGFILE=http_%y_%m.log,MAXFILES=2,MAXSIZEKB=50000,SWITCHTF=month,LOGFORMAT=%t %a %u1 \"%r\" %s %b %Lms %{Host}i %w1 %w2"
+         ]
+        },
+        "icm/HTTP/logging_client_0": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "PREFIX=/,LOGFILE=http_client_%y_%m.log,MAXFILES=2,MAXSIZEKB=50000,SWITCHTF=month,LOGFORMAT=%t %a %u1 \"%r\" %s %b %Lms %{Host}i"
+         ]
+        },
+        "icm/SMTP/show_server_header": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "icm/accept_forwarded_cert_via_http": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "icm/security_log": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "LOGFILE=%dev_icm_sec-%y-%m-%d%z,LEVEL=3,MAXFILES=7,MAXSIZEKB=50000,SWITCHTF=day,FORMAT=TABLE"
+         ]
+        },
+        "icm/trace_secured_data": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "is/HTTP/show_detailed_errors": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "is/HTTP/show_server_header": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "ixml/dtd_restriction": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "expansion"
+         ]
+        },
+        "login/accept_sso2_ticket": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/create_virtual_user_sapstar": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/disable_cpic": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/disable_password_logon": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/sap/ABC/SYS/global/x"
+         ]
+        },
+        "login/failed_user_auto_unlock": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "login/fails_to_user_lock": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/min_password_diff": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "10"
+         ]
+        },
+        "login/min_password_digits": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/min_password_letters": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/min_password_lng": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "100"
+         ]
+        },
+        "login/min_password_lowercase": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/min_password_specials": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/min_password_uppercase": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/no_automatic_user_sapstar": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/password_change_for_SSO": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/password_change_waittime": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/sap/ABC/SYS/global/x"
+         ]
+        },
+        "login/password_compliance_to_current_policy": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/password_downwards_compatibility": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "login/password_expiration_time": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/password_hash_algorithm": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "encoding=RFC2307, algorithm=iSSHA-512, iterations=15000, saltsize=256"
+         ]
+        },
+        "login/password_history_size": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "10"
+         ]
+        },
+        "login/password_logon_usergroup": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/sap/ABC/SYS/global/x"
+         ]
+        },
+        "login/password_max_idle_initial": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/password_max_idle_productive": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/show_detailed_errors": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "login/ticket_only_by_https": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "login/ticket_only_to_host": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "ms/HTTP/logging_0": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "PREFIX=/,LOGFILE=$(DIR_LOGGING)/ms-http-%y-%m-%d.log%o,MAXFILES=7,MAXSIZEKB=10000,SWITCHTF=day,LOGFORMAT=%t %a %u %r %s %b %{Host}i"
+         ]
+        },
+        "ms/acl_info": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/sap/ABC/SYS/global/ms_acl_info"
+         ]
+        },
+        "ms/admin_port": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "ms/http_logging": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "ms/monitor": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "rdisp/TRACE_HIDE_SEC_DATA": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ON"
+         ]
+        },
+        "rdisp/gui_auto_logout": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "rdisp/msserv_internal": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "rdisp/vbdelete": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "400"
+         ]
+        },
+        "rec/client": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ALL"
+         ]
+        },
+        "rfc/allowoldticket4tt": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "no"
+         ]
+        },
+        "rfc/authCheckInPlayback": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "2"
+         ]
+        },
+        "rfc/callback_security_method": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "3"
+         ]
+        },
+        "rfc/reject_expired_passwd": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "rfc/selftrust": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "rsau/enable": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "rsau/integrity": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "rsau/log_peer_address": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "rsau/selection_slots": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "10"
+         ]
+        },
+        "rsau/user_selection": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "rsec/securestorage/keyfile": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "/usr/sap/ABC/SYS/global/security/data/SecStoreDBKey.pse"
+         ]
+        },
+        "sapgui/nwbc_scripting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "FALSE"
+         ]
+        },
+        "sapgui/user_scripting": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "FALSE"
+         ]
+        },
+        "sapgui/user_scripting_disable_recording": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "TRUE"
+         ]
+        },
+        "sapgui/user_scripting_force_notification": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "TRUE"
+         ]
+        },
+        "sapgui/user_scripting_per_user": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "TRUE"
+         ]
+        },
+        "sapgui/user_scripting_set_readonly": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "TRUE"
+         ]
+        },
+        "service/protectedwebmethods": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "SDEFAULT"
+         ]
+        },
+        "snc/accept_insecure_gui": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "snc/accept_insecure_r3int_rfc": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "snc/accept_insecure_rfc": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "snc/data_protection/max": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "3"
+         ]
+        },
+        "snc/data_protection/min": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "3"
+         ]
+        },
+        "snc/data_protection/use": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "3"
+         ]
+        },
+        "snc/enable": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "snc/log_unencrypted_rfc": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "2"
+         ]
+        },
+        "snc/only_encrypted_gui": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "snc/only_encrypted_rfc": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "snc/permit_insecure_start": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "0"
+         ]
+        },
+        "ssl/ciphersuites": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1159:PFS:HIGH::EC_X25519:EC_P256:EC_HIGH"
+         ]
+        },
+        "ssl/client_ciphersuites": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1174:PFS:HIGH::EC_X25519:EC_P256:EC_HIGH"
+         ]
+        },
+        "system/secure_communication": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ON"
+         ]
+        },
+        "wdisp/add_xforwardedfor_header": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "wdisp/permission_table": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          ""
+         ]
+        }
+       }
+      },
+      "software_components": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "SAP_BASIS": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "757"
+         ]
+        }
+       }
+      },
+      "transport_parameters": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "RECCLIENT": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ALL"
+         ]
+        },
+        "TLOGOCHECK": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "TP_RELEASE": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "380.44.90"
+         ]
+        },
+        "TP_VERSION": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "380"
+         ]
+        },
+        "VERS_AT_EXP": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "1"
+         ]
+        },
+        "VERS_AT_IMP": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "ALWAYS"
+         ]
+        }
+       }
       }
      },
      "additionalProperties": {
@@ -67,11 +1170,143 @@
   "sap",
   "sap.abap",
   "sap.abap.collected_at",
+  "sap.abap.cryptolib",
+  "sap.abap.cryptolib.CCL",
+  "sap.abap.cryptolib.CCL_DATE",
   "sap.abap.gateway",
+  "sap.abap.gateway.prxyinfo",
+  "sap.abap.gateway.prxyinfo.lines",
+  "sap.abap.gateway.prxyinfo.present",
+  "sap.abap.gateway.reginfo",
+  "sap.abap.gateway.reginfo.lines",
+  "sap.abap.gateway.reginfo.present",
+  "sap.abap.gateway.secinfo",
+  "sap.abap.gateway.secinfo.lines",
+  "sap.abap.gateway.secinfo.present",
   "sap.abap.gateway[\"<file>\"].present",
+  "sap.abap.kernel",
+  "sap.abap.kernel.KERN_COMP_TIME",
+  "sap.abap.kernel.KERN_PATCHLEVEL",
+  "sap.abap.kernel.KERN_REL",
   "sap.abap.message_server",
   "sap.abap.message_server.acl",
+  "sap.abap.message_server.acl.lines",
   "sap.abap.message_server.acl.present",
-  "sap.abap.profile"
+  "sap.abap.profile",
+  "sap.abap.profile_parameters",
+  "sap.abap.profile_parameters[\"abap/ext_debugging_possible\"]",
+  "sap.abap.profile_parameters[\"abap/path_norm_Windows\"]",
+  "sap.abap.profile_parameters[\"abap/path_normalization\"]",
+  "sap.abap.profile_parameters[\"auth/check/calltransaction\"]",
+  "sap.abap.profile_parameters[\"auth/no_check_in_some_cases\"]",
+  "sap.abap.profile_parameters[\"auth/object_disabling_active\"]",
+  "sap.abap.profile_parameters[\"auth/rfc_authority_check\"]",
+  "sap.abap.profile_parameters[\"dbs/dba/ccms_maintenance\"]",
+  "sap.abap.profile_parameters[\"dbs/dba/ccms_security_level\"]",
+  "sap.abap.profile_parameters[\"dynp/checkskip1screen\"]",
+  "sap.abap.profile_parameters[\"dynp/confirmskip1screen\"]",
+  "sap.abap.profile_parameters[\"gw/acl_mode\"]",
+  "sap.abap.profile_parameters[\"gw/acl_mode_proxy\"]",
+  "sap.abap.profile_parameters[\"gw/monitor\"]",
+  "sap.abap.profile_parameters[\"gw/prxy_info\"]",
+  "sap.abap.profile_parameters[\"gw/reg_info\"]",
+  "sap.abap.profile_parameters[\"gw/reg_no_conn_info\"]",
+  "sap.abap.profile_parameters[\"gw/rem_start\"]",
+  "sap.abap.profile_parameters[\"gw/sec_info\"]",
+  "sap.abap.profile_parameters[\"gw/sim_mode\"]",
+  "sap.abap.profile_parameters[\"icf/reject_expired_passwd\"]",
+  "sap.abap.profile_parameters[\"icf/set_HTTPonly_flag_on_cookies\"]",
+  "sap.abap.profile_parameters[\"icm/HTTP/admin_0\"]",
+  "sap.abap.profile_parameters[\"icm/HTTP/auth_0\"]",
+  "sap.abap.profile_parameters[\"icm/HTTP/error_templ_path\"]",
+  "sap.abap.profile_parameters[\"icm/HTTP/logging_0\"]",
+  "sap.abap.profile_parameters[\"icm/HTTP/logging_client_0\"]",
+  "sap.abap.profile_parameters[\"icm/SMTP/show_server_header\"]",
+  "sap.abap.profile_parameters[\"icm/accept_forwarded_cert_via_http\"]",
+  "sap.abap.profile_parameters[\"icm/security_log\"]",
+  "sap.abap.profile_parameters[\"icm/trace_secured_data\"]",
+  "sap.abap.profile_parameters[\"is/HTTP/show_detailed_errors\"]",
+  "sap.abap.profile_parameters[\"is/HTTP/show_server_header\"]",
+  "sap.abap.profile_parameters[\"ixml/dtd_restriction\"]",
+  "sap.abap.profile_parameters[\"login/accept_sso2_ticket\"]",
+  "sap.abap.profile_parameters[\"login/create_virtual_user_sapstar\"]",
+  "sap.abap.profile_parameters[\"login/disable_cpic\"]",
+  "sap.abap.profile_parameters[\"login/disable_password_logon\"]",
+  "sap.abap.profile_parameters[\"login/failed_user_auto_unlock\"]",
+  "sap.abap.profile_parameters[\"login/fails_to_user_lock\"]",
+  "sap.abap.profile_parameters[\"login/min_password_diff\"]",
+  "sap.abap.profile_parameters[\"login/min_password_digits\"]",
+  "sap.abap.profile_parameters[\"login/min_password_letters\"]",
+  "sap.abap.profile_parameters[\"login/min_password_lng\"]",
+  "sap.abap.profile_parameters[\"login/min_password_lowercase\"]",
+  "sap.abap.profile_parameters[\"login/min_password_specials\"]",
+  "sap.abap.profile_parameters[\"login/min_password_uppercase\"]",
+  "sap.abap.profile_parameters[\"login/no_automatic_user_sapstar\"]",
+  "sap.abap.profile_parameters[\"login/password_change_for_SSO\"]",
+  "sap.abap.profile_parameters[\"login/password_change_waittime\"]",
+  "sap.abap.profile_parameters[\"login/password_compliance_to_current_policy\"]",
+  "sap.abap.profile_parameters[\"login/password_downwards_compatibility\"]",
+  "sap.abap.profile_parameters[\"login/password_expiration_time\"]",
+  "sap.abap.profile_parameters[\"login/password_hash_algorithm\"]",
+  "sap.abap.profile_parameters[\"login/password_history_size\"]",
+  "sap.abap.profile_parameters[\"login/password_logon_usergroup\"]",
+  "sap.abap.profile_parameters[\"login/password_max_idle_initial\"]",
+  "sap.abap.profile_parameters[\"login/password_max_idle_productive\"]",
+  "sap.abap.profile_parameters[\"login/show_detailed_errors\"]",
+  "sap.abap.profile_parameters[\"login/ticket_only_by_https\"]",
+  "sap.abap.profile_parameters[\"login/ticket_only_to_host\"]",
+  "sap.abap.profile_parameters[\"ms/HTTP/logging_0\"]",
+  "sap.abap.profile_parameters[\"ms/acl_info\"]",
+  "sap.abap.profile_parameters[\"ms/admin_port\"]",
+  "sap.abap.profile_parameters[\"ms/http_logging\"]",
+  "sap.abap.profile_parameters[\"ms/monitor\"]",
+  "sap.abap.profile_parameters[\"rdisp/TRACE_HIDE_SEC_DATA\"]",
+  "sap.abap.profile_parameters[\"rdisp/gui_auto_logout\"]",
+  "sap.abap.profile_parameters[\"rdisp/msserv_internal\"]",
+  "sap.abap.profile_parameters[\"rdisp/vbdelete\"]",
+  "sap.abap.profile_parameters[\"rec/client\"]",
+  "sap.abap.profile_parameters[\"rfc/allowoldticket4tt\"]",
+  "sap.abap.profile_parameters[\"rfc/authCheckInPlayback\"]",
+  "sap.abap.profile_parameters[\"rfc/callback_security_method\"]",
+  "sap.abap.profile_parameters[\"rfc/reject_expired_passwd\"]",
+  "sap.abap.profile_parameters[\"rfc/selftrust\"]",
+  "sap.abap.profile_parameters[\"rsau/enable\"]",
+  "sap.abap.profile_parameters[\"rsau/integrity\"]",
+  "sap.abap.profile_parameters[\"rsau/log_peer_address\"]",
+  "sap.abap.profile_parameters[\"rsau/selection_slots\"]",
+  "sap.abap.profile_parameters[\"rsau/user_selection\"]",
+  "sap.abap.profile_parameters[\"rsec/securestorage/keyfile\"]",
+  "sap.abap.profile_parameters[\"sapgui/nwbc_scripting\"]",
+  "sap.abap.profile_parameters[\"sapgui/user_scripting\"]",
+  "sap.abap.profile_parameters[\"sapgui/user_scripting_disable_recording\"]",
+  "sap.abap.profile_parameters[\"sapgui/user_scripting_force_notification\"]",
+  "sap.abap.profile_parameters[\"sapgui/user_scripting_per_user\"]",
+  "sap.abap.profile_parameters[\"sapgui/user_scripting_set_readonly\"]",
+  "sap.abap.profile_parameters[\"service/protectedwebmethods\"]",
+  "sap.abap.profile_parameters[\"snc/accept_insecure_gui\"]",
+  "sap.abap.profile_parameters[\"snc/accept_insecure_r3int_rfc\"]",
+  "sap.abap.profile_parameters[\"snc/accept_insecure_rfc\"]",
+  "sap.abap.profile_parameters[\"snc/data_protection/max\"]",
+  "sap.abap.profile_parameters[\"snc/data_protection/min\"]",
+  "sap.abap.profile_parameters[\"snc/data_protection/use\"]",
+  "sap.abap.profile_parameters[\"snc/enable\"]",
+  "sap.abap.profile_parameters[\"snc/log_unencrypted_rfc\"]",
+  "sap.abap.profile_parameters[\"snc/only_encrypted_gui\"]",
+  "sap.abap.profile_parameters[\"snc/only_encrypted_rfc\"]",
+  "sap.abap.profile_parameters[\"snc/permit_insecure_start\"]",
+  "sap.abap.profile_parameters[\"ssl/ciphersuites\"]",
+  "sap.abap.profile_parameters[\"ssl/client_ciphersuites\"]",
+  "sap.abap.profile_parameters[\"system/secure_communication\"]",
+  "sap.abap.profile_parameters[\"wdisp/add_xforwardedfor_header\"]",
+  "sap.abap.profile_parameters[\"wdisp/permission_table\"]",
+  "sap.abap.software_components",
+  "sap.abap.software_components.SAP_BASIS",
+  "sap.abap.transport_parameters",
+  "sap.abap.transport_parameters.RECCLIENT",
+  "sap.abap.transport_parameters.TLOGOCHECK",
+  "sap.abap.transport_parameters.TP_RELEASE",
+  "sap.abap.transport_parameters.TP_VERSION",
+  "sap.abap.transport_parameters.VERS_AT_EXP",
+  "sap.abap.transport_parameters.VERS_AT_IMP"
  ]
 }

@@ -2,21 +2,282 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/dfars_7012/schema.json",
  "title": "Input facts for dfars_7012",
- "description": "Input paths referenced in the sources of frameworks/federal/dfars_7012/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/federal/dfars_7012/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "dfars_7012",
  "x-entrypoint": "data.dfars_7012.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/federal/dfars_7012/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.dfars_7012.main_test.all_pass_input",
  "type": "object",
  "properties": {
   "dfars_7012": {
    "description": "Read in dfars_7012_main.rego.",
+   "type": "object",
    "properties": {
+    "contract_awarded_before_2017_10_01": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "has_covered_subcontracts": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "has_systems_not_operated_for_government": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
     "obligations": {
-     "description": "Read in dfars_7012_main.rego."
+     "description": "Read in dfars_7012_main.rego.",
+     "type": "object",
+     "properties": {
+      "b": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "b.1.i": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "b.1.ii": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "b.2.i": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "b.2.ii.A": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "b.2.ii.A-notice": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "b.2.ii.B": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "b.2.ii.C": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "b.2.ii.D-c-g": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "b.2.ii.D-fedramp": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "b.3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "c.1.i": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "c.1.ii": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "c.2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "c.3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "d": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "e": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "f": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "g": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "h": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "k": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "m.1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "m.1-cdi": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "m.2.i": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "m.2.ii": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "operates_it_on_behalf_of_government": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "relies_on_prior_dod_cio_adjudication": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "requests_variance_from_800_171": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "uses_external_cloud_service_provider": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   }
@@ -24,6 +285,38 @@
  "additionalProperties": true,
  "x-known-paths": [
   "dfars_7012",
-  "dfars_7012.obligations"
+  "dfars_7012.contract_awarded_before_2017_10_01",
+  "dfars_7012.has_covered_subcontracts",
+  "dfars_7012.has_systems_not_operated_for_government",
+  "dfars_7012.obligations",
+  "dfars_7012.obligations.b",
+  "dfars_7012.obligations.d",
+  "dfars_7012.obligations.e",
+  "dfars_7012.obligations.f",
+  "dfars_7012.obligations.g",
+  "dfars_7012.obligations.h",
+  "dfars_7012.obligations.k",
+  "dfars_7012.obligations[\"b.1.i\"]",
+  "dfars_7012.obligations[\"b.1.ii\"]",
+  "dfars_7012.obligations[\"b.2.i\"]",
+  "dfars_7012.obligations[\"b.2.ii.A\"]",
+  "dfars_7012.obligations[\"b.2.ii.A-notice\"]",
+  "dfars_7012.obligations[\"b.2.ii.B\"]",
+  "dfars_7012.obligations[\"b.2.ii.C\"]",
+  "dfars_7012.obligations[\"b.2.ii.D-c-g\"]",
+  "dfars_7012.obligations[\"b.2.ii.D-fedramp\"]",
+  "dfars_7012.obligations[\"b.3\"]",
+  "dfars_7012.obligations[\"c.1.i\"]",
+  "dfars_7012.obligations[\"c.1.ii\"]",
+  "dfars_7012.obligations[\"c.2\"]",
+  "dfars_7012.obligations[\"c.3\"]",
+  "dfars_7012.obligations[\"m.1\"]",
+  "dfars_7012.obligations[\"m.1-cdi\"]",
+  "dfars_7012.obligations[\"m.2.i\"]",
+  "dfars_7012.obligations[\"m.2.ii\"]",
+  "dfars_7012.operates_it_on_behalf_of_government",
+  "dfars_7012.relies_on_prior_dod_cio_adjudication",
+  "dfars_7012.requests_variance_from_800_171",
+  "dfars_7012.uses_external_cloud_service_provider"
  ]
 }

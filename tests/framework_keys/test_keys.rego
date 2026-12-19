@@ -15,8 +15,7 @@ keys := {
 	"cis_windows_server_2025", "cisa_cpg", "cmmc", "cobit", "coppa", "cra", "crypto_miner_detection", "csa_ccm",
 	"digital_sovereignty", "dora", "ens", "eu_ai_act", "fedramp", "ferpa", "fisma", "gdpr", "glba", "govramp", "hipaa", "hitrust",
 	"iec_62443", "iso27001", "iso27701", "iso_42001", "itar", "k8s_pss", "ncsc_caf", "nerc_cip", "nis2",
-	"digital_sovereignty", "dora", "eu_ai_act", "fedramp", "ferpa", "fisma", "gdpr", "glba", "govramp", "hipaa", "hitrust",
-	"iec_62443", "iso27001", "iso27701", "iso_27017", "iso_27018", "iso_27018_2025", "iso_42001", "itar", "k8s_pss", "ncsc_caf", "nerc_cip", "nis2",
+	"iso_27017", "iso_27018", "iso_27018_2025",
 	"nist_800_171", "nist_800_53", "nist_800_82", "nist_ai_rmf", "nist_csf", "nsa_cisa_k8s", "ny_dfs", "owasp_asvs", "pci_dss",
 	"scuba_m365", "sec_cyber", "sentinel_ansible", "sentinel_dockerfile", "sentinel_kubernetes",
 	"sentinel_terraform", "soc2", "sox", "stig_amazon_linux_2023", "stig_apache_2_4", "stig_cisco_ios_xe_router",
@@ -839,4 +838,226 @@ test_key_cis_windows_server_2025 if {
 	is_object(r)
 	r.compliant == false
 	_contract(r)
+}
+
+# Keys the product did not map when the contract was set; they meet it since 2026-12.
+
+test_key_aca_155_260 if {
+	r := data.aca_155_260.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_apra_cps234 if {
+	r := data.apra_cps234.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_bnm_rmit if {
+	r := data.bnm_rmit.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_c2m2 if {
+	r := data.c2m2.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_cert_in if {
+	r := data.cert_in.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_cis_mcp_server if {
+	r := data.cis_mcp_server.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_cisa_ssdaf if {
+	r := data.cisa_ssdaf.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_dcc if {
+	r := data.dcc.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_dfars_7012 if {
+	r := data.dfars_7012.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_dpdp if {
+	r := data.dpdp.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_eo_14028 if {
+	r := data.eo_14028.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_far_cyber if {
+	r := data.far_cyber.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_fedramp_20x if {
+	r := data.fedramp_20x.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_ftc_red_flags if {
+	r := data.ftc_red_flags.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_hkma_trm if {
+	r := data.hkma_trm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_iso_42005 if {
+	r := data.iso_42005.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_mas_trm if {
+	r := data.mas_trm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_meti_csm if {
+	r := data.meti_csm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_nist_sp800_171_r2 if {
+	r := data.nist.sp800_171_r2.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_owasp_llm if {
+	r := data.owasp_llm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_provider_change if {
+	r := data.provider_change.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_sap_abap_baseline if {
+	r := data.sap_abap_baseline.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+	r.total_controls > 0
+	r.failed_controls > 0
+	r.passed_controls == r.total_controls - r.failed_controls
 }

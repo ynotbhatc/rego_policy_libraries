@@ -2,87 +2,202 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/ai_governance/schema.json",
  "title": "Input facts for ai_governance",
- "description": "Input paths referenced in the sources of governance/ai/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in governance/ai/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "ai_governance",
  "x-entrypoint": "data.ai_governance.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "governance/ai/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.ai_governance.all_pass_test.allowed_action",
  "type": "object",
  "properties": {
   "action": {
-   "description": "Read in action_classification.rego, ai_governance_complete.rego, context_validation.rego."
+   "description": "Read in action_classification.rego, ai_governance_complete.rego, context_validation.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "modify_job_template"
+   ]
   },
   "ai_system": {
    "description": "Read in ai_governance_complete.rego, authorization.rego, context_validation.rego.",
+   "type": "object",
    "properties": {
     "emergency_granted_at": {
      "description": "Read in authorization.rego."
     },
     "enabled": {
-     "description": "Read in ai_governance_complete.rego, authorization.rego."
+     "description": "Read in ai_governance_complete.rego, authorization.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "id": {
-     "description": "Read in ai_governance_complete.rego, authorization.rego."
+     "description": "Read in ai_governance_complete.rego, authorization.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ai-agent-0001"
+     ]
     },
     "production_access": {
-     "description": "Read in context_validation.rego."
+     "description": "Read in context_validation.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "role": {
-     "description": "Read in ai_governance_complete.rego, authorization.rego."
+     "description": "Read in ai_governance_complete.rego, authorization.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "ai_admin"
+     ]
     }
    }
   },
   "approval": {
    "description": "Read in authorization.rego.",
+   "type": "object",
    "properties": {
     "approved_at": {
-     "description": "Read in authorization.rego."
+     "description": "Read in authorization.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      1768474800000000000
+     ]
     },
     "approvers_count": {
-     "description": "Read in authorization.rego."
+     "description": "Read in authorization.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2
+     ]
     },
     "obtained": {
-     "description": "Read in authorization.rego."
+     "description": "Read in authorization.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "context": {
    "description": "Read in ai_governance_complete.rego, context_validation.rego.",
+   "type": "object",
    "properties": {
     "actions_in_window": {
-     "description": "Read in context_validation.rego."
+     "description": "Read in context_validation.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
     },
     "blocked_operations": {
-     "description": "Read in context_validation.rego."
+     "description": "Read in context_validation.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "delete_project"
+      ]
+     },
+     "examples": [
+      [
+       "delete_project"
+      ]
+     ]
     },
     "environment": {
-     "description": "Read in ai_governance_complete.rego, context_validation.rego."
+     "description": "Read in ai_governance_complete.rego, context_validation.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "production"
+     ]
     },
     "maintenance_window_active": {
-     "description": "Read in context_validation.rego."
+     "description": "Read in context_validation.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "rate_limit": {
-     "description": "Read in context_validation.rego."
+     "description": "Read in context_validation.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      20
+     ]
     },
     "require_maintenance_window": {
-     "description": "Read in context_validation.rego."
+     "description": "Read in context_validation.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "scope_limit": {
-     "description": "Read in context_validation.rego."
+     "description": "Read in context_validation.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      10
+     ]
     },
     "target_hosts": {
-     "description": "Read in context_validation.rego."
+     "description": "Read in context_validation.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "host-a.example.com"
+      ]
+     },
+     "examples": [
+      [
+       "host-a.example.com",
+       "host-b.example.com"
+      ]
+     ]
     }
    }
   },
   "justification": {
-   "description": "Read in authorization.rego."
+   "description": "Read in authorization.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "Update the reviewed job template on two hosts during the maintenance window"
+   ]
   },
   "trace_id": {
-   "description": "Read in ai_governance_complete.rego."
+   "description": "Read in ai_governance_complete.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "trace-0001"
+   ]
   }
  },
  "additionalProperties": true,

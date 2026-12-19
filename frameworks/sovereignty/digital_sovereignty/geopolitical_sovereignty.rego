@@ -13,9 +13,10 @@
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package digital_sovereignty.geopolitical_sovereignty
 
+import data.digital_sovereignty.evidence as ev
 import rego.v1
 
 # The input document, or an empty object when the query carries no input document at all (`input` is then
@@ -78,7 +79,11 @@ geopolitical_risk_register_current if {
 	input.geopolitical_risk.designated_sovereign_risk_owner == true
 	max_age_ns := ((input.geopolitical_risk.review_frequency_days * 24) * 3600) * 1000000000
 	review_ns := time.parse_rfc3339_ns(input.geopolitical_risk.last_risk_review_date)
-	review_ns >= time.now_ns() - max_age_ns
+
+	# a date after the evaluation time is not evidence that the review was done
+	now_ns := time.now_ns()
+	review_ns <= now_ns
+	review_ns >= now_ns - max_age_ns
 }
 
 # =============================================================================
@@ -88,6 +93,7 @@ geopolitical_risk_register_current if {
 # All defined event trigger types must have documented procedures and
 # activation criteria so the organisation can act without ambiguity
 geopolitical_event_triggers_documented if {
+	is_array(input.geopolitical_risk.geopolitical_event_triggers)
 	undocumented := [t |
 		t := input.geopolitical_risk.geopolitical_event_triggers[_]
 		not t.response_procedure_documented == true
@@ -106,6 +112,7 @@ geopolitical_event_triggers_documented if {
 
 # Every listed country must have a data egress + infrastructure withdrawal plan
 country_exit_procedures_documented if {
+	is_array(input.geopolitical_risk.country_exit_procedures)
 	incomplete := [p |
 		p := input.geopolitical_risk.country_exit_procedures[_]
 		not p.data_egress_procedure_documented == true
@@ -138,6 +145,7 @@ supply_chain_geopolitical_assessed if {
 regulatory_change_monitoring_active if {
 	input.geopolitical_risk.regulatory_change_monitoring.process_documented == true
 	input.geopolitical_risk.regulatory_change_monitoring.notification_mechanism == true
+	is_array(input.geopolitical_risk.regulatory_change_monitoring.jurisdictions_monitored)
 	count(input.geopolitical_risk.regulatory_change_monitoring.jurisdictions_monitored) > 0
 }
 
@@ -275,3 +283,8 @@ default country_exit_procedures_documented := false
 default regulatory_change_monitoring_active := false
 
 default supply_chain_geopolitical_assessed := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := ev.by_domain.geopolitical_sovereignty
+
+violations contains v if some v in _unreadable_evidence

@@ -1082,7 +1082,7 @@ def shadow_rule(defs_path, defs_cond, user_cond, good_def, bad_def, good_user, f
 L["5.4.1.1"] = shadow_rule(["pam", "pass_max_days"], ['v >= 1', 'v <= 365'], 'u.max_days >= 1; u.max_days <= 365',
                            365, 99999, {"max_days": 365}, "max_days")
 L["5.4.1.2"] = attest("minimum_password_days_reviewed")
-L["5.4.1.3"] = shadow_rule(["pam", "pass_warn_age"], ['v >= 7'], 'u.warn_days >= 7', 7, 3, {"warn_days": 7}, "warn_days")
+L["5.4.1.3"] = shadow_rule(["pam", "pass_warn_age"], ['v >= 7'], 'is_number(u.warn_days); u.warn_days >= 7', 7, 3, {"warn_days": 7}, "warn_days")
 L["5.4.1.4"] = custom(['is_string(input.pam.encrypt_method)'], [['upper(input.pam.encrypt_method) in {"SHA512", "YESCRYPT"}']],
                       "pam.encrypt_method", {"pam": {"encrypt_method": "SHA512"}}, {"pam": {"encrypt_method": "MD5"}},
                       reads=[["pam", "encrypt_method"]])

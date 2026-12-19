@@ -68,6 +68,8 @@ _b3b_tls_version_acceptable if {
 default _b3b_no_unencrypted_protocols := false
 
 _b3b_no_unencrypted_protocols if {
+	# a list: count of "" or {} is also 0, which is not evidence that no protocol is in use
+	is_array(input.data_in_transit.unencrypted_protocols_in_use)
 	count(input.data_in_transit.unencrypted_protocols_in_use) == 0
 }
 

@@ -184,10 +184,29 @@ violations contains msg if {
 	msg := "ISO/IEC 42005:2025 Annex D: related assessments (DPIA/privacy, ethics, environmental) for the same system not cross-referenced"
 }
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := 22
+
+_open := count(violations)
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "ISO/IEC 42005:2025 — AI system impact assessment",
 	"edition": "first edition (2025-05-28); guidance standard — checks are attestations",
 	"controls_evaluated": 22,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violations": violations,
 	"violation_count": count(violations),
 	"compliant": compliant,

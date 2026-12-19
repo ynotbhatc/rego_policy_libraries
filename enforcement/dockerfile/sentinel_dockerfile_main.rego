@@ -10,10 +10,10 @@
 #     cited: 0
 #     density: gate
 #     basis: role
-#     tested: false
+#     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package sentinel_dockerfile.main
 
 # Framework-key entrypoint bridge. The product addresses every framework by key at

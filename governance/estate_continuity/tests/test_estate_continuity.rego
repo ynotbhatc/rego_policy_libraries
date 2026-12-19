@@ -278,3 +278,13 @@ test_non_object_host_record_is_invalid_record_finding if {
 	r[0].state == "invalid_record"
 	not main.compliant with input as inp
 }
+
+# A retired host whose last successful attempt cannot be dated could be a zombie: invalid record, a finding.
+test_retired_host_with_undatable_last_answer_is_invalid_record if {
+	gone := {"in_inventory": false, "provider_state": "absent", "retirement": record}
+	every la in [{"outcome": "ok", "hours_ago": "60"}, {"outcome": "ok"}, {"outcome": "ok", "hours_ago": null}] {
+		r := main.compliance_report with input as {"hosts": [object.union(object.remove(base, ["last_attempt"]), object.union(gone, {"last_attempt": la}))]}
+		r.hosts[0].state == "invalid_record"
+		r.compliant == false
+	}
+}

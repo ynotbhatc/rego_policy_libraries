@@ -147,6 +147,22 @@ _obj_violations(obj) := count([id |
 	controls[id].obj == obj
 ])
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := count(applicable)
+
+_open := _rows - _attested_count
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "UK MoD Defence Cyber Certification (DCC)",
 	"standard": "DEF STAN 05-138 Issue 4 (14 May 2024)",
@@ -160,6 +176,9 @@ compliance_report := {
 	} |
 		some obj, title in _objectives
 	},
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violations": violations,
 	"violation_count": count(violations),
 	"compliant": compliant,

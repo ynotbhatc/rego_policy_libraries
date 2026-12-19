@@ -2,43 +2,402 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig_cisco_nx_os_switch_ndm/schema.json",
  "title": "Input facts for stig_cisco_nx_os_switch_ndm",
- "description": "Input paths referenced in the sources of benchmarks/stig/cisco_nx_os_switch_ndm/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in benchmarks/stig/cisco_nx_os_switch_ndm/ reads: every input reference found in its sources, with the shape and types of the test fixture that passes every rule except CISC-ND-001150, which stay open on it by the standard's text or by design (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "stig_cisco_nx_os_switch_ndm",
  "x-entrypoint": "data.stig_cisco_nx_os_switch_ndm.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "benchmarks/stig/cisco_nx_os_switch_ndm/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.cisco_nx_os_switch_ndm_test.green_fixture",
  "type": "object",
  "properties": {
   "attest": {
    "description": "Read in core.rego.",
+   "type": "object",
    "properties": {
     "copp_classification_and_rates_reviewed": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "config": {
    "description": "Read in core.rego.",
+   "type": "object",
    "properties": {
     "lines": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "hostname example"
+      ]
+     },
+     "examples": [
+      [
+       "hostname example",
+       "line vty",
+       "  session-limit 2"
+      ]
+     ]
     },
     "sections": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "aaa group server radius RADIUS_SERVERS": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "server 192.0.2.10"
+        ]
+       },
+       "examples": [
+        [
+         "server 192.0.2.10",
+         "server 192.0.2.11"
+        ]
+       ]
+      },
+      "class-map type control-plane match-all CoPP_CRITICAL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match access-group name CoPP_CRITICAL"
+        ]
+       },
+       "examples": [
+        [
+         "match access-group name CoPP_CRITICAL"
+        ]
+       ]
+      },
+      "class-map type control-plane match-all CoPP_DEFAULT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match access-group name CoPP_DEFAULT"
+        ]
+       },
+       "examples": [
+        [
+         "match access-group name CoPP_DEFAULT"
+        ]
+       ]
+      },
+      "control-plane": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "service-policy input CONTROL_PLANE_POLICY"
+        ]
+       },
+       "examples": [
+        [
+         "service-policy input CONTROL_PLANE_POLICY"
+        ]
+       ]
+      },
+      "event manager applet BACKUP_CONFIG": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "event syslog pattern \"SYSLOG_CONFIG_I\""
+        ]
+       },
+       "examples": [
+        [
+         "event syslog pattern \"SYSLOG_CONFIG_I\"",
+         "action 1 cli \"copy startup-config scp://backup@192.0.2.30/nx-config.bak\"",
+         "action 2 syslog priority informational msg \"Configuration backup was executed\""
+        ]
+       ]
+      },
+      "ip access-list BLOCK_INBOUND": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10 deny icmp any any log"
+        ]
+       },
+       "examples": [
+        [
+         "10 deny icmp any any log",
+         "20 permit ip any any"
+        ]
+       ]
+      },
+      "ip access-list CoPP_CRITICAL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10 permit ospf 192.0.2.1/32 any"
+        ]
+       },
+       "examples": [
+        [
+         "10 permit ospf 192.0.2.1/32 any",
+         "20 permit tcp 192.0.2.2/32 any eq bgp"
+        ]
+       ]
+      },
+      "ip access-list CoPP_DEFAULT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10 permit ip any any"
+        ]
+       },
+       "examples": [
+        [
+         "10 permit ip any any"
+        ]
+       ]
+      },
+      "ip access-list MGMT_NET": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10 permit ip 192.0.2.0/24 any"
+        ]
+       },
+       "examples": [
+        [
+         "10 permit ip 192.0.2.0/24 any",
+         "20 deny ip any any log"
+        ]
+       ]
+      },
+      "line console": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "exec-timeout 5"
+        ]
+       },
+       "examples": [
+        [
+         "exec-timeout 5"
+        ]
+       ]
+      },
+      "line vty": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "session-limit 2"
+        ]
+       },
+       "examples": [
+        [
+         "session-limit 2",
+         "access-class MGMT_NET in",
+         "exec-timeout 5"
+        ]
+       ]
+      },
+      "policy-map type control-plane CONTROL_PLANE_POLICY": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "class CoPP_CRITICAL"
+        ]
+       },
+       "examples": [
+        [
+         "class CoPP_CRITICAL",
+         "class CoPP_DEFAULT"
+        ]
+       ]
+      },
+      "policy-map type control-plane CONTROL_PLANE_POLICY > class CoPP_CRITICAL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "police cir 512000 bps bc 8000 bytes conform transmit violate transmit"
+        ]
+       },
+       "examples": [
+        [
+         "police cir 512000 bps bc 8000 bytes conform transmit violate transmit"
+        ]
+       ]
+      },
+      "policy-map type control-plane CONTROL_PLANE_POLICY > class CoPP_DEFAULT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "police cir 64000 bps bc 1000 bytes conform transmit violate drop"
+        ]
+       },
+       "examples": [
+        [
+         "police cir 64000 bps bc 1000 bytes conform transmit violate drop"
+        ]
+       ]
+      }
+     }
     }
    }
   },
   "declared": {
    "description": "Read in core.rego.",
+   "type": "object",
    "properties": {
+    "approved_ca_organizations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "U.S. Government"
+      ]
+     },
+     "examples": [
+      [
+       "U.S. Government"
+      ]
+     ]
+    },
+    "management_networks": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "192.0.2.0/24"
+      ]
+     },
+     "examples": [
+      [
+       "192.0.2.0/24"
+      ]
+     ]
+    },
     "required_features": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "ssh"
+      ]
+     },
+     "examples": [
+      [
+       "ssh",
+       "tacacs+",
+       "bgp"
+      ]
+     ]
     },
     "supported_releases": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "10.3(4a)"
+      ]
+     },
+     "examples": [
+      [
+       "10.3(4a)",
+       "10.4(2)"
+      ]
+     ]
     }
    },
    "additionalProperties": {
@@ -48,20 +407,83 @@
   },
   "facts": {
    "description": "Read in core.rego.",
+   "type": "object",
    "properties": {
     "aaa_servers_online": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "192.0.2.10"
+      ]
+     },
+     "examples": [
+      [
+       "192.0.2.10",
+       "192.0.2.11"
+      ]
+     ]
     },
     "ca_certificates": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "object",
+      "properties": {
+       "issuer_cn": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "DoD Root CA 6"
+        ]
+       },
+       "issuer_o": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "U.S. Government"
+        ]
+       },
+       "issuer_ou": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "PKI"
+        ]
+       },
+       "trustpoint": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "CA_X"
+        ]
+       }
+      }
+     }
     },
     "version": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "10.3(4a)"
+     ]
     }
    }
   },
   "system_info": {
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
    "properties": {
     "hostname": {
      "description": "Read in stig_cisco_nx_os_switch_ndm_complete.rego."
@@ -76,12 +498,32 @@
   "config",
   "config.lines",
   "config.sections",
+  "config.sections[\"aaa group server radius RADIUS_SERVERS\"]",
+  "config.sections[\"class-map type control-plane match-all CoPP_CRITICAL\"]",
+  "config.sections[\"class-map type control-plane match-all CoPP_DEFAULT\"]",
+  "config.sections[\"control-plane\"]",
+  "config.sections[\"event manager applet BACKUP_CONFIG\"]",
+  "config.sections[\"ip access-list BLOCK_INBOUND\"]",
+  "config.sections[\"ip access-list CoPP_CRITICAL\"]",
+  "config.sections[\"ip access-list CoPP_DEFAULT\"]",
+  "config.sections[\"ip access-list MGMT_NET\"]",
+  "config.sections[\"line console\"]",
+  "config.sections[\"line vty\"]",
+  "config.sections[\"policy-map type control-plane CONTROL_PLANE_POLICY > class CoPP_CRITICAL\"]",
+  "config.sections[\"policy-map type control-plane CONTROL_PLANE_POLICY > class CoPP_DEFAULT\"]",
+  "config.sections[\"policy-map type control-plane CONTROL_PLANE_POLICY\"]",
   "declared",
+  "declared.approved_ca_organizations",
+  "declared.management_networks",
   "declared.required_features",
   "declared.supported_releases",
   "facts",
   "facts.aaa_servers_online",
   "facts.ca_certificates",
+  "facts.ca_certificates[].issuer_cn",
+  "facts.ca_certificates[].issuer_o",
+  "facts.ca_certificates[].issuer_ou",
+  "facts.ca_certificates[].trustpoint",
   "facts.version",
   "system_info",
   "system_info.hostname"

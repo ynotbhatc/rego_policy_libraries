@@ -2,21 +2,4962 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/nispom/schema.json",
  "title": "Input facts for nispom",
- "description": "Input paths referenced in the sources of frameworks/federal/nispom/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/federal/nispom/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "nispom",
  "x-entrypoint": "data.nispom.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/federal/nispom/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.nispom.main_test.all_pass_input",
  "type": "object",
  "properties": {
   "nispom": {
    "description": "Read in nispom_main.rego.",
+   "type": "object",
    "properties": {
+    "conducts_classified_meetings": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "handles_accm": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "handles_cnwdi": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "handles_comsec": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "handles_nato_information": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "handles_nnpi": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "handles_restricted_data": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "handles_sci": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "has_117_23_program_contracts": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "has_foci": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "international_operations": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "is_cleared_defense_contractor": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "is_joint_venture": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
     "obligations": {
-     "description": "Read in nispom_main.rego."
+     "description": "Read in nispom_main.rego.",
+     "type": "object",
+     "properties": {
+      "117.10(a)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(a)(1)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(a)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(a)(2)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(a)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(a)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(a)(6)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(a)(7)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(b)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(b)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(c)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(d)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(d)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(e)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(f)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(f)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(f)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(g)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(g)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(g)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(g)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(j)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(j)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(k)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(k)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(l)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(m)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(m)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(m)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(m)(2)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(m)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.10(m)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(c)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(c)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(c)(2)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(c)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(d)(2)(i)(A)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(d)(2)(i)(A)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(d)(2)(i)(A)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(d)(2)(i)(A)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(d)(2)(i)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(d)(2)(i)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(d)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(d)(2)(iv)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(d)(2)(iv)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(e)(7)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(f)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(f)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(f)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(f)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(g)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(g)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(g)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(h)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(h)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(h)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(h)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.11(i)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(a)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(d)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(e)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(f)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(g)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(g)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(g)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(g)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(h)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(h)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(h)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(j)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(k)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.12(l)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(b)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(b)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(c)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(c)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(c)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(c)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(c)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(d)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(d)(4)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(d)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(e)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(e)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(e)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(e)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(e)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(f)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(f)(2)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(f)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(f)(2)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(g)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(g)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(g)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(h)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.13(h)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(a)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(b)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(c)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(d)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(e)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(f)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(g)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(g)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(h)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(i)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(i)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(i)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(i)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(i)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(j)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(j)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(j)(1)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(j)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(j)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(k)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(k)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(k)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(l)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(m)(2)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(m)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(n)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(n)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(n)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(o)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.14(q)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(2)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(3)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(3)(iii)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(3)(iii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(3)(iii)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(3)(iii)(D)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(3)(iii)(E)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(3)(iii)(F)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(3)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(a)(3)(iv)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(b)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(c)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(1)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(2)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(2)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(2)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(3)(i)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(3)(ii)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(3)(ii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(3)(ii)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(3)(ii)(D)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(3)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(4)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(6)(ii)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(6)(ii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(d)(6)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(2)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(2)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(2)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(2)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(2)(vi)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(2)(vii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(3)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(3)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(3)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(e)(6)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(3)(ii)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(3)(ii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(3)(ii)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(4)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(4)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(4)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(4)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(5)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(5)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(f)(6)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(g)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(g)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(2)(i)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(3)(i)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(6)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(7)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(8)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(8)(i)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(8)(i)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(8)(i)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(8)(i)(D)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(h)(8)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(i)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(i)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(i)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(i)(3)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(j)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(j)(1)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(j)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(k)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.15(l)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(a)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(a)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(a)(1)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(a)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(a)(4)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(a)(4)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(a)(5)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(a)(5)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(a)(5)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(i)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(i)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(i)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(ii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(ii)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(iii)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(iii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(iii)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(4)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(5)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(5)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.16(b)(6)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(a)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(a)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(a)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(a)(1)(ii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(a)(2)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(a)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(a)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(a)(3)(iv)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(a)(3)(iv)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(b)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(b)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(b)(1)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(b)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(b)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(b)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(c)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(c)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.17(d)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(a)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(b)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(2)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(2)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(2)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(2)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(2)(vi)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(2)(vii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(3)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(3)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(4)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(4)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(4)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(4)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(4)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(c)(4)(vi)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(e)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(e)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(e)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(e)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(e)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(e)(7)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.18(f)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(3)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(3)(iv)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(3)(iv)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(3)(iv)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(3)(iv)(D)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(4)(ii)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(4)(ii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(4)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(5)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(5)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(5)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(5)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(5)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(b)(5)(vi)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(c)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(c)(10)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(c)(11)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(c)(11)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(c)(12)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(c)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(c)(7)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(c)(8)(i)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(c)(8)(i)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(c)(9)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(1)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(1)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(2)(i)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(2)(i)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(2)(ii)(C)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(2)(ii)(D)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(2)(ii)(E)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(2)(ii)(E)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(2)(ii)(E)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(3)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(4)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(5)(i)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(5)(i)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(5)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(5)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(6)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(6)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(6)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(6)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(6)(ix)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(6)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(6)(vi)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(6)(vii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(6)(x)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(6)(xi)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(7)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(8)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(8)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(8)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(8)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(9)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(9)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(d)(9)(ii)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(2)(ii)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(2)(ii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(2)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(2)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(2)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(2)(vi)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(2)(vii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(2)(vii)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(3)(ii)(A)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(3)(ii)(C)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(3)(ii)(E)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(3)(ii)(E)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(3)(ii)(E)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(4)(i)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(4)(i)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(4)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(4)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(4)(iv)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(e)(4)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(f)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(f)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(f)(2)(iii)(A)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(f)(2)(iii)(A)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(f)(2)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(f)(2)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(f)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(f)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(f)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(10)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(10)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(10)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(10)(ii)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(10)(ii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(10)(ii)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(10)(ii)(D)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(10)(ii)(E)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(10)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(10)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(11)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(11)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(11)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(11)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(12)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(13)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(13)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(13)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(14)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(15)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(16)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(17)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(17)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(17)(ii)(B)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(18)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(18)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(18)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(18)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(18)(vi)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(19)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(20)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(20)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(20)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(21)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(21)(i)(A)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(21)(i)(C)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(21)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(22)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(22)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(7)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(7)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(7)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(8)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(g)(9)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(h)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(i)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(i)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(i)(5)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(i)(5)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(i)(5)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(i)(6)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(i)(6)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.19(i)(7)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.20(a)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.20(b)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.20(b)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.20(b)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.20(c)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.20(d)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.20(e)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.20(e)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.20(e)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.20(f)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(b)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(c)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(c)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(c)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(e)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(e)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(f)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(f)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(f)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(f)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(h)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.21(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.22(b)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(a)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(a)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(a)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(b)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(c)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(c)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(c)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(d)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(d)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(1)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(10)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(10)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(11)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(3)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(5)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(5)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(5)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(5)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(5)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(5)(vi)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(5)(vii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(6)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(6)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(6)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(6)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(6)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(7)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(7)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(e)(9)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.23(f)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(a)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(1)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(1)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(2)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(2)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(2)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(2)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(3)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(4)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(4)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(4)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(b)(6)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(c)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(c)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(d)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(e)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(f)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(g)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(h)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(h)(2)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(h)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(h)(2)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(j)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(m)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.7(n)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(a)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(a)(2)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(a)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(a)(2)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(a)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(a)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(b)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(b)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(b)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(10)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(10)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(11)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(12)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(13)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(14)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(6)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(7)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(7)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(7)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(7)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(7)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(8)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(c)(9)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(d)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(d)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(d)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(d)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(d)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(e)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(e)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(e)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(e)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(f)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(f)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(f)(1)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(f)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(f)(3)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(g)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.8(g)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(a)(10)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(a)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(a)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(a)(9)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(c)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(c)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(c)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(c)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(c)(5)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(c)(6)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(c)(7)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(c)(8)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(c)(9)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(d)(1)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(d)(1)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(d)(1)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(d)(1)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(d)(1)(v)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(e)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(f)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(g)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(g)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(g)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(k)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(k)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(k)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(m)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(n)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(o)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "117.9(p)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "operates_classified_information_systems": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "participates_in_ccipp": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "participates_in_sap": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "subcontracts_classified_work": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "uses_intrusion_detection_system": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   }
@@ -24,6 +4965,623 @@
  "additionalProperties": true,
  "x-known-paths": [
   "nispom",
-  "nispom.obligations"
+  "nispom.conducts_classified_meetings",
+  "nispom.handles_accm",
+  "nispom.handles_cnwdi",
+  "nispom.handles_comsec",
+  "nispom.handles_nato_information",
+  "nispom.handles_nnpi",
+  "nispom.handles_restricted_data",
+  "nispom.handles_sci",
+  "nispom.has_117_23_program_contracts",
+  "nispom.has_foci",
+  "nispom.international_operations",
+  "nispom.is_cleared_defense_contractor",
+  "nispom.is_joint_venture",
+  "nispom.obligations",
+  "nispom.obligations[\"117.10(a)(1)(i)\"]",
+  "nispom.obligations[\"117.10(a)(1)(iii)\"]",
+  "nispom.obligations[\"117.10(a)(2)(ii)\"]",
+  "nispom.obligations[\"117.10(a)(2)(iii)\"]",
+  "nispom.obligations[\"117.10(a)(3)\"]",
+  "nispom.obligations[\"117.10(a)(5)\"]",
+  "nispom.obligations[\"117.10(a)(6)\"]",
+  "nispom.obligations[\"117.10(a)(7)\"]",
+  "nispom.obligations[\"117.10(b)(4)\"]",
+  "nispom.obligations[\"117.10(b)(5)\"]",
+  "nispom.obligations[\"117.10(c)\"]",
+  "nispom.obligations[\"117.10(d)(1)\"]",
+  "nispom.obligations[\"117.10(d)(2)\"]",
+  "nispom.obligations[\"117.10(e)\"]",
+  "nispom.obligations[\"117.10(f)(1)\"]",
+  "nispom.obligations[\"117.10(f)(2)\"]",
+  "nispom.obligations[\"117.10(f)(3)\"]",
+  "nispom.obligations[\"117.10(g)(1)\"]",
+  "nispom.obligations[\"117.10(g)(2)\"]",
+  "nispom.obligations[\"117.10(g)(3)\"]",
+  "nispom.obligations[\"117.10(g)(4)\"]",
+  "nispom.obligations[\"117.10(i)\"]",
+  "nispom.obligations[\"117.10(j)(1)\"]",
+  "nispom.obligations[\"117.10(j)(2)\"]",
+  "nispom.obligations[\"117.10(k)(1)\"]",
+  "nispom.obligations[\"117.10(k)(2)\"]",
+  "nispom.obligations[\"117.10(l)(5)\"]",
+  "nispom.obligations[\"117.10(m)(1)\"]",
+  "nispom.obligations[\"117.10(m)(2)\"]",
+  "nispom.obligations[\"117.10(m)(2)(ii)\"]",
+  "nispom.obligations[\"117.10(m)(2)(iii)\"]",
+  "nispom.obligations[\"117.10(m)(3)\"]",
+  "nispom.obligations[\"117.10(m)(4)\"]",
+  "nispom.obligations[\"117.11(c)\"]",
+  "nispom.obligations[\"117.11(c)(2)\"]",
+  "nispom.obligations[\"117.11(c)(2)(i)\"]",
+  "nispom.obligations[\"117.11(c)(2)(ii)\"]",
+  "nispom.obligations[\"117.11(d)(2)(i)(A)(1)\"]",
+  "nispom.obligations[\"117.11(d)(2)(i)(A)(2)\"]",
+  "nispom.obligations[\"117.11(d)(2)(i)(A)(3)\"]",
+  "nispom.obligations[\"117.11(d)(2)(i)(A)(4)\"]",
+  "nispom.obligations[\"117.11(d)(2)(i)(B)\"]",
+  "nispom.obligations[\"117.11(d)(2)(i)(C)\"]",
+  "nispom.obligations[\"117.11(d)(2)(ii)\"]",
+  "nispom.obligations[\"117.11(d)(2)(iv)(A)\"]",
+  "nispom.obligations[\"117.11(d)(2)(iv)(C)\"]",
+  "nispom.obligations[\"117.11(e)(7)\"]",
+  "nispom.obligations[\"117.11(f)(1)\"]",
+  "nispom.obligations[\"117.11(f)(2)\"]",
+  "nispom.obligations[\"117.11(f)(3)\"]",
+  "nispom.obligations[\"117.11(f)(5)\"]",
+  "nispom.obligations[\"117.11(g)\"]",
+  "nispom.obligations[\"117.11(g)(2)\"]",
+  "nispom.obligations[\"117.11(g)(3)\"]",
+  "nispom.obligations[\"117.11(h)(1)\"]",
+  "nispom.obligations[\"117.11(h)(2)\"]",
+  "nispom.obligations[\"117.11(h)(3)\"]",
+  "nispom.obligations[\"117.11(h)(4)\"]",
+  "nispom.obligations[\"117.11(i)(2)\"]",
+  "nispom.obligations[\"117.12(a)\"]",
+  "nispom.obligations[\"117.12(d)\"]",
+  "nispom.obligations[\"117.12(e)\"]",
+  "nispom.obligations[\"117.12(f)\"]",
+  "nispom.obligations[\"117.12(g)\"]",
+  "nispom.obligations[\"117.12(g)(1)\"]",
+  "nispom.obligations[\"117.12(g)(2)\"]",
+  "nispom.obligations[\"117.12(g)(3)\"]",
+  "nispom.obligations[\"117.12(h)(1)\"]",
+  "nispom.obligations[\"117.12(h)(2)\"]",
+  "nispom.obligations[\"117.12(h)(3)\"]",
+  "nispom.obligations[\"117.12(i)\"]",
+  "nispom.obligations[\"117.12(j)\"]",
+  "nispom.obligations[\"117.12(k)\"]",
+  "nispom.obligations[\"117.12(l)\"]",
+  "nispom.obligations[\"117.13(b)(1)\"]",
+  "nispom.obligations[\"117.13(b)(4)\"]",
+  "nispom.obligations[\"117.13(c)(1)\"]",
+  "nispom.obligations[\"117.13(c)(2)\"]",
+  "nispom.obligations[\"117.13(c)(3)\"]",
+  "nispom.obligations[\"117.13(c)(4)\"]",
+  "nispom.obligations[\"117.13(c)(5)\"]",
+  "nispom.obligations[\"117.13(d)(4)\"]",
+  "nispom.obligations[\"117.13(d)(4)(iii)\"]",
+  "nispom.obligations[\"117.13(d)(5)\"]",
+  "nispom.obligations[\"117.13(e)(1)\"]",
+  "nispom.obligations[\"117.13(e)(2)\"]",
+  "nispom.obligations[\"117.13(e)(3)\"]",
+  "nispom.obligations[\"117.13(e)(4)\"]",
+  "nispom.obligations[\"117.13(e)(5)\"]",
+  "nispom.obligations[\"117.13(f)(1)\"]",
+  "nispom.obligations[\"117.13(f)(2)(i)\"]",
+  "nispom.obligations[\"117.13(f)(2)(ii)\"]",
+  "nispom.obligations[\"117.13(f)(2)(iv)\"]",
+  "nispom.obligations[\"117.13(g)(1)\"]",
+  "nispom.obligations[\"117.13(g)(2)\"]",
+  "nispom.obligations[\"117.13(g)(3)\"]",
+  "nispom.obligations[\"117.13(h)(1)\"]",
+  "nispom.obligations[\"117.13(h)(2)\"]",
+  "nispom.obligations[\"117.14(a)(2)\"]",
+  "nispom.obligations[\"117.14(b)\"]",
+  "nispom.obligations[\"117.14(c)\"]",
+  "nispom.obligations[\"117.14(d)\"]",
+  "nispom.obligations[\"117.14(e)\"]",
+  "nispom.obligations[\"117.14(f)\"]",
+  "nispom.obligations[\"117.14(g)(1)\"]",
+  "nispom.obligations[\"117.14(g)(2)\"]",
+  "nispom.obligations[\"117.14(h)\"]",
+  "nispom.obligations[\"117.14(i)(1)\"]",
+  "nispom.obligations[\"117.14(i)(1)(i)\"]",
+  "nispom.obligations[\"117.14(i)(1)(ii)\"]",
+  "nispom.obligations[\"117.14(i)(2)\"]",
+  "nispom.obligations[\"117.14(i)(4)\"]",
+  "nispom.obligations[\"117.14(j)(1)(i)\"]",
+  "nispom.obligations[\"117.14(j)(1)(ii)\"]",
+  "nispom.obligations[\"117.14(j)(1)(iii)\"]",
+  "nispom.obligations[\"117.14(j)(2)\"]",
+  "nispom.obligations[\"117.14(j)(3)\"]",
+  "nispom.obligations[\"117.14(k)(1)\"]",
+  "nispom.obligations[\"117.14(k)(2)\"]",
+  "nispom.obligations[\"117.14(k)(3)\"]",
+  "nispom.obligations[\"117.14(l)\"]",
+  "nispom.obligations[\"117.14(m)(2)(iii)\"]",
+  "nispom.obligations[\"117.14(m)(3)\"]",
+  "nispom.obligations[\"117.14(n)(1)\"]",
+  "nispom.obligations[\"117.14(n)(2)\"]",
+  "nispom.obligations[\"117.14(n)(3)\"]",
+  "nispom.obligations[\"117.14(o)\"]",
+  "nispom.obligations[\"117.14(q)\"]",
+  "nispom.obligations[\"117.15(a)\"]",
+  "nispom.obligations[\"117.15(a)(1)\"]",
+  "nispom.obligations[\"117.15(a)(2)(i)\"]",
+  "nispom.obligations[\"117.15(a)(2)(ii)\"]",
+  "nispom.obligations[\"117.15(a)(3)(i)\"]",
+  "nispom.obligations[\"117.15(a)(3)(ii)\"]",
+  "nispom.obligations[\"117.15(a)(3)(iii)(A)\"]",
+  "nispom.obligations[\"117.15(a)(3)(iii)(B)\"]",
+  "nispom.obligations[\"117.15(a)(3)(iii)(C)\"]",
+  "nispom.obligations[\"117.15(a)(3)(iii)(D)\"]",
+  "nispom.obligations[\"117.15(a)(3)(iii)(E)\"]",
+  "nispom.obligations[\"117.15(a)(3)(iii)(F)\"]",
+  "nispom.obligations[\"117.15(a)(3)(iv)\"]",
+  "nispom.obligations[\"117.15(a)(3)(iv)(B)\"]",
+  "nispom.obligations[\"117.15(b)\"]",
+  "nispom.obligations[\"117.15(c)\"]",
+  "nispom.obligations[\"117.15(d)(1)(ii)\"]",
+  "nispom.obligations[\"117.15(d)(1)(iii)\"]",
+  "nispom.obligations[\"117.15(d)(2)(ii)\"]",
+  "nispom.obligations[\"117.15(d)(2)(iii)\"]",
+  "nispom.obligations[\"117.15(d)(2)(iv)\"]",
+  "nispom.obligations[\"117.15(d)(2)(v)\"]",
+  "nispom.obligations[\"117.15(d)(3)(i)\"]",
+  "nispom.obligations[\"117.15(d)(3)(i)(B)\"]",
+  "nispom.obligations[\"117.15(d)(3)(ii)(A)\"]",
+  "nispom.obligations[\"117.15(d)(3)(ii)(B)\"]",
+  "nispom.obligations[\"117.15(d)(3)(ii)(C)\"]",
+  "nispom.obligations[\"117.15(d)(3)(ii)(D)\"]",
+  "nispom.obligations[\"117.15(d)(3)(iii)\"]",
+  "nispom.obligations[\"117.15(d)(4)\"]",
+  "nispom.obligations[\"117.15(d)(4)(iii)\"]",
+  "nispom.obligations[\"117.15(d)(5)\"]",
+  "nispom.obligations[\"117.15(d)(6)(ii)(A)\"]",
+  "nispom.obligations[\"117.15(d)(6)(ii)(B)\"]",
+  "nispom.obligations[\"117.15(d)(6)(iii)\"]",
+  "nispom.obligations[\"117.15(e)(1)\"]",
+  "nispom.obligations[\"117.15(e)(2)(i)\"]",
+  "nispom.obligations[\"117.15(e)(2)(ii)\"]",
+  "nispom.obligations[\"117.15(e)(2)(iii)\"]",
+  "nispom.obligations[\"117.15(e)(2)(iv)\"]",
+  "nispom.obligations[\"117.15(e)(2)(v)\"]",
+  "nispom.obligations[\"117.15(e)(2)(vi)\"]",
+  "nispom.obligations[\"117.15(e)(2)(vii)\"]",
+  "nispom.obligations[\"117.15(e)(3)(i)\"]",
+  "nispom.obligations[\"117.15(e)(3)(ii)\"]",
+  "nispom.obligations[\"117.15(e)(3)(iii)\"]",
+  "nispom.obligations[\"117.15(e)(3)(iv)\"]",
+  "nispom.obligations[\"117.15(e)(4)\"]",
+  "nispom.obligations[\"117.15(e)(5)\"]",
+  "nispom.obligations[\"117.15(e)(6)\"]",
+  "nispom.obligations[\"117.15(f)\"]",
+  "nispom.obligations[\"117.15(f)(1)\"]",
+  "nispom.obligations[\"117.15(f)(2)\"]",
+  "nispom.obligations[\"117.15(f)(3)(i)\"]",
+  "nispom.obligations[\"117.15(f)(3)(ii)(A)\"]",
+  "nispom.obligations[\"117.15(f)(3)(ii)(B)\"]",
+  "nispom.obligations[\"117.15(f)(3)(ii)(C)\"]",
+  "nispom.obligations[\"117.15(f)(4)(i)\"]",
+  "nispom.obligations[\"117.15(f)(4)(ii)\"]",
+  "nispom.obligations[\"117.15(f)(4)(iii)\"]",
+  "nispom.obligations[\"117.15(f)(4)(iv)\"]",
+  "nispom.obligations[\"117.15(f)(5)(ii)\"]",
+  "nispom.obligations[\"117.15(f)(5)(iii)\"]",
+  "nispom.obligations[\"117.15(f)(6)\"]",
+  "nispom.obligations[\"117.15(g)(1)\"]",
+  "nispom.obligations[\"117.15(g)(2)\"]",
+  "nispom.obligations[\"117.15(h)\"]",
+  "nispom.obligations[\"117.15(h)(2)(i)(B)\"]",
+  "nispom.obligations[\"117.15(h)(3)(i)(B)\"]",
+  "nispom.obligations[\"117.15(h)(4)\"]",
+  "nispom.obligations[\"117.15(h)(5)\"]",
+  "nispom.obligations[\"117.15(h)(6)\"]",
+  "nispom.obligations[\"117.15(h)(7)\"]",
+  "nispom.obligations[\"117.15(h)(8)\"]",
+  "nispom.obligations[\"117.15(h)(8)(i)(A)\"]",
+  "nispom.obligations[\"117.15(h)(8)(i)(B)\"]",
+  "nispom.obligations[\"117.15(h)(8)(i)(C)\"]",
+  "nispom.obligations[\"117.15(h)(8)(i)(D)\"]",
+  "nispom.obligations[\"117.15(h)(8)(iii)\"]",
+  "nispom.obligations[\"117.15(i)(1)\"]",
+  "nispom.obligations[\"117.15(i)(2)\"]",
+  "nispom.obligations[\"117.15(i)(3)(i)\"]",
+  "nispom.obligations[\"117.15(i)(3)(ii)\"]",
+  "nispom.obligations[\"117.15(j)(1)(i)\"]",
+  "nispom.obligations[\"117.15(j)(1)(iii)\"]",
+  "nispom.obligations[\"117.15(j)(2)\"]",
+  "nispom.obligations[\"117.15(k)\"]",
+  "nispom.obligations[\"117.15(l)\"]",
+  "nispom.obligations[\"117.16(a)(1)(i)\"]",
+  "nispom.obligations[\"117.16(a)(1)(ii)\"]",
+  "nispom.obligations[\"117.16(a)(1)(iii)\"]",
+  "nispom.obligations[\"117.16(a)(2)\"]",
+  "nispom.obligations[\"117.16(a)(4)(i)\"]",
+  "nispom.obligations[\"117.16(a)(4)(ii)\"]",
+  "nispom.obligations[\"117.16(a)(5)(i)\"]",
+  "nispom.obligations[\"117.16(a)(5)(ii)\"]",
+  "nispom.obligations[\"117.16(a)(5)(iii)\"]",
+  "nispom.obligations[\"117.16(b)(2)\"]",
+  "nispom.obligations[\"117.16(b)(3)\"]",
+  "nispom.obligations[\"117.16(b)(4)\"]",
+  "nispom.obligations[\"117.16(b)(4)(i)\"]",
+  "nispom.obligations[\"117.16(b)(4)(i)(A)\"]",
+  "nispom.obligations[\"117.16(b)(4)(i)(B)\"]",
+  "nispom.obligations[\"117.16(b)(4)(i)(C)\"]",
+  "nispom.obligations[\"117.16(b)(4)(ii)\"]",
+  "nispom.obligations[\"117.16(b)(4)(ii)(B)\"]",
+  "nispom.obligations[\"117.16(b)(4)(ii)(C)\"]",
+  "nispom.obligations[\"117.16(b)(4)(iii)\"]",
+  "nispom.obligations[\"117.16(b)(4)(iii)(A)\"]",
+  "nispom.obligations[\"117.16(b)(4)(iii)(B)\"]",
+  "nispom.obligations[\"117.16(b)(4)(iii)(C)\"]",
+  "nispom.obligations[\"117.16(b)(4)(iv)\"]",
+  "nispom.obligations[\"117.16(b)(5)(i)\"]",
+  "nispom.obligations[\"117.16(b)(5)(ii)\"]",
+  "nispom.obligations[\"117.16(b)(6)\"]",
+  "nispom.obligations[\"117.17(a)(1)\"]",
+  "nispom.obligations[\"117.17(a)(1)(i)\"]",
+  "nispom.obligations[\"117.17(a)(1)(ii)\"]",
+  "nispom.obligations[\"117.17(a)(1)(ii)(B)\"]",
+  "nispom.obligations[\"117.17(a)(2)(i)\"]",
+  "nispom.obligations[\"117.17(a)(2)(ii)\"]",
+  "nispom.obligations[\"117.17(a)(3)\"]",
+  "nispom.obligations[\"117.17(a)(3)(iv)(A)\"]",
+  "nispom.obligations[\"117.17(a)(3)(iv)(B)\"]",
+  "nispom.obligations[\"117.17(b)(1)\"]",
+  "nispom.obligations[\"117.17(b)(1)(ii)\"]",
+  "nispom.obligations[\"117.17(b)(1)(iii)\"]",
+  "nispom.obligations[\"117.17(b)(2)\"]",
+  "nispom.obligations[\"117.17(b)(3)\"]",
+  "nispom.obligations[\"117.17(b)(4)\"]",
+  "nispom.obligations[\"117.17(c)(2)\"]",
+  "nispom.obligations[\"117.17(c)(3)\"]",
+  "nispom.obligations[\"117.17(d)\"]",
+  "nispom.obligations[\"117.18(a)(1)\"]",
+  "nispom.obligations[\"117.18(b)\"]",
+  "nispom.obligations[\"117.18(c)(1)(i)\"]",
+  "nispom.obligations[\"117.18(c)(1)(ii)\"]",
+  "nispom.obligations[\"117.18(c)(2)(i)\"]",
+  "nispom.obligations[\"117.18(c)(2)(ii)\"]",
+  "nispom.obligations[\"117.18(c)(2)(iii)\"]",
+  "nispom.obligations[\"117.18(c)(2)(iv)\"]",
+  "nispom.obligations[\"117.18(c)(2)(v)\"]",
+  "nispom.obligations[\"117.18(c)(2)(vi)\"]",
+  "nispom.obligations[\"117.18(c)(2)(vii)\"]",
+  "nispom.obligations[\"117.18(c)(3)(i)\"]",
+  "nispom.obligations[\"117.18(c)(3)(ii)\"]",
+  "nispom.obligations[\"117.18(c)(3)(iii)\"]",
+  "nispom.obligations[\"117.18(c)(4)(i)\"]",
+  "nispom.obligations[\"117.18(c)(4)(ii)\"]",
+  "nispom.obligations[\"117.18(c)(4)(iii)\"]",
+  "nispom.obligations[\"117.18(c)(4)(iv)\"]",
+  "nispom.obligations[\"117.18(c)(4)(v)\"]",
+  "nispom.obligations[\"117.18(c)(4)(vi)\"]",
+  "nispom.obligations[\"117.18(e)(1)\"]",
+  "nispom.obligations[\"117.18(e)(2)\"]",
+  "nispom.obligations[\"117.18(e)(3)\"]",
+  "nispom.obligations[\"117.18(e)(4)\"]",
+  "nispom.obligations[\"117.18(e)(5)\"]",
+  "nispom.obligations[\"117.18(e)(7)\"]",
+  "nispom.obligations[\"117.18(f)\"]",
+  "nispom.obligations[\"117.19(b)(3)(i)\"]",
+  "nispom.obligations[\"117.19(b)(3)(iii)\"]",
+  "nispom.obligations[\"117.19(b)(3)(iv)(A)\"]",
+  "nispom.obligations[\"117.19(b)(3)(iv)(B)\"]",
+  "nispom.obligations[\"117.19(b)(3)(iv)(C)\"]",
+  "nispom.obligations[\"117.19(b)(3)(iv)(D)\"]",
+  "nispom.obligations[\"117.19(b)(4)(ii)(A)\"]",
+  "nispom.obligations[\"117.19(b)(4)(ii)(B)\"]",
+  "nispom.obligations[\"117.19(b)(4)(iii)\"]",
+  "nispom.obligations[\"117.19(b)(5)(i)\"]",
+  "nispom.obligations[\"117.19(b)(5)(ii)\"]",
+  "nispom.obligations[\"117.19(b)(5)(iii)\"]",
+  "nispom.obligations[\"117.19(b)(5)(iv)\"]",
+  "nispom.obligations[\"117.19(b)(5)(v)\"]",
+  "nispom.obligations[\"117.19(b)(5)(vi)\"]",
+  "nispom.obligations[\"117.19(c)(1)\"]",
+  "nispom.obligations[\"117.19(c)(10)\"]",
+  "nispom.obligations[\"117.19(c)(11)(i)\"]",
+  "nispom.obligations[\"117.19(c)(11)(ii)\"]",
+  "nispom.obligations[\"117.19(c)(12)\"]",
+  "nispom.obligations[\"117.19(c)(2)\"]",
+  "nispom.obligations[\"117.19(c)(7)\"]",
+  "nispom.obligations[\"117.19(c)(8)(i)(A)\"]",
+  "nispom.obligations[\"117.19(c)(8)(i)(B)\"]",
+  "nispom.obligations[\"117.19(c)(9)\"]",
+  "nispom.obligations[\"117.19(d)(1)(i)\"]",
+  "nispom.obligations[\"117.19(d)(1)(ii)\"]",
+  "nispom.obligations[\"117.19(d)(1)(iii)\"]",
+  "nispom.obligations[\"117.19(d)(1)(iv)\"]",
+  "nispom.obligations[\"117.19(d)(2)(i)(A)\"]",
+  "nispom.obligations[\"117.19(d)(2)(i)(B)\"]",
+  "nispom.obligations[\"117.19(d)(2)(ii)(C)(1)\"]",
+  "nispom.obligations[\"117.19(d)(2)(ii)(D)\"]",
+  "nispom.obligations[\"117.19(d)(2)(ii)(E)(1)\"]",
+  "nispom.obligations[\"117.19(d)(2)(ii)(E)(2)\"]",
+  "nispom.obligations[\"117.19(d)(2)(ii)(E)(3)\"]",
+  "nispom.obligations[\"117.19(d)(3)(i)\"]",
+  "nispom.obligations[\"117.19(d)(3)(iii)\"]",
+  "nispom.obligations[\"117.19(d)(4)(iii)\"]",
+  "nispom.obligations[\"117.19(d)(5)(i)(A)\"]",
+  "nispom.obligations[\"117.19(d)(5)(i)(B)\"]",
+  "nispom.obligations[\"117.19(d)(5)(ii)\"]",
+  "nispom.obligations[\"117.19(d)(5)(iii)\"]",
+  "nispom.obligations[\"117.19(d)(6)\"]",
+  "nispom.obligations[\"117.19(d)(6)(ii)\"]",
+  "nispom.obligations[\"117.19(d)(6)(iii)\"]",
+  "nispom.obligations[\"117.19(d)(6)(iv)\"]",
+  "nispom.obligations[\"117.19(d)(6)(ix)\"]",
+  "nispom.obligations[\"117.19(d)(6)(v)\"]",
+  "nispom.obligations[\"117.19(d)(6)(vi)\"]",
+  "nispom.obligations[\"117.19(d)(6)(vii)\"]",
+  "nispom.obligations[\"117.19(d)(6)(x)\"]",
+  "nispom.obligations[\"117.19(d)(6)(xi)\"]",
+  "nispom.obligations[\"117.19(d)(7)(ii)\"]",
+  "nispom.obligations[\"117.19(d)(8)(i)\"]",
+  "nispom.obligations[\"117.19(d)(8)(ii)\"]",
+  "nispom.obligations[\"117.19(d)(8)(iii)\"]",
+  "nispom.obligations[\"117.19(d)(8)(iv)\"]",
+  "nispom.obligations[\"117.19(d)(9)(i)\"]",
+  "nispom.obligations[\"117.19(d)(9)(ii)\"]",
+  "nispom.obligations[\"117.19(d)(9)(ii)(A)\"]",
+  "nispom.obligations[\"117.19(e)(1)(i)\"]",
+  "nispom.obligations[\"117.19(e)(1)(ii)\"]",
+  "nispom.obligations[\"117.19(e)(2)(ii)(A)\"]",
+  "nispom.obligations[\"117.19(e)(2)(ii)(B)\"]",
+  "nispom.obligations[\"117.19(e)(2)(iii)\"]",
+  "nispom.obligations[\"117.19(e)(2)(iv)\"]",
+  "nispom.obligations[\"117.19(e)(2)(v)\"]",
+  "nispom.obligations[\"117.19(e)(2)(vi)\"]",
+  "nispom.obligations[\"117.19(e)(2)(vii)(B)\"]",
+  "nispom.obligations[\"117.19(e)(2)(vii)(C)\"]",
+  "nispom.obligations[\"117.19(e)(3)(i)\"]",
+  "nispom.obligations[\"117.19(e)(3)(ii)(A)(3)\"]",
+  "nispom.obligations[\"117.19(e)(3)(ii)(C)(2)\"]",
+  "nispom.obligations[\"117.19(e)(3)(ii)(E)(1)\"]",
+  "nispom.obligations[\"117.19(e)(3)(ii)(E)(2)\"]",
+  "nispom.obligations[\"117.19(e)(3)(ii)(E)(3)\"]",
+  "nispom.obligations[\"117.19(e)(4)(i)(A)\"]",
+  "nispom.obligations[\"117.19(e)(4)(i)(B)\"]",
+  "nispom.obligations[\"117.19(e)(4)(ii)\"]",
+  "nispom.obligations[\"117.19(e)(4)(iii)\"]",
+  "nispom.obligations[\"117.19(e)(4)(iv)(A)\"]",
+  "nispom.obligations[\"117.19(e)(4)(v)\"]",
+  "nispom.obligations[\"117.19(f)(1)(ii)\"]",
+  "nispom.obligations[\"117.19(f)(2)(ii)\"]",
+  "nispom.obligations[\"117.19(f)(2)(iii)(A)(1)\"]",
+  "nispom.obligations[\"117.19(f)(2)(iii)(A)(2)\"]",
+  "nispom.obligations[\"117.19(f)(2)(iv)\"]",
+  "nispom.obligations[\"117.19(f)(2)(v)\"]",
+  "nispom.obligations[\"117.19(f)(3)\"]",
+  "nispom.obligations[\"117.19(f)(3)(i)\"]",
+  "nispom.obligations[\"117.19(f)(4)\"]",
+  "nispom.obligations[\"117.19(g)(10)\"]",
+  "nispom.obligations[\"117.19(g)(10)(i)\"]",
+  "nispom.obligations[\"117.19(g)(10)(ii)\"]",
+  "nispom.obligations[\"117.19(g)(10)(ii)(A)\"]",
+  "nispom.obligations[\"117.19(g)(10)(ii)(B)\"]",
+  "nispom.obligations[\"117.19(g)(10)(ii)(C)\"]",
+  "nispom.obligations[\"117.19(g)(10)(ii)(D)\"]",
+  "nispom.obligations[\"117.19(g)(10)(ii)(E)\"]",
+  "nispom.obligations[\"117.19(g)(10)(iii)\"]",
+  "nispom.obligations[\"117.19(g)(10)(iv)\"]",
+  "nispom.obligations[\"117.19(g)(11)\"]",
+  "nispom.obligations[\"117.19(g)(11)(i)\"]",
+  "nispom.obligations[\"117.19(g)(11)(ii)\"]",
+  "nispom.obligations[\"117.19(g)(11)(iii)\"]",
+  "nispom.obligations[\"117.19(g)(12)\"]",
+  "nispom.obligations[\"117.19(g)(13)(i)\"]",
+  "nispom.obligations[\"117.19(g)(13)(ii)\"]",
+  "nispom.obligations[\"117.19(g)(13)(iii)\"]",
+  "nispom.obligations[\"117.19(g)(14)(ii)\"]",
+  "nispom.obligations[\"117.19(g)(15)\"]",
+  "nispom.obligations[\"117.19(g)(16)\"]",
+  "nispom.obligations[\"117.19(g)(17)(i)\"]",
+  "nispom.obligations[\"117.19(g)(17)(ii)\"]",
+  "nispom.obligations[\"117.19(g)(17)(ii)(B)\"]",
+  "nispom.obligations[\"117.19(g)(18)\"]",
+  "nispom.obligations[\"117.19(g)(18)(i)\"]",
+  "nispom.obligations[\"117.19(g)(18)(iii)\"]",
+  "nispom.obligations[\"117.19(g)(18)(v)\"]",
+  "nispom.obligations[\"117.19(g)(18)(vi)\"]",
+  "nispom.obligations[\"117.19(g)(19)\"]",
+  "nispom.obligations[\"117.19(g)(20)\"]",
+  "nispom.obligations[\"117.19(g)(20)(i)\"]",
+  "nispom.obligations[\"117.19(g)(20)(ii)\"]",
+  "nispom.obligations[\"117.19(g)(21)(i)\"]",
+  "nispom.obligations[\"117.19(g)(21)(i)(A)\"]",
+  "nispom.obligations[\"117.19(g)(21)(i)(C)\"]",
+  "nispom.obligations[\"117.19(g)(21)(ii)\"]",
+  "nispom.obligations[\"117.19(g)(22)\"]",
+  "nispom.obligations[\"117.19(g)(22)(ii)\"]",
+  "nispom.obligations[\"117.19(g)(5)\"]",
+  "nispom.obligations[\"117.19(g)(7)\"]",
+  "nispom.obligations[\"117.19(g)(7)(i)\"]",
+  "nispom.obligations[\"117.19(g)(7)(ii)\"]",
+  "nispom.obligations[\"117.19(g)(8)(i)\"]",
+  "nispom.obligations[\"117.19(g)(9)\"]",
+  "nispom.obligations[\"117.19(h)\"]",
+  "nispom.obligations[\"117.19(i)(3)\"]",
+  "nispom.obligations[\"117.19(i)(4)\"]",
+  "nispom.obligations[\"117.19(i)(5)(i)\"]",
+  "nispom.obligations[\"117.19(i)(5)(ii)\"]",
+  "nispom.obligations[\"117.19(i)(5)(iii)\"]",
+  "nispom.obligations[\"117.19(i)(6)(i)\"]",
+  "nispom.obligations[\"117.19(i)(6)(ii)\"]",
+  "nispom.obligations[\"117.19(i)(7)\"]",
+  "nispom.obligations[\"117.20(a)\"]",
+  "nispom.obligations[\"117.20(b)\"]",
+  "nispom.obligations[\"117.20(b)(1)\"]",
+  "nispom.obligations[\"117.20(b)(2)\"]",
+  "nispom.obligations[\"117.20(c)\"]",
+  "nispom.obligations[\"117.20(d)\"]",
+  "nispom.obligations[\"117.20(e)\"]",
+  "nispom.obligations[\"117.20(e)(1)\"]",
+  "nispom.obligations[\"117.20(e)(2)\"]",
+  "nispom.obligations[\"117.20(f)\"]",
+  "nispom.obligations[\"117.21(b)\"]",
+  "nispom.obligations[\"117.21(c)(1)\"]",
+  "nispom.obligations[\"117.21(c)(1)(i)\"]",
+  "nispom.obligations[\"117.21(c)(3)\"]",
+  "nispom.obligations[\"117.21(e)(1)\"]",
+  "nispom.obligations[\"117.21(e)(3)\"]",
+  "nispom.obligations[\"117.21(f)(2)\"]",
+  "nispom.obligations[\"117.21(f)(3)\"]",
+  "nispom.obligations[\"117.21(f)(4)\"]",
+  "nispom.obligations[\"117.21(f)(5)\"]",
+  "nispom.obligations[\"117.21(h)\"]",
+  "nispom.obligations[\"117.21(i)\"]",
+  "nispom.obligations[\"117.22(b)(2)\"]",
+  "nispom.obligations[\"117.23(a)(1)\"]",
+  "nispom.obligations[\"117.23(a)(2)\"]",
+  "nispom.obligations[\"117.23(a)(3)\"]",
+  "nispom.obligations[\"117.23(b)\"]",
+  "nispom.obligations[\"117.23(c)\"]",
+  "nispom.obligations[\"117.23(c)(1)\"]",
+  "nispom.obligations[\"117.23(c)(2)\"]",
+  "nispom.obligations[\"117.23(d)(1)\"]",
+  "nispom.obligations[\"117.23(d)(2)\"]",
+  "nispom.obligations[\"117.23(e)(1)(iv)\"]",
+  "nispom.obligations[\"117.23(e)(10)(ii)\"]",
+  "nispom.obligations[\"117.23(e)(10)(iii)\"]",
+  "nispom.obligations[\"117.23(e)(11)\"]",
+  "nispom.obligations[\"117.23(e)(2)\"]",
+  "nispom.obligations[\"117.23(e)(3)(i)\"]",
+  "nispom.obligations[\"117.23(e)(3)(ii)\"]",
+  "nispom.obligations[\"117.23(e)(4)\"]",
+  "nispom.obligations[\"117.23(e)(5)(i)\"]",
+  "nispom.obligations[\"117.23(e)(5)(ii)\"]",
+  "nispom.obligations[\"117.23(e)(5)(iii)\"]",
+  "nispom.obligations[\"117.23(e)(5)(iv)\"]",
+  "nispom.obligations[\"117.23(e)(5)(v)\"]",
+  "nispom.obligations[\"117.23(e)(5)(vi)\"]",
+  "nispom.obligations[\"117.23(e)(5)(vii)\"]",
+  "nispom.obligations[\"117.23(e)(6)\"]",
+  "nispom.obligations[\"117.23(e)(6)(i)\"]",
+  "nispom.obligations[\"117.23(e)(6)(ii)\"]",
+  "nispom.obligations[\"117.23(e)(6)(iii)\"]",
+  "nispom.obligations[\"117.23(e)(6)(iv)\"]",
+  "nispom.obligations[\"117.23(e)(7)(ii)\"]",
+  "nispom.obligations[\"117.23(e)(7)(iv)\"]",
+  "nispom.obligations[\"117.23(e)(9)\"]",
+  "nispom.obligations[\"117.23(f)\"]",
+  "nispom.obligations[\"117.7(a)\"]",
+  "nispom.obligations[\"117.7(b)\"]",
+  "nispom.obligations[\"117.7(b)(1)(i)\"]",
+  "nispom.obligations[\"117.7(b)(1)(ii)\"]",
+  "nispom.obligations[\"117.7(b)(1)(iii)\"]",
+  "nispom.obligations[\"117.7(b)(1)(iv)\"]",
+  "nispom.obligations[\"117.7(b)(2)(i)\"]",
+  "nispom.obligations[\"117.7(b)(2)(ii)\"]",
+  "nispom.obligations[\"117.7(b)(2)(iii)\"]",
+  "nispom.obligations[\"117.7(b)(2)(iv)\"]",
+  "nispom.obligations[\"117.7(b)(2)(v)\"]",
+  "nispom.obligations[\"117.7(b)(3)(i)\"]",
+  "nispom.obligations[\"117.7(b)(3)(ii)\"]",
+  "nispom.obligations[\"117.7(b)(4)\"]",
+  "nispom.obligations[\"117.7(b)(4)(i)\"]",
+  "nispom.obligations[\"117.7(b)(4)(ii)\"]",
+  "nispom.obligations[\"117.7(b)(4)(iii)\"]",
+  "nispom.obligations[\"117.7(b)(5)\"]",
+  "nispom.obligations[\"117.7(b)(6)\"]",
+  "nispom.obligations[\"117.7(c)\"]",
+  "nispom.obligations[\"117.7(c)(2)\"]",
+  "nispom.obligations[\"117.7(d)\"]",
+  "nispom.obligations[\"117.7(e)\"]",
+  "nispom.obligations[\"117.7(f)\"]",
+  "nispom.obligations[\"117.7(g)\"]",
+  "nispom.obligations[\"117.7(h)(2)\"]",
+  "nispom.obligations[\"117.7(h)(2)(i)\"]",
+  "nispom.obligations[\"117.7(h)(2)(ii)\"]",
+  "nispom.obligations[\"117.7(h)(2)(iii)\"]",
+  "nispom.obligations[\"117.7(i)\"]",
+  "nispom.obligations[\"117.7(j)\"]",
+  "nispom.obligations[\"117.7(m)\"]",
+  "nispom.obligations[\"117.7(n)\"]",
+  "nispom.obligations[\"117.8(a)(1)\"]",
+  "nispom.obligations[\"117.8(a)(2)(i)\"]",
+  "nispom.obligations[\"117.8(a)(2)(ii)\"]",
+  "nispom.obligations[\"117.8(a)(2)(iii)\"]",
+  "nispom.obligations[\"117.8(a)(3)\"]",
+  "nispom.obligations[\"117.8(a)(4)\"]",
+  "nispom.obligations[\"117.8(b)\"]",
+  "nispom.obligations[\"117.8(b)(1)\"]",
+  "nispom.obligations[\"117.8(b)(2)\"]",
+  "nispom.obligations[\"117.8(c)(1)\"]",
+  "nispom.obligations[\"117.8(c)(1)(i)\"]",
+  "nispom.obligations[\"117.8(c)(10)(i)\"]",
+  "nispom.obligations[\"117.8(c)(10)(ii)\"]",
+  "nispom.obligations[\"117.8(c)(11)\"]",
+  "nispom.obligations[\"117.8(c)(12)\"]",
+  "nispom.obligations[\"117.8(c)(13)\"]",
+  "nispom.obligations[\"117.8(c)(14)\"]",
+  "nispom.obligations[\"117.8(c)(2)\"]",
+  "nispom.obligations[\"117.8(c)(3)\"]",
+  "nispom.obligations[\"117.8(c)(4)\"]",
+  "nispom.obligations[\"117.8(c)(5)\"]",
+  "nispom.obligations[\"117.8(c)(6)\"]",
+  "nispom.obligations[\"117.8(c)(7)(i)\"]",
+  "nispom.obligations[\"117.8(c)(7)(ii)\"]",
+  "nispom.obligations[\"117.8(c)(7)(iii)\"]",
+  "nispom.obligations[\"117.8(c)(7)(iv)\"]",
+  "nispom.obligations[\"117.8(c)(7)(v)\"]",
+  "nispom.obligations[\"117.8(c)(8)\"]",
+  "nispom.obligations[\"117.8(c)(9)\"]",
+  "nispom.obligations[\"117.8(d)\"]",
+  "nispom.obligations[\"117.8(d)(1)\"]",
+  "nispom.obligations[\"117.8(d)(2)\"]",
+  "nispom.obligations[\"117.8(d)(3)\"]",
+  "nispom.obligations[\"117.8(d)(4)\"]",
+  "nispom.obligations[\"117.8(e)\"]",
+  "nispom.obligations[\"117.8(e)(1)\"]",
+  "nispom.obligations[\"117.8(e)(2)\"]",
+  "nispom.obligations[\"117.8(e)(3)\"]",
+  "nispom.obligations[\"117.8(f)(1)\"]",
+  "nispom.obligations[\"117.8(f)(1)(i)\"]",
+  "nispom.obligations[\"117.8(f)(1)(iii)\"]",
+  "nispom.obligations[\"117.8(f)(2)\"]",
+  "nispom.obligations[\"117.8(f)(3)(i)\"]",
+  "nispom.obligations[\"117.8(g)(1)\"]",
+  "nispom.obligations[\"117.8(g)(2)\"]",
+  "nispom.obligations[\"117.9(a)(10)\"]",
+  "nispom.obligations[\"117.9(a)(4)\"]",
+  "nispom.obligations[\"117.9(a)(5)\"]",
+  "nispom.obligations[\"117.9(a)(9)\"]",
+  "nispom.obligations[\"117.9(c)(1)\"]",
+  "nispom.obligations[\"117.9(c)(2)\"]",
+  "nispom.obligations[\"117.9(c)(3)\"]",
+  "nispom.obligations[\"117.9(c)(4)\"]",
+  "nispom.obligations[\"117.9(c)(5)\"]",
+  "nispom.obligations[\"117.9(c)(6)\"]",
+  "nispom.obligations[\"117.9(c)(7)\"]",
+  "nispom.obligations[\"117.9(c)(8)\"]",
+  "nispom.obligations[\"117.9(c)(9)\"]",
+  "nispom.obligations[\"117.9(d)(1)(i)\"]",
+  "nispom.obligations[\"117.9(d)(1)(ii)\"]",
+  "nispom.obligations[\"117.9(d)(1)(iii)\"]",
+  "nispom.obligations[\"117.9(d)(1)(iv)\"]",
+  "nispom.obligations[\"117.9(d)(1)(v)\"]",
+  "nispom.obligations[\"117.9(e)(1)\"]",
+  "nispom.obligations[\"117.9(f)\"]",
+  "nispom.obligations[\"117.9(g)(1)\"]",
+  "nispom.obligations[\"117.9(g)(2)\"]",
+  "nispom.obligations[\"117.9(g)(4)\"]",
+  "nispom.obligations[\"117.9(i)\"]",
+  "nispom.obligations[\"117.9(k)(1)\"]",
+  "nispom.obligations[\"117.9(k)(2)\"]",
+  "nispom.obligations[\"117.9(k)(3)\"]",
+  "nispom.obligations[\"117.9(m)(3)\"]",
+  "nispom.obligations[\"117.9(n)\"]",
+  "nispom.obligations[\"117.9(o)\"]",
+  "nispom.obligations[\"117.9(p)\"]",
+  "nispom.operates_classified_information_systems",
+  "nispom.participates_in_ccipp",
+  "nispom.participates_in_sap",
+  "nispom.subcontracts_classified_work",
+  "nispom.uses_intrusion_detection_system"
  ]
 }

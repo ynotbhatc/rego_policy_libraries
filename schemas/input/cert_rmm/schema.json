@@ -2,21 +2,2010 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/cert_rmm/schema.json",
  "title": "Input facts for cert_rmm",
- "description": "Input paths referenced in the sources of frameworks/management/cert_rmm/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/management/cert_rmm/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "cert_rmm",
  "x-entrypoint": "data.cert_rmm.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/management/cert_rmm/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.cert_rmm.main_test.all_pass_input",
  "type": "object",
  "properties": {
   "cert_rmm": {
    "description": "Read in cert_rmm_main.rego.",
+   "type": "object",
    "properties": {
     "practices": {
-     "description": "Read in cert_rmm_main.rego."
+     "description": "Read in cert_rmm_main.rego.",
+     "type": "object",
+     "properties": {
+      "ADM:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ADM:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ADM:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ADM:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ADM:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ADM:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ADM:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "AM:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "AM:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "AM:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "AM:SG1.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMM:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMM:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMM:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMM:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMM:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMM:SG2.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMM:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMM:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMP:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMP:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMP:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMP:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMP:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMP:SG2.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMP:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMP:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMP:SG3.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "COMP:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "CTRL:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "CTRL:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "CTRL:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "CTRL:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EC:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EC:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EC:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EC:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EC:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EC:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EC:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EC:SG4.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EC:SG4.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EC:SG4.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EC:SG4.SP5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EF:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EF:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EF:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EF:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EF:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EF:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EF:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EF:SG3.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EF:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EF:SG4.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EF:SG4.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EXD:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EXD:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EXD:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EXD:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EXD:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EXD:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EXD:SG3.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EXD:SG3.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EXD:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "EXD:SG4.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "FRM:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "FRM:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "FRM:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "FRM:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "FRM:SG2.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "FRM:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "FRM:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "FRM:SG4.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "FRM:SG5.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "FRM:SG5.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "FRM:SG5.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG3.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG3.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG4.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "HRM:SG4.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ID:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ID:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ID:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ID:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ID:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ID:SG2.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "ID:SG2.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG2.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG2.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG4.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG4.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG4.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG5.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "IMC:SG5.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG4.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG4.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG5.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG5.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG5.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG6.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KIM:SG6.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MA:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MA:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MA:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MA:SG1.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MA:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MA:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MA:SG2.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MA:SG2.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MON:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MON:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MON:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MON:SG1.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MON:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MON:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MON:SG2.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "MON:SG2.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPD:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPD:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPD:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPD:SG1.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPD:SG1.SP5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPD:SG1.SP6": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPF:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPF:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPF:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPF:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPF:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPF:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPF:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPF:SG3.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OPF:SG3.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG2.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG3.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG4.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "OTA:SG4.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "PM:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "PM:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "PM:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "PM:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "PM:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "PM:SG3.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "PM:SG3.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "PM:SG3.SP5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG4.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG4.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG5.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG5.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG6.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RISK:SG6.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RRD:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RRD:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RRD:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RRD:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RRD:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RRD:SG3.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RRM:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RRM:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RRM:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RRM:SG1.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RRM:SG1.SP5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RTSE:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RTSE:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RTSE:SG1.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RTSE:SG1.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RTSE:SG1.SP5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RTSE:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RTSE:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RTSE:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "RTSE:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG2.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG3.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG3.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG3.SP5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG4.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG5.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG5.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG5.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG5.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG6.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG6.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG7.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "SC:SG7.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG3.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG4.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG4.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG4.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG5.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG5.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG5.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "TM:SG5.SP4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "VAR:SG1.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "VAR:SG1.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "VAR:SG2.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "VAR:SG2.SP2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "VAR:SG2.SP3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "VAR:SG3.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "VAR:SG4.SP1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     }
    }
   }
@@ -24,6 +2013,254 @@
  "additionalProperties": true,
  "x-known-paths": [
   "cert_rmm",
-  "cert_rmm.practices"
+  "cert_rmm.practices",
+  "cert_rmm.practices[\"ADM:SG1.SP1\"]",
+  "cert_rmm.practices[\"ADM:SG1.SP2\"]",
+  "cert_rmm.practices[\"ADM:SG1.SP3\"]",
+  "cert_rmm.practices[\"ADM:SG2.SP1\"]",
+  "cert_rmm.practices[\"ADM:SG2.SP2\"]",
+  "cert_rmm.practices[\"ADM:SG3.SP1\"]",
+  "cert_rmm.practices[\"ADM:SG3.SP2\"]",
+  "cert_rmm.practices[\"AM:SG1.SP1\"]",
+  "cert_rmm.practices[\"AM:SG1.SP2\"]",
+  "cert_rmm.practices[\"AM:SG1.SP3\"]",
+  "cert_rmm.practices[\"AM:SG1.SP4\"]",
+  "cert_rmm.practices[\"COMM:SG1.SP1\"]",
+  "cert_rmm.practices[\"COMM:SG1.SP2\"]",
+  "cert_rmm.practices[\"COMM:SG1.SP3\"]",
+  "cert_rmm.practices[\"COMM:SG2.SP1\"]",
+  "cert_rmm.practices[\"COMM:SG2.SP2\"]",
+  "cert_rmm.practices[\"COMM:SG2.SP3\"]",
+  "cert_rmm.practices[\"COMM:SG3.SP1\"]",
+  "cert_rmm.practices[\"COMM:SG3.SP2\"]",
+  "cert_rmm.practices[\"COMP:SG1.SP1\"]",
+  "cert_rmm.practices[\"COMP:SG1.SP2\"]",
+  "cert_rmm.practices[\"COMP:SG1.SP3\"]",
+  "cert_rmm.practices[\"COMP:SG2.SP1\"]",
+  "cert_rmm.practices[\"COMP:SG2.SP2\"]",
+  "cert_rmm.practices[\"COMP:SG2.SP3\"]",
+  "cert_rmm.practices[\"COMP:SG3.SP1\"]",
+  "cert_rmm.practices[\"COMP:SG3.SP2\"]",
+  "cert_rmm.practices[\"COMP:SG3.SP3\"]",
+  "cert_rmm.practices[\"COMP:SG4.SP1\"]",
+  "cert_rmm.practices[\"CTRL:SG1.SP1\"]",
+  "cert_rmm.practices[\"CTRL:SG2.SP1\"]",
+  "cert_rmm.practices[\"CTRL:SG3.SP1\"]",
+  "cert_rmm.practices[\"CTRL:SG4.SP1\"]",
+  "cert_rmm.practices[\"EC:SG1.SP1\"]",
+  "cert_rmm.practices[\"EC:SG1.SP2\"]",
+  "cert_rmm.practices[\"EC:SG2.SP1\"]",
+  "cert_rmm.practices[\"EC:SG2.SP2\"]",
+  "cert_rmm.practices[\"EC:SG3.SP1\"]",
+  "cert_rmm.practices[\"EC:SG3.SP2\"]",
+  "cert_rmm.practices[\"EC:SG4.SP1\"]",
+  "cert_rmm.practices[\"EC:SG4.SP2\"]",
+  "cert_rmm.practices[\"EC:SG4.SP3\"]",
+  "cert_rmm.practices[\"EC:SG4.SP4\"]",
+  "cert_rmm.practices[\"EC:SG4.SP5\"]",
+  "cert_rmm.practices[\"EF:SG1.SP1\"]",
+  "cert_rmm.practices[\"EF:SG1.SP2\"]",
+  "cert_rmm.practices[\"EF:SG1.SP3\"]",
+  "cert_rmm.practices[\"EF:SG2.SP1\"]",
+  "cert_rmm.practices[\"EF:SG2.SP2\"]",
+  "cert_rmm.practices[\"EF:SG3.SP1\"]",
+  "cert_rmm.practices[\"EF:SG3.SP2\"]",
+  "cert_rmm.practices[\"EF:SG3.SP3\"]",
+  "cert_rmm.practices[\"EF:SG4.SP1\"]",
+  "cert_rmm.practices[\"EF:SG4.SP2\"]",
+  "cert_rmm.practices[\"EF:SG4.SP3\"]",
+  "cert_rmm.practices[\"EXD:SG1.SP1\"]",
+  "cert_rmm.practices[\"EXD:SG1.SP2\"]",
+  "cert_rmm.practices[\"EXD:SG2.SP1\"]",
+  "cert_rmm.practices[\"EXD:SG2.SP2\"]",
+  "cert_rmm.practices[\"EXD:SG3.SP1\"]",
+  "cert_rmm.practices[\"EXD:SG3.SP2\"]",
+  "cert_rmm.practices[\"EXD:SG3.SP3\"]",
+  "cert_rmm.practices[\"EXD:SG3.SP4\"]",
+  "cert_rmm.practices[\"EXD:SG4.SP1\"]",
+  "cert_rmm.practices[\"EXD:SG4.SP2\"]",
+  "cert_rmm.practices[\"FRM:SG1.SP1\"]",
+  "cert_rmm.practices[\"FRM:SG1.SP2\"]",
+  "cert_rmm.practices[\"FRM:SG2.SP1\"]",
+  "cert_rmm.practices[\"FRM:SG2.SP2\"]",
+  "cert_rmm.practices[\"FRM:SG2.SP3\"]",
+  "cert_rmm.practices[\"FRM:SG3.SP1\"]",
+  "cert_rmm.practices[\"FRM:SG4.SP1\"]",
+  "cert_rmm.practices[\"FRM:SG4.SP2\"]",
+  "cert_rmm.practices[\"FRM:SG5.SP1\"]",
+  "cert_rmm.practices[\"FRM:SG5.SP2\"]",
+  "cert_rmm.practices[\"FRM:SG5.SP3\"]",
+  "cert_rmm.practices[\"HRM:SG1.SP1\"]",
+  "cert_rmm.practices[\"HRM:SG1.SP2\"]",
+  "cert_rmm.practices[\"HRM:SG1.SP3\"]",
+  "cert_rmm.practices[\"HRM:SG2.SP1\"]",
+  "cert_rmm.practices[\"HRM:SG2.SP2\"]",
+  "cert_rmm.practices[\"HRM:SG3.SP1\"]",
+  "cert_rmm.practices[\"HRM:SG3.SP2\"]",
+  "cert_rmm.practices[\"HRM:SG3.SP3\"]",
+  "cert_rmm.practices[\"HRM:SG3.SP4\"]",
+  "cert_rmm.practices[\"HRM:SG4.SP1\"]",
+  "cert_rmm.practices[\"HRM:SG4.SP2\"]",
+  "cert_rmm.practices[\"HRM:SG4.SP3\"]",
+  "cert_rmm.practices[\"ID:SG1.SP1\"]",
+  "cert_rmm.practices[\"ID:SG1.SP2\"]",
+  "cert_rmm.practices[\"ID:SG1.SP3\"]",
+  "cert_rmm.practices[\"ID:SG2.SP1\"]",
+  "cert_rmm.practices[\"ID:SG2.SP2\"]",
+  "cert_rmm.practices[\"ID:SG2.SP3\"]",
+  "cert_rmm.practices[\"ID:SG2.SP4\"]",
+  "cert_rmm.practices[\"IMC:SG1.SP1\"]",
+  "cert_rmm.practices[\"IMC:SG1.SP2\"]",
+  "cert_rmm.practices[\"IMC:SG2.SP1\"]",
+  "cert_rmm.practices[\"IMC:SG2.SP2\"]",
+  "cert_rmm.practices[\"IMC:SG2.SP3\"]",
+  "cert_rmm.practices[\"IMC:SG2.SP4\"]",
+  "cert_rmm.practices[\"IMC:SG3.SP1\"]",
+  "cert_rmm.practices[\"IMC:SG3.SP2\"]",
+  "cert_rmm.practices[\"IMC:SG4.SP1\"]",
+  "cert_rmm.practices[\"IMC:SG4.SP2\"]",
+  "cert_rmm.practices[\"IMC:SG4.SP3\"]",
+  "cert_rmm.practices[\"IMC:SG4.SP4\"]",
+  "cert_rmm.practices[\"IMC:SG5.SP1\"]",
+  "cert_rmm.practices[\"IMC:SG5.SP2\"]",
+  "cert_rmm.practices[\"KIM:SG1.SP1\"]",
+  "cert_rmm.practices[\"KIM:SG1.SP2\"]",
+  "cert_rmm.practices[\"KIM:SG2.SP1\"]",
+  "cert_rmm.practices[\"KIM:SG2.SP2\"]",
+  "cert_rmm.practices[\"KIM:SG3.SP1\"]",
+  "cert_rmm.practices[\"KIM:SG3.SP2\"]",
+  "cert_rmm.practices[\"KIM:SG4.SP1\"]",
+  "cert_rmm.practices[\"KIM:SG4.SP2\"]",
+  "cert_rmm.practices[\"KIM:SG4.SP3\"]",
+  "cert_rmm.practices[\"KIM:SG5.SP1\"]",
+  "cert_rmm.practices[\"KIM:SG5.SP2\"]",
+  "cert_rmm.practices[\"KIM:SG5.SP3\"]",
+  "cert_rmm.practices[\"KIM:SG6.SP1\"]",
+  "cert_rmm.practices[\"KIM:SG6.SP2\"]",
+  "cert_rmm.practices[\"MA:SG1.SP1\"]",
+  "cert_rmm.practices[\"MA:SG1.SP2\"]",
+  "cert_rmm.practices[\"MA:SG1.SP3\"]",
+  "cert_rmm.practices[\"MA:SG1.SP4\"]",
+  "cert_rmm.practices[\"MA:SG2.SP1\"]",
+  "cert_rmm.practices[\"MA:SG2.SP2\"]",
+  "cert_rmm.practices[\"MA:SG2.SP3\"]",
+  "cert_rmm.practices[\"MA:SG2.SP4\"]",
+  "cert_rmm.practices[\"MON:SG1.SP1\"]",
+  "cert_rmm.practices[\"MON:SG1.SP2\"]",
+  "cert_rmm.practices[\"MON:SG1.SP3\"]",
+  "cert_rmm.practices[\"MON:SG1.SP4\"]",
+  "cert_rmm.practices[\"MON:SG2.SP1\"]",
+  "cert_rmm.practices[\"MON:SG2.SP2\"]",
+  "cert_rmm.practices[\"MON:SG2.SP3\"]",
+  "cert_rmm.practices[\"MON:SG2.SP4\"]",
+  "cert_rmm.practices[\"OPD:SG1.SP1\"]",
+  "cert_rmm.practices[\"OPD:SG1.SP2\"]",
+  "cert_rmm.practices[\"OPD:SG1.SP3\"]",
+  "cert_rmm.practices[\"OPD:SG1.SP4\"]",
+  "cert_rmm.practices[\"OPD:SG1.SP5\"]",
+  "cert_rmm.practices[\"OPD:SG1.SP6\"]",
+  "cert_rmm.practices[\"OPF:SG1.SP1\"]",
+  "cert_rmm.practices[\"OPF:SG1.SP2\"]",
+  "cert_rmm.practices[\"OPF:SG1.SP3\"]",
+  "cert_rmm.practices[\"OPF:SG2.SP1\"]",
+  "cert_rmm.practices[\"OPF:SG2.SP2\"]",
+  "cert_rmm.practices[\"OPF:SG3.SP1\"]",
+  "cert_rmm.practices[\"OPF:SG3.SP2\"]",
+  "cert_rmm.practices[\"OPF:SG3.SP3\"]",
+  "cert_rmm.practices[\"OPF:SG3.SP4\"]",
+  "cert_rmm.practices[\"OTA:SG1.SP1\"]",
+  "cert_rmm.practices[\"OTA:SG1.SP2\"]",
+  "cert_rmm.practices[\"OTA:SG1.SP3\"]",
+  "cert_rmm.practices[\"OTA:SG2.SP1\"]",
+  "cert_rmm.practices[\"OTA:SG2.SP2\"]",
+  "cert_rmm.practices[\"OTA:SG2.SP3\"]",
+  "cert_rmm.practices[\"OTA:SG3.SP1\"]",
+  "cert_rmm.practices[\"OTA:SG3.SP2\"]",
+  "cert_rmm.practices[\"OTA:SG3.SP3\"]",
+  "cert_rmm.practices[\"OTA:SG4.SP1\"]",
+  "cert_rmm.practices[\"OTA:SG4.SP2\"]",
+  "cert_rmm.practices[\"OTA:SG4.SP3\"]",
+  "cert_rmm.practices[\"PM:SG1.SP1\"]",
+  "cert_rmm.practices[\"PM:SG2.SP1\"]",
+  "cert_rmm.practices[\"PM:SG2.SP2\"]",
+  "cert_rmm.practices[\"PM:SG3.SP1\"]",
+  "cert_rmm.practices[\"PM:SG3.SP2\"]",
+  "cert_rmm.practices[\"PM:SG3.SP3\"]",
+  "cert_rmm.practices[\"PM:SG3.SP4\"]",
+  "cert_rmm.practices[\"PM:SG3.SP5\"]",
+  "cert_rmm.practices[\"RISK:SG1.SP1\"]",
+  "cert_rmm.practices[\"RISK:SG1.SP2\"]",
+  "cert_rmm.practices[\"RISK:SG2.SP1\"]",
+  "cert_rmm.practices[\"RISK:SG2.SP2\"]",
+  "cert_rmm.practices[\"RISK:SG3.SP1\"]",
+  "cert_rmm.practices[\"RISK:SG3.SP2\"]",
+  "cert_rmm.practices[\"RISK:SG4.SP1\"]",
+  "cert_rmm.practices[\"RISK:SG4.SP2\"]",
+  "cert_rmm.practices[\"RISK:SG4.SP3\"]",
+  "cert_rmm.practices[\"RISK:SG5.SP1\"]",
+  "cert_rmm.practices[\"RISK:SG5.SP2\"]",
+  "cert_rmm.practices[\"RISK:SG6.SP1\"]",
+  "cert_rmm.practices[\"RISK:SG6.SP2\"]",
+  "cert_rmm.practices[\"RRD:SG1.SP1\"]",
+  "cert_rmm.practices[\"RRD:SG2.SP1\"]",
+  "cert_rmm.practices[\"RRD:SG2.SP2\"]",
+  "cert_rmm.practices[\"RRD:SG3.SP1\"]",
+  "cert_rmm.practices[\"RRD:SG3.SP2\"]",
+  "cert_rmm.practices[\"RRD:SG3.SP3\"]",
+  "cert_rmm.practices[\"RRM:SG1.SP1\"]",
+  "cert_rmm.practices[\"RRM:SG1.SP2\"]",
+  "cert_rmm.practices[\"RRM:SG1.SP3\"]",
+  "cert_rmm.practices[\"RRM:SG1.SP4\"]",
+  "cert_rmm.practices[\"RRM:SG1.SP5\"]",
+  "cert_rmm.practices[\"RTSE:SG1.SP1\"]",
+  "cert_rmm.practices[\"RTSE:SG1.SP2\"]",
+  "cert_rmm.practices[\"RTSE:SG1.SP3\"]",
+  "cert_rmm.practices[\"RTSE:SG1.SP4\"]",
+  "cert_rmm.practices[\"RTSE:SG1.SP5\"]",
+  "cert_rmm.practices[\"RTSE:SG2.SP1\"]",
+  "cert_rmm.practices[\"RTSE:SG2.SP2\"]",
+  "cert_rmm.practices[\"RTSE:SG3.SP1\"]",
+  "cert_rmm.practices[\"RTSE:SG3.SP2\"]",
+  "cert_rmm.practices[\"SC:SG1.SP1\"]",
+  "cert_rmm.practices[\"SC:SG1.SP2\"]",
+  "cert_rmm.practices[\"SC:SG2.SP1\"]",
+  "cert_rmm.practices[\"SC:SG2.SP2\"]",
+  "cert_rmm.practices[\"SC:SG2.SP3\"]",
+  "cert_rmm.practices[\"SC:SG3.SP1\"]",
+  "cert_rmm.practices[\"SC:SG3.SP2\"]",
+  "cert_rmm.practices[\"SC:SG3.SP3\"]",
+  "cert_rmm.practices[\"SC:SG3.SP4\"]",
+  "cert_rmm.practices[\"SC:SG3.SP5\"]",
+  "cert_rmm.practices[\"SC:SG4.SP1\"]",
+  "cert_rmm.practices[\"SC:SG4.SP2\"]",
+  "cert_rmm.practices[\"SC:SG5.SP1\"]",
+  "cert_rmm.practices[\"SC:SG5.SP2\"]",
+  "cert_rmm.practices[\"SC:SG5.SP3\"]",
+  "cert_rmm.practices[\"SC:SG5.SP4\"]",
+  "cert_rmm.practices[\"SC:SG6.SP1\"]",
+  "cert_rmm.practices[\"SC:SG6.SP2\"]",
+  "cert_rmm.practices[\"SC:SG7.SP1\"]",
+  "cert_rmm.practices[\"SC:SG7.SP2\"]",
+  "cert_rmm.practices[\"TM:SG1.SP1\"]",
+  "cert_rmm.practices[\"TM:SG1.SP2\"]",
+  "cert_rmm.practices[\"TM:SG2.SP1\"]",
+  "cert_rmm.practices[\"TM:SG2.SP2\"]",
+  "cert_rmm.practices[\"TM:SG3.SP1\"]",
+  "cert_rmm.practices[\"TM:SG3.SP2\"]",
+  "cert_rmm.practices[\"TM:SG4.SP1\"]",
+  "cert_rmm.practices[\"TM:SG4.SP2\"]",
+  "cert_rmm.practices[\"TM:SG4.SP3\"]",
+  "cert_rmm.practices[\"TM:SG4.SP4\"]",
+  "cert_rmm.practices[\"TM:SG5.SP1\"]",
+  "cert_rmm.practices[\"TM:SG5.SP2\"]",
+  "cert_rmm.practices[\"TM:SG5.SP3\"]",
+  "cert_rmm.practices[\"TM:SG5.SP4\"]",
+  "cert_rmm.practices[\"VAR:SG1.SP1\"]",
+  "cert_rmm.practices[\"VAR:SG1.SP2\"]",
+  "cert_rmm.practices[\"VAR:SG2.SP1\"]",
+  "cert_rmm.practices[\"VAR:SG2.SP2\"]",
+  "cert_rmm.practices[\"VAR:SG2.SP3\"]",
+  "cert_rmm.practices[\"VAR:SG3.SP1\"]",
+  "cert_rmm.practices[\"VAR:SG4.SP1\"]"
  ]
 }

@@ -2,24 +2,28 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/fisma/schema.json",
  "title": "Input facts for fisma",
- "description": "Input paths referenced in the sources of frameworks/federal/fisma/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/federal/fisma/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "fisma",
  "x-entrypoint": "data.fisma.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/federal/fisma/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.fisma.all_pass_test.fisma_all_pass",
  "type": "object",
  "properties": {
   "ato": {
    "description": "Read in authority_to_operate.rego.",
+   "type": "object",
    "properties": {
     "authorization_package": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "poam": {
        "description": "Read in authority_to_operate.rego.",
+       "type": "object",
        "properties": {
         "action_items": {
          "description": "Read in authority_to_operate.rego."
@@ -31,6 +35,7 @@
       },
       "risk_assessment": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "current_assessment": {
          "description": "Read in authority_to_operate.rego."
@@ -57,6 +62,7 @@
       },
       "sar": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "all_controls_assessed": {
          "description": "Read in authority_to_operate.rego."
@@ -83,6 +89,7 @@
       },
       "ssp": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "control_implementation_documented": {
          "description": "Read in authority_to_operate.rego."
@@ -109,6 +116,7 @@
       },
       "supporting_docs": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "configuration_management_plan": {
          "description": "Read in authority_to_operate.rego."
@@ -134,9 +142,11 @@
     },
     "authorizing_official": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "accountability": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "backup_ao_identified": {
          "description": "Read in authority_to_operate.rego."
@@ -154,6 +164,7 @@
       },
       "decision_framework": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "decision_criteria_documented": {
          "description": "Read in authority_to_operate.rego."
@@ -171,6 +182,7 @@
       },
       "oversight": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "monitoring_requirements_defined": {
          "description": "Read in authority_to_operate.rego."
@@ -188,6 +200,7 @@
       },
       "role": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "accountability_accepted": {
          "description": "Read in authority_to_operate.rego."
@@ -207,9 +220,11 @@
     },
     "controls": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "deficiencies": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "compensating_controls_implemented": {
          "description": "Read in authority_to_operate.rego."
@@ -227,6 +242,7 @@
       },
       "implementation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "configuration_verified": {
          "description": "Read in authority_to_operate.rego."
@@ -244,6 +260,7 @@
       },
       "inheritance": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "common_controls_authorized": {
          "description": "Read in authority_to_operate.rego."
@@ -261,6 +278,7 @@
       },
       "testing": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "examine_procedures_conducted": {
          "description": "Read in authority_to_operate.rego."
@@ -283,9 +301,11 @@
     },
     "ongoing": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "change_management": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "authorization_updates": {
          "description": "Read in authority_to_operate.rego."
@@ -303,6 +323,7 @@
       },
       "continuous_monitoring": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "procedures_documented": {
          "description": "Read in authority_to_operate.rego."
@@ -320,6 +341,7 @@
       },
       "incident_response": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "authorization_review_triggers": {
          "description": "Read in authority_to_operate.rego."
@@ -337,6 +359,7 @@
       },
       "reauthorization": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "process_documented": {
          "description": "Read in authority_to_operate.rego."
@@ -356,9 +379,11 @@
     },
     "poam": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "completeness": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "all_weaknesses_documented": {
          "description": "Read in authority_to_operate.rego."
@@ -376,6 +401,7 @@
       },
       "remediation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "alternative_approaches_considered": {
          "description": "Read in authority_to_operate.rego."
@@ -393,6 +419,7 @@
       },
       "resources": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "funding_identified": {
          "description": "Read in authority_to_operate.rego."
@@ -410,6 +437,7 @@
       },
       "timeline": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "contingency_planning": {
          "description": "Read in authority_to_operate.rego."
@@ -432,9 +460,11 @@
     },
     "risk_assessment": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "analysis": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "impact_analysis": {
          "description": "Read in authority_to_operate.rego."
@@ -455,6 +485,7 @@
       },
       "residual_risk": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "compensating_controls_effective": {
          "description": "Read in authority_to_operate.rego."
@@ -472,6 +503,7 @@
       },
       "threats": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "threat_intelligence_considered": {
          "description": "Read in authority_to_operate.rego."
@@ -483,6 +515,7 @@
       },
       "vulnerabilities": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "code_review_conducted": {
          "description": "Read in authority_to_operate.rego."
@@ -507,12 +540,15 @@
   },
   "continuous_monitoring": {
    "description": "Read in continuous_monitoring.rego.",
+   "type": "object",
    "properties": {
     "assessments": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "control_assessments": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "assessment_procedures_current": {
          "description": "Read in continuous_monitoring.rego."
@@ -532,6 +568,7 @@
     },
     "automation": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "automated_analysis_capabilities": {
        "description": "Read in continuous_monitoring.rego."
@@ -552,6 +589,7 @@
     },
     "configuration": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "baseline_configurations_maintained": {
        "description": "Read in continuous_monitoring.rego."
@@ -572,6 +610,7 @@
     },
     "controls": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "compensating_controls_monitored": {
        "description": "Read in continuous_monitoring.rego."
@@ -589,9 +628,11 @@
     },
     "incident_response": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "data_collection": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "chain_of_custody": {
          "description": "Read in continuous_monitoring.rego."
@@ -609,6 +650,7 @@
       },
       "detection_capabilities": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "endpoint_detection": {
          "description": "Read in continuous_monitoring.rego."
@@ -629,6 +671,7 @@
       },
       "lessons_learned": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "control_updates": {
          "description": "Read in continuous_monitoring.rego."
@@ -646,6 +689,7 @@
       },
       "procedures": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "containment_procedures_defined": {
          "description": "Read in continuous_monitoring.rego."
@@ -665,6 +709,7 @@
     },
     "metrics": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "security_metrics": {
        "description": "Read in continuous_monitoring.rego."
@@ -673,6 +718,7 @@
     },
     "penetration_testing": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "remediation_tracked": {
        "description": "Read in continuous_monitoring.rego."
@@ -690,6 +736,7 @@
     },
     "procedures": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "configuration_monitoring_procedures": {
        "description": "Read in continuous_monitoring.rego."
@@ -710,6 +757,7 @@
     },
     "program": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "governance_structure_established": {
        "description": "Read in continuous_monitoring.rego."
@@ -730,6 +778,7 @@
     },
     "red_team": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "exercises_conducted": {
        "description": "Read in continuous_monitoring.rego."
@@ -747,9 +796,11 @@
     },
     "reporting": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "management": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "dashboard_current": {
          "description": "Read in continuous_monitoring.rego."
@@ -767,6 +818,7 @@
       },
       "metrics": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "benchmarking_conducted": {
          "description": "Read in continuous_monitoring.rego."
@@ -784,6 +836,7 @@
       },
       "regulatory": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "agency_reporting_compliant": {
          "description": "Read in continuous_monitoring.rego."
@@ -801,6 +854,7 @@
       },
       "stakeholder": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "authorizing_officials_informed": {
          "description": "Read in continuous_monitoring.rego."
@@ -820,6 +874,7 @@
     },
     "risk_assessments": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "impact_analysis_current": {
        "description": "Read in continuous_monitoring.rego."
@@ -837,9 +892,11 @@
     },
     "roles": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "authorizing_officials": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "responsibilities_defined": {
          "description": "Read in continuous_monitoring.rego."
@@ -848,6 +905,7 @@
       },
       "iscm_program_manager": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "assigned": {
          "description": "Read in continuous_monitoring.rego."
@@ -856,6 +914,7 @@
       },
       "risk_executive": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "responsibilities_defined": {
          "description": "Read in continuous_monitoring.rego."
@@ -864,6 +923,7 @@
       },
       "security_control_assessors": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "responsibilities_defined": {
          "description": "Read in continuous_monitoring.rego."
@@ -872,6 +932,7 @@
       },
       "system_owners": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "responsibilities_defined": {
          "description": "Read in continuous_monitoring.rego."
@@ -882,6 +943,7 @@
     },
     "scope": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "monitored_systems": {
        "description": "Read in continuous_monitoring.rego."
@@ -890,9 +952,11 @@
     },
     "strategy": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "configuration_monitoring": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "frequency": {
          "description": "Read in continuous_monitoring.rego."
@@ -901,6 +965,7 @@
       },
       "control_assessments": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "frequency": {
          "description": "Read in continuous_monitoring.rego."
@@ -909,6 +974,7 @@
       },
       "penetration_testing": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "frequency": {
          "description": "Read in continuous_monitoring.rego."
@@ -917,6 +983,7 @@
       },
       "vulnerability_scanning": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "frequency": {
          "description": "Read in continuous_monitoring.rego."
@@ -927,6 +994,7 @@
     },
     "threat_intelligence": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "attribution_analysis": {
        "description": "Read in continuous_monitoring.rego."
@@ -944,6 +1012,7 @@
     },
     "tools": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "deployed_tools": {
        "description": "Read in continuous_monitoring.rego."
@@ -952,6 +1021,7 @@
     },
     "vulnerabilities": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "false_positive_management": {
        "description": "Read in continuous_monitoring.rego."
@@ -974,69 +1044,191 @@
   },
   "fisma": {
    "description": "Read in fisma_main.rego.",
+   "type": "object",
    "properties": {
     "assess": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "assessment": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "all_controls_assessed": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "assessment_plan_approved": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "assessment_procedures_nist_800_53a": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "independent_assessor": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "findings": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "deficiencies_identified": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "recommendations_provided": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "risk_ratings_assigned": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "security_assessment_report_complete": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "procedures": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "depth_coverage_adequate": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "examine_procedures_used": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "interview_procedures_used": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "test_procedures_used": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "remediation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "open_weaknesses_count": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          1
+         ]
         },
         "plan_of_actions": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "finding_id": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "F-001"
+            ]
+           },
+           "remediation_strategy": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "Patch the affected component"
+            ]
+           },
+           "responsible_party": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "System owner"
+            ]
+           },
+           "risk_level": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "low"
+            ]
+           },
+           "target_completion_date": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "2027-06-30"
+            ]
+           }
+          }
+         },
+         "examples": [
+          []
+         ]
         }
        }
       }
@@ -1044,81 +1236,181 @@
     },
     "authorize": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "decision": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "authorization_current": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "authorization_expiration_date": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "2029-12-31"
+         ]
         },
         "authorization_letter_issued": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "authorizing_official_decision": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "authorize"
+         ]
         },
         "decision_rationale_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "interim_conditions_met": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          false
+         ]
         }
        }
       },
       "package": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "plan_of_action_milestones_current": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "risk_assessment_current": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "security_assessment_report_current": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "system_security_plan_current": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "risk_assessment": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "methodology_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "residual_risk_acceptable": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "risk_determination_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "threat_analysis_completed": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "vulnerability_analysis_completed": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "terms_conditions": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "authorization_boundary_defined": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "authorization_period_defined": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "conditions_compliance_required": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "reporting_requirements_defined": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -1126,59 +1418,162 @@
     },
     "categorize": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approval": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "authorizing_official_endorsed": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "senior_agency_iso_reviewed": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "system_owner_approved": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "impact_analysis": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "assumptions_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "business_impact_assessed": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "methodology_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "risk_factors_identified": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "information_types": {
        "description": "Read in fisma_main.rego.",
-       "additionalProperties": {
-        "description": "Read in fisma_main.rego."
-       },
-       "x-variable-key": "<_>"
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "Read in fisma_main.rego.",
+        "type": "object",
+        "properties": {
+         "availability_impact": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "low"
+          ]
+         },
+         "confidentiality_impact": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "moderate"
+          ]
+         },
+         "integrity_impact": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "moderate"
+          ]
+         },
+         "rationale": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "Mapped from NIST SP 800-60 volume II"
+          ]
+         },
+         "type_name": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "Administrative records"
+          ]
+         }
+        }
+       }
       },
       "system_categorization": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "availability_impact": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "low"
+         ]
         },
         "confidentiality_impact": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "moderate"
+         ]
         },
         "integrity_impact": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "moderate"
+         ]
         },
         "overall_impact": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "moderate"
+         ]
         }
        }
       }
@@ -1186,72 +1581,157 @@
     },
     "implement": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "controls": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "change_control_applied": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "configuration_management_applied": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "implementation_percentage": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "number",
+         "x-type-source": "fixture",
+         "examples": [
+          97
+         ]
         }
        }
       },
       "documentation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "control_descriptions_complete": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "implementation_guidance_followed": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "implementation_parameters_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "responsible_entities_identified": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "evidence": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "artifacts_collected": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "configuration_baselines_established": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "procedures_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "testing_results_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "ssp": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "complete_control_descriptions": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "current_version": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "document_exists": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "interconnections_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "system_boundary_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -1259,72 +1739,157 @@
     },
     "monitor": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "configuration_management": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "baseline_configurations_maintained": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "change_control_enforced": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "configuration_deviations_tracked": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "unauthorized_changes_detected": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "continuous_monitoring": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "automated_tools_deployed": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "frequency_requirements_met": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "manual_assessments_scheduled": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "strategy_implemented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "ongoing_assessments": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "control_assessments_ongoing": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "risk_reassessments_scheduled": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "threat_intelligence_integrated": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "vulnerability_assessments_current": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "reporting": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "dashboard_updates_current": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "escalation_procedures_followed": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "metrics_collection_automated": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "security_status_reports_current": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -1332,105 +1897,228 @@
     },
     "prepare": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "common_controls": {
        "description": "Read in fisma_main.rego.",
-       "additionalProperties": {
-        "description": "Read in fisma_main.rego."
-       },
-       "x-variable-key": "<_>"
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "Read in fisma_main.rego.",
+        "type": "object",
+        "properties": {
+         "authorization_status": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "authorized"
+          ]
+         },
+         "inheritance_documented": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         },
+         "provider_organization": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "Example Agency Enterprise IT"
+          ]
+         }
+        }
+       }
       },
       "continuous_monitoring": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "automation_level_defined": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "frequency_defined": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "reporting_requirements_defined": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "strategy_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "impact_prioritization": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "high_impact_systems_identified": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "low_impact_systems_identified": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "moderate_impact_systems_identified": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "prioritization_criteria_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "risk_strategy": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "approved": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "communicated": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "review_frequency_defined": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "roles": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "authorizing_official": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "assigned": {
-           "description": "Read in fisma_main.rego."
+           "description": "Read in fisma_main.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "control_assessor": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "assigned": {
-           "description": "Read in fisma_main.rego."
+           "description": "Read in fisma_main.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "information_system_security_officer": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "assigned": {
-           "description": "Read in fisma_main.rego."
+           "description": "Read in fisma_main.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "senior_agency_iso": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "assigned": {
-           "description": "Read in fisma_main.rego."
+           "description": "Read in fisma_main.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         },
         "system_owner": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "assigned": {
-           "description": "Read in fisma_main.rego."
+           "description": "Read in fisma_main.rego.",
+           "type": "boolean",
+           "x-type-source": "fixture",
+           "examples": [
+            true
+           ]
           }
          }
         }
@@ -1440,52 +2128,199 @@
     },
     "select": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "allocation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "common_controls_identified": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "hybrid_controls_identified": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "responsibility_matrix_documented": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         },
         "system_specific_controls_identified": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       },
       "compensating_controls": {
-       "description": "Read in fisma_main.rego."
+       "description": "Read in fisma_main.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "object",
+        "properties": {
+         "baseline_control_id": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "IA-2(1)"
+          ]
+         },
+         "compensating_control_id": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "AC-3"
+          ]
+         },
+         "rationale": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "Legacy console cannot enforce multi-factor authentication"
+          ]
+         },
+         "risk_acceptance_documented": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "boolean",
+          "x-type-source": "fixture",
+          "examples": [
+           true
+          ]
+         }
+        }
+       },
+       "examples": [
+        []
+       ]
       },
       "compensating_controls_used": {
-       "description": "Read in fisma_main.rego."
+       "description": "Read in fisma_main.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "control_baselines": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "baseline_applied": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "moderate"
+         ]
         },
         "nist_sp_800_53_revision": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "string",
+         "x-type-source": "fixture",
+         "examples": [
+          "5"
+         ]
         },
         "selected_controls": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "AC-2"
+          ]
+         },
+         "examples": [
+          [
+           "AC-2",
+           "AU-2",
+           "IA-2"
+          ]
+         ]
         }
        }
       },
       "tailoring": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "tailored_controls": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "object",
+          "properties": {
+           "approval_documented": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "boolean",
+            "x-type-source": "fixture",
+            "examples": [
+             true
+            ]
+           },
+           "control_id": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "AC-2"
+            ]
+           },
+           "rationale": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "Parameter set by agency policy"
+            ]
+           },
+           "tailoring_action": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+            "type": "string",
+            "x-type-source": "fixture",
+            "examples": [
+             "modify"
+            ]
+           }
+          }
+         },
+         "examples": [
+          []
+         ]
         },
         "tailoring_applied": {
-         "description": "Read in fisma_main.rego."
+         "description": "Read in fisma_main.rego.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
         }
        }
       }
@@ -1495,9 +2330,15 @@
   },
   "org_defined": {
    "description": "Read in authority_to_operate.rego, fisma_main.rego.",
+   "type": "object",
    "properties": {
     "control_implementation_minimum_percent": {
-     "description": "Read in authority_to_operate.rego, fisma_main.rego."
+     "description": "Read in authority_to_operate.rego, fisma_main.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      95
+     ]
     }
    },
    "additionalProperties": {
@@ -1507,12 +2348,15 @@
   },
   "ssp": {
    "description": "Read in system_security_plan.rego.",
+   "type": "object",
    "properties": {
     "categorization": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "availability": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "impact_level": {
          "description": "Read in system_security_plan.rego."
@@ -1521,6 +2365,7 @@
       },
       "confidentiality": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "impact_level": {
          "description": "Read in system_security_plan.rego."
@@ -1529,6 +2374,7 @@
       },
       "impact_analysis": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "assumptions_documented": {
          "description": "Read in system_security_plan.rego."
@@ -1549,6 +2395,7 @@
       },
       "integrity": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "impact_level": {
          "description": "Read in system_security_plan.rego."
@@ -1560,6 +2407,7 @@
       },
       "rationale": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "availability_rationale": {
          "description": "Read in system_security_plan.rego."
@@ -1579,9 +2427,11 @@
     },
     "controls": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "baseline": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "nist_sp_800_53_baseline": {
          "description": "Read in system_security_plan.rego."
@@ -1601,6 +2451,7 @@
     },
     "document": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "approval_signatures_present": {
        "description": "Read in system_security_plan.rego."
@@ -1621,6 +2472,7 @@
     },
     "environment": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "data_flows": {
        "description": "Read in system_security_plan.rego."
@@ -1630,6 +2482,7 @@
       },
       "network": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "architecture_diagram_current": {
          "description": "Read in system_security_plan.rego."
@@ -1652,9 +2505,11 @@
     },
     "maintenance": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "change_management": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "approval_authorities_defined": {
          "description": "Read in system_security_plan.rego."
@@ -1672,6 +2527,7 @@
       },
       "distribution": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "authorized_recipients_list": {
          "description": "Read in system_security_plan.rego."
@@ -1689,6 +2545,7 @@
       },
       "review_cycle": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "frequency": {
          "description": "Read in system_security_plan.rego."
@@ -1706,6 +2563,7 @@
       },
       "version_control": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "approval_workflow_defined": {
          "description": "Read in system_security_plan.rego."
@@ -1725,9 +2583,11 @@
     },
     "roles": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "authorizing_official": {
        "description": "Read in system_security_plan.rego.",
+       "type": "object",
        "properties": {
         "name": {
          "description": "Read in system_security_plan.rego."
@@ -1736,6 +2596,7 @@
       },
       "delegation": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "backup_personnel_identified": {
          "description": "Read in system_security_plan.rego."
@@ -1750,6 +2611,7 @@
       },
       "isso": {
        "description": "Read in system_security_plan.rego.",
+       "type": "object",
        "properties": {
         "name": {
          "description": "Read in system_security_plan.rego."
@@ -1758,6 +2620,7 @@
       },
       "senior_agency_iso": {
        "description": "Read in system_security_plan.rego.",
+       "type": "object",
        "properties": {
         "name": {
          "description": "Read in system_security_plan.rego."
@@ -1766,6 +2629,7 @@
       },
       "system_administrator": {
        "description": "Read in system_security_plan.rego.",
+       "type": "object",
        "properties": {
         "name": {
          "description": "Read in system_security_plan.rego."
@@ -1774,6 +2638,7 @@
       },
       "system_owner": {
        "description": "Read in system_security_plan.rego.",
+       "type": "object",
        "properties": {
         "name": {
          "description": "Read in system_security_plan.rego."
@@ -1784,9 +2649,11 @@
     },
     "system_identification": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "boundary": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "components": {
          "description": "Read in system_security_plan.rego."
@@ -1807,9 +2674,11 @@
       },
       "ownership": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
        "properties": {
         "authorizing_official": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "name": {
            "description": "Read in system_security_plan.rego."
@@ -1821,6 +2690,7 @@
         },
         "system_owner": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "object",
          "properties": {
           "contact_info": {
            "description": "Read in system_security_plan.rego."
@@ -2154,6 +3024,11 @@
   "fisma.assess.remediation",
   "fisma.assess.remediation.open_weaknesses_count",
   "fisma.assess.remediation.plan_of_actions",
+  "fisma.assess.remediation.plan_of_actions[].finding_id",
+  "fisma.assess.remediation.plan_of_actions[].remediation_strategy",
+  "fisma.assess.remediation.plan_of_actions[].responsible_party",
+  "fisma.assess.remediation.plan_of_actions[].risk_level",
+  "fisma.assess.remediation.plan_of_actions[].target_completion_date",
   "fisma.authorize",
   "fisma.authorize.decision",
   "fisma.authorize.decision.authorization_current",
@@ -2189,6 +3064,11 @@
   "fisma.categorize.impact_analysis.methodology_documented",
   "fisma.categorize.impact_analysis.risk_factors_identified",
   "fisma.categorize.information_types",
+  "fisma.categorize.information_types[].availability_impact",
+  "fisma.categorize.information_types[].confidentiality_impact",
+  "fisma.categorize.information_types[].integrity_impact",
+  "fisma.categorize.information_types[].rationale",
+  "fisma.categorize.information_types[].type_name",
   "fisma.categorize.system_categorization",
   "fisma.categorize.system_categorization.availability_impact",
   "fisma.categorize.system_categorization.confidentiality_impact",
@@ -2238,6 +3118,9 @@
   "fisma.monitor.reporting.security_status_reports_current",
   "fisma.prepare",
   "fisma.prepare.common_controls",
+  "fisma.prepare.common_controls[].authorization_status",
+  "fisma.prepare.common_controls[].inheritance_documented",
+  "fisma.prepare.common_controls[].provider_organization",
   "fisma.prepare.continuous_monitoring",
   "fisma.prepare.continuous_monitoring.automation_level_defined",
   "fisma.prepare.continuous_monitoring.frequency_defined",
@@ -2271,6 +3154,10 @@
   "fisma.select.allocation.responsibility_matrix_documented",
   "fisma.select.allocation.system_specific_controls_identified",
   "fisma.select.compensating_controls",
+  "fisma.select.compensating_controls[].baseline_control_id",
+  "fisma.select.compensating_controls[].compensating_control_id",
+  "fisma.select.compensating_controls[].rationale",
+  "fisma.select.compensating_controls[].risk_acceptance_documented",
   "fisma.select.compensating_controls_used",
   "fisma.select.control_baselines",
   "fisma.select.control_baselines.baseline_applied",
@@ -2278,6 +3165,10 @@
   "fisma.select.control_baselines.selected_controls",
   "fisma.select.tailoring",
   "fisma.select.tailoring.tailored_controls",
+  "fisma.select.tailoring.tailored_controls[].approval_documented",
+  "fisma.select.tailoring.tailored_controls[].control_id",
+  "fisma.select.tailoring.tailored_controls[].rationale",
+  "fisma.select.tailoring.tailored_controls[].tailoring_action",
   "fisma.select.tailoring.tailoring_applied",
   "org_defined",
   "org_defined.control_implementation_minimum_percent",

@@ -2,133 +2,1413 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.cisco_nx_os_switch_rtr/schema.json",
  "title": "Input facts for stig.cisco_nx_os_switch_rtr",
- "description": "Input paths referenced in the sources of benchmarks/stig/cisco_nx_os_switch_rtr/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in benchmarks/stig/cisco_nx_os_switch_rtr/ reads: every input reference found in its sources, with the shape and types of the test fixture that passes every rule except CISC-RT-000050, CISC-RT-000660, which stay open on it by the standard's text or by design (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "stig.cisco_nx_os_switch_rtr",
  "x-entrypoint": "data.stig.cisco_nx_os_switch_rtr.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "benchmarks/stig/cisco_nx_os_switch_rtr/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.cisco_nx_os_switch_rtr_test.green_fixture",
  "type": "object",
  "properties": {
   "attest": {
    "description": "Read in core.rego.",
+   "type": "object",
    "properties": {
     "acls_match_information_flow_policy": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "bgp_unique_key_per_peer_as": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "ce_inbound_prefix_lists_match_customer_allocations": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "ce_outbound_prefix_lists_customer_and_local_as_only": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "copp_classification_and_rates_reviewed": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "external_acl_matches_interconnection_policy": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "external_acl_per_dodi_8551_1": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "external_acl_sources_and_destinations_authorized": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "msdp_sa_export_policy_filters_local_sources": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "msdp_sa_import_policy_blocks_undesirable_sources": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "qos_policy_per_gig_technical_profile": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "vpws_vcids_match_remote_pe": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "config": {
    "description": "Read in core.rego.",
+   "type": "object",
    "properties": {
     "lines": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "hostname example"
+      ]
+     },
+     "examples": [
+      [
+       "hostname example",
+       "interface Ethernet2/4",
+       "  no switchport"
+      ]
+     ]
     },
     "sections": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "class-map type control-plane match-all CoPP_CRITICAL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match access-group name CoPP_CRITICAL"
+        ]
+       },
+       "examples": [
+        [
+         "match access-group name CoPP_CRITICAL"
+        ]
+       ]
+      },
+      "class-map type control-plane match-all CoPP_DEFAULT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match access-group name CoPP_DEFAULT"
+        ]
+       },
+       "examples": [
+        [
+         "match access-group name CoPP_DEFAULT"
+        ]
+       ]
+      },
+      "class-map type qos match-all C2_VOICE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match dscp 47"
+        ]
+       },
+       "examples": [
+        [
+         "match dscp 47"
+        ]
+       ]
+      },
+      "class-map type qos match-all SCAVENGER": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match dscp 8"
+        ]
+       },
+       "examples": [
+        [
+         "match dscp 8"
+        ]
+       ]
+      },
+      "class-map type qos match-all VOICE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match dscp 46"
+        ]
+       },
+       "examples": [
+        [
+         "match dscp 46"
+        ]
+       ]
+      },
+      "control-plane": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "service-policy input CONTROL_PLANE_POLICY"
+        ]
+       },
+       "examples": [
+        [
+         "service-policy input CONTROL_PLANE_POLICY"
+        ]
+       ]
+      },
+      "interface Ethernet2/1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "no switchport"
+        ]
+       },
+       "examples": [
+        [
+         "no switchport",
+         "vrf member CUST1",
+         "ip address 198.51.100.1/30"
+        ]
+       ]
+      },
+      "interface Ethernet2/2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "no switchport"
+        ]
+       },
+       "examples": [
+        [
+         "no switchport",
+         "ip address 203.0.113.2/30",
+         "ip access-group EXTERNAL_ACL in"
+        ]
+       ]
+      },
+      "interface Ethernet2/3": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "no switchport"
+        ]
+       },
+       "examples": [
+        [
+         "no switchport",
+         "ip address 192.0.2.9/30",
+         "ip ospf authentication message-digest"
+        ]
+       ]
+      },
+      "interface Ethernet2/4": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "no switchport"
+        ]
+       },
+       "examples": [
+        [
+         "no switchport",
+         "ip address 192.0.2.1/24",
+         "ip access-group EGRESS_FILTER in"
+        ]
+       ]
+      },
+      "interface Ethernet2/7": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "no switchport"
+        ]
+       },
+       "examples": [
+        [
+         "no switchport",
+         "ip address 192.0.2.22/24",
+         "ip access-group INGRESS_MANAGEMENT_ACL in"
+        ]
+       ]
+      },
+      "interface Ethernet4/12": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "shutdown"
+        ]
+       },
+       "examples": [
+        [
+         "shutdown",
+         "no switchport"
+        ]
+       ]
+      },
+      "interface loopback0": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ip address 192.0.2.250/32"
+        ]
+       },
+       "examples": [
+        [
+         "ip address 192.0.2.250/32"
+        ]
+       ]
+      },
+      "ip access-list BLOCK_TO_CORE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10 deny ip any 192.0.2.0/24 log"
+        ]
+       },
+       "examples": [
+        [
+         "10 deny ip any 192.0.2.0/24 log",
+         "20 permit ip any any"
+        ]
+       ]
+      },
+      "ip access-list CoPP_CRITICAL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10 permit ospf 192.0.2.1/32 any"
+        ]
+       },
+       "examples": [
+        [
+         "10 permit ospf 192.0.2.1/32 any",
+         "20 permit tcp 192.0.2.2/32 any eq bgp"
+        ]
+       ]
+      },
+      "ip access-list CoPP_DEFAULT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10 permit ip any any"
+        ]
+       },
+       "examples": [
+        [
+         "10 permit ip any any"
+        ]
+       ]
+      },
+      "ip access-list EGRESS_FILTER": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10 deny icmp any 192.0.2.1/32 fragments log"
+        ]
+       },
+       "examples": [
+        [
+         "10 deny icmp any 192.0.2.1/32 fragments log",
+         "20 permit udp 192.0.2.0/24 any eq domain",
+         "30 permit tcp 192.0.2.0/24 any eq www"
+        ]
+       ]
+      },
+      "ip access-list EGRESS_MANAGEMENT_ACL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10 deny ip any any log"
+        ]
+       },
+       "examples": [
+        [
+         "10 deny ip any any log"
+        ]
+       ]
+      },
+      "ip access-list EXTERNAL_ACL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "5 deny ip any 239.0.0.0/8 log"
+        ]
+       },
+       "examples": [
+        [
+         "5 deny ip any 239.0.0.0/8 log",
+         "10 deny ip 0.0.0.0/8 any log",
+         "20 deny ip 10.0.0.0/8 any log"
+        ]
+       ]
+      },
+      "ip access-list EXTERNAL_ACL_OUTBOUND": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "5 deny ip any 239.0.0.0/8 log"
+        ]
+       },
+       "examples": [
+        [
+         "5 deny ip any 239.0.0.0/8 log",
+         "10 deny tcp any any eq tacacs log",
+         "20 deny tcp any any eq 22 log"
+        ]
+       ]
+      },
+      "ip access-list INGRESS_MANAGEMENT_ACL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "10 permit tcp any 192.0.2.22/32 eq tacacs"
+        ]
+       },
+       "examples": [
+        [
+         "10 permit tcp any 192.0.2.22/32 eq tacacs",
+         "20 permit tcp any 192.0.2.22/32 eq 22",
+         "30 permit udp any 192.0.2.22/32 eq snmp"
+        ]
+       ]
+      },
+      "key chain OSPF_KEY": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "key 1"
+        ]
+       },
+       "examples": [
+        [
+         "key 1"
+        ]
+       ]
+      },
+      "key chain OSPF_KEY > key 1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "key-string 7 070d2e4e4c10"
+        ]
+       },
+       "examples": [
+        [
+         "key-string 7 070d2e4e4c10",
+         "accept-lifetime 00:00:00 Oct 01 2026 01:05:00 Jan 01 2027",
+         "send-lifetime 00:00:00 Oct 01 2026 23:59:59 Dec 31 2026"
+        ]
+       ]
+      },
+      "mpls ldp configuration": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "router-id lo0"
+        ]
+       },
+       "examples": [
+        [
+         "router-id lo0"
+        ]
+       ]
+      },
+      "policy-map type control-plane CONTROL_PLANE_POLICY": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "class CoPP_CRITICAL"
+        ]
+       },
+       "examples": [
+        [
+         "class CoPP_CRITICAL",
+         "class CoPP_DEFAULT"
+        ]
+       ]
+      },
+      "policy-map type control-plane CONTROL_PLANE_POLICY > class CoPP_CRITICAL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "police cir 512000 bps bc 8000 bytes conform transmit violate transmit"
+        ]
+       },
+       "examples": [
+        [
+         "police cir 512000 bps bc 8000 bytes conform transmit violate transmit"
+        ]
+       ]
+      },
+      "policy-map type control-plane CONTROL_PLANE_POLICY > class CoPP_DEFAULT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "police cir 64000 bps bc 1000 bytes conform transmit violate drop"
+        ]
+       },
+       "examples": [
+        [
+         "police cir 64000 bps bc 1000 bytes conform transmit violate drop"
+        ]
+       ]
+      },
+      "policy-map type qos QOS_POLICY": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "class C2_VOICE"
+        ]
+       },
+       "examples": [
+        [
+         "class C2_VOICE",
+         "class VOICE",
+         "class SCAVENGER"
+        ]
+       ]
+      },
+      "policy-map type qos QOS_POLICY > class C2_VOICE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "priority percent 10"
+        ]
+       },
+       "examples": [
+        [
+         "priority percent 10"
+        ]
+       ]
+      },
+      "policy-map type qos QOS_POLICY > class SCAVENGER": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "bandwidth percent 5"
+        ]
+       },
+       "examples": [
+        [
+         "bandwidth percent 5"
+        ]
+       ]
+      },
+      "policy-map type qos QOS_POLICY > class VOICE": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "priority percent 15"
+        ]
+       },
+       "examples": [
+        [
+         "priority percent 15"
+        ]
+       ]
+      },
+      "policy-map type qos QOS_POLICY > class class-default": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "bandwidth percent 15"
+        ]
+       },
+       "examples": [
+        [
+         "bandwidth percent 15"
+        ]
+       ]
+      },
+      "route-map ALLOWED_GROUPS deny 40": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match ip multicast group 224.0.0.0/4"
+        ]
+       },
+       "examples": [
+        [
+         "match ip multicast group 224.0.0.0/4"
+        ]
+       ]
+      },
+      "route-map ALLOWED_GROUPS permit 10": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match ip multicast group 233.252.0.0/24"
+        ]
+       },
+       "examples": [
+        [
+         "match ip multicast group 233.252.0.0/24"
+        ]
+       ]
+      },
+      "route-map PIM_JOIN_FILTER deny 10": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match ip multicast group 239.0.0.0/8"
+        ]
+       },
+       "examples": [
+        [
+         "match ip multicast group 239.0.0.0/8"
+        ]
+       ]
+      },
+      "route-map PIM_JOIN_FILTER permit 20": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match ip multicast group 224.0.0.0/4"
+        ]
+       },
+       "examples": [
+        [
+         "match ip multicast group 224.0.0.0/4"
+        ]
+       ]
+      },
+      "route-map PIM_REGISTER_FILTER deny 10": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match ip multicast group 239.5.0.0/16"
+        ]
+       },
+       "examples": [
+        [
+         "match ip multicast group 239.5.0.0/16"
+        ]
+       ]
+      },
+      "route-map PIM_REGISTER_FILTER permit 20": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "match ip multicast source 192.0.2.6/32"
+        ]
+       },
+       "examples": [
+        [
+         "match ip multicast source 192.0.2.6/32"
+        ]
+       ]
+      },
+      "router bgp 65000": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "router-id 192.0.2.250"
+        ]
+       },
+       "examples": [
+        [
+         "router-id 192.0.2.250",
+         "neighbor 203.0.113.1",
+         "neighbor 192.0.2.5"
+        ]
+       ]
+      },
+      "router bgp 65000 > neighbor 192.0.2.5": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "remote-as 65000"
+        ]
+       },
+       "examples": [
+        [
+         "remote-as 65000",
+         "password 3 7b07d1b3023056a9",
+         "update-source loopback0"
+        ]
+       ]
+      },
+      "router bgp 65000 > neighbor 198.51.100.2": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "remote-as 64514"
+        ]
+       },
+       "examples": [
+        [
+         "remote-as 64514",
+         "password 3 f07a10cb41db8bb6f8f0a340049a9b02",
+         "address-family ipv4 unicast"
+        ]
+       ]
+      },
+      "router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "prefix-list PREFIX_FILTER_CUST1 in"
+        ]
+       },
+       "examples": [
+        [
+         "prefix-list PREFIX_FILTER_CUST1 in",
+         "prefix-list CE_PREFIX_ADVERTISEMENTS out",
+         "filter-list AS_PATH_CUST1 in"
+        ]
+       ]
+      },
+      "router bgp 65000 > neighbor 203.0.113.1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "remote-as 65001"
+        ]
+       },
+       "examples": [
+        [
+         "remote-as 65001",
+         "password 3 3ec66c90c104ad13",
+         "address-family ipv4 unicast"
+        ]
+       ]
+      },
+      "router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "prefix-list PREFIX_FILTER in"
+        ]
+       },
+       "examples": [
+        [
+         "prefix-list PREFIX_FILTER in",
+         "prefix-list FILTER_CORE_PREFIXES out",
+         "maximum-prefix 100000"
+        ]
+       ]
+      },
+      "router ospf 1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "router-id 192.0.2.250"
+        ]
+       },
+       "examples": [
+        [
+         "router-id 192.0.2.250",
+         "mpls ldp sync"
+        ]
+       ]
+      },
+      "vrf context CUST1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "rd 13:13"
+        ]
+       },
+       "examples": [
+        [
+         "rd 13:13",
+         "address-family ipv4 unicast"
+        ]
+       ]
+      },
+      "vrf context CUST1 > address-family ipv4 unicast": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "route-target import 13:13"
+        ]
+       },
+       "examples": [
+        [
+         "route-target import 13:13",
+         "route-target export 13:13"
+        ]
+       ]
+      }
+     }
     }
    }
   },
   "declared": {
    "description": "Read in core.rego.",
+   "type": "object",
    "properties": {
     "ce_bgp_neighbors": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "198.51.100.2"
+      ]
+     },
+     "examples": [
+      [
+       "198.51.100.2"
+      ]
+     ]
     },
     "ce_facing_interfaces": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet2/1"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet2/1"
+      ]
+     ]
     },
     "ce_interface_vrfs": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "Ethernet2/1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "CUST1"
+       ]
+      }
+     }
     },
     "core_prefixes": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "192.0.2.0/24"
+      ]
+     },
+     "examples": [
+      [
+       "192.0.2.0/24"
+      ]
+     ]
     },
     "external_interfaces": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet2/2"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet2/2"
+      ]
+     ]
+    },
+    "flow_control_interfaces": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet2/4"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet2/4"
+      ]
+     ]
+    },
+    "inactive_interfaces": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet4/12"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet4/12"
+      ]
+     ]
     },
     "internal_interfaces": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet2/4"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet2/4"
+      ]
+     ]
     },
     "local_as_prefixes": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "203.0.113.0/24"
+      ]
+     },
+     "examples": [
+      [
+       "203.0.113.0/24"
+      ]
+     ]
     },
     "msdp_peering_interfaces": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet2/2"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet2/2"
+      ]
+     ]
     },
     "multicast_boundary_interfaces": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet2/2"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet2/2"
+      ]
+     ]
     },
     "multicast_host_interfaces": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet2/4"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet2/4"
+      ]
+     ]
     },
     "multicast_mode": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "asm"
+     ]
     },
     "multicast_rp": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "oobm_link_interfaces": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet2/7"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet2/7"
+      ]
+     ]
     },
     "pim_interfaces": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet2/4"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet2/4"
+      ]
+     ]
     },
     "qos_interfaces": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "Ethernet2/2"
+      ]
+     },
+     "examples": [
+      [
+       "Ethernet2/2",
+       "Ethernet2/4"
+      ]
+     ]
     },
     "vpls_ce_interfaces": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
     },
     "vpls_vpn_ids": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "object"
     },
     "vpws_vcids": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "object"
     },
     "vrf_ngfw_segmentation": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     },
     "vrf_route_distinguishers": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "CUST1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "13:13"
+       ]
+      }
+     }
     },
     "vrf_route_targets": {
-     "description": "Read in core.rego."
+     "description": "Read in core.rego.",
+     "type": "object",
+     "properties": {
+      "CUST1": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "export": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "13:13"
+          ]
+         },
+         "examples": [
+          [
+           "13:13"
+          ]
+         ]
+        },
+        "import": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "array",
+         "x-type-source": "fixture",
+         "items": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "13:13"
+          ]
+         },
+         "examples": [
+          [
+           "13:13"
+          ]
+         ]
+        }
+       }
+      }
+     }
     }
    },
    "additionalProperties": {
@@ -138,6 +1418,7 @@
   },
   "facts": {
    "description": "Read in core.rego.",
+   "type": "object",
    "properties": {
     "aaa_servers_online": {
      "description": "Read in core.rego."
@@ -146,6 +1427,7 @@
   },
   "system_info": {
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
    "properties": {
     "hostname": {
      "description": "Read in stig_cisco_nx_os_switch_rtr_complete.rego."
@@ -171,12 +1453,62 @@
   "config",
   "config.lines",
   "config.sections",
+  "config.sections[\"class-map type control-plane match-all CoPP_CRITICAL\"]",
+  "config.sections[\"class-map type control-plane match-all CoPP_DEFAULT\"]",
+  "config.sections[\"class-map type qos match-all C2_VOICE\"]",
+  "config.sections[\"class-map type qos match-all SCAVENGER\"]",
+  "config.sections[\"class-map type qos match-all VOICE\"]",
+  "config.sections[\"control-plane\"]",
+  "config.sections[\"interface Ethernet2/1\"]",
+  "config.sections[\"interface Ethernet2/2\"]",
+  "config.sections[\"interface Ethernet2/3\"]",
+  "config.sections[\"interface Ethernet2/4\"]",
+  "config.sections[\"interface Ethernet2/7\"]",
+  "config.sections[\"interface Ethernet4/12\"]",
+  "config.sections[\"interface loopback0\"]",
+  "config.sections[\"ip access-list BLOCK_TO_CORE\"]",
+  "config.sections[\"ip access-list CoPP_CRITICAL\"]",
+  "config.sections[\"ip access-list CoPP_DEFAULT\"]",
+  "config.sections[\"ip access-list EGRESS_FILTER\"]",
+  "config.sections[\"ip access-list EGRESS_MANAGEMENT_ACL\"]",
+  "config.sections[\"ip access-list EXTERNAL_ACL\"]",
+  "config.sections[\"ip access-list EXTERNAL_ACL_OUTBOUND\"]",
+  "config.sections[\"ip access-list INGRESS_MANAGEMENT_ACL\"]",
+  "config.sections[\"key chain OSPF_KEY > key 1\"]",
+  "config.sections[\"key chain OSPF_KEY\"]",
+  "config.sections[\"mpls ldp configuration\"]",
+  "config.sections[\"policy-map type control-plane CONTROL_PLANE_POLICY > class CoPP_CRITICAL\"]",
+  "config.sections[\"policy-map type control-plane CONTROL_PLANE_POLICY > class CoPP_DEFAULT\"]",
+  "config.sections[\"policy-map type control-plane CONTROL_PLANE_POLICY\"]",
+  "config.sections[\"policy-map type qos QOS_POLICY > class C2_VOICE\"]",
+  "config.sections[\"policy-map type qos QOS_POLICY > class SCAVENGER\"]",
+  "config.sections[\"policy-map type qos QOS_POLICY > class VOICE\"]",
+  "config.sections[\"policy-map type qos QOS_POLICY > class class-default\"]",
+  "config.sections[\"policy-map type qos QOS_POLICY\"]",
+  "config.sections[\"route-map ALLOWED_GROUPS deny 40\"]",
+  "config.sections[\"route-map ALLOWED_GROUPS permit 10\"]",
+  "config.sections[\"route-map PIM_JOIN_FILTER deny 10\"]",
+  "config.sections[\"route-map PIM_JOIN_FILTER permit 20\"]",
+  "config.sections[\"route-map PIM_REGISTER_FILTER deny 10\"]",
+  "config.sections[\"route-map PIM_REGISTER_FILTER permit 20\"]",
+  "config.sections[\"router bgp 65000 > neighbor 192.0.2.5\"]",
+  "config.sections[\"router bgp 65000 > neighbor 198.51.100.2 > address-family ipv4 unicast\"]",
+  "config.sections[\"router bgp 65000 > neighbor 198.51.100.2\"]",
+  "config.sections[\"router bgp 65000 > neighbor 203.0.113.1 > address-family ipv4 unicast\"]",
+  "config.sections[\"router bgp 65000 > neighbor 203.0.113.1\"]",
+  "config.sections[\"router bgp 65000\"]",
+  "config.sections[\"router ospf 1\"]",
+  "config.sections[\"vrf context CUST1 > address-family ipv4 unicast\"]",
+  "config.sections[\"vrf context CUST1\"]",
   "declared",
   "declared.ce_bgp_neighbors",
   "declared.ce_facing_interfaces",
   "declared.ce_interface_vrfs",
+  "declared.ce_interface_vrfs[\"Ethernet2/1\"]",
   "declared.core_prefixes",
   "declared.external_interfaces",
+  "declared.flow_control_interfaces",
+  "declared.inactive_interfaces",
   "declared.internal_interfaces",
   "declared.local_as_prefixes",
   "declared.msdp_peering_interfaces",
@@ -192,7 +1524,11 @@
   "declared.vpws_vcids",
   "declared.vrf_ngfw_segmentation",
   "declared.vrf_route_distinguishers",
+  "declared.vrf_route_distinguishers.CUST1",
   "declared.vrf_route_targets",
+  "declared.vrf_route_targets.CUST1",
+  "declared.vrf_route_targets.CUST1.export",
+  "declared.vrf_route_targets.CUST1.import",
   "facts",
   "facts.aaa_servers_online",
   "system_info",

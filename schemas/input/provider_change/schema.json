@@ -2,53 +2,333 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/provider_change/schema.json",
  "title": "Input facts for provider_change",
- "description": "Input paths referenced in the sources of enforcement/provider/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in enforcement/provider/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "provider_change",
  "x-entrypoint": "data.provider_change.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "enforcement/provider/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.provider_change.main_test.allowed_change",
  "type": "object",
  "properties": {
   "action": {
-   "description": "Read in provider_change.rego."
+   "description": "Read in provider_change.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "create"
+   ]
   },
   "address": {
-   "description": "Read in provider_change.rego."
+   "description": "Read in provider_change.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "aws_s3_bucket.evidence"
+   ]
+  },
+  "changes": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "after": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "private"
+      ]
+     },
+     "before": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "path": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "acl"
+      ]
+     },
+     "unknown": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "boolean",
+      "x-type-source": "fixture",
+      "examples": [
+       false
+      ]
+     }
+    }
+   }
   },
   "config": {
-   "description": "Read in provider_change.rego."
+   "description": "Read in provider_change.rego.",
+   "type": "object",
+   "properties": {
+    "acl": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "private"
+     ]
+    },
+    "bucket": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "example-evidence-bucket"
+     ]
+    },
+    "tags": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "environment": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "lab"
+       ]
+      },
+      "owner": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "platform-team"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "context": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object"
+  },
+  "environment": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "lab"
+   ]
   },
   "kind": {
-   "description": "Read in provider_change.rego."
+   "description": "Read in provider_change.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "provider_change"
+   ]
+  },
+  "options": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object"
   },
   "planned_state": {
-   "description": "Read in provider_change.rego."
+   "description": "Read in provider_change.rego.",
+   "type": "object",
+   "properties": {
+    "acl": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "private"
+     ]
+    },
+    "tags": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "environment": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "lab"
+       ]
+      },
+      "owner": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "platform-team"
+       ]
+      },
+      "protected": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "false"
+       ]
+      }
+     }
+    },
+    "tags_all": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "environment": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "lab"
+       ]
+      },
+      "owner": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "string",
+       "x-type-source": "fixture",
+       "examples": [
+        "platform-team"
+       ]
+      }
+     }
+    }
+   }
   },
   "prior_state": {
    "description": "Read in provider_change.rego."
   },
+  "provider": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "protocol": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      6
+     ]
+    },
+    "source": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "registry.terraform.io/hashicorp/aws"
+     ]
+    },
+    "version": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "6.70.0"
+     ]
+    }
+   }
+  },
+  "requires_replace": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+   },
+   "examples": [
+    []
+   ]
+  },
   "resource_type": {
-   "description": "Read in provider_change.rego."
+   "description": "Read in provider_change.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "aws_s3_bucket"
+   ]
+  },
+  "sensitive_paths": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+   },
+   "examples": [
+    []
+   ]
+  },
+  "tainted": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "boolean",
+   "x-type-source": "fixture",
+   "examples": [
+    false
+   ]
   },
   "unknown_paths": {
-   "description": "Read in provider_change.rego."
+   "description": "Read in provider_change.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+   },
+   "examples": [
+    []
+   ]
   },
   "version": {
-   "description": "Read in provider_change.rego."
+   "description": "Read in provider_change.rego.",
+   "type": "number",
+   "x-type-source": "fixture",
+   "examples": [
+    1
+   ]
   }
  },
  "additionalProperties": true,
  "x-known-paths": [
   "action",
   "address",
+  "changes",
+  "changes[].after",
+  "changes[].before",
+  "changes[].path",
+  "changes[].unknown",
   "config",
+  "config.acl",
+  "config.bucket",
+  "config.tags",
+  "config.tags.environment",
+  "config.tags.owner",
+  "context",
+  "environment",
   "kind",
+  "options",
   "planned_state",
+  "planned_state.acl",
+  "planned_state.tags",
+  "planned_state.tags.environment",
+  "planned_state.tags.owner",
+  "planned_state.tags.protected",
+  "planned_state.tags_all",
+  "planned_state.tags_all.environment",
+  "planned_state.tags_all.owner",
   "prior_state",
+  "provider",
+  "provider.protocol",
+  "provider.source",
+  "provider.version",
+  "requires_replace",
   "resource_type",
+  "sensitive_paths",
+  "tainted",
   "unknown_paths",
   "version"
  ]

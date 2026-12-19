@@ -266,6 +266,22 @@ family_reports[f] := r if {
 	}
 }
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := count(requirements)
+
+_open := _rows - count([id | some id; _ = requirements[id]; _attested(id)])
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "NIST SP 800-171 Revision 2",
 	"standard": "Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations — 110 security requirements",
@@ -277,6 +293,9 @@ compliance_report := {
 	"derived_attested": count([id | some id; r := requirements[id]; r.type == "derived"; _attested(id)]),
 	"families": family_reports,
 	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violation_count": count(violations),
 	"violations": violations,
 }

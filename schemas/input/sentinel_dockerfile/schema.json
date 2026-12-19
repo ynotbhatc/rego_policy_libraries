@@ -2,26 +2,68 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/sentinel_dockerfile/schema.json",
  "title": "Input facts for sentinel_dockerfile",
- "description": "Input paths referenced in the sources of enforcement/dockerfile/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in enforcement/dockerfile/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "sentinel_dockerfile",
  "x-entrypoint": "data.sentinel_dockerfile.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "enforcement/dockerfile/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.sentinel_dockerfile.main_test.clean_dockerfile",
  "type": "object",
  "properties": {
   "approved_base_images": {
-   "description": "Read in sentinel_dockerfile.rego."
+   "description": "Read in sentinel_dockerfile.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "string",
+    "x-type-source": "fixture",
+    "examples": [
+     "registry.access.redhat.com/ubi9/ubi-minimal"
+    ]
+   },
+   "examples": [
+    [
+     "registry.access.redhat.com/ubi9/ubi-minimal"
+    ]
+   ]
   },
   "instructions": {
-   "description": "Read in sentinel_dockerfile.rego."
+   "description": "Read in sentinel_dockerfile.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "cmd": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "FROM"
+      ]
+     },
+     "value": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "registry.access.redhat.com/ubi9/ubi-minimal:9.5"
+      ]
+     }
+    }
+   }
   }
  },
  "additionalProperties": true,
  "x-known-paths": [
   "approved_base_images",
-  "instructions"
+  "instructions",
+  "instructions[].cmd",
+  "instructions[].value"
  ]
 }

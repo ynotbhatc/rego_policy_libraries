@@ -116,6 +116,22 @@ default compliant := false
 
 compliant if count(all_violations) == 0
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := total_requirements
+
+_open := _rows - requirements_met
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "CIS MCP Server Benchmark v1.0.0",
 	"reference": "CIS MCP Server Benchmark v1.0.0 (2026-09)",
@@ -132,6 +148,9 @@ compliance_report := {
 	"l1": {"total": l1_total, "met": l1_met, "compliant": l1_compliant},
 	"l2": {"total": l2_total, "met": l2_met},
 	"sections": sections,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violations": all_violations,
 	"violation_count": count(all_violations),
 	"compliant": compliant,

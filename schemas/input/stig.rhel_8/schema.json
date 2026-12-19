@@ -2,26 +2,34 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/stig.rhel_8/schema.json",
  "title": "Input facts for stig.rhel_8",
- "description": "Input paths referenced in the sources of benchmarks/stig/rhel_8/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in benchmarks/stig/rhel_8/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "stig.rhel_8",
  "x-entrypoint": "data.stig.rhel_8.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "benchmarks/stig/rhel_8/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.stig.rhel_8.all_pass_test.all_pass_rhel8",
  "type": "object",
  "properties": {
   "aide_config": {
    "description": "Read in configuration_management.rego.",
+   "type": "object",
    "properties": {
     "cron_job": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "attest": {
    "description": "Read in audit_logging.rego.",
+   "type": "object",
    "properties": {
     "rhel_08_030731_realtime_alerts": {
      "description": "Read in audit_logging.rego."
@@ -29,68 +37,178 @@
    }
   },
   "audit_rules": {
-   "description": "Read in audit_logging.rego."
+   "description": "Read in audit_logging.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "string",
+    "x-type-source": "fixture",
+    "examples": [
+     "-a always,exit -F arch=b64 -S execve -k exec"
+    ]
+   },
+   "examples": [
+    [
+     "-a always,exit -F arch=b64 -S execve -k exec",
+     "-a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -k perm_mod",
+     "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -k perm_mod"
+    ]
+   ]
   },
   "auditd_config": {
    "description": "Read in audit_logging.rego.",
+   "type": "object",
    "properties": {
     "space_left_action": {
-     "description": "Read in audit_logging.rego."
+     "description": "Read in audit_logging.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "email"
+     ]
     }
    }
   },
   "certificates": {
    "description": "Read in configuration_management.rego.",
+   "type": "object",
    "properties": {
     "dod_root_ca_installed": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "crypto_policy": {
-   "description": "Read in configuration_management.rego."
+   "description": "Read in configuration_management.rego.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "FIPS"
+   ]
   },
   "crypto_policy_state": {
    "description": "Read in configuration_management.rego.",
+   "type": "object",
    "properties": {
     "hash": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "SHA2-256"
+      ]
+     },
+     "examples": [
+      [
+       "SHA2-256",
+       "SHA2-384",
+       "SHA2-512"
+      ]
+     ]
     },
     "min_rsa_size": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      2048
+     ]
     }
    }
   },
   "duplicate_uids": {
-   "description": "Read in account_auth.rego."
+   "description": "Read in account_auth.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+   },
+   "examples": [
+    []
+   ]
   },
   "faillock_conf": {
    "description": "Read in account_auth.rego.",
+   "type": "object",
    "properties": {
     "unlock_time": {
-     "description": "Read in account_auth.rego."
+     "description": "Read in account_auth.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      0
+     ]
     }
    }
   },
   "file_permissions": {
    "description": "Read in file_permissions.rego.",
+   "type": "object",
    "properties": {
     "insecure_home_dirs": {
-     "description": "Read in file_permissions.rego."
+     "description": "Read in file_permissions.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
     },
     "library_files_ok": {
-     "description": "Read in file_permissions.rego."
+     "description": "Read in file_permissions.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "unowned_files": {
-     "description": "Read in file_permissions.rego."
+     "description": "Read in file_permissions.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+     },
+     "examples": [
+      []
+     ]
     }
    }
   },
   "filesystem_mounts": {
-   "description": "Read in configuration_management.rego."
+   "description": "Read in configuration_management.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "type": "object",
+    "properties": {
+     "mount": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "/tmp"
+      ]
+     }
+    }
+   }
   },
   "firewall": {
    "description": "Read in network.rego.",
+   "type": "object",
    "properties": {
     "active": {
      "description": "Read in network.rego."
@@ -99,17 +217,25 @@
   },
   "grub_config": {
    "description": "Read in configuration_management.rego.",
+   "type": "object",
    "properties": {
     "password_set": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "kernel_modules": {
    "description": "Read in configuration_management.rego, network.rego.",
+   "type": "object",
    "properties": {
     "bluetooth": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "blacklisted": {
        "description": "Read in network.rego."
@@ -118,9 +244,15 @@
     },
     "usb-storage": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "blacklisted": {
-       "description": "Read in configuration_management.rego."
+       "description": "Read in configuration_management.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
       },
       "status": {
        "description": "Read in configuration_management.rego."
@@ -131,65 +263,161 @@
   },
   "kernel_params": {
    "description": "Read in configuration_management.rego, network.rego.",
+   "type": "object",
    "properties": {
     "kernel.dmesg_restrict": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "1"
+     ]
     },
     "kernel.randomize_va_space": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "2"
+     ]
     },
     "net.ipv4.conf.all.accept_redirects": {
-     "description": "Read in network.rego."
+     "description": "Read in network.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "0"
+     ]
     },
     "net.ipv4.conf.all.accept_source_route": {
-     "description": "Read in network.rego."
+     "description": "Read in network.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "0"
+     ]
     },
     "net.ipv4.conf.all.rp_filter": {
-     "description": "Read in network.rego."
+     "description": "Read in network.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "1"
+     ]
     },
     "net.ipv4.conf.all.send_redirects": {
-     "description": "Read in network.rego."
+     "description": "Read in network.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "0"
+     ]
     },
     "net.ipv4.conf.default.accept_redirects": {
-     "description": "Read in network.rego."
+     "description": "Read in network.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "0"
+     ]
     },
     "net.ipv4.ip_forward": {
-     "description": "Read in network.rego."
+     "description": "Read in network.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "0"
+     ]
     }
    }
   },
   "local_accounts_with_empty_passwords": {
-   "description": "Read in account_auth.rego."
+   "description": "Read in account_auth.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+   },
+   "examples": [
+    []
+   ]
   },
   "login_banner": {
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
    "properties": {
     "issue": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "string",
+     "x-type-source": "fixture"
     }
    }
   },
   "openssl_cnf": {
    "description": "Read in configuration_management.rego.",
+   "type": "object",
    "properties": {
     "lines": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       ".include /etc/crypto-policies/back-ends/opensslcnf.config"
+      ]
+     },
+     "examples": [
+      [
+       ".include /etc/crypto-policies/back-ends/opensslcnf.config"
+      ]
+     ]
     }
    }
   },
   "os_release": {
    "description": "Read in account_auth.rego.",
+   "type": "object",
    "properties": {
     "version_id": {
-     "description": "Read in account_auth.rego."
+     "description": "Read in account_auth.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "8.10"
+     ]
     }
    }
   },
   "packages": {
    "description": "Read in configuration_management.rego, services.rego.",
+   "type": "object",
    "properties": {
     "aide": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
+    "telnet-server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
+    },
+    "tftp-server": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      false
+     ]
     }
    },
    "additionalProperties": {
@@ -199,18 +427,34 @@
   },
   "pam_config": {
    "description": "Read in account_auth.rego.",
+   "type": "object",
    "properties": {
     "fail_interval": {
-     "description": "Read in account_auth.rego."
+     "description": "Read in account_auth.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      900
+     ]
     },
     "lockout_attempts": {
-     "description": "Read in account_auth.rego."
+     "description": "Read in account_auth.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      3
+     ]
     },
     "lockout_time": {
      "description": "Read in account_auth.rego."
     },
     "mfa_enabled": {
-     "description": "Read in account_auth.rego."
+     "description": "Read in account_auth.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     },
     "password_hash": {
      "description": "Read in account_auth.rego."
@@ -222,46 +466,107 @@
   },
   "password_policy": {
    "description": "Read in account_auth.rego.",
+   "type": "object",
    "properties": {
     "inactive_days": {
-     "description": "Read in account_auth.rego."
+     "description": "Read in account_auth.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      35
+     ]
     },
     "maxdays": {
-     "description": "Read in account_auth.rego."
+     "description": "Read in account_auth.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      60
+     ]
     },
     "minlen": {
-     "description": "Read in account_auth.rego."
+     "description": "Read in account_auth.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      15
+     ]
     },
     "sha512": {
-     "description": "Read in account_auth.rego."
+     "description": "Read in account_auth.rego.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   },
   "selinux": {
    "description": "Read in configuration_management.rego.",
+   "type": "object",
    "properties": {
     "policy": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "targeted"
+     ]
     },
     "status": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "enforcing"
+     ]
     }
    }
   },
   "services": {
    "description": "Read in audit_logging.rego, configuration_management.rego, network.rego, services.rego.",
+   "type": "object",
    "properties": {
     "auditd": {
-     "description": "Read in audit_logging.rego."
+     "description": "Read in audit_logging.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "active"
+     ]
+    },
+    "autofs": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "inactive"
+     ]
     },
     "bluetooth": {
-     "description": "Read in network.rego."
+     "description": "Read in network.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "inactive"
+     ]
     },
     "ctrl-alt-del.target": {
-     "description": "Read in configuration_management.rego."
+     "description": "Read in configuration_management.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "masked"
+     ]
     },
     "firewalld": {
-     "description": "Read in network.rego."
+     "description": "Read in network.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "active"
+     ]
     }
    },
    "additionalProperties": {
@@ -271,40 +576,90 @@
   },
   "ssh_config": {
    "description": "Read in ssh_config.rego.",
+   "type": "object",
    "properties": {
     "Banner": {
-     "description": "Read in ssh_config.rego."
+     "description": "Read in ssh_config.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "/etc/issue"
+     ]
     },
     "Ciphers": {
-     "description": "Read in ssh_config.rego."
+     "description": "Read in ssh_config.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "aes256-ctr,aes192-ctr,aes128-ctr"
+     ]
     },
     "ClientAliveInterval": {
-     "description": "Read in ssh_config.rego."
+     "description": "Read in ssh_config.rego.",
+     "type": "number",
+     "x-type-source": "fixture",
+     "examples": [
+      600
+     ]
     },
     "MACs": {
-     "description": "Read in ssh_config.rego."
+     "description": "Read in ssh_config.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "hmac-sha2-512,hmac-sha2-256"
+     ]
     },
     "PermitEmptyPasswords": {
-     "description": "Read in ssh_config.rego."
+     "description": "Read in ssh_config.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "no"
+     ]
     },
     "PermitRootLogin": {
-     "description": "Read in ssh_config.rego."
+     "description": "Read in ssh_config.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "no"
+     ]
     },
     "banner_text": {
-     "description": "Read in ssh_config.rego."
+     "description": "Read in ssh_config.rego.",
+     "type": "string",
+     "x-type-source": "fixture"
     }
    }
   },
   "sshd_sysconfig": {
    "description": "Read in ssh_config.rego.",
+   "type": "object",
    "properties": {
     "lines": {
-     "description": "Read in ssh_config.rego."
+     "description": "Read in ssh_config.rego.",
+     "type": "array",
+     "x-type-source": "fixture",
+     "items": {
+      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+      "type": "string",
+      "x-type-source": "fixture",
+      "examples": [
+       "# CRYPTO_POLICY= is left unset so sshd uses the system crypto policy"
+      ]
+     },
+     "examples": [
+      [
+       "# CRYPTO_POLICY= is left unset so sshd uses the system crypto policy"
+      ]
+     ]
     }
    }
   },
   "system_info": {
    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
    "properties": {
     "hostname": {
      "description": "Read in stig_rhel8_complete.rego."
@@ -315,7 +670,15 @@
    }
   },
   "wireless_interfaces": {
-   "description": "Read in network.rego."
+   "description": "Read in network.rego.",
+   "type": "array",
+   "x-type-source": "fixture",
+   "items": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+   },
+   "examples": [
+    []
+   ]
   }
  },
  "additionalProperties": true,
@@ -341,6 +704,7 @@
   "file_permissions.library_files_ok",
   "file_permissions.unowned_files",
   "filesystem_mounts",
+  "filesystem_mounts[].mount",
   "firewall",
   "firewall.active",
   "grub_config",
@@ -369,6 +733,8 @@
   "os_release.version_id",
   "packages",
   "packages.aide",
+  "packages[\"telnet-server\"]",
+  "packages[\"tftp-server\"]",
   "pam_config",
   "pam_config.fail_interval",
   "pam_config.lockout_attempts",
@@ -386,6 +752,7 @@
   "selinux.status",
   "services",
   "services.auditd",
+  "services.autofs",
   "services.bluetooth",
   "services.firewalld",
   "services[\"ctrl-alt-del.target\"]",

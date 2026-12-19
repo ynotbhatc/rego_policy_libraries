@@ -2,21 +2,138 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/ftc_red_flags/schema.json",
  "title": "Input facts for ftc_red_flags",
- "description": "Input paths referenced in the sources of frameworks/financial/ftc_red_flags/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/financial/ftc_red_flags/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "ftc_red_flags",
  "x-entrypoint": "data.ftc_red_flags.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/financial/ftc_red_flags/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.ftc_red_flags.main_test.all_pass_input",
  "type": "object",
  "properties": {
   "ftc_red_flags": {
    "description": "Read in ftc_red_flags_main.rego.",
+   "type": "object",
    "properties": {
+    "is_financial_institution_or_creditor_with_covered_accounts": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
+    },
     "obligations": {
-     "description": "Read in ftc_red_flags_main.rego."
+     "description": "Read in ftc_red_flags_main.rego.",
+     "type": "object",
+     "properties": {
+      "681.1(c)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "681.1(d)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "681.1(d)(2)(i)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "681.1(d)(2)(ii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "681.1(d)(2)(iii)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "681.1(d)(2)(iv)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "681.1(e)(1)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "681.1(e)(2)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "681.1(e)(3)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "681.1(e)(4)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "681.1(f)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "682.3(a)": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "possesses_consumer_report_information": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "boolean",
+     "x-type-source": "fixture",
+     "examples": [
+      true
+     ]
     }
    }
   }
@@ -24,6 +141,20 @@
  "additionalProperties": true,
  "x-known-paths": [
   "ftc_red_flags",
-  "ftc_red_flags.obligations"
+  "ftc_red_flags.is_financial_institution_or_creditor_with_covered_accounts",
+  "ftc_red_flags.obligations",
+  "ftc_red_flags.obligations[\"681.1(c)\"]",
+  "ftc_red_flags.obligations[\"681.1(d)(1)\"]",
+  "ftc_red_flags.obligations[\"681.1(d)(2)(i)\"]",
+  "ftc_red_flags.obligations[\"681.1(d)(2)(ii)\"]",
+  "ftc_red_flags.obligations[\"681.1(d)(2)(iii)\"]",
+  "ftc_red_flags.obligations[\"681.1(d)(2)(iv)\"]",
+  "ftc_red_flags.obligations[\"681.1(e)(1)\"]",
+  "ftc_red_flags.obligations[\"681.1(e)(2)\"]",
+  "ftc_red_flags.obligations[\"681.1(e)(3)\"]",
+  "ftc_red_flags.obligations[\"681.1(e)(4)\"]",
+  "ftc_red_flags.obligations[\"681.1(f)\"]",
+  "ftc_red_flags.obligations[\"682.3(a)\"]",
+  "ftc_red_flags.possesses_consumer_report_information"
  ]
 }

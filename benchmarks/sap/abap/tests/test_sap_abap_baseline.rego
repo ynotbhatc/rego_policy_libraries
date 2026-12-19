@@ -129,10 +129,39 @@ test_case_insensitive_fails if {
 	"NETENC-A_e" in _ids(vs)
 }
 
-# SSO-A_d: login/accept_sso2_ticket in ('1','2') or = '2' — SAP publishes two variants; either passes
-test_enum_variant_passes if {
-	vs := main.violations with input as _facts({"login/accept_sso2_ticket": "1"})
+# SSO-A_d: login/accept_sso2_ticket is 1 or 2 below kernel 916, and 2 from 916. "1" needs evidence of the older kernel;
+# "2" meets both variants.
+_sso(value, kernel) if {
+	doc := {"sap": {"abap": {"profile": "standard", "profile_parameters": {"login/accept_sso2_ticket": value}, "kernel": kernel}}}
+	vs := main.violations with input as doc
 	not "SSO-A_d" in _ids(vs)
+}
+
+test_enum_variant_passes_on_its_own_release_only if {
+	_sso("1", {"KERN_REL": "793_REL"})
+	not _sso("1", {"KERN_REL": "916_REL"})
+	not _sso("1", {})
+	not _sso("1", {"KERN_REL": "unknown"})
+	_sso("2", {"KERN_REL": "793_REL"})
+	_sso("2", {"KERN_REL": "916_REL"})
+	_sso("2", {})
+}
+
+# DISCL-O_b.2: wdisp/permission_table is a file below SAP_BASIS 7.40 and empty from 7.40. The two variants were read as
+# alternatives until 2026-12, so every value passed on every release.
+_perm(value, components) if {
+	doc := {"sap": {"abap": {"profile": "standard", "profile_parameters": {"wdisp/permission_table": value}, "software_components": components}}}
+	vs := main.violations with input as doc
+	not "DISCL-O_b.2" in _ids(vs)
+}
+
+test_permission_table_follows_the_release if {
+	_perm("/usr/sap/ABC/SYS/global/x", {"SAP_BASIS": "731"})
+	_perm("", {"SAP_BASIS": "757"})
+	not _perm("", {"SAP_BASIS": "731"})
+	not _perm("/usr/sap/ABC/SYS/global/x", {"SAP_BASIS": "757"})
+	not _perm("", {})
+	not _perm("/usr/sap/ABC/SYS/global/x", {})
 }
 
 test_enum_variant_fails if {

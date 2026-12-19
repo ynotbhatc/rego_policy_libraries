@@ -2,7 +2,7 @@
 
 > **Generated** — do not edit by hand. Refresh with `python3 scripts/coverage_report.py > COVERAGE.md`
 
-**1051 of 1253 policy files have tests (84%).** 1988 test files, 202 policies still uncovered.
+**1052 of 1254 policy files have tests (84%).** 2030 test files, 202 policies still uncovered.
 
 ## How far each framework has been validated
 
@@ -323,11 +323,11 @@ took so two people do not write the same test.
 | `frameworks/critical_infrastructure` | 2 |
 | `frameworks/management` | 2 |
 | `enforcement/ansible` | 1 |
-| `enforcement/dockerfile` | 1 |
 | `enforcement/kubernetes` | 1 |
 | `enforcement/terraform` | 1 |
 | `frameworks/financial` | 1 |
 | `frameworks/regional` | 1 |
+| `frameworks/sovereignty` | 1 |
 | `governance/ai` | 1 |
 | `governance/owasp_asvs` | 1 |
 | `threat_detection/crypto_mining` | 1 |
@@ -948,12 +948,6 @@ took so two people do not write the same test.
 
 </details>
 
-<details><summary><code>enforcement/dockerfile</code> — 1 file(s)</summary>
-
-- `sentinel_dockerfile_main.rego`
-
-</details>
-
 <details><summary><code>enforcement/kubernetes</code> — 1 file(s)</summary>
 
 - `sentinel_kubernetes_main.rego`
@@ -1055,6 +1049,12 @@ took so two people do not write the same test.
 <details><summary><code>frameworks/regional/ens</code> — 1 file(s)</summary>
 
 - `ens_index.rego`
+
+</details>
+
+<details><summary><code>frameworks/sovereignty/digital_sovereignty</code> — 1 file(s)</summary>
+
+- `evidence.rego`
 
 </details>
 

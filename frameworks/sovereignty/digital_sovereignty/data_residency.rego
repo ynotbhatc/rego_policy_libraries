@@ -6,17 +6,19 @@
 #   source: aac
 #   domains: [sovereignty, data-residency]
 #   coverage:
-#     checks: 25
-#     cited: 14
+#     checks: 24
+#     cited: 13
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package digital_sovereignty.data_residency
 
 import rego.v1
+
+import data.digital_sovereignty.evidence as ev
 
 # Digital Sovereignty — Data Residency
 # Ensures regulated data physically resides within approved jurisdictions,
@@ -137,8 +139,8 @@ regulated_data_in_approved_jurisdictions if {
 # Sovereign/restricted data must not be placed in public cloud at all
 public_cloud_offenders contains r if {
 	some r in resources
-	r.data_classification in ["sovereign", "restricted"]
-	r.infrastructure_type == "public_cloud"
+	not object.get(r, "data_classification", null) in ev.not_strict_classes
+	not object.get(r, "infrastructure_type", null) in {"on_prem", "private_cloud", "sovereign_cloud"}
 }
 
 default sovereign_data_not_in_public_cloud := false
@@ -245,7 +247,7 @@ no_vendor_log_access if {
 transfer_offenders contains f if {
 	some f in flows
 	object.get(f, "source_country", "unknown source") != object.get(f, "destination_country", "unknown destination")
-	f.data_classification in regulated_classes
+	not object.get(f, "data_classification", null) in ev.unregulated_classes
 	not f.transfer_mechanism_documented == true
 }
 
@@ -259,7 +261,7 @@ cross_border_transfers_controlled if {
 # No regulated data flows to non-approved countries
 unapproved_flow_offenders contains f if {
 	some f in flows
-	f.data_classification in regulated_classes
+	not object.get(f, "data_classification", null) in ev.unregulated_classes
 	not object.get(f, "destination_country", "") in approved
 }
 
@@ -456,6 +458,7 @@ violations contains v if {
 default compliant := false
 
 compliant if {
+	count(_unreadable_evidence) == 0
 	regulated_data_in_approved_regions
 	regulated_data_in_approved_jurisdictions
 	sovereign_data_not_in_public_cloud
@@ -470,23 +473,32 @@ compliant if {
 	data_flow_inventory_maintained
 }
 
+_controls_without_evidence := {v.control | some v in _unreadable_evidence}
+
+# A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
+_reported(id) := false if split(id, "_")[0] in _controls_without_evidence
+
+else := _predicates[id]
+
+_predicates := {
+	"DR-001_regulated_data_in_approved_regions": regulated_data_in_approved_regions,
+	"DR-002_sovereign_data_not_in_public_cloud": sovereign_data_not_in_public_cloud,
+	"DR-003_backups_in_jurisdiction": backups_in_approved_jurisdictions,
+	"DR-004_dr_in_jurisdiction": dr_in_approved_jurisdictions,
+	"DR-005_metadata_in_jurisdiction": metadata_in_jurisdiction,
+	"DR-006_telemetry_in_jurisdiction": telemetry_in_jurisdiction,
+	"DR-007_no_vendor_log_access": no_vendor_log_access,
+	"DR-008_cross_border_transfers_controlled": cross_border_transfers_controlled,
+	"DR-009_no_regulated_data_to_unapproved": no_regulated_data_to_unapproved_countries,
+	"DR-010_data_flow_inventory": data_flow_inventory_maintained,
+	"DR-011_regulated_data_in_approved_jurisdictions": regulated_data_in_approved_jurisdictions,
+	"DR-012_offsite_backups_in_jurisdiction": offsite_backups_in_jurisdiction,
+}
+
 report := {
 	"domain": "Data Residency",
 	"compliant": compliant,
-	"controls": {
-		"DR-001_regulated_data_in_approved_regions": regulated_data_in_approved_regions,
-		"DR-002_sovereign_data_not_in_public_cloud": sovereign_data_not_in_public_cloud,
-		"DR-003_backups_in_jurisdiction": backups_in_approved_jurisdictions,
-		"DR-004_dr_in_jurisdiction": dr_in_approved_jurisdictions,
-		"DR-005_metadata_in_jurisdiction": metadata_in_jurisdiction,
-		"DR-006_telemetry_in_jurisdiction": telemetry_in_jurisdiction,
-		"DR-007_no_vendor_log_access": no_vendor_log_access,
-		"DR-008_cross_border_transfers_controlled": cross_border_transfers_controlled,
-		"DR-009_no_regulated_data_to_unapproved": no_regulated_data_to_unapproved_countries,
-		"DR-010_data_flow_inventory": data_flow_inventory_maintained,
-		"DR-011_regulated_data_in_approved_jurisdictions": regulated_data_in_approved_jurisdictions,
-		"DR-012_offsite_backups_in_jurisdiction": offsite_backups_in_jurisdiction,
-	},
+	"controls": {id: _reported(id) | some id, _ in _predicates},
 	"resource_summary": {
 		"total_resources": count(resources),
 		"regulated_resources": count([r | some r in resources; r.stores_regulated_data == true]),
@@ -504,3 +516,8 @@ default metadata_in_jurisdiction := false
 default no_vendor_log_access := false
 
 default telemetry_in_jurisdiction := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := ev.by_domain.data_residency
+
+violations contains v if some v in _unreadable_evidence

@@ -92,8 +92,9 @@ scope_valid if {
 }
 
 scope_valid if {
-	input.context.scope_limit
-	input.context.target_hosts
+	# is_number: a string limit ("10") sorts above every number in Rego, so an unguarded <= passed any host count
+	is_number(input.context.scope_limit)
+	is_array(input.context.target_hosts)
 	count(input.context.target_hosts) <= input.context.scope_limit
 }
 
@@ -108,8 +109,9 @@ rate_limit_ok if {
 }
 
 rate_limit_ok if {
-	input.context.rate_limit
-	input.context.actions_in_window
+	# is_number: a string limit ("20") sorts above every number in Rego, so an unguarded < passed any rate
+	is_number(input.context.rate_limit)
+	is_number(input.context.actions_in_window)
 	input.context.actions_in_window < input.context.rate_limit
 }
 

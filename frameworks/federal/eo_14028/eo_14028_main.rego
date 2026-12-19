@@ -235,6 +235,27 @@ section_reports[s] := r if {
 	r := {"section": name, "directives": count(ids), "attested": count(passed), "gaps": sort([id | some id in ids; not id in passed])}
 }
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+# With no role or gate declared no row can be scoped: then the whole standard is open, not zero controls.
+_rows := count(applicable) if {
+	count(applicable) > 0
+} else := count(directives) if {
+	not compliant
+} else := 0
+
+_open := _rows - count([id | some id; _ = applicable[id]; _attested(id)])
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "Executive Order 14028 — Improving the Nation's Cybersecurity",
 	"standard": "EO 14028 of May 12, 2021, 86 FR 26633 (FR Doc. 2021-10460), as published; Federal Register notes: see EO 14141 (2025-01-14), EO 14144 (2025-01-16)",
@@ -253,6 +274,9 @@ compliance_report := {
 	"directives_attested": count([id | some id; _ = applicable[id]; _attested(id)]),
 	"sections": section_reports,
 	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violation_count": count(violations),
 	"violations": violations,
 }

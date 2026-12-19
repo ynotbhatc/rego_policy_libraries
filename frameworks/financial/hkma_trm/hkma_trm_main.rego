@@ -184,6 +184,22 @@ section_reports[s] := r if {
 	r := {"section": name, "controls": count(ids), "attested": count(passed), "gaps": sort([id | some id in ids; not id in passed])}
 }
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := count(applicable)
+
+_open := _rows - count([id | some id; _ = applicable[id]; _attested(id)])
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "HKMA Supervisory Policy Manual — TM-G-1 General Principles for Technology Risk Management + TM-C-1 Supervisory Approach on Cyber Risk Management",
 	"standard": "TM-G-1 V.1 (24 June 2003); TM-C-1 V.1 (29 November 2024, statutory guideline)",
@@ -194,6 +210,9 @@ compliance_report := {
 	"controls_attested": count([id | some id; _ = applicable[id]; _attested(id)]),
 	"sections": section_reports,
 	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violation_count": count(violations),
 	"violations": violations,
 }

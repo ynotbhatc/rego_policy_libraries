@@ -2,28 +2,406 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/fedramp_20x/schema.json",
  "title": "Input facts for fedramp_20x",
- "description": "Input paths referenced in the sources of frameworks/federal/fedramp_20x/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/federal/fedramp_20x/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "fedramp_20x",
  "x-entrypoint": "data.fedramp_20x.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/federal/fedramp_20x/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.fedramp_20x.main_test.all_pass_input",
  "type": "object",
  "properties": {
   "fedramp_20x": {
    "description": "Read in fedramp_20x_main.rego.",
+   "type": "object",
    "properties": {
     "ksis": {
      "description": "Read in fedramp_20x_main.rego.",
+     "type": "object",
+     "properties": {
+      "KSI-CED-RAT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CMT-LMC": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CMT-RMV": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CMT-RVP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CMT-VTD": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CNA-DFP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CNA-EIS": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CNA-IBP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CNA-MAT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CNA-OFA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CNA-RNT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CNA-RVP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-CNA-ULN": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-IAM-AAM": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-IAM-APM": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-IAM-ELP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-IAM-JIT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-IAM-SNU": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-IAM-SUS": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-INR-AAR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-INR-RIR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-INR-RPI": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-MLA-ALA": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-MLA-EVC": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-MLA-LET": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-MLA-OSM": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-MLA-RVL": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-PIY-GIV": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-PIY-RES": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-PIY-RIS": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-PIY-RSD": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-PIY-RVD": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-RPL-ABO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-RPL-ARP": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-RPL-RRO": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-RPL-TRC": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-SCR-MIT": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-SCR-MON": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-SVC-ACM": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-SVC-ASM": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-SVC-EIS": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-SVC-PRR": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-SVC-RUD": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-SVC-SIN": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-SVC-VCM": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "KSI-SVC-VRI": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     },
      "additionalProperties": {
       "description": "Read in fedramp_20x_main.rego."
      },
      "x-variable-key": "<id>"
     },
     "target_class": {
-     "description": "Read in fedramp_20x_main.rego."
+     "description": "Read in fedramp_20x_main.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "c"
+     ]
     }
    }
   }
@@ -32,6 +410,52 @@
  "x-known-paths": [
   "fedramp_20x",
   "fedramp_20x.ksis",
+  "fedramp_20x.ksis[\"KSI-CED-RAT\"]",
+  "fedramp_20x.ksis[\"KSI-CMT-LMC\"]",
+  "fedramp_20x.ksis[\"KSI-CMT-RMV\"]",
+  "fedramp_20x.ksis[\"KSI-CMT-RVP\"]",
+  "fedramp_20x.ksis[\"KSI-CMT-VTD\"]",
+  "fedramp_20x.ksis[\"KSI-CNA-DFP\"]",
+  "fedramp_20x.ksis[\"KSI-CNA-EIS\"]",
+  "fedramp_20x.ksis[\"KSI-CNA-IBP\"]",
+  "fedramp_20x.ksis[\"KSI-CNA-MAT\"]",
+  "fedramp_20x.ksis[\"KSI-CNA-OFA\"]",
+  "fedramp_20x.ksis[\"KSI-CNA-RNT\"]",
+  "fedramp_20x.ksis[\"KSI-CNA-RVP\"]",
+  "fedramp_20x.ksis[\"KSI-CNA-ULN\"]",
+  "fedramp_20x.ksis[\"KSI-IAM-AAM\"]",
+  "fedramp_20x.ksis[\"KSI-IAM-APM\"]",
+  "fedramp_20x.ksis[\"KSI-IAM-ELP\"]",
+  "fedramp_20x.ksis[\"KSI-IAM-JIT\"]",
+  "fedramp_20x.ksis[\"KSI-IAM-SNU\"]",
+  "fedramp_20x.ksis[\"KSI-IAM-SUS\"]",
+  "fedramp_20x.ksis[\"KSI-INR-AAR\"]",
+  "fedramp_20x.ksis[\"KSI-INR-RIR\"]",
+  "fedramp_20x.ksis[\"KSI-INR-RPI\"]",
+  "fedramp_20x.ksis[\"KSI-MLA-ALA\"]",
+  "fedramp_20x.ksis[\"KSI-MLA-EVC\"]",
+  "fedramp_20x.ksis[\"KSI-MLA-LET\"]",
+  "fedramp_20x.ksis[\"KSI-MLA-OSM\"]",
+  "fedramp_20x.ksis[\"KSI-MLA-RVL\"]",
+  "fedramp_20x.ksis[\"KSI-PIY-GIV\"]",
+  "fedramp_20x.ksis[\"KSI-PIY-RES\"]",
+  "fedramp_20x.ksis[\"KSI-PIY-RIS\"]",
+  "fedramp_20x.ksis[\"KSI-PIY-RSD\"]",
+  "fedramp_20x.ksis[\"KSI-PIY-RVD\"]",
+  "fedramp_20x.ksis[\"KSI-RPL-ABO\"]",
+  "fedramp_20x.ksis[\"KSI-RPL-ARP\"]",
+  "fedramp_20x.ksis[\"KSI-RPL-RRO\"]",
+  "fedramp_20x.ksis[\"KSI-RPL-TRC\"]",
+  "fedramp_20x.ksis[\"KSI-SCR-MIT\"]",
+  "fedramp_20x.ksis[\"KSI-SCR-MON\"]",
+  "fedramp_20x.ksis[\"KSI-SVC-ACM\"]",
+  "fedramp_20x.ksis[\"KSI-SVC-ASM\"]",
+  "fedramp_20x.ksis[\"KSI-SVC-EIS\"]",
+  "fedramp_20x.ksis[\"KSI-SVC-PRR\"]",
+  "fedramp_20x.ksis[\"KSI-SVC-RUD\"]",
+  "fedramp_20x.ksis[\"KSI-SVC-SIN\"]",
+  "fedramp_20x.ksis[\"KSI-SVC-VCM\"]",
+  "fedramp_20x.ksis[\"KSI-SVC-VRI\"]",
   "fedramp_20x.target_class"
  ]
 }

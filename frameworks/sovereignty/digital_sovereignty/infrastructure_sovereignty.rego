@@ -6,17 +6,19 @@
 #   source: aac
 #   domains: [sovereignty, data-residency]
 #   coverage:
-#     checks: 38
-#     cited: 21
+#     checks: 37
+#     cited: 20
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package digital_sovereignty.infrastructure_sovereignty
 
 import rego.v1
+
+import data.digital_sovereignty.evidence as ev
 
 # The input document, or an empty object when the query carries no input document at all (`input` is then
 # undefined and every read of it would leave the report undefined).
@@ -34,6 +36,15 @@ _arr(x) := [] if not is_array(x)
 # -> "", never an approved value), the list defaults to [] when missing, and a percentage or limit that is not a
 # number counts as over the limit: absence counts against the row (fail closed).
 approved := object.get(_input, "approved_jurisdictions", [])
+
+# A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
+# another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
+section_declared(name) if is_array(object.get(_input, name, null))
+
+# A hardware row without a usable component_type stays in scope (the type is the selector of the checks).
+_type_in_scope(h, _) if not is_string(object.get(h, "component_type", null))
+
+_type_in_scope(h, types) if object.get(h, "component_type", null) in types
 
 _foreign(p) if not object.get(p, "hq_country", "") in approved
 
@@ -104,7 +115,7 @@ _pct(p) := object.get(p, "data_processed_pct", null)
 # surveillance-law flag is explicitly false; an unrecorded flag is not "no exposure".
 cloud_act_offenders contains c if {
 	some c in object.get(_input, "infrastructure_components", [])
-	c.data_classification in ["sensitive", "restricted", "sovereign"]
+	not object.get(c, "data_classification", null) in ev.unregulated_classes
 	not c.subject_to_foreign_surveillance_law == false
 	not c.mitigation.encryption_before_upload == true
 	not c.mitigation.sovereign_cloud_used == true
@@ -112,20 +123,26 @@ cloud_act_offenders contains c if {
 
 default cloud_act_risk_mitigated := false
 
-cloud_act_risk_mitigated if count(cloud_act_offenders) == 0
+cloud_act_risk_mitigated if {
+	section_declared("infrastructure_components")
+	count(cloud_act_offenders) == 0
+}
 
 # Sovereign/restricted workloads must not use providers with high foreign access risk
 # Fail closed: the risk rating must be recorded as none/low. (`not x.f in list`
 # is undefined when f is absent, so the rating is read with object.get.)
 foreign_access_offenders contains c if {
 	some c in object.get(_input, "infrastructure_components", [])
-	c.data_classification in ["sovereign", "restricted"]
+	not object.get(c, "data_classification", null) in ev.not_strict_classes
 	not object.get(c, "foreign_government_access_risk", "") in ["none", "low"]
 }
 
 default sovereign_workloads_not_at_risk := false
 
-sovereign_workloads_not_at_risk if count(foreign_access_offenders) == 0
+sovereign_workloads_not_at_risk if {
+	section_declared("infrastructure_components")
+	count(foreign_access_offenders) == 0
+}
 
 # =============================================================================
 # PROVIDER CONCENTRATION RISK
@@ -135,6 +152,7 @@ sovereign_workloads_not_at_risk if count(foreign_access_offenders) == 0
 default provider_concentration_within_limits := false
 
 provider_concentration_within_limits if {
+	section_declared("cloud_providers")
 	violations := [p |
 		p := input.cloud_providers[_]
 		_foreign(p)
@@ -145,6 +163,7 @@ provider_concentration_within_limits if {
 
 # Total percentage of data processed by foreign providers must be within limit
 foreign_provider_concentration_within_limits if {
+	section_declared("cloud_providers")
 	foreign := [_pct(p) | p := input.cloud_providers[_]; _foreign(p)]
 	every x in foreign {
 		is_number(x)
@@ -161,9 +180,10 @@ foreign_provider_concentration_within_limits if {
 default hardware_supply_chain_acceptable := false
 
 hardware_supply_chain_acceptable if {
+	section_declared("hardware_components")
 	violations := [h |
 		h := input.hardware_components[_]
-		h.component_type in ["server", "network_device", "storage_controller", "hsm"]
+		_type_in_scope(h, ["server", "network_device", "storage_controller", "hsm"])
 		not object.get(h, "manufacturer_country", "") in approved
 		not h.supply_chain_audited == true
 	]
@@ -174,9 +194,12 @@ hardware_supply_chain_acceptable if {
 default no_hardware_backdoors := false
 
 no_hardware_backdoors if {
+	section_declared("hardware_components")
 	violations := [h |
 		h := input.hardware_components[_]
-		h.known_vulnerabilities.hardware_backdoor == true
+
+		# fail closed: only an explicit false says there is no known backdoor; unrecorded is not "none known"
+		not h.known_vulnerabilities.hardware_backdoor == false
 	]
 	count(violations) == 0
 }
@@ -185,9 +208,10 @@ no_hardware_backdoors if {
 default firmware_origin_acceptable := false
 
 firmware_origin_acceptable if {
+	section_declared("hardware_components")
 	violations := [h |
 		h := input.hardware_components[_]
-		h.component_type in ["server", "network_device", "storage_controller"]
+		_type_in_scope(h, ["server", "network_device", "storage_controller"])
 		not object.get(h, "firmware_origin_country", "") in approved
 		not h.supply_chain_audited == true
 	]
@@ -226,9 +250,10 @@ cdn_in_approved_regions if {
 default sovereign_data_on_sovereign_infra := false
 
 sovereign_data_on_sovereign_infra if {
+	section_declared("infrastructure_components")
 	violations := [c |
 		c := input.infrastructure_components[_]
-		c.data_classification in ["sovereign", "restricted"]
+		not object.get(c, "data_classification", null) in ev.not_strict_classes
 		not object.get(c, "deployment_type", "") in ["on_prem", "sovereign_cloud", "private_cloud"]
 	]
 	count(violations) == 0
@@ -238,9 +263,10 @@ sovereign_data_on_sovereign_infra if {
 default all_components_classified := false
 
 all_components_classified if {
+	section_declared("infrastructure_components")
 	violations := [c |
 		c := input.infrastructure_components[_]
-		not c.data_classification
+		not object.get(c, "data_classification", null) in ev.classes
 	]
 	count(violations) == 0
 }
@@ -316,6 +342,7 @@ vendor_lockin_cost_assessed if {
 default proprietary_apis_have_mitigations := false
 
 proprietary_apis_have_mitigations if {
+	is_array(input.vendor_lock_in_assessment.proprietary_api_dependencies)
 	unmitigated := [dep |
 		dep := input.vendor_lock_in_assessment.proprietary_api_dependencies[_]
 		not dep.mitigation_documented == true
@@ -380,7 +407,7 @@ violations contains v if {
 violations contains v if {
 	not hardware_supply_chain_acceptable
 	h := input.hardware_components[_]
-	h.component_type in ["server", "network_device", "storage_controller", "hsm"]
+	_type_in_scope(h, ["server", "network_device", "storage_controller", "hsm"])
 	not object.get(h, "manufacturer_country", "") in approved
 	not h.supply_chain_audited == true
 	v := {
@@ -396,13 +423,13 @@ violations contains v if {
 violations contains v if {
 	not no_hardware_backdoors
 	h := input.hardware_components[_]
-	h.known_vulnerabilities.hardware_backdoor == true
+	not h.known_vulnerabilities.hardware_backdoor == false
 	v := {
 		"domain": "infrastructure_sovereignty",
 		"control": "IS-006",
 		"severity": "critical",
-		"component_id": h.component_id,
-		"description": concat("", ["Hardware with known backdoor vulnerability in use: ", h.component_id]),
+		"component_id": object.get(h, "component_id", "unknown"),
+		"description": concat("", ["Hardware with a known backdoor vulnerability in use, or no backdoor status recorded: ", object.get(h, "component_id", "unknown")]),
 		"remediation": "Immediately replace hardware with known backdoor vulnerabilities",
 	}
 }
@@ -410,7 +437,7 @@ violations contains v if {
 violations contains v if {
 	not sovereign_data_on_sovereign_infra
 	c := input.infrastructure_components[_]
-	c.data_classification in ["sovereign", "restricted"]
+	not object.get(c, "data_classification", null) in ev.not_strict_classes
 	not object.get(c, "deployment_type", "") in ["on_prem", "sovereign_cloud", "private_cloud"]
 	v := {
 		"domain": "infrastructure_sovereignty",
@@ -566,6 +593,7 @@ violations contains v if {
 default compliant := false
 
 compliant if {
+	count(_unreadable_evidence) == 0
 	cloud_act_risk_mitigated
 	sovereign_workloads_not_at_risk
 	provider_concentration_within_limits
@@ -587,30 +615,39 @@ compliant if {
 	migration_timeline_acceptable
 }
 
+_controls_without_evidence := {v.control | some v in _unreadable_evidence}
+
+# A control whose evidence is missing or unreadable is not met, whatever its predicate says of the other rows.
+_reported(id) := false if split(id, "_")[0] in _controls_without_evidence
+
+else := _predicates[id]
+
+_predicates := {
+	"IS-001_cloud_act_risk_mitigated": cloud_act_risk_mitigated,
+	"IS-002_sovereign_workloads_protected": sovereign_workloads_not_at_risk,
+	"IS-003_provider_concentration": provider_concentration_within_limits,
+	"IS-004_foreign_concentration": foreign_provider_concentration_within_limits,
+	"IS-005_hardware_supply_chain": hardware_supply_chain_acceptable,
+	"IS-006_no_hardware_backdoors": no_hardware_backdoors,
+	"IS-007_sovereign_infra": sovereign_data_on_sovereign_infra,
+	"IS-008_dns_sovereignty": dns_sovereignty,
+	"IS-009_exit_strategy": exit_strategy_documented,
+	"IS-010_data_portability": data_portability_in_open_formats,
+	"IS-011_cloud_act_response": cloud_act_response_procedure_documented,
+	"IS-012_fisa_702_response": fisa_702_response_procedure_documented,
+	"IS-013_vendor_lockin_assessed": vendor_lockin_cost_assessed,
+	"IS-014_firmware_origin": firmware_origin_acceptable,
+	"IS-015_dns_in_jurisdiction": dns_in_jurisdiction,
+	"IS-016_cdn_in_approved_regions": cdn_in_approved_regions,
+	"IS-017_components_classified": all_components_classified,
+	"IS-018_proprietary_api_mitigations": proprietary_apis_have_mitigations,
+	"IS-019_migration_timeline": migration_timeline_acceptable,
+}
+
 report := {
 	"domain": "Infrastructure Sovereignty",
 	"compliant": compliant,
-	"controls": {
-		"IS-001_cloud_act_risk_mitigated": cloud_act_risk_mitigated,
-		"IS-002_sovereign_workloads_protected": sovereign_workloads_not_at_risk,
-		"IS-003_provider_concentration": provider_concentration_within_limits,
-		"IS-004_foreign_concentration": foreign_provider_concentration_within_limits,
-		"IS-005_hardware_supply_chain": hardware_supply_chain_acceptable,
-		"IS-006_no_hardware_backdoors": no_hardware_backdoors,
-		"IS-007_sovereign_infra": sovereign_data_on_sovereign_infra,
-		"IS-008_dns_sovereignty": dns_sovereignty,
-		"IS-009_exit_strategy": exit_strategy_documented,
-		"IS-010_data_portability": data_portability_in_open_formats,
-		"IS-011_cloud_act_response": cloud_act_response_procedure_documented,
-		"IS-012_fisa_702_response": fisa_702_response_procedure_documented,
-		"IS-013_vendor_lockin_assessed": vendor_lockin_cost_assessed,
-		"IS-014_firmware_origin": firmware_origin_acceptable,
-		"IS-015_dns_in_jurisdiction": dns_in_jurisdiction,
-		"IS-016_cdn_in_approved_regions": cdn_in_approved_regions,
-		"IS-017_components_classified": all_components_classified,
-		"IS-018_proprietary_api_mitigations": proprietary_apis_have_mitigations,
-		"IS-019_migration_timeline": migration_timeline_acceptable,
-	},
+	"controls": {id: _reported(id) | some id, _ in _predicates},
 	"provider_summary": {
 		"total_providers": count(_arr(object.get(_input, ["cloud_providers"], []))),
 		"foreign_providers": count([p | p := input.cloud_providers[_]; not object.get(p, "hq_country", "") in approved]),
@@ -634,3 +671,8 @@ default fisa_702_response_procedure_documented := false
 default foreign_provider_concentration_within_limits := false
 
 default vendor_lockin_cost_assessed := false
+
+# Evidence the controls above cannot be judged on (digital_sovereignty.evidence); each entry names its control.
+_unreadable_evidence := ev.by_domain.infrastructure_sovereignty
+
+violations contains v if some v in _unreadable_evidence

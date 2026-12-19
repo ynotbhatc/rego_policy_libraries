@@ -30,6 +30,11 @@ upstream condition the run aborts, so an override is re-read instead of silently
     SECUPD-A_a.5   CommonCryptoLib minimum version: SAP's regex needs a trailing blank after the version (the
                    CSA store pads it); the input contract supplies the bare version, so compare versions.
 
+Applicability (JOINS below): a <joinstore> of a check says on which systems SAP evaluates it ("kernel < 7.40", "when
+dynp/confirmskip1screen is ALL"). Where the facts decide it, the generated rule sets the check aside
+(`not_applicable_ids`, status not_applicable) only on evidence that it does not apply; a missing or unrecognised
+value keeps the check. A join this table does not know, or one whose text changed, stops the run.
+
 Hand-written rules live in sap_abap_baseline_manual.rego; a `# MANUAL-CHECK: <id>` comment there claims the id,
 and this importer marks it `basis: hand_written` instead of generating (or giving up on) it.
 
@@ -68,6 +73,84 @@ CONDITION_OVERRIDES = {
         "dnf": [[(False, 'ver_ge(v, "8.5.39")')]],
         "why": "SAP's regex requires a blank after the version and stops at major 8; compared as a version instead.",
     },
+}
+# check id -> (SAP's join conditions as published, [Rego bodies that each show the check does NOT apply], note).
+# An empty list keeps the check in scope always; the note says why.
+def _rel(op):
+    """A release at the front of the value ("793_REL", "757"), compared as SAP does on its first three digits."""
+    return [f"regex.match(`^[0-9]{{3}}([^0-9]|$)`, j)", f"to_number(substring(j, 0, 3)) {op}"]
+
+
+_KREL = 'j := fact("kernel", "KERN_REL")'
+_BASIS = 'j := fact("software_components", "SAP_BASIS")'
+
+
+def _par(name):
+    return f'j := fact("profile_parameters", {json.dumps(name)})'
+
+
+_BASIS_LT_740 = {"COMPONENT = 'SAP_BASIS' and lpad(VERSION,3,'0') < '740'"}
+_SELF = "the join is the parameter itself (SAP reports an unset one elsewhere); an unset parameter stays a finding"
+JOINS = {
+    "AUDIT-A_a.1p": (_BASIS_LT_740, [[_BASIS, *_rel(">= 740")]], ""),
+    "AUDIT-A_a.3p": (_BASIS_LT_740, [[_BASIS, *_rel(">= 740")]], ""),
+    "AUDIT-A_a.4p": (_BASIS_LT_740, [[_BASIS, *_rel(">= 740")]], ""),
+    "AUDIT-A_a.5p": (_BASIS_LT_740, [[_BASIS, *_rel(">= 740")]], ""),
+    "AUDIT-A_a.6p": (_BASIS_LT_740, [[_BASIS, *_rel(">= 740")]], ""),
+    "AUDIT-A_c.1b": ({"NAME = 'icm/HTTP/logging_0' and VALUE like '%'"}, [], _SELF),
+    "AUDIT-A_c.2b": ({"NAME = 'icm/HTTP/logging_client_0' and VALUE like '%'"}, [], _SELF),
+    "AUDIT-A_c.3b": ({"NAME = 'icm/security_log' and VALUE like '%'"}, [], _SELF),
+    "AUDIT-A_d.1b": ({"NAME = 'ms/HTTP/logging_0' and VALUE like '%'"}, [], _SELF),
+    "DISCL-O_b.1": ({"COMPONENT = 'SAP_BASIS' and substring(VERSION,0,3) >= '740'"}, [[_BASIS, *_rel("< 740")]], ""),
+    "DISCL-O_b.2": ({"COMPONENT = 'SAP_BASIS' and substring(VERSION,0,3) < '740'",
+                     "COMPONENT = 'SAP_BASIS' and substring(VERSION,0,3) >= '740'"}, [], "one variant per release: VARIANT_GUARDS"),
+    "DISCL-O_e": ({"NAME = 'KERN_REL' and (substring(VALUE,0,3) < '916' )"}, [[_KREL, *_rel(">= 916")]], ""),
+    "FILE-A_a.1": ({"COMPONENT = 'SAP_BASIS' and VERSION like '%'"}, [], "true on every ABAP system"),
+    "FILE-A_a.2": ({"AREA = 'SAP_ITSAMOperatingSystem' and NAME = 'PPMSName' and VALUE like 'WINDOWS%'"}, [],
+                   "Windows only; the input contract has no operating-system fact, so the check stays in scope"),
+    "MSGSRV-A_d.1": ({"NAME = 'system/secure_communication' and VALUE != 'ON'"},
+                     [[_par("system/secure_communication"), 'j == "ON"']], ""),
+    "MSGSRV-A_d.3": ({"NAME = 'system/secure_communication' and VALUE = 'ON'"},
+                     [[_par("system/secure_communication"), 'j == "OFF"']], ""),
+    "NETENC-A_c.2b": ({"NAME = 'snc/accept_insecure_rfc' and VALUE = '0'"},
+                      [[_par("snc/accept_insecure_rfc"), 'j in {"1", "U"}']], ""),
+    "NETENC-A_e": ({"( COMPONENT = 'SAP_BASIS' and VERSION = '740' and SP >= '0008' ) OR ( COMPONENT = 'SAP_BASIS' and VERSION > '740' )"},
+                   [[_BASIS, *_rel("< 740")]], "7.40 below SP 8 stays in scope: the contract has no support package"),
+    "PWDPOL-A_l": ({"NAME = 'login/disable_password_logon' and VALUE = '1'"},
+                   [[_par("login/disable_password_logon"), 'j in {"0", "2"}']], ""),
+    "RFCGW-A_c.1": ({"NAME = 'KERN_REL' and substring(VALUE,0,3) < '740'"}, [[_KREL, *_rel(">= 740")]], ""),
+    "RFCGW-A_c.2": ({"NAME = 'KERN_REL' and substring(VALUE,0,3) >= '740'"}, [[_KREL, *_rel("< 740")]], ""),
+    "SCRIPT-A_a.3": ({"NAME = 'sapgui/user_scripting' and VALUE = 'TRUE'"},
+                     [[_par("sapgui/user_scripting"), 'j == "FALSE"']], ""),
+    "SSO-A_d": ({"NAME = 'KERN_REL' and substring(VALUE,0,3) < '916'",
+                 "NAME = 'KERN_REL' and substring(VALUE,0,3) >= '916'"}, [], "one variant per release: VARIANT_GUARDS"),
+    "STDUSR-A_a.7": ({"NAME = 'KERN_REL' and (substring(VALUE,0,3) >= '790' )"}, [[_KREL, *_rel("< 790")]], ""),
+    # The two dynp parameters: one is ALL, the other OFF or empty. Each check is set aside only by the state in which
+    # its sibling decides, so a pair of values SAP does not name (both "0") fails instead of matching no check.
+    "USRCTR-A_a.1": ({"NAME = 'dynp/confirmskip1screen' and (VALUE = 'OFF' OR Length(VALUE) = '0' )"},
+                     [[_par("dynp/confirmskip1screen"), 'j == "ALL"']], ""),
+    "USRCTR-A_a.2": ({"NAME = 'dynp/confirmskip1screen' and VALUE = 'ALL'"},
+                     [[_par("dynp/confirmskip1screen"), 'j in {"OFF", ""}']], ""),
+    "USRCTR-A_a.3": ({"NAME = 'dynp/checkskip1screen' and (VALUE = 'OFF' OR Length(VALUE) = '0' )"},
+                     [[_par("dynp/checkskip1screen"), 'j == "ALL"']], ""),
+    "USRCTR-A_a.4": ({"NAME = 'dynp/checkskip1screen' and VALUE = 'ALL'"},
+                     [[_par("dynp/checkskip1screen"), 'j in {"OFF", ""}']], ""),
+}
+# Checks SAP publishes as several variants with different joins: one value for old releases, another for new ones. Each
+# variant's condition counts only with the evidence that its join holds (the guard), so a value meant for one release
+# does not pass on another, and an unknown release passes only a variant whose guard is empty (a value every variant
+# accepts). {check id: ({join text: guard body}, the text that covers all variants)}. A check with several variants
+# that is not listed here stops the run.
+VARIANT_GUARDS = {
+    "DISCL-O_b.2": ({
+        "COMPONENT = 'SAP_BASIS' and substring(VERSION,0,3) < '740'": [_BASIS, *_rel("< 740")],
+        "COMPONENT = 'SAP_BASIS' and substring(VERSION,0,3) >= '740'": [_BASIS, *_rel(">= 740")],
+    }, "Profile parameter: wdisp/permission_table names the table file below SAP_BASIS 7.40 and is NOT used from 7.40 "
+       "(needs software_components.SAP_BASIS)"),
+    "SSO-A_d": ({
+        "NAME = 'KERN_REL' and substring(VALUE,0,3) < '916'": [_KREL, *_rel("< 916")],
+        "NAME = 'KERN_REL' and substring(VALUE,0,3) >= '916'": [],
+    }, None),
 }
 REQ_RE = re.compile(r"SAP Security Baseline requirement:\s+([A-Z]+-[A-Z])\s*:\s*(.+)")
 PRIO_RE = re.compile(r"^\[(p[123])-(CRITICAL|STANDARD|EXTENDED)\]\s*(.*)$", re.S)
@@ -444,6 +527,7 @@ def read_policy(path: pathlib.Path):
                 "not_found": ci.get("not_found", ""),
                 "system_attributes": ci.get("system_attributes", ""),
                 "compliant": " ".join(comp.text.split()) if comp is not None and comp.text else "",
+                "joins": [" ".join((j.findtext("joincompliant") or "").split()) for j in ci.findall("joinstore")],
                 "policy": root.get("id"),
                 "policy_desc": root.get("desc"),
                 "requirement": req_id,
@@ -451,6 +535,10 @@ def read_policy(path: pathlib.Path):
                 "file": path.name,
             })
     return items
+
+
+def joins_of(rows) -> set[str]:
+    return {j for r in rows for j in r["joins"]}
 
 
 def rego_ident(check_id: str) -> str:
@@ -505,6 +593,10 @@ def build(source: pathlib.Path, commit: str, manual_ids: set[str]):
                     exprs.append(r["compliant"])
             fact_key, basis = NAME_VALUE_STORES[nv_rows[0]["store"]]
             try:
+                guards, guard_text = VARIANT_GUARDS.get(cid, ({}, None))
+                if len({tuple(r["joins"]) for r in nv_rows if r["store"] == nv_rows[0]["store"]}) > 1 and joins_of(nv_rows) != set(guards):
+                    raise SystemExit(f"{cid}: variants with different join conditions; add them to VARIANT_GUARDS")
+                guard_of = {r["compliant"]: [g for j in r["joins"] for g in guards.get(j, [])] for r in nv_rows}
                 parts = [translate(e) for e in exprs]
                 kinds = {p[0] for p in parts}
                 names = {p[1] for p in parts}
@@ -512,8 +604,9 @@ def build(source: pathlib.Path, commit: str, manual_ids: set[str]):
                     raise Untranslatable("variants target different parameters")
                 kind, name = parts[0][0], parts[0][1]
                 dnf = []
-                for p in parts:
+                for e, p in zip(exprs, parts):
                     for conj in p[2]:
+                        conj = [(False, g) for g in guard_of[e]] + list(conj)
                         if conj not in dnf:
                             dnf.append(conj)
                 if len(exprs) > 1:
@@ -523,10 +616,14 @@ def build(source: pathlib.Path, commit: str, manual_ids: set[str]):
                     if dnf != override["replaces"]:
                         raise SystemExit(f"{cid}: SAP's condition changed ({dnf!r}); re-read CONDITION_OVERRIDES")
                     dnf = override["dnf"]
+                joins = joins_of(nv_rows)
+                known, set_aside, _ = JOINS.get(cid, (set(), [], ""))
+                if joins != known:
+                    raise SystemExit(f"{cid}: SAP's join condition is new or changed ({sorted(joins)!r}); re-read JOINS")
                 not_found_ok = any(r["not_found"] == "positive" for r in nv_rows)
                 row.update(assessable=True, basis=basis, parameter=name,
                            parameter_match="exact" if kind == "exact" else "regex")
-                rules.append(emit_rule(cid, text, level, fact_key, kind, name, dnf, not_found_ok, len(exprs)))
+                rules.append(emit_rule(cid, guard_text or text, level, fact_key, kind, name, dnf, not_found_ok, len(exprs), set_aside, bool(guards)))
                 stats["translated"] += 1
             except Untranslatable as e:
                 row["reason"] = f"condition not translatable in v1: {e}"
@@ -542,12 +639,14 @@ def build(source: pathlib.Path, commit: str, manual_ids: set[str]):
     return registry, rules, stats
 
 
-def emit_rule(cid, text, level, fact_key, kind, name, dnf, not_found_ok, nvariants) -> str:
+def emit_rule(cid, text, level, fact_key, kind, name, dnf, not_found_ok, nvariants, set_aside=(), guarded=False) -> str:
     ident = rego_ident(cid)
     short = text if len(text) <= 160 else text[:157] + "..."
     short = short.replace('"', "'")
     out = [f"# {cid} [{level}] {short}"]
-    if nvariants > 1:
+    if guarded:
+        out.append("# SAP publishes one variant per release; each counts only on evidence of its release.")
+    elif nvariants > 1:
         out.append(f"# SAP publishes {nvariants} variants of this check; a value that satisfies any of them passes.")
     if kind == "exact":
         out += [
@@ -581,6 +680,10 @@ def emit_rule(cid, text, level, fact_key, kind, name, dnf, not_found_ok, nvarian
         ]
         for conj in dnf:
             out += [f"{ident}_row(v) if {{"] + ["\t" + lit_rego(neg, e) for neg, e in conj] + ["}"]
+    for body in set_aside:
+        out += [f"not_applicable_ids contains {rego_str(cid)} if {{"] + ["\t" + b for b in body] + ["}"]
+    if set_aside:
+        out += [f"{ident} if {rego_str(cid)} in not_applicable_ids"]
     return "\n".join(out) + "\n"
 
 

@@ -2,24 +2,118 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ynotbhatc.github.io/rego_policy_libraries/schemas/input/essential_eight/schema.json",
  "title": "Input facts for essential_eight",
- "description": "Input paths referenced in the sources of frameworks/regional/essential_eight/. No all-pass test fixture was found for this key, so no types are given and nothing is marked required. Names the module reads through a local alias are not listed.",
+ "description": "Facts the module in frameworks/regional/essential_eight/ reads: every input reference found in its sources, with the shape and types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static scan cannot tell required evidence from optional. Names the module reads through a local alias appear only if the fixture carries them.",
  "x-framework-key": "essential_eight",
  "x-entrypoint": "data.essential_eight.main.compliance_report",
- "x-derivation": "paths-only",
+ "x-derivation": "static-scan+fixture",
  "x-source": [
   "frameworks/regional/essential_eight/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
+ "x-fixture": "data.essential_eight.all_pass_test.all_pass_e8",
  "type": "object",
  "properties": {
   "essential_eight": {
    "description": "Read in application_control.rego, essential_eight_main.rego, multi_factor_authentication.rego, office_macros.rego and 5 more.",
+   "type": "object",
    "properties": {
     "application_control": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "requirements": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "AC-ML1-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "AC-ML1-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "AC-ML2-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "AC-ML2-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "AC-ML2-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "AC-ML2-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "AC-ML3-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "AC-ML3-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "AC-ML3-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "AC-ML3-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "AC-ML3-5": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       },
        "additionalProperties": {
         "description": "Read in application_control.rego."
        },
@@ -29,9 +123,93 @@
     },
     "multi_factor_authentication": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "requirements": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "MFA-ML1-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "MFA-ML1-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "MFA-ML1-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "MFA-ML1-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "MFA-ML2-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "MFA-ML2-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "MFA-ML2-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "MFA-ML3-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "MFA-ML3-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "MFA-ML3-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       },
        "additionalProperties": {
         "description": "Read in multi_factor_authentication.rego."
        },
@@ -41,9 +219,93 @@
     },
     "office_macros": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "requirements": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "OM-ML1-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "OM-ML1-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "OM-ML1-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "OM-ML1-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "OM-ML2-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "OM-ML2-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "OM-ML3-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "OM-ML3-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "OM-ML3-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "OM-ML3-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       },
        "additionalProperties": {
         "description": "Read in office_macros.rego."
        },
@@ -53,9 +315,117 @@
     },
     "patch_applications": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "requirements": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "PA-ML1-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML1-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML1-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML1-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML1-5": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML1-6": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML1-7": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML2-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML2-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML2-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML3-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML3-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "PA-ML3-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       },
        "additionalProperties": {
         "description": "Read in patch_applications.rego."
        },
@@ -65,9 +435,109 @@
     },
     "patch_operating_systems": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "requirements": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "POS-ML1-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "POS-ML1-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "POS-ML1-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "POS-ML1-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "POS-ML1-5": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "POS-ML1-6": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "POS-ML1-7": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "POS-ML2-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "POS-ML2-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "POS-ML3-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "POS-ML3-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "POS-ML3-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       },
        "additionalProperties": {
         "description": "Read in patch_operating_systems.rego."
        },
@@ -77,9 +547,77 @@
     },
     "regular_backups": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "requirements": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "RB-ML1-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RB-ML1-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RB-ML1-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RB-ML1-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RB-ML2-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RB-ML2-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RB-ML3-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RB-ML3-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       },
        "additionalProperties": {
         "description": "Read in regular_backups.rego."
        },
@@ -89,9 +627,141 @@
     },
     "restrict_admin_privileges": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "requirements": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "RAP-ML1-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML1-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML1-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML1-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML1-5": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML2-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML2-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML2-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML2-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML2-5": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML2-6": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML2-7": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML3-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML3-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML3-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "RAP-ML3-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       },
        "additionalProperties": {
         "description": "Read in restrict_admin_privileges.rego."
        },
@@ -101,9 +771,141 @@
     },
     "user_application_hardening": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
      "properties": {
       "requirements": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "UAH-ML1-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML1-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML1-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML1-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML2-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML2-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML2-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML2-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML2-5": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML2-6": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML2-7": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML3-1": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML3-2": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML3-3": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML3-4": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        },
+        "UAH-ML3-5": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "type": "boolean",
+         "x-type-source": "fixture",
+         "examples": [
+          true
+         ]
+        }
+       },
        "additionalProperties": {
         "description": "Read in user_application_hardening.rego."
        },
@@ -128,20 +930,116 @@
   "essential_eight",
   "essential_eight.application_control",
   "essential_eight.application_control.requirements",
+  "essential_eight.application_control.requirements[\"AC-ML1-1\"]",
+  "essential_eight.application_control.requirements[\"AC-ML1-2\"]",
+  "essential_eight.application_control.requirements[\"AC-ML2-1\"]",
+  "essential_eight.application_control.requirements[\"AC-ML2-2\"]",
+  "essential_eight.application_control.requirements[\"AC-ML2-3\"]",
+  "essential_eight.application_control.requirements[\"AC-ML2-4\"]",
+  "essential_eight.application_control.requirements[\"AC-ML3-1\"]",
+  "essential_eight.application_control.requirements[\"AC-ML3-2\"]",
+  "essential_eight.application_control.requirements[\"AC-ML3-3\"]",
+  "essential_eight.application_control.requirements[\"AC-ML3-4\"]",
+  "essential_eight.application_control.requirements[\"AC-ML3-5\"]",
   "essential_eight.multi_factor_authentication",
   "essential_eight.multi_factor_authentication.requirements",
+  "essential_eight.multi_factor_authentication.requirements[\"MFA-ML1-1\"]",
+  "essential_eight.multi_factor_authentication.requirements[\"MFA-ML1-2\"]",
+  "essential_eight.multi_factor_authentication.requirements[\"MFA-ML1-3\"]",
+  "essential_eight.multi_factor_authentication.requirements[\"MFA-ML1-4\"]",
+  "essential_eight.multi_factor_authentication.requirements[\"MFA-ML2-1\"]",
+  "essential_eight.multi_factor_authentication.requirements[\"MFA-ML2-2\"]",
+  "essential_eight.multi_factor_authentication.requirements[\"MFA-ML2-3\"]",
+  "essential_eight.multi_factor_authentication.requirements[\"MFA-ML3-1\"]",
+  "essential_eight.multi_factor_authentication.requirements[\"MFA-ML3-2\"]",
+  "essential_eight.multi_factor_authentication.requirements[\"MFA-ML3-3\"]",
   "essential_eight.office_macros",
   "essential_eight.office_macros.requirements",
+  "essential_eight.office_macros.requirements[\"OM-ML1-1\"]",
+  "essential_eight.office_macros.requirements[\"OM-ML1-2\"]",
+  "essential_eight.office_macros.requirements[\"OM-ML1-3\"]",
+  "essential_eight.office_macros.requirements[\"OM-ML1-4\"]",
+  "essential_eight.office_macros.requirements[\"OM-ML2-1\"]",
+  "essential_eight.office_macros.requirements[\"OM-ML2-2\"]",
+  "essential_eight.office_macros.requirements[\"OM-ML3-1\"]",
+  "essential_eight.office_macros.requirements[\"OM-ML3-2\"]",
+  "essential_eight.office_macros.requirements[\"OM-ML3-3\"]",
+  "essential_eight.office_macros.requirements[\"OM-ML3-4\"]",
   "essential_eight.patch_applications",
   "essential_eight.patch_applications.requirements",
+  "essential_eight.patch_applications.requirements[\"PA-ML1-1\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML1-2\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML1-3\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML1-4\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML1-5\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML1-6\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML1-7\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML2-1\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML2-2\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML2-3\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML3-1\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML3-2\"]",
+  "essential_eight.patch_applications.requirements[\"PA-ML3-3\"]",
   "essential_eight.patch_operating_systems",
   "essential_eight.patch_operating_systems.requirements",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML1-1\"]",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML1-2\"]",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML1-3\"]",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML1-4\"]",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML1-5\"]",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML1-6\"]",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML1-7\"]",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML2-1\"]",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML2-2\"]",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML3-1\"]",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML3-2\"]",
+  "essential_eight.patch_operating_systems.requirements[\"POS-ML3-3\"]",
   "essential_eight.regular_backups",
   "essential_eight.regular_backups.requirements",
+  "essential_eight.regular_backups.requirements[\"RB-ML1-1\"]",
+  "essential_eight.regular_backups.requirements[\"RB-ML1-2\"]",
+  "essential_eight.regular_backups.requirements[\"RB-ML1-3\"]",
+  "essential_eight.regular_backups.requirements[\"RB-ML1-4\"]",
+  "essential_eight.regular_backups.requirements[\"RB-ML2-1\"]",
+  "essential_eight.regular_backups.requirements[\"RB-ML2-2\"]",
+  "essential_eight.regular_backups.requirements[\"RB-ML3-1\"]",
+  "essential_eight.regular_backups.requirements[\"RB-ML3-2\"]",
   "essential_eight.restrict_admin_privileges",
   "essential_eight.restrict_admin_privileges.requirements",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML1-1\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML1-2\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML1-3\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML1-4\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML1-5\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML2-1\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML2-2\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML2-3\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML2-4\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML2-5\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML2-6\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML2-7\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML3-1\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML3-2\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML3-3\"]",
+  "essential_eight.restrict_admin_privileges.requirements[\"RAP-ML3-4\"]",
   "essential_eight.user_application_hardening",
   "essential_eight.user_application_hardening.requirements",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML1-1\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML1-2\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML1-3\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML1-4\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML2-1\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML2-2\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML2-3\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML2-4\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML2-5\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML2-6\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML2-7\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML3-1\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML3-2\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML3-3\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML3-4\"]",
+  "essential_eight.user_application_hardening.requirements[\"UAH-ML3-5\"]",
   "essential_eight[\"<strat>\"].requirements"
  ]
 }
