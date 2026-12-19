@@ -35,7 +35,7 @@ _arr(x) := [] if not is_array(x)
 # the negation), so a row without the field used to drop out of the check. Fields are read with object.get() (absent
 # -> "", never an approved value), the list defaults to [] when missing, and a percentage or limit that is not a
 # number counts as over the limit: absence counts against the row (fail closed).
-approved := object.get(_input, "approved_jurisdictions", [])
+approved := ev.approved_jurisdictions
 
 # A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
 # another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
@@ -230,7 +230,7 @@ dns_sovereignty if {
 default dns_in_jurisdiction := false
 
 dns_in_jurisdiction if {
-	input.network_infrastructure.dns_provider.location_country in input.approved_jurisdictions
+	input.network_infrastructure.dns_provider.location_country in ev.approved_jurisdictions
 }
 
 # CDN caches must only be in approved regions for regulated data

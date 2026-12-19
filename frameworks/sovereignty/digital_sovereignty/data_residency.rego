@@ -74,10 +74,10 @@ _list(name) := v if {
 _named(name) := [x |
 	some x in _list(name)
 	is_string(x)
-	trim_space(x) != ""
+	not lower(trim_space(x)) in {"", "true", "false", "yes", "no", "null"}
 ]
 
-approved := _named("approved_jurisdictions")
+approved := ev.approved_jurisdictions
 
 approved_regions := _named("approved_cloud_regions")
 
@@ -169,7 +169,7 @@ sovereign_data_not_in_public_cloud if {
 known_resource_ids := {r.resource_id |
 	some r in resources
 	is_string(r.resource_id)
-	trim_space(r.resource_id) != ""
+	not lower(trim_space(r.resource_id)) in {"", "true", "false", "yes", "no", "null"}
 }
 
 regulated_target(entry) if {

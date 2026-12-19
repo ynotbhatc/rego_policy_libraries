@@ -74,3 +74,12 @@ test_null_rows_and_null_jurisdictions_pass_no_control if {
 		v.control == c
 	}
 }
+
+# [null] is no approved jurisdiction in any domain (it made a row with a null country count as inside): the fixture
+# with its list replaced by [null] fails every control that compares a country with the list.
+test_null_approved_jurisdictions_is_not_a_jurisdiction if {
+	inp := object.union(all_pass_test.digital_sovereignty_all_pass, {"approved_jurisdictions": [null, true, ""]})
+	r := main.compliance_report with input as inp
+	r.compliant == false
+	r.failed_controls > 20
+}
