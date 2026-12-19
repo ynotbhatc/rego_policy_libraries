@@ -7,7 +7,7 @@ OPA ?= opa
 
 help:
 	@echo "Targets:"
-	@echo "  make dev           Contributor setup: .venv with OPA and the script dependencies (no sudo)"
+	@echo "  make dev           Contributor setup: .venv with OPA and the script dependencies, then one module's tests (no sudo)"
 	@echo "  make test          Run the full opa test suite (same as CI)"
 	@echo "  make lint          Check syntax of all .rego files"
 	@echo "  make metadata      Verify every package carries a conforming METADATA block"

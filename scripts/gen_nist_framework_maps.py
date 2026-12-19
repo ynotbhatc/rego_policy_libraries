@@ -14,12 +14,14 @@ Maps written (each `<framework id> -> [NIST SP 800-53 Rev 5 ids]`, ids as the li
                     requirement is carried into, and nist_800_171_r3 gives their source controls. The per-practice chain
                     (r2, r3, NIST's label) is in the entry's `chain`; the six Rev 2 requirements NIST withdrew with no
                     successor are in `not_joined` with the reason. Withdrawal texts are checked against the CPRT export.
+                    Eight practices whose Rev 3 requirement in the same slot states a different duty take the controls
+                    NIST gives for the Rev 2 requirement itself (SP 800-171 Rev 2, Appendix D): see R2_DIRECT.
 
 and `catalog_800_53` (top level of data.json): every control and enhancement id of the NIST SP 800-53 Rev 5.2.0
 OSCAL catalog, active and withdrawn, so a mapped id can be checked against the catalog. Every mapped id must be an
 active catalog id or the build stops.
 
-All five sources are works of NIST (US government, not subject to copyright in the United States). Each is fetched
+All six sources are works of NIST (US government, not subject to copyright in the United States). Each is fetched
 from a pinned URL and verified against a pinned sha256; a source that no longer matches stops the build, so a change
 upstream is reviewed, never taken silently. Downloads are cached outside the repository (default
 ~/.cache/rego_policy_libraries/framework_maps, or --cache DIR).
@@ -92,6 +94,15 @@ SOURCES = {
         "published": "2024-05",  # supplement to SP 800-171 Rev 3 (May 2024); the file's docProps modified date is 2024-05-14
         "verified": "2026-12-05",
         "catalog_page": "https://csrc.nist.gov/pubs/sp/800/171/r3/final",
+    },
+    "sp800_171_r2": {
+        "title": "SP 800-171 Rev 2 (February 2020, updated 2021-01-28), Appendix D: Mapping Tables",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r2.pdf",
+        "sha256": "298bdbfcf6a4890a564b225c893230a0b32b2e69e3b98dd898aaeb1d544c5e12",
+        "file": "NIST.SP.800-171r2.pdf",
+        "published": "2020-02",
+        "verified": "2026-12-20",
+        "catalog_page": "https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final",
     },
 }
 CIS_PAGE = "https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-mapping-to-nist-sp-800-53-rev-5"
@@ -422,6 +433,29 @@ CMMC_SOURCE_NOTES = [
     "Column P ('Summary of Change(s)') is not read: it is free text and in places disagrees with the Rev 3 column (it "
     "lists 03.05.09 as incorporated into 03.05.07, where the Rev 3 column gives 'Consistency with SP 800-53.').",
 ]
+# Eight practices are NOT read through Rev 3: the Rev 3 requirement in the same slot states a different duty (Rev 2
+# 3.3.3 is "review and update logged events", Rev 3 03.03.03 is audit record generation), so its source controls would
+# put a benchmark gap on the wrong practice. They take the controls NIST prints for the Rev 2 requirement itself, in
+# SP 800-171 Rev 2 Appendix D. The tables were read by hand from the pinned PDF (2026-12-20). A basic-requirement pair
+# (3.1.1 and 3.1.2, 3.3.1 and 3.3.2, 3.5.1 and 3.5.2) shares one cell of controls there: NIST does not divide them, so
+# both members take the whole cell. Table ids are SP 800-53 Rev 4; R4_WITHDRAWN carries the two that Rev 5 withdrew.
+# {Rev 2 id: (table, page, [Rev 4 ids as printed])}
+R2_KIND = "Rev 2 Appendix D, not read through Rev 3"
+_D3_PAIR = ["AU-2", "AU-3", "AU-3(1)", "AU-6", "AU-11", "AU-12"]
+_D5_PAIR = ["IA-2", "IA-3", "IA-5"]
+R2_DIRECT = {
+    "3.1.1": ("D-1", 62, ["AC-2", "AC-3", "AC-17"]),
+    "3.3.1": ("D-3", 66, _D3_PAIR),
+    "3.3.2": ("D-3", 66, _D3_PAIR),
+    "3.3.3": ("D-3", 66, ["AU-2(3)"]),
+    "3.3.7": ("D-3", 66, ["AU-8", "AU-8(1)"]),
+    "3.4.8": ("D-4", 69, ["CM-7(4)", "CM-7(5)"]),
+    "3.5.1": ("D-5", 70, _D5_PAIR),
+    "3.5.2": ("D-5", 70, _D5_PAIR),
+}
+# NIST's own Rev 4 -> Rev 5 statements (scripts/nist_800_53_r4_to_r5.json, withdrawn_in_rev5), checked at build time.
+R4_WITHDRAWN = {"AU-2(3)": ("Incorporated into AU-2", "AU-2"), "AU-8(1)": ("Moved to SC-45(1)", "SC-45(1)")}
+R4_TO_R5 = ROOT / "scripts" / "nist_800_53_r4_to_r5.json"
 _R3_ID = re.compile(r"03\.\d\d[. ]\d\d")
 
 
@@ -491,6 +525,10 @@ def build_cmmc(b, cprt, r3_entry, catalog):
             by_r2[r2] = {"label": CHANGE_COLS[changes[0]], "succ": [r3], "odp": "M" in flags}
     if sorted(by_r2, key=dotted_key) != R2_IDS or notes_seen != {0, 1, 2}:
         raise Stop(f"{key}: the sheet does not give each of the 110 Rev 2 requirements exactly once, as expected")
+    stated = json.loads(R4_TO_R5.read_text())["nist_800_53_r4_to_r5"]["withdrawn_in_rev5"]
+    r4_used = {c for _, _, cs in R2_DIRECT.values() for c in cs}
+    if {c: stated[c] for c in r4_used if c in stated} != {c: v[0] for c, v in R4_WITHDRAWN.items()}:
+        raise Stop(f"{key}: the Rev 4 controls of R2_DIRECT that Rev 5 withdrew are not the ones R4_WITHDRAWN carries")
     fmap, chain, not_joined, kinds = {}, {}, {}, {}
     for r2 in R2_IDS:
         e = by_r2[r2]
@@ -506,6 +544,18 @@ def build_cmmc(b, cprt, r3_entry, catalog):
             kind = "carried, renumbered" if e["succ"][0] != "03." + ".".join(f"{int(p):02d}" for p in r2.split(".")[1:]) \
                 else "carried"
             rel = e["label"] + ("; new organization-defined parameter(s)" if e["odp"] else "")
+        if r2 in R2_DIRECT:
+            if kind != "carried":
+                raise Stop(f"{key}: {r2} is read from Rev 2 Appendix D but NIST no longer carries it under the same number")
+            table, page, r4 = R2_DIRECT[r2]
+            kinds[R2_KIND] = kinds.get(R2_KIND, 0) + 1
+            fmap[pid] = [R4_WITHDRAWN[c][1] if c in R4_WITHDRAWN else c for c in r4]
+            chain[pid] = {"r2": r2, "r3": [], "relationship": rel, "r3_not_followed": e["succ"],
+                          "r2_table": f"SP 800-171 Rev 2 Table {table}, page {page}", "r2_table_controls_rev4": r4}
+            carried = {c: R4_WITHDRAWN[c][0] for c in r4 if c in R4_WITHDRAWN}
+            if carried:
+                chain[pid]["rev4_to_rev5"] = carried
+            continue
         kinds[kind] = kinds.get(kind, 0) + 1
         link = {"r2": r2, "r3": e["succ"], "relationship": rel}
         if e.get("cprt"):
@@ -517,17 +567,20 @@ def build_cmmc(b, cprt, r3_entry, catalog):
             continue
         fmap[pid] = [c for s in e["succ"] for c in r3map[s]]
         chain[pid] = link
-    expected = {"carried": 77, "carried, renumbered": 1, "incorporated into": 21, "addressed by": 5,
+    expected = {"carried": 69, R2_KIND: 8, "carried, renumbered": 1, "incorporated into": 21, "addressed by": 5,
                 "withdrawn, no successor": 6}
     if kinds != expected:
         raise Stop(f"{key}: relationship counts {kinds} are not {expected}; review the source before updating them")
     entry = finish(
         key, f"CMMC Level 2 practice -> NIST SP 800-53 Rev 5, composed through SP 800-171 Rev 2 -> Rev 3 -> source "
-             f"controls ({len(fmap)} of 110 practices joined)",
+             f"controls, or Rev 2 Appendix D where the Rev 3 duty differs ({len(fmap)} of 110 practices joined)",
         f"Composed from two NIST statements: (1) {src['title']}: {src['url']} (sha256 {src['sha256']}); (2) the "
-        f"nist_800_171_r3 map in this file (NIST's CPRT export of SP 800-171 Rev 3, source controls)",
+        f"nist_800_171_r3 map in this file (NIST's CPRT export of SP 800-171 Rev 3, source controls). "
+        f"Eight practices instead: {SOURCES['sp800_171_r2']['title']}: {SOURCES['sp800_171_r2']['url']} "
+        f"(sha256 {SOURCES['sp800_171_r2']['sha256']})",
         "CMMC Level 2 practice (DD.L2-3.F.N, the SP 800-171 Rev 2 requirement number) -> the source controls of the Rev 3 "
-        "requirement(s) NIST's change analysis carries it into. Level 1 practices read it through their Rev 2 "
+        "requirement(s) NIST's change analysis carries it into, or, for eight practices, the controls NIST prints for the "
+        "Rev 2 requirement. Level 1 practices read it through their Rev 2 "
         "requirements; the 24 Level 3 (SP 800-172) practices are not covered. " + SPINE_NOTE,
         fmap, {"practices": 110, "practices_joined": len(fmap), "practices_not_joined": len(not_joined),
                "relationships": dict(sorted(kinds.items())),
@@ -536,7 +589,15 @@ def build_cmmc(b, cprt, r3_entry, catalog):
                          "requirement(s) each Rev 2 requirement is carried into (unchanged, changed, or withdrawn and "
                          "'incorporated into' / 'addressed by' named requirements); (2) the nist_800_171_r3 map gives "
                          "each Rev 3 requirement's source controls. A practice takes the union of the source controls "
-                         "of every Rev 3 requirement NIST names for it. Neither NIST document states this composition"),
+                         "of every Rev 3 requirement NIST names for it. Neither NIST document states this composition. "
+                         "Exception: for eight practices the Rev 3 requirement in the same slot states a different "
+                         "duty, so they take the controls NIST prints for the Rev 2 requirement (SP 800-171 Rev 2, "
+                         "Appendix D), with withdrawn Rev 4 ids carried as NIST's Rev 4 to Rev 5 comparison states"),
+         "read_from_rev2": {"source_url": SOURCES["sp800_171_r2"]["url"],
+                            "source_sha256": SOURCES["sp800_171_r2"]["sha256"],
+                            "practices": [p for p, c in chain.items() if "r2_table" in c],
+                            "shared_cells": ("Appendix D gives 3.1.1/3.1.2, 3.3.1/3.3.2 and 3.5.1/3.5.2 one cell of "
+                                             "controls per pair and does not divide it; each practice takes the cell")},
          "relationship": ("NIST's change label per practice is on maps.cmmc_l2_via_800_171_r3.chain; a Rev 3 "
                           "requirement and its source controls are broader than the Rev 2 requirement (and an "
                           "'addressed by' set of several requirements is broader still), so the controls relate to "

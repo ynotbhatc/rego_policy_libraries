@@ -130,7 +130,7 @@ changed. Relay only what survives verification; don't paste raw dumps.
   aac.m365 collection, AAP extracts, the portal ingestion pipeline).
 
 **Vendor-neutrality / hygiene**
-- No lab IPs (`192.168.4.62` / `192.168.4.26`) in policies, tests, or
+- No lab IPs (private addresses of a real network) in policies, tests, or
   `sample_*_facts.json` fixtures — use `192.0.2.x` (RFC 5737) or `localhost`.
 - No customer names or environment specifics in the shared library.
 - Protected path: `enforcement/git/` changes need the

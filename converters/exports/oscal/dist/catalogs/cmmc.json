@@ -6212,7 +6212,7 @@
      },
      {
       "id": "cmmc-cmmc-34",
-      "title": "CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s; NIST's Rev 2 -> Rev 3 analysis, then NIST's Rev 3 source controls): %d mapped STIG rule(s) Open (%s); the practice ",
+      "title": "CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s%s): %d mapped STIG rule(s) Open (%s); the practice fails regardless of its domain facts",
       "props": [
        {
         "name": "label",
@@ -6238,7 +6238,7 @@
        {
         "id": "cmmc-cmmc-34_stmt",
         "name": "statement",
-        "prose": "CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s; NIST's Rev 2 -> Rev 3 analysis, then NIST's Rev 3 source controls): %d mapped STIG rule(s) Open (%s); the practice fails regardless of its domain facts"
+        "prose": "CMMC %s: benchmark results show a gap on SP 800-53 %s, joined by a composed map (%s%s): %d mapped STIG rule(s) Open (%s); the practice fails regardless of its domain facts"
        }
       ],
       "class": "compliance"

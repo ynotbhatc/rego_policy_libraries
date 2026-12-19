@@ -74,9 +74,10 @@ DATA_NAMES = ("data.json", "data.yaml", "data.yml")
 
 
 def root_args(tops):
-    """opa path arguments for top-level directories: `<dir>:<abs path>`, so a data file under the directory is
-    rooted at data.<dir>.<its path>, the same as from the repository root. Rego files are unaffected."""
-    return [f"{d}:{ROOT / d}" for d in sorted(tops)]
+    """opa path arguments for top-level directories: `<dir>:<dir>`, so a data file under the directory is rooted at
+    data.<dir>.<its path>, the same as from the repository root. Relative (opa runs with cwd=ROOT): an absolute path
+    would be the member names of the Rego files in the published bundle."""
+    return [f"{d}:{d}" for d in sorted(tops)]
 
 
 def data_files(tops):

@@ -11552,10 +11552,10 @@
 "map": {}
 },
 "cmmc_l2_via_800_171_r3": {
-"name": "CMMC Level 2 practice -> NIST SP 800-53 Rev 5, composed through SP 800-171 Rev 2 -> Rev 3 -> source controls (104 of 110 practices joined)",
-"source": "Composed from two NIST statements: (1) Analysis of Changes Between NIST SP 800-171 Rev. 2 and Rev. 3 (xlsx supplement to SP 800-171 Rev 3, sheet 'Change Analysis 800-171 R2-R3'): https://csrc.nist.gov/files/pubs/sp/800/171/r3/final/docs/sp800-171r2-to-r3-analysis.xlsx (sha256 ad0908f52945e316dec05a4032cbcaa75958eab2534d2627b3a89f696fb30b84); (2) the nist_800_171_r3 map in this file (NIST's CPRT export of SP 800-171 Rev 3, source controls)",
+"name": "CMMC Level 2 practice -> NIST SP 800-53 Rev 5, composed through SP 800-171 Rev 2 -> Rev 3 -> source controls, or Rev 2 Appendix D where the Rev 3 duty differs (104 of 110 practices joined)",
+"source": "Composed from two NIST statements: (1) Analysis of Changes Between NIST SP 800-171 Rev. 2 and Rev. 3 (xlsx supplement to SP 800-171 Rev 3, sheet 'Change Analysis 800-171 R2-R3'): https://csrc.nist.gov/files/pubs/sp/800/171/r3/final/docs/sp800-171r2-to-r3-analysis.xlsx (sha256 ad0908f52945e316dec05a4032cbcaa75958eab2534d2627b3a89f696fb30b84); (2) the nist_800_171_r3 map in this file (NIST's CPRT export of SP 800-171 Rev 3, source controls). Eight practices instead: SP 800-171 Rev 2 (February 2020, updated 2021-01-28), Appendix D: Mapping Tables: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r2.pdf (sha256 298bdbfcf6a4890a564b225c893230a0b32b2e69e3b98dd898aaeb1d544c5e12)",
 "status": "authoritative",
-"granularity": "CMMC Level 2 practice (DD.L2-3.F.N, the SP 800-171 Rev 2 requirement number) -> the source controls of the Rev 3 requirement(s) NIST's change analysis carries it into. Level 1 practices read it through their Rev 2 requirements; the 24 Level 3 (SP 800-172) practices are not covered. The STIG -> 800-53 spine is at base-control granularity, so a mapped enhancement never gets a verdict through it and a framework id that maps to one is never 'satisfied' on benchmark results alone",
+"granularity": "CMMC Level 2 practice (DD.L2-3.F.N, the SP 800-171 Rev 2 requirement number) -> the source controls of the Rev 3 requirement(s) NIST's change analysis carries it into, or, for eight practices, the controls NIST prints for the Rev 2 requirement. Level 1 practices read it through their Rev 2 requirements; the 24 Level 3 (SP 800-172) practices are not covered. The STIG -> 800-53 spine is at base-control granularity, so a mapped enhancement never gets a verdict through it and a framework id that maps to one is never 'satisfied' on benchmark results alone",
 "generated_by": "scripts/gen_nist_framework_maps.py",
 "meta": {
 "publisher": "National Institute of Standards and Technology (NIST)",
@@ -11566,7 +11566,22 @@
 "verified": "2026-12-05",
 "licence": "Work of the US government (NIST); not subject to copyright in the United States (17 U.S.C. 105)",
 "catalog_page": "https://csrc.nist.gov/pubs/sp/800/171/r3/final",
-"composition": "two hops, each a NIST statement: (1) NIST's Rev 2 -> Rev 3 change analysis gives the Rev 3 requirement(s) each Rev 2 requirement is carried into (unchanged, changed, or withdrawn and 'incorporated into' / 'addressed by' named requirements); (2) the nist_800_171_r3 map gives each Rev 3 requirement's source controls. A practice takes the union of the source controls of every Rev 3 requirement NIST names for it. Neither NIST document states this composition",
+"composition": "two hops, each a NIST statement: (1) NIST's Rev 2 -> Rev 3 change analysis gives the Rev 3 requirement(s) each Rev 2 requirement is carried into (unchanged, changed, or withdrawn and 'incorporated into' / 'addressed by' named requirements); (2) the nist_800_171_r3 map gives each Rev 3 requirement's source controls. A practice takes the union of the source controls of every Rev 3 requirement NIST names for it. Neither NIST document states this composition. Exception: for eight practices the Rev 3 requirement in the same slot states a different duty, so they take the controls NIST prints for the Rev 2 requirement (SP 800-171 Rev 2, Appendix D), with withdrawn Rev 4 ids carried as NIST's Rev 4 to Rev 5 comparison states",
+"read_from_rev2": {
+"source_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r2.pdf",
+"source_sha256": "298bdbfcf6a4890a564b225c893230a0b32b2e69e3b98dd898aaeb1d544c5e12",
+"practices": [
+"AC.L2-3.1.1",
+"AU.L2-3.3.1",
+"AU.L2-3.3.2",
+"AU.L2-3.3.3",
+"AU.L2-3.3.7",
+"CM.L2-3.4.8",
+"IA.L2-3.5.1",
+"IA.L2-3.5.2"
+],
+"shared_cells": "Appendix D gives 3.1.1/3.1.2, 3.3.1/3.3.2 and 3.5.1/3.5.2 one cell of controls per pair and does not divide it; each practice takes the cell"
+},
 "relationship": "NIST's change label per practice is on maps.cmmc_l2_via_800_171_r3.chain; a Rev 3 requirement and its source controls are broader than the Rev 2 requirement (and an 'addressed by' set of several requirements is broader still), so the controls relate to the practice; they are not its equivalent",
 "second_hop": {
 "map": "nist_800_171_r3",
@@ -11597,29 +11612,29 @@
 "practices_joined": 104,
 "practices_not_joined": 6,
 "relationships": {
+"Rev 2 Appendix D, not read through Rev 3": 8,
 "addressed by": 5,
-"carried": 77,
+"carried": 69,
 "carried, renumbered": 1,
 "incorporated into": 21,
 "withdrawn, no successor": 6
 },
-"rev3_requirements_used": 79,
+"rev3_requirements_used": 73,
 "framework_ids": 104,
-"pairs": 205,
-"distinct_800_53_ids": 120,
+"pairs": 217,
+"distinct_800_53_ids": 122,
 "distinct_800_53_base_controls": 81,
 "framework_ids_with_a_base_control": 96,
 "references_to_withdrawn_controls_not_carried": 0
 },
-"map_sha256": "b8a5d5a3996246b6c800b1b5c2c443afa8d57d2e40f5b17d433de74c09187d37",
-"chain_sha256": "9b0862b42079dec727b32817ba33a288ecfd55f6b5257604ef5f1357b7966932"
+"map_sha256": "42e272be6ce62467234204f1f2e1a5e4e8534d453aca25938c2848fb3a1ac8d6",
+"chain_sha256": "bab2b0c4f5d085e3b50be83ced66892d82fe2f8811d051af4c89ce6a382907dc"
 },
 "map": {
 "AC.L2-3.1.1": [
 "AC-2",
-"AC-2(3)",
-"AC-2(5)",
-"AC-2(13)"
+"AC-3",
+"AC-17"
 ],
 "AC.L2-3.1.2": [
 "AC-3"
@@ -11722,15 +11737,23 @@
 "AT-2(3)"
 ],
 "AU.L2-3.3.1": [
-"AU-2"
-],
-"AU.L2-3.3.2": [
+"AU-2",
 "AU-3",
-"AU-3(1)"
-],
-"AU.L2-3.3.3": [
+"AU-3(1)",
+"AU-6",
 "AU-11",
 "AU-12"
+],
+"AU.L2-3.3.2": [
+"AU-2",
+"AU-3",
+"AU-3(1)",
+"AU-6",
+"AU-11",
+"AU-12"
+],
+"AU.L2-3.3.3": [
+"AU-2"
 ],
 "AU.L2-3.3.4": [
 "AU-5"
@@ -11743,7 +11766,8 @@
 "AU-7"
 ],
 "AU.L2-3.3.7": [
-"AU-8"
+"AU-8",
+"SC-45(1)"
 ],
 "AU.L2-3.3.8": [
 "AU-9",
@@ -11791,6 +11815,7 @@
 "CM-7(5)"
 ],
 "CM.L2-3.4.8": [
+"CM-7(4)",
 "CM-7(5)"
 ],
 "CM.L2-3.4.9": [
@@ -11807,10 +11832,13 @@
 ],
 "IA.L2-3.5.1": [
 "IA-2",
-"IA-11"
+"IA-3",
+"IA-5"
 ],
 "IA.L2-3.5.2": [
-"IA-3"
+"IA-2",
+"IA-3",
+"IA-5"
 ],
 "IA.L2-3.5.3": [
 "IA-2(1)",
@@ -12032,10 +12060,17 @@
 "chain": {
 "AC.L2-3.1.1": {
 "r2": "3.1.1",
-"r3": [
+"r3": [],
+"relationship": "Significant Change; new organization-defined parameter(s)",
+"r3_not_followed": [
 "03.01.01"
 ],
-"relationship": "Significant Change; new organization-defined parameter(s)"
+"r2_table": "SP 800-171 Rev 2 Table D-1, page 62",
+"r2_table_controls_rev4": [
+"AC-2",
+"AC-3",
+"AC-17"
+]
 },
 "AC.L2-3.1.2": {
 "r2": "3.1.2",
@@ -12208,24 +12243,52 @@
 },
 "AU.L2-3.3.1": {
 "r2": "3.3.1",
-"r3": [
+"r3": [],
+"relationship": "Significant Change; new organization-defined parameter(s)",
+"r3_not_followed": [
 "03.03.01"
 ],
-"relationship": "Significant Change; new organization-defined parameter(s)"
+"r2_table": "SP 800-171 Rev 2 Table D-3, page 66",
+"r2_table_controls_rev4": [
+"AU-2",
+"AU-3",
+"AU-3(1)",
+"AU-6",
+"AU-11",
+"AU-12"
+]
 },
 "AU.L2-3.3.2": {
 "r2": "3.3.2",
-"r3": [
+"r3": [],
+"relationship": "Significant Change",
+"r3_not_followed": [
 "03.03.02"
 ],
-"relationship": "Significant Change"
+"r2_table": "SP 800-171 Rev 2 Table D-3, page 66",
+"r2_table_controls_rev4": [
+"AU-2",
+"AU-3",
+"AU-3(1)",
+"AU-6",
+"AU-11",
+"AU-12"
+]
 },
 "AU.L2-3.3.3": {
 "r2": "3.3.3",
-"r3": [
+"r3": [],
+"relationship": "Significant Change",
+"r3_not_followed": [
 "03.03.03"
 ],
-"relationship": "Significant Change"
+"r2_table": "SP 800-171 Rev 2 Table D-3, page 66",
+"r2_table_controls_rev4": [
+"AU-2(3)"
+],
+"rev4_to_rev5": {
+"AU-2(3)": "Incorporated into AU-2"
+}
 },
 "AU.L2-3.3.4": {
 "r2": "3.3.4",
@@ -12250,10 +12313,19 @@
 },
 "AU.L2-3.3.7": {
 "r2": "3.3.7",
-"r3": [
+"r3": [],
+"relationship": "Significant Change; new organization-defined parameter(s)",
+"r3_not_followed": [
 "03.03.07"
 ],
-"relationship": "Significant Change; new organization-defined parameter(s)"
+"r2_table": "SP 800-171 Rev 2 Table D-3, page 66",
+"r2_table_controls_rev4": [
+"AU-8",
+"AU-8(1)"
+],
+"rev4_to_rev5": {
+"AU-8(1)": "Moved to SC-45(1)"
+}
 },
 "AU.L2-3.3.8": {
 "r2": "3.3.8",
@@ -12321,10 +12393,16 @@
 },
 "CM.L2-3.4.8": {
 "r2": "3.4.8",
-"r3": [
+"r3": [],
+"relationship": "Significant Change; new organization-defined parameter(s)",
+"r3_not_followed": [
 "03.04.08"
 ],
-"relationship": "Significant Change; new organization-defined parameter(s)"
+"r2_table": "SP 800-171 Rev 2 Table D-4, page 69",
+"r2_table_controls_rev4": [
+"CM-7(4)",
+"CM-7(5)"
+]
 },
 "CM.L2-3.4.9": {
 "r2": "3.4.9",
@@ -12339,17 +12417,31 @@
 },
 "IA.L2-3.5.1": {
 "r2": "3.5.1",
-"r3": [
+"r3": [],
+"relationship": "Significant Change; new organization-defined parameter(s)",
+"r3_not_followed": [
 "03.05.01"
 ],
-"relationship": "Significant Change; new organization-defined parameter(s)"
+"r2_table": "SP 800-171 Rev 2 Table D-5, page 70",
+"r2_table_controls_rev4": [
+"IA-2",
+"IA-3",
+"IA-5"
+]
 },
 "IA.L2-3.5.2": {
 "r2": "3.5.2",
-"r3": [
+"r3": [],
+"relationship": "Minor Change; new organization-defined parameter(s)",
+"r3_not_followed": [
 "03.05.02"
 ],
-"relationship": "Minor Change; new organization-defined parameter(s)"
+"r2_table": "SP 800-171 Rev 2 Table D-5, page 70",
+"r2_table_controls_rev4": [
+"IA-2",
+"IA-3",
+"IA-5"
+]
 },
 "IA.L2-3.5.3": {
 "r2": "3.5.3",

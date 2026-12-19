@@ -14,12 +14,12 @@ PYTHON="${PYTHON:-python3}"
 "$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' \
   || { echo "Python 3.9 or newer is required (found: $("$PYTHON" --version 2>&1))." >&2; exit 1; }
 
-echo "1/2  Python environment in .venv/"
+echo "1/3  Python environment in .venv/"
 [ -d .venv ] || "$PYTHON" -m venv .venv
 .venv/bin/python -m pip install --quiet --upgrade pip
 .venv/bin/python -m pip install --quiet pyyaml jsonschema openpyxl
 
-echo "2/2  OPA ${OPA_VERSION} in .venv/bin/"
+echo "2/3  OPA ${OPA_VERSION} in .venv/bin/"
 if ! .venv/bin/opa version 2>/dev/null | grep -q "^Version: ${OPA_VERSION}$"; then
   os="$(uname -s | tr '[:upper:]' '[:lower:]')"
   case "$(uname -m)" in
@@ -41,6 +41,9 @@ if ! .venv/bin/opa version 2>/dev/null | grep -q "^Version: ${OPA_VERSION}$"; th
   fi
   chmod +x .venv/bin/opa.download && mv .venv/bin/opa.download .venv/bin/opa
 fi
+
+echo "3/3  Tests of one module directory (benchmarks/cis/rhel_9), to show the setup works"
+.venv/bin/opa test benchmarks/cis/rhel_9
 
 cat <<'DONE'
 

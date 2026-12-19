@@ -8,6 +8,31 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: eight CMMC Level 2 practices read benchmark results through their own Rev 2 controls
+
+- **The composed map `cmmc_l2_via_800_171_r3` put some benchmark gaps on the wrong practice.** It joined a practice (an
+  SP 800-171 Rev 2 requirement) to the Rev 3 requirement with the same number, also where the two state different
+  duties: an Open audit-generation rule (AU-12) failed AU.L2-3.3.3, which is about reviewing logged events, and left
+  AU.L2-3.3.1 alone. AC.L2-3.1.1, AU.L2-3.3.1, AU.L2-3.3.2, AU.L2-3.3.3, AU.L2-3.3.7, CM.L2-3.4.8, IA.L2-3.5.1 and
+  IA.L2-3.5.2 now take the controls NIST prints for the Rev 2 requirement (SP 800-171 Rev 2, Appendix D; PDF pinned by
+  sha256 in `scripts/gen_nist_framework_maps.py`).
+- **Results move when benchmark results are supplied; nothing changes without them.** A gap can only fail a practice,
+  so no false pass was possible before or is now. NIST gives 3.1.1/3.1.2, 3.3.1/3.3.2 and 3.5.1/3.5.2 one shared
+  control list per pair, so a gap on any control of the list fails each mapped practice of these eight that shares it.
+  Example: an Open password rule (IA-5) now fails IA.L2-3.5.1 and IA.L2-3.5.2.
+- The `chain` of these practices has `r3: []`, and new fields `r3_not_followed`, `r2_table`, `r2_table_controls_rev4`
+  and, where a Rev 4 id was withdrawn, `rev4_to_rev5`. The finding names the Rev 2 table. 217 pairs (was 205); 58 of
+  the 104 joined practices are reached by a STIG rule and 27 can read satisfied, as before.
+
+### Changed — contributor setup, downloads and what the README says is built
+
+- **`make dev` ends by running one module's tests** (CIS RHEL 9, 1,768 tests, a few seconds).
+- **The publish and release workflows check the sha256 of OPA and oras** before using them, as the test workflow does.
+- **Dependabot proposes new action pins once a month**, in one grouped pull request.
+- **WASM bundles no longer list their Rego files under the build machine's absolute path.**
+- **README:** bundle signing and the per-engine generators are named as planned, not listed as outputs; the entrypoint
+  sentence says that a few frameworks differ and points to `docs/LOOKUP.md`.
+
 ### Changed — read first: a file mode is read from a string only
 
 - **CIS Linux and STIG Linux: a file mode sent as a number never passes.** The shared `octal()` helper printed

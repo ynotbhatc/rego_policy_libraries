@@ -125,7 +125,8 @@ no rule id. A row with no status counts as Open.
 - **The CMMC map is composed, not published.** NIST publishes the Rev 2 → Rev 3 change analysis and the Rev 3
   source controls; neither states the composition. A Rev 3 requirement, and a set of requirements NIST says
   "addresses" a withdrawn one, is broader than the Rev 2 requirement, so a gap can come from a part of the control
-  the practice does not ask for. The map's `chain` lets a reader check each link.
+  the practice does not ask for. Eight practices whose Rev 3 counterpart states a different duty read NIST's controls
+  for the Rev 2 requirement instead (SP 800-171 Rev 2, Appendix D). The map's `chain` lets a reader check each link.
 - **The MARS-E map crosses a revision.** MARS-E 2.0 tailors SP 800-53 Rev 4, and CMS states no Rev 5 control. The
   step to Rev 5 is NIST's own comparison, row by row, and NIST marks most carried controls as changed. A Rev 5
   control relates to the MARS-E row; it is not its equivalent.
