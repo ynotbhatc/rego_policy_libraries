@@ -375,37 +375,54 @@ network_interface_violations contains msg if {
 	msg := sprintf("CIS 3.5.1.1: evidence missing — firewall.default_incoming %s", [text_problem(input.firewall, "default_incoming")])
 }
 
-# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
-# A control that fails only when a bad value is present counts as passed when the
-# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
-control_facts := {
-	"3.1.2": [[["sysctl_parameters", "analysis"], []]],
-	"3.2.1": [[["sysctl_parameters", "analysis"], []]],
-	"3.2.2": [[["sysctl_parameters", "analysis"], []]],
-	"3.2.3": [[["sysctl_parameters", "analysis"], []]],
-	"3.2.4": [[["sysctl_parameters", "analysis"], []]],
-	"3.2.5": [[["sysctl_parameters", "analysis"], []]],
-	"3.2.7": [[["sysctl_parameters", "analysis"], []]],
-	"3.2.8": [[["sysctl_parameters", "analysis"], []]],
-	"3.2.9": [[["sysctl_parameters", "analysis"], []]],
-	"3.5.1.1": [[["firewall", "type"], []]],
+# Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
+# (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
+control_facts_violations contains "CIS 3.1.2: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
-control_facts_violations contains msg if {
-	some id, facts in control_facts
-	some [path, gates] in facts
-	every gate in gates {
-		object.get(input_doc, gate, null) == true
-	}
-	fact_unknown(path)
-	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+control_facts_violations contains "CIS 3.2.1: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.2: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.3: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.4: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.5: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.7: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.8: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.9: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.5.1.1: evidence missing — firewall.type not collected" if {
+	_unusable(object.get(input_doc, ["firewall", "type"], null))
 }
 
 # a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
-fact_unknown(path) if is_null(object.get(input_doc, path, null))
+_unusable(v) if is_null(v)
 
-fact_unknown(path) if {
-	[_, x] := walk(object.get(input_doc, path, null))
+_unusable(v) if {
+	[_, x] := walk(v)
 	is_null(x)
 }
 

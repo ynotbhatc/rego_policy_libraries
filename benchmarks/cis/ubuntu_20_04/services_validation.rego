@@ -324,32 +324,38 @@ unnecessary_service_violations contains msg if {
 	msg := sprintf("CIS 2.2.x: evidence missing — unnecessary_services.analysis[%d].service %s", [i, text_problem(row, "service")])
 }
 
-# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
-# A control that fails only when a bad value is present counts as passed when the
-# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
-control_facts := {
-	"2.2.2": [[["unnecessary_services", "analysis"], []]],
-	"2.2.4": [[["unnecessary_services", "analysis"], []]],
-	"2.3.4": [[["unnecessary_services", "analysis"], []], [["client_packages", "analysis"], []]],
-	"2.3.1": [[["client_packages", "analysis"], []]],
-	"2.3.2": [[["client_packages", "analysis"], []]],
+# Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
+# (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
+control_facts_violations contains "CIS 2.2.2: evidence missing — unnecessary_services.analysis not collected" if {
+	_unusable(object.get(input_doc, ["unnecessary_services", "analysis"], null))
 }
 
-control_facts_violations contains msg if {
-	some id, facts in control_facts
-	some [path, gates] in facts
-	every gate in gates {
-		object.get(input_doc, gate, null) == true
-	}
-	fact_unknown(path)
-	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+control_facts_violations contains "CIS 2.2.4: evidence missing — unnecessary_services.analysis not collected" if {
+	_unusable(object.get(input_doc, ["unnecessary_services", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 2.3.4: evidence missing — unnecessary_services.analysis not collected" if {
+	_unusable(object.get(input_doc, ["unnecessary_services", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 2.3.4: evidence missing — client_packages.analysis not collected" if {
+	_unusable(object.get(input_doc, ["client_packages", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 2.3.1: evidence missing — client_packages.analysis not collected" if {
+	_unusable(object.get(input_doc, ["client_packages", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 2.3.2: evidence missing — client_packages.analysis not collected" if {
+	_unusable(object.get(input_doc, ["client_packages", "analysis"], null))
 }
 
 # a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
-fact_unknown(path) if is_null(object.get(input_doc, path, null))
+_unusable(v) if is_null(v)
 
-fact_unknown(path) if {
-	[_, x] := walk(object.get(input_doc, path, null))
+_unusable(v) if {
+	[_, x] := walk(v)
 	is_null(x)
 }
 

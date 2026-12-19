@@ -64,15 +64,15 @@ required_evidence := {
 
 violations contains msg if {
 	some key, ctl in required_evidence
-	fact_unknown(["user_group", key])
+	_unusable(object.get(input_doc, ["user_group", key], null))
 	msg := sprintf("CIS %s: evidence missing — user_group.%s not collected", [ctl, key])
 }
 
 # a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
-fact_unknown(path) if is_null(object.get(input_doc, path, null))
+_unusable(v) if is_null(v)
 
-fact_unknown(path) if {
-	[_, x] := walk(object.get(input_doc, path, null))
+_unusable(v) if {
+	[_, x] := walk(v)
 	is_null(x)
 }
 

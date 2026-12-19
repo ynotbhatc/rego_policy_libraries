@@ -367,30 +367,26 @@ permission_violations contains msg if {
 	msg := sprintf("CIS %s: evidence missing — auditd.log_permissions.%s not collected", [ctl, key])
 }
 
-# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
-# A control that fails only when a bad value is present counts as passed when the
-# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
-control_facts := {
-	"4.1.2.2": [[["auditd", "config"], []]],
-	"4.1.3.21": [[["auditd", "active_rules"], []]],
-	"4.1.4.2": [[["auditd", "log_permissions"], []]],
+# Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
+# (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
+control_facts_violations contains "CIS 4.1.2.2: evidence missing — auditd.config not collected" if {
+	_unusable(object.get(input_doc, ["auditd", "config"], null))
 }
 
-control_facts_violations contains msg if {
-	some id, facts in control_facts
-	some [path, gates] in facts
-	every gate in gates {
-		object.get(input_doc, gate, null) == true
-	}
-	fact_unknown(path)
-	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+control_facts_violations contains "CIS 4.1.3.21: evidence missing — auditd.active_rules not collected" if {
+	_unusable(object.get(input_doc, ["auditd", "active_rules"], null))
+}
+
+control_facts_violations contains "CIS 4.1.4.2: evidence missing — auditd.log_permissions not collected" if {
+	_unusable(object.get(input_doc, ["auditd", "log_permissions"], null))
 }
 
 # a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
-fact_unknown(path) if is_null(object.get(input_doc, path, null))
+_unusable(v) if is_null(v)
 
-fact_unknown(path) if {
-	[_, x] := walk(object.get(input_doc, path, null))
+_unusable(v) if {
+	[_, x] := walk(v)
 	is_null(x)
 }
 
