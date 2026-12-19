@@ -90,6 +90,24 @@ personnel_roster_present if {
 	count(input.personnel) > 0
 }
 
+# The per-person checks scope on access_level (or, for the termination checks, employment_status). A row that
+# states no scope is skipped (a documented gap, see test_person_with_undeclared_access_level_is_out_of_scope_today),
+# but a roster in which NO row states a readable scope was not assessed at all: every row skipped made the checks
+# pass for nobody. A scope is readable when it is a string that is not empty and not a yes/no word.
+_unreadable_scope(v) if not is_string(v)
+
+_unreadable_scope(v) if lower(trim_space(v)) in ["", "true", "false", "yes", "no", "null", "1", "0"]
+
+_access_scope_assessed if {
+	some p in input.personnel
+	not _unreadable_scope(object.get(p, "access_level", null))
+}
+
+_status_scope_assessed if {
+	some p in input.personnel
+	not _unreadable_scope(object.get(p, "employment_status", null))
+}
+
 # CIP-004-7: Personnel & Training
 # Requirement: Minimize the risk against compromise of BES Cyber Systems from
 # personnel who have authorized electronic or authorized unescorted physical
@@ -150,6 +168,7 @@ cyber_security_training_program if {
 # every 15 calendar months (earlier releases used 365 days)
 training_completed_for_all_authorized_personnel if {
 	personnel_roster_present
+	_access_scope_assessed
 	violations := [person |
 		person := input.personnel[_]
 		requires_cybersecurity_training(person)
@@ -190,6 +209,7 @@ training_records_maintained if {
 
 personnel_risk_assessments_current if {
 	personnel_roster_present
+	_access_scope_assessed
 	violations := [person |
 		person := input.personnel[_]
 		requires_risk_assessment(person)
@@ -229,6 +249,7 @@ risk_assessment_complete(person) if {
 # PRA must be performed before granting access (except for emergencies)
 pra_before_access_granted if {
 	personnel_roster_present
+	_access_scope_assessed
 	violations := [person |
 		person := input.personnel[_]
 		requires_risk_assessment(person)
@@ -253,6 +274,7 @@ requires_access_authorization(person) if {
 
 access_authorization_documented if {
 	personnel_roster_present
+	_access_scope_assessed
 	violations := [person |
 		person := input.personnel[_]
 		requires_access_authorization(person)
@@ -263,6 +285,7 @@ access_authorization_documented if {
 
 access_based_on_need_to_know if {
 	personnel_roster_present
+	_access_scope_assessed
 	violations := [person |
 		person := input.personnel[_]
 		requires_access_authorization(person)
@@ -279,6 +302,7 @@ access_review_current(person) if {
 
 access_authorization_reviewed if {
 	personnel_roster_present
+	_access_scope_assessed
 	violations := [person |
 		person := input.personnel[_]
 		requires_access_authorization(person)
@@ -298,6 +322,7 @@ access_authorization_reviewed if {
 
 access_revoked_timely_on_termination if {
 	personnel_roster_present
+	_status_scope_assessed
 	violations := [person |
 		person := input.personnel[_]
 		person.employment_status == "terminated"
@@ -320,6 +345,7 @@ access_revoked_within_24h(person) if {
 # skipped the check).
 shared_accounts_managed if {
 	personnel_roster_present
+	_status_scope_assessed
 	violations := [person |
 		person := input.personnel[_]
 		person.employment_status == "terminated"
