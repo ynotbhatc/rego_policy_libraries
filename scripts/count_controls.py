@@ -56,7 +56,7 @@ if "--check-readme" in sys.argv:
             problems.append(f"{label}: README says {stated:,}, tree says {actual:,}")
 
     rels = [pathlib.Path(r).as_posix() for r in asts]
-    expect("production-ready Rego policies", quote(r"\*\*([0-9,]+) production-ready Rego policies\*\*", "the policy-file count"), len(rels))
+    expect("Rego policies", quote(r"\*\*([0-9,]+) Rego policies\*\*", "the policy-file count"), len(rels))
     # tracked files only: the converter packaging builds leave ignored .rego under */out/ locally
     try:
         import subprocess

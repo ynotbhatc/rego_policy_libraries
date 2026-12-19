@@ -203,6 +203,7 @@ def main():
         sys.exit("scripts/gen_pages_catalog.py: catalog counts do not reconcile:\n  " + "\n  ".join(problems))
 
     label_rows = coverage_labels()   # one badge per card: the coverage label of the framework keys under it
+    label_count = {x: sum(r[2] == x for r in label_rows) for x in ("validated", "partial", "experimental")}
     cards = []
     for title, blurb, base in SECTIONS:
         rows = section_rows(base)
@@ -226,7 +227,7 @@ def main():
     </section>''')
 
     title = f"{SITE_NAME} — Browse {total} OPA Compliance Policies by Standard"
-    desc = (f"Browse {total} production-ready Open Policy Agent (OPA) Rego policies holding {checks} control-level checks, "
+    desc = (f"Browse {total} Open Policy Agent (OPA) Rego policies holding {checks} control-level checks, "
             f"by standard: CIS Benchmarks, DISA STIGs, NIST, NERC-CIP, IEC 62443, ISO 27001, SOC 2, PCI-DSS, EU AI Act: "
             f"{framework_count} standards in all. Apache 2.0, Rego v1, OCI-ready.")
     jsonld = {
@@ -307,7 +308,8 @@ def main():
   <header>
     <div class="wrap">
       <h1>Rego Policy Libraries</h1>
-      <p class="tag">Browse {total} production-ready OPA Rego policies by standard — load one framework or the whole library. Rego v1, vendor-neutral, fail-closed, Apache&nbsp;2.0.</p>
+      <p class="tag">Browse {total} OPA Rego policies by standard — load one framework or the whole library. Rego v1, vendor-neutral, fail-closed, Apache&nbsp;2.0.</p>
+      <p class="tag" style="font-size:.85em;margin:8px 0 0">Of the {len(label_rows)} framework keys, {label_count["validated"]} are validated on real evidence, {label_count["partial"]} partly, and {label_count["experimental"]} are experimental: not yet run on real evidence, so treat their results as unverified (<a href="{LABEL_PAGE}">coverage labels</a>).</p>
       <div class="stats">
         <div class="stat"><b>{total}</b><span>Policies</span></div>
         <div class="stat"><b>{checks}</b><span>Control-level checks</span></div>
