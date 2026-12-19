@@ -413,8 +413,12 @@ def scan_schema(key, mdir, fixtures):
     describe_scan(root)
     rel = mdir.relative_to(ROOT).as_posix()
     if fixtures:
+        what = "its all-pass test fixture"
+        if key in DECLARED_FIXTURES:
+            what = ("the test fixture that passes every rule except " + ", ".join(DECLARED_FIXTURES[key][1])
+                    + ", which stay open on it by the standard's text or by design")
         notes = (f"Facts the module in {rel}/ reads: every input reference found in its sources, with the shape and "
-                 "types of its all-pass test fixture (x-type-source: fixture). Nothing is marked required: a static "
+                 f"types of {what} (x-type-source: fixture). Nothing is marked required: a static "
                  "scan cannot tell required evidence from optional. Names the module reads through a local alias "
                  "appear only if the fixture carries them.")
         return finish(key, root, "static-scan+fixture", [rel + "/"], None, notes, fixture=fixtures[0][0])
@@ -427,6 +431,17 @@ def scan_schema(key, mdir, fixtures):
 # ---------------------------------------------------------------- keys and fixtures
 def key_of(ep):
     return ep.rsplit("/", 2)[0].replace("/", ".")
+
+
+# Entrypoints no input can pass, because the standard's own text leaves a rule open on every device: the fixture that
+# passes every other rule gives the shapes and types instead. {entrypoint key: (fixture rule, rules it leaves open)};
+# the self-test checks that exactly those rules are open, so a fixture that decays is noticed.
+DECLARED_FIXTURES = {
+    key: (f"stig/{mod}_test/green_fixture", opens)
+    for mod, opens in (("cisco_nx_os_switch_ndm", ["CISC-ND-001150"]),
+                       ("cisco_nx_os_switch_rtr", ["CISC-RT-000050", "CISC-RT-000660"]))
+    for key in (f"stig.{mod}", f"stig_{mod}")
+}
 
 
 def find_fixtures(eps, layout, server=None):
@@ -447,13 +462,24 @@ def find_fixtures(eps, layout, server=None):
                     trials.append((e, c, v))
         with cf.ThreadPoolExecutor(bad.WORKERS) as ex:
             res = list(ex.map(lambda t: srv.query(t[0], t[2]), trials))
+        declared = {}
+        for e in eps:
+            if key_of(e) in DECLARED_FIXTURES:
+                ref, opens = DECLARED_FIXTURES[key_of(e)]
+                _, v = srv.query(ref, has_input=False)
+                _, r = srv.query(e, v)
+                got = sorted({m for x in r["violations"] for m in re.findall(r"CISC-[A-Z]+-\d+", json.dumps(x))[:1]})
+                if got != opens:
+                    raise SystemExit(f"{key_of(e)}: the declared fixture leaves {got} open, expected {opens}")
+                declared[e] = (f"data.{ref.replace('/', '.')}", v)
     finally:
         srv.stop()
     out = {}
     for (e, c, v), (kind, r) in zip(trials, res):
         if kind == "ok" and bad.passes(r):
             out.setdefault(e, []).append((sum(1 for _ in bad.leaves(v)), f"data.{c[0].replace('/', '.')}.{c[1]}", v))
-    return {e: [(ref, v) for _, ref, v in sorted(fx, key=lambda t: (-t[0], t[1]))] for e, fx in out.items()}
+    found = {e: [(ref, v) for _, ref, v in sorted(fx, key=lambda t: (-t[0], t[1]))] for e, fx in out.items()}
+    return {**{e: [fx] for e, fx in declared.items()}, **found}
 
 
 def generate(only=None, server=None, cache=None):
