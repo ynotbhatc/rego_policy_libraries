@@ -226,3 +226,44 @@ test_fisma_all_pass_string_true_is_not_evidence if {
 	r.compliant == false
 	count([v | some v in r.violations; v.rmf_step == "RMF-M"]) == 1
 }
+
+# A baseline used as published and nothing open: no tailored or compensating controls (declared with the boolean
+# false), and no open weaknesses (an empty plan of action with a count of zero).
+fisma_all_pass_nothing_to_tailor := object.union(fisma_all_pass, {"fisma": {
+	"select": {
+		"tailoring": {"tailoring_applied": false, "tailored_controls": []},
+		"compensating_controls_used": false,
+		"compensating_controls": [],
+	},
+	"assess": {"remediation": {"open_weaknesses_count": 0, "plan_of_actions": []}},
+}})
+
+test_fisma_all_pass_nothing_to_tailor_is_compliant if {
+	r := main.compliance_report with input as fisma_all_pass_nothing_to_tailor
+	r.compliant == true
+	r.violation_count == 0
+	r.compliance_score == 100
+}
+
+test_fisma_empty_tailoring_needs_the_declaration if {
+	inp := json.remove(fisma_all_pass_nothing_to_tailor, ["fisma/select/tailoring/tailoring_applied"])
+	r := main.compliance_report with input as inp
+	r.compliant == false
+	count([v | some v in r.violations; v.rmf_step == "RMF-S"]) == 1
+}
+
+test_fisma_empty_plan_of_action_needs_a_zero_count if {
+	inp := object.union(fisma_all_pass_nothing_to_tailor, {"fisma": {"assess": {"remediation": {"open_weaknesses_count": "0"}}}})
+	r := main.compliance_report with input as inp
+	r.compliant == false
+	count([v | some v in r.violations; v.rmf_step == "RMF-A"]) == 1
+}
+
+# A malformed org_defined block is a finding, not a step failure: the score must not read 100 beside compliant: false.
+test_fisma_malformed_org_defined_caps_the_score_below_100 if {
+	inp := object.union(fisma_all_pass, {"org_defined": null})
+	r := main.compliance_report with input as inp
+	r.compliant == false
+	r.compliance_score == 99
+	r.compliance_level == "SUBSTANTIALLY_COMPLIANT"
+}
