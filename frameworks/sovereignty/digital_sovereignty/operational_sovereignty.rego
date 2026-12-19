@@ -23,6 +23,10 @@ import rego.v1
 # approved value) and the list defaults to [] when missing, so absence counts against the row (fail closed).
 approved := object.get(input, "approved_jurisdictions", [])
 
+# A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
+# another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
+section_declared(name) if is_array(object.get(input, name, null))
+
 # Digital Sovereignty — Operational Sovereignty
 # Ensures that people operating the environment are trusted, that vendor access
 # is controlled, and that sensitive operations cannot be compelled by foreign actors.
@@ -76,6 +80,7 @@ approved := object.get(input, "approved_jurisdictions", [])
 
 # Privileged/admin personnel must be vetted
 privileged_personnel_vetted if {
+	section_declared("personnel")
 	violations := [p |
 		p := input.personnel[_]
 		p.access_level in ["admin", "privileged"]
@@ -86,6 +91,7 @@ privileged_personnel_vetted if {
 
 # Privileged personnel should work from approved jurisdictions
 privileged_personnel_in_jurisdiction if {
+	section_declared("personnel")
 	violations := [p |
 		p := input.personnel[_]
 		p.access_level in ["admin", "privileged"]
@@ -96,6 +102,7 @@ privileged_personnel_in_jurisdiction if {
 
 # Personnel with foreign government connections must not have privileged access
 no_foreign_connected_privileged_access if {
+	section_declared("personnel")
 	violations := [p |
 		p := input.personnel[_]
 		p.access_level in ["admin", "privileged"]
@@ -110,6 +117,7 @@ no_foreign_connected_privileged_access if {
 
 # All vendor remote access must be monitored, logged, and recorded
 vendor_access_monitored if {
+	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
 		va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
@@ -119,6 +127,7 @@ vendor_access_monitored if {
 }
 
 vendor_access_logged if {
+	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
 		not va.sessions_logged == true
@@ -128,6 +137,7 @@ vendor_access_logged if {
 
 # Vendor access to sensitive data must require explicit approval
 vendor_access_requires_approval if {
+	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
 		va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
@@ -138,6 +148,7 @@ vendor_access_requires_approval if {
 
 # Just-in-time access preferred for vendor sessions
 vendor_jit_access_implemented if {
+	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
 		va.data_classification_accessed in ["sensitive", "restricted", "sovereign"]
@@ -148,6 +159,7 @@ vendor_jit_access_implemented if {
 
 # Vendors from foreign-jurisdiction companies accessing sovereign data must be restricted
 foreign_vendor_sovereign_access_controlled if {
+	section_declared("vendor_access")
 	violations := [va |
 		va := input.vendor_access[_]
 		va.data_classification_accessed in ["sovereign", "restricted"]
@@ -163,6 +175,7 @@ foreign_vendor_sovereign_access_controlled if {
 
 # Support personnel location should be in approved jurisdiction for sensitive systems
 support_personnel_in_jurisdiction if {
+	section_declared("support_contracts")
 	violations := [sc |
 		sc := input.support_contracts[_]
 		not object.get(sc, "support_personnel_location", "") in approved
@@ -173,6 +186,7 @@ support_personnel_in_jurisdiction if {
 
 # Contracts must include right to refuse foreign government access
 right_to_refuse_foreign_access if {
+	section_declared("support_contracts")
 	violations := [sc |
 		sc := input.support_contracts[_]
 		not sc.right_to_refuse_foreign_access == true
@@ -182,6 +196,7 @@ right_to_refuse_foreign_access if {
 
 # Contracts must specify how foreign government disclosure requests are handled
 foreign_disclosure_clause_in_contracts if {
+	section_declared("support_contracts")
 	violations := [sc |
 		sc := input.support_contracts[_]
 		not sc.foreign_government_disclosure_clause == true
@@ -460,6 +475,19 @@ violations contains v if {
 # =============================================================================
 # OVERALL COMPLIANCE
 # =============================================================================
+
+violations contains v if {
+	some section, controls in {"personnel": ["OS-001", "OS-002", "OS-003"], "vendor_access": ["OS-004", "OS-005", "OS-011", "OS-012", "OS-013"], "support_contracts": ["OS-006", "OS-014", "OS-015"]}
+	some control in controls
+	not section_declared(section)
+	v := {
+		"domain": "operational_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
+		"remediation": sprintf("Provide %s (an empty list when there is none) so operational sovereignty can be assessed", [section]),
+	}
+}
 
 default compliant := false
 

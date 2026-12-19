@@ -123,14 +123,24 @@ _infrastructure := {
 		{"provider_name": "Provider A", "hq_country": "DE", "data_processed_pct": 40},
 		{"provider_name": "Provider B", "hq_country": "US", "data_processed_pct": 20, "subject_to_cloud_act": true},
 	],
-	"infrastructure_components": [{
-		"component_id": "app-cluster-1",
-		"data_classification": "sovereign",
-		"deployment_type": "sovereign_cloud",
-		"subject_to_foreign_surveillance_law": true,
-		"mitigation": {"encryption_before_upload": true, "sovereign_cloud_used": true},
-		"foreign_government_access_risk": "low",
-	}],
+	"infrastructure_components": [
+		{
+			"component_id": "app-cluster-1",
+			"data_classification": "sovereign",
+			"deployment_type": "sovereign_cloud",
+			"subject_to_foreign_surveillance_law": true,
+			"mitigation": {"encryption_before_upload": false, "sovereign_cloud_used": true},
+			"foreign_government_access_risk": "low",
+		},
+		{
+			"component_id": "app-cluster-2",
+			"data_classification": "sensitive",
+			"deployment_type": "private_cloud",
+			"subject_to_foreign_surveillance_law": true,
+			"mitigation": {"encryption_before_upload": true, "sovereign_cloud_used": false},
+			"foreign_government_access_risk": "none",
+		},
+	],
 	"hardware_components": [{
 		"component_id": "srv-1",
 		"component_type": "server",
@@ -261,21 +271,36 @@ _software := {
 		"coverage_pct": 98,
 		"includes_transitive_dependencies": true,
 	},
-	"software_components": [{
-		"component_id": "os-1",
-		"name": "Operating system",
-		"component_type": "os",
-		"vendor_country": "US",
-		"source_available": true,
-		"audited": true,
-		"forced_update_mechanism": true,
-		"forced_update_mitigation_documented": true,
-		"telemetry_to_vendor": true,
-		"telemetry_can_be_disabled": true,
-		"telemetry_scoped_to_non_regulated": true,
-		"license_type": "open_source",
-		"license_reviewed": true,
-	}],
+	"software_components": [
+		{
+			"component_id": "os-1",
+			"name": "Operating system",
+			"component_type": "os",
+			"vendor_country": "US",
+			"source_available": true,
+			"audited": true,
+			"forced_update_mechanism": true,
+			"forced_update_mitigation_documented": true,
+			"telemetry_to_vendor": true,
+			"telemetry_can_be_disabled": true,
+			"telemetry_scoped_to_non_regulated": false,
+			"license_type": "open_source",
+			"license_reviewed": true,
+		},
+		{
+			"component_id": "mw-1",
+			"name": "Message broker",
+			"component_type": "middleware",
+			"vendor_country": "US",
+			"source_available": true,
+			"audited": false,
+			"forced_update_mechanism": false,
+			"telemetry_to_vendor": true,
+			"telemetry_can_be_disabled": false,
+			"telemetry_scoped_to_non_regulated": true,
+			"license_type": "commercial",
+		},
+	],
 	"update_mechanisms": [{
 		"software_id": "os-1",
 		"update_type": "vendor_pushed",
@@ -416,4 +441,92 @@ test_digital_sovereignty_all_pass_foreign_hosted_repository_names_software_domai
 	r := main.compliance_report with input as inp
 	r.compliant == false
 	count([v | some v in r.violations; v.control == "SS-010"]) == 1
+}
+
+# A list section the domain iterates is evidence missing when it is absent, null or not a list; an empty list says
+# "none" and passes. Each missing section names the controls that read it.
+_sections := {
+	"software_components": "SS-004",
+	"update_mechanisms": "SS-005",
+	"code_repositories": "SS-010",
+	"cloud_providers": "IS-003",
+	"hardware_components": "IS-005",
+	"infrastructure_components": "IS-007",
+	"personnel": "OS-001",
+	"vendor_access": "OS-004",
+	"support_contracts": "OS-006",
+	"network_segments": "NS-011",
+}
+
+test_digital_sovereignty_all_pass_missing_section_is_evidence_missing if {
+	every section, control in _sections {
+		inp := json.remove(digital_sovereignty_all_pass, [section])
+		r := main.compliance_report with input as inp
+		r.compliant == false
+		some v in r.violations
+		v.control == control
+		contains(v.description, "evidence missing")
+		contains(v.description, section)
+	}
+}
+
+test_digital_sovereignty_all_pass_null_or_non_list_section_is_not_a_pass if {
+	every section, _ in _sections {
+		every bad in [null, "", {}, "none"] {
+			inp := object.union(digital_sovereignty_all_pass, {section: bad})
+			r := main.compliance_report with input as inp
+			r.compliant == false
+		}
+	}
+}
+
+test_digital_sovereignty_all_pass_empty_sections_say_none if {
+	inp := object.union(digital_sovereignty_all_pass, {"hardware_components": [], "support_contracts": [], "code_repositories": []})
+	r := main.compliance_report with input as inp
+	r.compliant == true
+}
+
+test_digital_sovereignty_all_pass_unrecorded_hardware_backdoor_status_names_is006 if {
+	inp := object.union(digital_sovereignty_all_pass, {"hardware_components": [{
+		"component_id": "srv-1",
+		"component_type": "server",
+		"manufacturer_country": "DE",
+		"supply_chain_audited": true,
+		"firmware_origin_country": "DE",
+	}]})
+	r := main.compliance_report with input as inp
+	r.compliant == false
+	count([v | some v in r.violations; v.control == "IS-006"]) == 1
+}
+
+test_digital_sovereignty_all_pass_unrecorded_data_sent_to_foreign_ai_names_ai001 if {
+	row := {
+		"service_id": "svc-1",
+		"service_name": "Example inference service",
+		"deployment_type": "saas",
+		"provider_hq_country": "US",
+		"data_classification_processed": "sensitive",
+		"data_used_for_training": false,
+		"data_retention_by_provider_days": 0,
+		"inference_location_country": "DE",
+	}
+	r := main.compliance_report with input as object.union(digital_sovereignty_all_pass, {"ai_services": [row]})
+	r.compliant == false
+	count([v | some v in r.violations; v.control == "AI-001"]) == 1
+}
+
+test_digital_sovereignty_all_pass_unrecorded_training_use_names_ai002 if {
+	row := {
+		"service_id": "svc-1",
+		"service_name": "Example inference service",
+		"deployment_type": "saas",
+		"provider_hq_country": "DE",
+		"data_classification_processed": "sensitive",
+		"data_sent_for_inference": false,
+		"data_retention_by_provider_days": 0,
+		"inference_location_country": "DE",
+	}
+	r := main.compliance_report with input as object.union(digital_sovereignty_all_pass, {"ai_services": [row]})
+	r.compliant == false
+	count([v | some v in r.violations; v.control == "AI-002"]) == 1
 }

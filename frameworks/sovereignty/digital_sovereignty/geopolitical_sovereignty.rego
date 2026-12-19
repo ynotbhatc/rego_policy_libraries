@@ -88,6 +88,7 @@ geopolitical_risk_register_current if {
 # All defined event trigger types must have documented procedures and
 # activation criteria so the organisation can act without ambiguity
 geopolitical_event_triggers_documented if {
+	is_array(input.geopolitical_risk.geopolitical_event_triggers)
 	undocumented := [t |
 		t := input.geopolitical_risk.geopolitical_event_triggers[_]
 		not t.response_procedure_documented == true
@@ -106,6 +107,7 @@ geopolitical_event_triggers_documented if {
 
 # Every listed country must have a data egress + infrastructure withdrawal plan
 country_exit_procedures_documented if {
+	is_array(input.geopolitical_risk.country_exit_procedures)
 	incomplete := [p |
 		p := input.geopolitical_risk.country_exit_procedures[_]
 		not p.data_egress_procedure_documented == true
@@ -235,6 +237,18 @@ violations contains v if {
 # =============================================================================
 # OVERALL COMPLIANCE
 # =============================================================================
+
+violations contains v if {
+	some name, control in {"geopolitical_event_triggers": "GT-002", "country_exit_procedures": "GT-003"}
+	not is_array(object.get(object.get(_input, "geopolitical_risk", {}), name, null))
+	v := {
+		"domain": "geopolitical_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence missing — geopolitical_risk.%s not declared", [control, name]),
+		"remediation": sprintf("Provide geopolitical_risk.%s (an empty list when there is none) so geopolitical sovereignty can be assessed", [name]),
+	}
+}
 
 default compliant := false
 

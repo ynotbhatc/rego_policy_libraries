@@ -35,6 +35,10 @@ _arr(x) := [] if not is_array(x)
 # number counts as over the limit: absence counts against the row (fail closed).
 approved := object.get(_input, "approved_jurisdictions", [])
 
+# A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
+# another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
+section_declared(name) if is_array(object.get(_input, name, null))
+
 _foreign(p) if not object.get(p, "hq_country", "") in approved
 
 _exceeds(value, _) if not is_number(value)
@@ -112,7 +116,10 @@ cloud_act_offenders contains c if {
 
 default cloud_act_risk_mitigated := false
 
-cloud_act_risk_mitigated if count(cloud_act_offenders) == 0
+cloud_act_risk_mitigated if {
+	section_declared("infrastructure_components")
+	count(cloud_act_offenders) == 0
+}
 
 # Sovereign/restricted workloads must not use providers with high foreign access risk
 # Fail closed: the risk rating must be recorded as none/low. (`not x.f in list`
@@ -125,7 +132,10 @@ foreign_access_offenders contains c if {
 
 default sovereign_workloads_not_at_risk := false
 
-sovereign_workloads_not_at_risk if count(foreign_access_offenders) == 0
+sovereign_workloads_not_at_risk if {
+	section_declared("infrastructure_components")
+	count(foreign_access_offenders) == 0
+}
 
 # =============================================================================
 # PROVIDER CONCENTRATION RISK
@@ -135,6 +145,7 @@ sovereign_workloads_not_at_risk if count(foreign_access_offenders) == 0
 default provider_concentration_within_limits := false
 
 provider_concentration_within_limits if {
+	section_declared("cloud_providers")
 	violations := [p |
 		p := input.cloud_providers[_]
 		_foreign(p)
@@ -145,6 +156,7 @@ provider_concentration_within_limits if {
 
 # Total percentage of data processed by foreign providers must be within limit
 foreign_provider_concentration_within_limits if {
+	section_declared("cloud_providers")
 	foreign := [_pct(p) | p := input.cloud_providers[_]; _foreign(p)]
 	every x in foreign {
 		is_number(x)
@@ -161,6 +173,7 @@ foreign_provider_concentration_within_limits if {
 default hardware_supply_chain_acceptable := false
 
 hardware_supply_chain_acceptable if {
+	section_declared("hardware_components")
 	violations := [h |
 		h := input.hardware_components[_]
 		h.component_type in ["server", "network_device", "storage_controller", "hsm"]
@@ -174,9 +187,12 @@ hardware_supply_chain_acceptable if {
 default no_hardware_backdoors := false
 
 no_hardware_backdoors if {
+	section_declared("hardware_components")
 	violations := [h |
 		h := input.hardware_components[_]
-		h.known_vulnerabilities.hardware_backdoor == true
+
+		# fail closed: only an explicit false says there is no known backdoor; unrecorded is not "none known"
+		not h.known_vulnerabilities.hardware_backdoor == false
 	]
 	count(violations) == 0
 }
@@ -185,6 +201,7 @@ no_hardware_backdoors if {
 default firmware_origin_acceptable := false
 
 firmware_origin_acceptable if {
+	section_declared("hardware_components")
 	violations := [h |
 		h := input.hardware_components[_]
 		h.component_type in ["server", "network_device", "storage_controller"]
@@ -226,6 +243,7 @@ cdn_in_approved_regions if {
 default sovereign_data_on_sovereign_infra := false
 
 sovereign_data_on_sovereign_infra if {
+	section_declared("infrastructure_components")
 	violations := [c |
 		c := input.infrastructure_components[_]
 		c.data_classification in ["sovereign", "restricted"]
@@ -238,6 +256,7 @@ sovereign_data_on_sovereign_infra if {
 default all_components_classified := false
 
 all_components_classified if {
+	section_declared("infrastructure_components")
 	violations := [c |
 		c := input.infrastructure_components[_]
 		not c.data_classification
@@ -316,6 +335,7 @@ vendor_lockin_cost_assessed if {
 default proprietary_apis_have_mitigations := false
 
 proprietary_apis_have_mitigations if {
+	is_array(input.vendor_lock_in_assessment.proprietary_api_dependencies)
 	unmitigated := [dep |
 		dep := input.vendor_lock_in_assessment.proprietary_api_dependencies[_]
 		not dep.mitigation_documented == true
@@ -396,13 +416,13 @@ violations contains v if {
 violations contains v if {
 	not no_hardware_backdoors
 	h := input.hardware_components[_]
-	h.known_vulnerabilities.hardware_backdoor == true
+	not h.known_vulnerabilities.hardware_backdoor == false
 	v := {
 		"domain": "infrastructure_sovereignty",
 		"control": "IS-006",
 		"severity": "critical",
-		"component_id": h.component_id,
-		"description": concat("", ["Hardware with known backdoor vulnerability in use: ", h.component_id]),
+		"component_id": object.get(h, "component_id", "unknown"),
+		"description": concat("", ["Hardware with a known backdoor vulnerability in use, or no backdoor status recorded: ", object.get(h, "component_id", "unknown")]),
 		"remediation": "Immediately replace hardware with known backdoor vulnerabilities",
 	}
 }
@@ -562,6 +582,30 @@ violations contains v if {
 # =============================================================================
 # OVERALL COMPLIANCE
 # =============================================================================
+
+violations contains v if {
+	some section, controls in {"cloud_providers": ["IS-003", "IS-004"], "hardware_components": ["IS-005", "IS-006", "IS-014"], "infrastructure_components": ["IS-001", "IS-002", "IS-007", "IS-017"]}
+	some control in controls
+	not section_declared(section)
+	v := {
+		"domain": "infrastructure_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
+		"remediation": sprintf("Provide %s (an empty list when there is none) so infrastructure sovereignty can be assessed", [section]),
+	}
+}
+
+violations contains v if {
+	not is_array(object.get(object.get(_input, "vendor_lock_in_assessment", {}), "proprietary_api_dependencies", null))
+	v := {
+		"domain": "infrastructure_sovereignty",
+		"control": "IS-018",
+		"severity": "high",
+		"description": "IS-018: evidence missing — vendor_lock_in_assessment.proprietary_api_dependencies not declared",
+		"remediation": "Provide vendor_lock_in_assessment.proprietary_api_dependencies (an empty list when there is none) so API lock-in can be assessed",
+	}
+}
 
 default compliant := false
 

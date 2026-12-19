@@ -18,6 +18,10 @@ package digital_sovereignty.network_sovereignty
 
 import rego.v1
 
+# A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
+# another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
+section_declared(name) if is_array(object.get(input, name, null))
+
 # Digital Sovereignty — Network Sovereignty
 # Ensures network traffic does not traverse foreign jurisdictions uncontrolled,
 # DNS is under organisational control, and communication paths are known.
@@ -215,6 +219,7 @@ sensitive_traffic_private if {
 
 # All network segments must have routing policies documented
 network_segments_documented if {
+	section_declared("network_segments")
 	violations := [seg |
 		seg := input.network_segments[_]
 		not seg.routing_policy_documented == true
@@ -224,6 +229,7 @@ network_segments_documented if {
 
 # Segments handling regulated data must encrypt traffic
 regulated_segments_encrypted if {
+	section_declared("network_segments")
 	violations := [seg |
 		seg := input.network_segments[_]
 		seg.handles_regulated_data == true
@@ -244,7 +250,10 @@ segment_location_offenders contains seg if {
 
 default segments_in_approved_jurisdictions := false
 
-segments_in_approved_jurisdictions if count(segment_location_offenders) == 0
+segments_in_approved_jurisdictions if {
+	section_declared("network_segments")
+	count(segment_location_offenders) == 0
+}
 
 # =============================================================================
 # VIOLATIONS
@@ -375,6 +384,19 @@ violations contains v if {
 # =============================================================================
 # OVERALL COMPLIANCE
 # =============================================================================
+
+violations contains v if {
+	some section, controls in {"network_segments": ["NS-011"]}
+	some control in controls
+	not section_declared(section)
+	v := {
+		"domain": "network_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
+		"remediation": sprintf("Provide %s (an empty list when there is none) so network sovereignty can be assessed", [section]),
+	}
+}
 
 default compliant := false
 

@@ -102,7 +102,9 @@ foreign_ai_offenders contains svc if {
 	svc.deployment_type == "saas"
 	not object.get(svc, "provider_hq_country", "") in approved
 	object.get(svc, "data_classification_processed", "") in regulated_classes
-	svc.data_sent_for_inference == true
+
+	# fail closed: only an explicit false says no data is sent; unrecorded is not "none sent"
+	not svc.data_sent_for_inference == false
 }
 
 default no_regulated_data_to_foreign_ai := false
@@ -116,7 +118,9 @@ no_regulated_data_to_foreign_ai if {
 training_offenders contains svc if {
 	some svc in ai_services
 	object.get(svc, "data_classification_processed", "") in regulated_classes
-	svc.data_used_for_training == true
+
+	# fail closed: only an explicit false says the data is not used for training
+	not svc.data_used_for_training == false
 	not object.get(svc, ["opt_out_of_training", "enabled"], false) == true
 }
 

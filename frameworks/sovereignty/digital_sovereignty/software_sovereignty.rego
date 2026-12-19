@@ -24,6 +24,10 @@ default _input := {}
 
 _input := input if is_object(input)
 
+# A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
+# another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
+section_declared(name) if is_array(object.get(_input, name, null))
+
 # Digital Sovereignty — Software Sovereignty
 # Ensures the organisation controls its software stack: auditable source,
 # known provenance, no hidden update mechanisms, and SBOM coverage.
@@ -108,6 +112,7 @@ sbom_includes_transitive_deps if {
 default critical_software_provenance_acceptable := false
 
 critical_software_provenance_acceptable if {
+	section_declared("software_components")
 	violations := [c |
 		c := input.software_components[_]
 		c.component_type in ["os", "middleware", "firmware"]
@@ -122,6 +127,7 @@ critical_software_provenance_acceptable if {
 default critical_software_auditable := false
 
 critical_software_auditable if {
+	section_declared("software_components")
 	violations := [c |
 		c := input.software_components[_]
 		c.component_type in ["os", "middleware"]
@@ -139,6 +145,7 @@ critical_software_auditable if {
 default no_uncontrolled_vendor_updates := false
 
 no_uncontrolled_vendor_updates if {
+	section_declared("update_mechanisms")
 	violations := [u |
 		u := input.update_mechanisms[_]
 		u.update_type == "vendor_pushed"
@@ -151,6 +158,7 @@ no_uncontrolled_vendor_updates if {
 default update_sources_in_jurisdiction := false
 
 update_sources_in_jurisdiction if {
+	section_declared("update_mechanisms")
 	violations := [u |
 		u := input.update_mechanisms[_]
 		object.get(u, "update_type", "") != "airgapped"
@@ -163,6 +171,7 @@ update_sources_in_jurisdiction if {
 default forced_updates_managed := false
 
 forced_updates_managed if {
+	section_declared("software_components")
 	violations := [c |
 		c := input.software_components[_]
 		c.forced_update_mechanism == true
@@ -179,6 +188,7 @@ forced_updates_managed if {
 default vendor_telemetry_controlled := false
 
 vendor_telemetry_controlled if {
+	section_declared("software_components")
 	violations := [c |
 		c := input.software_components[_]
 		c.telemetry_to_vendor == true
@@ -243,6 +253,7 @@ dependency_vulnerability_scanning if {
 default code_repos_in_jurisdiction := false
 
 code_repos_in_jurisdiction if {
+	section_declared("code_repositories")
 	violations := [r |
 		r := input.code_repositories[_]
 		not object.get(r, "location_country", "") in object.get(_input, "approved_jurisdictions", [])
@@ -255,6 +266,7 @@ code_repos_in_jurisdiction if {
 default repo_access_controls_adequate := false
 
 repo_access_controls_adequate if {
+	section_declared("code_repositories")
 	violations := [r |
 		r := input.code_repositories[_]
 		not r.access_controls_adequate == true
@@ -270,6 +282,7 @@ repo_access_controls_adequate if {
 default open_source_license_reviewed := false
 
 open_source_license_reviewed if {
+	section_declared("software_components")
 	violations := [c |
 		c := input.software_components[_]
 		c.license_type == "open_source"
@@ -504,6 +517,19 @@ violations contains v if {
 # =============================================================================
 # OVERALL COMPLIANCE
 # =============================================================================
+
+violations contains v if {
+	some section, controls in {"software_components": ["SS-004", "SS-006", "SS-013", "SS-017", "SS-018"], "update_mechanisms": ["SS-005", "SS-012"], "code_repositories": ["SS-010", "SS-016"]}
+	some control in controls
+	not section_declared(section)
+	v := {
+		"domain": "software_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence missing — %s not declared", [control, section]),
+		"remediation": sprintf("Provide %s (an empty list when there is none) so software sovereignty can be assessed", [section]),
+	}
+}
 
 default compliant := false
 
