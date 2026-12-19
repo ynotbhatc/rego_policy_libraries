@@ -67,7 +67,7 @@ _member_list(e) := v if {
 _vlans := _entries(["vlans", "vlan"])
 
 # names and ids a member reference can mean
-_vlan_id(v) := sprintf("%v", [_get(v, ["vlan-id"])])
+_vlan_id(v) := _ident(_get(v, ["vlan-id"]))
 
 _member_is(mem, vname) if mem == vname
 
@@ -179,7 +179,7 @@ _oam_or_lag(n) if {
 	startswith(_str_in(i, ["ether-options", "802.3ad"]), "ae")
 }
 
-_native_ids := {sprintf("%v", [_get(i, ["native-vlan-id"])]) | some i in _l2_ifaces; _get(i, ["native-vlan-id"])}
+_native_ids := {_ident(_get(i, ["native-vlan-id"])) | some i in _l2_ifaces; _get(i, ["native-vlan-id"])}
 
 _vlan_has_id(vname, id) if {
 	some v in _vlans

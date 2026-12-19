@@ -466,7 +466,7 @@ JB_RULES.update({
                                                  "a periodic-rotating-file-handler named FILE"),
                                    attest("jboss_rotated_logs_transferred_weekly", "rotated logs are packaged and transferred to another system at least weekly"),
                                    expect="a periodic-rotating-file-handler FILE in every profile and rotated logs transferred weekly"),
-                             ['is_object(input.jboss.profiles)', 'count(input.jboss.profiles) > 0',
+                             ['_collected(["jboss", "profiles"])', 'is_object(input.jboss.profiles)', 'count(input.jboss.profiles) > 0',
                               'every pn in object.keys(input.jboss.profiles) {\n\t\tcount(input.jboss.profiles[pn].syslog_handlers) > 0\n\t}'],
                              U({"jboss": {"profiles": {"standalone": {**PROFILE, "periodic_rotating_file_handlers": []}}},
                                 "attest": {"jboss_rotated_logs_transferred_weekly": False}}),

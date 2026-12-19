@@ -483,7 +483,7 @@ R("configuration_management", "RHEL-09-431020", "faillock_dir_selinux_type", [("
           "SELinux not enforcing a targeted policy, or pam_faillock not configured, is Not Applicable",
   na=[['g := _kw(["selinux", "getenforce"])', 'g != "enforcing"'],
       ['p := _str(["selinux", "policy"])', 'p != "targeted"'],
-      ['every f in {"system-auth", "password-auth"} {\n\tlines := _p4_pam(f)\n\tcount([l | some l in lines; contains(l, "pam_faillock.so")]) == 0\n}']],
+      ['every f in {"system-auth", "password-auth"} {\n\t_collected(["pam_d", f])\n\tlines := _p4_pam(f)\n\tcount([l | some l in lines; contains(l, "pam_faillock.so")]) == 0\n}']],
   na_expect="SELinux is not enforcing a targeted policy, or pam_faillock is not configured in system-auth / password-auth",
   na_cases=[{"faillock_dir": {"selinux_type": None}, "selinux": {"getenforce": "Permissive"}},
             {"faillock_dir": {"selinux_type": "var_log_t"}, "selinux": {"policy": "mls"}},

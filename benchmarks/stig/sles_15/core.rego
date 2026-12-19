@@ -46,6 +46,9 @@ status_r_sles_15_010000 := "Open" if not r_sles_15_010000
 default r_sles_15_010030 := false
 
 r_sles_15_010030 if {
+	is_array(input.packages)
+	count(input.packages) > 0
+	every n in input.packages { is_string(n) }
 	not "vsftpd" in input.packages
 }
 
@@ -136,6 +139,9 @@ status_r_sles_15_010160 := "Open" if not r_sles_15_010160
 default r_sles_15_010180 := false
 
 r_sles_15_010180 if {
+	is_array(input.packages)
+	count(input.packages) > 0
+	every n in input.packages { is_string(n) }
 	not "telnet-server" in input.packages
 }
 

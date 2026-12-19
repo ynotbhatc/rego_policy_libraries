@@ -172,6 +172,9 @@ status_r_azlx_23_000225 := "Open" if not r_azlx_23_000225
 default r_azlx_23_000300 := false
 
 r_azlx_23_000300 if {
+	is_array(input.packages)
+	count(input.packages) > 0
+	every n in input.packages { is_string(n) }
 	not "vsftpd" in input.packages
 }
 

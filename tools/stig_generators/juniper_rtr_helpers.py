@@ -52,11 +52,11 @@ _rt_inactive_item(x) if {
 	_entry_inactive(x)
 }
 
-_rt_str(x) := sprintf("%v", [x.name]) if is_object(x)
+_rt_str(x) := _ident(x.name) if is_object(x)
 
 # a list reference in a policy term (prefix-list-filter / route-filter-list) may carry its name as
 # list_name (the Junos XML element name); an object with neither name nor list_name is undefined (fails closed)
-_rt_str(x) := sprintf("%v", [x.list_name]) if {
+_rt_str(x) := _ident(x.list_name) if {
 	is_object(x)
 	not x.name
 }

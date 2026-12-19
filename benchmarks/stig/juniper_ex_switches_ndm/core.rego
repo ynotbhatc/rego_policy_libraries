@@ -111,7 +111,15 @@ _entries_in(obj, path) := r if {
 	every e in l {
 		is_object(e)
 	}
-	r := [e | some e in l; not _entry_inactive(e)]
+	r := [e | some e in l; not _entry_inactive(e); _entry_has_value(e)]
+}
+
+# an entry whose every leaf is null (or that is empty) is a slot that was never filled, not a configured entry
+_entry_has_value(e) if {
+	walk(e, [_, y])
+	not is_object(y)
+	not is_array(y)
+	y != null
 }
 
 _entries(path) := _entries_in(_cfg, path)
@@ -172,7 +180,12 @@ _str_in(obj, path) := v if {
 	is_string(v)
 }
 
-_name(e) := sprintf("%v", [e.name])
+_name(e) := _ident(e.name)
+
+# an identifier (a name, a key id, a VLAN id) is a string or a number: true and null never name anything
+_ident(x) := x if is_string(x)
+
+_ident(x) := sprintf("%v", [x]) if is_number(x)
 
 # ── syslog ─────────────────────────────────────────────────────────────────────────────────────
 _syslog_hosts := [h | some h in _entries(["system", "syslog", "host"]); not _name(h) in {"other-routing-engine", "scc-master"}]
@@ -343,13 +356,13 @@ _ntp_servers := _entries(["system", "ntp", "server"])
 
 _ntp_keys := _entries(["system", "ntp", "authentication-key"])
 
-_ntp_trusted := {sprintf("%v", [k]) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
+_ntp_trusted := {_ident(k) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
 
 # every NTP server is authenticated with a trusted key of an allowed type
 _ntp_authenticated(types) if {
 	count(_ntp_servers) > 0
 	every s in _ntp_servers {
-		k := sprintf("%v", [_get(s, ["key"])])
+		k := _ident(_get(s, ["key"]))
 		k in _ntp_trusted
 		some key in _ntp_keys
 		_name(key) == k

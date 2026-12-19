@@ -165,9 +165,12 @@ finding_rhel_08_030550 := {
 	"fix_text": "Add: -a always,exit -F path=/usr/bin/sudo -F perm=x",
 }
 
+# the value at path is a list (a function, so that a missing input document reads as not collected)
+_list_collected(path) if is_array(object.get(input, path, null))
+
 # RHEL-08-030565 | V-288831 | CAT II - audit record for the useradd command (added in V2R9)
 # the check: grep -w useradd /etc/audit/audit.rules returns an uncommented line
-missing_rhel_08_030565 := [concat(".", p) | some p in [["audit_rules"]]; not is_array(object.get(input, p, null))]
+missing_rhel_08_030565 := [concat(".", p) | some p in [["audit_rules"]]; not _list_collected(p)]
 
 default audit_useradd := false
 

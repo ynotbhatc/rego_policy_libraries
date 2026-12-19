@@ -71,7 +71,42 @@ import rego.v1
 
 # ── shared helpers ─────────────────────────────────────────────────────────────────────────────
 # evidence present: the value exists at the path (an explicit null counts as not collected)
-_collected(path) if object.get(input, path, null) != null
+_collected(path) if {
+	v := object.get(input, path, null)
+	v != null
+	_entries_filled(v)
+	_not_hollow(v)
+}
+
+# a non-empty object holds at least one value that is not null
+_not_hollow(v) if not is_object(v)
+
+_not_hollow(v) if count(v) == 0
+
+_not_hollow(v) if {
+	is_object(v)
+	walk(v, [_, x])
+	not is_object(x)
+	not is_array(x)
+	x != null
+}
+
+# a list holds no entry without a value: an entry whose every leaf is null (or that is empty) is a slot that was never filled
+_entries_filled(v) if not _has_empty_entry(v)
+
+_has_empty_entry(v) if {
+	walk(v, [p, x])
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _has_leaf(x)
+}
+
+_has_leaf(x) if {
+	walk(x, [_, y])
+	not is_object(y)
+	not is_array(y)
+	y != null
+}
 
 _nonempty(s) if {
 	is_string(s)
@@ -2443,6 +2478,7 @@ r_jbos_as_000735 if {
 }
 
 r_jbos_as_000735 if {
+	_collected(["jboss", "profiles"])
 	is_object(input.jboss.profiles)
 	count(input.jboss.profiles) > 0
 	every pn in object.keys(input.jboss.profiles) {
