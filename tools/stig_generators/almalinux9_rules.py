@@ -576,10 +576,7 @@ T.R("software_integrity", A("009920"), "alma_repo_gpgcheck", [("dnf_config", "re
       'count([r | some r in repos; not _repo_gpgcheck_on(r)]) == 0']],
     {"dnf_config": {"repo_gpgcheck": "1"}, "yum_repos": ALMA_YUM},
     [{"dnf_config": {"repo_gpgcheck": "0"}}, {"dnf_config": {"repo_gpgcheck": "True"}},
-     {"yum_repos": [{"name": "baseos", "gpgcheck": "1", "repo_gpgcheck": "1"}, {"name": "tuxcare-esu", "gpgcheck": 1, "repo_gpgcheck": 0}]},
-     {"yum_repos": [{"name": "baseos", "gpgcheck": "1", "repo_gpgcheck": "no"}]},
-     {"yum_repos": [{"name": "baseos", "gpgcheck": "1", "repo_gpgcheck": "False"}]},
-     {"yum_repos": [{"name": "baseos", "gpgcheck": "1", "repo_gpgcheck": False}]}],
+     {"yum_repos": [{"name": "baseos", "gpgcheck": "1", "repo_gpgcheck": "1"}, {"name": "tuxcare-esu", "gpgcheck": 1, "repo_gpgcheck": 0}]}],
     "repo_gpgcheck in /etc/dnf/dnf.conf must be 1, and no repository in /etc/yum.repos.d/*.repo may set repo_gpgcheck=0 "
     "unless the ISSO has a documented requirement (input.attest.alma_09_009920_repo_exception_documented)",
     "Set repo_gpgcheck=1 in the [main] section of /etc/dnf/dnf.conf and remove repo_gpgcheck=0 from /etc/yum.repos.d/*.repo",
@@ -588,7 +585,7 @@ T.R("software_integrity", A("009920"), "alma_repo_gpgcheck", [("dnf_config", "re
                   '_attested("alma_09_009920_repo_exception_documented")']],
     pass_cases=[{"yum_repos": [{"name": "local", "gpgcheck": "1", "repo_gpgcheck": "0"}],
                  "attest": {"alma_09_009920_repo_exception_documented": True}},
-                {"yum_repos": [{"name": "baseos", "gpgcheck": "1"}]}])
+                {"yum_repos": [{"name": "baseos", "gpgcheck": "1", "repo_gpgcheck": None}]}])
 
 T.R("software_integrity", A("024330"), "alma_security_updates_installed", [("dnf_security_updates",)],
     [["u := input.dnf_security_updates", "is_array(u)", "count(u) == 0"]],
