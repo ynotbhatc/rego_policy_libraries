@@ -123,11 +123,13 @@ _entries_in(obj, path) := r if {
 	l := _raw_list(obj, path)
 	every e in l {
 		is_object(e)
+		_entry_has_value(e)
 	}
-	r := [e | some e in l; not _entry_inactive(e); _entry_has_value(e)]
+	r := [e | some e in l; not _entry_inactive(e)]
 }
 
-# an entry whose every leaf is null (or that is empty) is a slot that was never filled, not a configured entry
+# an entry whose every leaf is null (or that is empty) is a slot that was never filled: the whole list is then
+# undefined, so no absence, count or every rule concludes from the entries that are left
 _entry_has_value(e) if {
 	walk(e, [_, y])
 	not is_object(y)
@@ -613,7 +615,17 @@ _oam_or_lag(n) if {
 	startswith(_str_in(i, ["ether-options", "802.3ad"]), "ae")
 }
 
-_native_ids := {_ident(_get(i, ["native-vlan-id"])) | some i in _l2_ifaces; _get(i, ["native-vlan-id"])}
+# trunk interfaces that carry a native-vlan-id key (a null value counts as present: it is unreadable, not absent)
+_native_ifaces := [i | some i in _l2_ifaces; object.get(i, "native-vlan-id", "~absent") != "~absent"]
+
+# every such interface has a native VLAN id that reads as a string or a number
+_native_ids_readable if {
+	every i in _native_ifaces {
+		_ident(_get(i, ["native-vlan-id"]))
+	}
+}
+
+_native_ids := {_ident(_get(i, ["native-vlan-id"])) | some i in _native_ifaces}
 
 _vlan_has_id(vname, id) if {
 	some v in _vlans
@@ -1636,12 +1648,13 @@ default r_juex_l2_000240 := false
 r_juex_l2_000240 if {
 	count(missing_r_juex_l2_000240) == 0
 	_full
-	count(_native_ids) == 0
+	count(_native_ifaces) == 0
 }
 
 r_juex_l2_000240 if {
 	count(missing_r_juex_l2_000240) == 0
 	_full
+	_native_ids_readable
 	every id in _native_ids {
 		id != "1"
 		some v in _vlans
@@ -1679,6 +1692,7 @@ default r_juex_l2_000250 := false
 r_juex_l2_000250 if {
 	count(missing_r_juex_l2_000250) == 0
 	_full
+	_native_ids_readable
 	every id in _native_ids {
 		every x in _access_units {
 			not _unit_in_vlan_id(x[2], id)

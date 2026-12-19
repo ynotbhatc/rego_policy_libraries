@@ -109,11 +109,13 @@ _entries_in(obj, path) := r if {
 	l := _raw_list(obj, path)
 	every e in l {
 		is_object(e)
+		_entry_has_value(e)
 	}
-	r := [e | some e in l; not _entry_inactive(e); _entry_has_value(e)]
+	r := [e | some e in l; not _entry_inactive(e)]
 }
 
-# an entry whose every leaf is null (or that is empty) is a slot that was never filled, not a configured entry
+# an entry whose every leaf is null (or that is empty) is a slot that was never filled: the whole list is then
+# undefined, so no absence, count or every rule concludes from the entries that are left
 _entry_has_value(e) if {
 	walk(e, [_, y])
 	not is_object(y)

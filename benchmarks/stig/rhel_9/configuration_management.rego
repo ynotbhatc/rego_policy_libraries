@@ -219,7 +219,10 @@ _core_limits_all_zero if {
 }
 
 # the NFS entries of /etc/fstab (input.fstab: [{mount_point, fs_type, options}], uncommented entries; fs_type nfs / nfs4)
-_fstab_nfs := [e | some e in input.fstab; is_string(e.fs_type); startswith(lower(e.fs_type), "nfs")]
+_fstab_nfs := [e | some e in input.fstab; startswith(lower(e.fs_type), "nfs")] if {
+	is_array(input.fstab)
+	every e in input.fstab { is_string(e.fs_type) }
+}
 
 # an fstab entry carries the mount option (options: the comma-separated fourth field)
 _fstab_has_opt(e, opt) if {
@@ -283,13 +286,22 @@ _gs_text(path) := t if {
 # input.sudoers.lines: [{file, line}], the uncommented lines of /etc/sudoers and /etc/sudoers.d/*
 _p4_sudoers := [e | some e in input.sudoers.lines; is_string(e.line); is_string(e.file)]
 
-_p4_sudoers_collected if is_array(input.sudoers.lines)
+_p4_sudoers_collected if {
+	is_array(input.sudoers.lines)
+	every e in input.sudoers.lines {
+		is_string(e.line)
+		is_string(e.file)
+	}
+}
 
 # the sudoers entries whose line matches a (case-insensitive) pattern, as the check's grep -i returns them
 _p4_sudoers_matching(pattern) := [e | some e in _p4_sudoers; regex.match(pattern, e.line)]
 
 # input.pam_d[<file>]: the uncommented lines of /etc/pam.d/<file>, in file order
-_p4_pam(file) := [l | some l in input.pam_d[file]; is_string(l)] if is_array(input.pam_d[file])
+_p4_pam(file) := [l | some l in input.pam_d[file]] if {
+	is_array(input.pam_d[file])
+	every l in input.pam_d[file] { is_string(l) }
+}
 
 # a pam_faillock.so preauth line stands before every pam_unix.so line of the file
 _p4_faillock_preauth_first(file) if {

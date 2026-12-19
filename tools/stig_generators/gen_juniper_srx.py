@@ -543,7 +543,7 @@ _explicit_proposals(kind) if {
 # "not configured" (`not` alone is true on false) and fails below with any other non-number.
 _ike_life_ok(p) if {
 	not _get(p, ["lifetime-seconds"])
-	object.get(p, ["lifetime-seconds"], null) != false
+	object.get(p, ["lifetime-seconds"], "~absent") == "~absent"
 }
 
 _ike_life_ok(p) if {

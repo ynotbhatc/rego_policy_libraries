@@ -57,7 +57,10 @@ _ex_fc_ok if {
 	_ex_reuse_ok
 }
 
-_ex_reuse_ok if not _at(["routing-options", "multicast", "forwarding-cache", "threshold", "reuse"])
+_ex_reuse_ok if {
+	not _at(["routing-options", "multicast", "forwarding-cache", "threshold", "reuse"])
+	object.get(_cfg, ["routing-options", "multicast", "forwarding-cache", "threshold", "reuse"], "~absent") == "~absent"
+}
 
 _ex_reuse_ok if _ex_between(_at(["routing-options", "multicast", "forwarding-cache", "threshold", "reuse"]), 1, 200000)
 

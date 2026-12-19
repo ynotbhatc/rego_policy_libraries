@@ -110,11 +110,13 @@ _entries_in(obj, path) := r if {
 	l := _raw_list(obj, path)
 	every e in l {
 		is_object(e)
+		_entry_has_value(e)
 	}
-	r := [e | some e in l; not _entry_inactive(e); _entry_has_value(e)]
+	r := [e | some e in l; not _entry_inactive(e)]
 }
 
-# an entry whose every leaf is null (or that is empty) is a slot that was never filled, not a configured entry
+# an entry whose every leaf is null (or that is empty) is a slot that was never filled: the whole list is then
+# undefined, so no absence, count or every rule concludes from the entries that are left
 _entry_has_value(e) if {
 	walk(e, [_, y])
 	not is_object(y)
@@ -574,7 +576,7 @@ _explicit_proposals(kind) if {
 # "not configured" (`not` alone is true on false) and fails below with any other non-number.
 _ike_life_ok(p) if {
 	not _get(p, ["lifetime-seconds"])
-	object.get(p, ["lifetime-seconds"], null) != false
+	object.get(p, ["lifetime-seconds"], "~absent") == "~absent"
 }
 
 _ike_life_ok(p) if {

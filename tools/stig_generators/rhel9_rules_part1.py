@@ -483,7 +483,10 @@ R("configuration_management", "RHEL-09-231105", "boot_efi_nosuid", [("filesystem
 
 helpers("configuration_management", r'''
 # the NFS entries of /etc/fstab (input.fstab: [{mount_point, fs_type, options}], uncommented entries; fs_type nfs / nfs4)
-_fstab_nfs := [e | some e in input.fstab; is_string(e.fs_type); startswith(lower(e.fs_type), "nfs")]
+_fstab_nfs := [e | some e in input.fstab; startswith(lower(e.fs_type), "nfs")] if {
+	is_array(input.fstab)
+	every e in input.fstab { is_string(e.fs_type) }
+}
 
 # an fstab entry carries the mount option (options: the comma-separated fourth field)
 _fstab_has_opt(e, opt) if {

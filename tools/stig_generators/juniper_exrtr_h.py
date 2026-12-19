@@ -54,7 +54,7 @@ _ex_ra_ifs := [e | some r in _rt_proto("router-advertisement"); some e in _entri
 # current-hop-limit not configured: the Junos default (64) applies. Boolean false is not "not configured".
 _ex_hop_ok(e) if {
 	not _get(e, ["current-hop-limit"])
-	object.get(e, ["current-hop-limit"], null) != false
+	object.get(e, ["current-hop-limit"], "~absent") == "~absent"
 }
 
 _ex_hop_ok(e) if {

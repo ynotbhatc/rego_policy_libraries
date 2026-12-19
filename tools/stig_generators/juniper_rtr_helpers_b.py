@@ -21,7 +21,10 @@ _rt_eff(x, k) := v if {
 	v := _get(x[0], [k])
 }
 
-_rt_eff_items(x, k) := [_rt_str(v) | some v in _rt_as_list(_rt_eff(x, k))]
+_rt_eff_items(x, k) := [_rt_str(v) | some v in vs] if {
+	vs := _rt_as_list(_rt_eff(x, k))
+	every v in vs { _rt_str(v) }
+}
 
 _rt_as_list(v) := v if is_array(v)
 

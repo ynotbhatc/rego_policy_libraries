@@ -137,11 +137,13 @@ _entries_in(obj, path) := r if {
 	l := _raw_list(obj, path)
 	every e in l {
 		is_object(e)
+		_entry_has_value(e)
 	}
-	r := [e | some e in l; not _entry_inactive(e); _entry_has_value(e)]
+	r := [e | some e in l; not _entry_inactive(e)]
 }
 
-# an entry whose every leaf is null (or that is empty) is a slot that was never filled, not a configured entry
+# an entry whose every leaf is null (or that is empty) is a slot that was never filled: the whole list is then
+# undefined, so no absence, count or every rule concludes from the entries that are left
 _entry_has_value(e) if {
 	walk(e, [_, y])
 	not is_object(y)
@@ -508,7 +510,11 @@ _rt_raw(obj, path) := v if {
 	v := _get(obj, path)
 } else := []
 
-_rt_items(obj, path) := [_rt_str(x) | some x in _rt_raw(obj, path); not _rt_inactive_item(x)]
+# every active item must read as an identifier: one that does not leaves the list undefined, never shorter
+_rt_items(obj, path) := [_rt_str(x) | some x in items] if {
+	items := [x | some x in _rt_raw(obj, path); not _rt_inactive_item(x)]
+	every x in items { _rt_str(x) }
+}
 
 _rt_inactive_item(x) if {
 	is_object(x)
@@ -524,7 +530,7 @@ _rt_str(x) := _ident(x.list_name) if {
 	not x.name
 }
 
-_rt_str(x) := sprintf("%v", [x]) if not is_object(x)
+_rt_str(x) := _ident(x) if not is_object(x)
 
 # ── RTR: firewall filters, in the order they are applied ────────────────────────────────────────
 _rt_all_filters(fam) := array.concat(_entries(["firewall", "family", fam, "filter"]), _rt_legacy(fam))
@@ -725,7 +731,10 @@ _rt_eff(x, k) := v if {
 	v := _get(x[0], [k])
 }
 
-_rt_eff_items(x, k) := [_rt_str(v) | some v in _rt_as_list(_rt_eff(x, k))]
+_rt_eff_items(x, k) := [_rt_str(v) | some v in vs] if {
+	vs := _rt_as_list(_rt_eff(x, k))
+	every v in vs { _rt_str(v) }
+}
 
 _rt_as_list(v) := v if is_array(v)
 
@@ -1214,14 +1223,18 @@ _rt_ext_dd(n) if {
 }
 
 # source / destination addresses a filter term matches (except entries excluded)
-_rt_addrs(t, k) := {_rt_str(a) | some a in _rt_raw(_rt_from(t), [k]); not _rt_except(a)}
+_rt_addrs(t, k) := {_rt_str(a) | some a in _rt_raw(_rt_from(t), [k]); not _rt_except(a)} if _rt_all_readable(t, k)
+
+_rt_all_readable(t, k) if {
+	every a in _rt_raw(_rt_from(t), [k]) { _rt_str(a) }
+}
 
 _rt_except(a) if {
 	is_object(a)
 	_get(a, ["except"])
 }
 
-_rt_excepts(t, k) := {_rt_str(a) | some a in _rt_raw(_rt_from(t), [k]); _rt_except(a)}
+_rt_excepts(t, k) := {_rt_str(a) | some a in _rt_raw(_rt_from(t), [k]); _rt_except(a)} if _rt_all_readable(t, k)
 
 _rt_src_set(t) := _rt_addrs(t, "source-address") | {x | some pl in _rt_items(_rt_from(t), ["source-prefix-list"]); some x in _rt_prefix_items(pl)}
 
