@@ -58,6 +58,21 @@ ninety_days_ns := (((90 * 24) * 60) * 60) * 1000000000
 # PER-DEVICE COMPLIANCE CHECKS (return true = compliant)
 # =============================================================================
 
+# The minimum version the site requires. Without it the check cannot pass: firmware_current is undefined, and the
+# finding must still be written (a message that reads input.device_standards.minimum_firmware_version directly
+# was dropped when the standard was absent, so a fleet without device_standards reported compliant).
+_standards := input.device_standards if is_object(input.device_standards)
+
+default _standards := {}
+
+_minimum_firmware_label := sprintf("%v", [_standards.minimum_firmware_version]) if {
+	_standards.minimum_firmware_version != null
+} else := "<not configured>"
+
+_minimum_firmware_problem := "" if {
+	_standards.minimum_firmware_version != null
+} else := " (evidence missing: device_standards.minimum_firmware_version is not supplied)"
+
 firmware_current(device) if {
 	firmware_meets_minimum(device.firmware.version, input.device_standards.minimum_firmware_version)
 }
@@ -155,8 +170,8 @@ secure_boot_enabled(device) if {
 firmware_violation_msgs(device) := msgs if {
 	msgs := array.concat(
 		[sprintf(
-			"Device %v: Firmware %v is below minimum required version %v",
-			[device.device_id, device.firmware.version, input.device_standards.minimum_firmware_version],
+			"Device %v: Firmware %v is below minimum required version %v%s",
+			[object.get(device, "device_id", "<no device_id>"), object.get(object.get(device, "firmware", {}), "version", "<not reported>"), _minimum_firmware_label, _minimum_firmware_problem],
 		) |
 			not firmware_current(device)
 		],
