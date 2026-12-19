@@ -3,10 +3,14 @@
 # the passing input of gdpr.compliance_test (full_input); the other three modules' facts are written out below.
 # Every applicability gate (special categories, DPO mandatory, international transfers, joint controllers,
 # fingerprinting, tracking pixels, automated decisions, behavioural advertising, children) is true, so the facts
-# behind it are read. A transfer needs one mechanism (adequacy, SCC with TIA and supplementary measures, BCR, EU-US
-# DPF or a derogation): the primary fixture holds the facts of all of them and passes by adequacy; the variants
-# below switch the other mechanisms off so each fact is judged where it decides the verdict. Values are counts and
-# booleans, so nothing expires.
+# behind it are read.
+#
+# Chapter V needs ONE transfer mechanism (an either-or chain in data_transfers.transfer_mechanism_in_place). The
+# primary fixture passes by adequacy (Japan) and holds only the adequacy facts; the variants below pass by SCC with
+# a TIA and supplementary measures, by binding corporate rules and by an Art. 49 derogation, each holding only the
+# facts of its own route, so every fact is judged where it decides the verdict. The EU-US DPF route
+# (gdpr.transfers.us_transfers) and the other four Art. 49 bases (contract_performance, public_interest,
+# legal_claims, vital_interests) have no fixture here. Values are counts and booleans, so nothing expires.
 
 package gdpr.all_pass_test
 
@@ -136,6 +140,9 @@ _other_modules := {
 				"identified": true,
 			},
 		},
+		"org_defined": {
+			"consent_record_retention_months": 24,
+		},
 		"strictly_necessary": {
 			"documented": true,
 			"identified": true,
@@ -149,9 +156,6 @@ _other_modules := {
 			"third_parties": {
 				"disclosed": true,
 			},
-		},
-		"org_defined": {
-			"consent_record_retention_months": 24,
 		},
 	},
 	"gdpr": {
@@ -399,26 +403,6 @@ _other_modules := {
 					"for_withdrawal": true,
 				},
 			},
-			"bcr": {
-				"approved_by_lead_dpa": true,
-				"covers_all_entities": true,
-				"dpo_responsible": true,
-				"enforceable_by_data_subjects": true,
-				"legally_binding": true,
-				"published": true,
-				"used": true,
-			},
-			"derogations": {
-				"basis": {
-					"contract_performance": true,
-					"documented": true,
-					"explicit_consent": true,
-					"legal_claims": true,
-					"public_interest": true,
-					"vital_interests": true,
-				},
-				"used": true,
-			},
 			"destination_countries": [
 				"Japan",
 			],
@@ -456,39 +440,6 @@ _other_modules := {
 					"recorded": true,
 				},
 			},
-			"scc": {
-				"eu_commission_approved_version": true,
-				"not_amended_invalidly": true,
-				"signed_by_parties": true,
-				"transfer_impact_assessment": {
-					"performed": true,
-				},
-				"used": true,
-			},
-			"supplementary_measures": {
-				"contractual": {
-					"additional_commitments": true,
-				},
-				"effective": true,
-				"technical": {
-					"end_to_end_encryption": true,
-					"pseudonymisation": true,
-				},
-			},
-			"tia": {
-				"destination_country_laws": {
-					"assessed": true,
-				},
-				"documented": true,
-				"performed": true,
-				"public_authority_access": {
-					"assessed": true,
-				},
-				"supplementary_measures": {
-					"identified_if_needed": true,
-				},
-				"supplementary_measures_required": true,
-			},
 			"transparency": {
 				"countries": {
 					"identified": true,
@@ -498,18 +449,6 @@ _other_modules := {
 				},
 				"safeguards": {
 					"mentioned": true,
-				},
-			},
-			"us_transfers": {
-				"dpf_certification": {
-					"verified": true,
-				},
-				"mechanism": {
-					"eu_us_dpf_or_scc": true,
-				},
-				"occur": true,
-				"recipient": {
-					"certified_or_scc_signed": true,
 				},
 			},
 		},
@@ -577,26 +516,49 @@ _gates := {
 
 gdpr_all_pass := object.union(object.union(compliance_test.full_input, _other_modules), _gates)
 
-# Variants: one transfer mechanism each, the others switched off.
-gdpr_all_pass_scc_route := object.union(gdpr_all_pass, {"gdpr": {"transfers": {
+# Variants: one transfer mechanism each, the adequacy facts replaced by that mechanism's facts.
+_not_adequate := json.remove(gdpr_all_pass, ["gdpr/transfers/adequacy"])
+
+gdpr_all_pass_scc_route := object.union(_not_adequate, {"gdpr": {"transfers": {
 	"destination_countries": ["India"],
-	"bcr": {"used": false},
-	"us_transfers": {"occur": false},
-	"derogations": {"used": false},
+	"scc": {
+		"used": true,
+		"eu_commission_approved_version": true,
+		"signed_by_parties": true,
+		"not_amended_invalidly": true,
+		"transfer_impact_assessment": {"performed": true},
+	},
+	"tia": {
+		"performed": true,
+		"destination_country_laws": {"assessed": true},
+		"public_authority_access": {"assessed": true},
+		"documented": true,
+		"supplementary_measures": {"identified_if_needed": true},
+		"supplementary_measures_required": true,
+	},
+	"supplementary_measures": {
+		"technical": {"end_to_end_encryption": true, "pseudonymisation": true},
+		"contractual": {"additional_commitments": true},
+		"effective": true,
+	},
 }}})
 
-gdpr_all_pass_bcr_route := object.union(gdpr_all_pass, {"gdpr": {"transfers": {
+gdpr_all_pass_bcr_route := object.union(_not_adequate, {"gdpr": {"transfers": {
 	"destination_countries": ["India"],
-	"scc": {"used": false},
-	"us_transfers": {"occur": false},
-	"derogations": {"used": false},
+	"bcr": {
+		"used": true,
+		"approved_by_lead_dpa": true,
+		"legally_binding": true,
+		"covers_all_entities": true,
+		"enforceable_by_data_subjects": true,
+		"published": true,
+		"dpo_responsible": true,
+	},
 }}})
 
-gdpr_all_pass_dpf_route := object.union(gdpr_all_pass, {"gdpr": {"transfers": {
+gdpr_all_pass_derogation_route := object.union(_not_adequate, {"gdpr": {"transfers": {
 	"destination_countries": ["India"],
-	"scc": {"used": false},
-	"bcr": {"used": false},
-	"derogations": {"used": false},
+	"derogations": {"used": true, "basis": {"documented": true, "explicit_consent": true}},
 }}})
 
 test_gdpr_all_pass_is_compliant if {
@@ -610,15 +572,21 @@ test_gdpr_all_pass_is_compliant if {
 }
 
 test_gdpr_all_pass_variants_are_compliant if {
-	every inp in [gdpr_all_pass_scc_route, gdpr_all_pass_bcr_route, gdpr_all_pass_dpf_route] {
+	every inp in [gdpr_all_pass_scc_route, gdpr_all_pass_bcr_route, gdpr_all_pass_derogation_route] {
 		r := main.compliance_report with input as inp
 		r.compliant == true
 		r.violation_count == 0
 	}
 }
 
-test_gdpr_all_pass_without_a_transfer_mechanism_names_data_transfers if {
-	inp := object.union(gdpr_all_pass_scc_route, {"gdpr": {"transfers": {"scc": {"used": false}}}})
+test_gdpr_all_pass_non_adequate_destination_without_another_mechanism_names_data_transfers if {
+	r := main.compliance_report with input as object.union(_not_adequate, {"gdpr": {"transfers": {"destination_countries": ["India"]}}})
+	r.compliant == false
+	count([v | some v in r.violations; v.control == "data_transfers"]) == 1
+}
+
+test_gdpr_all_pass_scc_without_required_measures_names_data_transfers if {
+	inp := json.remove(gdpr_all_pass_scc_route, ["gdpr/transfers/supplementary_measures/effective"])
 	r := main.compliance_report with input as inp
 	r.compliant == false
 	count([v | some v in r.violations; v.control == "data_transfers"]) == 1
