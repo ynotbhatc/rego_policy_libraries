@@ -649,21 +649,27 @@ not_applicable_ids contains "DISCL-O_b.1" if {
 
 ok_DISCL_O_b_1 if "DISCL-O_b.1" in not_applicable_ids
 
-# DISCL-O_b.2 [standard] Profile parameter: wdisp/permission_table has path to permission table file (SAP_BASIS lower 7.40)
-# SAP publishes 2 variants of this check; a value that satisfies any of them passes.
+# DISCL-O_b.2 [standard] Profile parameter: wdisp/permission_table names the table file below SAP_BASIS 7.40 and is NOT used from 7.40 (needs software_components.SAP_BASIS)
+# SAP publishes one variant per release; each counts only on evidence of its release.
 violations contains msg if {
 	level_in_profile("standard")
 	not ok_DISCL_O_b_2
-	msg := sprintf("DISCL-O_b.2: Profile parameter: wdisp/permission_table has path to permission table file (SAP_BASIS lower 7.40) (%s)", [state("profile_parameters", "wdisp/permission_table")])
+	msg := sprintf("DISCL-O_b.2: Profile parameter: wdisp/permission_table names the table file below SAP_BASIS 7.40 and is NOT used from 7.40 (needs software_components.SAP_BASIS) (%s)", [state("profile_parameters", "wdisp/permission_table")])
 }
 
 ok_DISCL_O_b_2 if {
 	v := fact("profile_parameters", "wdisp/permission_table")
+	j := fact("software_components", "SAP_BASIS")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) < 740
 	count(v) > 0
 }
 
 ok_DISCL_O_b_2 if {
 	v := fact("profile_parameters", "wdisp/permission_table")
+	j := fact("software_components", "SAP_BASIS")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) >= 740
 	count(v) == 0
 }
 
@@ -1062,7 +1068,7 @@ ok_SSO_A_c if {
 }
 
 # SSO-A_d [standard] Profile parameter: login/accept_sso2_ticket = 2 or 1 if SAP Kernel lt 916 (to accept SAP Assertion Tickets but reject SAP Logon Tickets, see Note 3584984)
-# SAP publishes 2 variants of this check; a value that satisfies any of them passes.
+# SAP publishes one variant per release; each counts only on evidence of its release.
 violations contains msg if {
 	level_in_profile("standard")
 	not ok_SSO_A_d
@@ -1071,6 +1077,9 @@ violations contains msg if {
 
 ok_SSO_A_d if {
 	v := fact("profile_parameters", "login/accept_sso2_ticket")
+	j := fact("kernel", "KERN_REL")
+	regex.match(`^[0-9]{3}([^0-9]|$)`, j)
+	to_number(substring(j, 0, 3)) < 916
 	v in {"1", "2"}
 }
 

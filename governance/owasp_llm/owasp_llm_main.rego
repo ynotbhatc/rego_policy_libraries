@@ -220,11 +220,30 @@ atlas_crosswalk := {
 	"LLM10:2026": {"title": "Improper Output Handling", "mitigations": ["AML.M0033"]},
 }
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := 30
+
+_open := count(violations)
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "OWASP Top 10 for LLM Applications",
 	"edition": "2026 (released 2026-08-04)",
 	"controls_evaluated": 30,
 	"atlas_crosswalk": atlas_crosswalk,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violations": violations,
 	"violation_count": count(violations),
 	"compliant": compliant,

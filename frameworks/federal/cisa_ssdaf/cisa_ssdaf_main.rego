@@ -219,6 +219,22 @@ section_reports[s] := r if {
 
 _poam := object.get(_in, "poam", {})
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := count(applicable)
+
+_open := _rows - count([id | some id; _ = applicable[id]; _attested(id)])
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "CISA Secure Software Development Attestation Form (common form, OMB M-22-18 as amended by M-23-16)",
 	"standard": "Secure Software Development Attestation Form Version 1.0 — OMB Control # 1670-0052, expires 03/31/2027",
@@ -243,6 +259,9 @@ compliance_report := {
 	"items_attested": count([id | some id; _ = applicable[id]; _attested(id)]),
 	"sections": section_reports,
 	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violation_count": count(violations),
 	"violations": violations,
 }

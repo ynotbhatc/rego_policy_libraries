@@ -222,6 +222,22 @@ paragraph_rollup[s] := r if {
 	}
 }
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := count(applicable)
+
+_open := _rows - count([id | some id; _ = applicable[id]; _true(id)])
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "45 CFR 155.260 — Privacy and security of personally identifiable information",
 	"standard": "45 CFR 155.260 (Title 45 revised as of October 1, 2025) — Exchange and non-Exchange entity obligations",
@@ -233,6 +249,9 @@ compliance_report := {
 	"paragraphs": paragraph_rollup,
 	"penalty": penalty,
 	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violation_count": count(violations),
 	"violations": violations,
 }

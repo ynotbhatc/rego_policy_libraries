@@ -217,6 +217,22 @@ section_rollup[s] := r if {
 	}
 }
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := count(applicable)
+
+_open := _rows - count([id | some id; _ = applicable[id]; _true(id)])
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "FTC Identity Theft Red Flags Rule and Disposal Rule",
 	"standard": "16 CFR 681.1 and 682.3 (Title 16 revised as of January 1, 2026)",
@@ -227,6 +243,9 @@ compliance_report := {
 	"rows_attested": count([id | some id; _ = applicable[id]; _true(id)]),
 	"sections": section_rollup,
 	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violation_count": count(violations),
 	"violations": violations,
 }

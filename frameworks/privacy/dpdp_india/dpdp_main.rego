@@ -304,6 +304,25 @@ violations contains msg if {
 
 # ── Report ───────────────────────────────────────────────────────────────
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+# Every check in scope: the findings a document with only the scope flags would have.
+_rows := n if {
+	n := count(violations) with input as {"dpdp": object.filter(_in, object.keys(_flags))}
+}
+
+_open := count(violations)
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "India — Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025",
 	"standard": "Act 22 of 2023 (Gazette 11 August 2023); Rules G.S.R. 846(E) (Gazette 13 November 2025)",
@@ -317,6 +336,9 @@ compliance_report := {
 	},
 	"penalty_tiers_inr_crore": {"security_safeguards_s8_5": 250, "breach_intimation_s8_6": 200, "children_s9": 200, "significant_data_fiduciary_s10": 150, "other": 50},
 	"compliant": compliant,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violation_count": count(violations),
 	"violations": violations,
 }

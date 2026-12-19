@@ -55,8 +55,8 @@ import data.sap_abap_baseline.registry
 #                        from TP_DOMAIN_<SID>.PFL / tp parameters
 #   kernel               { "KERN_REL": "793_REL", "KERN_PATCHLEVEL": "150", "KERN_COMP_TIME": "Jan 15 2026" }
 #                        from `disp+work -version` (names follow SAP's SAP_KERNEL store)
-#   software_components  { "SAP_BASIS": "757" }  release of the SAP_BASIS component (optional). Some checks apply only
-#                        below or from release 740; without it they all stay in scope.
+#   software_components  { "SAP_BASIS": "757" }  release of the SAP_BASIS component. Some checks apply only below
+#                        or from release 740; without it they all stay in scope and DISCL-O_b.2 fails.
 #   cryptolib            { "CCL": "8.5.50", "CCL_DATE": "2025-11-03" }  CommonCryptoLib version and build date
 #   gateway              { "secinfo":  { "present": true, "lines": ["P TP=* USER=* HOST=* USER-HOST=*", ...] },
 #                          "reginfo":  { "present": true, "lines": [...] },
@@ -300,6 +300,22 @@ projections := {
 # ---------------------------------------------------------------------------------------------------------
 # Report
 # ---------------------------------------------------------------------------------------------------------
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := count({id | some id in _evaluated_ids; results[id] != "not_applicable"})
+
+_open := count({id | some id, "violation" in results})
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"benchmark": registry.benchmark,
 	"version": "2.6.0",
@@ -312,6 +328,9 @@ compliance_report := {
 	"not_assessable_count": count(not_assessable),
 	"not_assessable": not_assessable,
 	"results": results,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violations": violations,
 	"violation_details": violation_details,
 	"violation_count": count(violations),

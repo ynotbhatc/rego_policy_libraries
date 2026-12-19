@@ -602,6 +602,22 @@ mil_reports[k] := r if {
 	}
 }
 
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := count(applicable)
+
+_open := _rows - count({id | some id; _ = applicable[id]; _true(id)})
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "DOE Cybersecurity Capability Maturity Model (C2M2)",
 	"standard": "C2M2 Version 2.1 (June 2022) — 356 practices in 10 domains",
@@ -613,6 +629,9 @@ compliance_report := {
 	"practices_performed": count({id | some id; _ = applicable[id]; _true(id)}),
 	"domains": domain_reports,
 	"mils": mil_reports,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violation_count": count(violations),
 	"violations": violations,
 }

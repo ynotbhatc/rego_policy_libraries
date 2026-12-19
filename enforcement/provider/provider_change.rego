@@ -77,10 +77,29 @@ decision := {
 
 # The library-wide report shape, so the compliance repository's framework-map validator and
 # the generic assessment can read this package like any other. `decision` is the contract.
+# Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
+# that is not compliant has at least one failed control, also when only an input-contract finding is open.
+_rows := evaluated_rules
+
+_open := count({id | some r in deny; id := split(r, ":")[0]})
+
+_at_least := 0 if {
+	allow
+} else := 1
+
+total_controls := _rows
+
+failed_controls := min([_rows, max([_open, _at_least])])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "provider_change",
 	"policy_version": policy_version,
 	"compliant": allow,
+	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violations": reasons,
 	"violation_count": count(deny),
 	"evaluated_rules": evaluated_rules,

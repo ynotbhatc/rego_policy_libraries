@@ -15,6 +15,7 @@ _ago(days, layout) := time.format([time.now_ns() - (days * _day_ns), "UTC", layo
 all_pass_extended := {"sap": {"abap": {
 	"profile": "extended",
 	"collected_at": _ago(0, "2006-01-02"),
+	"software_components": {"SAP_BASIS": "757"},
 	"profile_parameters": {
 		"abap/ext_debugging_possible": "2",
 		"abap/path_norm_Windows": "0",
@@ -120,7 +121,7 @@ all_pass_extended := {"sap": {"abap": {
 		"ssl/client_ciphersuites": "1174:PFS:HIGH::EC_X25519:EC_P256:EC_HIGH",
 		"system/secure_communication": "ON",
 		"wdisp/add_xforwardedfor_header": "1",
-		"wdisp/permission_table": "/usr/sap/ABC/SYS/global/x",
+		"wdisp/permission_table": "",
 	},
 	"transport_parameters": {
 		"RECCLIENT": "ALL",
@@ -223,7 +224,7 @@ test_audit_parameters_stay_in_scope_below_740_or_without_a_readable_release if {
 		r := main.compliance_report with input as doc
 		"AUDIT-A_a.1p" in _ids(r.violations)
 	}
-	r2 := main.compliance_report with input as _params({"rsau/enable": "0"})
+	r2 := main.compliance_report with input as json.patch(_params({"rsau/enable": "0"}), [{"op": "remove", "path": "/sap/abap/software_components"}])
 	"AUDIT-A_a.1p" in _ids(r2.violations)
 }
 
