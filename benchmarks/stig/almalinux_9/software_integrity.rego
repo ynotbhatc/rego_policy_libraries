@@ -144,9 +144,10 @@ _alma_sysctl_all(key, want) if {
 	}
 }
 
-# a repository's own repo_gpgcheck: unset (null, the global value applies) or one of dnf's spellings of yes. Anything else
-# ("0", "no", "off", "False", false, an unreadable value) turns the check off or is no evidence that it is on
-_repo_gpgcheck_on(r) if object.get(r, "repo_gpgcheck", null) == null
+# a repository's own repo_gpgcheck: unset (the collector sends null, and the global value applies) or one of dnf's
+# spellings of yes. Anything else ("0", "no", "off", "False", false, an unreadable value) turns the check off or is no
+# evidence that it is on; a row without the key was not read for it, which is not the same as unset
+_repo_gpgcheck_on(r) if r.repo_gpgcheck == null
 
 _repo_gpgcheck_on(r) if lower(_str_val(r.repo_gpgcheck)) in {"1", "yes", "true", "on"}
 

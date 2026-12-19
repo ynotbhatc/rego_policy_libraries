@@ -53,3 +53,10 @@ test_ac7_an_unreadable_organization_lockout_period_is_evidence_missing if {
 	ok := {"ac_controls": {"logon_attempts": {"lockout_configured": true, "maximum_attempts": 3, "lockout_duration": 30, "odp": {"max_attempts": 5}}}}
 	data.nist.sp800_53.access_control.unsuccessful_logon_attempts with input as ok
 }
+
+test_ac7_an_organization_lockout_period_of_zero_or_less_does_not_pass if {
+	every bad in [0, -5] {
+		doc := {"ac_controls": {"logon_attempts": {"lockout_configured": true, "maximum_attempts": 3, "lockout_duration": 30, "odp": {"max_attempts": 5, "lockout_duration": bad}}}}
+		not data.nist.sp800_53.access_control.unsuccessful_logon_attempts with input as doc
+	}
+}

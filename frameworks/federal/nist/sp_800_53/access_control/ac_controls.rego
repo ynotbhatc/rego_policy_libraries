@@ -147,8 +147,10 @@ ac7_evidence_missing contains "input.ac_controls.logon_attempts.lockout_duration
 
 _ac7_lock_ok if _ac7_odp_lock == null
 
+# a period of zero or less locks nothing
 _ac7_lock_ok if {
 	is_number(_ac7_odp_lock)
+	_ac7_odp_lock > 0
 	_ac7.lockout_duration >= _ac7_odp_lock
 }
 
