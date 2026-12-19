@@ -113,6 +113,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   not supported by Red Hat.
 - **CI: documentation links are checked** (`scripts/check_doc_links.py`, every relative link in a tracked `.md`
   file), **skipped tests are counted and none is allowed**, and the test-count floor is 56,000 (was 3,000).
+- **CI: a weekly secret scan that fails closed** (`.github/workflows/secret-scan.yml`): gitleaks 8.30.1, pinned by version and SHA-256, scans the full history every Monday and on demand. A finding fails the job, and so does a scanner that cannot run or writes no report. Findings reviewed on 2026-12-19 and accepted as not secrets (framework keys, control ids, placeholder hashes, public GPG fingerprints) are listed in `.gitleaks.toml` (the two generated harness lists, by path) and `.gitleaksignore` (76 others, by exact fingerprint), so any new finding fails.
 - **CI: a per-module test floor** (`scripts/check_test_floor.py`, `make check-test-floor`, lint part of the
   required check). A policy package that has unit tests fails CI when it loses all of them or drops below half of
   the count recorded in `scripts/test_floor_baseline.txt` (1,088 packages, 63,818 test rules at 3fa4993a).
