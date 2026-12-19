@@ -401,7 +401,7 @@ control_facts_violations contains msg if {
 fact_unknown(path) if is_null(object.get(input_doc, path, null))
 
 fact_unknown(path) if {
-	walk(object.get(input_doc, path, null), [_, x])
+	[_, x] := walk(object.get(input_doc, path, null))
 	is_null(x)
 }
 
