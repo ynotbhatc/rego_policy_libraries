@@ -232,3 +232,29 @@ test_fail_7_2_2_progress_without_server if {
 	contains(v, "server identity")
 	not "7.2.2" in observability_audit.met with input as inp
 }
+
+# A request id list entry that is null or a boolean is not an id, and a cancellation without an id is not mapped to it.
+test_fail_7_2_2_null_request_id_entry if {
+	inp := json.patch(full_input, [{"op": "replace", "path": "/cis_mcp_server/observability_audit/evidence/notification_monitoring/request_ids/1", "value": null}])
+	some v in observability_audit.violation with input as inp
+	contains(v, "request_ids entry 1")
+}
+
+test_fail_7_2_2_boolean_request_id_entry if {
+	inp := json.patch(full_input, [{"op": "replace", "path": "/cis_mcp_server/observability_audit/evidence/notification_monitoring/request_ids/1", "value": true}])
+	some v in observability_audit.violation with input as inp
+	contains(v, "request_ids entry 1")
+}
+
+test_fail_7_2_2_cancellation_without_id_does_not_map_to_a_null_id if {
+	inp := json.patch(full_input, [
+		{"op": "replace", "path": "/cis_mcp_server/observability_audit/evidence/notification_monitoring/request_ids/1", "value": null},
+		{"op": "remove", "path": "/cis_mcp_server/observability_audit/evidence/notification_monitoring/notifications/0/request_id"},
+	])
+	some v in observability_audit.violation with input as inp
+	contains(v, "cancellation notification 0 does not map")
+}
+
+test_empty_input_meets_no_requirement if {
+	count(observability_audit.met) == 0 with input as {}
+}
