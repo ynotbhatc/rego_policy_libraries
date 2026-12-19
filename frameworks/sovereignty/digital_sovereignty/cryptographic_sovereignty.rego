@@ -269,6 +269,20 @@ tls_minimum_version_enforced if {
 tls_version_acceptable(version) if version == "1.3"
 tls_version_acceptable(version) if version == "1.2"
 
+# A connection with no recorded (text) cipher suite is not shown to use a strong one.
+_weak_cipher(conn, _) if not is_string(object.get(conn, "cipher_suite", null))
+
+_weak_cipher(conn, _) if trim_space(object.get(conn, "cipher_suite", "")) == ""
+
+_weak_cipher(conn, weak_ciphers) if {
+	some weak in weak_ciphers
+	contains(conn.cipher_suite, weak)
+}
+
+_cipher_unrecorded(row) if not is_string(object.get(row, "cipher_suite", null))
+
+_cipher_unrecorded(row) if trim_space(object.get(row, "cipher_suite", "")) == ""
+
 # No weak cipher suites
 no_weak_cipher_suites if {
 	weak_ciphers := {"RC4", "NULL", "EXPORT", "DES", "3DES", "anon", "MD5"}
@@ -276,8 +290,7 @@ no_weak_cipher_suites if {
 	violations := [conn |
 		conn := transit[_]
 		not conn.involves_regulated_data == false
-		some weak in weak_ciphers
-		contains(conn.cipher_suite, weak)
+		_weak_cipher(conn, weak_ciphers)
 	]
 	count(violations) == 0
 }
@@ -478,6 +491,21 @@ _evidence_findings contains v if {
 }
 
 violations contains v if some v in _evidence_findings
+
+_evidence_findings contains v if {
+	rows := object.get(_input, "encrypted_resources_in_transit", null)
+	is_array(rows)
+	some i, row in rows
+	is_object(row)
+	_cipher_unrecorded(row)
+	v := {
+		"domain": "cryptographic_sovereignty",
+		"control": "CS-010",
+		"severity": "high",
+		"description": sprintf("CS-010: evidence missing — cipher_suite not recorded as text in encrypted_resources_in_transit[%d]", [i]),
+		"remediation": "Record the cipher suite of every in-transit connection so weak suites can be ruled out",
+	}
+}
 
 default compliant := false
 

@@ -620,3 +620,29 @@ test_digital_sovereignty_all_pass_geopolitical_jurisdictions_must_be_a_list if {
 	r := main.compliance_report with input as inp
 	r.compliant == false
 }
+
+test_digital_sovereignty_all_pass_row_that_is_not_an_object_is_evidence_invalid if {
+	every section, control in {"backup_configurations": "DR-003", "dr_configurations": "DR-004", "cloud_providers": "IS-003", "update_mechanisms": "SS-005"} {
+		every bad in [null, "r1", 7] {
+			inp := object.union(digital_sovereignty_all_pass, {section: [bad]})
+			r := main.compliance_report with input as inp
+			r.compliant == false
+			some v in r.violations
+			v.control == control
+			contains(v.description, sprintf("evidence invalid — %s[0] is not an object", [section]))
+		}
+	}
+}
+
+test_digital_sovereignty_all_pass_connection_without_a_cipher_suite_is_not_a_pass if {
+	every bad in [null, 7, ""] {
+		inp := json.patch(digital_sovereignty_all_pass, [{"op": "replace", "path": "/encrypted_resources_in_transit/0/cipher_suite", "value": bad}])
+		r := main.compliance_report with input as inp
+		r.compliant == false
+	}
+	r := main.compliance_report with input as json.remove(digital_sovereignty_all_pass, ["/encrypted_resources_in_transit/0/cipher_suite"])
+	r.compliant == false
+	some v in r.violations
+	v.control == "CS-010"
+	contains(v.description, "cipher_suite not recorded")
+}

@@ -563,6 +563,25 @@ _evidence_findings contains v if {
 
 violations contains v if some v in _evidence_findings
 
+_row_sections := {"update_mechanisms": ["SS-005", "SS-012"]}
+
+# A row that is not an object cannot be assessed: evidence invalid, never skipped.
+_evidence_findings contains v if {
+	some section, controls in _row_sections
+	rows := object.get(_input, section, null)
+	is_array(rows)
+	some i, row in rows
+	not is_object(row)
+	some control in controls
+	v := {
+		"domain": "software_sovereignty",
+		"control": control,
+		"severity": "high",
+		"description": sprintf("%s: evidence invalid — %s[%d] is not an object", [control, section, i]),
+		"remediation": sprintf("Send every %s row as an object", [section]),
+	}
+}
+
 default compliant := false
 
 compliant if {
