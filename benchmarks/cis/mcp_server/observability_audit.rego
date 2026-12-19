@@ -270,6 +270,25 @@ fail contains ["7.2.2", "originating request ids / progress tokens not reported"
 
 fail contains ["7.2.2", "notification record not reported"] if not is_array(_get(_nm, "notifications"))
 
+# A JSON-RPC request id and a progress token are a number or a non-empty string; null or a boolean in either list
+# names nothing, and must not stand as the origin of a notification that carries no id.
+_is_id(x) if _nonempty_val(x)
+
+_mapped(id, ids) if {
+	_is_id(id)
+	id in ids
+}
+
+fail contains ["7.2.2", sprintf("request_ids entry %d is not a request id (a number or a non-empty string)", [i])] if {
+	some i, x in _nm.request_ids
+	not _is_id(x)
+}
+
+fail contains ["7.2.2", sprintf("progress_tokens entry %d is not a progress token (a number or a non-empty string)", [i])] if {
+	some i, x in _nm.progress_tokens
+	not _is_id(x)
+}
+
 fail contains ["7.2.2", sprintf("notification %d carries no server identity", [i])] if {
 	some i, n in _nm.notifications
 	not _nonempty_str(_get(n, "server"))
@@ -278,13 +297,13 @@ fail contains ["7.2.2", sprintf("notification %d carries no server identity", [i
 fail contains ["7.2.2", sprintf("cancellation notification %d does not map to an originating request", [i])] if {
 	some i, n in _nm.notifications
 	n.method == "notifications/cancelled"
-	not _get(n, "request_id") in _get(_nm, "request_ids")
+	not _mapped(_get(n, "request_id"), _get(_nm, "request_ids"))
 }
 
 fail contains ["7.2.2", sprintf("progress notification %d does not map to an issued progress token", [i])] if {
 	some i, n in _nm.notifications
 	n.method == "notifications/progress"
-	not _get(n, "progress_token") in _get(_nm, "progress_tokens")
+	not _mapped(_get(n, "progress_token"), _get(_nm, "progress_tokens"))
 }
 
 fail contains ["7.2.2", "SIEM per-server baseline and rate-anomaly rules not confirmed"] if not _get(_nm, "siem_baseline_rules_present") == true

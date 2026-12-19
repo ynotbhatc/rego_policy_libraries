@@ -322,6 +322,10 @@ allow_rules := [r | some r in active_rules; r.action == "pass"]
 
 deny_rules := [r | some r in active_rules; r.action in {"block", "reject"}]
 
+# An enabled rule whose action is not pass, block or reject (a null or empty type) is neither an allow nor a deny
+# rule, so the rule controls cannot say whether it is one of the rules they look for.
+unjudged_rules := [r | some r in active_rules; not r.action in {"pass", "block", "reject"}]
+
 rule_label(r) := sprintf("%s (%s)", [r.id, r.descr]) if r.descr != ""
 
 rule_label(r) := r.id if r.descr == ""
@@ -578,6 +582,11 @@ section_4_violations contains sprintf("%s: evidence missing — %s", [id, rules_
 	some id in ["4.1.2", "4.1.3", "4.1.4", "4.1.8"]
 }
 
+section_4_violations contains sprintf("%s: evidence missing — rule %s: action (type) not collected", [id, r.id]) if {
+	some r in unjudged_rules
+	some id in ["4.1.2", "4.1.3"]
+}
+
 # 4.1.2: broad allow rules (any source, any destination or any service) need a recorded
 # business justification; config finds them, the reviewer attests the justification.
 section_4_violations contains sprintf("4.1.2: allow rule %s is broad (any source, destination or service) and its justification is not attested (input.attest.broad_permit_rules_justified)", [rule_label(r)]) if {
@@ -660,6 +669,11 @@ section_5_violations contains "5.2.1: DNSSEC support is not enabled on Unbound D
 # SSH / web GUI ports.
 section_6_violations contains sprintf("%s: evidence missing — %s", [id, rules_missing]) if {
 	not rules_collected
+	some id in ["6.1", "6.2"]
+}
+
+section_6_violations contains sprintf("%s: evidence missing — rule %s: action (type) not collected", [id, r.id]) if {
+	some r in unjudged_rules
 	some id in ["6.1", "6.2"]
 }
 
