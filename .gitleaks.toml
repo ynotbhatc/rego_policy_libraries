@@ -1,0 +1,21 @@
+# gitleaks configuration for the scheduled secret scan
+# (.github/workflows/secret-scan.yml).
+#
+# The default rules apply. Two generated files are allowed by path: the
+# bad-input harness's known-failure lists hold policy field paths and the
+# words "pass:"/"fail:", which the generic-api-key rule matches on words
+# such as "password_policy" and "token_encryption". They contain no values.
+#
+# Every other accepted finding is listed by exact fingerprint in
+# .gitleaksignore, so a new finding anywhere, even in an allowed-by-
+# fingerprint file, fails the scan. Re-check a finding before adding it.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Generated harness lists of policy field paths"
+paths = [
+  '''^scripts/bad_input_known_failures\.txt$''',
+  '''^scripts/bad_input_section_known_failures\.txt$''',
+]

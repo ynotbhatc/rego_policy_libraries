@@ -113,6 +113,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   not supported by Red Hat.
 - **CI: documentation links are checked** (`scripts/check_doc_links.py`, every relative link in a tracked `.md`
   file), **skipped tests are counted and none is allowed**, and the test-count floor is 56,000 (was 3,000).
+- **CI: a weekly secret scan that fails closed** (`.github/workflows/secret-scan.yml`): gitleaks 8.30.1, pinned by version and SHA-256, scans the full history every Monday and on demand. A finding fails the job, and so does a scanner that cannot run or writes no report. Findings reviewed on 2026-12-19 and accepted as not secrets (framework keys, control ids, placeholder hashes, public GPG fingerprints) are listed in `.gitleaks.toml` (the two generated harness lists, by path) and `.gitleaksignore` (76 others, by exact fingerprint), so any new finding fails.
+- **CI: a per-module test floor** (`scripts/check_test_floor.py`, `make check-test-floor`, lint part of the
+  required check). A policy package that has unit tests fails CI when it loses all of them or drops below half of
+  the count recorded in `scripts/test_floor_baseline.txt` (1,088 packages, 63,818 test rules at 3fa4993a).
+  Deleting one module's tests used to pass, because the suite-wide floor cannot see 30 tests out of 63,000. After
+  a deliberate removal, `--update` rewrites the baseline (CONTRIBUTING.md, "Tests are not removed by accident").
+- **CI: the bad-input harness has a floor.** `check_bad_input_fails.py --check` on a whole run fails below 1,020
+  entrypoints or 65,000 cases (1,136 and 72,219 at 3fa4993a), so a discovery collapse no longer reads as a clean run.
+- **Release: one check before anything is uploaded.** `converters.yml` builds every release archive first, then
+  fails unless every wasm bundle the manifest names and the five converter archives are present and each carries
+  the repository's LICENSE and NOTICE byte for byte (`archive_license.py --check`); only then are they uploaded.
+  `publish-ghcr.yml` checks the bundle the same way before the push. The v2.8.0 assets were built before #454 and
+  still lack the two files; the next release carries them.
+
+### Fixed — CI steps that could pass on a failure
+
+- **The OSCAL round trip in `exports-fresh.yml` and `converters.yml` takes the test's exit status.** Both piped
+  `roundtrip.sh` into `tee` without `pipefail`, so the step took `tee`'s status and a failing round trip passed.
+  The SKIP check in `converters.yml` (`! grep -q "^SKIP"`, not the last command) never stopped the step under
+  `bash -e`; it is now an explicit `if ... exit 1`.
+- **`converters.yml` stops when a converter build fails.** `build.py >/dev/null && (tar ...)` does not stop a
+  `bash -e` step when `build.py` fails; each command now stands on its own.
+- **`publish-ghcr.yml`: the oras download fails the step on an HTTP error** (`curl -f`, `pipefail`) instead of
+  handing an error page to `tar`.
 
 ### Fixed — main was red on OPA 1.10.0 from #439 (2026-12-16); reports are faster on older OPA
 

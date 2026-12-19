@@ -72,5 +72,7 @@ jobs:
 
       - name: Round-trip test
         run: |
+          # pipefail: the step takes roundtrip.sh's exit status, not tee's (roundtrip.sh reports a failure only by exit code)
+          set -o pipefail
           bash converters/exports/oscal/test/roundtrip.sh | tee /tmp/oscal.log
-          ! grep -q "^SKIP" /tmp/oscal.log
+          if grep -q '^SKIP' /tmp/oscal.log; then echo "::error::the OSCAL round trip skipped a check (jsonschema missing?)"; exit 1; fi
