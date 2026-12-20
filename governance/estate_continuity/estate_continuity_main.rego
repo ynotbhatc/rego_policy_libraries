@@ -129,24 +129,48 @@ valid_host(h) if {
 	is_boolean(h.in_inventory)
 	_state_readable(h)
 	_attempt_readable(h)
+	_age_readable(h, "hours_since_evaluated")
+	_age_readable(h, "hours_since_first_seen")
 }
 
 # provider_state and last_attempt may be left out (no provider, never tried). What is there must be readable: null or
-# another type read as "unknown" and "never tried", which hid a host that cannot be reached. A provider state this
-# module has no word for ("stopping") is still "unknown".
+# another type read as "unknown" and "never tried", which hid a host that cannot be reached. The words are compared
+# without letter case and punctuation. An outcome nobody knows makes the record invalid; a provider state nobody knows
+# ("rebooting") is "unknown", which excuses the host from nothing, and is listed as an advisory.
 _state_readable(h) if not "provider_state" in object.keys(h)
 
-_state_readable(h) if is_string(h.provider_state)
+_state_readable(h) if _compact(h.provider_state) != ""
 
 _attempt_readable(h) if not "last_attempt" in object.keys(h)
 
-_attempt_readable(h) if is_string(h.last_attempt.outcome)
+_attempt_readable(h) if _outcome(h) in {"ok", "unreachable", "failed"}
 
-known_provider_states := {"running", "stopped", "terminated", "absent", "unknown"}
+_outcome(h) := lower(trim_space(h.last_attempt.outcome)) if is_string(h.last_attempt.outcome)
 
-provider_state(h) := s if {
-	s := h.provider_state
-	s in known_provider_states
+_compact(v) := regex.replace(lower(v), `[^a-z]`, "") if is_string(v)
+
+# What the providers say (EC2 instance states, vSphere power states, Azure) in the five words of this module. A state
+# on the way to another one does not say whether the machine exists: "unknown".
+_provider_words := {
+	"running": "running", "poweredon": "running",
+	"stopped": "stopped", "poweredoff": "stopped", "suspended": "stopped", "deallocated": "stopped",
+	"terminated": "terminated", "deleted": "terminated",
+	"absent": "absent",
+	"unknown": "unknown", "pending": "unknown", "starting": "unknown", "stopping": "unknown", "shuttingdown": "unknown",
+	"deallocating": "unknown",
+}
+
+# An age in hours: a number, null or left out when it was never measured. The collector subtracts clocks, so a few minutes below
+# zero are a clock difference; more than that is no age. (An age of -1 read as "just evaluated".)
+_age_readable(h, key) if object.get(h, key, null) == null
+
+_age_readable(h, key) if {
+	is_number(h[key])
+	h[key] > -0.25
+}
+
+provider_state(h) := _provider_words[_compact(h.provider_state)] if {
+	_provider_words[_compact(h.provider_state)]
 } else := "unknown"
 
 evaluated_hours(h) := n if {
@@ -160,7 +184,7 @@ first_seen_hours(h) := n if {
 }
 
 outcome(h) := o if {
-	o := h.last_attempt.outcome
+	o := _outcome(h)
 	o in {"ok", "unreachable", "failed"}
 } else := "none"
 
@@ -271,7 +295,7 @@ age(h) := sprintf("%v h ago", [evaluated_hours(h)]) if evaluated_hours(h)
 else := "never"
 
 reason(_, label, "invalid_record") := sprintf(
-	"AAC estate continuity: %s is malformed (needs a non-empty name, a boolean in_inventory, a text as provider_state and last_attempt.outcome when they are sent and, on a retired host whose last attempt succeeded, a numeric last_attempt.hours_ago) — it cannot be classified, so it is a finding",
+	"AAC estate continuity: %s is malformed (needs a non-empty name, a boolean in_inventory, a text as provider_state, a known last_attempt.outcome and hours that are not negative, when they are sent and, on a retired host whose last attempt succeeded, a numeric last_attempt.hours_ago) — it cannot be classified, so it is a finding",
 	[label],
 )
 
@@ -385,6 +409,16 @@ violation contains msg if {
 	msg := "AAC estate continuity: no hosts supplied — the collector returned nothing to classify, which is never a clean estate"
 }
 
+# A limit that is sent but is no positive number may be stricter than the default that is used instead (null is "not
+# set").
+violation contains msg if {
+	some key in ["freshness_hours", "stale_after_hours"]
+	v := supplied_config[key]
+	v != null
+	not positive_number(v)
+	msg := sprintf("AAC estate continuity: config.%s must be a positive number, got %v — the estate's own limit cannot be applied", [key, json.marshal(v)])
+}
+
 # A configuration that cannot be read at all may hold stricter limits than the defaults.
 violation contains msg if {
 	some field, c in input
@@ -405,6 +439,13 @@ advisory contains r.reason if {
 }
 
 advisory contains msg if some msg in config_problem
+
+advisory contains msg if {
+	some i, h in hosts
+	_compact(h.provider_state) != ""
+	not _provider_words[_compact(h.provider_state)]
+	msg := sprintf("AAC estate continuity: provider_state %s of %s is not a state this module knows; it is read as unknown", [json.marshal(h.provider_state), host_label(h, i)])
+}
 
 default compliant := false
 

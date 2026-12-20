@@ -240,7 +240,7 @@ test_config_overrides_windows if {
 test_bad_config_falls_back_and_is_reported if {
 	r := main.compliance_report with input as {"hosts": [base], "config": {"freshness_hours": "soon"}}
 	r.config.freshness_hours == 26
-	r.compliant == true
+	r.compliant == false # "soon" may stand for a limit stricter than the default
 	some a in r.advisories
 	contains(a, "config.freshness_hours")
 }

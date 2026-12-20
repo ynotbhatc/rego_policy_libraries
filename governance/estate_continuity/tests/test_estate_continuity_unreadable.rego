@@ -7,13 +7,25 @@ _fx := data.estate_continuity.main_test.all_pass_input
 _compliant(op, path, value) if data.estate_continuity.main.compliance_report.compliant == true with input as json.patch(_fx, [{"op": op, "path": path, "value": value}])
 
 test_unreadable_attempt_state_and_config if {
-	every bad in [null, "unreachable", [], {}, {"outcome": null}] {
+	every bad in [null, "unreachable", [], {}, {"outcome": null}, {"outcome": "zzz"}] {
 		not _compliant("replace", "hosts/0/last_attempt", bad)
 	}
-	every bad in [null, 1, ["running"]] {
+	every bad in [null, 1, ["running"], "", "TERMINATED"] {
 		not _compliant("replace", "hosts/0/provider_state", bad)
 	}
 	_compliant("replace", "hosts/0/provider_state", "stopping")
+	_compliant("replace", "hosts/0/provider_state", "Running")
+	_compliant("replace", "hosts/0/last_attempt", {"outcome": "OK", "hours_ago": 1})
+	every bad in [-1, "3", true] {
+		not _compliant("replace", "hosts/0/hours_since_evaluated", bad)
+	}
+	_compliant("replace", "hosts/0/hours_since_evaluated", -0.01)
+	every key in ["stale_after_hours", "freshness_hours"] {
+		every bad in ["1", 0, -1, true] {
+			not _compliant("replace", sprintf("config/%s", [key]), bad)
+		}
+		_compliant("replace", sprintf("config/%s", [key]), null)
+	}
 	_compliant("remove", "hosts/0/provider_state", null)
 	_compliant("replace", "config", {})
 	_compliant("replace", "config", null)

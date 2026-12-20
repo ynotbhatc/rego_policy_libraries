@@ -94,9 +94,22 @@ addressed_by_alternative contains id if {
 
 # Plaintext protocols carry ePHI unencrypted (164.312(e)(2)(ii)); old SSL/TLS versions are encryption the
 # library considers weak, which the regulation does not grade (advisory).
-plaintext_protocols := {"HTTP", "FTP", "Telnet", "SMTP_plaintext"}
+# The names are compared without letter case, blanks and punctuation, and with the version off where it says nothing
+# about encryption: "ftp", "TELNET" and "http/1.1" are the plaintext protocols.
+plaintext_protocols := {"HTTP", "FTP", "TFTP", "Telnet", "SMTP_plaintext", "rlogin", "rsh"}
 
-deprecated_protocols := {"SSLv2", "SSLv3", "TLSv1.0", "TLSv1.1"} | plaintext_protocols
+deprecated_protocols := {"SSLv2", "SSLv3", "SSL2", "SSL3", "TLSv1", "TLS1", "TLSv1.0", "TLS1.0", "TLSv1.1", "TLS1.1"}
+
+_protocol(name) := regex.replace(lower(name), `[^a-z0-9]`, "")
+
+_plaintext(name) if _protocol(name) in {_protocol(p) | some p in plaintext_protocols}
+
+_plaintext(name) if regex.match(`^http(09|10|11)$`, _protocol(name))
+
+_deprecated(name) if _protocol(name) in {_protocol(p) | some p in deprecated_protocols}
+
+# A name that shows an encrypted transport. Another one (DICOM, HL7, a vendor protocol) shows nothing either way.
+_encrypted_transport(name) if regex.match(`tls|https|ssh|sftp|ftps|smtps|ldaps|imaps|pop3s|wss|ipsec|wireguard|ikev2|quic|http3`, _protocol(name))
 
 weak_ciphers := {
 	"RC4", "DES", "3DES", "EXPORT", "NULL", "ANON",
@@ -120,7 +133,7 @@ violation_transmission_security contains msg if {
 violation_transmission_security contains msg if {
 	some phi_system in _phi_systems_rows
 	some protocol in phi_system.protocols_in_use
-	protocol in plaintext_protocols
+	_plaintext(protocol)
 	msg := sprintf(
 		"HIPAA 164.312(e)(2)(ii): System '%v' uses unencrypted protocol '%v' for ePHI transmission.",
 		[phi_system.name, protocol],
@@ -130,12 +143,21 @@ violation_transmission_security contains msg if {
 advisories contains msg if {
 	some phi_system in _phi_systems_rows
 	some protocol in phi_system.protocols_in_use
-	protocol in deprecated_protocols
-	not protocol in plaintext_protocols
+	_deprecated(protocol)
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): system '%v' uses '%v'; the library suggests TLS 1.2 or higher.",
 		[phi_system.name, protocol],
 	)
+}
+
+advisories contains msg if {
+	some phi_system in _phi_systems_rows
+	some protocol in phi_system.protocols_in_use
+	is_string(protocol)
+	not _plaintext(protocol)
+	not _deprecated(protocol)
+	not _encrypted_transport(protocol)
+	msg := sprintf("Advisory (library practice, not a 45 CFR requirement): protocol '%v' of system '%v' is not one this library knows as encrypted or as plaintext; transmission_encrypted is the only evidence for it.", [protocol, phi_system.name])
 }
 
 # An absent protocol list is not "none in use": transmission_encrypted decides the control, and the missing detail is
@@ -183,7 +205,8 @@ advisories contains msg if {
 
 advisories contains msg if {
 	some cipher in input.tls.enabled_ciphers
-	cipher in weak_ciphers
+	some part in split(replace(upper(cipher), "-", "_"), "_") # a suite name holds the algorithm: TLS_RSA_WITH_RC4_128_MD5
+	part in weak_ciphers
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): Weak cipher suite '%v' is enabled. Remove all weak ciphers from TLS configuration.",
 		[cipher],
@@ -221,7 +244,7 @@ advisories contains msg if {
 
 advisories contains msg if {
 	input.vpn.required_for_remote_phi_access == true
-	input.vpn.protocol in {"PPTP", "L2TP_no_ipsec"}
+	_protocol(input.vpn.protocol) in {"pptp", "l2tp", "l2tpnoipsec"}
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): VPN protocol '%v' is insecure. Use IKEv2/IPsec, OpenVPN, or WireGuard.",
 		[input.vpn.protocol],

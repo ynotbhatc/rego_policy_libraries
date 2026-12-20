@@ -248,7 +248,7 @@ violation_encryption contains msg if {
 advisories contains msg if {
 	some phi_system in _phi_systems_rows
 	phi_system.data_at_rest_encrypted == true
-	phi_system.encryption_algorithm in {"DES", "3DES", "RC4", "RC2", "MD5"}
+	upper(trim_space(phi_system.encryption_algorithm)) in {"DES", "3DES", "RC4", "RC2", "MD5"}
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): System '%v' uses deprecated encryption algorithm '%v'. Use AES-256 or equivalent.",
 		[phi_system.name, phi_system.encryption_algorithm],

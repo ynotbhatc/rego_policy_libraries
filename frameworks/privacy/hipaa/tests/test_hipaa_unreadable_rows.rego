@@ -46,3 +46,14 @@ test_uncollected_lists_are_advisories if {
 	some c in data.hipaa.audit_controls.advisories with input as json.remove(_fx, ["phi_systems/0/audited_events"])
 	contains(c, "does not audit event type")
 }
+
+test_plaintext_protocols_in_any_spelling if {
+	every bad in ["ftp", "FTP", "TELNET", "http", "HTTP/1.1", "http/1.1", " Telnet "] {
+		not data.hipaa.transmission_security.compliant with input as _with("phi_systems/0/protocols_in_use", ["TLSv1.3", bad])
+	}
+	every good in ["https", "HTTPS/1.1", "SFTP", "ftps", "tls 1.3", "SSH"] {
+		data.hipaa.transmission_security.compliant with input as _with("phi_systems/0/protocols_in_use", [good])
+	}
+	some a in data.hipaa.transmission_security.advisories with input as _with("phi_systems/0/protocols_in_use", ["DICOM"])
+	contains(a, "'DICOM'")
+}

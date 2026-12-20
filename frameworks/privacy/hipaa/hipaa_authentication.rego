@@ -83,7 +83,8 @@ advisories contains msg if {
 }
 
 advisories contains msg if {
-	"sms" in input.mfa.methods_allowed
+	some method in input.mfa.methods_allowed
+	lower(trim_space(method)) == "sms"
 	not input.mfa.stronger_method_also_available == true
 	msg := "Advisory (library practice, not a 45 CFR requirement): SMS-only MFA is configured. SMS is susceptible to SIM swapping. Offer TOTP or hardware key as alternatives."
 }
