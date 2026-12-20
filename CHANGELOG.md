@@ -22,11 +22,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   values are denied. An unknown attribute that neither `config` nor `planned_state` holds is the provider default. Public
   grants on the bucket are found.
 - **Dockerfile gate:** keywords are read in any case, with stages, flags, ONBUILD and variables. `from evil:latest` passed.
-- **Dockerfile and CI/CD gates:** a download that reaches an interpreter is denied, whatever calls the interpreter. One that
-  is read as data is allowed; any `RUN` with "curl" in it was denied before.
+- **Dockerfile and CI/CD gates:** a download is denied when an interpreter gets it as its program: through a pipe (also
+  from a loop or a group), `<(...)`, `-c`, `<<<`, a here document, `eval` or a variable. One that is read as data is
+  allowed; any `RUN` with "curl" in it was denied before. A script that downloads and is longer than 32,768 characters is
+  reported as too long to read.
 - **Kubernetes gates:** Job, CronJob, PodTemplate, and init and ephemeral containers are judged. The admission report has
   `total_controls`, `passed_controls`, `failed_controls` and `not_applicable_controls`.
-- **CI/CD gate:** reusable workflows must be pinned, and `${{ matrix.* }}` images are resolved. **Newly reported:** a
+- **CI/CD gate:** reusable workflows must be pinned, and `${{ matrix.* }}` images are resolved. A reference that cannot be
+  resolved no longer hides a `latest` tag beside it. **Newly reported:** a
   production job whose environment has a `url`, when `_metadata.environments` names no reviewers; a `url` switched the rule off.
 - **Ansible gates:** blocks, handlers, and pre and post tasks are read, and every pattern that gives all hosts is found. An
   unknown `sentinel_environment` is production.
