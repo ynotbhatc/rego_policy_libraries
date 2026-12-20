@@ -280,18 +280,54 @@ default compliance_report := {
 	"total_controls": 1,
 }
 
-# The product reads violations, violation_count and total_controls. The eleven domain modules carry 140
-# violation rules between them; the total never drops below the finding count.
-_declared_controls := 140
+# The product reads violations, violation_count and total_controls. A control is one entry of a domain's
+# report.controls (ids AI-001 ... DORA-013, 142 in all): total_controls is how many the eleven domains evaluate,
+# failed_controls how many are not met (the entry is not true, or a finding names the control), and passed_controls
+# the rest. violation_count stays the finding count: a per-item rule yields one finding per resource, so findings
+# are not controls.
+_domain_controls := [
+	data_residency.report.controls,
+	cryptographic_sovereignty.report.controls,
+	infrastructure_sovereignty.report.controls,
+	software_sovereignty.report.controls,
+	operational_sovereignty.report.controls,
+	network_sovereignty.report.controls,
+	ai_sovereignty.report.controls,
+	breach_notification_sovereignty.report.controls,
+	geopolitical_sovereignty.report.controls,
+	dora_sovereignty.report.controls,
+	cyber_resilience_sovereignty.report.controls,
+]
 
-total_controls := max([_declared_controls, count(all_violations)])
+_control_ids := {split(id, "_")[0] |
+	some controls in _domain_controls
+	some id, _ in controls
+}
+
+_unmet_control_ids := {split(id, "_")[0] |
+	some controls in _domain_controls
+	some id, ok in controls
+	ok != true
+} | {v.control |
+	some v in all_violations
+	v.control in _control_ids
+}
+
+total_controls := count(_control_ids)
+
+_failed := count(_unmet_control_ids)
+
+failed_controls := _failed if report.overall_compliant == true
+
+else := max([_failed, 1])
 
 compliance_report := object.union(report, {
 	"framework_key": "digital_sovereignty",
 	"compliant": _entrypoint_compliant,
 	"violations": all_violations,
 	"violation_count": count(all_violations),
-	"failed_controls": min([total_controls, count(all_violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": total_controls - failed_controls,
 	"total_controls": total_controls,
 })
 

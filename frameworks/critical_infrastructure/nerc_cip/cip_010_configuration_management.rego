@@ -18,6 +18,12 @@ package nerc_cip.cip_010
 
 import rego.v1
 
+# A system is in scope when it is high or medium impact, and also when its impact categorization is missing or not
+# one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
+_in_scope(system) if system.impact_categorization in ["high", "medium"]
+
+_in_scope(system) if not system.impact_categorization in ["high", "medium", "low"]
+
 # fail-closed: these booleans are referenced by the report and must be false, not undefined, without facts
 default active_vulnerability_monitoring := false
 
@@ -121,7 +127,7 @@ baseline_configurations_established if {
 	bes_inventory_present
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not baseline_configuration_exists(system)
 	]
 	count(violations) == 0
@@ -171,7 +177,7 @@ unauthorized_change_monitoring if {
 
 	# Judge only high/medium systems: a low impact system is out of scope and must
 	# not make the whole requirement false.
-	every system in [s | some s in input.bes_cyber_systems; s.impact_categorization in ["high", "medium"]] {
+	every system in [s | some s in input.bes_cyber_systems; _in_scope(s)] {
 		sys_monitoring := input.configuration_monitoring[system.system_id]
 		sys_monitoring.enabled == true
 		sys_monitoring.change_detection == true
@@ -203,7 +209,7 @@ software_integrity_verification if {
 # R2.1 - ...at least once every 35 calendar days
 configuration_monitoring_timely if {
 	bes_inventory_present
-	every system in [s | some s in input.bes_cyber_systems; s.impact_categorization in ["high", "medium"]] {
+	every system in [s | some s in input.bes_cyber_systems; _in_scope(s)] {
 		sys_monitoring := input.configuration_monitoring[system.system_id]
 		age_days(sys_monitoring.last_review_date) <= 35
 	}
@@ -218,7 +224,7 @@ vulnerability_assessments_performed if {
 	bes_inventory_present
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not vulnerability_assessment_current(system)
 	]
 	count(violations) == 0
@@ -250,7 +256,7 @@ vulnerability_remediation_tracked if {
 # reported in `requirements` but deliberately does not feed `compliant`.
 authenticated_scanning_used if {
 	bes_inventory_present
-	every system in [s | some s in input.bes_cyber_systems; s.impact_categorization in ["high", "medium"]] {
+	every system in [s | some s in input.bes_cyber_systems; _in_scope(s)] {
 		sys_scan := input.vulnerability_assessments[system.system_id]
 		sys_scan.authenticated_scan_used == true
 	}
@@ -280,7 +286,7 @@ dated_evidence contains {
 	"value": object.get(input, [e.collection, system.system_id, e.field], null),
 } if {
 	some system in input.bes_cyber_systems
-	system.impact_categorization in ["high", "medium"]
+	_in_scope(system)
 	some e in [
 		{"requirement": "R2.1", "collection": "configuration_monitoring", "field": "last_review_date"},
 		{"requirement": "R3.1", "collection": "vulnerability_assessments", "field": "completion_date"},

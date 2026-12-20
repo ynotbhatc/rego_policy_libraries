@@ -30,6 +30,15 @@ default _input := {}
 
 _input := input if is_object(input)
 
+# The jurisdictions the entity approved, as names: null, a boolean, a number or "" in the list is no jurisdiction
+# (with [null] approved a row whose country was null counted as inside). Every domain reads this rule.
+approved_jurisdictions := [x |
+	is_array(object.get(_input, "approved_jurisdictions", null))
+	some x in _input.approved_jurisdictions
+	is_string(x)
+	not lower(trim_space(x)) in {"", "true", "false", "yes", "no", "null"}
+]
+
 classes := {"public", "internal", "sensitive", "restricted", "sovereign"}
 
 # A class outside these sets (missing, null, not text, unrecognised) is regulated, and strict.

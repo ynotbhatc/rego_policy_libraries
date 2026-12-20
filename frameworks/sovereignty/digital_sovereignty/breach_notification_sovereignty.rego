@@ -18,6 +18,8 @@ package digital_sovereignty.breach_notification_sovereignty
 
 import rego.v1
 
+import data.digital_sovereignty.evidence as ev
+
 # Digital Sovereignty — Breach Notification Sovereignty
 # Ensures breach notifications are handled in-jurisdiction and within
 # regulatory timelines. Foreign-routed notifications violate GDPR Art. 33,
@@ -88,7 +90,7 @@ supervisory_authority_in_jurisdiction if {
 notification_channel_sovereign if {
 	input.breach_notification.notification_channel_in_jurisdiction == true
 } else if {
-	input.breach_notification.notification_vendor_hq_country in input.approved_jurisdictions
+	input.breach_notification.notification_vendor_hq_country in ev.approved_jurisdictions
 }
 
 # =============================================================================
@@ -111,7 +113,7 @@ breach_register_maintained if {
 
 # Forensic evidence and incident artefacts must remain in-jurisdiction
 forensic_evidence_in_jurisdiction if {
-	input.breach_notification.forensic_evidence_jurisdiction in input.approved_jurisdictions
+	input.breach_notification.forensic_evidence_jurisdiction in ev.approved_jurisdictions
 }
 
 # All breach notification communications must be encrypted end-to-end

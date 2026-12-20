@@ -119,11 +119,21 @@ physical_security_plan_current if {
 # R1 - Physical Security Perimeters (PSPs) Defined (the basis for Parts 1.2-1.9)
 # =============================================================================
 
+# A system is in scope when it is high or medium impact, and also when its impact categorization is missing or not
+# one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
+_in_scope(row) if row.impact_categorization in ["high", "medium"]
+
+_in_scope(row) if not row.impact_categorization in ["high", "medium", "low"]
+
+_unreadable_scope(v) if not is_string(v)
+
+_unreadable_scope(v) if lower(trim_space(v)) in ["", "true", "false", "yes", "no", "null", "1", "0"]
+
 physical_security_perimeters_defined if {
 	count(_list_at("bes_cyber_systems")) > 0
 	violations := [system |
 		some system in _list_at("bes_cyber_systems")
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not physical_security_perimeter_defined(system)
 	]
 	count(violations) == 0
@@ -207,7 +217,7 @@ standalone_assets_protected if {
 	is_array(input.standalone_bes_cyber_assets)
 
 	# Judge only high/medium assets; a low impact asset is out of scope.
-	every asset in [a | some a in input.standalone_bes_cyber_assets; a.impact_categorization in ["high", "medium"]] {
+	every asset in [a | some a in input.standalone_bes_cyber_assets; _in_scope(a)] {
 		asset.physical_protection_documented == true
 		asset.access_controlled == true
 	}
@@ -282,6 +292,11 @@ physical_access_authorization_reviewed if {
 	# No roster is no evidence.
 	is_array(input.personnel)
 	count(input.personnel) > 0
+
+	# A roster in which no row states a readable access_level (a string that is not empty and not a yes/no word)
+	# was not assessed: every row skipped passed the check for nobody.
+	some assessed in input.personnel
+	not _unreadable_scope(object.get(assessed, "access_level", null))
 	violations := [person |
 		person := input.personnel[_]
 		person.access_level == "authorized_unescorted_physical_access"

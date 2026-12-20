@@ -89,6 +89,12 @@ date_problem(v) := "missing" if not date_ns(v)
 # Per-system requirements need the BES Cyber System inventory to have been collected.
 bes_inventory_present if is_array(input.bes_cyber_systems)
 
+# A system is in scope when it is high or medium impact, and also when its impact categorization is missing or not
+# one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
+_in_scope(system) if system.impact_categorization in ["high", "medium"]
+
+_in_scope(system) if not system.impact_categorization in ["high", "medium", "low"]
+
 # CIP-007-6: Systems Security Management
 # Requirement: Manage system security by specifying select technical, operational,
 # and procedural requirements in support of protecting BES Cyber Systems against
@@ -128,7 +134,7 @@ ports_and_services_minimized if {
 	bes_inventory_present
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not ports_minimized(system)
 	]
 	count(violations) == 0
@@ -148,7 +154,7 @@ physical_io_ports_protected if {
 
 	# Judge only high/medium systems: a low impact system is out of scope and must
 	# not make the whole requirement false.
-	every system in [s | some s in input.bes_cyber_systems; s.impact_categorization in ["high", "medium"]] {
+	every system in [s | some s in input.bes_cyber_systems; _in_scope(s)] {
 		not physical_io_unprotected(system)
 	}
 }
@@ -199,7 +205,7 @@ security_patches_applied if {
 	bes_inventory_present
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not patch_management_adequate(system)
 	]
 	count(violations) == 0
@@ -222,7 +228,7 @@ malicious_code_prevention_implemented if {
 	bes_inventory_present
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not malicious_code_protection_adequate(system)
 	]
 	count(violations) == 0
@@ -259,7 +265,7 @@ security_event_logging_enabled if {
 	bes_inventory_present
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not security_monitoring_adequate(system)
 	]
 	count(violations) == 0
@@ -293,6 +299,12 @@ log_review_applicable if not bes_inventory_present
 log_review_applicable if {
 	some system in input.bes_cyber_systems
 	system.impact_categorization == "high"
+}
+
+# A system whose categorization is missing or unreadable may be high impact: the review is applicable.
+log_review_applicable if {
+	some system in input.bes_cyber_systems
+	not system.impact_categorization in ["high", "medium", "low"]
 }
 
 security_log_review_current if {
@@ -333,7 +345,7 @@ unique_authentication_credentials if {
 	bes_inventory_present
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not access_controls_adequate(system)
 	]
 	count(violations) == 0
@@ -384,7 +396,7 @@ password_policy_enforced if {
 # R5.4 - Change known default passwords, per Cyber Asset capability
 default_passwords_changed if {
 	bes_inventory_present
-	every system in [s | some s in input.bes_cyber_systems; s.impact_categorization in ["high", "medium"]] {
+	every system in [s | some s in input.bes_cyber_systems; _in_scope(s)] {
 		not default_password_vulnerability(system)
 	}
 }
@@ -411,7 +423,7 @@ shared_accounts_minimized if {
 # R5.7 - Limit the number of unsuccessful authentication attempts (or alert)
 login_attempt_limiting if {
 	bes_inventory_present
-	every system in [s | some s in input.bes_cyber_systems; s.impact_categorization in ["high", "medium"]] {
+	every system in [s | some s in input.bes_cyber_systems; _in_scope(s)] {
 		input.system_access_controls[system.system_id].account_lockout_configured == true
 	}
 }

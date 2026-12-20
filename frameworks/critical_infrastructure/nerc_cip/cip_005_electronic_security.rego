@@ -69,12 +69,18 @@ default unused_ports_disabled := false
 # R1: Electronic Security Perimeter (ESP)
 # =============================================================================
 
+# A system is in scope when it is high or medium impact, and also when its impact categorization is missing or not
+# one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
+_system_in_scope(system) if system.impact_categorization in ["high", "medium"]
+
+_system_in_scope(system) if not system.impact_categorization in ["high", "medium", "low"]
+
 # R1.1 - All applicable BES Cyber Systems must be within a defined ESP
 all_applicable_systems_in_esp if {
 	count(_list_at("bes_cyber_systems")) > 0
 	violations := [system |
 		some system in _list_at("bes_cyber_systems")
-		system.impact_categorization in ["high", "medium"]
+		_system_in_scope(system)
 		not system_in_esp(system)
 	]
 	count(violations) == 0
@@ -137,7 +143,7 @@ unused_ports_disabled if {
 
 	# Judge only high/medium systems: an out-of-scope (low impact) system must not
 	# make the whole requirement false.
-	every system in [s | some s in input.bes_cyber_systems; s.impact_categorization in ["high", "medium"]] {
+	every system in [s | some s in input.bes_cyber_systems; _system_in_scope(s)] {
 		not unused_io_ports_vulnerable(system)
 	}
 }
