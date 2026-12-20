@@ -18,6 +18,11 @@ package ai_governance.mcp
 
 import rego.v1
 
+# The input document, or {} when there is none: object.get(input, ...) left the whole report undefined without one.
+default _input := {}
+
+_input := input if is_object(input)
+
 # =============================================================================
 # MCP Governance Policy
 # Controls what Claude Code (AI agent) can do via the AAP MCP server.
@@ -404,6 +409,6 @@ response := {
 	"decision": decision,
 	"risk_level": risk_level,
 	"reason": reason,
-	"tool": object.get(input, ["tool"], ""),
-	"agent": object.get(input, ["agent"], ""),
+	"tool": object.get(_input, ["tool"], ""),
+	"agent": object.get(_input, ["agent"], ""),
 }

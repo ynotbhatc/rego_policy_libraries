@@ -29,6 +29,11 @@ package ai_governance.authorization
 import data.ai_governance.classification
 import rego.v1
 
+# The input document, or {} when there is none: object.get(input, ...) left the whole report undefined without one.
+default _input := {}
+
+_input := input if is_object(input)
+
 # AI system roles and their permitted risk levels
 ai_role_permissions := {
 	"ai_reader": ["read_only"],
@@ -53,7 +58,8 @@ authorized if {
 default ai_system_valid := false
 
 ai_system_valid if {
-	input.ai_system.id != ""
+	is_string(input.ai_system.id)
+	trim_space(input.ai_system.id) != ""
 	input.ai_system.enabled == true
 }
 
@@ -75,7 +81,7 @@ emergency_access_valid if {
 default emergency_ok := false
 
 emergency_ok if {
-	object.get(input, ["ai_system", "role"], "") != "ai_emergency"
+	object.get(_input, ["ai_system", "role"], "") != "ai_emergency"
 }
 
 emergency_ok if {
@@ -179,14 +185,14 @@ justification_valid if {
 
 justification_valid if {
 	approval_requirements.justification_required
-	input.justification != ""
-	count(input.justification) >= 20 # Minimum 20 characters
+	is_string(input.justification)
+	count(trim_space(input.justification)) >= 20 # Minimum 20 characters
 }
 
 # Authorization report
 authorization_report := {
-	"ai_system_id": object.get(input, ["ai_system", "id"], "unknown"),
-	"ai_system_role": object.get(input, ["ai_system", "role"], "unknown"),
+	"ai_system_id": object.get(_input, ["ai_system", "id"], "unknown"),
+	"ai_system_role": object.get(_input, ["ai_system", "role"], "unknown"),
 	"authorized": authorized,
 	"ai_system_valid": ai_system_valid,
 	"emergency_ok": emergency_ok,

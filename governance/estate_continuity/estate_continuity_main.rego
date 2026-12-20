@@ -127,7 +127,20 @@ valid_host(h) if {
 	is_string(h.name)
 	h.name != ""
 	is_boolean(h.in_inventory)
+	_state_readable(h)
+	_attempt_readable(h)
 }
+
+# provider_state and last_attempt may be left out (no provider, never tried). What is there must be readable: null or
+# another type read as "unknown" and "never tried", which hid a host that cannot be reached. A provider state this
+# module has no word for ("stopping") is still "unknown".
+_state_readable(h) if not "provider_state" in object.keys(h)
+
+_state_readable(h) if is_string(h.provider_state)
+
+_attempt_readable(h) if not "last_attempt" in object.keys(h)
+
+_attempt_readable(h) if is_string(h.last_attempt.outcome)
 
 known_provider_states := {"running", "stopped", "terminated", "absent", "unknown"}
 
@@ -258,7 +271,7 @@ age(h) := sprintf("%v h ago", [evaluated_hours(h)]) if evaluated_hours(h)
 else := "never"
 
 reason(_, label, "invalid_record") := sprintf(
-	"AAC estate continuity: %s is malformed (needs a non-empty name, a boolean in_inventory and, on a retired host whose last attempt succeeded, a numeric last_attempt.hours_ago) — it cannot be classified, so it is a finding",
+	"AAC estate continuity: %s is malformed (needs a non-empty name, a boolean in_inventory, a text as provider_state and last_attempt.outcome when they are sent and, on a retired host whose last attempt succeeded, a numeric last_attempt.hours_ago) — it cannot be classified, so it is a finding",
 	[label],
 )
 
@@ -370,6 +383,13 @@ violation contains msg if {
 	hosts_supplied
 	count(input.hosts) == 0
 	msg := "AAC estate continuity: no hosts supplied — the collector returned nothing to classify, which is never a clean estate"
+}
+
+# A configuration that cannot be read at all may hold stricter limits than the defaults.
+violation contains msg if {
+	c := input.config
+	not is_object(c)
+	msg := sprintf("AAC estate continuity: config must be an object, got %s — the estate's own limits cannot be applied", [type_name(c)])
 }
 
 violation contains msg if {

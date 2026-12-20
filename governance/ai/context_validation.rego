@@ -112,6 +112,7 @@ rate_limit_ok if {
 	# is_number: a string limit ("20") sorts above every number in Rego, so an unguarded < passed any rate
 	is_number(input.context.rate_limit)
 	is_number(input.context.actions_in_window)
+	input.context.actions_in_window >= 0
 	input.context.actions_in_window < input.context.rate_limit
 }
 

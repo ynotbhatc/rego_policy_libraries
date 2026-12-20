@@ -28,6 +28,11 @@ package ai_governance.classification
 
 import rego.v1
 
+# The input document, or {} when there is none: object.get(input, ...) left the whole report undefined without one.
+default _input := {}
+
+_input := input if is_object(input)
+
 # Risk levels for AI actions
 risk_levels := ["read_only", "low", "medium", "high", "critical"]
 
@@ -201,7 +206,7 @@ requires_multi_approval if {
 
 # Classification report
 classification_report := {
-	"action": object.get(input, ["action"], ""),
+	"action": object.get(_input, ["action"], ""),
 	"risk_level": action_risk_level,
 	"jewel_class": jewel_class,
 	"is_jewel_action": is_jewel_action,

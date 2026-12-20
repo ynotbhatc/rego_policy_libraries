@@ -178,14 +178,20 @@ allow if {
 
 ot_frameworks := {"nerc_cip", "iec_62443", "ami_nist_ir7628", "nist_800_82"}
 
-framework_access_allowed if {
-	not input.resource.framework in ot_frameworks
-}
+# The resource names no framework, or one that is not on the list. The name is compared without case, spaces and
+# punctuation: "NERC_CIP" or "nerc-cip" let a viewer read what "nerc_cip" refuses.
+framework_access_allowed if not "framework" in object.keys(input.resource)
 
 framework_access_allowed if {
-	input.resource.framework in ot_frameworks
-	count(user_roles & auditor_roles) > 0
+	is_string(input.resource.framework)
+	_compact(input.resource.framework) != ""
+	not _compact(input.resource.framework) in {_compact(f) | some f in ot_frameworks}
 }
+
+# An auditor may read every framework, so also one whose name cannot be read (a list, null).
+framework_access_allowed if count(user_roles & auditor_roles) > 0
+
+_compact(name) := regex.replace(lower(name), `[^a-z0-9]`, "")
 
 # Combined decision: allow only if base role + framework access both pass
 default authorized := false

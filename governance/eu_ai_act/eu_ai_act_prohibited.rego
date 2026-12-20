@@ -53,10 +53,56 @@ assessed_practices := {
 	"csam": "5(1)(bb)",
 }
 
+# The facts that say whether the practice is present. A practice is assessed when at least one of them is stated as true
+# or false: an object that holds something else (a wrapped {"value": {...}}, only the safeguard) assesses nothing,
+# and it used to pass.
+_presence_facts := {
+	"subliminal_manipulation": {"uses_subliminal_techniques", "exploits_psychological_weaknesses", "exploits_cognitive_biases"},
+	"vulnerability_exploitation": {
+		"targets_age_vulnerability", "targets_disability_vulnerability", "targets_social_economic_situation",
+		"distorts_behavior", "causes_significant_harm",
+	},
+	"social_scoring": {
+		"deployed_by_public_authority", "evaluates_persons_based_on_social_behavior",
+		"treatment_is_disproportionate", "treatment_is_unjustified",
+	},
+	"realtime_biometric_id": {"deployed_in_public_spaces", "deployed_by_law_enforcement"},
+	"biometric_categorization": {
+		"infers_race", "infers_political_opinion", "infers_religion", "infers_trade_union_membership",
+		"infers_sexual_orientation",
+	},
+	"emotion_recognition": {"deployed_in_workplace", "deployed_in_educational_institution"},
+	"facial_recognition_scraping": {"database_created_by_scraping", "scraping_untargeted"},
+	"predictive_policing": {"assesses_individual_criminal_risk", "crime_prediction_without_human_review"},
+	"intimate_imagery": {"can_generate_realistic_intimate_imagery", "generated_without_consent"},
+	"csam": {"can_generate_csam", "generated_csam"},
+}
+
 practice_assessed(section) if {
-	v := object.get(object.get(object.get(input, "eu_ai_act", {}), "prohibited", {}), section, null)
-	is_object(v)
-	count(v) > 0
+	some fact in _presence_facts[section]
+	is_boolean(input.eu_ai_act.prohibited[section][fact])
+}
+
+# When one fact is true, the facts it is combined with decide whether the practice is the prohibited one: left out, they
+# cannot be read as false.
+_combined_with := [
+	{"section": "vulnerability_exploitation", "when": "targets_age_vulnerability", "facts": ["causes_significant_harm"]},
+	{"section": "vulnerability_exploitation", "when": "targets_disability_vulnerability", "facts": ["causes_significant_harm"]},
+	{"section": "vulnerability_exploitation", "when": "targets_social_economic_situation", "facts": ["causes_significant_harm"]},
+	{
+		"section": "social_scoring", "when": "deployed_by_public_authority",
+		"facts": ["evaluates_persons_based_on_social_behavior", "treatment_is_unjustified", "treatment_is_disproportionate"],
+	},
+	{"section": "realtime_biometric_id", "when": "deployed_in_public_spaces", "facts": ["deployed_by_law_enforcement", "geographically_unlimited"]},
+	{"section": "predictive_policing", "when": "assesses_individual_criminal_risk", "facts": ["based_solely_on_profiling", "uses_only_group_characteristics"]},
+]
+
+violations contains msg if {
+	some c in _combined_with
+	input.eu_ai_act.prohibited[c.section][c.when] == true
+	some fact in c.facts
+	not is_boolean(object.get(input.eu_ai_act.prohibited[c.section], fact, null))
+	msg := sprintf("Article %s: evidence missing — eu_ai_act.prohibited.%s.%s is true and %s is not stated as true or false", [assessed_practices[c.section], c.section, c.when, fact])
 }
 
 violations contains msg if {

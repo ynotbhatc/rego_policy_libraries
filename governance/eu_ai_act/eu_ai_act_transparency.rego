@@ -70,10 +70,12 @@ required_sections := {
 }
 
 # A section is declared when it is an object that holds at least one flag (count("true") is 4: a string in place
-# of the section used to count as declared, and none of its flags could then be read).
+# of the section used to count as declared, and none of its flags could then be read). The flag is one this module
+# knows: {"value": {...}} declares nothing.
 section_declared(name) if {
-	is_object(_transparency[name])
-	count(_transparency[name]) > 0
+	some [section, fact] in _boolean_facts
+	section == name
+	fact in object.keys(_transparency[name])
 }
 
 violations contains msg if {
