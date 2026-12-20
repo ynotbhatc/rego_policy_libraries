@@ -2097,64 +2097,99 @@ finding_alma_09_056560 := {
 # empty array as having no members and rejects iterating it (scripts/check_per_file_load.py).
 cat_i_findings := array.concat([], [])
 
-cat_ii_findings := [
-	finding_alma_09_010250,
-	finding_alma_09_010360,
-	finding_alma_09_010470,
-	finding_alma_09_010580,
-	finding_alma_09_010690,
-	finding_alma_09_010800,
-	finding_alma_09_010910,
-	finding_alma_09_011020,
-	finding_alma_09_011130,
-	finding_alma_09_011790,
-	finding_alma_09_011900,
-	finding_alma_09_012450,
-	finding_alma_09_012560,
-	finding_alma_09_012670,
-	finding_alma_09_012780,
-	finding_alma_09_012890,
-	finding_alma_09_013000,
-	finding_alma_09_013110,
-	finding_alma_09_013220,
-	finding_alma_09_013330,
-	finding_alma_09_013440,
-	finding_alma_09_013660,
-	finding_alma_09_013770,
-	finding_alma_09_013880,
-	finding_alma_09_013990,
-	finding_alma_09_014100,
-	finding_alma_09_014210,
-	finding_alma_09_014760,
-	finding_alma_09_015310,
-	finding_alma_09_015970,
-	finding_alma_09_016080,
-	finding_alma_09_016190,
-	finding_alma_09_016300,
-	finding_alma_09_016410,
-	finding_alma_09_016520,
-	finding_alma_09_016630,
-	finding_alma_09_016740,
-	finding_alma_09_016850,
-	finding_alma_09_016960,
-	finding_alma_09_017070,
-	finding_alma_09_017180,
-	finding_alma_09_020480,
-	finding_alma_09_020590,
-	finding_alma_09_020920,
-	finding_alma_09_021030,
-	finding_alma_09_022020,
-	finding_alma_09_022130,
-	finding_alma_09_042260,
-	finding_alma_09_043910,
-	finding_alma_09_044020,
-	finding_alma_09_044130,
-	finding_alma_09_044240,
-	finding_alma_09_044350,
-	finding_alma_09_044460,
-	finding_alma_09_056230,
-	finding_alma_09_056340,
-	finding_alma_09_056560,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "interactive_users[].shell" if {
+	some v1 in input.interactive_users
+	v := v1.shell
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "interactive_users[].shell" if {
+	some v1 in input.interactive_users
+	not "shell" in object.keys(v1)
+}
+
+# the rules that read each of those places
+_readers := {
+	"interactive_users[].shell": {"ALMA-09-014760"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_010250,
+		finding_alma_09_010360,
+		finding_alma_09_010470,
+		finding_alma_09_010580,
+		finding_alma_09_010690,
+		finding_alma_09_010800,
+		finding_alma_09_010910,
+		finding_alma_09_011020,
+		finding_alma_09_011130,
+		finding_alma_09_011790,
+		finding_alma_09_011900,
+		finding_alma_09_012450,
+		finding_alma_09_012560,
+		finding_alma_09_012670,
+		finding_alma_09_012780,
+		finding_alma_09_012890,
+		finding_alma_09_013000,
+		finding_alma_09_013110,
+		finding_alma_09_013220,
+		finding_alma_09_013330,
+		finding_alma_09_013440,
+		finding_alma_09_013660,
+		finding_alma_09_013770,
+		finding_alma_09_013880,
+		finding_alma_09_013990,
+		finding_alma_09_014100,
+		finding_alma_09_014210,
+		finding_alma_09_014760,
+		finding_alma_09_015310,
+		finding_alma_09_015970,
+		finding_alma_09_016080,
+		finding_alma_09_016190,
+		finding_alma_09_016300,
+		finding_alma_09_016410,
+		finding_alma_09_016520,
+		finding_alma_09_016630,
+		finding_alma_09_016740,
+		finding_alma_09_016850,
+		finding_alma_09_016960,
+		finding_alma_09_017070,
+		finding_alma_09_017180,
+		finding_alma_09_020480,
+		finding_alma_09_020590,
+		finding_alma_09_020920,
+		finding_alma_09_021030,
+		finding_alma_09_022020,
+		finding_alma_09_022130,
+		finding_alma_09_042260,
+		finding_alma_09_043910,
+		finding_alma_09_044020,
+		finding_alma_09_044130,
+		finding_alma_09_044240,
+		finding_alma_09_044350,
+		finding_alma_09_044460,
+		finding_alma_09_056230,
+		finding_alma_09_056340,
+		finding_alma_09_056560,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

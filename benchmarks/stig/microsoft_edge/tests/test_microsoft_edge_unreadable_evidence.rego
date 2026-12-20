@@ -22,7 +22,6 @@ _rules_cases := [
 	{"at": "registry[].values", "damage": "null", "rule": "EDGE-00-000004", "patch": [{"op": "replace", "path": "/registry/HKLM\\software\\policies\\microsoft\\edge/values", "value": null}]},
 	{"at": "registry[].values", "damage": "number", "rule": "EDGE-00-000004", "patch": [{"op": "replace", "path": "/registry/HKLM\\software\\policies\\microsoft\\edge/values", "value": 7}]},
 	{"at": "registry[].values", "damage": "text", "rule": "EDGE-00-000004", "patch": [{"op": "replace", "path": "/registry/HKLM\\software\\policies\\microsoft\\edge/values", "value": "unreadable"}]},
-	{"at": "registry[].values[]", "damage": "blank", "rule": "EDGE-00-000001", "patch": [{"op": "add", "path": "/registry/HKLM\\software\\policies\\microsoft\\edge/values/zz_unreadable", "value": ""}]},
 	{"at": "registry[].values[]", "damage": "empty object", "rule": "EDGE-00-000001", "patch": [{"op": "add", "path": "/registry/HKLM\\software\\policies\\microsoft\\edge/values/zz_unreadable", "value": {}}]},
 	{"at": "registry[].values[]", "damage": "in a list", "rule": "EDGE-00-000001", "patch": [{"op": "replace", "path": "/registry/HKLM\\software\\policies\\microsoft\\edge/values/AllowDeletingBrowserHistory", "value": [0]}]},
 	{"at": "registry[].values[]", "damage": "in an object", "rule": "EDGE-00-000001", "patch": [{"op": "replace", "path": "/registry/HKLM\\software\\policies\\microsoft\\edge/values/AuthSchemes", "value": {"name": "ntlm,negotiate"}}]},

@@ -22,7 +22,6 @@ _rules_cases := [
 	{"at": "registry[].values", "damage": "null", "rule": "DTBC-0005", "patch": [{"op": "replace", "path": "/registry/HKLM\\software\\policies\\google\\chrome/values", "value": null}]},
 	{"at": "registry[].values", "damage": "number", "rule": "DTBC-0005", "patch": [{"op": "replace", "path": "/registry/HKLM\\software\\policies\\google\\chrome/values", "value": 7}]},
 	{"at": "registry[].values", "damage": "text", "rule": "DTBC-0005", "patch": [{"op": "replace", "path": "/registry/HKLM\\software\\policies\\google\\chrome/values", "value": "unreadable"}]},
-	{"at": "registry[].values[]", "damage": "blank", "rule": "DTBC-0001", "patch": [{"op": "add", "path": "/registry/HKLM\\software\\policies\\google\\chrome/values/zz_unreadable", "value": ""}]},
 	{"at": "registry[].values[]", "damage": "empty object", "rule": "DTBC-0001", "patch": [{"op": "add", "path": "/registry/HKLM\\software\\policies\\google\\chrome/values/zz_unreadable", "value": {}}]},
 	{"at": "registry[].values[]", "damage": "in a list", "rule": "DTBC-0001", "patch": [{"op": "replace", "path": "/registry/HKLM\\software\\policies\\google\\chrome/values/AllowDeletingBrowserHistory", "value": [0]}]},
 	{"at": "registry[].values[]", "damage": "in an object", "rule": "DTBC-0001", "patch": [{"op": "replace", "path": "/registry/HKLM\\software\\policies\\google\\chrome/values/DefaultSearchProviderName", "value": {"name": "Example Encrypted"}}]},

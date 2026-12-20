@@ -441,30 +441,70 @@ finding_r_azlx_23_002450 := {
 status_r_azlx_23_002450 := "Not_a_Finding" if r_azlx_23_002450
 status_r_azlx_23_002450 := "Open" if not r_azlx_23_002450
 
-findings := [
-	finding_r_azlx_23_000050,
-	finding_r_azlx_23_000100,
-	finding_r_azlx_23_000115,
-	finding_r_azlx_23_000120,
-	finding_r_azlx_23_000125,
-	finding_r_azlx_23_000130,
-	finding_r_azlx_23_000200,
-	finding_r_azlx_23_000225,
-	finding_r_azlx_23_000300,
-	finding_r_azlx_23_001180,
-	finding_r_azlx_23_001185,
-	finding_r_azlx_23_001195,
-	finding_r_azlx_23_001205,
-	finding_r_azlx_23_001206,
-	finding_r_azlx_23_001210,
-	finding_r_azlx_23_001211,
-	finding_r_azlx_23_001225,
-	finding_r_azlx_23_001235,
-	finding_r_azlx_23_001240,
-	finding_r_azlx_23_001255,
-	finding_r_azlx_23_001270,
-	finding_r_azlx_23_001285,
-	finding_r_azlx_23_002450,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "packages" if {
+	v := input.packages
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "packages[]" if {
+	some v1 in input.packages
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "packages[]" if {
+	some v1 in input.packages
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"packages": {"AZLX-23-000300", "AZLX-23-001180", "AZLX-23-001195"},
+	"packages[]": {"AZLX-23-000300", "AZLX-23-001180", "AZLX-23-001195"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_azlx_23_000050,
+		finding_r_azlx_23_000100,
+		finding_r_azlx_23_000115,
+		finding_r_azlx_23_000120,
+		finding_r_azlx_23_000125,
+		finding_r_azlx_23_000130,
+		finding_r_azlx_23_000200,
+		finding_r_azlx_23_000225,
+		finding_r_azlx_23_000300,
+		finding_r_azlx_23_001180,
+		finding_r_azlx_23_001185,
+		finding_r_azlx_23_001195,
+		finding_r_azlx_23_001205,
+		finding_r_azlx_23_001206,
+		finding_r_azlx_23_001210,
+		finding_r_azlx_23_001211,
+		finding_r_azlx_23_001225,
+		finding_r_azlx_23_001235,
+		finding_r_azlx_23_001240,
+		finding_r_azlx_23_001255,
+		finding_r_azlx_23_001270,
+		finding_r_azlx_23_001285,
+		finding_r_azlx_23_002450,
+	]
 ]
 
 default compliant := false

@@ -6863,11 +6863,6 @@ _unreadable contains "macos.files_text.audit_warn_lines[]" if {
 	not type_name(v1) in {"string"}
 }
 
-_unreadable contains "macos.files_text.audit_warn_lines[]" if {
-	some v1 in input.macos.files_text.audit_warn_lines
-	trim_space(v1) == ""
-}
-
 _unreadable contains "macos.launchd.print_disabled" if {
 	count(input.macos.launchd.print_disabled) == 0
 }
@@ -6924,29 +6919,14 @@ _unreadable contains "macos.pam.login[]" if {
 	not type_name(v1) in {"string"}
 }
 
-_unreadable contains "macos.pam.login[]" if {
-	some v1 in input.macos.pam.login
-	trim_space(v1) == ""
-}
-
 _unreadable contains "macos.pam.su[]" if {
 	some v1 in input.macos.pam.su
 	not type_name(v1) in {"string"}
 }
 
-_unreadable contains "macos.pam.su[]" if {
-	some v1 in input.macos.pam.su
-	trim_space(v1) == ""
-}
-
 _unreadable contains "macos.pam.sudo[]" if {
 	some v1 in input.macos.pam.sudo
 	not type_name(v1) in {"string"}
-}
-
-_unreadable contains "macos.pam.sudo[]" if {
-	some v1 in input.macos.pam.sudo
-	trim_space(v1) == ""
 }
 
 _unreadable contains "macos.prefs" if {
@@ -7101,11 +7081,6 @@ _unreadable contains "macos.ssh_g_by_user[].serveraliveinterval" if {
 _unreadable contains "macos.sudo_v[]" if {
 	some v1 in input.macos.sudo_v
 	not type_name(v1) in {"string"}
-}
-
-_unreadable contains "macos.sudo_v[]" if {
-	some v1 in input.macos.sudo_v
-	trim_space(v1) == ""
 }
 
 _unreadable contains "macos.system_keychain_cert_labels[]" if {

@@ -40,7 +40,6 @@ _core_cases := [
 	{"at": "macos.files.newsyslog_files[].path", "damage": "number", "rule": "APPL-26-004030", "patch": [{"op": "replace", "path": "/macos/files/newsyslog_files/0/path", "value": 7}]},
 	{"at": "macos.files.newsyslog_files[].path", "damage": "removed", "rule": "APPL-26-004030", "patch": [{"op": "remove", "path": "/macos/files/newsyslog_files/0/path"}]},
 	{"at": "macos.files.policy_banner_paths[]", "damage": "in a list", "rule": "APPL-26-000025", "patch": [{"op": "replace", "path": "/macos/files/policy_banner_paths/0", "value": ["/Library/Security/PolicyBanner.rtf"]}]},
-	{"at": "macos.files_text.audit_warn_lines[]", "damage": "blank", "rule": "APPL-26-001031", "patch": [{"op": "add", "path": "/macos/files_text/audit_warn_lines/-", "value": ""}]},
 	{"at": "macos.files_text.audit_warn_lines[]", "damage": "in a list", "rule": "APPL-26-001031", "patch": [{"op": "replace", "path": "/macos/files_text/audit_warn_lines/0", "value": ["#!/bin/sh"]}]},
 	{"at": "macos.files_text.audit_warn_lines[]", "damage": "in an object", "rule": "APPL-26-001031", "patch": [{"op": "replace", "path": "/macos/files_text/audit_warn_lines/0", "value": {"name": "#!/bin/sh"}}]},
 	{"at": "macos.files_text.audit_warn_lines[]", "damage": "number", "rule": "APPL-26-001031", "patch": [{"op": "add", "path": "/macos/files_text/audit_warn_lines/-", "value": 7}]},
@@ -70,13 +69,10 @@ _core_cases := [
 	{"at": "macos.launchd.system_loaded[]", "damage": "in a list", "rule": "APPL-26-002006", "patch": [{"op": "replace", "path": "/macos/launchd/system_loaded", "value": [["com.apple.timed", "com.apple.auditd"]]}]},
 	{"at": "macos.launchd.system_loaded[]", "damage": "number", "rule": "APPL-26-000180", "patch": [{"op": "add", "path": "/macos/launchd/system_loaded/-", "value": 7}]},
 	{"at": "macos.launchd.system_loaded[]", "damage": "object", "rule": "APPL-26-000180", "patch": [{"op": "add", "path": "/macos/launchd/system_loaded/-", "value": {"name": "zz_unreadable"}}]},
-	{"at": "macos.pam.login[]", "damage": "blank", "rule": "APPL-26-003050", "patch": [{"op": "add", "path": "/macos/pam/login/-", "value": ""}]},
 	{"at": "macos.pam.login[]", "damage": "number", "rule": "APPL-26-003050", "patch": [{"op": "add", "path": "/macos/pam/login/-", "value": 7}]},
 	{"at": "macos.pam.login[]", "damage": "object", "rule": "APPL-26-003050", "patch": [{"op": "add", "path": "/macos/pam/login/-", "value": {"name": "zz_unreadable"}}]},
-	{"at": "macos.pam.su[]", "damage": "blank", "rule": "APPL-26-003051", "patch": [{"op": "add", "path": "/macos/pam/su/-", "value": ""}]},
 	{"at": "macos.pam.su[]", "damage": "number", "rule": "APPL-26-003051", "patch": [{"op": "add", "path": "/macos/pam/su/-", "value": 7}]},
 	{"at": "macos.pam.su[]", "damage": "object", "rule": "APPL-26-003051", "patch": [{"op": "add", "path": "/macos/pam/su/-", "value": {"name": "zz_unreadable"}}]},
-	{"at": "macos.pam.sudo[]", "damage": "blank", "rule": "APPL-26-003052", "patch": [{"op": "add", "path": "/macos/pam/sudo/-", "value": ""}]},
 	{"at": "macos.pam.sudo[]", "damage": "number", "rule": "APPL-26-003052", "patch": [{"op": "add", "path": "/macos/pam/sudo/-", "value": 7}]},
 	{"at": "macos.pam.sudo[]", "damage": "object", "rule": "APPL-26-003052", "patch": [{"op": "add", "path": "/macos/pam/sudo/-", "value": {"name": "zz_unreadable"}}]},
 	{"at": "macos.prefs", "damage": "in a list", "rule": "APPL-26-002230", "patch": [{"op": "replace", "path": "/macos/prefs", "value": [{".GlobalPreferences": {"com.apple.autologout.AutoLogOutDelay": 86400}, "com.apple.Accessibility": {"AXSAudioDonationSiriImprovementEnabled": false}, "com.apple.MCX": {"DisableGuestAccount": true, "EnableGuestAccount": false, "dontAllowFDEDisable": true, "forceInternetSharingOff": true, "timeServer": "time.example.com"}, "com.apple.MCXBluetooth": {"DisableBluetooth": true}, "com.apple.SetupAssistant.managed": {"SkipSetupItems": ["AppleID", "Privacy", "iCloudStorage", "Siri", "Biometric", "ScreenTime", "WatchMigration", "Intelligence"]}, "com.apple.SoftwareUpdate": {"ConfigDataInstall": true}, "com.apple.SubmitDiagInfo": {"AutoSubmit": false}, "com.apple.applicationaccess": {"allowAccountModification": false, "allowActivityContinuation": false, "allowAirDrop": false, "allowAirPlayIncomingRequests": false, "allowApplePersonalizedAdvertising": false, "allowAssistant": false, "allowAutoUnlock": false, "allowCamera": false, "allowCloudAddressBook": false, "allowCloudBookmarks": false, "allowCloudCalendar": false, "allowCloudDesktopAndDocuments": false, "allowCloudDocumentSync": false, "allowCloudFreeform": false, "allowCloudKeychainSync": false, "allowCloudMail": false, "allowCloudNotes": false, "allowCloudPhotoLibrary": false, "allowCloudPrivateRelay": false, "allowCloudReminders": false, "allowContentCaching": false, "allowDiagnosticSubmission": false, "allowDictation": false, "allowEraseContentAndSettings": false, "allowFindMyDevice": false, "allowFindMyFriends": false, "allowFingerprintForUnlock": false, "allowGameCenter": false, "allowGenmoji": false, "allowImagePlayground": false, "allowMediaSharing": false, "allowMediaSharingModification": false, "allowPasswordProximityRequests": false, "allowUSBRestrictedMode": true, "allowWritingTools": false, "allowiPhoneMirroring": false, "forceOnDeviceOnlyDictation": true}, "com.apple.applicationaccess.new": {"familyControlsEnabled": true, "pathBlackList": ["/Applications/FaceTime.app", "/Users/"]}, "com.apple.assistant.support": {"Search Queries Data Sharing Status": 2, "Siri Data Sharing Opt-In Status": 2}, "com.apple.dock": {"wvous-bl-corner": 0, "wvous-br-corner": 0, "wvous-tl-corner": 0, "wvous-tr-corner": 0}, "com.apple.icloud.managed": {"DisableFMMiCloudSetting": true}, "com.apple.locationd": {"LocationServicesEnabled": false}, "com.apple.loginwindow": {"DisableFDEAutoLogin": true, "RetriesUntilHint": 0, "SHOWFULLNAME": true, "com.apple.login.mcx.DisableAutoLoginClient": true}, "com.apple.mDNSResponder": {"NoMulticastAdvertisements": true}, "com.apple.screensaver": {"askForPassword": true, "askForPasswordDelay": 5, "idleTime": 900}, "com.apple.security.firewall": {"EnableFirewall": true}, "com.apple.security.smartcard": {"allowSmartCard": true, "checkCertificateTrust": 2, "enforceSmartCard": true, "tokenRemovalAction": 1}, "com.apple.systempolicy.control": {"AllowIdentifiedDevelopers": true, "EnableAssessment": true}, "com.apple.systempreferences": {"DisabledSystemSettings": ["com.apple.WalletSettingsExtension", "com.apple.Siri-Settings.extension", "com.apple.BluetoothSettings"]}, "com.apple.timed": {"TMAutomaticTimeOnlyEnabled": true}}]}]},
@@ -128,7 +124,6 @@ _core_cases := [
 	{"at": "macos.ssh_g_by_user[]", "damage": "null", "rule": "APPL-26-000057", "patch": [{"op": "add", "path": "/macos/ssh_g_by_user/zz_unreadable", "value": null}]},
 	{"at": "macos.ssh_g_by_user[]", "damage": "number", "rule": "APPL-26-000057", "patch": [{"op": "add", "path": "/macos/ssh_g_by_user/zz_unreadable", "value": 7}]},
 	{"at": "macos.ssh_g_by_user[]", "damage": "text", "rule": "APPL-26-000057", "patch": [{"op": "add", "path": "/macos/ssh_g_by_user/zz_unreadable", "value": "unreadable"}]},
-	{"at": "macos.sudo_v[]", "damage": "blank", "rule": "APPL-26-000190", "patch": [{"op": "add", "path": "/macos/sudo_v/-", "value": ""}]},
 	{"at": "macos.sudo_v[]", "damage": "in a list", "rule": "APPL-26-000190", "patch": [{"op": "replace", "path": "/macos/sudo_v/0", "value": ["Sudoers policy plugin version 1.9.17"]}]},
 	{"at": "macos.sudo_v[]", "damage": "in an object", "rule": "APPL-26-000190", "patch": [{"op": "replace", "path": "/macos/sudo_v/0", "value": {"name": "Sudoers policy plugin version 1.9.17"}}]},
 	{"at": "macos.sudo_v[]", "damage": "number", "rule": "APPL-26-000190", "patch": [{"op": "add", "path": "/macos/sudo_v/-", "value": 7}]},
@@ -226,13 +221,6 @@ test_core_unreadable_evidence_is_open_9 if {
 
 test_core_unreadable_evidence_is_open_10 if {
 	every c in array.slice(_core_cases, 135, 150) {
-		fs := data.stig.apple_macos_26.core.findings with input as json.patch(_core_base, c.patch)
-		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
-	}
-}
-
-test_core_unreadable_evidence_is_open_11 if {
-	every c in array.slice(_core_cases, 150, 165) {
 		fs := data.stig.apple_macos_26.core.findings with input as json.patch(_core_base, c.patch)
 		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
 	}

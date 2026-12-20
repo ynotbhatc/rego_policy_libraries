@@ -1289,46 +1289,150 @@ finding_alma_09_053040 := {
 	"fix_text": "Add *.* @@<remoteloggingserver>:<port> (or an omfwd action with protocol=\"tcp\") to /etc/rsyslog.conf or /etc/rsyslog.d/<file>.conf",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "aide.audit_tool_lines[]" if {
+	some v1 in input.aide.audit_tool_lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "dnf_repolist[]" if {
+	some v1 in input.dnf_repolist
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "dnf_repolist[].id" if {
+	some v1 in input.dnf_repolist
+	v := v1.id
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "dnf_repolist[].id" if {
+	some v1 in input.dnf_repolist
+	not "id" in object.keys(v1)
+}
+
+_unreadable contains "dnf_repolist[].name" if {
+	some v1 in input.dnf_repolist
+	v := v1.name
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "dnf_repolist[].name" if {
+	some v1 in input.dnf_repolist
+	trim_space(v1.name) == ""
+}
+
+_unreadable contains "dnf_repolist[].name" if {
+	some v1 in input.dnf_repolist
+	not "name" in object.keys(v1)
+}
+
+_unreadable contains "rpm_gpg_key_files.RPM-GPG-KEY-AlmaLinux-9.fingerprints[]" if {
+	some v1 in input.rpm_gpg_key_files["RPM-GPG-KEY-AlmaLinux-9"].fingerprints
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rpm_gpg_key_files.RPM-GPG-KEY-TuxCare.fingerprints[]" if {
+	some v1 in input.rpm_gpg_key_files["RPM-GPG-KEY-TuxCare"].fingerprints
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rpm_gpg_pubkeys[]" if {
+	some v1 in input.rpm_gpg_pubkeys
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rsyslog.config_lines" if {
+	v := input.rsyslog.config_lines
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "rsyslog.config_lines[]" if {
+	some v1 in input.rsyslog.config_lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rsyslog.listening_sockets[]" if {
+	some v1 in input.rsyslog.listening_sockets
+	not type_name(v1) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"aide.audit_tool_lines[]": {"ALMA-09-056890"},
+	"dnf_repolist[]": {"ALMA-09-004310", "ALMA-09-030820"},
+	"dnf_repolist[].id": {"ALMA-09-004310", "ALMA-09-030820"},
+	"dnf_repolist[].name": {"ALMA-09-030820"},
+	"rpm_gpg_key_files.RPM-GPG-KEY-AlmaLinux-9.fingerprints[]": {"ALMA-09-009700"},
+	"rpm_gpg_key_files.RPM-GPG-KEY-TuxCare.fingerprints[]": {"ALMA-09-009700"},
+	"rpm_gpg_pubkeys[]": {"ALMA-09-009700"},
+	"rsyslog.config_lines": {"ALMA-09-002880", "ALMA-09-025760", "ALMA-09-025870", "ALMA-09-052600", "ALMA-09-052710", "ALMA-09-052820", "ALMA-09-053040"},
+	"rsyslog.config_lines[]": {"ALMA-09-002880", "ALMA-09-025760", "ALMA-09-025870", "ALMA-09-052600", "ALMA-09-052710", "ALMA-09-052820", "ALMA-09-053040"},
+	"rsyslog.listening_sockets[]": {"ALMA-09-025870"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_alma_09_009590,
-	finding_alma_09_009810,
-	finding_alma_09_010030,
-	finding_alma_09_004310,
-	finding_alma_09_009700,
-	finding_alma_09_009920,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_009590,
+		finding_alma_09_009810,
+		finding_alma_09_010030,
+		finding_alma_09_004310,
+		finding_alma_09_009700,
+		finding_alma_09_009920,
+	]
 ]
 
-cat_ii_findings := [
-	finding_alma_09_002880,
-	finding_alma_09_009260,
-	finding_alma_09_018060,
-	finding_alma_09_018170,
-	finding_alma_09_024000,
-	finding_alma_09_024660,
-	finding_alma_09_025760,
-	finding_alma_09_025870,
-	finding_alma_09_028290,
-	finding_alma_09_028400,
-	finding_alma_09_039620,
-	finding_alma_09_045120,
-	finding_alma_09_052600,
-	finding_alma_09_052710,
-	finding_alma_09_052820,
-	finding_alma_09_052930,
-	finding_alma_09_053150,
-	finding_alma_09_056890,
-	finding_alma_09_006845,
-	finding_alma_09_030820,
-	finding_alma_09_010140,
-	finding_alma_09_024330,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_002880,
+		finding_alma_09_009260,
+		finding_alma_09_018060,
+		finding_alma_09_018170,
+		finding_alma_09_024000,
+		finding_alma_09_024660,
+		finding_alma_09_025760,
+		finding_alma_09_025870,
+		finding_alma_09_028290,
+		finding_alma_09_028400,
+		finding_alma_09_039620,
+		finding_alma_09_045120,
+		finding_alma_09_052600,
+		finding_alma_09_052710,
+		finding_alma_09_052820,
+		finding_alma_09_052930,
+		finding_alma_09_053150,
+		finding_alma_09_056890,
+		finding_alma_09_006845,
+		finding_alma_09_030820,
+		finding_alma_09_010140,
+		finding_alma_09_024330,
+	]
 ]
 
-cat_iii_findings := [
-	finding_alma_09_053040,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_053040,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

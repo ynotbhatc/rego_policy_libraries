@@ -658,21 +658,84 @@ finding_alma_09_018830 := {
 # empty array as having no members and rejects iterating it (scripts/check_per_file_load.py).
 cat_i_findings := array.concat([], [])
 
-cat_ii_findings := [
-	finding_alma_09_018720,
-	finding_alma_09_018940,
-	finding_alma_09_019050,
-	finding_alma_09_019270,
-	finding_alma_09_019710,
-	finding_alma_09_029720,
-	finding_alma_09_031700,
-	finding_alma_09_039510,
-	finding_alma_09_042370,
-	finding_alma_09_043250,
-	finding_alma_09_023670,
-	finding_alma_09_023560,
-	finding_alma_09_042480,
-	finding_alma_09_018830,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "ipsec" if {
+	v := input.ipsec
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "ipsec.conn_lines" if {
+	v := input.ipsec.conn_lines
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "promiscuous_interfaces" if {
+	v := input.promiscuous_interfaces
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "resolv_conf.nameservers[]" if {
+	some v1 in input.resolv_conf.nameservers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "services.ipsec" if {
+	v := input.services.ipsec
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "services.ipsec" if {
+	trim_space(input.services.ipsec) == ""
+}
+
+_unreadable contains "wireless_interfaces" if {
+	v := input.wireless_interfaces
+	not type_name(v) in {"array"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"ipsec": {"ALMA-09-019270"},
+	"ipsec.conn_lines": {"ALMA-09-019270"},
+	"promiscuous_interfaces": {"ALMA-09-019710"},
+	"resolv_conf.nameservers[]": {"ALMA-09-023670"},
+	"services.ipsec": {"ALMA-09-019270"},
+	"wireless_interfaces": {"ALMA-09-043250"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_018720,
+		finding_alma_09_018940,
+		finding_alma_09_019050,
+		finding_alma_09_019270,
+		finding_alma_09_019710,
+		finding_alma_09_029720,
+		finding_alma_09_031700,
+		finding_alma_09_039510,
+		finding_alma_09_042370,
+		finding_alma_09_043250,
+		finding_alma_09_023670,
+		finding_alma_09_023560,
+		finding_alma_09_042480,
+		finding_alma_09_018830,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

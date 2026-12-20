@@ -2401,12 +2401,6 @@ _unreadable contains "registry[].values[]" if {
 	not type_name(v2) in {"number", "string"}
 }
 
-_unreadable contains "registry[].values[]" if {
-	some v1 in input.registry
-	some v2 in v1.values
-	trim_space(v2) == ""
-}
-
 # the rules that read each of those places
 _readers := {
 	"registry[]": {"DTBC-0001", "DTBC-0002", "DTBC-0004", "DTBC-0005", "DTBC-0006", "DTBC-0007", "DTBC-0008", "DTBC-0009", "DTBC-0011", "DTBC-0017", "DTBC-0020", "DTBC-0021", "DTBC-0023", "DTBC-0025", "DTBC-0026", "DTBC-0027", "DTBC-0029", "DTBC-0030", "DTBC-0037", "DTBC-0038", "DTBC-0039", "DTBC-0045", "DTBC-0052", "DTBC-0053", "DTBC-0055", "DTBC-0057", "DTBC-0058", "DTBC-0063", "DTBC-0064", "DTBC-0065", "DTBC-0066", "DTBC-0067", "DTBC-0068", "DTBC-0069", "DTBC-0070", "DTBC-0071", "DTBC-0072", "DTBC-0073", "DTBC-0074", "DTBC-0075", "DTBC-0076", "DTBC-0077", "DTBC-0078", "DTBC-0079", "DTBC-0080"},

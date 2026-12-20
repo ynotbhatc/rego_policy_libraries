@@ -429,29 +429,69 @@ finding_r_ubtu_22_671010 := {
 status_r_ubtu_22_671010 := "Not_a_Finding" if r_ubtu_22_671010
 status_r_ubtu_22_671010 := "Open" if not r_ubtu_22_671010
 
-findings := [
-	finding_r_ubtu_22_211000,
-	finding_r_ubtu_22_211015,
-	finding_r_ubtu_22_212010,
-	finding_r_ubtu_22_213010,
-	finding_r_ubtu_22_213015,
-	finding_r_ubtu_22_215030,
-	finding_r_ubtu_22_215035,
-	finding_r_ubtu_22_255010,
-	finding_r_ubtu_22_255015,
-	finding_r_ubtu_22_255025,
-	finding_r_ubtu_22_255030,
-	finding_r_ubtu_22_255035,
-	finding_r_ubtu_22_255040,
-	finding_r_ubtu_22_255045,
-	finding_r_ubtu_22_255050,
-	finding_r_ubtu_22_255055,
-	finding_r_ubtu_22_271030,
-	finding_r_ubtu_22_432015,
-	finding_r_ubtu_22_611060,
-	finding_r_ubtu_22_611065,
-	finding_r_ubtu_22_612040,
-	finding_r_ubtu_22_671010,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "packages" if {
+	v := input.packages
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "packages[]" if {
+	some v1 in input.packages
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "packages[]" if {
+	some v1 in input.packages
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"packages": {"UBTU-22-215030", "UBTU-22-215035", "UBTU-22-255010"},
+	"packages[]": {"UBTU-22-215030", "UBTU-22-215035", "UBTU-22-255010"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_ubtu_22_211000,
+		finding_r_ubtu_22_211015,
+		finding_r_ubtu_22_212010,
+		finding_r_ubtu_22_213010,
+		finding_r_ubtu_22_213015,
+		finding_r_ubtu_22_215030,
+		finding_r_ubtu_22_215035,
+		finding_r_ubtu_22_255010,
+		finding_r_ubtu_22_255015,
+		finding_r_ubtu_22_255025,
+		finding_r_ubtu_22_255030,
+		finding_r_ubtu_22_255035,
+		finding_r_ubtu_22_255040,
+		finding_r_ubtu_22_255045,
+		finding_r_ubtu_22_255050,
+		finding_r_ubtu_22_255055,
+		finding_r_ubtu_22_271030,
+		finding_r_ubtu_22_432015,
+		finding_r_ubtu_22_611060,
+		finding_r_ubtu_22_611065,
+		finding_r_ubtu_22_612040,
+		finding_r_ubtu_22_671010,
+	]
 ]
 
 default compliant := false

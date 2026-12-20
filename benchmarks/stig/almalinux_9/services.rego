@@ -1007,38 +1007,81 @@ finding_alma_09_028620 := {
 	"fix_text": "Add 'port 0' to /etc/chrony.conf and restart chronyd",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "chrony_conf.sources[]" if {
+	some v1 in input.chrony_conf.sources
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "fips" if {
+	v := input.fips
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "services.kdump" if {
+	v := input.services.kdump
+	not type_name(v) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"chrony_conf.sources[]": {"ALMA-09-055350"},
+	"fips": {"ALMA-09-024550"},
+	"services.kdump": {"ALMA-09-022350"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_alma_09_037750,
-	finding_alma_09_037860,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_037750,
+		finding_alma_09_037860,
+	]
 ]
 
-cat_ii_findings := [
-	finding_alma_09_019490,
-	finding_alma_09_022350,
-	finding_alma_09_024550,
-	finding_alma_09_028730,
-	finding_alma_09_028950,
-	finding_alma_09_029500,
-	finding_alma_09_030600,
-	finding_alma_09_030930,
-	finding_alma_09_031040,
-	finding_alma_09_055130,
-	finding_alma_09_055240,
-	finding_alma_09_055350,
-	finding_alma_09_021690,
-	finding_alma_09_028840,
-	finding_alma_09_029170,
-	finding_alma_09_029390,
-	finding_alma_09_030710,
-	finding_alma_09_031150,
-	finding_alma_09_031260,
-	finding_alma_09_035550,
-	finding_alma_09_028510,
-	finding_alma_09_028620,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_alma_09_019490,
+		finding_alma_09_022350,
+		finding_alma_09_024550,
+		finding_alma_09_028730,
+		finding_alma_09_028950,
+		finding_alma_09_029500,
+		finding_alma_09_030600,
+		finding_alma_09_030930,
+		finding_alma_09_031040,
+		finding_alma_09_055130,
+		finding_alma_09_055240,
+		finding_alma_09_055350,
+		finding_alma_09_021690,
+		finding_alma_09_028840,
+		finding_alma_09_029170,
+		finding_alma_09_029390,
+		finding_alma_09_030710,
+		finding_alma_09_031150,
+		finding_alma_09_031260,
+		finding_alma_09_035550,
+		finding_alma_09_028510,
+		finding_alma_09_028620,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

@@ -1,0 +1,24 @@
+package stig.sles_15_unreadable_evidence_test
+
+import rego.v1
+
+# Written by tools/stig_generators/evidence_guard.py: one value that cannot be read per place the guard covers, on an
+# input where the rule passed before the guard. Each case: the test input, the damage and the rule that must be Open.
+
+_core_base := {"accounts": {"root_only_uid0": true}, "crypto_policy": {"opensshserver_ciphers": "aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr", "opensshserver_macs": "hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512", "overridden": false, "policy": "FIPS"}, "fips": {"enabled": true}, "forbidden_files": {"shosts_equiv_present": false, "shosts_present": false}, "gdm": {"automatic_login_enabled": false, "ctrl_alt_del_disabled": true}, "grub": {"password_required": true, "uefi_password_required": true}, "os": {"vendor_supported": true}, "packages": ["crypto-policies"], "pam": {"nullok_present": false}, "passwd": {"blank_password_accounts": []}, "repos": {"gpgcheck": true}, "services": {"sshd": {"active": true}}, "sshd_config": {"PermitEmptyPasswords": "no", "PermitRootLogin": "no", "X11Forwarding": "no"}, "storage": {"persistent_partitions_encrypted": true}, "sudo": {"nopasswd_or_noauthenticate_present": false}, "systemd": {"ctrl_alt_del_burst_disabled": true, "ctrl_alt_del_masked": true}}
+
+_core_cases := [
+	{"at": "packages", "damage": "as an object", "rule": "SLES-15-010035", "patch": [{"op": "replace", "path": "/packages", "value": {"0": "crypto-policies"}}]},
+	{"at": "packages[]", "damage": "blank", "rule": "SLES-15-010030", "patch": [{"op": "add", "path": "/packages/-", "value": ""}]},
+	{"at": "packages[]", "damage": "empty object", "rule": "SLES-15-010035", "patch": [{"op": "add", "path": "/packages/-", "value": {}}]},
+	{"at": "packages[]", "damage": "null", "rule": "SLES-15-010035", "patch": [{"op": "add", "path": "/packages/-", "value": null}]},
+	{"at": "packages[]", "damage": "number", "rule": "SLES-15-010035", "patch": [{"op": "add", "path": "/packages/-", "value": 7}]},
+	{"at": "packages[]", "damage": "object", "rule": "SLES-15-010035", "patch": [{"op": "add", "path": "/packages/-", "value": {"name": "zz_unreadable"}}]},
+]
+
+test_core_unreadable_evidence_is_open_1 if {
+	every c in array.slice(_core_cases, 0, 15) {
+		fs := data.stig.sles_15.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}

@@ -516,34 +516,74 @@ finding_r_sles_15_040440 := {
 status_r_sles_15_040440 := "Not_a_Finding" if r_sles_15_040440
 status_r_sles_15_040440 := "Open" if not r_sles_15_040440
 
-findings := [
-	finding_r_sles_15_010000,
-	finding_r_sles_15_010030,
-	finding_r_sles_15_010035,
-	finding_r_sles_15_010045,
-	finding_r_sles_15_010046,
-	finding_r_sles_15_010160,
-	finding_r_sles_15_010180,
-	finding_r_sles_15_010190,
-	finding_r_sles_15_010200,
-	finding_r_sles_15_010220,
-	finding_r_sles_15_010270,
-	finding_r_sles_15_010280,
-	finding_r_sles_15_010330,
-	finding_r_sles_15_010430,
-	finding_r_sles_15_010450,
-	finding_r_sles_15_010510,
-	finding_r_sles_15_010530,
-	finding_r_sles_15_020100,
-	finding_r_sles_15_020181,
-	finding_r_sles_15_020300,
-	finding_r_sles_15_040020,
-	finding_r_sles_15_040030,
-	finding_r_sles_15_040060,
-	finding_r_sles_15_040061,
-	finding_r_sles_15_040062,
-	finding_r_sles_15_040430,
-	finding_r_sles_15_040440,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "packages" if {
+	v := input.packages
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "packages[]" if {
+	some v1 in input.packages
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "packages[]" if {
+	some v1 in input.packages
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"packages": {"SLES-15-010030", "SLES-15-010035", "SLES-15-010180"},
+	"packages[]": {"SLES-15-010030", "SLES-15-010035", "SLES-15-010180"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_sles_15_010000,
+		finding_r_sles_15_010030,
+		finding_r_sles_15_010035,
+		finding_r_sles_15_010045,
+		finding_r_sles_15_010046,
+		finding_r_sles_15_010160,
+		finding_r_sles_15_010180,
+		finding_r_sles_15_010190,
+		finding_r_sles_15_010200,
+		finding_r_sles_15_010220,
+		finding_r_sles_15_010270,
+		finding_r_sles_15_010280,
+		finding_r_sles_15_010330,
+		finding_r_sles_15_010430,
+		finding_r_sles_15_010450,
+		finding_r_sles_15_010510,
+		finding_r_sles_15_010530,
+		finding_r_sles_15_020100,
+		finding_r_sles_15_020181,
+		finding_r_sles_15_020300,
+		finding_r_sles_15_040020,
+		finding_r_sles_15_040030,
+		finding_r_sles_15_040060,
+		finding_r_sles_15_040061,
+		finding_r_sles_15_040062,
+		finding_r_sles_15_040430,
+		finding_r_sles_15_040440,
+	]
 ]
 
 default compliant := false
