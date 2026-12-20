@@ -61,3 +61,38 @@ test_public_fqdn_is_read_under_the_names_azure_uses if {
 	}
 	not b._public_fqdn_off with input as _endpoint({"enablePrivateCluster": true})
 }
+
+test_unlisted_and_conflicting_spellings if {
+	every pool in [
+		{"name": "a", "EnableNodePublicIP": true}, {"name": "a", "ENABLE_NODE_PUBLIC_IP": true}, {"name": "a", "enable-node-public-ip": true},
+		{"name": "a", "enableNodePublicIP": false, "enable_node_public_ip": true},
+		{"name": "a", "enableNodePublicIP": true, "enable_node_public_ip": false},
+		{"name": "a", "enableNodePublicIP": "true"},
+	] {
+		not b._no_public_ip(pool)
+	}
+	every pool in [{"name": "a"}, {"name": "a", "enableNodePublicIP": null}, {"name": "a", "enable_node_public_ip": false}] {
+		b._no_public_ip(pool)
+	}
+	every unreadable in [null, "x", ["enableNodePublicIP"], true] {
+		not b._no_public_ip(unreadable)
+	}
+}
+
+test_api_server_profile_spellings if {
+	every profile in [{"enable_private_cluster": true, "enable_private_cluster_public_fqdn": false}, {"EnablePrivateCluster": true, "EnablePublicFQDN": false}] {
+		vs := b.violations with input as _endpoint(profile)
+		not _open(vs)
+		b._public_fqdn_off with input as _endpoint(profile)
+	}
+	every profile in [
+		{"enablePrivateCluster": true, "enable_private_cluster": false}, {"enablePrivateCluster": false, "enable_private_cluster": true},
+		{"authorizedIpRanges": ["192.0.2.0/24"], "authorized_ip_ranges": []}, {"authorizedIPRanges": [], "authorizedIpRanges": ["192.0.2.0/24"]},
+		"private", ["enablePrivateCluster"],
+	] {
+		vs := b.violations with input as _endpoint(profile)
+		_open(vs)
+	}
+	not b._public_fqdn_off with input as _endpoint({"enablePublicFqdn": false, "enable_private_cluster_public_fqdn": true})
+	not b._public_fqdn_off with input as _endpoint({"enablePublicFqdn": true, "enable_private_cluster_public_fqdn": false})
+}

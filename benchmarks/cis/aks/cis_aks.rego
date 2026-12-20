@@ -142,37 +142,40 @@ _api_profile := {} if {
 	object.get(_cluster, "apiServerAccessProfile", null) == null
 }
 
-# off under every spelling that was sent, and sent at least once
-_public_fqdn_off if {
-	vs := _spelled(_api_profile, ["enablePublicFqdn", "enablePrivateClusterPublicFqdn", "enablePrivateClusterPublicFQDN"])
-	count(vs) > 0
-	every v in vs { v == false }
-}
+_public_fqdn_off if _setting(_api_profile, ["enablePublicFqdn", "enablePrivateClusterPublicFQDN"]) == false
 
-# unset is off (the REST default is false); true under any spelling is on
-_no_public_ip(pool) if {
-	every v in _spelled(pool, ["enableNodePublicIP", "enableNodePublicIp", "enable_node_public_ip"]) { v in {false, null} }
-}
+_private_cluster if _setting(_api_profile, ["enablePrivateCluster"]) == true
+
+# unset is off (the REST default is false)
+_no_public_ip(pool) if _setting(pool, ["enableNodePublicIP"]) in {false, null}
 
 default _authorized_ranges := set()
 
 # every entry is an address or an address range: a list with one that is neither restricts nothing that can be shown
-_authorized_ranges := {r | some rs in _range_lists; some r in rs} if {
-	count(_range_lists) > 0
-	every rs in _range_lists {
-		is_array(rs)
-		every r in rs {
-			_canonical_address(r)
-		}
+_authorized_ranges := {r | some r in ranges} if {
+	ranges := _setting(_api_profile, ["authorizedIpRanges"])
+	is_array(ranges)
+	every r in ranges {
+		_canonical_address(r)
 	}
 }
 
-_range_lists := _spelled(_api_profile, ["authorizedIpRanges", "authorizedIPRanges", "authorized_ip_ranges"])
+# The value of a property under whatever spelling it was sent: the REST API writes enableNodePublicIP, authorizedIPRanges
+# and enablePrivateClusterPublicFQDN, the Azure CLI enableNodePublicIp, authorizedIpRanges and
+# enablePrivateClusterPublicFqdn, the Ansible modules snake case. Keys are compared without case and separators, so no
+# spelling reads as "not sent". null when the property was not sent; undefined when two spellings disagree or when <o>
+# is not an object, so the check that reads it fails.
+_setting(o, names) := v if {
+	vs := _spelled(o, names)
+	count(vs) == 1
+	some v in vs
+}
 
-# The values of a property under every spelling in use: the REST API writes enableNodePublicIP, authorizedIPRanges and
-# enablePrivateClusterPublicFQDN, the Azure CLI enableNodePublicIp, authorizedIpRanges and
-# enablePrivateClusterPublicFqdn, and the Ansible modules snake case.
-_spelled(o, names) := [o[k] | some k in names]
+_setting(o, names) := null if count(_spelled(o, names)) == 0
+
+_spelled(o, names) := {v | some k, v in o; _plain_key(k) in {_plain_key(n) | some n in names}} if is_object(o)
+
+_plain_key(k) := regex.replace(lower(k), `[_\-]`, "")
 
 # The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
 # the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
@@ -1235,11 +1238,11 @@ _v_managed_service contains "5.3.1: Kubernetes Secrets must be encrypted at rest
 default r_5_4_1 := false
 
 r_5_4_1 if {
-	_api_profile.enablePrivateCluster == true
+	_private_cluster
 }
 
 r_5_4_1 if {
-	object.get(_api_profile, "enablePrivateCluster", false) != true
+	_setting(_api_profile, ["enablePrivateCluster"]) in {false, null}
 	count(_authorized_ranges) > 0
 	not _whole_space(_authorized_ranges)
 }
@@ -1265,7 +1268,7 @@ _v_managed_service contains "5.4.1: the API server must be private, or public wi
 default r_5_4_2 := false
 
 r_5_4_2 if {
-	_api_profile.enablePrivateCluster == true
+	_private_cluster
 	_public_fqdn_off
 }
 
