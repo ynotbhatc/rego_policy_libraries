@@ -81,6 +81,8 @@ class StaleKnownEntryTest(unittest.TestCase):
             section_pkgs={"a.s1"})
         with tempfile.TemporaryDirectory() as d, \
                 mock.patch.object(bad, "ACCEPTED", pathlib.Path(d) / "none.txt"), \
+                mock.patch.object(bad, "PENDING", pathlib.Path(d) / "none.txt"), \
+                mock.patch.object(bad, "UNSCORED_CEILING", pathlib.Path(d) / "none.txt"), \
                 mock.patch.object(bad, "run", return_value=r), \
                 mock.patch.object(bad, "load_known", return_value=known), \
                 mock.patch.object(bad, "MIN_ENTRYPOINTS", 0), mock.patch.object(bad, "MIN_CASES", 0), \
