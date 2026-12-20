@@ -66,3 +66,27 @@ test_mount_table_with_a_null_row_is_not_collected if {
 	some v in r.violations
 	contains(v, "ansible_mounts not collected")
 }
+
+# every path whose option recommendations pass on `not mounted(path)` has a recommendation of its own that needs the
+# row ("must be its own filesystem"), and it fails when the mount table has no row for the path
+_own_filesystem := {
+	"/dev/shm": "1.1.2.2.1",
+	"/home": "1.1.2.3.1",
+	"/tmp": "1.1.2.1.1",
+	"/var": "1.1.2.4.1",
+	"/var/log": "1.1.2.6.1",
+	"/var/log/audit": "1.1.2.7.1",
+	"/var/tmp": "1.1.2.5.1",
+}
+
+test_every_path_without_a_mount_row_fails_its_own_filesystem_recommendation if {
+	count(_own_filesystem) > 0
+	every path, id in _own_filesystem {
+		rows := [m | some m in fixture.ansible_facts.ansible_mounts; m.mount != path]
+		count(rows) < count(fixture.ansible_facts.ansible_mounts)
+		inp := json.patch(fixture, [{"op": "replace", "path": "/ansible_facts/ansible_mounts", "value": rows}])
+		r := data.cis_suse16.main.compliance_report with input as inp
+		some v in r.violations
+		startswith(v, concat("", [id, ": not met"]))
+	}
+}

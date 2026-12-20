@@ -187,6 +187,11 @@ def mnt_sep(path, extra_tmp=False):
 def mnt_opt(path, opt):
     # The option applies to the partition when it exists; the mount table is the collected fact
     # (the separate-partition recommendation fails on its own when the partition is missing).
+    # Why `not mounted(path)` is safe: mounts_collected needs a non-empty table of well-formed rows, not a "/" row (Ansible
+    # leaves out mounts whose device is not a path, so a ZFS or overlay root has none). A path that has no row is
+    # judged by its own recommendation (1.1.2.x.1, "must be its own filesystem", which is `mounted(path)` and fails
+    # without the row); CIS words the option recommendations for the case that a separate partition exists.
+    # tests/test_unassessed_evidence.rego proves, per distribution, that every such path has that sibling and that it fails.
     passes = [[f'not mounted({json.dumps(path)})'],
               [f'every m in mounts_at({json.dumps(path)}) {{ {json.dumps(opt)} in mount_opts(m) }}']]
     other = {"mount": "/", "fstype": "xfs", "options": "rw"}
@@ -513,9 +518,15 @@ _mount_row_ok(m) if {
 # (a locked account, or one without a password: shadow(5) leaves the field empty)
 _shadow_last_change_ok(u) if is_number(u.last_change)
 
-_shadow_last_change_ok(u) if u.locked == true
+_shadow_last_change_ok(u) if {
+	u.locked == true
+	object.get(u, "last_change", null) == null
+}
 
-_shadow_last_change_ok(u) if u.has_password == false
+_shadow_last_change_ok(u) if {
+	u.has_password == false
+	object.get(u, "last_change", null) == null
+}
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
 

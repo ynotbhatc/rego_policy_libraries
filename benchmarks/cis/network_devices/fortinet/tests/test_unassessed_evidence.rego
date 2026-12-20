@@ -59,3 +59,46 @@ test_policy_with_a_null_action_is_not_readable if {
 	some v in r.violations
 	contains(v, "firewall.policy not collected")
 }
+
+# the effective action: a firewall policy without `action` is a deny policy (FortiOS leaves defaults out of `show`); an
+# application-list entry without `action` is unreadable evidence
+_with_policy(extra) := json.patch(fixture, [{"op": "add", "path": "/fortigate_config/firewall/policy/-", "value": extra}])
+
+_has(vs, id) if {
+	some v in vs
+	startswith(v, concat("", [id, ":"]))
+}
+
+test_policy_without_action_is_deny_so_3_2_passes if {
+	inp := _with_policy({"policyid": 90, "srcintf": ["mgmt"], "dstintf": ["wan1"], "service": ["ALL"]})
+	r := data.cis_fortinet_fortigate.compliance_report with input as inp
+	not _has(r.violations, "3.2")
+}
+
+test_policy_with_action_accept_and_all_service_fails_3_2 if {
+	inp := _with_policy({"policyid": 90, "srcintf": ["mgmt"], "dstintf": ["wan1"], "service": ["ALL"], "action": "accept"})
+	r := data.cis_fortinet_fortigate.compliance_report with input as inp
+	_has(r.violations, "3.2")
+}
+
+_with_entry(extra) := json.patch(fixture, [{"op": "add", "path": "/fortigate_config/application/list/0/entries/-", "value": extra}])
+
+test_application_entry_with_a_block_action_passes_4_5_3 if {
+	inp := _with_entry({"category": [9], "action": "block"})
+	r := data.cis_fortinet_fortigate.compliance_report with input as inp
+	not _has(r.violations, "4.5.3")
+}
+
+test_application_entry_without_action_is_unreadable_for_4_5_3 if {
+	inp := _with_entry({"category": [9]})
+	r := data.cis_fortinet_fortigate.compliance_report with input as inp
+	some v in r.violations
+	startswith(v, "4.5.3: evidence missing")
+}
+
+test_application_entry_with_action_pass_fails_4_5_3 if {
+	inp := _with_entry({"category": [9], "action": "pass"})
+	r := data.cis_fortinet_fortigate.compliance_report with input as inp
+	some v in r.violations
+	startswith(v, "4.5.3: ")
+}

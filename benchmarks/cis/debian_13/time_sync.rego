@@ -158,9 +158,15 @@ _mount_row_ok(m) if {
 # (a locked account, or one without a password: shadow(5) leaves the field empty)
 _shadow_last_change_ok(u) if is_number(u.last_change)
 
-_shadow_last_change_ok(u) if u.locked == true
+_shadow_last_change_ok(u) if {
+	u.locked == true
+	object.get(u, "last_change", null) == null
+}
 
-_shadow_last_change_ok(u) if u.has_password == false
+_shadow_last_change_ok(u) if {
+	u.has_password == false
+	object.get(u, "last_change", null) == null
+}
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
 

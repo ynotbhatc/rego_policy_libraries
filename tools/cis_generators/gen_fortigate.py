@@ -33,13 +33,13 @@ def att(cid, key):
     return {"id": cid, "kind": "attest", "attest": key, "attest_root": F}
 
 
-POL = [f"is_array({F}.firewall.policy)", f"count({F}.firewall.policy) > 0", f"every p in {F}.firewall.policy {{ is_string(object.get(p, \"action\", \"deny\")) }}"]
+POL = [f"is_array({F}.firewall.policy)", f"count({F}.firewall.policy) > 0", f"every p in {F}.firewall.policy {{ _policy_action(p) }}"]
 POL_IF = POL + [f"is_array({F}.system.interface)", "count(_wan_interfaces) > 0"]
 AVP = [f"is_array({F}.antivirus.profile)", f"count({F}.antivirus.profile) > 0"]
 DNSP = [f"is_array({F}.dnsfilter.profile)", f"count({F}.dnsfilter.profile) > 0"]
 APPL = [f"is_array({F}.application.list)", f"count({F}.application.list) > 0",
         f"every l in {F}.application.list {{ is_string(l.name) }}",
-        f"every l in {F}.application.list {{ every e in object.get(l, \"entries\", []) {{ is_string(object.get(e, \"action\", \"pass\")) }} }}"]
+        f"every l in {F}.application.list {{ every e in object.get(l, \"entries\", []) {{ _app_entry_action(e) }} }}"]
 IFACE = [f"is_array({F}.system.interface)", f"count({F}.system.interface) > 0", f"every i in {F}.system.interface {{ is_string(i.name) }}"]
 ADM = [f"is_array({F}.system.admin)", f"count({F}.system.admin) > 0", f"every a in {F}.system.admin {{ is_string(a.name) }}"]
 SNMPU = [f"is_array({F}.system.snmp.user)", f"count({F}.system.snmp.user) > 0", f"every u in {F}.system.snmp.user {{ is_string(u.name) }}"]
@@ -167,7 +167,7 @@ C = [
          [f'every l in {F}.application.list {{ object.get(l, "enforce_default_app_port", "") == "enable" }}'],
          add("/application/list/0/enforce_default_app_port", "disable"), rm("/application/list")),
     fact("4.5.3", APPL, "application.list",
-         [f'every l in {F}.application.list {{ every e in object.get(l, "entries", []) {{ object.get(e, "action", "") != "pass" }} }}'],
+         [f'every l in {F}.application.list {{ every e in object.get(l, "entries", []) {{ _app_entry_action(e) != "pass" }} }}'],
          add("/application/list/0/entries/1/action", "pass"), rm("/application/list")),
     fact("4.5.4", POL, "firewall.policy", ['every p in _accept_policies { _set(p, "application_list") }'],
          rm("/firewall/policy/0/application_list"), rm("/firewall/policy")),
@@ -413,7 +413,21 @@ _wan_interfaces := [i | some i in input.fortigate_config.system.interface; lower
 
 _wan_names := {i.name | some i in _wan_interfaces}
 
-_accept_policies := [p | some p in input.fortigate_config.firewall.policy; lower(object.get(p, "action", "deny")) == "accept"]
+# The effective action of a firewall policy. FortiOS leaves default values out of `show`, and the default action of a
+# policy is deny, so a policy without an action is a deny policy; null and anything that is not a string are unreadable.
+_policy_action(p) := a if {
+	a := object.get(p, "action", "deny")
+	is_string(a)
+}
+
+# The action of an application-list entry. No default is relied on here: an entry without an action, or with one that
+# is not a string, is unreadable evidence (the safe side; the FortiOS CLI reference default could not be verified).
+_app_entry_action(e) := a if {
+	a := e.action
+	is_string(a)
+}
+
+_accept_policies := [p | some p in input.fortigate_config.firewall.policy; lower(_policy_action(p)) == "accept"]
 
 # accept policies whose destination includes a WAN-role interface (traffic outbound to the Internet)
 _wan_accept_policies := [p |
@@ -428,7 +442,7 @@ _restricted_trusthosts(a) if {
 
 # A local-in policy that does not accept needs no virtual patching: action is the FortiOS value "deny" (the
 # default when unset). Any other value ("false", a number) is not a deny and must show virtual_patch enabled.
-_local_in_patched(p) if lower(object.get(p, "action", "deny")) == "deny"
+_local_in_patched(p) if lower(_policy_action(p)) == "deny"
 
 _local_in_patched(p) if object.get(p, "virtual_patch", "") == "enable"
 
@@ -456,7 +470,7 @@ _isdb_outbound := {
 	"Spam-Spamming.Server", "VPN-Anonymous.VPN", "Malicious-Malicious.Server",
 }
 
-_deny_policies := [p | some p in input.fortigate_config.firewall.policy; lower(object.get(p, "action", "deny")) == "deny"]
+_deny_policies := [p | some p in input.fortigate_config.firewall.policy; lower(_policy_action(p)) == "deny"]
 
 _denied_isdb_src := {n | some p in _deny_policies; some n in _names(object.get(p, "internet_service_src_name", []))}
 
@@ -489,7 +503,7 @@ _webfilter_blocked(prof) := {sprintf("%v", [f.category]) |
 # FortiGuard application category ids blocked by a list (2 P2P, 6 Proxy)
 _app_blocked_categories(l) := {c |
 	some e in object.get(l, "entries", [])
-	object.get(e, "action", "") == "block"
+	_app_entry_action(e) == "block"
 	some c in _names(object.get(e, "category", []))
 }
 
