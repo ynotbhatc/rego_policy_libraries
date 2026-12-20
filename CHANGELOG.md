@@ -8,15 +8,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-### Fixed — Juniper STIGs: what the rules cannot read
+### Changed — read first: the Juniper STIGs need a whole, resolved configuration
 
+- **A rule that passes when a setting is absent needs the whole configuration** (`collection_status.config` is `"ok"`) **with
+  its groups resolved.** A setting that stood only in a configuration group was not seen, and the rule passed. Such a rule now
+  stays Open when an applied group says something about it, and names the group. Fetch the configuration with inheritance
+  applied; the module headers say how.
 - **A value of a kind the rules cannot read leaves every rule Open and names the path.** An SNMP community, a root password
-  hash or a BGP neighbor in the wrong container could hide its finding. The table of readable kinds is now derived from the
-  rules by the generator, which stops when it meets a reader it cannot classify. A value no rule reads does not matter.
+  hash or a BGP neighbor in the wrong container could hide its finding. The readable kinds are derived from the rules and
+  checked against Juniper's published 23.1 YANG models. A value no rule reads does not matter.
+- **JUSX-VN-000031 finds `no-anti-replay` where Junos writes it** (under `ike`); it passed before. LAG members under
+  `gigether-options`, route-filter lists and the default policy action are read where Junos writes them too.
 - **Deactivated or empty statements no longer count as configured** (filter terms, IDP actions, DDoS protection, NTP keys,
-  classifiers, route filters), and a clear-text MD5 key stored under its id is found.
+  classifiers, route filters, `system`). A clear-text MD5 key stored under its id is found, and the same NTP, syslog or AAA
+  server entered twice counts once.
 - **`class-of-service interfaces` is read as `display json` prints it**; that form gave false findings.
-- **Rule titles are complete.** 43 titles in seven modules were cut at 220 characters.
+- **Rule titles are complete.** 42 titles in six modules were cut at 220 characters.
 - **Not readable:** the output of `export-format json verbose`. Every rule stays Open.
 - **The modules evaluate faster, and their tests take seconds instead of minutes on OPA 1.10.0.** The exhaustive damage
   sweeps run in `scripts/tests/test_juniper_shapes.py`.
