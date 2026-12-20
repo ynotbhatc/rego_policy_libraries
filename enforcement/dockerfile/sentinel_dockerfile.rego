@@ -308,12 +308,16 @@ default _instructions_readable := false
 
 _instructions_readable if {
 	is_array(object.get(input, "instructions", null))
-	count(input.instructions) > 0
+	count([i | some i in input.instructions; upper(object.get(i, "cmd", "")) in dockerfile_instructions]) > 0
 	every i in input.instructions {
-		is_object(i)
-		upper(object.get(i, "cmd", "")) in dockerfile_instructions
+		_is_instruction(i)
 	}
 }
+
+# a COMMENT row (the dockerfile-parse library emits them) is skipped, not an error
+_is_instruction(i) if upper(object.get(i, "cmd", "")) in dockerfile_instructions
+
+_is_instruction(i) if upper(object.get(i, "cmd", "")) == "COMMENT"
 
 dockerfile_instructions := {
 	"FROM", "RUN", "CMD", "LABEL", "MAINTAINER", "EXPOSE", "ENV", "ADD", "COPY", "ENTRYPOINT", "VOLUME", "USER", "WORKDIR",

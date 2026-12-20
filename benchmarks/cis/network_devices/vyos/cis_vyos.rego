@@ -30,7 +30,7 @@ package cis_vyos
 #   input.platform    — "vyos"
 #
 # How `show configuration json` writes a setting, and so what each fact must be:
-#   valueless node  (`set service ssh disable-password-authentication`)  {} ; null is read the same way
+#   valueless node  (`set service ssh disable-password-authentication`)  {} (a null is not read as set: it is an invalid value)
 #   leaf value      (`client-keepalive-interval 60`)                      a string, numbers included ("60")
 #   multi-value leaf (`name-server`)                                      a list of strings
 #   tag / container node (`ntp server <name>`, `service ssh`)             an object
@@ -59,34 +59,31 @@ _at(path) := object.get(input, path, "__absent__") if {
 
 _at(path) := "__absent__" if not is_object(object.get(input, array.slice(path, 0, count(path) - 1), null))
 
-# state of a valueless node: "absent", "set" ({} or null, or the boolean true a normalising collector sends),
+# state of a valueless node: "absent", "set" ({}, or the boolean true a normalising collector sends),
 # "off" (the boolean false) or "invalid" (anything else)
 _node_state(v) := "absent" if v == "__absent__"
 
-_node_state(v) := "set" if v in {null, {}, true}
+_node_state(v) := "set" if v in {{}, true}
 
 _node_state(false) := "off"
 
 _node_state(v) := "invalid" if {
 	v != "__absent__"
-	not v in {null, {}, true, false}
+	not v in {{}, true, false}
 }
 
 _node(path) := _node_state(_at(path))
 
-# state of a container node (a service subtree): "absent", "present" (an object, or null for an empty
-# subtree), "off" (false) or "invalid"
+# state of a container node (a service subtree): "absent", "present" (an object; an empty
+# subtree is {}), "off" (false) or "invalid"
 _tree_state(v) := "absent" if v == "__absent__"
 
 _tree_state(v) := "present" if is_object(v)
-
-_tree_state(null) := "present"
 
 _tree_state(false) := "off"
 
 _tree_state(v) := "invalid" if {
 	v != "__absent__"
-	v != null
 	v != false
 	not is_object(v)
 }
@@ -189,10 +186,18 @@ section_1_violations contains _invalid_node("1.1.5", ["service", "ssh", "allow-r
 	_node(["service", "ssh", "allow-root"]) == "invalid"
 }
 
-# SSH is judged only where the service tree was collected; without it the four SSH settings cannot be judged
+# SSH is judged only where the service tree was collected and SSH is configured (an object); in every other case
+# (no service tree, no ssh node, a value that is not an object) the four SSH settings cannot be judged and fail.
 section_1_violations contains _service_missing(id) if {
 	not _service_collected
 	some id in ["1.1.2", "1.1.3", "1.1.4", "1.1.5"]
+}
+
+section_1_violations contains msg if {
+	_service_collected
+	not ssh_enabled
+	some id in ["1.1.2", "1.1.3", "1.1.4", "1.1.5"]
+	msg := sprintf("%s SSH settings not judged — service.ssh is %s, so the setting could not be read", [id, _tree(["service", "ssh"])])
 }
 
 section_1_violations contains msg if {
@@ -338,7 +343,7 @@ firewall_logging_enabled if {
 
 # 3.1.6  Source routing (IP options) disabled
 # VyOS has no system.ip["source-route"] key. Source routing is disabled by an
-# explicit setting (a valueless node, serialised as null/{}), so the key must be
+# explicit setting (a valueless node, serialised as {}), so the key must be
 # PRESENT: an absent setting is not evidence that source routing is disabled.
 source_routing_disabled if _node(["system", "ip", "disable-source-route"]) == "set"
 

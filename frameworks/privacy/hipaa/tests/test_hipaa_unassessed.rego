@@ -42,3 +42,42 @@ test_missing_attestation_section_fails_each_row if {
 	r := data.hipaa.main.compliance_report with input as object.union(fx.full_input, {"hipaa": {"part_162": null}})
 	r.failed_controls >= 43
 }
+
+# passed + failed + not applicable is the total for every one-leaf mutation of the module's own facts: null, true and
+# a string for each leaf of the all-pass fixture (the review found 176 of 2,640 where it was not).
+_all_leaf_paths := [p |
+	walk(fx.full_input.hipaa, [path, v])
+	not is_object(v)
+	not is_array(v)
+	p := array.concat(["hipaa"], path)
+]
+
+# every 3rd leaf (the full set is ~320 leaves times three values, past the 5 s test limit); the offsets cover each
+# section of the fixture
+_leaf_paths := [p |
+	some i, p in _all_leaf_paths
+	i % 3 == 0
+]
+
+_counts_add_up(value) if {
+	every p in _leaf_paths {
+		inp := json.patch(fx.full_input, [{"op": "replace", "path": p, "value": value}])
+		r := data.hipaa.main.compliance_report with input as inp
+		(r.passed_controls + r.failed_controls) + r.not_applicable_controls == r.total_controls
+		r.compliant == (r.failed_controls == 0)
+	}
+}
+
+test_counts_add_up_when_any_one_leaf_is_null if _counts_add_up(null)
+
+test_counts_add_up_when_any_one_leaf_is_true if _counts_add_up(true)
+
+test_counts_add_up_when_any_one_leaf_is_a_string if _counts_add_up("x")
+
+test_invalid_advisory_fact_fails_one_control if {
+	inp := json.patch(fx.full_input, [{"op": "replace", "path": ["hipaa", "administrative", "contingency", "testing", "frequency_months"], "value": null}])
+	r := data.hipaa.main.compliance_report with input as inp
+	r.compliant == false
+	r.failed_controls >= 1
+	(r.passed_controls + r.failed_controls) + r.not_applicable_controls == r.total_controls
+}

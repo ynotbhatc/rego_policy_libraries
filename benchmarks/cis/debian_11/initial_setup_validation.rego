@@ -417,36 +417,65 @@ violations contains msg if {
 	msg := flag_evidence("CIS 1.8.1", ["initial_setup", "gdm_installed"])
 }
 
-# Evidence each control reads, as [fact, gates]: a gated fact is required only where every gate fact is true.
-# A control that fails only when a bad value is present counts as passed when the
-# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing.
-control_facts := {
-	"1.2.1": [[["initial_setup", "enabled_repos"], []]],
-	"1.2.2": [[["initial_setup", "gpg_keys"], []]],
-	"1.3.2": [[["initial_setup", "aide_installed"], []]],
-	"1.7.4": [[["initial_setup", "motd_owner"], []]],
-	"1.7.5": [[["initial_setup", "issue_owner"], []]],
-	"1.7.6": [[["initial_setup", "issue_net_owner"], []]],
-	"1.8.2": [[["initial_setup", "gdm_installed"], []], [["initial_setup", "gui_required"], [["initial_setup", "gdm_installed"]]]],
-	"1.8.3": [[["initial_setup", "gdm_installed"], []], [["initial_setup", "gui_required"], [["initial_setup", "gdm_installed"]]]],
-	"1.8.4": [[["initial_setup", "gdm_installed"], []], [["initial_setup", "gui_required"], [["initial_setup", "gdm_installed"]]]],
+# Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
+# (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
+control_facts_violations contains "CIS 1.2.1: evidence missing — initial_setup.enabled_repos not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "enabled_repos"], null))
 }
 
-control_facts_violations contains msg if {
-	some id, facts in control_facts
-	some [path, gates] in facts
-	every gate in gates {
-		object.get(input_doc, gate, null) == true
-	}
-	fact_unknown(path)
-	msg := sprintf("CIS %s: evidence missing — %s not collected", [id, concat(".", path)])
+control_facts_violations contains "CIS 1.2.2: evidence missing — initial_setup.gpg_keys not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "gpg_keys"], null))
+}
+
+control_facts_violations contains "CIS 1.3.2: evidence missing — initial_setup.aide_installed not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "aide_installed"], null))
+}
+
+control_facts_violations contains "CIS 1.7.4: evidence missing — initial_setup.motd_owner not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "motd_owner"], null))
+}
+
+control_facts_violations contains "CIS 1.7.5: evidence missing — initial_setup.issue_owner not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "issue_owner"], null))
+}
+
+control_facts_violations contains "CIS 1.7.6: evidence missing — initial_setup.issue_net_owner not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "issue_net_owner"], null))
+}
+
+control_facts_violations contains "CIS 1.8.2: evidence missing — initial_setup.gdm_installed not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "gdm_installed"], null))
+}
+
+control_facts_violations contains "CIS 1.8.2: evidence missing — initial_setup.gui_required not collected" if {
+	object.get(input_doc, ["initial_setup", "gdm_installed"], null) == true
+	_unusable(object.get(input_doc, ["initial_setup", "gui_required"], null))
+}
+
+control_facts_violations contains "CIS 1.8.3: evidence missing — initial_setup.gdm_installed not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "gdm_installed"], null))
+}
+
+control_facts_violations contains "CIS 1.8.3: evidence missing — initial_setup.gui_required not collected" if {
+	object.get(input_doc, ["initial_setup", "gdm_installed"], null) == true
+	_unusable(object.get(input_doc, ["initial_setup", "gui_required"], null))
+}
+
+control_facts_violations contains "CIS 1.8.4: evidence missing — initial_setup.gdm_installed not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "gdm_installed"], null))
+}
+
+control_facts_violations contains "CIS 1.8.4: evidence missing — initial_setup.gui_required not collected" if {
+	object.get(input_doc, ["initial_setup", "gdm_installed"], null) == true
+	_unusable(object.get(input_doc, ["initial_setup", "gui_required"], null))
 }
 
 # a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
-fact_unknown(path) if is_null(object.get(input_doc, path, null))
+_unusable(v) if is_null(v)
 
-fact_unknown(path) if {
-	[_, x] := walk(object.get(input_doc, path, null))
+_unusable(v) if {
+	[_, x] := walk(v)
 	is_null(x)
 }
 
