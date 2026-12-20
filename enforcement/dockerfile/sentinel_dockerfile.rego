@@ -540,9 +540,9 @@ violation_df_012 contains msg if {
 #   - an interpreter that reads the download as data: python -m <module>, a quoted script that runs nothing it reads
 #     (python -c, perl -pe, ruby -e, node -e, php -r), or a script file. Never a shell: bash -c may run its input.
 #   - a command that runs none of its arguments: tee, grep, jq, tar ... (_data_command)
-#   - a script file that gets the download as an argument: bash setup.sh $(curl ...)
+#   - a script file or python module that gets the download as an argument: bash setup.sh $(curl ...)
 # S=$(curl ...); eval "$S" is found when the variable is run as it is. Not followed: a download that is kept in a file
-# and run later, or that is put together with other text.
+# and run later, that is put together with other text, or that a loop reads line by line.
 # ---------------------------------------------------------------------------
 _executes_download(script) if {
 	some text in _shell_texts(script)
@@ -596,6 +596,7 @@ _without_printed_text(text) := rest if {
 	not regex.match(_runner_word, rest)
 } else := text
 
+# . /dev/stdin, $SHELL, sudo -s, su
 _runs_its_input(command) if regex.match(_standard_input_as_source, command)
 
 _runs_its_input(command) if {
@@ -612,7 +613,7 @@ _without_data_uses(command) := regex.replace(command, _data_use, " ") if {
 
 _without_script_files(command) := regex.replace(command, _script_file_call, " ") if {
 	every call in regex.find_n(_script_file_call, command, -1) {
-		not regex.match(`/dev/(?:stdin|fd/)|/proc/self/fd/`, call)
+		not regex.match(_unsafe_use, call)
 	}
 } else := command
 
@@ -649,13 +650,13 @@ _kept_download := "([A-Za-z_][A-Za-z0-9_]*)=[\"']?(?:\\$\\(|`)(?:[^\\n;]*[^\\w.-
 # eval $NAME, -c $NAME, <<< $NAME: the variable alone, with or without quotes and braces
 _run_variable := `(?:\beval|\s-[A-Za-z]*c|<<<)[ \t]*["']?\$\{?%s\}?["']?(?:$|[\s;&|)])`
 
-_standard_input_as_source := `(?:^|\s)(?:source|\.)[ \t]+(?:/dev/(?:stdin|fd/0)|/proc/self/fd/0|-)(?:\s|$)`
+_standard_input_as_source := `(?:^|\s)(?:source|\.)[ \t]+(?:/dev/(?:stdin|fd/0)|/proc/self/fd/0|-)(?:\s|$)|\$\{?SHELL\b|(?:^|\s)sudo(?:\s+\S+)*\s+-[A-Za-z]*[si]\s*$|(?:^|\s)su(?:\s+-?[A-Za-z0-9_-]*)*\s*$`
 
 _data_use := "(?:^|[\\s=(){}\\[\\],;&|<>\"'`/])(?:(?:python|pypy)[0-9.]*(?:[ \\t]+-[A-VYZabd-hj-ln-z]+)*[ \\t]+(?:-[A-VYZa-hj-z]*m[ \\t]*[A-Za-z0-9_.]+|-[A-VYZabd-hj-z]*c[ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")|[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*)|(?:perl|ruby)[0-9.]*(?:[ \\t]+-[^\\seE\"'-][^\\seE\"']*)*[ \\t]+(?:-[A-Za-z0-9.]*[eE][ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")(?:[ \\t]+-e[ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"))*|[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*)|(?:node|nodejs)[0-9.]*[ \\t]+(?:(?:-e|-p|-pe|--eval|--print)[ \\t=]+(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")|[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*)|php[0-9.]*[ \\t]+(?:-r[ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")|(?:-f[ \\t]+)?[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*))"
 
 _unsafe_use := "(?is)[\"'].*(?:\\b(?:exec\\w*|eval\\w*|system|subprocess|popen\\w*|proc_open|passthru|shell_exec|compile|spawn\\w*|fork|qx|pty|runpy|importlib|__import__|getattr|globals|builtins|ctypes|child_process|vm|function|instance_eval|class_eval|assert|pickle|marshal)\\b|`|/[a-z]*ee[a-z]*\\b|do\\s*\\{?\\s*<?stdin)|\"\\$|\\s-[a-z]*m\\s*(?:code|asyncio|pdb|bdb|ipython|ptpython|bpython|runpy|profile|cprofile|trace|timeit|idlelib[a-z.]*)(?:\\s|$)|/dev/(?:stdin|fd/)|/proc/self/fd/|[\"'].*(?:%x\\W|(?:^|[^\\w.])(?:ba|da|a|z|k)?sh(?:[^\\w.]|$))"
 
-_script_file_call := "(?:^|[\\s=(){}\\[\\],;&|<>\"'`/])(?:(?:ba|da|a|z|k|mk|pdk|c|tc|fi|r|rba|pw)?sh[0-9.]*|ksh93|busybox|powershell|(?:python|pypy|perl|ruby|node|nodejs|deno|bun|php|lua|luajit|tclsh|expect|Rscript)[0-9.]*|source|\\.)(?:[ \\t]+-[^\\s\"'c]+)*[ \\t]+(?:[A-Za-z0-9_~][A-Za-z0-9_~-]*)?[./][A-Za-z0-9_~./-]*"
+_script_file_call := "(?:^|[\\s=(){}\\[\\],;&|<>\"'`/])(?:(?:python|pypy)[0-9.]*(?:[ \\t]+-[A-VYZabd-hj-ln-z]+)*[ \\t]+-m[ \\t]*[A-Za-z0-9_.]+|(?:(?:ba|da|a|z|k|mk|pdk|c|tc|fi|r|rba|pw)?sh[0-9.]*|ksh93|busybox|powershell|(?:python|pypy|perl|ruby|node|nodejs|deno|bun|php|lua|luajit|tclsh|expect|Rscript)[0-9.]*|source|\\.)(?:[ \\t]+-[^\\s\"'c]+)*[ \\t]+(?:[A-Za-z0-9_~][A-Za-z0-9_~-]*)?[./][A-Za-z0-9_~./-]*)"
 
 _data_command_pattern := "(?s)^[ \\t]*(?:sudo(?:[ \\t]+-[EHnSk]+)*[ \\t]+)?(?:/\\S*/)?(?:tee|grep|egrep|fgrep|jq|tar|head|tail|cut|tr|wc|cat|base64|gzip|gunzip|zcat|dd|sha256sum|sha512sum|md5sum)(?:[ \\t][^`]*)?$"
 
