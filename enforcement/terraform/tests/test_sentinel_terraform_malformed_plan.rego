@@ -88,26 +88,32 @@ test_resource_changes_of_the_wrong_type_is_denied if {
 	}
 }
 
+# the gate's decision and findings, read once from the report that holds both
+_unreadable(inp) if {
+	report := main.compliance_report with input as inp
+	report.compliant == false
+	report.allow == false
+	some msg in report.violations
+	startswith(msg, "SENTINEL-TF-000: Malformed plan")
+}
+
 test_change_of_the_wrong_shape_is_denied if {
 	paths := ["/resource_changes/0", "/resource_changes/0/address", "/resource_changes/0/type", "/resource_changes/0/change", "/resource_changes/0/change/actions", "/resource_changes/0/change/after"]
 	every path in paths {
 		every bad in [null, true, 1] {
 			inp := json.patch(good_plan, [{"op": "replace", "path": path, "value": bad}])
-			_denied(inp)
-			_tf000(inp)
+			_unreadable(inp)
 		}
 	}
 
 	# a string is the right type only for address and type
 	every path in ["/resource_changes/0", "/resource_changes/0/change", "/resource_changes/0/change/actions", "/resource_changes/0/change/after"] {
 		inp := json.patch(good_plan, [{"op": "replace", "path": path, "value": "true"}])
-		_denied(inp)
-		_tf000(inp)
+		_unreadable(inp)
 	}
 	every path in array.slice(paths, 1, count(paths)) {
 		inp := json.patch(good_plan, [{"op": "remove", "path": path}])
-		_denied(inp)
-		_tf000(inp)
+		_unreadable(inp)
 	}
 }
 
