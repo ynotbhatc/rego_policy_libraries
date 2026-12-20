@@ -18,6 +18,18 @@ package hipaa.integrity
 
 import rego.v1
 
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_phi_systems_rows := _rows(input.phi_systems, "name")
+
 # =============================================================================
 # HIPAA Security Rule — 45 CFR 164.312(c)
 # Technical Safeguard: Integrity
@@ -85,7 +97,7 @@ violation_data_integrity contains msg if {
 }
 
 advisories contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	phi_system.integrity_checking_enabled == true
 	is_number(phi_system.integrity_check_frequency_hours)
 	phi_system.integrity_check_frequency_hours > 24
@@ -96,7 +108,7 @@ advisories contains msg if {
 }
 
 advisories contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	phi_system.integrity_checking_enabled == true
 	not is_number(object.get(phi_system, "integrity_check_frequency_hours", null))
 	msg := sprintf(
@@ -123,7 +135,7 @@ advisories contains msg if {
 # 164.312(c)(2): an electronic mechanism corroborating that ePHI has not been altered or destroyed: integrity
 # checking on the system, or checksums/hashes. Which algorithm, how often and signatures are advisories.
 violation_phi_authentication contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	not phi_system.integrity_checking_enabled == true
 	not input.integrity.checksum_or_hash_enabled == true
 	msg := sprintf(

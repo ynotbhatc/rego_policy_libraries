@@ -18,6 +18,18 @@ package hipaa.access_control
 
 import rego.v1
 
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_phi_systems_rows := _rows(input.phi_systems, "name")
+
 # =============================================================================
 # HIPAA Security Rule — 45 CFR 164.312(a)
 # Technical Safeguard: Access Control
@@ -222,7 +234,7 @@ control_a2iii_compliant if _alternative_documented("164.312(a)(2)(iii)")
 # ---------------------------------------------------------------------------
 
 violation_encryption contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	not phi_system.data_at_rest_encrypted == true
 	msg := sprintf(
 		"HIPAA 164.312(a)(2)(iv): System '%v' stores ePHI but data-at-rest encryption is not enabled.",
@@ -231,7 +243,7 @@ violation_encryption contains msg if {
 }
 
 advisories contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	phi_system.data_at_rest_encrypted == true
 	phi_system.encryption_algorithm in {"DES", "3DES", "RC4", "RC2", "MD5"}
 	msg := sprintf(

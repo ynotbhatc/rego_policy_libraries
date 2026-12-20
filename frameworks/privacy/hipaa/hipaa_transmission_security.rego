@@ -18,6 +18,18 @@ package hipaa.transmission_security
 
 import rego.v1
 
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_phi_systems_rows := _rows(input.phi_systems, "name")
+
 # =============================================================================
 # HIPAA Security Rule — 45 CFR 164.312(e)
 # Technical Safeguard: Transmission Security
@@ -94,7 +106,7 @@ weak_ciphers := {
 # ---------------------------------------------------------------------------
 
 violation_transmission_security contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	not phi_system.transmission_encrypted == true
 	msg := sprintf(
 		"HIPAA 164.312(e)(2)(ii): System '%v' transmits ePHI without encryption. All ePHI in transit must be protected.",
@@ -103,7 +115,7 @@ violation_transmission_security contains msg if {
 }
 
 violation_transmission_security contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	some protocol in phi_system.protocols_in_use
 	protocol in plaintext_protocols
 	msg := sprintf(
@@ -113,7 +125,7 @@ violation_transmission_security contains msg if {
 }
 
 advisories contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	some protocol in phi_system.protocols_in_use
 	protocol in deprecated_protocols
 	not protocol in plaintext_protocols
@@ -121,6 +133,14 @@ advisories contains msg if {
 		"Advisory (library practice, not a 45 CFR requirement): system '%v' uses '%v'; the library suggests TLS 1.2 or higher.",
 		[phi_system.name, protocol],
 	)
+}
+
+# An absent protocol list is not "none in use": transmission_encrypted decides the control, and the missing detail is
+# stated.
+advisories contains msg if {
+	some phi_system in _phi_systems_rows
+	not "protocols_in_use" in object.keys(phi_system)
+	msg := sprintf("Advisory (library practice, not a 45 CFR requirement): evidence missing — protocols_in_use not collected for system '%v'; its transmission protocols were not reviewed.", [phi_system.name])
 }
 
 advisories contains msg if {
@@ -242,7 +262,7 @@ _is_api_endpoint(phi_system) if {
 }
 
 advisories contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	_is_api_endpoint(phi_system)
 	not phi_system.request_signing_enabled == true
 	msg := sprintf(
@@ -416,12 +436,39 @@ evidence_invalid contains msg if {
 
 evidence_invalid contains msg if {
 	is_array(input.phi_systems)
-	some i, phi_system in input.phi_systems
+	some i, phi_system in _phi_systems_rows
 	v := object.get(phi_system, "api_endpoint", "__absent__")
 	v != "__absent__"
 	not is_boolean(v)
 	not is_string(v)
 	msg := sprintf("HIPAA %s: evidence invalid — input.phi_systems[%d].api_endpoint is not a boolean or an address string (got %s)", [_std, i, type_name(v)])
+}
+
+# and its entries are names: null or a blank entry could be one of the names searched for
+evidence_invalid contains msg if {
+	some s, fs in _typed_item_lists
+	is_array(input[s])
+	some i, item in input[s]
+	some f in fs
+	is_array(item[f])
+	some j, entry in item[f]
+	not _name(entry)
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d].%s[%d] is not a name (got %s)", [_std, s, i, f, j, type_name(entry)])
+}
+
+# and its entries are names: null or a blank entry could be one of the names searched for
+evidence_invalid contains msg if {
+	some s, fs in _typed_section_lists
+	some f in fs
+	is_array(input[s][f])
+	some j, entry in input[s][f]
+	not _name(entry)
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s.%s[%d] is not a name (got %s)", [_std, s, f, j, type_name(entry)])
+}
+
+_name(v) if {
+	is_string(v)
+	trim_space(v) != ""
 }
 
 violations contains msg if some msg in evidence_invalid

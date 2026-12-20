@@ -18,6 +18,20 @@ package hipaa.authentication
 
 import rego.v1
 
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_users_rows := _rows(input.users, "username")
+
+_privileged_accounts_rows := _rows(input.privileged_accounts, "username")
+
 # =============================================================================
 # HIPAA Security Rule — 45 CFR 164.312(d)
 # Technical Safeguard: Person or Entity Authentication
@@ -171,7 +185,7 @@ _users := us if {
 } else := []
 
 violation_credentials contains msg if {
-	some user in input.users
+	some user in _users_rows
 	user.using_default_password == true
 	msg := sprintf(
 		"HIPAA 164.312(d): User '%v' is using a default password. Default passwords must be changed before ePHI system access.",
@@ -180,7 +194,7 @@ violation_credentials contains msg if {
 }
 
 advisories contains msg if {
-	some user in input.users
+	some user in _users_rows
 	user.password_never_expires == true
 	user.phi_access == true
 	msg := sprintf(
@@ -190,7 +204,7 @@ advisories contains msg if {
 }
 
 advisories contains msg if {
-	some acct in input.privileged_accounts
+	some acct in _privileged_accounts_rows
 	not acct.mfa_enrolled == true
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): Privileged account '%v' is not enrolled in MFA. All privileged accounts must use MFA.",
@@ -224,7 +238,7 @@ advisories contains msg if {
 # ---------------------------------------------------------------------------
 
 advisories contains msg if {
-	some svc in input.users
+	some svc in _users_rows
 	svc.is_service_account == true
 	svc.phi_access == true
 	not svc.certificate_based_auth == true
@@ -334,6 +348,21 @@ evidence_invalid contains msg if {
 	v != "__absent__"
 	not is_array(v)
 	msg := sprintf("HIPAA %s: evidence invalid — input.%s.%s is not a list (got %s)", [_std, s, f, type_name(v)])
+}
+
+# and its entries are names: null or a blank entry could be one of the names searched for
+evidence_invalid contains msg if {
+	some s, fs in _typed_section_lists
+	some f in fs
+	is_array(input[s][f])
+	some j, entry in input[s][f]
+	not _name(entry)
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s.%s[%d] is not a name (got %s)", [_std, s, f, j, type_name(entry)])
+}
+
+_name(v) if {
+	is_string(v)
+	trim_space(v) != ""
 }
 
 violations contains msg if some msg in evidence_invalid

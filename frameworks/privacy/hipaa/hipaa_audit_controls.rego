@@ -18,6 +18,18 @@ package hipaa.audit_controls
 
 import rego.v1
 
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_phi_systems_rows := _rows(input.phi_systems, "name")
+
 # =============================================================================
 # HIPAA Security Rule — 45 CFR 164.312(b)
 # Technical Safeguard: Audit Controls
@@ -41,7 +53,7 @@ import rego.v1
 # ---------------------------------------------------------------------------
 
 violation_audit_enabled contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	not phi_system.audit_logging_enabled == true
 	msg := sprintf(
 		"HIPAA 164.312(b): Audit logging is not enabled on ePHI system '%v'. All ePHI systems must record activity.",
@@ -69,7 +81,7 @@ required_audit_events := {
 }
 
 advisories contains msg if {
-	some phi_system in input.phi_systems
+	some phi_system in _phi_systems_rows
 	phi_system.audit_logging_enabled == true
 	some required_event in required_audit_events
 	not required_event in phi_system.audited_events
@@ -296,6 +308,23 @@ evidence_invalid contains msg if {
 	v != "__absent__"
 	not is_array(v)
 	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d].%s is not a list (got %s)", [_std, s, i, f, type_name(v)])
+}
+
+# and its entries are names: null or a blank entry could be one of the names searched for
+evidence_invalid contains msg if {
+	some s, fs in _typed_item_lists
+	is_array(input[s])
+	some i, item in input[s]
+	some f in fs
+	is_array(item[f])
+	some j, entry in item[f]
+	not _name(entry)
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d].%s[%d] is not a name (got %s)", [_std, s, i, f, j, type_name(entry)])
+}
+
+_name(v) if {
+	is_string(v)
+	trim_space(v) != ""
 }
 
 violations contains msg if some msg in evidence_invalid
