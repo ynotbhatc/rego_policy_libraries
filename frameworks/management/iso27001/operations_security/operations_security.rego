@@ -33,7 +33,17 @@ _actual(path) := v if {
 	is_number(v)
 }
 
-_at_most(path, name) if _actual(path) <= _odp(name)
+# An interval, a timeout or an attempt limit: zero or less means "never" or "disabled" and does not pass.
+_at_most(path, name) if {
+	_actual(path) > 0
+	_actual(path) <= _odp(name)
+}
+
+# Time already elapsed or a tolerance: zero is a real value, a negative one is not.
+_elapsed_at_most(path, name) if {
+	_actual(path) >= 0
+	_actual(path) <= _odp(name)
+}
 
 _at_least(path, name) if _actual(path) >= _odp(name)
 
@@ -155,7 +165,7 @@ malware_protection if {
 	_at_least(["malware_protection", "antivirus", "coverage_percentage"], "antivirus_min_coverage_percentage")
 
 	# Signature currency
-	_at_most(["malware_protection", "antivirus", "signature_age_days"], "antivirus_max_signature_age_days")
+	_elapsed_at_most(["malware_protection", "antivirus", "signature_age_days"], "antivirus_max_signature_age_days")
 
 	# Additional controls
 	input.malware_protection.email_scanning == true
@@ -255,7 +265,7 @@ clock_synchronization if {
 	input.clock_sync.drift_monitored == true
 
 	# Maximum drift threshold
-	_at_most(["clock_sync", "max_drift_seconds"], "max_clock_drift_seconds")
+	_elapsed_at_most(["clock_sync", "max_drift_seconds"], "max_clock_drift_seconds")
 }
 
 # =============================================================================
@@ -289,8 +299,8 @@ vulnerability_management if {
 
 	# Patch management
 	input.vulnerability_management.patching.policy_defined == true
-	_at_most(["vulnerability_management", "patching", "critical_patch_sla_days"], "critical_patch_days")
-	_at_most(["vulnerability_management", "patching", "high_patch_sla_days"], "high_patch_days")
+	_elapsed_at_most(["vulnerability_management", "patching", "critical_patch_sla_days"], "critical_patch_days")
+	_elapsed_at_most(["vulnerability_management", "patching", "high_patch_sla_days"], "high_patch_days")
 	input.vulnerability_management.patching.testing_required == true
 	input.vulnerability_management.patching.automated_where_possible == true
 

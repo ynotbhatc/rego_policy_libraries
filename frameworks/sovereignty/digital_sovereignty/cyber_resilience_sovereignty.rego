@@ -188,6 +188,7 @@ mttr_within_threshold if {
 	# pass a bare `<=`; both operands must be real numbers.
 	is_number(input.cyber_resilience.metrics.mttr_hours)
 	is_number(input.cyber_resilience.metrics.mttr_threshold_hours)
+	input.cyber_resilience.metrics.mttr_hours >= 0
 	input.cyber_resilience.metrics.mttr_hours <= input.cyber_resilience.metrics.mttr_threshold_hours
 }
 

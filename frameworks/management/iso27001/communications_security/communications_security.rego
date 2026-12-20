@@ -33,7 +33,11 @@ _actual(path) := v if {
 	is_number(v)
 }
 
-_at_most(path, name) if _actual(path) <= _odp(name)
+# An interval, a timeout or an attempt limit: zero or less means "never" or "disabled" and does not pass.
+_at_most(path, name) if {
+	_actual(path) > 0
+	_actual(path) <= _odp(name)
+}
 
 _at_least(path, name) if _actual(path) >= _odp(name)
 

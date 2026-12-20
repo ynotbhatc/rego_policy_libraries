@@ -457,7 +457,7 @@ _meets(f) if {
 
 _meets(f) if {
 	f.test == "min_count"
-	count(_val(f)) >= f.limit
+	count([i | some i in _val(f); _stated(i)]) >= f.limit
 }
 
 _meets(f) if {
@@ -469,13 +469,31 @@ _meets(f) if {
 
 _meets(f) if {
 	f.test == "max_commitment"
+	_not_off(f.commitment, _val(f))
 	_val(f) <= _commitment(f.commitment)
 }
+
+# 0 is below every maximum: for an idle limit or an interval it means "never" or "off", and a negative number is no
+# measurement of anything.
+_not_off(commitment, value) if {
+	_interval(commitment)
+	value > 0
+}
+
+_not_off(commitment, value) if {
+	not _interval(commitment)
+	value >= 0
+}
+
+_interval(commitment) if regex.match(`(^|_)(interval|idle)_`, commitment)
 
 _meets(f) if {
 	f.test == "min_commitment"
 	_val(f) >= _commitment(f.commitment)
 }
+
+# an entry that names or describes something
+_stated(i) if not i in [null, "", true, false, [], {}]
 
 _nonempty_ok(f, _) if object.get(f, "nonempty", false) != true
 

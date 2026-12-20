@@ -147,6 +147,10 @@ regulatory_change_monitoring_active if {
 	input.geopolitical_risk.regulatory_change_monitoring.notification_mechanism == true
 	is_array(input.geopolitical_risk.regulatory_change_monitoring.jurisdictions_monitored)
 	count(input.geopolitical_risk.regulatory_change_monitoring.jurisdictions_monitored) > 0
+	every jurisdiction in input.geopolitical_risk.regulatory_change_monitoring.jurisdictions_monitored {
+		is_string(jurisdiction)
+		trim_space(jurisdiction) != ""
+	}
 }
 
 # =============================================================================

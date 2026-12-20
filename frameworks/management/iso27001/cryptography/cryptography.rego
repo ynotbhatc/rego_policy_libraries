@@ -107,6 +107,9 @@ cryptographic_policy if {
 	# Policy should specify approved algorithms
 	is_array(input.cryptography.policy.approved_algorithms)
 	count(input.cryptography.policy.approved_algorithms) > 0
+	every a in input.cryptography.policy.approved_algorithms {
+		_alg_named(a)
+	}
 
 	# Policy should address key management
 	input.cryptography.policy.key_management_addressed == true
@@ -140,6 +143,23 @@ key_generation_secure if {
 	# Key specifications should be properly configured
 	_is_collection(input.key_management.key_specifications)
 	count(input.key_management.key_specifications) > 0
+	every spec in input.key_management.key_specifications {
+		_spec_stated(spec)
+	}
+}
+
+# a specification: a text such as "RSA-3072", a key length, or an object that holds at least one value
+_spec_stated(spec) if {
+	is_string(spec)
+	trim_space(spec) != ""
+}
+
+_spec_stated(spec) if is_number(spec)
+
+_spec_stated(spec) if {
+	is_object(spec)
+	some _, value in spec
+	value != null
 }
 
 _is_collection(x) if is_array(x)
@@ -185,6 +205,7 @@ key_usage_controlled if {
 	# Key lifetime within the organisation's own stated maximum (no library-chosen period)
 	is_number(input.key_management.rotation.max_lifetime_days)
 	is_number(input.iso27001.org_defined.max_key_lifetime_days)
+	input.key_management.rotation.max_lifetime_days > 0
 	input.key_management.rotation.max_lifetime_days <= input.iso27001.org_defined.max_key_lifetime_days
 }
 

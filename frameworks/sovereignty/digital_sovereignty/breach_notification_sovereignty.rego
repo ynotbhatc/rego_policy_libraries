@@ -49,6 +49,7 @@ import data.digital_sovereignty.evidence as ev
 # GDPR Art. 33: supervisory authority must be notified within 72 hours
 notification_timeline_compliant if {
 	is_number(input.breach_notification.notification_timeline_hours)
+	input.breach_notification.notification_timeline_hours >= 0
 	input.breach_notification.notification_timeline_hours <= 72
 }
 
@@ -58,6 +59,7 @@ notification_timeline_compliant if {
 # nis2 module cites Art. 23(4)(a).
 early_warning_timeline_compliant if {
 	is_number(input.breach_notification.early_warning_timeline_hours)
+	input.breach_notification.early_warning_timeline_hours >= 0
 	input.breach_notification.early_warning_timeline_hours <= 24
 }
 

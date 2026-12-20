@@ -166,6 +166,7 @@ initial_notification_within_24h_of_awareness if input.dora.major_classification_
 # hours from the submission of the initial notification"
 intermediate_report_compliant if {
 	is_number(input.dora.intermediate_report_timeline_hours)
+	input.dora.intermediate_report_timeline_hours >= 0
 	input.dora.intermediate_report_timeline_hours <= 72
 }
 

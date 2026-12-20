@@ -202,6 +202,7 @@ default _b4c_malware_signatures_current := false
 
 _b4c_malware_signatures_current if {
 	is_number(input.system_security.secure_management.malware_signatures_days)
+	input.system_security.secure_management.malware_signatures_days >= 0
 	input.system_security.secure_management.malware_signatures_days <= 2
 }
 
@@ -209,6 +210,7 @@ default _b4c_malware_signatures_acceptable := false
 
 _b4c_malware_signatures_acceptable if {
 	is_number(input.system_security.secure_management.malware_signatures_days)
+	input.system_security.secure_management.malware_signatures_days >= 0
 	input.system_security.secure_management.malware_signatures_days <= 7
 }
 
@@ -263,6 +265,7 @@ default _b4d_critical_patches_current := false
 
 _b4d_critical_patches_current if {
 	is_number(input.system_security.vulnerability_management.critical_patch_age_days)
+	input.system_security.vulnerability_management.critical_patch_age_days >= 0
 	input.system_security.vulnerability_management.critical_patch_age_days <= 14
 }
 
@@ -270,6 +273,7 @@ default _b4d_critical_patches_acceptable := false
 
 _b4d_critical_patches_acceptable if {
 	is_number(input.system_security.vulnerability_management.critical_patch_age_days)
+	input.system_security.vulnerability_management.critical_patch_age_days >= 0
 	input.system_security.vulnerability_management.critical_patch_age_days <= 30
 }
 
@@ -277,6 +281,7 @@ default _b4d_vuln_scan_recent := false
 
 _b4d_vuln_scan_recent if {
 	is_number(input.system_security.vulnerability_management.vuln_scan_age_days)
+	input.system_security.vulnerability_management.vuln_scan_age_days >= 0
 	input.system_security.vulnerability_management.vuln_scan_age_days <= 7
 }
 
@@ -284,6 +289,7 @@ default _b4d_vuln_scan_acceptable := false
 
 _b4d_vuln_scan_acceptable if {
 	is_number(input.system_security.vulnerability_management.vuln_scan_age_days)
+	input.system_security.vulnerability_management.vuln_scan_age_days >= 0
 	input.system_security.vulnerability_management.vuln_scan_age_days <= 30
 }
 
@@ -304,6 +310,7 @@ default _b4d_pentest_recent := false
 
 _b4d_pentest_recent if {
 	is_number(input.system_security.vulnerability_management.pentest_age_days)
+	input.system_security.vulnerability_management.pentest_age_days >= 0
 	input.system_security.vulnerability_management.pentest_age_days <= 365
 }
 
