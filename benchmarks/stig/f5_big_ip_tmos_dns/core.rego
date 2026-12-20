@@ -949,7 +949,7 @@ _unreadable contains "site.approved_zone_transfer_clients[]" if {
 
 _unreadable contains "site.authoritative_listeners[]" if {
 	some v1 in input.site.authoritative_listeners
-	not type_name(v1) in {"string"}
+	not type_name(v1) in {"number", "string"}
 }
 
 # the rules that read each of those places

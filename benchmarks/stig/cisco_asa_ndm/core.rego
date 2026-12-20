@@ -2173,22 +2173,6 @@ finding_r_casa_nd_001420 := {
 # Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
 # reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
 
-_unreadable contains "config.lines[]" if {
-	some v1 in input.config.lines
-	trim_space(v1) == ""
-}
-
-_unreadable contains "config.sections[][]" if {
-	some v1 in input.config.sections
-	some v2 in v1
-	trim_space(v2) == ""
-}
-
-_unreadable contains "config_all.lines[]" if {
-	some v1 in input.config_all.lines
-	trim_space(v1) == ""
-}
-
 _unreadable contains "declared" if {
 	v := input.declared
 	not type_name(v) in {"object"}
@@ -2221,9 +2205,6 @@ _unreadable contains "declared.supported_releases[]" if {
 
 # the rules that read each of those places
 _readers := {
-	"config.lines[]": {"CASA-ND-000090", "CASA-ND-000100", "CASA-ND-000110", "CASA-ND-000120", "CASA-ND-000140", "CASA-ND-000160", "CASA-ND-000210", "CASA-ND-000240", "CASA-ND-000260", "CASA-ND-000270", "CASA-ND-000280", "CASA-ND-000290", "CASA-ND-000300", "CASA-ND-000320", "CASA-ND-000430", "CASA-ND-000450", "CASA-ND-000470", "CASA-ND-000490", "CASA-ND-000520", "CASA-ND-000530", "CASA-ND-000550", "CASA-ND-000570", "CASA-ND-000580", "CASA-ND-000690", "CASA-ND-000910", "CASA-ND-000930", "CASA-ND-000940", "CASA-ND-000970", "CASA-ND-001050", "CASA-ND-001070", "CASA-ND-001080", "CASA-ND-001140", "CASA-ND-001150", "CASA-ND-001180", "CASA-ND-001200", "CASA-ND-001210", "CASA-ND-001220", "CASA-ND-001230", "CASA-ND-001240", "CASA-ND-001250", "CASA-ND-001310", "CASA-ND-001350", "CASA-ND-001370", "CASA-ND-001410"},
-	"config.sections[][]": {"CASA-ND-000430", "CASA-ND-001350"},
-	"config_all.lines[]": {"CASA-ND-000010", "CASA-ND-000470", "CASA-ND-000690", "CASA-ND-000920", "CASA-ND-001140", "CASA-ND-001150"},
 	"declared": {"CASA-ND-000010", "CASA-ND-000140", "CASA-ND-000430", "CASA-ND-000940", "CASA-ND-001080", "CASA-ND-001180", "CASA-ND-001370", "CASA-ND-001420"},
 	"declared.approved_ca_organizations[]": {"CASA-ND-001370"},
 	"declared.firepower_chassis": {"CASA-ND-000940", "CASA-ND-001080"},

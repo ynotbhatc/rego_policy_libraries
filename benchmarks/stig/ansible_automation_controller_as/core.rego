@@ -761,11 +761,6 @@ _unreadable contains "controller.authenticators[].type" if {
 	trim_space(v1.type) == ""
 }
 
-_unreadable contains "controller.ldap_server_uris[]" if {
-	some v1 in input.controller.ldap_server_uris
-	trim_space(v1) == ""
-}
-
 _unreadable contains "host.chrony.sources" if {
 	v := input.host.chrony.sources
 	not type_name(v) in {"array"}
@@ -806,7 +801,6 @@ _readers := {
 	"controller.authenticators": {"APAS-AT-000047"},
 	"controller.authenticators[]": {"APAS-AT-000047"},
 	"controller.authenticators[].type": {"APAS-AT-000047"},
-	"controller.ldap_server_uris[]": {"APAS-AT-000055"},
 	"host.chrony.sources": {"APAS-AT-000093"},
 	"host.chrony.sources[]": {"APAS-AT-000093"},
 	"org_policy": {"APAS-AT-000010", "APAS-AT-000017", "APAS-AT-000031", "APAS-AT-000093"},

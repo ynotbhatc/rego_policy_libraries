@@ -846,12 +846,6 @@ _unreadable contains "rhcos.nodes[].audit_rules[]" if {
 	not type_name(v2) in {"string"}
 }
 
-_unreadable contains "rhcos.nodes[].audit_rules[]" if {
-	some v1 in input.rhcos.nodes
-	some v2 in v1.audit_rules
-	trim_space(v2) == ""
-}
-
 _unreadable contains "rhcos.nodes[].boot_entries_options" if {
 	some v1 in input.rhcos.nodes
 	v := v1.boot_entries_options

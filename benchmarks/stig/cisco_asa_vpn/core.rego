@@ -3046,27 +3046,6 @@ finding_r_casa_vn_000760 := {
 # Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
 # reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
 
-_unreadable contains "config.lines[]" if {
-	some v1 in input.config.lines
-	trim_space(v1) == ""
-}
-
-_unreadable contains "config.sections.webvpn[]" if {
-	some v1 in input.config.sections.webvpn
-	trim_space(v1) == ""
-}
-
-_unreadable contains "config.sections[][]" if {
-	some v1 in input.config.sections
-	some v2 in v1
-	trim_space(v2) == ""
-}
-
-_unreadable contains "config_all.lines[]" if {
-	some v1 in input.config_all.lines
-	trim_space(v1) == ""
-}
-
 _unreadable contains "declared.approved_ca_organizations[]" if {
 	some v1 in input.declared.approved_ca_organizations
 	trim_space(v1) == ""
@@ -3079,10 +3058,6 @@ _unreadable contains "declared.authorized_split_exclude_domains[]" if {
 
 # the rules that read each of those places
 _readers := {
-	"config.lines[]": {"CASA-VN-000010", "CASA-VN-000020", "CASA-VN-000080", "CASA-VN-000090", "CASA-VN-000120", "CASA-VN-000130", "CASA-VN-000150", "CASA-VN-000160", "CASA-VN-000170", "CASA-VN-000180", "CASA-VN-000190", "CASA-VN-000200", "CASA-VN-000210", "CASA-VN-000230", "CASA-VN-000240", "CASA-VN-000300", "CASA-VN-000310", "CASA-VN-000340", "CASA-VN-000350", "CASA-VN-000360", "CASA-VN-000390", "CASA-VN-000400", "CASA-VN-000410", "CASA-VN-000440", "CASA-VN-000450", "CASA-VN-000460", "CASA-VN-000500", "CASA-VN-000510", "CASA-VN-000520", "CASA-VN-000530", "CASA-VN-000610", "CASA-VN-000630", "CASA-VN-000640", "CASA-VN-000650", "CASA-VN-000660", "CASA-VN-000700", "CASA-VN-000720", "CASA-VN-000730", "CASA-VN-000760"},
-	"config.sections.webvpn[]": {"CASA-VN-000390", "CASA-VN-000400", "CASA-VN-000410", "CASA-VN-000440", "CASA-VN-000450", "CASA-VN-000460", "CASA-VN-000660", "CASA-VN-000700"},
-	"config.sections[][]": {"CASA-VN-000130", "CASA-VN-000150", "CASA-VN-000160", "CASA-VN-000170", "CASA-VN-000190", "CASA-VN-000200", "CASA-VN-000210", "CASA-VN-000230", "CASA-VN-000240", "CASA-VN-000310", "CASA-VN-000340", "CASA-VN-000360", "CASA-VN-000390", "CASA-VN-000400", "CASA-VN-000410", "CASA-VN-000440", "CASA-VN-000450", "CASA-VN-000460", "CASA-VN-000630", "CASA-VN-000640", "CASA-VN-000650", "CASA-VN-000660", "CASA-VN-000700", "CASA-VN-000730", "CASA-VN-000760"},
-	"config_all.lines[]": {"CASA-VN-000550", "CASA-VN-000560"},
 	"declared.approved_ca_organizations[]": {"CASA-VN-000120"},
 	"declared.authorized_split_exclude_domains[]": {"CASA-VN-000700"},
 }

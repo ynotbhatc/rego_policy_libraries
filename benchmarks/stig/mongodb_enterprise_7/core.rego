@@ -2489,7 +2489,7 @@ _unreadable contains "mongodb.config.security.kmip.port" if {
 
 _unreadable contains "mongodb.config.security.ldap.servers" if {
 	v := input.mongodb.config.security.ldap.servers
-	not type_name(v) in {"string"}
+	not type_name(v) in {"number", "string"}
 }
 
 _unreadable contains "mongodb.custom_admin_roles" if {

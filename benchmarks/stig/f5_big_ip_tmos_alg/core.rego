@@ -2612,7 +2612,7 @@ _unreadable contains "bigip.ltm.virtual_servers[].client_ssl_profiles" if {
 _unreadable contains "bigip.ltm.virtual_servers[].client_ssl_profiles[]" if {
 	some v1 in input.bigip.ltm.virtual_servers
 	some v2 in v1.client_ssl_profiles
-	not type_name(v2) in {"string"}
+	not type_name(v2) in {"number", "string"}
 }
 
 _unreadable contains "bigip.ltm.virtual_servers[].ftp_profile" if {
@@ -2659,12 +2659,12 @@ _unreadable contains "site.dos_families[]" if {
 
 _unreadable contains "site.ftp_virtual_servers[]" if {
 	some v1 in input.site.ftp_virtual_servers
-	not type_name(v1) in {"string"}
+	not type_name(v1) in {"number", "string"}
 }
 
 _unreadable contains "site.http_virtual_servers[]" if {
 	some v1 in input.site.http_virtual_servers
-	not type_name(v1) in {"string"}
+	not type_name(v1) in {"number", "string"}
 }
 
 _unreadable contains "site.persistent_cookie_required_profiles" if {
@@ -2694,12 +2694,12 @@ _unreadable contains "site.ppsm_approved_ports[]" if {
 
 _unreadable contains "site.remote_access_virtual_servers[]" if {
 	some v1 in input.site.remote_access_virtual_servers
-	not type_name(v1) in {"string"}
+	not type_name(v1) in {"number", "string"}
 }
 
 _unreadable contains "site.smtp_virtual_servers[]" if {
 	some v1 in input.site.smtp_virtual_servers
-	not type_name(v1) in {"string"}
+	not type_name(v1) in {"number", "string"}
 }
 
 # the rules that read each of those places

@@ -594,18 +594,47 @@ finding_rhel_10_500780 := {
 # empty array as having no members and rejects iterating it (scripts/check_per_file_load.py).
 cat_i_findings := array.concat([], [])
 
-cat_ii_findings := [
-	finding_rhel_10_500205,
-	finding_rhel_10_200661,
-	finding_rhel_10_500300,
-	finding_rhel_10_500790,
-	finding_rhel_10_500310,
-	finding_rhel_10_500390,
-	finding_rhel_10_500410,
-	finding_rhel_10_500680,
-	finding_rhel_10_500730,
-	finding_rhel_10_500550,
-	finding_rhel_10_500780,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "audit_rules[]" if {
+	some v1 in input.audit_rules
+	not type_name(v1) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"audit_rules[]": {"RHEL-10-500300", "RHEL-10-500310", "RHEL-10-500390", "RHEL-10-500410", "RHEL-10-500550", "RHEL-10-500680", "RHEL-10-500730", "RHEL-10-500780", "RHEL-10-500790"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_10_500205,
+		finding_rhel_10_200661,
+		finding_rhel_10_500300,
+		finding_rhel_10_500790,
+		finding_rhel_10_500310,
+		finding_rhel_10_500390,
+		finding_rhel_10_500410,
+		finding_rhel_10_500680,
+		finding_rhel_10_500730,
+		finding_rhel_10_500550,
+		finding_rhel_10_500780,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

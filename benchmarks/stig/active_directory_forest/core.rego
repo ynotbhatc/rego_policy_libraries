@@ -702,7 +702,7 @@ _unreadable contains "ad_forest.approved_time_sources[]" if {
 
 _unreadable contains "ad_forest.directory_service.dsHeuristics" if {
 	v := input.ad_forest.directory_service.dsHeuristics
-	not type_name(v) in {"string"}
+	not type_name(v) in {"number", "string"}
 }
 
 # the rules that read each of those places

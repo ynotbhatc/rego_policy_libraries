@@ -1855,19 +1855,9 @@ finding_r_casa_fw_000300 := {
 # Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
 # reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
 
-_unreadable contains "config.lines[]" if {
-	some v1 in input.config.lines
-	trim_space(v1) == ""
-}
-
 _unreadable contains "config.sections" if {
 	v := input.config.sections
 	not type_name(v) in {"object"}
-}
-
-_unreadable contains "config.sections.webvpn[]" if {
-	some v1 in input.config.sections.webvpn
-	trim_space(v1) == ""
 }
 
 _unreadable contains "config.sections[]" if {
@@ -1879,12 +1869,6 @@ _unreadable contains "config.sections[][]" if {
 	some v1 in input.config.sections
 	some v2 in v1
 	not type_name(v2) in {"string"}
-}
-
-_unreadable contains "config.sections[][]" if {
-	some v1 in input.config.sections
-	some v2 in v1
-	trim_space(v2) == ""
 }
 
 _unreadable contains "declared.external_interfaces[]" if {
@@ -1904,9 +1888,7 @@ _unreadable contains "declared.required_services[]" if {
 
 # the rules that read each of those places
 _readers := {
-	"config.lines[]": {"CASA-FW-000010", "CASA-FW-000020", "CASA-FW-000030", "CASA-FW-000040", "CASA-FW-000050", "CASA-FW-000090", "CASA-FW-000100", "CASA-FW-000130", "CASA-FW-000150", "CASA-FW-000170", "CASA-FW-000200", "CASA-FW-000210", "CASA-FW-000220", "CASA-FW-000230", "CASA-FW-000240", "CASA-FW-000250", "CASA-FW-000260", "CASA-FW-000270", "CASA-FW-000280", "CASA-FW-000290", "CASA-FW-000300"},
 	"config.sections": {"CASA-FW-000010", "CASA-FW-000030", "CASA-FW-000130", "CASA-FW-000170", "CASA-FW-000230", "CASA-FW-000240", "CASA-FW-000250", "CASA-FW-000260", "CASA-FW-000270", "CASA-FW-000280", "CASA-FW-000290"},
-	"config.sections.webvpn[]": {"CASA-FW-000030", "CASA-FW-000130"},
 	"config.sections[]": {"CASA-FW-000010", "CASA-FW-000030", "CASA-FW-000130", "CASA-FW-000170", "CASA-FW-000230", "CASA-FW-000240", "CASA-FW-000250", "CASA-FW-000260", "CASA-FW-000270", "CASA-FW-000280", "CASA-FW-000290"},
 	"config.sections[][]": {"CASA-FW-000010", "CASA-FW-000030", "CASA-FW-000130", "CASA-FW-000170", "CASA-FW-000230", "CASA-FW-000240", "CASA-FW-000250", "CASA-FW-000260", "CASA-FW-000270", "CASA-FW-000280", "CASA-FW-000290"},
 	"declared.external_interfaces[]": {"CASA-FW-000170", "CASA-FW-000230", "CASA-FW-000260"},

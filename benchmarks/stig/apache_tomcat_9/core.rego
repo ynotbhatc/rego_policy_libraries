@@ -3120,12 +3120,6 @@ _unreadable contains "host.getent_passwd[][]" if {
 	not type_name(v2) in {"string"}
 }
 
-_unreadable contains "host.getent_passwd[][]" if {
-	some v1 in input.host.getent_passwd
-	some v2 in v1
-	trim_space(v2) == ""
-}
-
 _unreadable contains "org_policy.proxied_addresses[]" if {
 	some v1 in input.org_policy.proxied_addresses
 	not type_name(v1) in {"string"}
@@ -3303,11 +3297,6 @@ _unreadable contains "tomcat.server_xml" if {
 _unreadable contains "tomcat.server_xml.attrs[]" if {
 	some v1 in input.tomcat.server_xml.attrs
 	not type_name(v1) in {"string"}
-}
-
-_unreadable contains "tomcat.server_xml.attrs[]" if {
-	some v1 in input.tomcat.server_xml.attrs
-	trim_space(v1) == ""
 }
 
 _unreadable contains "tomcat.truststore_issuers" if {

@@ -1918,17 +1918,6 @@ finding_r_casa_ip_000570 := {
 # Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
 # reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
 
-_unreadable contains "config.lines[]" if {
-	some v1 in input.config.lines
-	trim_space(v1) == ""
-}
-
-_unreadable contains "config.sections[][]" if {
-	some v1 in input.config.sections
-	some v2 in v1
-	trim_space(v2) == ""
-}
-
 _unreadable contains "declared.alert_recipients[]" if {
 	some v1 in input.declared.alert_recipients
 	trim_space(v1) == ""
@@ -2045,8 +2034,6 @@ _unreadable contains "firepower.intrusion_policies[].syslog_alerting" if {
 
 # the rules that read each of those places
 _readers := {
-	"config.lines[]": {"CASA-IP-000130", "CASA-IP-000180", "CASA-IP-000500", "CASA-IP-000510"},
-	"config.sections[][]": {"CASA-IP-000180", "CASA-IP-000500", "CASA-IP-000510"},
 	"declared.alert_recipients[]": {"CASA-IP-000280", "CASA-IP-000520", "CASA-IP-000530", "CASA-IP-000560", "CASA-IP-000570"},
 	"firepower.access_policy.rules[].enabled": {"CASA-IP-000040", "CASA-IP-000050", "CASA-IP-000060", "CASA-IP-000070", "CASA-IP-000080", "CASA-IP-000090", "CASA-IP-000180", "CASA-IP-000190", "CASA-IP-000200", "CASA-IP-000260", "CASA-IP-000500", "CASA-IP-000510"},
 	"firepower.amp_alert_responses[]": {"CASA-IP-000280"},

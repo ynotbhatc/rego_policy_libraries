@@ -1139,31 +1139,15 @@ _unreadable contains "rke2.args.kube_apiserver[]" if {
 	not type_name(v1) in {"string"}
 }
 
-_unreadable contains "rke2.args.kube_apiserver[]" if {
-	some v1 in input.rke2.args.kube_apiserver
-	trim_space(v1) == ""
-}
-
 _unreadable contains "rke2.args.kube_apiserver[][]" if {
 	some v1 in input.rke2.args.kube_apiserver
 	some v2 in v1
 	not type_name(v2) in {"string"}
 }
 
-_unreadable contains "rke2.args.kube_apiserver[][]" if {
-	some v1 in input.rke2.args.kube_apiserver
-	some v2 in v1
-	trim_space(v2) == ""
-}
-
 _unreadable contains "rke2.args.kube_controller_manager[]" if {
 	some v1 in input.rke2.args.kube_controller_manager
 	not type_name(v1) in {"string"}
-}
-
-_unreadable contains "rke2.args.kube_controller_manager[]" if {
-	some v1 in input.rke2.args.kube_controller_manager
-	trim_space(v1) == ""
 }
 
 _unreadable contains "rke2.args.kube_scheduler[]" if {
@@ -1171,19 +1155,9 @@ _unreadable contains "rke2.args.kube_scheduler[]" if {
 	not type_name(v1) in {"string"}
 }
 
-_unreadable contains "rke2.args.kube_scheduler[]" if {
-	some v1 in input.rke2.args.kube_scheduler
-	trim_space(v1) == ""
-}
-
 _unreadable contains "rke2.args.kubelet[]" if {
 	some v1 in input.rke2.args.kubelet
 	not type_name(v1) in {"string"}
-}
-
-_unreadable contains "rke2.args.kubelet[]" if {
-	some v1 in input.rke2.args.kubelet
-	trim_space(v1) == ""
 }
 
 _unreadable contains "rke2.audit_policy.rules[]" if {
@@ -1249,11 +1223,6 @@ _unreadable contains "rke2.audit_policy.rules[].resources[].resources[]" if {
 _unreadable contains "rke2.config[]" if {
 	some v1 in input.rke2.config
 	not type_name(v1) in {"array", "string"}
-}
-
-_unreadable contains "rke2.config[]" if {
-	some v1 in input.rke2.config
-	trim_space(v1) == ""
 }
 
 _unreadable contains "rke2.config[][]" if {

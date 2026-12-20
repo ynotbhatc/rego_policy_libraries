@@ -666,20 +666,49 @@ finding_ol09_00_000500 := {
 # empty array as having no members and rejects iterating it (scripts/check_per_file_load.py).
 cat_i_findings := array.concat([], [])
 
-cat_ii_findings := [
-	finding_ol09_00_000441,
-	finding_ol09_00_000770,
-	finding_ol09_00_000765,
-	finding_ol09_00_000870,
-	finding_ol09_00_000715,
-	finding_ol09_00_000640,
-	finding_ol09_00_000635,
-	finding_ol09_00_000690,
-	finding_ol09_00_000645,
-	finding_ol09_00_000545,
-	finding_ol09_00_000525,
-	finding_ol09_00_000670,
-	finding_ol09_00_000500,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "audit_rules[]" if {
+	some v1 in input.audit_rules
+	not type_name(v1) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"audit_rules[]": {"OL09-00-000500", "OL09-00-000525", "OL09-00-000545", "OL09-00-000635", "OL09-00-000640", "OL09-00-000645", "OL09-00-000670", "OL09-00-000690", "OL09-00-000715"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_ol09_00_000441,
+		finding_ol09_00_000770,
+		finding_ol09_00_000765,
+		finding_ol09_00_000870,
+		finding_ol09_00_000715,
+		finding_ol09_00_000640,
+		finding_ol09_00_000635,
+		finding_ol09_00_000690,
+		finding_ol09_00_000645,
+		finding_ol09_00_000545,
+		finding_ol09_00_000525,
+		finding_ol09_00_000670,
+		finding_ol09_00_000500,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

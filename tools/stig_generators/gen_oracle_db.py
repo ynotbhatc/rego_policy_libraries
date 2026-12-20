@@ -9,10 +9,11 @@ where DISA's check is a documentation/procedure review, the rule is an explicit 
 named for what a human verified — never silently passed. Catalog ID hard-gate: a rule id missing
 from the current XCCDF aborts generation.
 """
-import json, os, re, sys
+import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_k8s import ALIAS_TMPL
 from gen_apps import rego_ident, esc, build_fixture
+from evidence_guard import guard as guard_evidence  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
@@ -525,6 +526,8 @@ def emit(key, cfg):
     meta_alias = "\n".join(meta[:1] + [f'# title: "Framework-key entrypoint alias with the fail-closed gate — {esc(bench)}"'] + meta[2:])
     alias = alias.replace("package stig.", meta_alias + "\npackage stig.", 1)   # METADATA must sit directly above package
     open(os.path.join(outdir, f"stig_{key}_main.rego"), "w").write(alias)
+    subprocess.run(["opa", "fmt", "-w", outdir], check=True)
+    guard_evidence(outdir)
     print(f"{key}: {len(cfg['rules'])} of {len(cat['rules'])} rules ({cat1} CAT I), {attests} attestation-only; {ver} {cat['release_date']}")
 
 

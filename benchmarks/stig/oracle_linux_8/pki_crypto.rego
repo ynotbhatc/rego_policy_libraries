@@ -405,20 +405,69 @@ finding_ol08_00_010400 := {
 	"fix_text": "Set certificate_verification = ocsp_dgst=sha512 in the [sssd] section of /etc/sssd/sssd.conf",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "dconf_db.removal_action[]" if {
+	some v1 in input.dconf_db.removal_action
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "openssl_cnf.lines[]" if {
+	some v1 in input.openssl_cnf.lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "sssd_ca_db.certificates[]" if {
+	some v1 in input.sssd_ca_db.certificates
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "sssd_conf_file.certmap_rules[]" if {
+	some v1 in input.sssd_conf_file.certmap_rules
+	not type_name(v1) in {"object"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"dconf_db.removal_action[]": {"OL08-00-020050"},
+	"openssl_cnf.lines[]": {"OL08-00-010293"},
+	"sssd_ca_db.certificates[]": {"OL08-00-010090"},
+	"sssd_conf_file.certmap_rules[]": {"OL08-00-020090"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_ol08_00_010293,
-	finding_ol08_00_010183,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_010293,
+		finding_ol08_00_010183,
+	]
 ]
 
-cat_ii_findings := [
-	finding_ol08_00_010090,
-	finding_ol08_00_020050,
-	finding_ol08_00_020090,
-	finding_ol08_00_010400,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_010090,
+		finding_ol08_00_020050,
+		finding_ol08_00_020090,
+		finding_ol08_00_010400,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

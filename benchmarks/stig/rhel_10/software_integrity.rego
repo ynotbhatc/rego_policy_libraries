@@ -354,20 +354,57 @@ finding_rhel_10_001020 := {
 	"fix_text": "Install the Red Hat keys: rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release (from a verified redhat-release package)",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "redhat_release_key_file.fingerprints[]" if {
+	some v1 in input.redhat_release_key_file.fingerprints
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rpm_gpg_pubkeys[]" if {
+	some v1 in input.rpm_gpg_pubkeys
+	not type_name(v1) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"redhat_release_key_file.fingerprints[]": {"RHEL-10-001020"},
+	"rpm_gpg_pubkeys[]": {"RHEL-10-001020"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_rhel_10_001050,
-	finding_rhel_10_001040,
-	finding_rhel_10_701050,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_rhel_10_001050,
+		finding_rhel_10_001040,
+		finding_rhel_10_701050,
+	]
 ]
 
-cat_ii_findings := [
-	finding_rhel_10_200641,
-	finding_rhel_10_200640,
-	finding_rhel_10_001020,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_10_200641,
+		finding_rhel_10_200640,
+		finding_rhel_10_001020,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

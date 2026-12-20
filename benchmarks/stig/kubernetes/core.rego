@@ -3878,11 +3878,6 @@ _unreadable contains "api_server.flags[]" if {
 	not type_name(v1) in {"string"}
 }
 
-_unreadable contains "api_server.flags[]" if {
-	some v1 in input.api_server.flags
-	trim_space(v1) == ""
-}
-
 _unreadable contains "api_server.flags[][]" if {
 	some v1 in input.api_server.flags
 	some v2 in v1
@@ -3940,19 +3935,9 @@ _unreadable contains "controller_manager.flags[]" if {
 	not type_name(v1) in {"string"}
 }
 
-_unreadable contains "controller_manager.flags[]" if {
-	some v1 in input.controller_manager.flags
-	trim_space(v1) == ""
-}
-
 _unreadable contains "etcd.flags[]" if {
 	some v1 in input.etcd.flags
 	not type_name(v1) in {"string"}
-}
-
-_unreadable contains "etcd.flags[]" if {
-	some v1 in input.etcd.flags
-	trim_space(v1) == ""
 }
 
 _unreadable contains "files.control_plane_confs[].path" if {
@@ -4062,12 +4047,12 @@ _unreadable contains "kubelet.config.featureGates" if {
 
 _unreadable contains "kubelet.config.featureGates.DynamicAuditing" if {
 	v := input.kubelet.config.featureGates.DynamicAuditing
-	not type_name(v) in {"string"}
+	not type_name(v) in {"number", "string"}
 }
 
 _unreadable contains "kubelet.config.staticPodPath" if {
 	v := input.kubelet.config.staticPodPath
-	not type_name(v) in {"string"}
+	not type_name(v) in {"number", "string"}
 }
 
 _unreadable contains "kubelet.flags" if {
@@ -4084,11 +4069,6 @@ _unreadable contains "kubelet.flags[]" if {
 	not type_name(v1) in {"string"}
 }
 
-_unreadable contains "kubelet.flags[]" if {
-	some v1 in input.kubelet.flags
-	trim_space(v1) == ""
-}
-
 _unreadable contains "scheduler" if {
 	v := input.scheduler
 	not type_name(v) in {"object"}
@@ -4102,11 +4082,6 @@ _unreadable contains "scheduler.flags" if {
 _unreadable contains "scheduler.flags[]" if {
 	some v1 in input.scheduler.flags
 	not type_name(v1) in {"string"}
-}
-
-_unreadable contains "scheduler.flags[]" if {
-	some v1 in input.scheduler.flags
-	trim_space(v1) == ""
 }
 
 # the rules that read each of those places

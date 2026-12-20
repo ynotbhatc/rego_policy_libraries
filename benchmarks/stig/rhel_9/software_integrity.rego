@@ -1311,47 +1311,133 @@ finding_rhel_09_651035 := {
 	"fix_text": "Add xattrs to every uncommented selection line in /etc/aide.conf",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "aide.audit_tool_lines[]" if {
+	some v1 in input.aide.audit_tool_lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "dnf_repolist[].name" if {
+	some v1 in input.dnf_repolist
+	v := v1.name
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "dnf_repolist[].name" if {
+	some v1 in input.dnf_repolist
+	trim_space(v1.name) == ""
+}
+
+_unreadable contains "dnf_repolist[].name" if {
+	some v1 in input.dnf_repolist
+	not "name" in object.keys(v1)
+}
+
+_unreadable contains "fapolicyd.compiled_rules[]" if {
+	some v1 in input.fapolicyd.compiled_rules
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "redhat_release_key_file.fingerprints[]" if {
+	some v1 in input.redhat_release_key_file.fingerprints
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rpm_gpg_pubkeys[]" if {
+	some v1 in input.rpm_gpg_pubkeys
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rsyslog.config_lines" if {
+	v := input.rsyslog.config_lines
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "rsyslog.config_lines[]" if {
+	some v1 in input.rsyslog.config_lines
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "rsyslog.listening_sockets[]" if {
+	some v1 in input.rsyslog.listening_sockets
+	not type_name(v1) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"aide.audit_tool_lines[]": {"RHEL-09-651025"},
+	"dnf_repolist[].name": {"RHEL-09-215035"},
+	"fapolicyd.compiled_rules[]": {"RHEL-09-433016"},
+	"redhat_release_key_file.fingerprints[]": {"RHEL-09-214010"},
+	"rpm_gpg_pubkeys[]": {"RHEL-09-214010"},
+	"rsyslog.config_lines": {"RHEL-09-652025", "RHEL-09-652030", "RHEL-09-652040", "RHEL-09-652045", "RHEL-09-652050", "RHEL-09-652055", "RHEL-09-652060"},
+	"rsyslog.config_lines[]": {"RHEL-09-652025", "RHEL-09-652030", "RHEL-09-652040", "RHEL-09-652045", "RHEL-09-652050", "RHEL-09-652055", "RHEL-09-652060"},
+	"rsyslog.listening_sockets[]": {"RHEL-09-652025"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_rhel_09_214025,
-	finding_rhel_09_214020,
-	finding_rhel_09_214015,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_214025,
+		finding_rhel_09_214020,
+		finding_rhel_09_214015,
+	]
 ]
 
-cat_ii_findings := [
-	finding_rhel_09_214010,
-	finding_rhel_09_651020,
-	finding_rhel_09_213020,
-	finding_rhel_09_652010,
-	finding_rhel_09_652020,
-	finding_rhel_09_211015,
-	finding_rhel_09_214030,
-	finding_rhel_09_215035,
-	finding_rhel_09_215010,
-	finding_rhel_09_215090,
-	finding_rhel_09_215095,
-	finding_rhel_09_215101,
-	finding_rhel_09_433010,
-	finding_rhel_09_433015,
-	finding_rhel_09_433016,
-	finding_rhel_09_651025,
-	finding_rhel_09_652015,
-	finding_rhel_09_652025,
-	finding_rhel_09_652030,
-	finding_rhel_09_652040,
-	finding_rhel_09_652045,
-	finding_rhel_09_652050,
-	finding_rhel_09_652055,
-	finding_rhel_09_652060,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_214010,
+		finding_rhel_09_651020,
+		finding_rhel_09_213020,
+		finding_rhel_09_652010,
+		finding_rhel_09_652020,
+		finding_rhel_09_211015,
+		finding_rhel_09_214030,
+		finding_rhel_09_215035,
+		finding_rhel_09_215010,
+		finding_rhel_09_215090,
+		finding_rhel_09_215095,
+		finding_rhel_09_215101,
+		finding_rhel_09_433010,
+		finding_rhel_09_433015,
+		finding_rhel_09_433016,
+		finding_rhel_09_651025,
+		finding_rhel_09_652015,
+		finding_rhel_09_652025,
+		finding_rhel_09_652030,
+		finding_rhel_09_652040,
+		finding_rhel_09_652045,
+		finding_rhel_09_652050,
+		finding_rhel_09_652055,
+		finding_rhel_09_652060,
+	]
 ]
 
-cat_iii_findings := [
-	finding_rhel_09_214035,
-	finding_rhel_09_651030,
-	finding_rhel_09_651035,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_214035,
+		finding_rhel_09_651030,
+		finding_rhel_09_651035,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

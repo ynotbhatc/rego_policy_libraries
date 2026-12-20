@@ -34,7 +34,10 @@ Shared input contract (documented in each module header):
   input.sssd.pki_mapping_configured : bool
   input.x11.forwarding_disabled — via sshd_config X11Forwarding
 """
-import json, os, re
+import json, os, re, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from evidence_guard import guard as guard_evidence  # noqa: E402
 
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "benchmarks", "stig")
 CATS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogs")
@@ -440,6 +443,8 @@ def main():
              "}"]
         open(os.path.join(outdir, "tests", f"test_stig_{key}.rego"), "w").write("\n".join(t) + "\n")
         write_alias(outdir, key, cfg["pkg"], f"{title} — framework-key entrypoint alias (fail-closed)", cfg["domains"])
+        subprocess.run(["opa", "fmt", "-w", outdir], check=True)
+        guard_evidence(outdir)
         print(f"{key}: {len(cfg['rules'])} rules ({cat1} CAT I) of {total} total")
 
 if __name__ == "__main__":

@@ -46,6 +46,7 @@ TREE = "**"                                          # any element of a recursiv
 PASSING = {"Not_a_Finding", "Not_Applicable"}
 SKIP = {"_collected", "_unreadable", "_readers", "_judged"}      # they look at a fact to judge it, not to decide a rule
 MARK = "zz_unreadable"
+SCALAR = {"text": "string", "number": "number"}      # damage that puts another scalar in place of one
 SLICE = 15                                           # cases per generated test
 BEGIN = "# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──"
 END = "# ── end of the evidence guard ──"
@@ -467,7 +468,10 @@ def derive(m, f, docs, used, verbose=False):
             print(f"  {m.pkg[f]} round {rnd}: {len(jobs)} damaged documents, {len(wrong)} passes")
         if not wrong:
             return limits, readers, proofs, total
-        jobs = [j for j, _ in wrong]                   # a constraint only ever opens a rule: what is Open stays Open
+        tried, jobs = jobs, [j for j, _ in wrong]                   # a constraint only ever opens a rule: what is Open stays Open
+        if rnd == 0:                                   # a text or a number that the rules refuse by themselves needs no limit:
+            passed = {(j[3], SCALAR.get(j[2])) for j, _ in wrong}                  # the rule may read both ("1" and 1)
+            refused = {(j[3], SCALAR[j[2]]) for j, _ in zip(tried, got) if j[2] in SCALAR} - passed
         stuck, before = [], json.dumps([[name_of(p), {k: sorted(x) if isinstance(x, set) else x for k, x in l.items()}] for p, l in limits.items()])
         for (sid, how, damage, pat, n, doc), s in wrong:
             if TREE in pat or damage in ("object", "empty object") and tree_at(pat, kinds):
@@ -490,7 +494,7 @@ def derive(m, f, docs, used, verbose=False):
             elif damage in ("empty object", "object") and ok and "object" in ok:
                 stuck.append((sid, how, damage, pat, n, s))       # settled when a key inside it is required
             elif ok:
-                lim["kinds"] = set(ok) | ({"null"} if is_accepted(m.name, sid, pat, "null", used) else set())
+                lim["kinds"] = set(ok) | {k for k in SCALAR.values() if (pat, k) in refused and ok & set(SCALAR.values())} | ({"null"} if is_accepted(m.name, sid, pat, "null", used) else set())
             else:
                 stuck.append((sid, how, damage, pat, n, s))
             if not lim:

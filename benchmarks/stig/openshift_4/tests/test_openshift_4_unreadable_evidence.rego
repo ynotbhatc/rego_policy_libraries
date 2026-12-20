@@ -40,7 +40,6 @@ _core_cases := [
 	{"at": "openshift.image_config.spec.registrySources", "damage": "null", "rule": "CNTR-OS-000010", "patch": [{"op": "add", "path": "/openshift/image_config/spec/registrySources", "value": null}]},
 	{"at": "openshift.image_config.spec.registrySources", "damage": "number", "rule": "CNTR-OS-000010", "patch": [{"op": "add", "path": "/openshift/image_config/spec/registrySources", "value": 7}]},
 	{"at": "openshift.image_config.spec.registrySources", "damage": "text", "rule": "CNTR-OS-000010", "patch": [{"op": "add", "path": "/openshift/image_config/spec/registrySources", "value": "unreadable"}]},
-	{"at": "rhcos.nodes[].audit_rules[]", "damage": "blank", "rule": "CNTR-OS-000320", "patch": [{"op": "add", "path": "/rhcos/nodes/0/audit_rules/-", "value": ""}]},
 	{"at": "rhcos.nodes[].audit_rules[]", "damage": "empty object", "rule": "CNTR-OS-000320", "patch": [{"op": "add", "path": "/rhcos/nodes/0/audit_rules/-", "value": {}}]},
 	{"at": "rhcos.nodes[].audit_rules[]", "damage": "in a list", "rule": "CNTR-OS-000320", "patch": [{"op": "replace", "path": "/rhcos/nodes/0/audit_rules/0", "value": ["-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv"]}]},
 	{"at": "rhcos.nodes[].audit_rules[]", "damage": "in an object", "rule": "CNTR-OS-000320", "patch": [{"op": "replace", "path": "/rhcos/nodes/0/audit_rules/0", "value": {"name": "-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv"}}]},

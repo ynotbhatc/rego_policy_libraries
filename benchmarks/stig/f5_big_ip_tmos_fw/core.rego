@@ -953,7 +953,7 @@ _unreadable contains "bigip.net.vlans[].source_checking" if {
 _unreadable contains "bigip.sys.log_config.hsl_destinations[].pool_name" if {
 	some v1 in input.bigip.sys.log_config.hsl_destinations
 	v := v1.pool_name
-	not type_name(v) in {"string"}
+	not type_name(v) in {"number", "string"}
 }
 
 _unreadable contains "bigip.sys.log_destinations[]" if {
@@ -996,17 +996,17 @@ _unreadable contains "bigip.sys.log_publishers[].destinations[]" if {
 
 _unreadable contains "site.dos_families[]" if {
 	some v1 in input.site.dos_families
-	not type_name(v1) in {"string"}
+	not type_name(v1) in {"number", "string"}
 }
 
 _unreadable contains "site.internal_vlans[]" if {
 	some v1 in input.site.internal_vlans
-	not type_name(v1) in {"string"}
+	not type_name(v1) in {"number", "string"}
 }
 
 _unreadable contains "site.vpn_access_profiles[]" if {
 	some v1 in input.site.vpn_access_profiles
-	not type_name(v1) in {"string"}
+	not type_name(v1) in {"number", "string"}
 }
 
 # the rules that read each of those places

@@ -187,8 +187,85 @@ _core_cases := [
 	{"at": "user_rights.SeSecurityPrivilege", "damage": "removed", "rule": "WDNS-22-000006", "patch": [{"op": "remove", "path": "/user_rights/SeSecurityPrivilege"}]},
 ]
 
-test_core_unreadable_evidence_is_open if {
-	every c in _core_cases {
+test_core_unreadable_evidence_is_open_1 if {
+	every c in array.slice(_core_cases, 0, 15) {
+		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_2 if {
+	every c in array.slice(_core_cases, 15, 30) {
+		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_3 if {
+	every c in array.slice(_core_cases, 30, 45) {
+		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_4 if {
+	every c in array.slice(_core_cases, 45, 60) {
+		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_5 if {
+	every c in array.slice(_core_cases, 60, 75) {
+		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_6 if {
+	every c in array.slice(_core_cases, 75, 90) {
+		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_7 if {
+	every c in array.slice(_core_cases, 90, 105) {
+		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_8 if {
+	every c in array.slice(_core_cases, 105, 120) {
+		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_9 if {
+	every c in array.slice(_core_cases, 120, 135) {
+		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_10 if {
+	every c in array.slice(_core_cases, 135, 150) {
+		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_11 if {
+	every c in array.slice(_core_cases, 150, 165) {
+		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_12 if {
+	every c in array.slice(_core_cases, 165, 180) {
 		fs := data.stig.windows_server_dns.core.findings with input as json.patch(_core_base, c.patch)
 		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
 	}

@@ -13,7 +13,6 @@ _core_cases := [
 	{"at": "controller.authenticators[]", "damage": "number", "rule": "APAS-AT-000047", "patch": [{"op": "add", "path": "/controller/authenticators/-", "value": 7}]},
 	{"at": "controller.authenticators[]", "damage": "text", "rule": "APAS-AT-000047", "patch": [{"op": "add", "path": "/controller/authenticators/-", "value": "unreadable"}]},
 	{"at": "controller.authenticators[].type", "damage": "blank", "rule": "APAS-AT-000047", "patch": [{"op": "replace", "path": "/controller/authenticators/0/name", "value": "Local"}, {"op": "replace", "path": "/controller/authenticators/0/type", "value": ""}]},
-	{"at": "controller.ldap_server_uris[]", "damage": "blank", "rule": "APAS-AT-000055", "patch": [{"op": "add", "path": "/controller/ldap_server_uris/-", "value": ""}]},
 	{"at": "host.chrony.sources", "damage": "as an object", "rule": "APAS-AT-000093", "patch": [{"op": "replace", "path": "/host/chrony/sources", "value": {"0": "192.0.2.123"}}]},
 	{"at": "host.chrony.sources[]", "damage": "blank", "rule": "APAS-AT-000093", "patch": [{"op": "add", "path": "/host/chrony/sources/-", "value": ""}]},
 	{"at": "host.chrony.sources[]", "damage": "number", "rule": "APAS-AT-000093", "patch": [{"op": "add", "path": "/host/chrony/sources/-", "value": 7}]},

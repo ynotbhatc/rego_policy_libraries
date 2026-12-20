@@ -639,29 +639,68 @@ finding_ol08_00_020280 := {
 	"fix_text": "Set ocredit = -1 in /etc/security/pwquality.conf and remove other ocredit lines",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "os_release" if {
+	v := input.os_release
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "os_release.version_id" if {
+	v := input.os_release.version_id
+	not type_name(v) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"os_release": {"OL08-00-020011", "OL08-00-020013"},
+	"os_release.version_id": {"OL08-00-020011", "OL08-00-020013"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_ol08_00_010121,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_010121,
+	]
 ]
 
-cat_ii_findings := [
-	finding_ol08_00_010110,
-	finding_ol08_00_020190,
-	finding_ol08_00_020200,
-	finding_ol08_00_020240,
-	finding_ol08_00_020011,
-	finding_ol08_00_020013,
-	finding_ol08_00_020230,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_010110,
+		finding_ol08_00_020190,
+		finding_ol08_00_020200,
+		finding_ol08_00_020240,
+		finding_ol08_00_020011,
+		finding_ol08_00_020013,
+		finding_ol08_00_020230,
+	]
 ]
 
-cat_iii_findings := [
-	finding_ol08_00_020110,
-	finding_ol08_00_020120,
-	finding_ol08_00_020130,
-	finding_ol08_00_020280,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_020110,
+		finding_ol08_00_020120,
+		finding_ol08_00_020130,
+		finding_ol08_00_020280,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

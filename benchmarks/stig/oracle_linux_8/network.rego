@@ -561,18 +561,59 @@ finding_ol08_00_040111 := {
 # empty array as having no members and rejects iterating it (scripts/check_per_file_load.py).
 cat_i_findings := array.concat([], [])
 
-cat_ii_findings := [
-	finding_ol08_00_040285,
-	finding_ol08_00_040259,
-	finding_ol08_00_040279,
-	finding_ol08_00_040220,
-	finding_ol08_00_040239,
-	finding_ol08_00_040110,
-	finding_ol08_00_040330,
-	finding_ol08_00_040280,
-	finding_ol08_00_040240,
-	finding_ol08_00_040101,
-	finding_ol08_00_040111,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "ipv6_disabled" if {
+	v := input.ipv6_disabled
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "promiscuous_interfaces" if {
+	v := input.promiscuous_interfaces
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "wireless_interfaces" if {
+	v := input.wireless_interfaces
+	not type_name(v) in {"array"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"ipv6_disabled": {"OL08-00-040240", "OL08-00-040280"},
+	"promiscuous_interfaces": {"OL08-00-040330"},
+	"wireless_interfaces": {"OL08-00-040110"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_ol08_00_040285,
+		finding_ol08_00_040259,
+		finding_ol08_00_040279,
+		finding_ol08_00_040220,
+		finding_ol08_00_040239,
+		finding_ol08_00_040110,
+		finding_ol08_00_040330,
+		finding_ol08_00_040280,
+		finding_ol08_00_040240,
+		finding_ol08_00_040101,
+		finding_ol08_00_040111,
+	]
 ]
 
 # No CAT III rule in this module. array.concat rather than the literal `[]`: OPA >= 1.22 types a literal

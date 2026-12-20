@@ -1072,42 +1072,123 @@ finding_ol09_00_000006 := {
 	"fix_text": "Create a separate file system for /var/log and mount it in /etc/fstab",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "aide.check_output" if {
+	v := input.aide.check_output
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "aide.check_output" if {
+	trim_space(input.aide.check_output) == ""
+}
+
+_unreadable contains "aide.schedule[]" if {
+	some v1 in input.aide.schedule
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "filesystem_mounts[]" if {
+	some v1 in input.filesystem_mounts
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	v := v1.mount
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	not "mount" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[].options" if {
+	some v1 in input.filesystem_mounts
+	v := v1.options
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "filesystem_mounts[].options[]" if {
+	some v1 in input.filesystem_mounts
+	some v2 in v1.options
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "ssh_config.Banner" if {
+	v := input.ssh_config.Banner
+	not type_name(v) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"aide.check_output": {"OL09-00-000300"},
+	"aide.schedule[]": {"OL09-00-000301"},
+	"filesystem_mounts[]": {"OL09-00-000002", "OL09-00-000004", "OL09-00-000006", "OL09-00-002070", "OL09-00-002071", "OL09-00-002072"},
+	"filesystem_mounts[].mount": {"OL09-00-000002", "OL09-00-000004", "OL09-00-000006", "OL09-00-002070", "OL09-00-002071", "OL09-00-002072"},
+	"filesystem_mounts[].options": {"OL09-00-002070", "OL09-00-002071", "OL09-00-002072"},
+	"filesystem_mounts[].options[]": {"OL09-00-002070", "OL09-00-002071", "OL09-00-002072"},
+	"ssh_config.Banner": {"OL09-00-000256"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_ol09_00_002413,
-	finding_ol09_00_000060,
-	finding_ol09_00_000241,
-	finding_ol09_00_000070,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_ol09_00_002413,
+		finding_ol09_00_000060,
+		finding_ol09_00_000241,
+		finding_ol09_00_000070,
+	]
 ]
 
-cat_ii_findings := [
-	finding_ol09_00_000090,
-	finding_ol09_00_000047,
-	finding_ol09_00_000301,
-	finding_ol09_00_002407,
-	finding_ol09_00_002070,
-	finding_ol09_00_002071,
-	finding_ol09_00_002072,
-	finding_ol09_00_000065,
-	finding_ol09_00_002423,
-	finding_ol09_00_002406,
-	finding_ol09_00_000004,
-	finding_ol09_00_002107,
-	finding_ol09_00_002409,
-	finding_ol09_00_002430,
-	finding_ol09_00_001115,
-	finding_ol09_00_000256,
-	finding_ol09_00_000042,
-	finding_ol09_00_000300,
-	finding_ol09_00_002410,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_ol09_00_000090,
+		finding_ol09_00_000047,
+		finding_ol09_00_000301,
+		finding_ol09_00_002407,
+		finding_ol09_00_002070,
+		finding_ol09_00_002071,
+		finding_ol09_00_002072,
+		finding_ol09_00_000065,
+		finding_ol09_00_002423,
+		finding_ol09_00_002406,
+		finding_ol09_00_000004,
+		finding_ol09_00_002107,
+		finding_ol09_00_002409,
+		finding_ol09_00_002430,
+		finding_ol09_00_001115,
+		finding_ol09_00_000256,
+		finding_ol09_00_000042,
+		finding_ol09_00_000300,
+		finding_ol09_00_002410,
+	]
 ]
 
-cat_iii_findings := [
-	finding_ol09_00_000002,
-	finding_ol09_00_000006,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_ol09_00_000002,
+		finding_ol09_00_000006,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

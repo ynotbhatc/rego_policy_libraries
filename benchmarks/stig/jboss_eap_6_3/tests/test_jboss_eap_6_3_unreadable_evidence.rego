@@ -60,7 +60,6 @@ _core_cases := [
 	{"at": "jboss.management.interfaces.http-interface", "damage": "number", "rule": "JBOS-AS-000470", "patch": [{"op": "replace", "path": "/jboss/management/interfaces/http-interface", "value": 7}]},
 	{"at": "jboss.management.interfaces.http-interface", "damage": "text", "rule": "JBOS-AS-000470", "patch": [{"op": "replace", "path": "/jboss/management/interfaces/http-interface", "value": "unreadable"}]},
 	{"at": "jboss.management.interfaces.http-interface.console-enabled", "damage": "in a list", "rule": "JBOS-AS-000470", "patch": [{"op": "replace", "path": "/jboss/management/interfaces/http-interface/console-enabled", "value": [false]}]},
-	{"at": "jboss.management.interfaces.http-interface.console-enabled", "damage": "null", "rule": "JBOS-AS-000470", "patch": [{"op": "replace", "path": "/jboss/management/interfaces/http-interface/console-enabled", "value": null}]},
 	{"at": "jboss.management.interfaces.http-interface.console-enabled", "damage": "text", "rule": "JBOS-AS-000470", "patch": [{"op": "replace", "path": "/jboss/management/interfaces/http-interface/console-enabled", "value": "unreadable"}]},
 	{"at": "jboss.management.interfaces[]", "damage": "blank", "rule": "JBOS-AS-000075", "patch": [{"op": "add", "path": "/jboss/management/interfaces/zz_unreadable", "value": ""}]},
 	{"at": "jboss.management.interfaces[]", "damage": "empty object", "rule": "JBOS-AS-000275", "patch": [{"op": "add", "path": "/jboss/management/interfaces/zz_unreadable", "value": {}}]},

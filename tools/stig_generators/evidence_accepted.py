@@ -4,7 +4,35 @@
 clause of DISA's check, or the collector contract. A line that matches nothing stops the build.
 """
 GECOS = "the comment field of an /etc/passwd entry may be empty (passwd(5)), and the checks read the shell and the uid"
+LINES = "the fact is the lines of a file or of a command's output, which hold blank lines; the lines a rule needs are still required"
+FLAG = "a flag or setting may be given with an empty value (--cloud-provider=); a rule that reads the flag compares its value"
 ACCEPTED = [
+    *[(p, "*", at, "blank", LINES) for p, places in {
+        "cisco_asa_firewall": ["config.lines[]", "config.sections*"],
+        "cisco_asa_ips": ["config.lines[]", "config.sections*"],
+        "cisco_asa_ndm": ["config.lines[]", "config.sections*", "config_all.lines[]"],
+        "cisco_asa_vpn": ["config.lines[]", "config.sections*", "config_all.lines[]"],
+        "cisco_nx_os_switch_l2s": ["config.lines[]", "config.sections*"],
+        "cisco_nx_os_switch_ndm": ["config.lines[]", "config.sections*"],
+        "cisco_nx_os_switch_rtr": ["config.lines[]", "config.sections*"],
+        "apple_macos_26": ["macos.files_text.*", "macos.sudo_v[]", "macos.pam.*"],
+        "openshift_4": ["rhcos.nodes[].audit_rules[]"],
+        "rhel_8": ["sshd_sysconfig.lines[]", "openssl_cnf.lines[]", "audit_rules[]"],
+    }.items() for at in places],
+    *[("oracle_database_19c", sid, at, dmg, "either auditing mode meets the rule: standard auditing (audit_trail) or an enabled unified "
+       "audit policy; the one that is not used may be absent or null") for sid in ("O19C-00-001800", "O19C-00-002000")
+      for at in ("oracle.unified_audit_policies_enabled", "oracle.parameters.audit_trail") for dmg in ("null",)],
+    ("kubernetes", "*", "*.flags[]", "blank", FLAG),
+    *[(p, "*", "*[]", "blank", LINES + " (LINUX_COLLECTOR_CONTRACT.md)")
+      for p in ("rhel_9", "rhel_10", "oracle_linux_8", "oracle_linux_9", "almalinux_9")],
+    ("rke2", "*", "rke2.args.*", "blank", FLAG),
+    ("rke2", "*", "rke2.config[]", "blank", FLAG),
+    ("google_chrome", "*", "registry[].values[]", "blank", "a registry value may be an empty text; a rule compares the value it reads"),
+    ("microsoft_edge", "*", "registry[].values[]", "blank", "a registry value may be an empty text; a rule compares the value it reads"),
+    ("apache_tomcat_9", "*", "host.getent_passwd[][]", "blank", GECOS),
+    ("apache_tomcat_9", "*", "tomcat.server_xml.attrs[]", "blank", "an XML attribute may be empty"),
+    ("ansible_automation_controller_as", "APAS-AT-000055", "controller.ldap_server_uris[]", "blank",
+     "AWX keeps an empty text in an LDAP server URI setting that is not configured"),
     ("jboss_eap_6_3", "*", "host.getent_passwd[][]", "blank", GECOS),
     ("jboss_eap_6_3", "JBOS-AS-000305", "jboss.management.security_realms[].authentication.ldap.allow-empty-passwords", "removed",
      "DISA's check: only allow-empty-passwords=true is a finding; the attribute is false when it is not set"),
@@ -28,4 +56,7 @@ ACCEPTED = [
      "DISA's jq filter selects .insecure == true; the field is optional and false when it is not set"),
     ("openshift_4", "CNTR-OS-000010", "openshift.image_config.spec.registrySources", "empty object",
      "DISA's check: \"Empty output is not a finding\"; registrySources without insecureRegistries holds none"),
+    ("jboss_eap_6_3", "JBOS-AS-000470", "jboss.management.interfaces.http-interface.console-enabled", "null",
+     "read only for a DOMAIN launch on a host that is not the domain controller, where only false passes; the CLI shows an "
+     "undefined attribute as null"),
 ]

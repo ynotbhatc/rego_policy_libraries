@@ -12,7 +12,9 @@ green_fixture := {
 	"dns": {
 		"server": {
 			"recursion_enabled": true,
-			"forwarders": ["192.0.2.53"],
+			"forwarders": [
+				"192.0.2.53",
+			],
 			"use_root_hint": false,
 			"root_hints": [],
 			"event_log_level": 4,
@@ -39,11 +41,13 @@ green_fixture := {
 				],
 				"aaaa_addresses": [],
 				"rrsig_query_ok": false,
-				"ns_checks": [{
-					"server": "dc01.example.com",
-					"responded": true,
-					"authoritative": true,
-				}],
+				"ns_checks": [
+					{
+						"server": "dc01.example.com",
+						"responded": true,
+						"authoritative": true,
+					},
+				],
 			},
 			{
 				"name": "ext.example.com",
@@ -65,13 +69,17 @@ green_fixture := {
 					"NSEC3PARAM",
 					"DS",
 				],
-				"aaaa_addresses": ["2001:db8::10"],
+				"aaaa_addresses": [
+					"2001:db8::10",
+				],
 				"rrsig_query_ok": true,
 				"soa_serial": 2026120501,
-				"ns_soa_serials": [{
-					"server": "ns2.example.com",
-					"serial": 2026120501,
-				}],
+				"ns_soa_serials": [
+					{
+						"server": "ns2.example.com",
+						"serial": 2026120501,
+					},
+				],
 				"ns_checks": [
 					{
 						"server": "ns1.example.com",
@@ -84,14 +92,22 @@ green_fixture := {
 						"authoritative": true,
 					},
 				],
-				"delegated_children": ["corp.ext.example.com"],
-				"ds_owners": ["corp.ext.example.com"],
+				"delegated_children": [
+					"corp.ext.example.com",
+				],
+				"ds_owners": [
+					"corp.ext.example.com",
+				],
 				"dnssec": {
 					"ds_validity_hours": 168,
 					"ksk_dnskey_validity_hours": 168,
 					"zsk_dnskey_validity_hours": 168,
-					"algorithms": ["RsaSha256"],
-					"ksk_auto_rollover": [true],
+					"algorithms": [
+						"RsaSha256",
+					],
+					"ksk_auto_rollover": [
+						true,
+					],
 					"nsec3param_inception": "2026-12-01T00:00:00Z",
 					"dnskey_inception": "2026-12-01T00:00:00Z",
 				},
@@ -107,26 +123,34 @@ green_fixture := {
 				"type": "DNSKEY",
 			},
 		],
-		"nrpt_policies": [{
-			"namespace": ".example.com",
-			"dnssec_validation_required": true,
-		}],
-		"ipsec_rules": [{
-			"name": "DNS-TCP-53",
-			"protocol": "TCP",
-			"local_ports": ["53"],
-			"inbound_security": "Request",
-			"outbound_security": "Request",
-			"signing_algorithm": "RSA",
-			"first_auth_methods": [{
-				"method": "MachineCert",
-				"ca_issuer": "CN=Example Issuing CA, DC=example, DC=com",
-			}],
-			"remote_addresses": [
-				"192.0.2.10",
-				"192.0.2.11",
-			],
-		}],
+		"nrpt_policies": [
+			{
+				"namespace": ".example.com",
+				"dnssec_validation_required": true,
+			},
+		],
+		"ipsec_rules": [
+			{
+				"name": "DNS-TCP-53",
+				"protocol": "TCP",
+				"local_ports": [
+					"53",
+				],
+				"inbound_security": "Request",
+				"outbound_security": "Request",
+				"signing_algorithm": "RSA",
+				"first_auth_methods": [
+					{
+						"method": "MachineCert",
+						"ca_issuer": "CN=Example Issuing CA, DC=example, DC=com",
+					},
+				],
+				"remote_addresses": [
+					"192.0.2.10",
+					"192.0.2.11",
+				],
+			},
+		],
 		"log_acl": [
 			{
 				"identity": "NT SERVICE\\EventLog",
@@ -166,10 +190,12 @@ green_fixture := {
 			},
 		],
 		"crypto_folder_exists": true,
-		"crypto_owners": [{
-			"path": "C:\\ProgramData\\Microsoft\\Crypto",
-			"owner": "NT AUTHORITY\\SYSTEM",
-		}],
+		"crypto_owners": [
+			{
+				"path": "C:\\ProgramData\\Microsoft\\Crypto",
+				"owner": "NT AUTHORITY\\SYSTEM",
+			},
+		],
 		"service_account": "LocalSystem",
 		"environment": {
 			"classified": false,
@@ -191,17 +217,33 @@ green_fixture := {
 			"internal_ca": "CN=Example Issuing CA, DC=example, DC=com",
 		},
 	},
-	"network": {"adapters": [{
-		"name": "Ethernet0",
-		"dhcp_enabled": false,
-		"ip_addresses": ["192.0.2.10"],
-		"gateways": ["192.0.2.1"],
-	}]},
+	"network": {
+		"adapters": [
+			{
+				"name": "Ethernet0",
+				"dhcp_enabled": false,
+				"ip_addresses": [
+					"192.0.2.10",
+				],
+				"gateways": [
+					"192.0.2.1",
+				],
+			},
+		],
+	},
 	"user_rights": {
-		"SeSecurityPrivilege": ["BUILTIN\\Administrators"],
-		"SeRemoteInteractiveLogonRight": ["BUILTIN\\Administrators"],
-		"SeDenyNetworkLogonRight": ["BUILTIN\\Guests"],
-		"SeDenyInteractiveLogonRight": ["BUILTIN\\Guests"],
+		"SeSecurityPrivilege": [
+			"BUILTIN\\Administrators",
+		],
+		"SeRemoteInteractiveLogonRight": [
+			"BUILTIN\\Administrators",
+		],
+		"SeDenyNetworkLogonRight": [
+			"BUILTIN\\Guests",
+		],
+		"SeDenyInteractiveLogonRight": [
+			"BUILTIN\\Guests",
+		],
 	},
 	"collection_status": {
 		"zones": "ok",

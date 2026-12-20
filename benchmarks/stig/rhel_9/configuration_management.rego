@@ -4403,125 +4403,371 @@ finding_rhel_09_231195 := {
 	"fix_text": "Add 'install cramfs /bin/false' and 'blacklist cramfs' to /etc/modprobe.d/cramfs.conf",
 }
 
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "aide.schedule[]" if {
+	some v1 in input.aide.schedule
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "coredump_conf" if {
+	v := input.coredump_conf
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "dconf_locks.automount_open[]" if {
+	some v1 in input.dconf_locks.automount_open
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "disk_encryption.filesystems[].mount" if {
+	some v1 in input.disk_encryption.filesystems
+	v := v1.mount
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "disk_encryption.filesystems[].mount" if {
+	some v1 in input.disk_encryption.filesystems
+	not "mount" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[]" if {
+	some v1 in input.filesystem_mounts
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "filesystem_mounts[].device" if {
+	some v1 in input.filesystem_mounts
+	v := v1.device
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "filesystem_mounts[].device" if {
+	some v1 in input.filesystem_mounts
+	trim_space(v1.device) == ""
+}
+
+_unreadable contains "filesystem_mounts[].device" if {
+	some v1 in input.filesystem_mounts
+	not "device" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[].fstype" if {
+	some v1 in input.filesystem_mounts
+	v := v1.fstype
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "filesystem_mounts[].fstype" if {
+	some v1 in input.filesystem_mounts
+	not "fstype" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	v := v1.mount
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	trim_space(v1.mount) == ""
+}
+
+_unreadable contains "filesystem_mounts[].mount" if {
+	some v1 in input.filesystem_mounts
+	not "mount" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[].options" if {
+	some v1 in input.filesystem_mounts
+	v := v1.options
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "filesystem_mounts[].options" if {
+	some v1 in input.filesystem_mounts
+	not "options" in object.keys(v1)
+}
+
+_unreadable contains "filesystem_mounts[].options[]" if {
+	some v1 in input.filesystem_mounts
+	some v2 in v1.options
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "fstab[].fs_type" if {
+	some v1 in input.fstab
+	trim_space(v1.fs_type) == ""
+}
+
+_unreadable contains "grub.superusers" if {
+	v := input.grub.superusers
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "gui_installed" if {
+	v := input.gui_installed
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "limits_conf.core[].value" if {
+	some v1 in input.limits_conf.core
+	not "value" in object.keys(v1)
+}
+
+_unreadable contains "pam_d" if {
+	v := input.pam_d
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "pam_d.password-auth" if {
+	v := input.pam_d["password-auth"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "pam_d.password-auth[]" if {
+	some v1 in input.pam_d["password-auth"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "pam_d.system-auth" if {
+	v := input.pam_d["system-auth"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "pam_d.system-auth[]" if {
+	some v1 in input.pam_d["system-auth"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "selinux" if {
+	v := input.selinux
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "selinux.getenforce" if {
+	v := input.selinux.getenforce
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "selinux.getenforce" if {
+	trim_space(input.selinux.getenforce) == ""
+}
+
+_unreadable contains "selinux.policy" if {
+	v := input.selinux.policy
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "selinux.policy" if {
+	trim_space(input.selinux.policy) == ""
+}
+
+_unreadable contains "ssh_config.Banner" if {
+	v := input.ssh_config.Banner
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "systemd_units" if {
+	v := input.systemd_units
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "usb_peripherals" if {
+	v := input.usb_peripherals
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "usb_peripherals[]" if {
+	some v1 in input.usb_peripherals
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "usbguard_rules[]" if {
+	some v1 in input.usbguard_rules
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "virtual_machine" if {
+	v := input.virtual_machine
+	not type_name(v) in {"boolean"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"aide.schedule[]": {"RHEL-09-651015"},
+	"coredump_conf": {"RHEL-09-213085", "RHEL-09-213090"},
+	"dconf_locks.automount_open[]": {"RHEL-09-271025"},
+	"disk_encryption.filesystems[].mount": {"RHEL-09-231190"},
+	"filesystem_mounts": {"RHEL-09-231010", "RHEL-09-231015", "RHEL-09-231020", "RHEL-09-231025", "RHEL-09-231030", "RHEL-09-231035", "RHEL-09-231045", "RHEL-09-231050", "RHEL-09-231055", "RHEL-09-231095", "RHEL-09-231100", "RHEL-09-231105", "RHEL-09-231110", "RHEL-09-231115", "RHEL-09-231120", "RHEL-09-231125", "RHEL-09-231130", "RHEL-09-231135", "RHEL-09-231140", "RHEL-09-231145", "RHEL-09-231150", "RHEL-09-231155", "RHEL-09-231160", "RHEL-09-231165", "RHEL-09-231170", "RHEL-09-231175", "RHEL-09-231180", "RHEL-09-231185", "RHEL-09-231200"},
+	"filesystem_mounts[]": {"RHEL-09-231010", "RHEL-09-231015", "RHEL-09-231020", "RHEL-09-231025", "RHEL-09-231030", "RHEL-09-231035", "RHEL-09-231045", "RHEL-09-231050", "RHEL-09-231055", "RHEL-09-231095", "RHEL-09-231100", "RHEL-09-231105", "RHEL-09-231110", "RHEL-09-231115", "RHEL-09-231120", "RHEL-09-231125", "RHEL-09-231130", "RHEL-09-231135", "RHEL-09-231140", "RHEL-09-231145", "RHEL-09-231150", "RHEL-09-231155", "RHEL-09-231160", "RHEL-09-231165", "RHEL-09-231170", "RHEL-09-231175", "RHEL-09-231180", "RHEL-09-231185", "RHEL-09-231200"},
+	"filesystem_mounts[].device": {"RHEL-09-231200"},
+	"filesystem_mounts[].fstype": {"RHEL-09-231105"},
+	"filesystem_mounts[].mount": {"RHEL-09-231010", "RHEL-09-231015", "RHEL-09-231020", "RHEL-09-231025", "RHEL-09-231030", "RHEL-09-231035", "RHEL-09-231045", "RHEL-09-231050", "RHEL-09-231055", "RHEL-09-231095", "RHEL-09-231100", "RHEL-09-231105", "RHEL-09-231110", "RHEL-09-231115", "RHEL-09-231120", "RHEL-09-231125", "RHEL-09-231130", "RHEL-09-231135", "RHEL-09-231140", "RHEL-09-231145", "RHEL-09-231150", "RHEL-09-231155", "RHEL-09-231160", "RHEL-09-231165", "RHEL-09-231170", "RHEL-09-231175", "RHEL-09-231180", "RHEL-09-231185", "RHEL-09-231200"},
+	"filesystem_mounts[].options": {"RHEL-09-231045", "RHEL-09-231050", "RHEL-09-231055", "RHEL-09-231095", "RHEL-09-231100", "RHEL-09-231105", "RHEL-09-231110", "RHEL-09-231115", "RHEL-09-231120", "RHEL-09-231125", "RHEL-09-231130", "RHEL-09-231135", "RHEL-09-231140", "RHEL-09-231145", "RHEL-09-231150", "RHEL-09-231155", "RHEL-09-231160", "RHEL-09-231165", "RHEL-09-231170", "RHEL-09-231175", "RHEL-09-231180", "RHEL-09-231185", "RHEL-09-231200"},
+	"filesystem_mounts[].options[]": {"RHEL-09-231045", "RHEL-09-231050", "RHEL-09-231055", "RHEL-09-231095", "RHEL-09-231100", "RHEL-09-231105", "RHEL-09-231110", "RHEL-09-231115", "RHEL-09-231120", "RHEL-09-231125", "RHEL-09-231130", "RHEL-09-231135", "RHEL-09-231140", "RHEL-09-231145", "RHEL-09-231150", "RHEL-09-231155", "RHEL-09-231160", "RHEL-09-231165", "RHEL-09-231170", "RHEL-09-231175", "RHEL-09-231180", "RHEL-09-231185", "RHEL-09-231200"},
+	"fstab[].fs_type": {"RHEL-09-231065", "RHEL-09-231070", "RHEL-09-231075"},
+	"grub.superusers": {"RHEL-09-212020"},
+	"gui_installed": {"RHEL-09-271010", "RHEL-09-271011", "RHEL-09-271015", "RHEL-09-271020", "RHEL-09-271025", "RHEL-09-271030", "RHEL-09-271035", "RHEL-09-271040", "RHEL-09-271055", "RHEL-09-271060", "RHEL-09-271065", "RHEL-09-271070", "RHEL-09-271075", "RHEL-09-271080", "RHEL-09-271085", "RHEL-09-271090", "RHEL-09-271095", "RHEL-09-271100", "RHEL-09-271105", "RHEL-09-271110", "RHEL-09-271115"},
+	"limits_conf.core[].value": {"RHEL-09-213095"},
+	"pam_d": {"RHEL-09-431020"},
+	"pam_d.password-auth": {"RHEL-09-431020"},
+	"pam_d.password-auth[]": {"RHEL-09-431020"},
+	"pam_d.system-auth": {"RHEL-09-431020"},
+	"pam_d.system-auth[]": {"RHEL-09-431020"},
+	"selinux": {"RHEL-09-431010", "RHEL-09-431015", "RHEL-09-431020"},
+	"selinux.getenforce": {"RHEL-09-431010", "RHEL-09-431020"},
+	"selinux.policy": {"RHEL-09-431015", "RHEL-09-431020"},
+	"ssh_config.Banner": {"RHEL-09-255025"},
+	"systemd_units": {"RHEL-09-211050", "RHEL-09-211055", "RHEL-09-213100"},
+	"usb_peripherals": {"RHEL-09-291015", "RHEL-09-291020", "RHEL-09-291030"},
+	"usb_peripherals[]": {"RHEL-09-291015", "RHEL-09-291020", "RHEL-09-291030"},
+	"usbguard_rules": {"RHEL-09-291030"},
+	"usbguard_rules[]": {"RHEL-09-291030"},
+	"virtual_machine": {"RHEL-09-291015", "RHEL-09-291020", "RHEL-09-291030"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
 # =============================================================================
 # COMPLIANCE AGGREGATION
 # =============================================================================
 
-cat_i_findings := [
-	finding_rhel_09_211050,
-	finding_rhel_09_431010,
-	finding_rhel_09_671010,
-	finding_rhel_09_215105,
-	finding_rhel_09_211010,
-	finding_rhel_09_211045,
-	finding_rhel_09_212020,
-	finding_rhel_09_231190,
-	finding_rhel_09_271040,
+cat_i_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_211050,
+		finding_rhel_09_431010,
+		finding_rhel_09_671010,
+		finding_rhel_09_215105,
+		finding_rhel_09_211010,
+		finding_rhel_09_211045,
+		finding_rhel_09_212020,
+		finding_rhel_09_231190,
+		finding_rhel_09_271040,
+	]
 ]
 
-cat_ii_findings := [
-	finding_rhel_09_271105,
-	finding_rhel_09_431015,
-	finding_rhel_09_212010,
-	finding_rhel_09_211020,
-	finding_rhel_09_255025,
-	finding_rhel_09_213070,
-	finding_rhel_09_213010,
-	finding_rhel_09_213015,
-	finding_rhel_09_213075,
-	finding_rhel_09_251045,
-	finding_rhel_09_291010,
-	finding_rhel_09_213055,
-	finding_rhel_09_651015,
-	finding_rhel_09_651010,
-	finding_rhel_09_231015,
-	finding_rhel_09_231045,
-	finding_rhel_09_231050,
-	finding_rhel_09_231055,
-	finding_rhel_09_211030,
-	finding_rhel_09_211055,
-	finding_rhel_09_212015,
-	finding_rhel_09_212035,
-	finding_rhel_09_212040,
-	finding_rhel_09_212045,
-	finding_rhel_09_213025,
-	finding_rhel_09_213030,
-	finding_rhel_09_213035,
-	finding_rhel_09_213080,
-	finding_rhel_09_213105,
-	finding_rhel_09_213040,
-	finding_rhel_09_213045,
-	finding_rhel_09_213050,
-	finding_rhel_09_213060,
-	finding_rhel_09_213065,
-	finding_rhel_09_213085,
-	finding_rhel_09_213090,
-	finding_rhel_09_213095,
-	finding_rhel_09_213100,
-	finding_rhel_09_213110,
-	finding_rhel_09_231010,
-	finding_rhel_09_231035,
-	finding_rhel_09_231095,
-	finding_rhel_09_231100,
-	finding_rhel_09_231110,
-	finding_rhel_09_231115,
-	finding_rhel_09_231120,
-	finding_rhel_09_231125,
-	finding_rhel_09_231130,
-	finding_rhel_09_231135,
-	finding_rhel_09_231140,
-	finding_rhel_09_231145,
-	finding_rhel_09_231105,
-	finding_rhel_09_231065,
-	finding_rhel_09_231070,
-	finding_rhel_09_231075,
-	finding_rhel_09_231080,
-	finding_rhel_09_231085,
-	finding_rhel_09_231090,
-	finding_rhel_09_231150,
-	finding_rhel_09_231155,
-	finding_rhel_09_231160,
-	finding_rhel_09_231165,
-	finding_rhel_09_231170,
-	finding_rhel_09_231175,
-	finding_rhel_09_231180,
-	finding_rhel_09_231185,
-	finding_rhel_09_231200,
-	finding_rhel_09_271010,
-	finding_rhel_09_271020,
-	finding_rhel_09_271030,
-	finding_rhel_09_271055,
-	finding_rhel_09_271095,
-	finding_rhel_09_271115,
-	finding_rhel_09_271015,
-	finding_rhel_09_271035,
-	finding_rhel_09_271060,
-	finding_rhel_09_271070,
-	finding_rhel_09_271080,
-	finding_rhel_09_271085,
-	finding_rhel_09_271100,
-	finding_rhel_09_271110,
-	finding_rhel_09_271011,
-	finding_rhel_09_271025,
-	finding_rhel_09_271065,
-	finding_rhel_09_271075,
-	finding_rhel_09_271090,
-	finding_rhel_09_291015,
-	finding_rhel_09_291020,
-	finding_rhel_09_291030,
-	finding_rhel_09_431016,
-	finding_rhel_09_431020,
-	finding_rhel_09_431025,
-	finding_rhel_09_431030,
+cat_ii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_271105,
+		finding_rhel_09_431015,
+		finding_rhel_09_212010,
+		finding_rhel_09_211020,
+		finding_rhel_09_255025,
+		finding_rhel_09_213070,
+		finding_rhel_09_213010,
+		finding_rhel_09_213015,
+		finding_rhel_09_213075,
+		finding_rhel_09_251045,
+		finding_rhel_09_291010,
+		finding_rhel_09_213055,
+		finding_rhel_09_651015,
+		finding_rhel_09_651010,
+		finding_rhel_09_231015,
+		finding_rhel_09_231045,
+		finding_rhel_09_231050,
+		finding_rhel_09_231055,
+		finding_rhel_09_211030,
+		finding_rhel_09_211055,
+		finding_rhel_09_212015,
+		finding_rhel_09_212035,
+		finding_rhel_09_212040,
+		finding_rhel_09_212045,
+		finding_rhel_09_213025,
+		finding_rhel_09_213030,
+		finding_rhel_09_213035,
+		finding_rhel_09_213080,
+		finding_rhel_09_213105,
+		finding_rhel_09_213040,
+		finding_rhel_09_213045,
+		finding_rhel_09_213050,
+		finding_rhel_09_213060,
+		finding_rhel_09_213065,
+		finding_rhel_09_213085,
+		finding_rhel_09_213090,
+		finding_rhel_09_213095,
+		finding_rhel_09_213100,
+		finding_rhel_09_213110,
+		finding_rhel_09_231010,
+		finding_rhel_09_231035,
+		finding_rhel_09_231095,
+		finding_rhel_09_231100,
+		finding_rhel_09_231110,
+		finding_rhel_09_231115,
+		finding_rhel_09_231120,
+		finding_rhel_09_231125,
+		finding_rhel_09_231130,
+		finding_rhel_09_231135,
+		finding_rhel_09_231140,
+		finding_rhel_09_231145,
+		finding_rhel_09_231105,
+		finding_rhel_09_231065,
+		finding_rhel_09_231070,
+		finding_rhel_09_231075,
+		finding_rhel_09_231080,
+		finding_rhel_09_231085,
+		finding_rhel_09_231090,
+		finding_rhel_09_231150,
+		finding_rhel_09_231155,
+		finding_rhel_09_231160,
+		finding_rhel_09_231165,
+		finding_rhel_09_231170,
+		finding_rhel_09_231175,
+		finding_rhel_09_231180,
+		finding_rhel_09_231185,
+		finding_rhel_09_231200,
+		finding_rhel_09_271010,
+		finding_rhel_09_271020,
+		finding_rhel_09_271030,
+		finding_rhel_09_271055,
+		finding_rhel_09_271095,
+		finding_rhel_09_271115,
+		finding_rhel_09_271015,
+		finding_rhel_09_271035,
+		finding_rhel_09_271060,
+		finding_rhel_09_271070,
+		finding_rhel_09_271080,
+		finding_rhel_09_271085,
+		finding_rhel_09_271100,
+		finding_rhel_09_271110,
+		finding_rhel_09_271011,
+		finding_rhel_09_271025,
+		finding_rhel_09_271065,
+		finding_rhel_09_271075,
+		finding_rhel_09_271090,
+		finding_rhel_09_291015,
+		finding_rhel_09_291020,
+		finding_rhel_09_291030,
+		finding_rhel_09_431016,
+		finding_rhel_09_431020,
+		finding_rhel_09_431025,
+		finding_rhel_09_431030,
+	]
 ]
 
-cat_iii_findings := [
-	finding_rhel_09_231025,
-	finding_rhel_09_231030,
-	finding_rhel_09_212050,
-	finding_rhel_09_212055,
-	finding_rhel_09_231020,
-	finding_rhel_09_231195,
+cat_iii_findings := [_judged(f) |
+	some f in [
+		finding_rhel_09_231025,
+		finding_rhel_09_231030,
+		finding_rhel_09_212050,
+		finding_rhel_09_212055,
+		finding_rhel_09_231020,
+		finding_rhel_09_231195,
+	]
 ]
 
 findings := array.concat(cat_i_findings, array.concat(cat_ii_findings, cat_iii_findings))

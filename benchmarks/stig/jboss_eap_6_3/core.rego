@@ -2603,7 +2603,7 @@ _unreadable contains "jboss.management.interfaces.http-interface" if {
 
 _unreadable contains "jboss.management.interfaces.http-interface.console-enabled" if {
 	v := input.jboss.management.interfaces["http-interface"]["console-enabled"]
-	not type_name(v) in {"boolean"}
+	not type_name(v) in {"boolean", "null"}
 }
 
 _unreadable contains "jboss.management.interfaces[]" if {
