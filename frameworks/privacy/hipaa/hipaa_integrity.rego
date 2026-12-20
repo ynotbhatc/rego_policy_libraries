@@ -149,7 +149,7 @@ violation_phi_authentication contains msg if {
 
 advisories contains msg if {
 	input.integrity.checksum_or_hash_enabled == true
-	input.integrity.hash_algorithm in {"MD5", "SHA1"}
+	regex.replace(upper(input.integrity.hash_algorithm), `[^A-Z0-9]`, "") in {"MD5", "SHA1"}
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): Hash algorithm '%v' is cryptographically weak. Use SHA-256 or stronger for ePHI integrity verification.",
 		[input.integrity.hash_algorithm],

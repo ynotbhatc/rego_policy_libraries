@@ -285,10 +285,19 @@ violation_3_5_9 contains msg if {
 # 3.5.10 — Store and transmit only cryptographically protected passwords. (L2)
 default compliant_3_5_10 := false
 
+# The name of the hash without letter case and punctuation: "MD5", "SHA-1" and "sha_1" are md5 and sha1.
+_hash := regex.replace(lower(input.identity.hash_algorithm), `[^a-z0-9]`, "") if is_string(input.identity.hash_algorithm)
+
+_hash_named if not _hash in {"", "true", "false", "null", "none"}
+
+violation_3_5_10 contains "3.5.10: evidence missing - input.identity.hash_algorithm does not name the password hash" if {
+	not _hash_named
+}
+
 compliant_3_5_10 if {
 	input.identity.passwords_hashed == true
-	input.identity.hash_algorithm != "md5"
-	input.identity.hash_algorithm != "sha1"
+	_hash_named
+	not _hash in {"md5", "sha1"}
 	input.identity.passwords_transmitted_encrypted == true
 }
 
@@ -299,12 +308,12 @@ violation_3_5_10 contains msg if {
 }
 
 violation_3_5_10 contains msg if {
-	input.identity.hash_algorithm == "md5"
+	_hash == "md5"
 	msg := "3.5.10: Passwords are hashed with MD5 — must use SHA-256 or stronger"
 }
 
 violation_3_5_10 contains msg if {
-	input.identity.hash_algorithm == "sha1"
+	_hash == "sha1"
 	msg := "3.5.10: Passwords are hashed with SHA-1 — must use SHA-256 or stronger"
 }
 

@@ -120,7 +120,7 @@ violation contains msg if {
 
 violation contains msg if {
 	input.distributor.non_conformity_confirmed == true
-	input.distributor.corrective_action.severity == "high"
+	_severe(input.distributor.corrective_action.severity)
 	note := _unmet(_root, ["distributor", "corrective_action", "withdrawal_or_recall"])
 	text := "CRA Art.20(4): Distributor has not withdrawn / recalled non-conforming product where the cyber risk requires it"
 	msg := concat("", [text, note])
@@ -172,7 +172,7 @@ violation contains msg if {
 
 _is_text(value) if {
 	is_string(value)
-	value != ""
+	trim_space(value) != ""
 }
 
 compliant if count(violation) == 0
@@ -232,3 +232,10 @@ _problem(root, path) := sprintf("evidence invalid: %s is not a boolean (got %s)"
 _unmet(root, path) := "" if _fact(root, path) == false
 
 _unmet(root, path) := concat("", [" — ", _problem(root, path)]) if not is_boolean(_fact(root, path))
+
+# The severities that do not ask for a withdrawal, in any letter case. "critical", or a word nobody knows, does.
+_severe(value) if not _severity_word(value) in {"low", "medium", "moderate", "minor", "none", "informational"}
+
+_severity_word(value) := lower(trim_space(value)) if {
+	is_string(value)
+} else := null

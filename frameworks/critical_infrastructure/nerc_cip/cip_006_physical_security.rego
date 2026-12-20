@@ -300,7 +300,7 @@ dated_evidence contains {
 	"value": object.get(person, ["physical_access_authorization", "last_review_date"], null),
 } if {
 	some i, person in input.personnel
-	person.access_level == "authorized_unescorted_physical_access"
+	_key(person.access_level) == "authorized_unescorted_physical_access"
 }
 
 physical_access_authorization_reviewed if {
@@ -308,12 +308,12 @@ physical_access_authorization_reviewed if {
 	is_array(input.personnel)
 	count(input.personnel) > 0
 
-	# Every row states a readable access_level (a string that is not empty and not a yes/no word): a person whose access is
+	# Every row states an access_level this module knows (the words of CIP-004): a person whose access is
 	# unknown may have unescorted access, so one such row leaves the review unproven.
-	every person in input.personnel { not _unreadable_scope(object.get(person, "access_level", null)) }
+	every person in input.personnel { _access_known(person) }
 	violations := [person |
 		person := input.personnel[_]
-		person.access_level == "authorized_unescorted_physical_access"
+		_key(person.access_level) == "authorized_unescorted_physical_access"
 
 		# A missing or unparseable last_review_date is not current.
 		not physical_access_review_current(person)
@@ -645,3 +645,18 @@ compliance_report := object.union(report, {
 	"not_applicable_controls": not_applicable_controls,
 	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })
+
+# The words of CIP-004, compared without letter case, blanks and hyphens.
+_key(v) := replace(replace(lower(trim_space(v)), " ", "_"), "-", "_") if is_string(v)
+
+_access_known(person) if {
+	_key(person.access_level) in {
+		"authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access",
+		"none", "no_access", "escorted", "escorted_physical_access", "visitor",
+	}
+}
+
+_access_known(person) if {
+	not "access_level" in object.keys(person)
+	_key(person.employment_status) in {"terminated", "resigned", "retired", "separated", "departed"}
+}

@@ -95,12 +95,14 @@ mining_pool_connection contains conn if {
 	contains(lower(conn.remote_host), pool)
 }
 
-# Check for connections on suspicious ports
+# Check for connections on suspicious ports. A socket that is closed or only listens is none; any other state, and one
+# that was not collected, counts.
 suspicious_port_connection contains conn if {
 	some conn in input.network_connections
 	some port in suspicious_ports
 	conn.remote_port == port
-	conn.state == "ESTABLISHED"
+	state := upper(trim_space(sprintf("%v", [object.get(conn, "state", "not collected")])))
+	not state in {"LISTEN", "LISTENING", "CLOSE", "CLOSED", "TIME_WAIT", "TIME-WAIT"}
 }
 
 # Stratum protocol detection (common mining protocol)

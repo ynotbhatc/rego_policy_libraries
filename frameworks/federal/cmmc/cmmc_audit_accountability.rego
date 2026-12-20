@@ -174,10 +174,16 @@ violation_3_3_3 contains msg if {
 
 default compliant_3_3_4 := false
 
+# auditd.conf takes the actions in any letter case; "ignore" in any of them, null or a blank is no action.
+_action_taken(value) if {
+	is_string(value)
+	not lower(trim_space(value)) in {"", "ignore"}
+}
+
 compliant_3_3_4 if {
 	input.audit.failure_alerting_enabled == true
-	input.audit.space_left_action != "ignore"
-	input.audit.admin_space_left_action != "ignore"
+	_action_taken(input.audit.space_left_action)
+	_action_taken(input.audit.admin_space_left_action)
 }
 
 violation_3_3_4 contains msg if {
@@ -187,13 +193,13 @@ violation_3_3_4 contains msg if {
 }
 
 violation_3_3_4 contains msg if {
-	input.audit.space_left_action == "ignore"
-	msg := "3.3.4: auditd space_left_action is set to 'ignore' — disk full events will not be alerted"
+	not _action_taken(object.get(input, ["audit", "space_left_action"], null))
+	msg := "3.3.4: auditd space_left_action is not collected or is set to 'ignore' — disk full events will not be alerted"
 }
 
 violation_3_3_4 contains msg if {
-	input.audit.admin_space_left_action == "ignore"
-	msg := "3.3.4: auditd admin_space_left_action is set to 'ignore' — critical disk events will not be alerted"
+	not _action_taken(object.get(input, ["audit", "admin_space_left_action"], null))
+	msg := "3.3.4: auditd admin_space_left_action is not collected or is set to 'ignore' — critical disk events will not be alerted"
 }
 
 # ---------------------------------------------------------------------------

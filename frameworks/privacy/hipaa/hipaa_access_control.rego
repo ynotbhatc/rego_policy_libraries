@@ -334,7 +334,7 @@ advisories contains msg if {
 
 advisories contains msg if {
 	some user in input.users
-	user.phi_access_level == "full"
+	lower(trim_space(user.phi_access_level)) == "full"
 	not user.minimum_necessary_justified == true
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): User '%v' has full ePHI access. Minimum necessary access principle requires limiting access to only what is needed.",
