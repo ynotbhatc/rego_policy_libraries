@@ -24,12 +24,14 @@ import rego.v1
 #
 # Input shape:
 #   input.plays[].name          — play name (required)
-#   input.plays[].hosts         — target hosts (must not be bare "all" in production)
+#   input.plays[].hosts         — target hosts (required, except on import_playbook; must not be bare "all" in production)
 #   input.plays[].vars          — play vars (checked for hardcoded secrets)
 #   input.plays[].tasks[]       — task list
 #   input.plays[].tasks[].name  — task name
 #   input.plays[].tasks[].tags  — task tags (required for auditability)
 #   input.plays[].pre_tasks, post_tasks, handlers, and block / rescue / always inside any task — judged like tasks
+#                                 A play without tasks, or with `tasks:` left empty (null), is valid and changes nothing.
+#                                 An empty task ({}), or a section that is not a list, was lost and is denied.
 #   input.sentinel_environment  — one of non_production_environments (in any case); any other value, or none, is
 #                                 judged as production
 #

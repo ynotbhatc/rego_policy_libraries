@@ -14,7 +14,7 @@ planned-diff document, defined in aac-tfprovider `docs/CONTRACTS.md` §4.
 | **Query** | `POST /v1/data/provider_change/main` with `{"input": <document>}` → `result.decision` |
 | **OPA container** | opa-compliance (`class: enforcement`) |
 | **AAC routing** | `opa_framework_map` key `provider_change: compliance`, loader key `provider_change` (compliance repository) |
-| **Policy version** | `policy_version` in the decision, `1.1.0` |
+| **Policy version** | `policy_version` in the decision, `1.2.0` |
 
 ## Input: the planned-diff document
 
@@ -34,9 +34,9 @@ test fixture. The fields this package reads are marked.
   "requires_replace": ["bucket"],
   "prior_state": {...},                             // read: tags of the resource as it exists (PC-004); required for delete and replace; null on create
   "planned_state": {...},                           // read: what the provider will apply; required for create, update and replace; null on delete
-  "config": {...},                                  // read: every argument the author set; stands in for planned values that are still unknown
+  "config": {...},                                  // read: every argument the author set; stands in for a planned value that unknown_paths lists
   "changes": [{"path": "acl", "before": "private", "after": "public-read", "unknown": false}],
-  "unknown_paths": ["arn"],                         // read: a list of strings; null or absent reads as none
+  "unknown_paths": ["arn"],                         // read: a list of strings, required for create, update and replace ([] when everything is known)
   "sensitive_paths": ["secret"],                    // not read: a masked value is recognised by its marker
   "tainted": false,
   "options": {"force_replace": false, "prevent_destroy": false, "ignore_changes": [], "create_before_destroy": false},
@@ -45,8 +45,11 @@ test fixture. The fields this package reads are marked.
 ```
 
 The rules look at the **effective** resource: `planned_state` where the provider already knows
-the value, `config` where the planned value is unknown until apply (`null`). `prior_state` is
-read only to find out what the resource is today (protected tags).
+the value, `config` where the planned value is unknown until apply (`null`, and its path is in
+`unknown_paths`). A governing attribute that `config` sets and `planned_state` neither shows nor
+lists as unknown was lost, and is denied. Where both state a value and the values differ, the rules
+judge both, so the open one decides. `prior_state` is read only to find out what the resource is
+today (protected tags).
 
 **Sensitive values.** The module replaces every value at `sensitive_paths` with the string
 `"__SENSITIVE__"` in `prior_state`, `planned_state`, `config` and `changes`. This package never
@@ -72,7 +75,7 @@ set, so an unknown attribute that is absent or `null` there, and of which `plann
 nothing either, was set by nobody and is judged as the provider default. The gate denies when
 `config` is missing or empty, when `planned_state` shows part of the attribute, and when a
 stand-alone rule has no source argument at all in `config`: then the document lost what the author
-wrote.
+wrote. `self: false`, an empty list and blank text name no source.
 
 ## Output: the decision
 
@@ -80,7 +83,7 @@ wrote.
 {
   "allow": false,
   "reasons": ["PC-001: aws_s3_bucket aws_s3_bucket.evidence grants public access through its ACL (acl=public-read)"],
-  "policy_version": "1.1.0",
+  "policy_version": "1.2.0",
   "evaluated_rules": 3
 }
 ```
@@ -105,8 +108,12 @@ framework-map validator read this package like any other. `decision` is the cont
   `resource_type` is denied by PC-000 with one reason per missing or wrong field. Empty input
   gives four reasons and `allow: false`.
 - A create, update or replace without a non-empty `planned_state`, and a delete or replace without
-  a non-empty `prior_state`, is denied by PC-000. `unknown_paths` that is present and
-  is not a list of strings is too.
+  a non-empty `prior_state`, is denied by PC-000. So is a create, update or replace whose
+  `unknown_paths` is not a list of strings, and a `config` that is not an object.
+- An ingress rule without any source (CIDR, security group, prefix list, `self: true`), a CIDR list
+  that is text, AWS source text that is not a CIDR, a grant that does not say whom it admits, an
+  `aws_s3_bucket_acl` with neither `acl` nor `access_control_policy`, and a firewall with neither
+  `allow` nor `deny` are denied with `cannot evaluate`.
 - A governing attribute of a type the rule does not read (`acl: ["public-read"]`), and a missing
   `direction`, `access` or `type` that the provider requires, is denied with `cannot evaluate`.
 - A flag whose safe value is `true` (the four S3 public-access-block protections) is denied when
@@ -132,7 +139,7 @@ single list of rule ids, titles, resource types and actions, and is what `evalua
 
 | Id | Resource types | Actions | Denies when |
 |---|---|---|---|
-| PC-000 | any | any | `kind` is not `provider_change`; `version` is not 1; `action` is not one of create, update, replace, delete, no-op; `resource_type` is missing or empty; `planned_state` is missing or empty on create, update, replace; `prior_state` is missing or empty on delete, replace; `unknown_paths` is not a list of strings |
+| PC-000 | any | any | `kind` is not `provider_change`; `version` is not 1; `action` is not one of create, update, replace, delete, no-op; `resource_type` is missing or empty; `planned_state` is missing or empty on create, update, replace; `prior_state` is missing or empty on delete, replace; `unknown_paths` is not a list of strings on create, update, replace; `config` is not an object |
 | PC-001 | `aws_s3_bucket`, `aws_s3_bucket_acl` | create, update, replace | `acl` is `public-read`, `public-read-write` or `authenticated-read`; or an `access_control_policy` (`aws_s3_bucket_acl`) or `grant` (`aws_s3_bucket`) names the AllUsers or AuthenticatedUsers group; or one of them is set and unknown at plan time, masked or of the wrong type |
 | PC-002 | `aws_s3_bucket_public_access_block` | create, update, replace | any of `block_public_acls`, `block_public_policy`, `ignore_public_acls`, `restrict_public_buckets` is false, absent or unknown (one reason per flag) |
 | PC-003 | `aws_security_group` and `aws_default_security_group` (inline `ingress`), `aws_security_group_rule` (`type: ingress`), `aws_vpc_security_group_ingress_rule` (`cidr_ipv4` / `cidr_ipv6`), `azurerm_network_security_rule` and the inline `security_rule` blocks of `azurerm_network_security_group` (`direction: Inbound`, `access: Allow`, source `*`, `Internet`, `0.0.0.0/0` or `::/0` in `source_address_prefix` or `source_address_prefixes`), `google_compute_firewall` (not EGRESS, not disabled, `allow` is non-empty, and `source_ranges` holds a world CIDR or none of `source_ranges`, `source_tags`, `source_service_accounts` is set, which GCP treats as `0.0.0.0/0`) | create, update, replace | ingress is open to `0.0.0.0/0` or `::/0` in any spelling (a prefix length of 0), or to a large part of it (`/1`, `/2`, `2000::/3`, `::ffff:0:0/96`); or the governing attribute (`ingress`, `security_rule`, the CIDR fields, direction / access / sources) is set and unknown at plan time, masked, of the wrong type, or required and missing |

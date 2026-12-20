@@ -29,12 +29,25 @@
 #   prior_state      a non-empty object for delete and replace (since 1.1.0): PC-004 reads the
 #                    `protected` tag of the resource as it exists, and a taggable type must show its
 #                    tags, tags_all or labels there (null when it has none)
-#   unknown_paths    a list of strings when present (since 1.1.0); absent or null reads as none.
+#   unknown_paths    a list of strings for create, update and replace (since 1.2.0), [] when everything is known.
+#                    Without it a value that the provider does not know yet looks like one that nobody set.
 #                    A path may be written ingress.0.cidr_blocks or ingress[0].cidr_blocks.
 #   config           the arguments the author set, every one of them. An attribute in unknown_paths that `config`
 #                    (a non-empty object) does not hold, or holds as null, and of which the planned state shows nothing
 #                    either, was set by nobody: the provider computes it, and it is judged as the provider default.
 #                    Without `config` nobody can tell, and it is denied; so is a rule with no source at all in it.
+#                    Optional, and an object when present. It stands in for a planned value only when unknown_paths
+#                    lists that value. An attribute it sets that planned_state lost is denied, and where the two state
+#                    different values the open one is judged.
+#
+# What a null or absent argument means (documentation of the providers, registry.terraform.io):
+#   allowed   acl, grant of aws_s3_bucket: private. ingress, security_rule: no inline rule. disabled: false, and
+#             direction: INGRESS, so the firewall is judged. access_control_policy.grant: nobody but the owner.
+#             protected tag: the resource is not protected. Port and protocol: PC-003 does not read them, an
+#             ingress from the whole internet is denied on every port.
+#   denied    the four public access block flags (default false). owner and environment tags. GCP sources (0.0.0.0/0).
+#             No default exists for: type, direction (Azure), access; a source of every ingress rule (self: false,
+#             an empty list and "" are none); one of acl and access_control_policy; one of allow and deny.
 # Every deny rule contributes a human-readable reason that names the
 # rule, the resource and the finding.
 

@@ -39,9 +39,9 @@ Evaluates an Ansible playbook, converted to JSON.
 
 | Rule ID | Check |
 |---------|-------|
-| `SENTINEL-ANS-000` | The document is a readable playbook: a list of plays with well-formed vars, task lists and tags |
+| `SENTINEL-ANS-000` | The document is a readable playbook: a list of plays with hosts and well-formed vars, task lists and tags (`import_playbook` entries need no hosts) |
 | `SENTINEL-ANS-001` | Every play has a non-empty `name` (`import_playbook` entries need none) |
-| `SENTINEL-ANS-002` | A production play does not target every host: `all`, `*`, or a variable that defaults to them |
+| `SENTINEL-ANS-002` | A production play does not target every host: `all`, `*`, `groups['all']`, or a variable that defaults to them. An index or a filter that takes some of them (`groups['all'] \| first`) is not every host |
 | `SENTINEL-ANS-003` | No hardcoded secret in the `vars` of a play, block or task (password, token, secret, key patterns) |
 | `SENTINEL-ANS-004` | Every task has tags, its own or those of its block or play (handlers need none) |
 
@@ -135,6 +135,16 @@ Neither gate reads an environment name, and neither restricts which resource typ
 needs one, the gate denies and names the attribute. An argument that nobody set is marked the same way when the provider
 computes it (the `acl` of a new bucket, the `ingress` of a new security group). The plan's `configuration` shows that
 nobody set it, so send the whole plan document; without `configuration` the gate denies.
+
+**Values the document lost.** An argument that nobody set is judged by the provider's documented default: a new bucket is
+private, a group without `ingress` has no inline rule, a volume without `encrypted` is not encrypted. An argument without
+a default that is missing makes the plan unreadable: the source, protocol or ports of an ingress rule, or both `acl` and
+`access_control_policy` of an `aws_s3_bucket_acl`. So does an argument that `configuration` sets and the plan does not
+show. A plan without `resource_changes` is accepted only as Terraform writes it when nothing changes: with
+`format_version`, `terraform_version` and a `planned_values` without resources.
+
+**Regions.** A resource without a `region` is judged by the region of its provider configuration, when the plan shows it as
+a constant or a root variable. A region taken from the environment (`AWS_REGION`) is not in the plan and has no finding.
 
 An IAM policy that interpolates the ARN of a resource created in the same plan is unknown as a whole. Written as
 `jsonencode({...})` it is denied until the ARN is known. Written as a `data.aws_iam_policy_document` its statements are

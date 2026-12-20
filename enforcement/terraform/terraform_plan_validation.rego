@@ -33,6 +33,8 @@
 #       jsonencode({Statement = concat(jsondecode(data.aws_iam_policy_document.d.json).Statement, [...])})
 #     Every policy judged this way is listed in the report under advisory_notes, for a person to look at. The notes are
 #     no findings and do not change the decision.
+# The region of a provider configuration that comes from the environment (AWS_REGION) or a profile is not in the plan: a
+# resource without `region` then has no region finding. (Provider 6 writes the region on every regional resource.)
 # Not visible: a `dynamic "grant"` (aws_s3_bucket) or `dynamic "inline_policy"` (aws_iam_role) over an unknown list
 # looks exactly like a block nobody wrote; denying it would deny every new bucket and role, so it has no finding.
 # The entries of a managed prefix list (prefix_list_ids) are not in a plan either.
