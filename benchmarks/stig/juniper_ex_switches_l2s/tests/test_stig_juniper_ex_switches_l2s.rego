@@ -1277,38 +1277,42 @@ test_partial_or_empty_fetch_gives_no_feature_not_applicable if {
 	count([f | some f in fe; f.stig_id in {"JUEX-L2-000020", "JUEX-L2-000070", "JUEX-L2-000080", "JUEX-L2-000100", "JUEX-L2-000150", "JUEX-L2-000170", "JUEX-L2-000180", "JUEX-L2-000200", "JUEX-L2-000210", "JUEX-L2-000230"}; f.status == "Not_Applicable"]) == 0
 }
 
-test_differential_01_r_juex_l2_000020 if {
+test_differential_01_r_juex_l2_000040 if {
+	juniper_ex_switches_l2s.core.status_r_juex_l2_000040 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/class-of-service/interfaces"]), {"config": {"class-of-service": {"interfaces": {"interface": [{"name": "ae0", "scheduler-map": "prio-map"}]}}}})
+}
+
+test_differential_02_r_juex_l2_000020 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000020 == "Open" with input as object.union(green_fixture, {"declared": {"user_facing_interfaces": "ge-0/0/0"}})
 }
 
-test_differential_02_r_juex_l2_000210 if {
+test_differential_03_r_juex_l2_000210 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000210 == "Open" with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": {"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 }
 
-test_differential_03_r_juex_l2_000020 if {
+test_differential_04_r_juex_l2_000020 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000020 == "Open" with input as object.union(green_fixture, {"declared": {"user_facing_interfaces": ["ge-0/0/7"]}})
 }
 
-test_differential_04_r_juex_l2_000120 if {
+test_differential_05_r_juex_l2_000120 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000120 == "Open" with input as json.remove(green_fixture, ["declared/user_vlans"])
 }
 
-test_differential_05_r_juex_l2_000230 if {
+test_differential_06_r_juex_l2_000230 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000230 == "Open" with input as object.union(green_fixture, {"declared": {"user_facing_interfaces": ["ge-0/0/9"]}})
 }
 
-test_differential_06_r_juex_l2_000250 if {
+test_differential_07_r_juex_l2_000250 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000250 == "Open" with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": "10", "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 }
 
-test_differential_07_r_juex_l2_000210 if {
+test_differential_08_r_juex_l2_000210 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000210 == "Open" with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "1"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 }
 
-test_differential_08_r_juex_l2_000190 if {
+test_differential_09_r_juex_l2_000190 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000190 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {"vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]}, {"name": "ge-0/0/5", "disable": [null], "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "access", "vlan": {"members": ["999"]}}}}]}, {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}}, {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [null]}}, "unit": [{"name": 0, "family": {"ethernet-switching": {"interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]}, {"name": "irb", "unit": [{"name": 50, "family": {"inet": {"address": [{"name": "192.0.2.5/24"}]}}}]}]}}})
 }
 
-test_differential_09_r_juex_l2_000010 if {
+test_differential_10_r_juex_l2_000010 if {
 	juniper_ex_switches_l2s.core.status_r_juex_l2_000010 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"services": {"web-management": {"@": {"inactive": true}, "http": [null]}}}}})
 }

@@ -623,7 +623,7 @@ _action(r) := k if {
 	a := _get(r, ["then", "action"])
 	is_object(a)
 	some k in object.keys(a)
-	k != "@"
+	not startswith(k, "@")
 }
 
 _blocking := {"drop-packet", "drop-connection", "close-client", "close-server", "close-client-and-server"}

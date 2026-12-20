@@ -133,13 +133,20 @@ _rt_permits(t) if {
 	not _get(_rt_then(t), ["next"])
 }
 
-_rt_nofrom(t) if count(object.keys(_rt_from(t))) == 0
+# the match conditions of a term: the keys of its `from`, without "@" attributes and deactivated statements
+_rt_conditions(t) := {k |
+	some k, _ in _rt_from(t)
+	not startswith(k, "@")
+	not _inactive_step(_rt_from(t), [], k)
+}
+
+_rt_nofrom(t) if count(_rt_conditions(t)) == 0
 
 # a deny term counts for "X is dropped before any permit" only when it matches nothing narrower than X:
 # every match condition of the term is one of ks (a term that also matches, say, protocol tcp drops X
 # for TCP only)
 _rt_only_from(t, ks) if {
-	every k, _ in _rt_from(t) {
+	every k in _rt_conditions(t) {
 		k in ks
 	}
 }
@@ -166,9 +173,9 @@ _rt_blanket(t) if {
 # a permitting term whose only match conditions are addresses that are all 0.0.0.0/0 or ::/0 (no except) matches everything
 _rt_blanket(t) if {
 	_rt_permits(t)
-	fr := _rt_from(t)
-	count(fr) > 0
-	every k, _ in fr {
+	ks := _rt_conditions(t)
+	count(ks) > 0
+	every k in ks {
 		k in {"address", "source-address", "destination-address"}
 		_rt_any_addr(t, k)
 	}

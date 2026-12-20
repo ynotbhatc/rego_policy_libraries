@@ -1,5 +1,5 @@
 """Juniper Router RTR V3R2, part F: JUNI-RT-000570 .. 000770 (MPLS, PE VPN services, CE-facing, QoS)."""
-from gen_juniper_lib import D, Fx, M, MA, S, seq
+from gen_juniper_lib import blanket_term, cos_display_json, D, Fx, M, MA, S, seq
 from juniper_rtr_common import DEL, DM, decl, every_decl
 from juniper_rtr_router_f_rego import HELPERS as _H
 
@@ -12,7 +12,7 @@ ROLES = ["perimeter", "pe", "oobm_gateway", "noc_inband", "multicast_edge"]
 HELPERS = _H + r'''
 # ── RTR part F: QoS ────────────────────────────────────────────────────────────────────────────
 # class-of-service entries covering physical interface p (by name, or "all")
-_rt_cos_for(p) := [c | some c in _entries(["class-of-service", "interfaces"]); _name(c) in {p, "all"}]
+_rt_cos_for(p) := [c | some c in _cos_interfaces; _name(c) in {p, "all"}]
 
 _rt_ba_on(p) if {
 	some c in _rt_cos_for(p)
@@ -198,5 +198,9 @@ RULES = {
 RULES["JUNI-RT-000750"]["partial_exempt"] = True
 
 PROBES = [
+    # a deactivated match condition does not limit the term, and an attribute is not a condition
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"protocol": ["tcp"], "@protocol": {"inactive": True}}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"@": {"comment": "/* all */"}}), "Open"),
+    ("JUNI-RT-000740", cos_display_json(), "Not_a_Finding"),
     ("JUNI-RT-000610", seq(decl(router_roles=["perimeter"]), decl(vrf_plan={})), "Open"),   # VRFs configured: a PE whatever the role says
 ]

@@ -2,7 +2,7 @@
 
 HELPERS = r'''
 # ── RTR part B ─────────────────────────────────────────────────────────────────────────────────
-_rt_fams := {f | some f in object.keys(object.get(_cfg, ["firewall", "family"], {}))} | {"inet"}
+_rt_fams := {f | some f in object.keys(object.get(_cfg, ["firewall", "family"], {})); not startswith(f, "@")} | {"inet"}
 
 _rt_every_term := [t | some fam in _rt_fams; some f in _rt_all_filters(fam); some t in _entries_in(f, ["term"])]
 

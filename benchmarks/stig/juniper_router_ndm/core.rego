@@ -58,9 +58,11 @@ _collected(path) if object.get(input, path, null) != null
 
 # ── readability of input.config: one document-level gate. Every status below depends on it, so an unreadable
 # configuration leaves no rule Not_a_Finding or Not_Applicable, absence rules and Not_Applicable clauses included.
-# Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
-# boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
-# a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
+# _read_shapes states what IS readable: for every path the rules of this module read, the kinds of value their readers
+# handle. Anything else at such a path makes the configuration unreadable; a path no rule reads does not matter. The table
+# is derived from the rules below at generation (tools/stig_generators/gen_juniper_shapes.py), not kept by hand.
+# Both documented forms are readable: `show configuration | display json` ([null] for a statement without a value, "@"
+# attributes) and the simplified object form (true or {} for a statement without a value).
 _config_readable if {
 	is_object(input.config)
 	count(_unreadable_paths) == 0
@@ -74,71 +76,158 @@ _unreadable_paths contains "config" if {
 	not is_object(c)
 }
 
-_unreadable_paths contains _cfg_path(p, k) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
-	is_object(x)
-	some k, v in x
-	not startswith(k, "@")
-	_unreadable_member(k, v)
+_unreadable_paths contains _cfg_path(p) if {
+	some [p, pattern, x] in _read_values
+	not _readable_at(pattern, x)
+	not _valueless(p, x)
 }
 
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
+# the null of a [null] is judged with its list: the statement is a "flag"
+_valueless(p, null) if object.get(input.config, array.slice(p, 0, count(p) - 1), null) == [null]
+
+# every value at a path the rules read. A path in the notation of _read_shapes: the steps joined with "/", 0 for any entry
+# of a list
+_read_values := array.concat(
+	array.concat(
+		[[p, pattern, x] |
+			is_object(input.config)
+			walk(input.config, [p, x])
+			pattern := concat("/", _steps(p))
+			_read_shapes[pattern]
+		],
+		[[p, pattern, x] |
+			is_object(input.config)
+			count(_any_key_parents) > 0
+			walk(input.config, [p, x])
+			p[0] in {any_key.parent[0] | some any_key in _any_key_parents}
+			some pattern in _any_key_patterns(_steps(p))
+			_read_shapes[pattern]
+		],
+	),
+	[[p, pattern, x] |
+		is_object(input.config)
+		count(_any_depth_keys) > 0
+		walk(input.config, [q, o])
+		is_object(o)
+		some key in _any_depth_keys
+		walk(o[key], [r, x])
+		pattern := concat("/", array.concat(["**", key], _steps(r)))
+		_read_shapes[pattern]
+		p := array.concat(q, array.concat([key], r))
+	],
+)
+
+_steps(p) := [s | some k in p; s := _step(k)]
+
+_step(s) := s if is_string(s)
+
+_step(s) := "0" if is_number(s)
+
+_patterns(p) := {x | some x in (({concat("/", _steps(p))} | _any_key_patterns(_steps(p))) | _any_depth_patterns(p)); _read_shapes[x]}
+
+# "*" in a pattern: the rules read every key of that object (not its "@" attributes)
+_any_key_patterns(steps) := {x |
+	some any_key in _any_key_parents
+	n := count(any_key.parent)
+	count(steps) > n
+	array.slice(steps, 0, n) == any_key.parent
+	not startswith(steps[n], "@")
+	not steps[n] in any_key.except
+	x := concat("/", array.concat(array.concat(any_key.parent, [any_key.step]), array.slice(steps, n + 1, count(steps))))
+}
+
+# "**" in a pattern: the rules read that key at any depth
+_any_depth_patterns(p) := {x |
+	some i, k in p
+	k in _any_depth_keys
+	x := concat("/", array.concat(["**"], _steps(array.slice(p, i, count(p)))))
+}
+
+# the kind of a value; null, false and "" have none and are never readable
+_kind(x) := "flag" if x == [null]
+
+_kind(x) := "list" if {
 	is_array(x)
-	some i, v in x
-	_unreadable_element(x, v)
+	x != [null]
+	count(x) > 0
 }
 
-# Junos attribute objects: every key that starts with "@" ("@", "@name", "@host-name") and everything under it
-# (protect, comment, active, inactive, "@key": [null, {"inactive": true}] for one value of a list) is not configuration
-_in_attr(p) if {
-	some s in p
-	is_string(s)
-	startswith(s, "@")
-}
+_kind(x) := "empty list" if x == []
 
-_unreadable_member(_, v) if v == null
-
-_unreadable_member(k, v) if {
-	is_boolean(v)
-	not k in {"inactive", "active"}
-}
-
-_unreadable_member(k, v) if {
-	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
-	not _ident_ok(v)
-	not _named_list(k, v)
-}
-
-# `name` is also the keyword of a few named lists (routing-options transport-class name): a list of objects, each named
-_named_list("name", v) if {
-	is_array(v)
-	count(v) > 0
-	every e in v { _ident_ok(e.name) }
-}
-
-# What an attribute object says about activation decides whether the statement counts, so it must be readable: `inactive`
-# a boolean, `active` true. The same holds for the per-value form ("@key": [null, {"inactive": true}]); the rules read a
-# list of values whole, so under a key they read one switched-off value leaves the list unreadable for them.
-_unreadable_paths contains _cfg_path(p, k) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
+_kind(x) := "object" if {
 	is_object(x)
-	not _in_attr(p)
+	count(x) > 0
+}
+
+_kind(x) := "empty object" if x == {}
+
+_kind(x) := "string" if {
+	is_string(x)
+	x != ""
+}
+
+_kind(x) := "number" if is_number(x)
+
+_kind(x) := "true" if x == true
+
+_readable_at(pattern, x) if {
+	_kind(x) in _read_shapes[pattern]
+	not _unnamed(pattern, x)
+	not _empty_row(pattern, x)
+}
+
+# an entry the rules find by its identifier (name; list_name or address where the rules read those) must carry one
+_unnamed(pattern, x) if {
+	is_object(x)
+	ids := _entry_identifiers[pattern]
+	count([k | some k in ids; _ident_ok(object.get(x, k, null))]) == 0
+}
+
+# an entry of a list says something besides its "@" attributes
+_empty_row(pattern, x) if {
+	is_object(x)
+	endswith(pattern, "/0")
+	count([k | some k, _ in x; not startswith(k, "@")]) == 0
+}
+
+_ident_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+_ident_ok(v) if is_number(v)
+
+# Junos attribute objects ("@" inside a container, "@<leaf>" beside a leaf) are not configuration, but what they say about
+# activation decides whether a statement counts, so at a path the rules read it must be readable: `inactive` a boolean,
+# `active` true. A list of values has one entry per value ("@key": [null, {"comment": "..."}]); the
+# rules read such a list whole, so one switched-off value leaves it unreadable for them.
+_unreadable_paths contains _cfg_path(p) if {
+	some [p, k, v] in _attribute_values
+	some pattern in _patterns(_marked(p, k))
+	not _attribute_ok(pattern, k, v)
+}
+
+_attribute_values := [[p, k, v] |
+	is_object(input.config)
+	walk(input.config, [q, x])
+	is_object(x)
 	some k, v in x
 	startswith(k, "@")
-	not _attribute_ok(k, v)
-}
+	p := array.concat(q, [k])
+]
 
-_attribute_ok(_, v) if _markers_ok(v)
+# the statement an attribute object belongs to
+_marked(p, "@") := array.slice(p, 0, count(p) - 1)
 
-_attribute_ok(k, v) if {
+_marked(p, k) := array.concat(array.slice(p, 0, count(p) - 1), [substring(k, 1, -1)]) if k != "@"
+
+_attribute_ok(_, _, v) if _markers_ok(v)
+
+_attribute_ok(pattern, k, v) if {
+	k != "@"
+	"list" in _read_shapes[pattern]
 	is_array(v)
-	every e in v { _value_marker_ok(k, e) }
+	every e in v { _value_marker_ok(e) }
 }
 
 _markers_ok(v) if {
@@ -163,132 +252,208 @@ _marker_readable(k, w) if {
 	w == false
 }
 
-_value_marker_ok(_, e) if e == null
+_value_marker_ok(e) if e == null
 
-_value_marker_ok(k, e) if {
+_value_marker_ok(e) if {
 	_markers_ok(e)
-	not _switched_off_value(k, e)
+	object.get(e, "inactive", false) == false
 }
 
-_switched_off_value(k, e) if {
-	e.inactive == true
-	substring(k, 1, -1) in _value_list_keys
+_cfg_path(p) := concat(".", [sprintf("%v", [s]) | some s in p])
+
+# derived from the rules of this module: path -> the kinds of value its readers handle
+_read_shapes := {
+	"firewall": {"empty object", "flag", "object"},
+	"firewall/family": {"empty object", "flag", "object"},
+	"firewall/family/inet": {"empty object", "flag", "object"},
+	"firewall/family/inet/filter": {"empty list", "list"},
+	"firewall/family/inet/filter/0": {"object"},
+	"firewall/family/inet/filter/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term": {"empty list", "list"},
+	"firewall/family/inet/filter/0/term/0": {"object"},
+	"firewall/family/inet/filter/0/term/0/name": {"number", "string"},
+	"firewall/family/inet/filter/0/term/0/then": {"empty object", "flag", "object"},
+	"firewall/family/inet/filter/0/term/0/then/policer": {"string"},
+	"firewall/filter": {"empty list", "list"},
+	"firewall/filter/0": {"object"},
+	"firewall/filter/0/name": {"number", "string"},
+	"firewall/filter/0/term": {"empty list", "list"},
+	"firewall/filter/0/term/0": {"object"},
+	"firewall/filter/0/term/0/name": {"number", "string"},
+	"firewall/filter/0/term/0/then": {"empty object", "flag", "object"},
+	"firewall/filter/0/term/0/then/policer": {"string"},
+	"firewall/policer": {"empty list", "list"},
+	"firewall/policer/0": {"object"},
+	"firewall/policer/0/name": {"number", "string"},
+	"interfaces": {"empty object", "flag", "object"},
+	"interfaces/interface": {"empty list", "list"},
+	"interfaces/interface/0": {"object"},
+	"interfaces/interface/0/name": {"number", "string"},
+	"interfaces/interface/0/unit": {"empty list", "list"},
+	"interfaces/interface/0/unit/0": {"object"},
+	"interfaces/interface/0/unit/0/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet/filter": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input": {"empty object", "flag", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input/filter-name": {"string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list": {"empty list", "list", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list/0": {"string"},
+	"security": {"empty object", "flag", "object"},
+	"security/pki": {"empty object", "flag", "object"},
+	"security/pki/ca-profile": {"empty list", "list"},
+	"security/pki/ca-profile/0": {"object"},
+	"security/pki/ca-profile/0/name": {"number", "string"},
+	"snmp": {"empty object", "flag", "object"},
+	"snmp/community": {"empty list", "list"},
+	"snmp/community/0": {"object"},
+	"snmp/community/0/name": {"number", "string"},
+	"snmp/trap-group": {"empty list", "list"},
+	"snmp/trap-group/0": {"object"},
+	"snmp/trap-group/0/name": {"number", "string"},
+	"snmp/v3": {"empty object", "flag", "object"},
+	"snmp/v3/target-parameters": {"empty list", "list"},
+	"snmp/v3/target-parameters/0": {"object"},
+	"snmp/v3/target-parameters/0/name": {"number", "string"},
+	"snmp/v3/target-parameters/0/parameters": {"empty object", "flag", "object"},
+	"snmp/v3/target-parameters/0/parameters/message-processing-model": {"string"},
+	"snmp/v3/target-parameters/0/parameters/security-level": {"string"},
+	"snmp/v3/usm": {"empty object", "flag", "object"},
+	"snmp/v3/usm/local-engine": {"empty object", "flag", "object"},
+	"snmp/v3/usm/local-engine/user": {"empty list", "list"},
+	"snmp/v3/usm/local-engine/user/0": {"object"},
+	"snmp/v3/usm/local-engine/user/0/name": {"number", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-md5/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-md5": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-none/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-none": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha224/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha224": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha256/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha256": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha384/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha384": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha512/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha512": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/privacy-aes128/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/privacy-aes128": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/remote-engine/0": {"number", "object", "string"},
+	"snmp/v3/usm/remote-engine": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system": {"empty object", "flag", "object"},
+	"system/archival": {"empty object", "flag", "object"},
+	"system/archival/configuration": {"empty object", "flag", "object"},
+	"system/archival/configuration/archive-sites": {"empty list", "list"},
+	"system/archival/configuration/archive-sites/0": {"object"},
+	"system/archival/configuration/archive-sites/0/name": {"number", "string"},
+	"system/archival/configuration/transfer-on-commit": {"empty object", "flag", "object", "true"},
+	"system/authentication-order": {"empty list", "list", "string"},
+	"system/authentication-order/0": {"string"},
+	"system/login": {"empty object", "flag", "object"},
+	"system/login/class": {"empty list", "list"},
+	"system/login/class/0": {"object"},
+	"system/login/class/0/idle-timeout": {"number", "string"},
+	"system/login/class/0/name": {"number", "string"},
+	"system/login/message": {"string"},
+	"system/login/password": {"empty object", "flag", "object"},
+	"system/login/password/minimum-length": {"number", "string"},
+	"system/login/password/minimum-lower-cases": {"number", "string"},
+	"system/login/password/minimum-numerics": {"number", "string"},
+	"system/login/password/minimum-punctuations": {"number", "string"},
+	"system/login/password/minimum-upper-cases": {"number", "string"},
+	"system/login/retry-options": {"empty object", "flag", "object"},
+	"system/login/retry-options/lockout-period": {"number", "string"},
+	"system/login/retry-options/tries-before-disconnect": {"number", "string"},
+	"system/login/user": {"empty list", "list"},
+	"system/login/user/0": {"object"},
+	"system/login/user/0/name": {"number", "string"},
+	"system/login/user/0/authentication/0": {"number", "object", "string"},
+	"system/login/user/0/authentication": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/login/user/0/class": {"string"},
+	"system/master-password/0": {"number", "object", "string"},
+	"system/master-password": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/ntp": {"empty object", "flag", "object"},
+	"system/ntp/authentication-key": {"empty list", "list"},
+	"system/ntp/authentication-key/0": {"object"},
+	"system/ntp/authentication-key/0/name": {"number", "string"},
+	"system/ntp/authentication-key/0/type": {"string"},
+	"system/ntp/server": {"empty list", "list"},
+	"system/ntp/server/0": {"object"},
+	"system/ntp/server/0/name": {"number", "string"},
+	"system/ntp/server/0/key": {"number", "string"},
+	"system/ntp/trusted-key": {"empty list", "list"},
+	"system/ntp/trusted-key/0": {"number", "string"},
+	"system/radius-server": {"empty list", "list"},
+	"system/radius-server/0": {"object"},
+	"system/radius-server/0/name": {"number", "string"},
+	"system/services": {"empty object", "flag", "object"},
+	"system/services/finger/0": {"number", "object", "string"},
+	"system/services/finger": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/ssh": {"empty object", "flag", "object"},
+	"system/services/ssh/ciphers": {"empty list", "list", "string"},
+	"system/services/ssh/ciphers/0": {"string"},
+	"system/services/ssh/connection-limit": {"number", "string"},
+	"system/services/ssh/macs": {"empty list", "list", "string"},
+	"system/services/ssh/macs/0": {"string"},
+	"system/services/ssh/protocol-version": {"empty list", "list", "string"},
+	"system/services/ssh/protocol-version/0": {"string"},
+	"system/services/telnet/0": {"number", "object", "string"},
+	"system/services/telnet": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/xnm-clear-text/0": {"number", "object", "string"},
+	"system/services/xnm-clear-text": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/syslog": {"empty object", "flag", "object"},
+	"system/syslog/archive": {"empty object", "flag", "object"},
+	"system/syslog/archive/files": {"number", "string"},
+	"system/syslog/archive/size": {"number", "string"},
+	"system/syslog/file": {"empty list", "list"},
+	"system/syslog/file/0": {"object"},
+	"system/syslog/file/0/name": {"number", "string"},
+	"system/syslog/file/0/archive": {"empty object", "flag", "object"},
+	"system/syslog/file/0/archive/files": {"number", "string"},
+	"system/syslog/file/0/archive/size": {"number", "string"},
+	"system/syslog/file/0/contents": {"empty list", "list"},
+	"system/syslog/file/0/contents/0": {"object"},
+	"system/syslog/file/0/contents/0/any": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/name": {"number", "string"},
+	"system/syslog/host": {"empty list", "list"},
+	"system/syslog/host/0": {"object"},
+	"system/syslog/host/0/contents": {"empty list", "list"},
+	"system/syslog/host/0/contents/0": {"object"},
+	"system/syslog/host/0/contents/0/alert": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/any": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/critical": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/emergency": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/error": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/name": {"number", "string"},
+	"system/syslog/host/0/contents/0/notice": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/warning": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/name": {"number", "string"},
+	"system/tacplus-server": {"empty list", "list"},
+	"system/tacplus-server/0": {"object"},
+	"system/tacplus-server/0/name": {"number", "string"},
+	"system/time-zone": {"string"},
 }
 
-_unreadable_member("key", v) if {
-	not is_array(v)
-	not is_object(v)
-	not _ident_ok(v)
+# entries that the rules find by an identifier: path -> the keys that can carry it
+_entry_identifiers := {
+	"firewall/family/inet/filter/0": ["name"],
+	"firewall/filter/0": ["name"],
+	"firewall/policer/0": ["name"],
+	"interfaces/interface/0": ["name"],
+	"system/login/class/0": ["name"],
+	"system/ntp/authentication-key/0": ["name"],
+	"system/syslog/file/0/contents/0": ["name"],
+	"system/syslog/host/0": ["name"],
+	"system/syslog/host/0/contents/0": ["name"],
 }
 
-_unreadable_member("key", v) if v == {}
+# objects the rules read under every key, and the keys they read at any depth
+_any_key_parents := []
 
-_unreadable_member("key", v) if v == []
-
-_unreadable_element(x, v) if {
-	v == null
-	count(x) != 1
-}
-
-_unreadable_element(_, v) if is_boolean(v)
-
-_unreadable_element(_, v) if v == ""
-
-_unreadable_element(_, v) if {
-	is_object(v)
-	not _cfg_has_value(v)
-}
-
-_unreadable_element(x, v) if {
-	v != null
-	not is_object(v)
-	some w in x
-	is_object(w)
-}
-
-_ident_ok(v) if {
-	is_string(v)
-	v != ""
-}
-
-# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
-# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
-# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
-# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
-_value_list_keys := {"authentication-order", "ciphers", "destination-address", "input-list", "macs", "member", "protocol-version", "source-address", "trusted-key"}
-
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	count(p) > 0
-	not _in_attr(p)
-	p[count(p) - 1] in _value_list_keys
-	is_array(x)
-	some i, v in x
-	not _value_ok(v)
-	not _flag_null(p, x, v)
-}
-
-# [null] as the whole value is Junos' valueless statement. Under a key the rules read as a list of values it is damage,
-# except where the same word is also a statement of its own: `infinity` (spt-threshold infinity), the `interface` of
-# source-nat (`source-nat interface;`) and a protocol under `protocols` (`protocols { rip; }`)
-_flag_null_keys := {"infinity"}
-
-_flag_null_parents := {"source-nat", "protocols", "family"}
-
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	p[count(p) - 1] in _flag_null_keys
-}
-
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	_parent_key(p) in _flag_null_parents
-}
-
-_parent_key(p) := ks[count(ks) - 1] if {
-	ks := [s | some s in array.slice(p, 0, count(p) - 1); is_string(s)]
-	count(ks) > 0
-}
-
-_value_ok(v) if {
-	is_string(v)
-	v != ""
-}
-
-_value_ok(v) if is_number(v)
-
-_value_ok(v) if {
-	is_object(v)
-	_ident_ok(object.get(v, "name", null))
-}
-
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "list_name", null))
-}
-
-# route-filter and source-address-filter entries carry their prefix as "address"
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "address", null))
-}
-
-_ident_ok(v) if is_number(v)
-
-# an object has a leaf that is not null
-_cfg_has_value(v) if {
-	walk(v, [_, y])
-	not is_object(y)
-	not is_array(y)
-	y != null
-}
-
-_cfg_path(p, k) := concat(".", array.concat([sprintf("%v", [s]) | some s in p], [sprintf("%v", [k])]))
+_any_depth_keys := set()
 
 _cfg := input.config if is_object(input.config)
 
@@ -297,7 +462,7 @@ _cfg := input.config if is_object(input.config)
 _full if {
 	input.collection_status.config == "ok"
 	is_object(_cfg.system)
-	count(object.keys(_cfg.system)) > 0
+	count([k | some k in object.keys(_cfg.system); not startswith(k, "@")]) > 0
 }
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
@@ -589,6 +754,11 @@ _ntp_authenticated(types) if {
 		_str_in(key, ["type"]) in types
 	}
 }
+
+# class-of-service interfaces: {"interface": [...]} in display json, or the list itself in the simplified form
+_cos_interfaces := _entries(["class-of-service", "interfaces"]) if is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := _entries(["class-of-service", "interfaces", "interface"]) if not is_array(_at(["class-of-service", "interfaces"]))
 
 # ── interfaces / filters ───────────────────────────────────────────────────────────────────────
 _ifaces := _entries(["interfaces", "interface"])

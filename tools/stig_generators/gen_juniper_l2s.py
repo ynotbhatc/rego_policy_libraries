@@ -16,7 +16,7 @@ Interface ranges (interfaces.interface-range[]) count as interfaces; a declared 
 (member[] names; collectors expand member-range into member names).
 """
 import copy
-from gen_juniper_lib import A, C, D, FULL, Fx, M, MA, NA_FEATURE, S, seq, spec
+from gen_juniper_lib import cos_display_json, A, C, D, FULL, Fx, M, MA, NA_FEATURE, S, seq, spec
 
 L2_HELPERS = r'''
 # ── layer 2 ────────────────────────────────────────────────────────────────────────────────────
@@ -314,7 +314,7 @@ def l2s_rules():
                             [S("protocols.mvrp", {"interface": [{"name": "ae0"}]})], full=True, reads="protocols.mvrp"),
         "JUEX-L2-000040": MA(M([['count(_entries(["class-of-service", "schedulers"])) > 0',
                                  'count(_entries(["class-of-service", "scheduler-maps"])) > 0',
-                                 'some ci in _entries(["class-of-service", "interfaces"])', '_str_in(ci, ["scheduler-map"])']],
+                                 'some ci in _cos_interfaces', '_str_in(ci, ["scheduler-map"])']],
                                "class-of-service schedulers and scheduler-maps must be configured and a scheduler-map applied to an interface",
                                [D("class-of-service"), D("class-of-service.interfaces")], reads="class-of-service"),
                              "qos_policy_meets_mission_priorities",
@@ -527,6 +527,7 @@ _disabled_unit_ok(x, uv) if {
 
 def l2s_probes():
     return [
+        ("JUEX-L2-000040", cos_display_json(), "Not_a_Finding"),
         ("JUEX-L2-000020", decl(user_facing_interfaces="ge-0/0/0"), "Open"),           # wrong type
         # a wrongly typed unit list is not "no trunk"
         ("JUEX-L2-000210", Fx(lambda c: [i.__setitem__("unit", i["unit"][0]) for i in c["interfaces"]["interface"] if i["name"] == "ae0"]), "Open"),

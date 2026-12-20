@@ -99,13 +99,11 @@ green_fixture := {
 						"ecdh-sha2-nistp256",
 					],
 					"connection-limit": 1,
-					"rate-limit": 4,
 				},
 				"netconf": {
-					"ssh": {
-						"connection-limit": 1,
-						"rate-limit": 4,
-					},
+					"ssh": [
+						null,
+					],
 					"rfc-compliant": [
 						null,
 					],
@@ -251,11 +249,6 @@ green_fixture := {
 						},
 					},
 				],
-			},
-			"health-monitor": {
-				"interval": 300,
-				"rising-threshold": 75,
-				"falling-threshold": 74,
 			},
 		},
 		"interfaces": {
@@ -1785,11 +1778,11 @@ test_partial_or_empty_fetch_gives_no_feature_not_applicable if {
 }
 
 test_differential_01_r_juni_nd_001120 if {
-	juniper_router_ndm.core.status_r_juni_nd_001120 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3", "config/snmp/health-monitor"]), {"config": {"snmp": {"community": ["public"]}}})
+	juniper_router_ndm.core.status_r_juni_nd_001120 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3"]), {"config": {"snmp": {"community": ["public"]}}})
 }
 
 test_differential_02_r_juni_nd_001130 if {
-	juniper_router_ndm.core.status_r_juni_nd_001130 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3", "config/snmp/health-monitor"]), {"config": {"snmp": {"community": {"name": "public"}}}})
+	juniper_router_ndm.core.status_r_juni_nd_001130 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3"]), {"config": {"snmp": {"community": {"name": "public"}}}})
 }
 
 test_differential_03_r_juni_nd_001030 if {

@@ -99,7 +99,6 @@ green_fixture := {
 						"ecdh-sha2-nistp256",
 					],
 					"connection-limit": 4,
-					"rate-limit": 4,
 					"no-tcp-forwarding": [
 						null,
 					],
@@ -107,10 +106,9 @@ green_fixture := {
 					"client-alive-interval": 10,
 				},
 				"netconf": {
-					"ssh": {
-						"connection-limit": 1,
-						"rate-limit": 4,
-					},
+					"ssh": [
+						null,
+					],
 					"rfc-compliant": [
 						null,
 					],
@@ -192,34 +190,16 @@ green_fixture := {
 				],
 			},
 			"ntp": {
-				"authentication-key": [
-					{
-						"name": 1,
-						"type": "sha256",
-						"value": "$9$placeholder",
-					},
-					{
-						"name": 2,
-						"type": "sha256",
-						"value": "$9$placeholder",
-					},
-				],
 				"server": [
 					{
 						"name": "192.0.2.31",
-						"key": 1,
 						"prefer": [
 							null,
 						],
 					},
 					{
 						"name": "192.0.2.32",
-						"key": 2,
 					},
-				],
-				"trusted-key": [
-					1,
-					2,
 				],
 			},
 			"archival": {
@@ -305,11 +285,6 @@ green_fixture := {
 						],
 					},
 				],
-			},
-			"health-monitor": {
-				"interval": 300,
-				"rising-threshold": 75,
-				"falling-threshold": 74,
 			},
 		},
 		"interfaces": {
@@ -2317,11 +2292,11 @@ test_partial_or_empty_fetch_gives_no_feature_not_applicable if {
 }
 
 test_differential_01_r_jusx_dm_000146 if {
-	juniper_srx_sg_ndm.core.status_r_jusx_dm_000146 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3", "config/snmp/health-monitor"]), {"config": {"snmp": {"community": ["public"]}}})
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000146 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3"]), {"config": {"snmp": {"community": ["public"]}}})
 }
 
 test_differential_02_r_jusx_dm_000149 if {
-	juniper_srx_sg_ndm.core.status_r_jusx_dm_000149 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/health-monitor", "config/snmp/v3/notify-filter", "config/snmp/v3/usm/local-engine/user"]), {"config": {"snmp": {"v3": {"usm": {"local-engine": {"user": {"name": "nms"}}}}}}})
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000149 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3/notify-filter", "config/snmp/v3/usm/local-engine/user"]), {"config": {"snmp": {"v3": {"usm": {"local-engine": {"user": {"name": "nms"}}}}}}})
 }
 
 test_differential_03_r_jusx_dm_000001 if {

@@ -787,9 +787,16 @@ def router_rules():
     return r
 
 
+def drop_unread(c):
+    """the numbers of the shared base that only the EX rules read: a pass fixture holds no fact its rules do not judge"""
+    del c["snmp"]["health-monitor"], c["system"]["services"]["ssh"]["rate-limit"]
+    c["system"]["services"]["netconf"] = {"ssh": [None], "rfc-compliant": [None]}
+
+
 def router_base():
     b = base_config("lo0")
     c = b["config"]
+    drop_unread(c)
     c["system"]["master-password"] = {"password-configured": [None]}
     c["system"]["syslog"]["file"][0]["archive"] = {"size": 1000000, "files": 12}
     c["security"] = {"pki": {"ca-profile": [{"name": "DOD_CA", "ca-identity": "ca.example.com"}]}}
@@ -1255,6 +1262,8 @@ _ssh_limit_ok(n) if {
 def srx_base():
     b = base_config("fxp0")
     c = b["config"]
+    drop_unread(c)
+    c["system"]["ntp"] = {"server": [{"name": "192.0.2.31", "prefer": [None]}, {"name": "192.0.2.32"}]}
     c["version"] = "21.2R3-S4"
     c["system"]["authentication-order"] = ["radius"]
     c["system"]["login"]["password"]["change-type"] = "character-sets"

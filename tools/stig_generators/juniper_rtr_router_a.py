@@ -22,7 +22,11 @@ _rt_copp if {
 	count(pols) >= 2
 }
 
-_rt_copp if count(object.keys(object.get(_cfg, ["system", "ddos-protection", "protocols"], {}))) > 0
+_rt_copp if {
+	ps := _at(["system", "ddos-protection", "protocols"])
+	is_object(ps)
+	count([k | some k in object.keys(ps); not startswith(k, "@")]) > 0
+}
 
 # lo0 chain: a term dropping fragmented ICMP before any term that may permit ICMP
 _rt_icmp_frag_drop if {

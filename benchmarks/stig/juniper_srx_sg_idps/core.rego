@@ -51,9 +51,11 @@ _collected(path) if object.get(input, path, null) != null
 
 # ── readability of input.config: one document-level gate. Every status below depends on it, so an unreadable
 # configuration leaves no rule Not_a_Finding or Not_Applicable, absence rules and Not_Applicable clauses included.
-# Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
-# boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
-# a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
+# _read_shapes states what IS readable: for every path the rules of this module read, the kinds of value their readers
+# handle. Anything else at such a path makes the configuration unreadable; a path no rule reads does not matter. The table
+# is derived from the rules below at generation (tools/stig_generators/gen_juniper_shapes.py), not kept by hand.
+# Both documented forms are readable: `show configuration | display json` ([null] for a statement without a value, "@"
+# attributes) and the simplified object form (true or {} for a statement without a value).
 _config_readable if {
 	is_object(input.config)
 	count(_unreadable_paths) == 0
@@ -67,71 +69,158 @@ _unreadable_paths contains "config" if {
 	not is_object(c)
 }
 
-_unreadable_paths contains _cfg_path(p, k) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
-	is_object(x)
-	some k, v in x
-	not startswith(k, "@")
-	_unreadable_member(k, v)
+_unreadable_paths contains _cfg_path(p) if {
+	some [p, pattern, x] in _read_values
+	not _readable_at(pattern, x)
+	not _valueless(p, x)
 }
 
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
+# the null of a [null] is judged with its list: the statement is a "flag"
+_valueless(p, null) if object.get(input.config, array.slice(p, 0, count(p) - 1), null) == [null]
+
+# every value at a path the rules read. A path in the notation of _read_shapes: the steps joined with "/", 0 for any entry
+# of a list
+_read_values := array.concat(
+	array.concat(
+		[[p, pattern, x] |
+			is_object(input.config)
+			walk(input.config, [p, x])
+			pattern := concat("/", _steps(p))
+			_read_shapes[pattern]
+		],
+		[[p, pattern, x] |
+			is_object(input.config)
+			count(_any_key_parents) > 0
+			walk(input.config, [p, x])
+			p[0] in {any_key.parent[0] | some any_key in _any_key_parents}
+			some pattern in _any_key_patterns(_steps(p))
+			_read_shapes[pattern]
+		],
+	),
+	[[p, pattern, x] |
+		is_object(input.config)
+		count(_any_depth_keys) > 0
+		walk(input.config, [q, o])
+		is_object(o)
+		some key in _any_depth_keys
+		walk(o[key], [r, x])
+		pattern := concat("/", array.concat(["**", key], _steps(r)))
+		_read_shapes[pattern]
+		p := array.concat(q, array.concat([key], r))
+	],
+)
+
+_steps(p) := [s | some k in p; s := _step(k)]
+
+_step(s) := s if is_string(s)
+
+_step(s) := "0" if is_number(s)
+
+_patterns(p) := {x | some x in (({concat("/", _steps(p))} | _any_key_patterns(_steps(p))) | _any_depth_patterns(p)); _read_shapes[x]}
+
+# "*" in a pattern: the rules read every key of that object (not its "@" attributes)
+_any_key_patterns(steps) := {x |
+	some any_key in _any_key_parents
+	n := count(any_key.parent)
+	count(steps) > n
+	array.slice(steps, 0, n) == any_key.parent
+	not startswith(steps[n], "@")
+	not steps[n] in any_key.except
+	x := concat("/", array.concat(array.concat(any_key.parent, [any_key.step]), array.slice(steps, n + 1, count(steps))))
+}
+
+# "**" in a pattern: the rules read that key at any depth
+_any_depth_patterns(p) := {x |
+	some i, k in p
+	k in _any_depth_keys
+	x := concat("/", array.concat(["**"], _steps(array.slice(p, i, count(p)))))
+}
+
+# the kind of a value; null, false and "" have none and are never readable
+_kind(x) := "flag" if x == [null]
+
+_kind(x) := "list" if {
 	is_array(x)
-	some i, v in x
-	_unreadable_element(x, v)
+	x != [null]
+	count(x) > 0
 }
 
-# Junos attribute objects: every key that starts with "@" ("@", "@name", "@host-name") and everything under it
-# (protect, comment, active, inactive, "@key": [null, {"inactive": true}] for one value of a list) is not configuration
-_in_attr(p) if {
-	some s in p
-	is_string(s)
-	startswith(s, "@")
-}
+_kind(x) := "empty list" if x == []
 
-_unreadable_member(_, v) if v == null
-
-_unreadable_member(k, v) if {
-	is_boolean(v)
-	not k in {"inactive", "active"}
-}
-
-_unreadable_member(k, v) if {
-	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
-	not _ident_ok(v)
-	not _named_list(k, v)
-}
-
-# `name` is also the keyword of a few named lists (routing-options transport-class name): a list of objects, each named
-_named_list("name", v) if {
-	is_array(v)
-	count(v) > 0
-	every e in v { _ident_ok(e.name) }
-}
-
-# What an attribute object says about activation decides whether the statement counts, so it must be readable: `inactive`
-# a boolean, `active` true. The same holds for the per-value form ("@key": [null, {"inactive": true}]); the rules read a
-# list of values whole, so under a key they read one switched-off value leaves the list unreadable for them.
-_unreadable_paths contains _cfg_path(p, k) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
+_kind(x) := "object" if {
 	is_object(x)
-	not _in_attr(p)
+	count(x) > 0
+}
+
+_kind(x) := "empty object" if x == {}
+
+_kind(x) := "string" if {
+	is_string(x)
+	x != ""
+}
+
+_kind(x) := "number" if is_number(x)
+
+_kind(x) := "true" if x == true
+
+_readable_at(pattern, x) if {
+	_kind(x) in _read_shapes[pattern]
+	not _unnamed(pattern, x)
+	not _empty_row(pattern, x)
+}
+
+# an entry the rules find by its identifier (name; list_name or address where the rules read those) must carry one
+_unnamed(pattern, x) if {
+	is_object(x)
+	ids := _entry_identifiers[pattern]
+	count([k | some k in ids; _ident_ok(object.get(x, k, null))]) == 0
+}
+
+# an entry of a list says something besides its "@" attributes
+_empty_row(pattern, x) if {
+	is_object(x)
+	endswith(pattern, "/0")
+	count([k | some k, _ in x; not startswith(k, "@")]) == 0
+}
+
+_ident_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+_ident_ok(v) if is_number(v)
+
+# Junos attribute objects ("@" inside a container, "@<leaf>" beside a leaf) are not configuration, but what they say about
+# activation decides whether a statement counts, so at a path the rules read it must be readable: `inactive` a boolean,
+# `active` true. A list of values has one entry per value ("@key": [null, {"comment": "..."}]); the
+# rules read such a list whole, so one switched-off value leaves it unreadable for them.
+_unreadable_paths contains _cfg_path(p) if {
+	some [p, k, v] in _attribute_values
+	some pattern in _patterns(_marked(p, k))
+	not _attribute_ok(pattern, k, v)
+}
+
+_attribute_values := [[p, k, v] |
+	is_object(input.config)
+	walk(input.config, [q, x])
+	is_object(x)
 	some k, v in x
 	startswith(k, "@")
-	not _attribute_ok(k, v)
-}
+	p := array.concat(q, [k])
+]
 
-_attribute_ok(_, v) if _markers_ok(v)
+# the statement an attribute object belongs to
+_marked(p, "@") := array.slice(p, 0, count(p) - 1)
 
-_attribute_ok(k, v) if {
+_marked(p, k) := array.concat(array.slice(p, 0, count(p) - 1), [substring(k, 1, -1)]) if k != "@"
+
+_attribute_ok(_, _, v) if _markers_ok(v)
+
+_attribute_ok(pattern, k, v) if {
+	k != "@"
+	"list" in _read_shapes[pattern]
 	is_array(v)
-	every e in v { _value_marker_ok(k, e) }
+	every e in v { _value_marker_ok(e) }
 }
 
 _markers_ok(v) if {
@@ -156,132 +245,104 @@ _marker_readable(k, w) if {
 	w == false
 }
 
-_value_marker_ok(_, e) if e == null
+_value_marker_ok(e) if e == null
 
-_value_marker_ok(k, e) if {
+_value_marker_ok(e) if {
 	_markers_ok(e)
-	not _switched_off_value(k, e)
+	object.get(e, "inactive", false) == false
 }
 
-_switched_off_value(k, e) if {
-	e.inactive == true
-	substring(k, 1, -1) in _value_list_keys
+_cfg_path(p) := concat(".", [sprintf("%v", [s]) | some s in p])
+
+# derived from the rules of this module: path -> the kinds of value its readers handle
+_read_shapes := {
+	"security": {"empty object", "flag", "object"},
+	"security/alarms": {"empty object", "flag", "object"},
+	"security/alarms/potential-violation": {"empty object", "flag", "object"},
+	"security/alarms/potential-violation/idp": {"empty object", "flag", "object", "true"},
+	"security/idp": {"empty object", "flag", "object"},
+	"security/idp/active-policy": {"string"},
+	"security/idp/custom-attack": {"empty list", "list"},
+	"security/idp/custom-attack/0": {"object"},
+	"security/idp/custom-attack/0/attack-type": {"empty object", "flag", "object"},
+	"security/idp/custom-attack/0/attack-type/anomaly/0": {"number", "object", "string"},
+	"security/idp/custom-attack/0/attack-type/anomaly": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"security/idp/custom-attack/0/name": {"number", "string"},
+	"security/idp/default-policy": {"string"},
+	"security/idp/dynamic-attack-group": {"empty list", "list"},
+	"security/idp/dynamic-attack-group/0": {"object"},
+	"security/idp/dynamic-attack-group/0/name": {"number", "string"},
+	"security/idp/idp-policy": {"empty list", "list"},
+	"security/idp/idp-policy/0": {"object"},
+	"security/idp/idp-policy/0/name": {"number", "string"},
+	"security/idp/idp-policy/0/rulebase-ips": {"empty object", "flag", "object"},
+	"security/idp/idp-policy/0/rulebase-ips/rule": {"empty list", "list"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0": {"object"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/name": {"number", "string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match": {"empty object", "flag", "object"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks": {"empty object", "flag", "object"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/custom-attack-groups/0": {"number", "object", "string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/custom-attack-groups": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/custom-attacks": {"empty list", "list", "string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/custom-attacks/0": {"string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/dynamic-attack-groups/0": {"number", "object", "string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/dynamic-attack-groups": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/predefined-attack-groups": {"empty list", "list", "string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/predefined-attack-groups/0": {"string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/predefined-attacks/0": {"number", "object", "string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/match/attacks/predefined-attacks": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/then": {"empty object", "flag", "object"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/action": {"empty object", "flag", "object"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/notification": {"empty object", "flag", "object"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/notification/log-attacks": {"empty object", "flag", "object"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/notification/log-attacks/alert/0": {"number", "object", "string"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/notification/log-attacks/alert": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"security/idp/idp-policy/0/rulebase-ips/rule/0/then/severity": {"string"},
+	"security/idp/security-package": {"empty object", "flag", "object"},
+	"security/idp/security-package/automatic": {"empty object", "flag", "object"},
+	"security/idp/security-package/automatic/enable": {"empty object", "flag", "object", "true"},
+	"security/policies": {"empty object", "flag", "object"},
+	"security/policies/global": {"empty object", "flag", "object"},
+	"security/policies/global/policy": {"empty list", "list"},
+	"security/policies/global/policy/0": {"object"},
+	"security/policies/global/policy/0/name": {"number", "string"},
+	"security/policies/global/policy/0/then": {"empty object", "flag", "object"},
+	"security/policies/global/policy/0/then/permit": {"empty object", "flag", "object"},
+	"security/policies/global/policy/0/then/permit/application-services": {"empty object", "flag", "object"},
+	"security/policies/global/policy/0/then/permit/application-services/idp": {"empty object", "flag", "object", "true"},
+	"security/policies/global/policy/0/then/permit/application-services/idp-policy": {"string"},
+	"security/policies/policy": {"empty list", "list"},
+	"security/policies/policy/0": {"object"},
+	"security/policies/policy/0/name": {"number", "string"},
+	"security/policies/policy/0/from-zone-name": {"string"},
+	"security/policies/policy/0/policy": {"empty list", "list"},
+	"security/policies/policy/0/policy/0": {"object"},
+	"security/policies/policy/0/policy/0/name": {"number", "string"},
+	"security/policies/policy/0/policy/0/then": {"empty object", "flag", "object"},
+	"security/policies/policy/0/policy/0/then/permit": {"empty object", "flag", "object"},
+	"security/policies/policy/0/policy/0/then/permit/application-services": {"empty object", "flag", "object"},
+	"security/policies/policy/0/policy/0/then/permit/application-services/idp": {"empty object", "flag", "object", "true"},
+	"security/policies/policy/0/policy/0/then/permit/application-services/idp-policy": {"string"},
+	"security/policies/policy/0/to-zone-name": {"string"},
+	"security/utm": {"empty object", "flag", "object"},
+	"security/utm/feature-profile": {"empty object", "flag", "object"},
+	"security/utm/feature-profile/anti-virus/0": {"number", "object", "string"},
+	"security/utm/feature-profile/anti-virus": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"security/utm/utm-policy": {"empty list", "list"},
+	"security/utm/utm-policy/0": {"object"},
+	"security/utm/utm-policy/0/name": {"number", "string"},
 }
 
-_unreadable_member("key", v) if {
-	not is_array(v)
-	not is_object(v)
-	not _ident_ok(v)
+# entries that the rules find by an identifier: path -> the keys that can carry it
+_entry_identifiers := {
+	"security/idp/custom-attack/0": ["name"],
+	"security/idp/idp-policy/0": ["name"],
 }
 
-_unreadable_member("key", v) if v == {}
+# objects the rules read under every key, and the keys they read at any depth
+_any_key_parents := []
 
-_unreadable_member("key", v) if v == []
-
-_unreadable_element(x, v) if {
-	v == null
-	count(x) != 1
-}
-
-_unreadable_element(_, v) if is_boolean(v)
-
-_unreadable_element(_, v) if v == ""
-
-_unreadable_element(_, v) if {
-	is_object(v)
-	not _cfg_has_value(v)
-}
-
-_unreadable_element(x, v) if {
-	v != null
-	not is_object(v)
-	some w in x
-	is_object(w)
-}
-
-_ident_ok(v) if {
-	is_string(v)
-	v != ""
-}
-
-# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
-# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
-# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
-# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
-_value_list_keys := {"authentication-order", "custom-attacks", "destination-address", "input-list", "member", "predefined-attack-groups", "protocol-version", "source-address", "trusted-key"}
-
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	count(p) > 0
-	not _in_attr(p)
-	p[count(p) - 1] in _value_list_keys
-	is_array(x)
-	some i, v in x
-	not _value_ok(v)
-	not _flag_null(p, x, v)
-}
-
-# [null] as the whole value is Junos' valueless statement. Under a key the rules read as a list of values it is damage,
-# except where the same word is also a statement of its own: `infinity` (spt-threshold infinity), the `interface` of
-# source-nat (`source-nat interface;`) and a protocol under `protocols` (`protocols { rip; }`)
-_flag_null_keys := {"infinity"}
-
-_flag_null_parents := {"source-nat", "protocols", "family"}
-
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	p[count(p) - 1] in _flag_null_keys
-}
-
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	_parent_key(p) in _flag_null_parents
-}
-
-_parent_key(p) := ks[count(ks) - 1] if {
-	ks := [s | some s in array.slice(p, 0, count(p) - 1); is_string(s)]
-	count(ks) > 0
-}
-
-_value_ok(v) if {
-	is_string(v)
-	v != ""
-}
-
-_value_ok(v) if is_number(v)
-
-_value_ok(v) if {
-	is_object(v)
-	_ident_ok(object.get(v, "name", null))
-}
-
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "list_name", null))
-}
-
-# route-filter and source-address-filter entries carry their prefix as "address"
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "address", null))
-}
-
-_ident_ok(v) if is_number(v)
-
-# an object has a leaf that is not null
-_cfg_has_value(v) if {
-	walk(v, [_, y])
-	not is_object(y)
-	not is_array(y)
-	y != null
-}
-
-_cfg_path(p, k) := concat(".", array.concat([sprintf("%v", [s]) | some s in p], [sprintf("%v", [k])]))
+_any_depth_keys := set()
 
 _cfg := input.config if is_object(input.config)
 
@@ -290,7 +351,7 @@ _cfg := input.config if is_object(input.config)
 _full if {
 	input.collection_status.config == "ok"
 	is_object(_cfg.system)
-	count(object.keys(_cfg.system)) > 0
+	count([k | some k in object.keys(_cfg.system); not startswith(k, "@")]) > 0
 }
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
@@ -583,6 +644,11 @@ _ntp_authenticated(types) if {
 	}
 }
 
+# class-of-service interfaces: {"interface": [...]} in display json, or the list itself in the simplified form
+_cos_interfaces := _entries(["class-of-service", "interfaces"]) if is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := _entries(["class-of-service", "interfaces", "interface"]) if not is_array(_at(["class-of-service", "interfaces"]))
+
 # ── interfaces / filters ───────────────────────────────────────────────────────────────────────
 _ifaces := _entries(["interfaces", "interface"])
 
@@ -729,7 +795,7 @@ _action(r) := k if {
 	a := _get(r, ["then", "action"])
 	is_object(a)
 	some k in object.keys(a)
-	k != "@"
+	not startswith(k, "@")
 }
 
 _blocking := {"drop-packet", "drop-connection", "close-client", "close-server", "close-client-and-server"}
@@ -828,7 +894,7 @@ finding_r_jusx_ip_000002 := {
 	"vuln_id": "V-214611",
 	"stig_id": "JUSX-IP-000002",
 	"severity": "CAT II",
-	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must enforce approved authorizations by restricting or blocking the flow of harmful or suspicious communications traffic within the network as defined in the PPSM CAL and vuln",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must enforce approved authorizations by restricting or blocking the flow of harmful or suspicious communications traffic within the network as defined in the PPSM CAL and vulnerability assessments.",
 	"check_type": "attestation",
 	"status": status_r_jusx_ip_000002,
 	"detail": detail_r_jusx_ip_000002,
@@ -869,7 +935,7 @@ finding_r_jusx_ip_000003 := {
 	"vuln_id": "V-214612",
 	"stig_id": "JUSX-IP-000003",
 	"severity": "CAT II",
-	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must restrict or block harmful or suspicious communications traffic between interconnected networks based on attribute- and content-based inspection of the source, destination",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must restrict or block harmful or suspicious communications traffic between interconnected networks based on attribute- and content-based inspection of the source, destination, headers, and/or content of the communications traffic.",
 	"check_type": "machine",
 	"status": status_r_jusx_ip_000003,
 	"detail": detail_r_jusx_ip_000003,
@@ -1071,7 +1137,7 @@ finding_r_jusx_ip_000008 := {
 	"vuln_id": "V-214617",
 	"stig_id": "JUSX-IP-000008",
 	"severity": "CAT II",
-	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must detect, at a minimum, mobile code that is unsigned or exhibiting unusual behavior, has not undergone a risk assessment, or is prohibited for use based on a risk assessmen",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must detect, at a minimum, mobile code that is unsigned or exhibiting unusual behavior, has not undergone a risk assessment, or is prohibited for use based on a risk assessment.",
 	"check_type": "machine",
 	"status": status_r_jusx_ip_000008,
 	"detail": detail_r_jusx_ip_000008,
@@ -1154,7 +1220,7 @@ finding_r_jusx_ip_000010 := {
 	"vuln_id": "V-214619",
 	"stig_id": "JUSX-IP-000010",
 	"severity": "CAT I",
-	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must install updates for predefined signature objects, applications signatures, IDPS policy templates, and device software when new releases are available in accordance with o",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must install updates for predefined signature objects, applications signatures, IDPS policy templates, and device software when new releases are available in accordance with organizational configuration management policy and procedures.",
 	"check_type": "attestation",
 	"status": status_r_jusx_ip_000010,
 	"detail": detail_r_jusx_ip_000010,
@@ -1196,7 +1262,7 @@ finding_r_jusx_ip_000011 := {
 	"vuln_id": "V-214620",
 	"stig_id": "JUSX-IP-000011",
 	"severity": "CAT II",
-	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against data storage objects, including, at a minimum, databases, database records, q",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against data storage objects, including, at a minimum, databases, database records, queries, and fields.",
 	"check_type": "machine+attestation",
 	"status": status_r_jusx_ip_000011,
 	"detail": detail_r_jusx_ip_000011,
@@ -1238,7 +1304,7 @@ finding_r_jusx_ip_000012 := {
 	"vuln_id": "V-214621",
 	"stig_id": "JUSX-IP-000012",
 	"severity": "CAT II",
-	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against application objects, including, at a minimum, application URLs and applicatio",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against application objects, including, at a minimum, application URLs and application code.",
 	"check_type": "machine+attestation",
 	"status": status_r_jusx_ip_000012,
 	"detail": detail_r_jusx_ip_000012,
@@ -1280,7 +1346,7 @@ finding_r_jusx_ip_000013 := {
 	"vuln_id": "V-214622",
 	"stig_id": "JUSX-IP-000013",
 	"severity": "CAT II",
-	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, an",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and database fields.",
 	"check_type": "machine+attestation",
 	"status": status_r_jusx_ip_000013,
 	"detail": detail_r_jusx_ip_000013,
@@ -1321,7 +1387,7 @@ finding_r_jusx_ip_000014 := {
 	"vuln_id": "V-214623",
 	"stig_id": "JUSX-IP-000014",
 	"severity": "CAT II",
-	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against data storage objects, including, at a minimum, databases, database records, qu",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against data storage objects, including, at a minimum, databases, database records, queries, and fields.",
 	"check_type": "machine+attestation",
 	"status": status_r_jusx_ip_000014,
 	"detail": detail_r_jusx_ip_000014,
@@ -1362,7 +1428,7 @@ finding_r_jusx_ip_000015 := {
 	"vuln_id": "V-214624",
 	"stig_id": "JUSX-IP-000015",
 	"severity": "CAT II",
-	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against application objects, including, at a minimum, application URLs and application",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against application objects, including, at a minimum, application URLs and application code.",
 	"check_type": "machine+attestation",
 	"status": status_r_jusx_ip_000015,
 	"detail": detail_r_jusx_ip_000015,
@@ -1403,7 +1469,7 @@ finding_r_jusx_ip_000016 := {
 	"vuln_id": "V-214625",
 	"stig_id": "JUSX-IP-000016",
 	"severity": "CAT II",
-	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and",
+	"rule_title": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and database fields.",
 	"check_type": "machine+attestation",
 	"status": status_r_jusx_ip_000016,
 	"detail": detail_r_jusx_ip_000016,
@@ -1887,7 +1953,7 @@ finding_r_jusx_ip_000031 := {
 	"vuln_id": "V-214637",
 	"stig_id": "JUSX-IP-000031",
 	"severity": "CAT II",
-	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must either forward the traffic from inbound connections to be more deeply inspected for malicious code and Layer 7 threats, or the Antivirus and Unified Threat Management (UT",
+	"rule_title": "The Juniper Networks SRX Series Gateway IDPS must either forward the traffic from inbound connections to be more deeply inspected for malicious code and Layer 7 threats, or the Antivirus and Unified Threat Management (UTM) license must be installed, active, and policies and rules configured.",
 	"check_type": "machine",
 	"status": status_r_jusx_ip_000031,
 	"detail": detail_r_jusx_ip_000031,
