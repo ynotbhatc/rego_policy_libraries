@@ -49,11 +49,20 @@ test_secret_is_denied_wherever_it_is if {
 }
 
 test_every_spelling_of_all_hosts_is_denied if {
-	every hosts in ["all", "ALL", "*", ["all"], ["web", "all"], "web,all", "web:all", true, "{{ target | default('all') }}"] {
+	every hosts in ["all", "ALL", "*", ["all"], ["web", "all"], "web,all", "web:all", true, "{{ target | default('all') }}", "{{ target | d(\"all\") }}", ["web,all"], "{{ target }}:all"] {
 		_ids({"plays": [{"name": "p", "hosts": hosts}]}) == {"SENTINEL-ANS-002"}
 	}
-	every hosts in ["webservers", ["web", "db"], "all:&production", "all:!db", "*.example.com", "small", "{{ target }}", "{{ target | default('web') }}"] {
+	every hosts in ["webservers", ["web", "db"], "all:&production", "all:!db", "*.example.com", "small", "{{ target }}", "{{ target | default('web') }}", "{{ target | d('web') }}"] {
 		_ids({"plays": [{"name": "p", "hosts": hosts}]}) == set()
+	}
+}
+
+test_unknown_environment_is_production if {
+	every environment in ["production", "Production", "prod", "PRD", "developmnt", "", null, 7, ["development"]] {
+		_ids({"sentinel_environment": environment, "plays": [{"name": "p", "hosts": "all"}]}) == {"SENTINEL-ANS-002"}
+	}
+	every environment in ["development", "Staging", " lab ", "test"] {
+		_ids({"sentinel_environment": environment, "plays": [{"name": "p", "hosts": "all"}]}) == set()
 	}
 }
 

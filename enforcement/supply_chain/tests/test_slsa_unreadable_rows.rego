@@ -39,9 +39,21 @@ test_rows_that_cannot_be_read_are_findings if {
 	}
 	_denied(_set("/dependencies/packages", [{"name": "lib"}]), "lib has no version")
 	_denied(_set("/dependencies/packages", [{"name": "lib", "version": null}]), "lib has no version")
-	every bad in ["CVE-2026-0001", [null], null, {"cve_id": "CVE-2026-0001"}] {
+	every bad in ["CVE-2026-0001", [null], {"cve_id": "CVE-2026-0001"}] {
 		_denied(_set("/dependencies/packages", [{"name": "lib", "version": "1.0.0", "vulnerabilities": bad}]), "the vulnerabilities of lib")
 	}
+}
+
+test_vulnerabilities_that_were_not_collected_are_a_finding if {
+	_denied(_set("/dependencies/packages", [{"name": "lib", "version": "1.0.0"}]), "the vulnerabilities of lib were not collected")
+	_denied(_set("/dependencies/packages", [{"name": "lib", "version": "1.0.0", "vulnerabilities": null}]), "the vulnerabilities of lib were not collected")
+}
+
+# The id, the name and the severity are text for the message; a finding must not depend on them.
+test_finding_without_an_id_name_or_severity_is_kept if {
+	_denied(_set("/dependencies/packages", [{"name": "lib", "version": "1.0.0", "vulnerabilities": [{"severity": "CRITICAL", "cvss_score": 9.8}]}]), "lib@1.0.0 has critical CVE <no id>")
+	_denied(_set("/dependencies/packages", [{"name": "lib", "version": "1.0.0", "vulnerabilities": [{"cve_id": null, "cvss_score": 9.8}]}]), "lib@1.0.0 has known CVE <no id>")
+	_denied(_set("/dependencies/packages", [{"version": "^1", "vulnerabilities": []}]), "found in <unnamed>")
 }
 
 test_severity_is_read_in_any_case if {
@@ -51,7 +63,7 @@ test_severity_is_read_in_any_case if {
 }
 
 test_ordinary_package_rows_are_allowed if {
-	every packages in [[], [{"name": "lib", "version": "1.0.0"}], [{"name": "lib", "version": "1.0.0", "vulnerabilities": []}], [{"name": "lib", "version": "1.0.0", "vulnerabilities": [{"cve_id": "CVE-2026-0001", "cvss_score": 3.1, "severity": "LOW"}]}]] {
+	every packages in [[], [{"name": "lib", "version": "1.0.0", "vulnerabilities": []}], [{"name": "lib", "version": "1.0.0", "vulnerabilities": [{"cve_id": "CVE-2026-0001", "cvss_score": 3.1, "severity": "LOW"}]}]] {
 		gate.compliant with input as _set("/dependencies/packages", packages)
 	}
 }

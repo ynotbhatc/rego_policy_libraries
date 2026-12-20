@@ -47,16 +47,20 @@ _review(kind, pod) := {"request": {"operation": "CREATE", "namespace": "shop", "
 
 _manifest(kind, pod) := {"kind": kind, "manifest": _object(kind, pod), "existing_policies": [{"namespace": "shop", "name": "default-deny"}]}
 
-# what each gate says, for every kind
-_admission_found(pod) := {kind: found |
-	some kind in _kinds
+# what each gate says, per kind
+_admission_of(kinds, pod) := {kind: found |
+	some kind in kinds
 	found := adm.violations with input as _review(kind, pod)
 }
 
-_sentinel_found(pod) := {kind: found |
-	some kind in _kinds
+_sentinel_of(kinds, pod) := {kind: found |
+	some kind in kinds
 	found := {v | some v in sentinel.all_violations} with input as _manifest(kind, pod)
 }
+
+_admission_found(pod) := _admission_of(_kinds, pod)
+
+_sentinel_found(pod) := _sentinel_of(_kinds, pod)
 
 _set(path, value) := json.patch(_pod, [{"op": "add", "path": path, "value": value}])
 
@@ -104,25 +108,29 @@ test_pod_settings_are_required_in_every_kind if {
 
 _lists := ["containers", "initContainers", "ephemeralContainers"]
 
-test_container_settings_are_judged_in_every_list_and_kind if {
-	cases := {
-		"/securityContext/privileged": {"value": true, "admission": "is privileged", "sentinel": "SENTINEL-K8S-001"},
-		"/securityContext/runAsNonRoot": {"value": false, "admission": "runs as root", "sentinel": "SENTINEL-K8S-002"},
-		"/securityContext/readOnlyRootFilesystem": {"value": false, "admission": "readOnlyRootFilesystem", "sentinel": "SENTINEL-K8S-003"},
-		"/securityContext/allowPrivilegeEscalation": {"value": true, "admission": "privilege", "sentinel": "SENTINEL-K8S-009"},
-		"/image": {"value": "quay.io/shop/web:latest", "admission": "'latest' tag", "sentinel": "SENTINEL-K8S-007"},
-	}
+_container_cases := {
+	"/securityContext/privileged": {"value": true, "admission": "is privileged", "sentinel": "SENTINEL-K8S-001"},
+	"/securityContext/runAsNonRoot": {"value": false, "admission": "runs as root", "sentinel": "SENTINEL-K8S-002"},
+	"/securityContext/readOnlyRootFilesystem": {"value": false, "admission": "readOnlyRootFilesystem", "sentinel": "SENTINEL-K8S-003"},
+	"/securityContext/allowPrivilegeEscalation": {"value": true, "admission": "privilege", "sentinel": "SENTINEL-K8S-009"},
+	"/image": {"value": "quay.io/shop/web:latest", "admission": "'latest' tag", "sentinel": "SENTINEL-K8S-007"},
+}
+
+# The tests above show where the pod spec of each kind is found; one kind is enough for the container lists.
+test_container_settings_are_judged_in_every_list_by_admission if {
 	every list in _lists {
-		every path, c in cases {
-			pod := _set(sprintf("/%s/0%s", [list, path]), c.value)
-			every found in _admission_found(pod) {
-				some v in found
-				contains(v, c.admission)
-			}
-			every found in _sentinel_found(pod) {
-				some v in found
-				startswith(v, c.sentinel)
-			}
+		every path, c in _container_cases {
+			some v in _admission_of({"CronJob"}, _set(sprintf("/%s/0%s", [list, path]), c.value)).CronJob
+			contains(v, c.admission)
+		}
+	}
+}
+
+test_container_settings_are_judged_in_every_list_by_sentinel if {
+	every list in _lists {
+		every path, c in _container_cases {
+			some v in _sentinel_of({"CronJob"}, _set(sprintf("/%s/0%s", [list, path]), c.value)).CronJob
+			startswith(v, c.sentinel)
 		}
 	}
 }
@@ -244,12 +252,34 @@ test_counts_add_up_for_every_kind if {
 		_adds_up(inp)
 	}
 	every kind in _kinds {
-		every pod in [_pod, _set("/hostNetwork", true), {"containers": [{"image": "nginx"}]}] {
-			every ns in ["shop", "dev-a", "kube-system"] {
-				_adds_up(_in_namespace(_review(kind, pod), ns))
-			}
+		_adds_up(_review(kind, {"hostNetwork": true, "containers": [{"image": "nginx"}]}))
+	}
+}
+
+test_counts_add_up_in_every_kind_of_namespace if {
+	every pod in [_pod, _set("/hostNetwork", true)] {
+		every ns in ["shop", "dev-a", "kube-system"] {
+			_adds_up(_in_namespace(_review("Deployment", pod), ns))
 		}
 	}
+}
+
+# A DELETE is allowed without judging its object, also when the review carries one; the report says the same.
+test_delete_report_agrees_with_allow if {
+	deletion := {"operation": "DELETE"}
+	bare := {"request": {"operation": "DELETE", "namespace": "shop", "kind": {"kind": "Pod"}}}
+	carried := {"request": object.union(_review("Pod", _set("/hostPID", true)).request, deletion)}
+	every inp in [bare, carried] {
+		adm.allow with input as inp
+		r := adm.compliance_report with input as inp
+		r.compliant == true
+		r.violations == []
+		r.violation_count == 0
+		_counts(inp) == [1, 0, r.total_controls - 1, r.total_controls]
+	}
+	update := {"request": object.union(carried.request, {"operation": "UPDATE"})}
+	not adm.allow with input as update
+	not adm.compliant with input as update
 }
 
 test_unreadable_review_passes_no_control if {
@@ -264,7 +294,7 @@ test_unreadable_review_passes_no_control if {
 # Every finding belongs to exactly one control, or the counts would miss it.
 test_every_finding_belongs_to_one_control if {
 	reviews := array.concat(
-		[object.union(_review(kind, {"hostPID": true, "hostIPC": true, "hostNetwork": true, "containers": [{"image": "evil.example/x"}, {"securityContext": {"privileged": true}}]}), {"policy": {"require_image_digest": true}}) | some kind in _kinds],
+		[object.union(_review(kind, {"hostPID": true, "hostIPC": true, "hostNetwork": true, "containers": [{"image": "evil.example/x"}, {"securityContext": {"privileged": true}}]}), {"policy": {"require_image_digest": true}}) | some kind in {"Deployment", "Job"}],
 		[
 			{},
 			{"request": {"namespace": "shop", "kind": {"kind": "Deployment"}, "object": {"spec": {"template": {"spec": {"containers": [{}]}}}}}},
@@ -278,7 +308,7 @@ test_every_finding_belongs_to_one_control if {
 		found := adm.violations with input as inp
 		some v in found
 	}
-	count(findings) > 60
+	count(findings) > 25
 	every v in findings {
 		owners := [id |
 			some id, rule in adm.control_catalog

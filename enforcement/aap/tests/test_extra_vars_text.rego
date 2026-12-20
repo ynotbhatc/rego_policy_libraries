@@ -31,7 +31,7 @@ test_unreadable_extra_vars_are_denied if {
 }
 
 test_ordinary_or_absent_extra_vars_are_allowed if {
-	every ok in [null, "", "---", "{}", {}, "app_version: 1.2.3", "{\"app_version\": \"1.2.3\"}", {"app_version": "1.2.3"}] {
+	every ok in [null, "", "---", "---\n# none for this job\n", "# none", "null", "~", "{}", {}, "app_version: 1.2.3", "{\"app_version\": \"1.2.3\"}", {"app_version": "1.2.3"}] {
 		a := policy.extra_vars_control with input as object.union(_user, {"extra_vars": ok})
 		a.allowed == true
 		b := policy.team_extra_vars with input as object.union(_user, {"extra_vars": ok})

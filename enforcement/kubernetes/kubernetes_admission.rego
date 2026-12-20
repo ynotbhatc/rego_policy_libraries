@@ -74,7 +74,8 @@ _input := input if is_object(input)
 
 default compliant := false
 
-compliant if count(violations) == 0
+# the same findings as `allow`: a DELETE, whose object is not judged, is compliant and has no failed control
+compliant if count(deny) == 0
 
 # =============================================================================
 # NAMESPACE CLASSIFICATION
@@ -546,15 +547,15 @@ violations contains sprintf("Ingress: Ingress '%s' does not specify ingressClass
 # =============================================================================
 
 violations_by_category := {
-	"resources": [v | some v in violations; contains(v, "Resources:")],
-	"registry": [v | some v in violations; contains(v, "Registry:")],
-	"image_tags": [v | some v in violations; contains(v, "ImageTag:")],
-	"labels": [v | some v in violations; contains(v, "Labels:")],
-	"security": [v | some v in violations; contains(v, "Security:")],
-	"service_account": [v | some v in violations; contains(v, "ServiceAccount:")],
-	"probes": [v | some v in violations; contains(v, "Probes:")],
-	"services": [v | some v in violations; contains(v, "Service:")],
-	"ingress": [v | some v in violations; contains(v, "Ingress:")],
+	"resources": [v | some v in deny; contains(v, "Resources:")],
+	"registry": [v | some v in deny; contains(v, "Registry:")],
+	"image_tags": [v | some v in deny; contains(v, "ImageTag:")],
+	"labels": [v | some v in deny; contains(v, "Labels:")],
+	"security": [v | some v in deny; contains(v, "Security:")],
+	"service_account": [v | some v in deny; contains(v, "ServiceAccount:")],
+	"probes": [v | some v in deny; contains(v, "Probes:")],
+	"services": [v | some v in deny; contains(v, "Service:")],
+	"ingress": [v | some v in deny; contains(v, "Ingress:")],
 }
 
 # is_production_namespace(ns) is undefined, not false, for a dev / test / sandbox / staging namespace, and an
@@ -624,7 +625,7 @@ _kind_applies(rule) if resource_kind in rule.kinds
 # a finding belongs to the rule whose prefix it starts with and whose mark it holds
 _failed_rules contains id if {
 	some id, rule in control_catalog
-	some v in violations
+	some v in deny
 	startswith(v, rule.marks[0])
 	every mark in rule.marks {
 		contains(v, mark)
@@ -645,7 +646,7 @@ _applicable_rules contains id if some id in _failed_rules
 
 # A review whose request or pod spec cannot be read was judged by no rule: every control is failed, none is passed.
 _unreadable if {
-	some v in violations
+	some v in deny
 	contains(v, "request cannot be evaluated")
 }
 
@@ -675,8 +676,8 @@ compliance_report := {
 	"resource_name": resource_name,
 	"namespace": namespace,
 	"is_production": _is_production,
-	"violation_count": count(violations),
-	"violations": [v | some v in violations],
+	"violation_count": count(deny),
+	"violations": [v | some v in deny],
 	"violations_by_category": violations_by_category,
 	"total_controls": total_controls,
 	"passed_controls": passed_controls,

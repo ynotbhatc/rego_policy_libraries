@@ -387,7 +387,7 @@ violations contains "SBOM: SBOM components missing license declarations" if {
 # DEPENDENCY HYGIENE
 # =============================================================================
 
-violations contains sprintf("Dependencies: Floating version constraint '%s' found in %s (pin to exact version)", [dep.version, dep.name]) if {
+violations contains sprintf("Dependencies: Floating version constraint '%s' found in %s (pin to exact version)", [dep.version, _slsa_name(dep)]) if {
 	some dep in _slsa_packages
 	is_floating_version(dep.version)
 }
@@ -411,8 +411,18 @@ violations contains sprintf("Dependencies: evidence missing - %s has no version 
 	not is_string(object.get(dep, "version", null))
 }
 
-violations contains sprintf("Dependencies: evidence invalid - the vulnerabilities of %s are not an array of objects (got %s)", [_slsa_name(dep), _slsa_rows_problem(dep.vulnerabilities)]) if {
+violations contains sprintf("Dependencies: evidence invalid - the vulnerabilities of %s are not an array of objects (got %s)", [_slsa_name(dep), _slsa_rows_problem(listed)]) if {
 	some dep in _slsa_packages
+	is_object(dep)
+	listed := object.get(dep, "vulnerabilities", null)
+	listed != null
+}
+
+# Absent or null: nobody looked, or the result was lost. A package with no known vulnerability has an empty list.
+violations contains sprintf("Dependencies: evidence missing - the vulnerabilities of %s were not collected (send an empty list when none is known)", [_slsa_name(dep)]) if {
+	some dep in _slsa_packages
+	is_object(dep)
+	object.get(dep, "vulnerabilities", null) == null
 }
 
 is_floating_version(version) if version == "latest"
@@ -423,7 +433,7 @@ is_floating_version(version) if startswith(version, "~")
 is_floating_version(version) if startswith(version, ">")
 is_floating_version(version) if regex.match(`(^|\.)[xX*](\.|$)`, version)
 
-violations contains sprintf("Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)", [dep.name, dep.version, vuln.cve_id, vuln.cvss_score, vuln.severity]) if {
+violations contains sprintf("Dependencies: %s@%s has known CVE %s (CVSS %.1f — %v)", [_slsa_name(dep), _slsa_version(dep), _slsa_cve(vuln), vuln.cvss_score, object.get(vuln, "severity", "no severity")]) if {
 	some dep in _slsa_packages
 	some vuln in dep.vulnerabilities
 	is_number(vuln.cvss_score)
@@ -433,19 +443,26 @@ violations contains sprintf("Dependencies: %s@%s has known CVE %s (CVSS %.1f —
 
 # A vulnerability whose CVSS score is not a number cannot be ruled below the 7.0 threshold (null sorts below
 # every number, so `null >= 7.0` is false and the finding above would silently not fire).
-violations contains sprintf("Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored", [dep.name, dep.version, object.get(vuln, "cve_id", "unknown"), object.get(vuln, "cvss_score", null)]) if {
+violations contains sprintf("Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored", [_slsa_name(dep), _slsa_version(dep), _slsa_cve(vuln), object.get(vuln, "cvss_score", null)]) if {
 	some dep in _slsa_packages
 	some vuln in dep.vulnerabilities
 	not is_number(object.get(vuln, "cvss_score", null))
 	not vuln_exempt(vuln)
 }
 
-violations contains sprintf("Dependencies: %s@%s has critical CVE %s with no exemption", [dep.name, dep.version, vuln.cve_id]) if {
+violations contains sprintf("Dependencies: %s@%s has critical CVE %s with no exemption", [_slsa_name(dep), _slsa_version(dep), _slsa_cve(vuln)]) if {
 	some dep in _slsa_packages
 	some vuln in dep.vulnerabilities
 	lower(vuln.severity) == "critical"
 	not vuln_exempt(vuln)
 }
+
+# Names for messages. A finding must never disappear because what it names has no name.
+_slsa_version(dep) := sprintf("%v", [object.get(dep, "version", "<no version>")])
+
+_slsa_cve(vuln) := vuln.cve_id if {
+	_slsa_text(vuln.cve_id)
+} else := "<no id>"
 
 # Collectors and humans use both spellings; either one grants the exemption.
 vuln_exempt(vuln) if vuln.exempted == true
@@ -464,7 +481,7 @@ strong_copyleft_licenses := {
 	"SSPL-1.0",
 }
 
-violations contains sprintf("License: %s uses %s (strong copyleft — legal review required for commercial distribution)", [dep.name, dep.license_concluded]) if {
+violations contains sprintf("License: %s uses %s (strong copyleft — legal review required for commercial distribution)", [_slsa_name(dep), dep.license_concluded]) if {
 	_slsa_true(["policy", "enforce_license_compliance"])
 	some dep in input.sbom.components
 	dep.license_concluded in strong_copyleft_licenses

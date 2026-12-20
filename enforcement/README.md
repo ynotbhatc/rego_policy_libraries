@@ -71,7 +71,8 @@ Tasks are read from `tasks`, `pre_tasks`, `post_tasks` and `handlers`, and insid
 }
 ```
 
-`sentinel_environment` is `production` when it is left out. (It is not called `environment`, which is a keyword in
+`sentinel_environment` is one of `development`, `dev`, `test`, `testing`, `qa`, `uat`, `staging`, `stage`, `sandbox` or
+`lab`, in any case. Any other value, or none, is judged as production. (It is not called `environment`, which is a keyword in
 Ansible.)
 
 ### Example query
@@ -127,17 +128,30 @@ severity and the resource.
 | EC2 requires IMDSv2 and asks for no public IP | — | `AAC-TF-007`, `008` |
 | No IAM policy that allows every action on every resource | — | `AAC-TF-009` |
 | The attributes these rules read are known at plan time | `SENTINEL-TF-005` | `AAC-TF-012` |
-| The ingress of a new security group is stated | `SENTINEL-TF-006` | `AAC-TF-013` |
 
 Neither gate reads an environment name, and neither restricts which resource types may be used.
 
-**Values Terraform does not know yet.** A plan leaves them out of `after` and marks them in `after_unknown`. When a
-rule needs one, the gate denies and names the attribute. Two ordinary plans are denied for this reason:
+**Values Terraform does not know yet.** A plan leaves them out of `after` and marks them in `after_unknown`. When a rule
+needs one, the gate denies and names the attribute. An argument that nobody set is marked the same way when the provider
+computes it (the `acl` of a new bucket, the `ingress` of a new security group). The plan's `configuration` shows that
+nobody set it, so send the whole plan document; without `configuration` the gate denies.
 
-- an IAM policy document that interpolates the ARN of a resource created in the same plan (the whole `policy` is
-  unknown until that resource exists): `AAC-TF-012`
-- a new security group without inline `ingress` blocks, the usual shape when its rules are separate resources. The plan
-  does not tell it apart from a group with a `dynamic` block, so it has an id of its own: `AAC-TF-013`, `SENTINEL-TF-006`
+An IAM policy that interpolates the ARN of a resource created in the same plan is unknown as a whole. Written with
+`jsonencode` it is denied until the ARN is known. Written as a `data.aws_iam_policy_document` its statements are in the
+plan, and the gate judges those:
+
+```hcl
+data "aws_iam_policy_document" "read" {
+  statement {
+    actions   = ["s3:GetObject"]
+    resources = ["${aws_s3_bucket.logs.arn}/*"]
+  }
+}
+
+resource "aws_iam_policy" "read" {
+  policy = data.aws_iam_policy_document.read.json
+}
+```
 
 ### Example query
 

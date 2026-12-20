@@ -11,8 +11,6 @@ enforcement/aap/naming_and_source.rego	_nm_violations	neg-call	not regex.match(_
 enforcement/terraform/sentinel_terraform.rego	_change_problem	neg-call	not is_object(object.get(change.change, "after", null))
 enforcement/terraform/sentinel_terraform.rego	covers_port	cmp	rule.from_port <= port
 enforcement/terraform/sentinel_terraform.rego	covers_port	cmp	rule.to_port >= port
-enforcement/terraform/sentinel_terraform.rego	violations	cmp	change.change.actions != ["delete"]
-enforcement/terraform/sentinel_terraform.rego	violations	cmp	change.change.actions != ["delete"]
 
 # reason: Terraform plan semantics: the plan carries only configured attributes; an unset one has the provider's default (RDS publicly_accessible false) or a subnet-derived value that a plan cannot show; the rule reports an explicit true / the explicit statement only
 enforcement/terraform/terraform_plan_validation.rego	findings	get-default	object.get(_after(c), "associate_public_ip_address", false) == true
@@ -27,7 +25,6 @@ enforcement/terraform/terraform_plan_validation.rego	findings	get-default	object
 enforcement/aap/owner_scope.rego	_cs_violations	neg-call	not _cred_exempt(cred.name)
 enforcement/aap/owner_scope.rego	_cs_violations	neg-call	not _cred_exempt(cred.name)
 enforcement/aap/owner_scope.rego	_su_violations	get-default	object.get(input, ["created_by", "is_superuser"], false) == true
-enforcement/cicd/cicd_pipeline.rego	violations	neg-partial-fn	not has_required_reviewers(environment_name(job))
 
 # reason: held back: the file belongs to another round-3 agent (or is the protected enforcement/git path); not reviewed or changed here. The integrator keeps or deletes this entry when that agent's change lands (r3-notf-frameworks.md, 'hits in files I did not touch')
 enforcement/git/playbook_documentation.rego	_check_author_contact	neg-var	not contains(author, "@")
@@ -38,7 +35,7 @@ enforcement/git/playbook_documentation.rego	staleness_violations	to-number	year 
 
 # reason: the operand is always defined: every row of the lists read here holds text, and an instruction that cannot be read is a finding of its own (evidence invalid)
 enforcement/dockerfile/sentinel_dockerfile.rego	violation_df_001	neg-in	not _image_name(image) in input.approved_base_images
-enforcement/dockerfile/sentinel_dockerfile.rego	violation_df_004	neg-call	not regex.match(`(^|\s)--checksum=(sha256:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})(\s|$)`, add_instr.value)
+enforcement/dockerfile/sentinel_dockerfile.rego	_unpinned_sources	neg-call	not regex.match(`(^|\s)--checksum=(sha256:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})(\s|$)`, add_instr.value)
 enforcement/dockerfile/sentinel_dockerfile.rego	violation_df_011	neg-partial-fn	not regex.match(`:.`, _last_segment(image))
 
 # reason: the line before binds the kind to a member of workload_kinds, so it is defined here
@@ -50,11 +47,11 @@ enforcement/kubernetes/sentinel_kubernetes.rego	violation_k8s_007	neg-call	not c
 # reason: fails closed: an undefined type makes the negation true, so the rule judges the block as ingress
 enforcement/provider/provider_change.rego	deny	neg-partial-fn	not _attr("type") == "egress"
 
-# reason: args is bound on the line before, so the key set is defined
-enforcement/terraform/sentinel_terraform.rego	_argument_unset	neg-var	not attr in object.keys(args)
-enforcement/terraform/terraform_plan_validation.rego	_argument_unset	neg-var	not attr in object.keys(args)
-
 # reason: fails closed: an undefined tag lookup makes the negation true, so the tag is reported missing
 enforcement/terraform/terraform_plan_validation.rego	findings	neg-partial-fn	not _tag_present(object.get(_after(c), "tags", {}), t)
 enforcement/terraform/terraform_plan_validation.rego	findings	neg-partial-fn	not _tag_present(object.get(_after(c), "tags_all", {}), t)
 enforcement/terraform/terraform_plan_validation.rego	findings	neg-partial-fn	not t in _tag_block_keys(_after(c))
+
+# reason: both bounds are tested as numbers on the lines before; a bound that is not a number is read as covering the port by the rule after it
+enforcement/terraform/terraform_plan_validation.rego	_rule_covers_port	cmp	rule.from_port <= port
+enforcement/terraform/terraform_plan_validation.rego	_rule_covers_port	cmp	rule.to_port >= port

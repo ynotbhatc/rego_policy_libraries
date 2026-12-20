@@ -30,7 +30,8 @@ import rego.v1
 #   input.plays[].tasks[].name  — task name
 #   input.plays[].tasks[].tags  — task tags (required for auditability)
 #   input.plays[].pre_tasks, post_tasks, handlers, and block / rescue / always inside any task — judged like tasks
-#   input.sentinel_environment  — "production" (the default when it is absent) | "staging" | "development"
+#   input.sentinel_environment  — one of non_production_environments (in any case); any other value, or none, is
+#                                 judged as production
 #
 # Tags are inherited (https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_tags.html): a task is tagged
 # when it, a block around it or its play has tags. Handlers need none.
@@ -162,6 +163,12 @@ _is_import(entry) if {
 	key in {"import_playbook", "ansible.builtin.import_playbook"}
 }
 
+# The environments the production rules do not apply to. A name that is not here ("prod", "Production", a typing
+# error) is production.
+non_production_environments := {"development", "dev", "test", "testing", "qa", "uat", "staging", "stage", "sandbox", "lab"}
+
+_non_production if lower(trim_space(input.sentinel_environment)) in non_production_environments
+
 # =============================================================================
 # NO BARE 'all' HOSTS IN PRODUCTION
 # =============================================================================
@@ -176,13 +183,17 @@ hosts_targets_all(hosts) if {
 # a list of patterns is their union
 hosts_targets_all(hosts) if {
 	is_array(hosts)
-	_pattern_is_all([h | some h in hosts; is_string(h)])
+	_pattern_is_all([p |
+		some h in hosts
+		is_string(h)
+		some p in split(replace(h, ":", ","), ",")
+	])
 }
 
-# a variable that falls back to every host: "{{ target | default('all') }}"
+# a variable that falls back to every host: "{{ target | default('all') }}", or with the short name d()
 hosts_targets_all(hosts) if {
 	is_string(hosts)
-	regex.match(`(?i)default\(\s*['"](all|\*)['"]`, hosts)
+	regex.match(`(?i)\b(?:default|d)\(\s*['"](all|\*)['"]`, hosts)
 }
 
 # "all" and "*" are every host; an exclusion (!) or intersection (&) beside them is an explicit limit
@@ -204,7 +215,7 @@ violations contains msg if {
 	hosts_targets_all(play.hosts)
 
 	# Use sentinel_environment (not 'environment' which is an Ansible reserved keyword)
-	object.get(input, "sentinel_environment", "production") == "production"
+	not _non_production
 	msg := sprintf(
 		"SENTINEL-ANS-002: Play '%v' targets all hosts — use an explicit group or limit in production",
 		[object.get(play, "name", "(unnamed)")],

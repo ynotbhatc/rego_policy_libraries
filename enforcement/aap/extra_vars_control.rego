@@ -65,7 +65,7 @@ _extra_vars := ev if {
 	is_object(ev)
 } else := {}
 
-# Absent, null, empty text and the bare YAML document marker hold no variables. Anything else that did not give an
+# Absent, null and text that YAML reads as null (empty, a document marker, only comments) hold no variables. Anything else that did not give an
 # object was judged by no rule here, so both controls refuse it.
 _ev_unreadable := msg if {
 	ev := object.get(input, "extra_vars", null)
@@ -77,13 +77,13 @@ _ev_unreadable := msg if {
 
 _ev_text_readable(ev) if {
 	is_string(ev)
-	trim_space(ev) in {"", "---"}
+	trim_space(ev) == ""
 }
 
 _ev_text_readable(ev) if {
 	is_string(ev)
 	yaml.is_valid(ev)
-	is_object(yaml.unmarshal(ev))
+	type_name(yaml.unmarshal(ev)) in {"object", "null"}
 }
 
 _ev_violations contains _ev_unreadable
