@@ -97,6 +97,14 @@ violation contains msg if {
 	msg := "CRA Annex I Part II (1) (via SLSA): SBOM exists but is empty — equivalent to no SBOM for CRA purposes"
 }
 
+# A component list that cannot be read is no inventory: SLSA counts the entries of a list, and null or a text has none to
+# report on.
+violation contains msg if {
+	components := _document.sbom.components
+	not is_array(components)
+	msg := sprintf("CRA Annex I Part II (1): evidence invalid — sbom.components is not a list (got %s)", [type_name(components)])
+}
+
 # ── Integrity mapping (CRA Annex I Part I (2)(f) — code/configuration integrity) ─────
 
 violation contains msg if {
