@@ -279,7 +279,7 @@ test_config_does_not_stand_in_for_a_value_the_planned_state_lost if {
 	every c in _lost {
 		doc := _both(c[0], c[1])
 		_allowed(doc)
-		every planned in [object.remove(doc.planned_state, [c[2]]), object.union(doc.planned_state, {c[2]: null})] {
+		every planned in [object.remove(doc.planned_state, [c[2]]), object.union(doc.planned_state, {c[2]: null}), object.union(doc.planned_state, {c[2]: []})] {
 			_denied(object.union(object.remove(doc, ["planned_state"]), {"planned_state": planned}), "missing")
 		}
 	}

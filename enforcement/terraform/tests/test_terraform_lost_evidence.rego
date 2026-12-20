@@ -137,6 +137,7 @@ test_argument_the_configuration_sets_and_the_plan_lost_is_denied if {
 	_ids(_plan("aws_ebs_volume", {"encrypted": true, "region": null}, {}, {"region": {"constant_value": "us-east-1"}})) == _unreadable
 	block := {"ingress": [{"cidr_blocks": {"constant_value": ["0.0.0.0/0"]}}]}
 	_ids(_plan("aws_security_group", {}, {}, block)) == _unreadable
+	_ids(_plan("aws_security_group", {"ingress": []}, {}, block)) == _unreadable
 
 	# nobody set it, set it to nothing, or the plan shows it
 	every expression in [{}, {"ingress": {"constant_value": null}}, {"ingress": {"constant_value": []}}, {"ingress": {"references": ["var.rules"]}}] {

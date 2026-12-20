@@ -684,7 +684,7 @@ _judged_arguments := {"acl", "grant", "access_control_policy", "ingress", "regio
 _unreadable contains [c.address, sprintf("%s is set in the configuration and missing from change.after", [attr])] if {
 	some c in _judged
 	some attr in _judged_arguments
-	object.get(c.change.after, attr, null) == null
+	object.get(c.change.after, attr, null) in {null, "", [], {}}
 	not _unknown_within(object.get(_after_unknown(c), attr, null))
 	some row in _config[_config_address(c.address)]
 	_sets_a_value(_expression(row, attr))

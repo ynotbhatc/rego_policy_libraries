@@ -716,7 +716,7 @@ deny contains reason if {
 	not _not_an_ingress
 	some attr, _ in by_type[_type]
 	not _empty(object.get(_config, attr, null))
-	object.get(_planned, attr, null) == null
+	object.get(_planned, attr, null) in {null, "", [], {}}
 	not _listed_unknown(attr)
 	reason := sprintf("%s: %s %s cannot evaluate: %s is set in config and missing from planned_state", [id, _type, _address, attr])
 }
