@@ -43,7 +43,7 @@ test_decision_has_exactly_the_contract_keys if {
 	object.keys(d) == {"allow", "reasons", "policy_version", "evaluated_rules"}
 	is_boolean(d.allow)
 	is_array(d.reasons)
-	d.policy_version == "1.0.0"
+	d.policy_version == "1.1.0"
 	is_number(d.evaluated_rules)
 }
 
@@ -274,7 +274,7 @@ test_pc001_unknown_access_control_policy_fails_closed if {
 }
 
 test_pc001_unknown_acl_on_delete_is_out_of_scope if {
-	doc := _with(fixture("s3_acl_unknown_deny"), {"action": "delete", "planned_state": null, "config": {}})
+	doc := _with(fixture("s3_acl_unknown_deny"), {"action": "delete", "planned_state": null, "config": {}, "prior_state": {"id": "evidence", "tags": null, "tags_all": {}}})
 	d := main.decision with input as doc
 	d.allow
 }
