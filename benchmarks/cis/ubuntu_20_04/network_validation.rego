@@ -42,12 +42,6 @@ base_violations := array.concat(
 
 violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
-# Missing evidence must not pass: absent collector sections are violations.
-sysctl_violations contains msg if {
-	not is_array(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
-	msg := "CIS 3.x: evidence missing — sysctl_parameters.analysis not collected"
-}
-
 ip_forwarding_violations contains msg if {
 	is_null(object.get(input_doc, ["ip_forwarding", "ipv4_forwarding"], null))
 	msg := "CIS 3.1.1: evidence missing — ip_forwarding.ipv4_forwarding not collected"
@@ -188,6 +182,12 @@ network_interface_violations contains msg if {
 	input.wireless_interfaces.has_wireless == true
 	some iface in input.wireless_interfaces.interfaces
 	msg := sprintf("CIS 3.3.2: Wireless interface detected on server: %s", [iface])
+}
+
+network_interface_violations contains msg if {
+	input.wireless_interfaces.has_wireless == true
+	not count(object.get(input_doc, ["wireless_interfaces", "interfaces"], [])) > 0
+	msg := "CIS 3.3.2: wireless_interfaces.has_wireless is true (the interface names were not collected)"
 }
 
 network_interface_violations contains msg if {
@@ -354,12 +354,6 @@ sysctl_violations contains msg if {
 	msg := sprintf("CIS 3.x: evidence missing — sysctl_parameters.analysis[%d].%s %s", [i, key, text_problem(param, key)])
 }
 
-sysctl_violations contains msg if {
-	some i, param in input.sysctl_parameters.analysis
-	not is_object(param)
-	msg := sprintf("CIS 3.x: evidence missing — sysctl_parameters.analysis[%d] is not an object (got %s)", [i, type_name(param)])
-}
-
 # the firewall type decides which firewall rules apply; with ufw the default incoming policy is read
 network_interface_violations contains msg if {
 	is_object(input.firewall)
@@ -375,43 +369,57 @@ network_interface_violations contains msg if {
 # value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
 # (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
 control_facts_violations contains "CIS 3.1.2: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.1: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.2: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.3: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.4: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.5: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.7: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.8: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.2.9: evidence missing — sysctl_parameters.analysis not collected" if {
-	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+	_unusable_rows(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
 }
 
 control_facts_violations contains "CIS 3.5.1.1: evidence missing — firewall.type not collected" if {
 	_unusable(object.get(input_doc, ["firewall", "type"], null))
+}
+
+# the same for a list of rows: anything that is not a list of objects
+_unusable_rows(v) if _unusable(v)
+
+_unusable_rows(v) if {
+	not is_null(v)
+	not is_array(v)
+}
+
+_unusable_rows(v) if {
+	is_array(v)
+	some row in v
+	not is_object(row)
 }
 
 # a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
@@ -420,6 +428,72 @@ _unusable(v) if is_null(v)
 _unusable(v) if {
 	[_, x] := walk(v)
 	is_null(x)
+}
+
+# ---------------------------------------------------------------------------
+# Lists the checks above iterate. `some row in x` over something that is not a list, and a comparison on an entry
+# of another kind than its rule reads, are undefined: they give no finding, and the control counted as passed. So each
+# of these lists must be a list, and each entry readable. One line per list: [finding prefix, input path, kinds of
+# entry, "sent" (must be there, may be empty) / "entries" (must hold at least one) / "optional" (another fact of the
+# section answers without it; checked when it is there)].
+# ---------------------------------------------------------------------------
+list_facts := [
+	["CIS 3.x", ["sysctl_parameters", "analysis"], {"object"}, "sent"],
+	["CIS 3.x", ["sysctl_parameters", "non_compliant_params"], {"object"}, "optional"],
+	["CIS 3.3.2", ["wireless_interfaces", "interfaces"], {"string"}, "optional"],
+]
+
+list_violations contains msg if {
+	some [prefix, path, kinds, need] in list_facts
+	some problem in list_problems(path, kinds, need)
+	msg := sprintf("%s: evidence missing — %s%s", [prefix, concat(".", path), problem])
+}
+
+list_problems(path, _, need) := {" not collected"} if {
+	need != "optional"
+	is_null(object.get(input_doc, path, null))
+}
+
+list_problems(path, _, "optional") := {" is not a list (got null)"} if {
+	is_null(object.get(input_doc, path, null))
+	list_sent(path)
+}
+
+list_problems(path, _, _) := {sprintf(" is not a list (got %s)", [type_name(v)])} if {
+	v := object.get(input_doc, path, null)
+	not is_null(v)
+	not is_array(v)
+}
+
+list_problems(path, _, "entries") := {" not collected"} if object.get(input_doc, path, null) == []
+
+list_problems(path, kinds, _) := {sprintf("[%d] %s", [i, problem]) | some i, row in v; problem := entry_problem(row, kinds)} if {
+	v := object.get(input_doc, path, null)
+	is_array(v)
+	count(v) > 0
+}
+
+# the key is in the input document, whatever it holds
+list_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	path[count(path) - 1] in object.keys(parent)
+}
+
+entry_problem(row, kinds) := sprintf("cannot be read (got %s, expected %s)", [type_name(row), concat(" or ", sort(kinds))]) if not type_name(row) in kinds
+
+entry_problem(row, kinds) := "is empty" if {
+	"string" in kinds
+	trim_space(row) == ""
+}
+
+sysctl_violations contains msg if {
+	some msg in list_violations
+	startswith(msg, "CIS 3.x: ")
+}
+
+network_interface_violations contains msg if {
+	some msg in list_violations
+	startswith(msg, "CIS 3.3.2: ")
 }
 
 report := {

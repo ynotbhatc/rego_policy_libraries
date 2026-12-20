@@ -95,11 +95,6 @@ rsyslog_violations contains msg if {
 # 0 is a legitimate value (logging_rules_count), so test for null instead of truthiness
 is_present(v) if v != null
 
-log_file_violations contains msg if {
-	not is_array(object.get(input_doc, ["log_file_permissions", "analysis"], null))
-	msg := "CIS 4.2.3: evidence missing — log_file_permissions.analysis not collected"
-}
-
 # CIS 4.2.1.1: rsyslog installed
 rsyslog_violations contains msg if {
 	input.rsyslog.installed == false
@@ -196,7 +191,6 @@ log_file_violations contains msg if {
 }
 
 log_file_violations contains msg if {
-	count(object.get(input_doc, ["excessive_permissions", "files"], [])) > 0
 	some file in input.excessive_permissions.files
 	msg := sprintf("CIS 4.2.3: Log file '%s' has excessive permissions (mode: %s, issue: %s)", [object.get(file, "file", "not collected"), object.get(file, "mode", "not collected"), object.get(file, "issue", "not collected")])
 }
@@ -300,6 +294,66 @@ _unusable(v) if is_null(v)
 _unusable(v) if {
 	[_, x] := walk(v)
 	is_null(x)
+}
+
+# ---------------------------------------------------------------------------
+# Lists the checks above iterate. `some row in x` over something that is not a list, and a comparison on an entry
+# of another kind than its rule reads, are undefined: they give no finding, and the control counted as passed. So each
+# of these lists must be a list, and each entry readable. One line per list: [finding prefix, input path, kinds of
+# entry, "sent" (must be there, may be empty) / "entries" (must hold at least one) / "optional" (another fact of the
+# section answers without it; checked when it is there)].
+# ---------------------------------------------------------------------------
+list_facts := [
+	["CIS 4.2.3", ["log_file_permissions", "analysis"], {"object"}, "sent"],
+	["CIS 4.2.3", ["excessive_permissions", "files"], {"object"}, "optional"],
+]
+
+list_violations contains msg if {
+	some [prefix, path, kinds, need] in list_facts
+	some problem in list_problems(path, kinds, need)
+	msg := sprintf("%s: evidence missing — %s%s", [prefix, concat(".", path), problem])
+}
+
+list_problems(path, _, need) := {" not collected"} if {
+	need != "optional"
+	is_null(object.get(input_doc, path, null))
+}
+
+list_problems(path, _, "optional") := {" is not a list (got null)"} if {
+	is_null(object.get(input_doc, path, null))
+	list_sent(path)
+}
+
+list_problems(path, _, _) := {sprintf(" is not a list (got %s)", [type_name(v)])} if {
+	v := object.get(input_doc, path, null)
+	not is_null(v)
+	not is_array(v)
+}
+
+list_problems(path, _, "entries") := {" not collected"} if object.get(input_doc, path, null) == []
+
+list_problems(path, kinds, _) := {sprintf("[%d] %s", [i, problem]) | some i, row in v; problem := entry_problem(row, kinds)} if {
+	v := object.get(input_doc, path, null)
+	is_array(v)
+	count(v) > 0
+}
+
+# the key is in the input document, whatever it holds
+list_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	path[count(path) - 1] in object.keys(parent)
+}
+
+entry_problem(row, kinds) := sprintf("cannot be read (got %s, expected %s)", [type_name(row), concat(" or ", sort(kinds))]) if not type_name(row) in kinds
+
+entry_problem(row, kinds) := "is empty" if {
+	"string" in kinds
+	trim_space(row) == ""
+}
+
+log_file_violations contains msg if {
+	some msg in list_violations
+	startswith(msg, "CIS 4.2.3: ")
 }
 
 report := {

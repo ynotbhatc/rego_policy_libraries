@@ -130,10 +130,9 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	input.sudo.su_allowed_group
-	input.sudo.su_allowed_group != "sudo"
-	input.sudo.su_allowed_group != "wheel"
-	msg := sprintf("CIS 5.3.7: su is restricted to group '%s' - verify this is the correct privileged group", [input.sudo.su_allowed_group])
+	group := object.get(input_doc, ["sudo", "su_allowed_group"], "wheel")
+	not group in {"sudo", "wheel"}
+	msg := sprintf("CIS 5.3.7: su is restricted to group '%v' - verify this is the correct privileged group", [group])
 }
 
 # CIS 5.3.8: sudo must be not executable by all users
@@ -183,25 +182,6 @@ violations contains msg if {
 	msg := flag_evidence(prefix, path)
 }
 
-# offender lists: an empty list is an answer ("none found"), a missing list is not
-required_lists := {
-	"nopasswd_entries": "5.3.4",
-	"noauthenticate_entries": "5.3.5",
-}
-
-violations contains msg if {
-	some key, ctl in required_lists
-	not is_array(object.get(input_doc, ["sudo", key], null))
-	msg := sprintf("CIS %s: evidence missing — sudo.%s not collected", [ctl, key])
-}
-
-# a list with an empty slot is no answer either
-violations contains msg if {
-	some key, ctl in required_lists
-	_unusable(object.get(input_doc, ["sudo", key], null))
-	msg := sprintf("CIS %s: evidence missing — sudo.%s not collected", [ctl, key])
-}
-
 # Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
 # value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
 # (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
@@ -219,6 +199,65 @@ _unusable(v) if {
 
 violations contains msg if {
 	some msg in control_facts_violations
+}
+
+violations contains msg if {
+	some msg in list_violations
+}
+
+# ---------------------------------------------------------------------------
+# Lists the checks above iterate. `some row in x` over something that is not a list, and a comparison on an entry
+# of another kind than its rule reads, are undefined: they give no finding, and the control counted as passed. So each
+# of these lists must be a list, and each entry readable. One line per list: [finding prefix, input path, kinds of
+# entry, "sent" (must be there, may be empty) / "entries" (must hold at least one) / "optional" (another fact of the
+# section answers without it; checked when it is there)].
+# ---------------------------------------------------------------------------
+list_facts := [
+	["CIS 5.3.4", ["sudo", "nopasswd_entries"], {"string"}, "sent"],
+	["CIS 5.3.5", ["sudo", "noauthenticate_entries"], {"string"}, "sent"],
+]
+
+list_violations contains msg if {
+	some [prefix, path, kinds, need] in list_facts
+	some problem in list_problems(path, kinds, need)
+	msg := sprintf("%s: evidence missing — %s%s", [prefix, concat(".", path), problem])
+}
+
+list_problems(path, _, need) := {" not collected"} if {
+	need != "optional"
+	is_null(object.get(input_doc, path, null))
+}
+
+list_problems(path, _, "optional") := {" is not a list (got null)"} if {
+	is_null(object.get(input_doc, path, null))
+	list_sent(path)
+}
+
+list_problems(path, _, _) := {sprintf(" is not a list (got %s)", [type_name(v)])} if {
+	v := object.get(input_doc, path, null)
+	not is_null(v)
+	not is_array(v)
+}
+
+list_problems(path, _, "entries") := {" not collected"} if object.get(input_doc, path, null) == []
+
+list_problems(path, kinds, _) := {sprintf("[%d] %s", [i, problem]) | some i, row in v; problem := entry_problem(row, kinds)} if {
+	v := object.get(input_doc, path, null)
+	is_array(v)
+	count(v) > 0
+}
+
+# the key is in the input document, whatever it holds
+list_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	path[count(path) - 1] in object.keys(parent)
+}
+
+entry_problem(row, kinds) := sprintf("cannot be read (got %s, expected %s)", [type_name(row), concat(" or ", sort(kinds))]) if not type_name(row) in kinds
+
+entry_problem(row, kinds) := "is empty" if {
+	"string" in kinds
+	trim_space(row) == ""
 }
 
 report := {

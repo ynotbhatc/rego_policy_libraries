@@ -231,6 +231,106 @@ violations contains msg if {
 	msg := "CIS 6.2: Legacy '+' entry found in /etc/group"
 }
 
+# maps of duplicates: value -> the names that share it (6.2.4, 6.2.5) or name -> how often it occurs (6.2.6, 6.2.7)
+violations contains msg if {
+	some key in ["duplicate_uids", "duplicate_gids", "duplicate_usernames", "duplicate_groupnames"]
+	v := object.get(input_doc, ["user_group", key], null)
+	not is_null(v)
+	not is_object(v)
+	msg := sprintf("CIS %s: evidence missing — user_group.%s is not an object (got %s)", [required_evidence[key], key, type_name(v)])
+}
+
+violations contains msg if {
+	some key in ["duplicate_uids", "duplicate_gids"]
+	some id, names in input.user_group[key]
+	not name_list(names)
+	msg := sprintf("CIS %s: evidence missing — user_group.%s[%v] is not a list of names (got %s)", [required_evidence[key], key, id, type_name(names)])
+}
+
+name_list(v) if {
+	is_array(v)
+	every name in v { is_string(name) }
+}
+
+# texts the rules search
+violations contains msg if {
+	some key in ["root_path", "passwd_content", "shadow_content", "group_content"]
+	v := object.get(input_doc, ["user_group", key], null)
+	not is_null(v)
+	not is_string(v)
+	msg := sprintf("CIS %s: evidence missing — user_group.%s is not a string (got %s)", [required_evidence[key], key, type_name(v)])
+}
+
+violations contains msg if {
+	some msg in list_violations
+}
+
+# ---------------------------------------------------------------------------
+# Lists the checks above iterate. `some row in x` over something that is not a list, and a comparison on an entry
+# of another kind than its rule reads, are undefined: they give no finding, and the control counted as passed. So each
+# of these lists must be a list, and each entry readable. One line per list: [finding prefix, input path, kinds of
+# entry, "sent" (must be there, may be empty) / "entries" (must hold at least one) / "optional" (another fact of the
+# section answers without it; checked when it is there)].
+# ---------------------------------------------------------------------------
+list_facts := [
+	["CIS 6.2.1", ["user_group", "users_without_shadow"], {"string"}, "sent"],
+	["CIS 6.2.2", ["user_group", "users_with_empty_password"], {"string"}, "sent"],
+	["CIS 6.2.3", ["user_group", "passwd_groups_not_in_group_file"], {"string"}, "sent"],
+	["CIS 6.2.8", ["user_group", "root_path_dirs"], {"string"}, "sent"],
+	["CIS 6.2.8", ["user_group", "root_path_writable_dirs"], {"string"}, "sent"],
+	["CIS 6.2.10", ["user_group", "users_without_home_directory"], {"string"}, "sent"],
+	["CIS 6.2.9", ["user_group", "uid_zero_accounts"], {"string"}, "entries"],
+	["CIS 6.2.11", ["user_group", "users_not_owning_home"], {"object"}, "sent"],
+	["CIS 6.2.12", ["user_group", "home_dirs_too_permissive"], {"object"}, "sent"],
+	["CIS 6.2.13", ["user_group", "users_with_netrc"], {"object"}, "sent"],
+	["CIS 6.2.14", ["user_group", "users_with_forward"], {"object"}, "sent"],
+	["CIS 6.2.15", ["user_group", "users_with_rhosts"], {"object"}, "sent"],
+	["CIS 6.2.16", ["user_group", "dotfiles_group_or_world_writable"], {"object"}, "sent"],
+]
+
+list_violations contains msg if {
+	some [prefix, path, kinds, need] in list_facts
+	some problem in list_problems(path, kinds, need)
+	msg := sprintf("%s: evidence missing — %s%s", [prefix, concat(".", path), problem])
+}
+
+list_problems(path, _, need) := {" not collected"} if {
+	need != "optional"
+	is_null(object.get(input_doc, path, null))
+}
+
+list_problems(path, _, "optional") := {" is not a list (got null)"} if {
+	is_null(object.get(input_doc, path, null))
+	list_sent(path)
+}
+
+list_problems(path, _, _) := {sprintf(" is not a list (got %s)", [type_name(v)])} if {
+	v := object.get(input_doc, path, null)
+	not is_null(v)
+	not is_array(v)
+}
+
+list_problems(path, _, "entries") := {" not collected"} if object.get(input_doc, path, null) == []
+
+list_problems(path, kinds, _) := {sprintf("[%d] %s", [i, problem]) | some i, row in v; problem := entry_problem(row, kinds)} if {
+	v := object.get(input_doc, path, null)
+	is_array(v)
+	count(v) > 0
+}
+
+# the key is in the input document, whatever it holds
+list_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	path[count(path) - 1] in object.keys(parent)
+}
+
+entry_problem(row, kinds) := sprintf("cannot be read (got %s, expected %s)", [type_name(row), concat(" or ", sort(kinds))]) if not type_name(row) in kinds
+
+entry_problem(row, kinds) := "is empty" if {
+	"string" in kinds
+	trim_space(row) == ""
+}
+
 report := {
 	"compliant": compliant,
 	"total_violations": count(violations),

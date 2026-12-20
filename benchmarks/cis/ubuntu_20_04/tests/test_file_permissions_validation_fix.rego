@@ -5,7 +5,7 @@ import rego.v1
 # Validation fix pass 2026-10-17.
 
 good := {
-	"critical_files": {"analysis": [{"file": "/etc/passwd", "exists": true, "fully_compliant": true, "mode_compliant": true}], "non_compliant_count": 0},
+	"critical_files": {"analysis": [{"file": f, "exists": true, "fully_compliant": true, "mode_compliant": true} | some f in ["/etc/passwd", "/etc/group", "/etc/shadow", "/etc/gshadow"]], "non_compliant_count": 0},
 	"ssh_private_keys": {"all_compliant": true, "analysis": []},
 	"world_writable": {"compliant": true, "count": 0, "files": []},
 	"unowned_files": {"compliant": true, "count": 0, "files": []},
@@ -21,7 +21,7 @@ test_full_evidence_compliant if {
 test_empty_input_not_compliant if {
 	not data.cis_ubuntu_20_04.file_permissions.compliant with input as {}
 	v := data.cis_ubuntu_20_04.file_permissions.violations with input as {}
-	count({m | some m in v; contains(m, "evidence missing")}) == 11
+	count({m | some m in v; contains(m, "evidence missing")}) == 12
 }
 
 test_each_missing_section_flagged if {

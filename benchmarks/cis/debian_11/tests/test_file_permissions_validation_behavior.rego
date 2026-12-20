@@ -3,7 +3,7 @@ package cis_debian_11.file_permissions_test
 import rego.v1
 
 good := {
-	"critical_files": {"analysis": [{"file": "/etc/passwd", "exists": true, "fully_compliant": true, "mode_compliant": true}], "non_compliant_count": 0},
+	"critical_files": {"analysis": [{"file": f, "exists": true, "fully_compliant": true, "mode_compliant": true} | some f in ["/etc/passwd", "/etc/group", "/etc/shadow", "/etc/gshadow"]], "non_compliant_count": 0},
 	"ssh_private_keys": {"analysis": [], "all_compliant": true},
 	"world_writable": {"files": [], "compliant": true, "count": 0},
 	"unowned_files": {"files": [], "compliant": true, "count": 0},
