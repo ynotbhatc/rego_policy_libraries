@@ -406,7 +406,7 @@ failed_controls := count(failed_control_ids) + _unattributed if scope_loaded
 _unattributed := 1 if {
 	not compliant
 	count(failed_control_ids) == 0
-	_passing_controls > 0
+	count([r | some r in control_results; r.status == "pass"]) > 0
 } else := 0
 
 failed_controls := total_controls if not scope_loaded
