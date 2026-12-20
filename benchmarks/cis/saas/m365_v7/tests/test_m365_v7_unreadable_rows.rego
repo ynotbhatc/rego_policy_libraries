@@ -35,3 +35,11 @@ test_unreadable_unavailable_map_covers_every_fact if {
 	}
 	m.exchange.available("transport_config") with input as {"exchange": {"collected": true}}
 }
+
+# Graph returns the enforcement date with every restriction; a rule without it is not shown to apply
+test_app_restriction_without_its_date_does_not_apply if {
+	not m.entra._applies_now({"restrictionType": "passwordAddition", "state": "enabled"})
+	m.entra._applies_now({"restrictForAppsCreatedAfterDateTime": null})
+	m.entra._applies_now({"restrictForAppsCreatedAfterDateTime": "2020-01-01T00:00:00Z"})
+	not m.entra._applies_now({"restrictForAppsCreatedAfterDateTime": "soon"})
+}
