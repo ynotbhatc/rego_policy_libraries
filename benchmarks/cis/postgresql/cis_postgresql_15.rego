@@ -949,6 +949,7 @@ connection_timeout_configured if {
 superuser_connection_restricted if {
 	superuser_config := input.postgresql.superuser_restrictions
 	is_number(superuser_config.connection_limit)
+	superuser_config.connection_limit >= 0 # -1 is "no limit" (CREATE ROLE)
 	superuser_config.connection_limit <= 5
 	superuser_config.source_ip_restricted == true
 }
@@ -985,6 +986,7 @@ authentication_timeout_configured if {
 tcp_keepalives_configured if {
 	tcp_config := input.postgresql.tcp_keepalives
 	is_number(tcp_config.tcp_keepalives_idle)
+	tcp_config.tcp_keepalives_idle > 0 # 0 selects the operating system default, usually two hours
 	tcp_config.tcp_keepalives_idle <= 600
 	is_number(tcp_config.tcp_keepalives_interval)
 	tcp_config.tcp_keepalives_interval <= 30
