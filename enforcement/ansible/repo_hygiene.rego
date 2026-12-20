@@ -86,18 +86,27 @@ default _plays := []
 _plays := input.plays if is_array(input.plays)
 
 # Tasks in every block a play can carry. `tasks` alone misses handlers and
-# pre/post tasks, which is where a rule of this kind usually leaks.
-all_tasks(play) := ts if {
-	ts := array.concat(
-		array.concat(
-			[t | some t in object.get(play, "tasks", [])],
-			[t | some t in object.get(play, "pre_tasks", [])],
-		),
-		array.concat(
-			[t | some t in object.get(play, "post_tasks", [])],
-			[t | some t in object.get(play, "handlers", [])],
-		),
-	)
+# pre/post tasks, which is where a rule of this kind usually leaks. So are the
+# tasks inside block / rescue / always, at any depth: a path in the play is
+# <section>, <n>, (block | rescue | always, <n>)*
+all_tasks(play) := [task |
+	some section in _task_blocks
+	is_array(play[section])
+	walk(play[section], [path, task])
+	count(path) % 2 == 1
+	every i, step in path {
+		_task_step(i, step)
+	}
+]
+
+_task_step(i, step) if {
+	i % 2 == 0
+	is_number(step)
+}
+
+_task_step(i, step) if {
+	i % 2 == 1
+	step in {"block", "rescue", "always"}
 }
 
 task_name(task) := object.get(task, "name", "<unnamed>")
@@ -176,6 +185,23 @@ violation contains msg if {
 	some j, task in object.get(play, block, [])
 	not is_object(task)
 	msg := sprintf("AAC-ANS-000: %s: play %d: %s[%d] is not a mapping (got %s) — it was not evaluated", [path_label, i, block, j, type_name(task)])
+}
+
+violation contains msg if {
+	some i, play in _plays
+	some task in all_tasks(play)
+	some key in ["block", "rescue", "always"]
+	inner := object.get(task, key, null)
+	inner != null
+	problem := _block_problem(inner)
+	msg := sprintf("AAC-ANS-000: %s: play %d: %s of task '%s' %s — its tasks were not evaluated", [path_label, i, key, task_name(task), problem])
+}
+
+_block_problem(inner) := sprintf("is not a list (got %s)", [type_name(inner)]) if {
+	not is_array(inner)
+} else := "holds a task that is not a mapping" if {
+	some task in inner
+	not is_object(task)
 }
 
 # ── AAC-ANS-003 — no environment-specific addresses ──────────────────────────
