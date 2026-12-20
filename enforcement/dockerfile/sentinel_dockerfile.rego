@@ -531,60 +531,188 @@ violation_df_012 contains msg if {
 # SENTINEL-DF-013 — No curl|bash pipe installs
 # ---------------------------------------------------------------------------
 
+# >>> download rule (the same text in enforcement/cicd/cicd_pipeline.rego and enforcement/dockerfile/sentinel_dockerfile.rego;
+# scripts/tests/test_download_rule_identical.py fails when they differ)
 # ---------------------------------------------------------------------------
 # A download that is executed
 #
-# Read from the dangerous side: in a pipeline that a download feeds, the name of an interpreter in a later command is a
-# finding wherever it stands (after sudo, xargs, chroot, env, whatever runs it), and so is an interpreter whose
-# arguments hold $(curl ...) or <(curl ...). What is let through is listed:
+# Read from the dangerous side. A finding is
+#   1. a pipeline that a download feeds (also from a loop, an if or a { } group) in which a later command holds the name
+#      of an interpreter, wherever it stands: after sudo, xargs, chroot, env, whatever runs it
+#   2. an interpreter that gets the download as its program: bash <(curl ...), bash -c "$(curl ...)", bash <<< "$(curl
+#      ...)", a line of bash <<EOF, eval "$(curl ...)"; also through a variable, S=$(curl ...); eval "$S"
+# What is let through in 1 is listed:
 #   - an interpreter that reads the download as data: python -m <module>, a quoted script that runs nothing it reads
 #     (python -c, perl -pe, ruby -e, node -e, php -r), or a script file. Never a shell: bash -c may run its input.
 #   - a command that runs none of its arguments: tee, grep, jq, tar ... (_data_command)
-#   - a script file or python module that gets the download as an argument: bash setup.sh $(curl ...)
-# S=$(curl ...); eval "$S" is found when the variable is run as it is. Not followed: a download that is kept in a file
-# and run later, that is put together with other text, or that a loop reads line by line.
+# and in 2: a script file or python module that gets the download as an argument (bash setup.sh $(curl ...)), and in the
+# text of sh -c a download that is assigned or compared (V=$(curl ...), [ "$(curl ...)" = 200 ]).
+#
+# Not found: a download kept in a file and run later, put together with other text, or read line by line in a loop; a
+# name that is put together (b\ash, $X); s///e in sed; a program that another tool runs (git -c alias.x=!cmd with other
+# names than the interpreters above, find -exec ./x, parallel, at); docker run <image> <interpreter in the image's entry>.
+#
+# A script that holds a download and is longer than _longest_read characters is not read, and is a finding of its own.
 # ---------------------------------------------------------------------------
+_longest_read := 32768
+
+_holds_download(script) if regex.match(_download_word, script)
+
+_too_long_to_read(script) if {
+	_holds_download(script)
+	count(script) > _longest_read
+}
+
 _executes_download(script) if {
+	not _too_long_to_read(script)
 	some text in _shell_texts(script)
+	_text_executes_download(text)
+}
+
+_text_executes_download(text) if {
 	some pipeline in regex.find_n(_pipeline_pattern, text, -1)
+	regex.match(_download_word, pipeline)
+	_runs_output_of(_download_word, pipeline)
+}
+
+# S=$(curl ...); echo "$S" | bash
+_text_executes_download(text) if {
+	names := _kept_downloads(text)
+	count(names) > 0
+	printed := sprintf(`^\s*(?:echo|printf|cat)\s(?:.*\W)?\$\{?(?:%s)(?:\}|\b)`, [concat("|", names)])
+	some pipeline in regex.find_n(_pipeline_pattern, text, -1)
+	_runs_output_of(printed, pipeline)
+}
+
+# for u in a b; do curl ...; done | bash
+_text_executes_download(text) if {
+	regex.match(`(?:^|[\s;])(?:done|fi|esac)\b[^\n;]*\|`, text) # most scripts have none
+	some pipeline in regex.find_n(_pipeline_pattern, text, -1)
+	regex.match(_end_of_compound, pipeline)
+	_runs_output_of(_end_of_compound, pipeline)
+	blocks := regex.split(`(?:^|[\s;])(?:done|fi|esac)(?:$|[\s;&|)])`, substring(text, 0, indexof(text, pipeline)))
+
+	# the compound command that ends here: as many beginnings as ends
+	starts := [k |
+		some k, _ in blocks
+		opened := regex.find_n(`(?:^|[\s;(&|])(?:for|while|until|select|if|case)\s`, concat("\n", array.slice(blocks, k, count(blocks))), -1)
+		count(opened) >= count(blocks) - k
+	]
+	regex.match(_download_word, concat("\n", array.slice(blocks, max(array.concat(starts, [0])), count(blocks))))
+}
+
+_end_of_compound := `^\s*(?:done|fi|esac)\b`
+
+# a command that matches `source`, and after it in the pipeline one that runs its input
+_runs_output_of(source, pipeline) if {
 	commands := regex.find_n(_command_pattern, pipeline, -1)
-	some i, source in commands
-	regex.match(_download_word, source)
-	some command in array.slice(commands, i + 1, count(commands))
-	_runs_its_input(command)
+	some i, command in commands
+	regex.match(source, command)
+	some later in array.slice(commands, i + 1, count(commands))
+	_runs_its_input(later)
 }
 
-_executes_download(script) if {
-	some text in _shell_texts(script)
+# curl ... > >(bash)
+_text_executes_download(text) if {
+	some command in _commands_with_download(text)
+	some found in regex.find_all_string_submatch_n(`>\(([^()]*)\)`, command, -1)
+	_runs_its_input(found[1])
+}
+
+_text_executes_download(text) if {
+	some command in _commands_with_download(text)
+	_gets_download_as_program(_without_script_files(command))
+}
+
+# bash <<EOF: a body line that starts with $(curl ...) is run
+_text_executes_download(text) if {
+	some found in regex.find_all_string_submatch_n(_here_document, text, -1)
+	body := split(found[2], concat("", ["\n", found[1]]))[0]
+	regex.match(concat("", ["(?m)^[ \\t]*[\"']?", _download_substitution]), body)
+}
+
+_text_executes_download(text) if {
+	names := _kept_downloads(text)
+	count(names) > 0
+	variable := sprintf(`\$\{?(?:%s)(?:\}|\b)`, [concat("|", names)])
 	some command in regex.find_n(_command_pattern, text, -1)
-	regex.match(_runner_of_substitution, _without_script_files(command))
+	regex.match(variable, command)
+	_gets_variable_as_program(_without_script_files(command), variable)
 }
 
-_executes_download(script) if {
-	some text in _shell_texts(script)
-	some kept in regex.find_all_string_submatch_n(_kept_download, text, -1)
-	regex.match(sprintf(_run_variable, [kept[1]]), text)
+_commands_with_download(text) := [command |
+	some command in regex.find_n(_command_pattern, text, -1)
+	regex.match(_download_word, command)
+]
+
+_kept_downloads(text) := {found[1] | some found in regex.find_all_string_submatch_n(_kept_download, text, -1)}
+
+# bash <(curl ...), . <(curl ...), bash < <(curl ...)
+_gets_download_as_program(command) if regex.match(_fed_by_substitution, command)
+
+# eval "$(curl ...)"
+_gets_download_as_program(command) if regex.match(concat("", ["(?s)(?:^|[\\s;(])eval\\s.*", _download_substitution]), command)
+
+# sh -c "... $(curl ...)": what is assigned or compared is not run
+_gets_download_as_program(command) if {
+	some found in regex.find_all_string_submatch_n(_code_argument, command, -1)
+	regex.match(_download_substitution, _code_that_runs(found))
 }
 
-# The script, and what stands inside its quotes and brackets, three levels deep: a pipeline may be anywhere in it. Joined
-# first: a backslash before a newline, and the newline after a pipe. Comment lines go, unless they hold a quote that
-# could end one. Text with a quote that is not closed is also read without any quotes.
+# bash <<< "$(curl ...)"
+_gets_download_as_program(command) if {
+	some found in regex.find_all_string_submatch_n(_here_string, _without_data_uses(command), -1)
+	regex.match(_download_substitution, found[1])
+}
+
+_code_that_runs(found) := regex.replace(replace(found[2], `\"`, `"`), _harmless_substitution, " ") if {
+	found[1] != "" # a shell
+} else := found[2]
+
+_gets_variable_as_program(command, variable) if regex.match(concat("", [`(?:^|[\s;(])eval\s+["']?`, variable]), command)
+
+_gets_variable_as_program(command, variable) if {
+	some found in regex.find_all_string_submatch_n(_code_argument, command, -1)
+	regex.match(concat("", [`^["']?`, variable, `["']?$`]), found[2])
+}
+
+_gets_variable_as_program(command, variable) if {
+	some found in regex.find_all_string_submatch_n(_here_string, _without_data_uses(command), -1)
+	regex.match(concat("", [`^["']?`, variable]), found[1])
+}
+
+# The script, and what stands inside its quotes and brackets, three levels deep, as far as it holds a download: a
+# pipeline may be anywhere in it. Joined first: a backslash before a newline, and the newline after a pipe. Comment lines
+# go, unless they hold a quote that could end one. Text with a quote that is not closed is also read without any quotes.
 _shell_texts(script) := ((texts | inner) | deeper) | deepest if {
-	joined := regex.replace(script, `\\[ \t]*\r?\n`, " ")
+	_holds_download(script)
+	joined := regex.replace(_as_shell(script), `\\[ \t]*\r?\n`, " ")
 	commented := regex.replace(joined, "(?m)^[ \\t]*#[^\\n\"'`]*$", "")
 	text := _without_printed_text(regex.replace(commented, `(\|&?)[ \t]*\r?\n\s*`, "$1 "))
 	texts := {text} | {regex.replace(text, "[\"'`]", " ") | regex.match("[\"'`]", regex.replace(text, _quoted, ""))}
 	inner := _inside(texts)
 	deeper := _inside(inner)
 	deepest := _inside(deeper)
-}
+} else := set()
+
+# the exec form ["sh", "-c", "..."] as the command line it stands for
+_as_shell(script) := concat(" ", [_argument(word) | some word in json.unmarshal(script)]) if {
+	startswith(trim_space(script), "[")
+	json.is_valid(script)
+	is_array(json.unmarshal(script))
+} else := script
+
+_argument(word) := word if {
+	is_string(word)
+	regex.match(`^[A-Za-z0-9_./:=@%+-]+$`, word)
+} else := json.marshal(word)
 
 _inside(texts) := {replace(part, `\"`, `"`) |
 	some text in texts
 	some found in regex.find_all_string_submatch_n(_inside_pattern, text, -1)
 	some i in [1, 2, 3, 4, 5]
 	part := found[i]
-	part != ""
+	_holds_download(part)
 }
 
 # echo "run: curl ... | bash" prints it. The text is left out only when nothing beside it could run or store it: the
@@ -593,15 +721,17 @@ _without_printed_text(text) := rest if {
 	rest := regex.replace(text, _printed, "$1 $2")
 	rest != text
 	not regex.match(`[|<>(){}]`, rest)
-	not regex.match(_runner_word, rest)
+	not regex.match(_interpreter_word, rest)
+	not regex.match(`(?:^|[\s;&])(?:eval|source|\.)\s`, rest)
 } else := text
 
-# . /dev/stdin, $SHELL, sudo -s, su
-_runs_its_input(command) if regex.match(_standard_input_as_source, command)
+# . /dev/stdin, $SHELL, sudo -s, su, ssh <host>, awk with system(), make -f -
+_runs_its_input(command) if regex.match(_runs_standard_input, command)
 
+# (the file after > is not run, whatever its name)
 _runs_its_input(command) if {
 	not _data_command(command)
-	regex.match(_interpreter_word, _without_data_uses(command))
+	regex.match(_interpreter_word, regex.replace(_without_data_uses(command), "[0-9&]?>>?[ \\t]*[^\\s;&|()<>\"'`]+", " "))
 }
 
 # Each use of an interpreter that reads data is taken out, if all of them are harmless.
@@ -623,46 +753,57 @@ _data_command(command) if {
 }
 
 # One command: quoted text, brackets (three deep) and redirections count as part of it; | ; & and a newline end it.
-_command_pattern := "(?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`])*\\))*\\))*\\)|\\{(?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^{}\"'`])*\\}|[0-9]*[<>]&[0-9-]|&>>?|&[^\\s&|;>]|\\\\.|[^|;&\\n(){}\"'`\\\\])+"
+_command_pattern := "(?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`])*\\))*\\))*\\)|\\{(?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^{}\"'`]|\\{[^{}\"'`]*\\})*\\}|[0-9]*[<>]&[0-9-]|&>>?|&[^\\s&|;>]|\\\\.|[^|;&\\n(){}\"'`\\\\])+"
 
 _pipeline_pattern := concat("", [_command_pattern, `(?:\|&?`, _command_pattern, ")+"])
 
 _quoted := "(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)"
 
-_inside_pattern := "'([^']*)'|\"((?:[^\"\\\\]|\\\\.)*)\"|`([^`]*)`|\\(((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`])*\\))*\\))*)\\)|\\{((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^{}\"'`])*)\\}"
+_inside_pattern := "'([^']*)'|\"((?:[^\"\\\\]|\\\\.)*)\"|`([^`]*)`|\\(((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`])*\\))*\\))*)\\)|\\{((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^{}\"'`]|\\{[^{}\"'`]*\\})*)\\}"
 
-_word_start := "(?:^|[\\s=(){}\\[\\],;&|<>\"'`/])"
+_word_start := "(?:^|[\\s=(){}\\[\\],;&|<>\"'`/\\\\!])"
 
 _word_end := "(?:$|[\\s(){}\\[\\],;&|<>\"'`])"
 
 _download_word := concat("", [_word_start, "(?:curl|wget)", _word_end])
 
-_interpreters := `(?:ba|da|a|z|k|mk|pdk|c|tc|fi|r|rba|pw)?sh[0-9.]*|ksh93|busybox|powershell|(?:python|pypy|perl|ruby|node|nodejs|deno|bun|php|lua|luajit|tclsh|expect|Rscript)[0-9.]*`
+_interpreter_word := concat("", [_word_start, "(?:(?:ba|da|a|z|k|mk|pdk|c|tc|fi|r|rba)?sh[0-9.]*|ksh93|busybox|(?:python|pypy|perl|ruby|node|nodejs|deno|bun|php|lua|luajit|tclsh|expect|Rscript)[0-9.]*|pwsh|powershell)", _word_end])
 
-_interpreter_word := concat("", [_word_start, "(?:", _interpreters, ")", _word_end])
+_download_substitution := "(?:\\$\\(|`)(?:[^)`]*[^\\w.-])?(?:curl|wget)(?:$|[\\s(){}\\[\\],;&|<>\"'`])"
 
-_runner_word := concat("", ["(?:", _word_start, "(?:", _interpreters, "|eval)|", `^\s*(?:(?:then|do|else)\s+)?(?:source|\.))`, _word_end])
+_fed_by_substitution := "(?s)(?:^|[\\s=(){}\\[\\],;&|<>\"'`/\\\\!])(?:(?:(?:ba|da|a|z|k|mk|pdk|c|tc|fi|r|rba)?sh[0-9.]*|ksh93|busybox|(?:python|pypy|perl|ruby|node|nodejs|deno|bun|php|lua|luajit|tclsh|expect|Rscript)[0-9.]*|pwsh|powershell)(?:[ \\t]+[^\\s\"'`$()<>;|&]+)*|source|\\.)[ \\t]*(?:<[ \\t]*)?<\\((?:.*[^\\w.-])?(?:curl|wget)(?:$|[\\s(){}\\[\\],;&|<>\"'`])"
 
-_runner_of_substitution := concat("", ["(?s)", _runner_word, "(?:.*[^\\w])?(?:[$<]\\(|`)(?:.*[^\\w.-])?(?:curl|wget)", _word_end])
+_code_argument := "(?s)(?:^|[\\s=(){}\\[\\],;&|<>\"'`/\\\\!])(?:((?:(?:ba|da|a|z|k|mk|pdk|c|tc|fi|r|rba)?sh[0-9.]*|ksh93|busybox)(?:[ \\t]+[^\\s\"'`$()<>;|&]+)*[ \\t]+-[A-Za-z]*c)|(?:(?:python|pypy|perl|ruby|node|nodejs|deno|bun|php|lua|luajit|tclsh|expect|Rscript)[0-9.]*|pwsh|powershell)(?:[ \\t]+[^\\s\"'`$()<>;|&]+)*[ \\t]+(?:-[A-Za-z0-9]*[ceE]|-p|-r|--eval|--print|-Command))[ \\t=]*((?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")|\\$\\{?[A-Za-z_][A-Za-z0-9_]*\\}?|(?:\\$\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`])*\\))*\\))*\\)|`[^`]*`))"
+
+_harmless_substitution := "[A-Za-z_][A-Za-z0-9_]*=[\"']?(?:\\$\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`])*\\))*\\))*\\)|`[^`]*`)[\"']?|[\"']?(?:\\$\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`])*\\))*\\))*\\)|`[^`]*`)[\"']?[ \\t]*(?:==?|!=|=~|-(?:eq|ne|lt|le|gt|ge)\\b)|(?:[=~]|-(?:eq|ne|lt|le|gt|ge))[ \\t]*[\"']?(?:\\$\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`]|\\((?:(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"|`[^`]*`)|[^()\"'`])*\\))*\\))*\\)|`[^`]*`)[\"']?"
+
+_here_string := "(?s)(?:^|[\\s=(){}\\[\\],;&|<>\"'`/\\\\!])(?:(?:ba|da|a|z|k|mk|pdk|c|tc|fi|r|rba)?sh[0-9.]*|ksh93|busybox|(?:python|pypy|perl|ruby|node|nodejs|deno|bun|php|lua|luajit|tclsh|expect|Rscript)[0-9.]*|pwsh|powershell)(?:[ \\t]+[^\\s\"'`$()<>;|&]+)*[ \\t]*<<<[ \\t]*(.*)$"
+
+_here_document := "(?:^|[\\s=(){}\\[\\],;&|<>\"'`/\\\\!])(?:(?:ba|da|a|z|k|mk|pdk|c|tc|fi|r|rba)?sh[0-9.]*|ksh93|busybox|(?:python|pypy|perl|ruby|node|nodejs|deno|bun|php|lua|luajit|tclsh|expect|Rscript)[0-9.]*|pwsh|powershell)(?:[ \\t]+[^\\n|;&<]*)?<<-?[ \\t]*[\"'\\\\]?([A-Za-z_][A-Za-z0-9_]*)[^\\n]*\\n((?s:.*))"
 
 _kept_download := "([A-Za-z_][A-Za-z0-9_]*)=[\"']?(?:\\$\\(|`)(?:[^\\n;]*[^\\w.-])?(?:curl|wget)\\s"
 
-# eval $NAME, -c $NAME, <<< $NAME: the variable alone, with or without quotes and braces
-_run_variable := `(?:\beval|\s-[A-Za-z]*c|<<<)[ \t]*["']?\$\{?%s\}?["']?(?:$|[\s;&|)])`
+_runs_standard_input := "(?:^|\\s)(?:source|\\.)[ \\t]+(?:/dev/(?:stdin|fd/0)|/proc/self/fd/0|-)(?:\\s|$)|\\$\\{?SHELL\\b|(?:^|\\s)sudo(?:[ \\t]+(?:-[A-Za-z]*[ugCpU][ \\t]+\\S+|-\\S+))*[ \\t]+-[A-Za-z]*[si]\\s*$|(?:^|\\s)su(?:[ \\t]+(?:-[lpm]*|--login))*(?:[ \\t]+[A-Za-z0-9_][A-Za-z0-9_-]*)?\\s*$|(?:^|\\s)ssh(?:[ \\t]+(?:-[46AaCfGgKkMNnqsTtVvXxYy]+|-[BbcDEeFIiJLlmOopQRSWw][ \\t]*\\S+))*[ \\t]+[^\\s-]\\S*\\s*$|(?:^|[\\s/])(?:g|m)?awk\\s(?:.*\\W)?system\\s*\\(|(?:^|[\\s/])(?:g|m)?awk\\s.*\\|&?\\s*\\\\?[\"']|(?:^|[\\s/])sed(?:[ \\t]+-\\S+)*[ \\t]+[\"']?[0-9$,]*e[\"']?(?:\\s|$)|(?:^|\\s)uv[ \\t]+run(?:[ \\t]+-\\S+)*[ \\t]+-(?:\\s|$)|(?:^|\\s)g?make\\s(?:.*\\s)?-f[ \\t]*(?:-|/dev/stdin)(?:\\s|$)"
 
-_standard_input_as_source := `(?:^|\s)(?:source|\.)[ \t]+(?:/dev/(?:stdin|fd/0)|/proc/self/fd/0|-)(?:\s|$)|\$\{?SHELL\b|(?:^|\s)sudo(?:\s+\S+)*\s+-[A-Za-z]*[si]\s*$|(?:^|\s)su(?:\s+-?[A-Za-z0-9_-]*)*\s*$`
+_data_use := "(?:^|[\\s=(){}\\[\\],;&|<>\"'`/\\\\!])(?:(?:python|pypy)[0-9.]*(?:[ \\t]+-[A-VYZabd-hj-ln-z]+)*[ \\t]+(?:-[A-VYZa-hj-z]*m[ \\t]*[A-Za-z0-9_.]+|-[A-VYZabd-hj-z]*c[ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")|[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*)|(?:perl|ruby)[0-9.]*(?:[ \\t]+-[^\\seE\"'-][^\\seE\"']*)*[ \\t]+(?:-[A-Za-z0-9.]*[eE][ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")(?:[ \\t]+-e[ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"))*|[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*)|(?:node|nodejs)[0-9.]*[ \\t]+(?:(?:-e|-p|-pe|--eval|--print)[ \\t=]+(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")|[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*)|php[0-9.]*[ \\t]+(?:-r[ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")|(?:-f[ \\t]+)?[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*))"
 
-_data_use := "(?:^|[\\s=(){}\\[\\],;&|<>\"'`/])(?:(?:python|pypy)[0-9.]*(?:[ \\t]+-[A-VYZabd-hj-ln-z]+)*[ \\t]+(?:-[A-VYZa-hj-z]*m[ \\t]*[A-Za-z0-9_.]+|-[A-VYZabd-hj-z]*c[ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")|[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*)|(?:perl|ruby)[0-9.]*(?:[ \\t]+-[^\\seE\"'-][^\\seE\"']*)*[ \\t]+(?:-[A-Za-z0-9.]*[eE][ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")(?:[ \\t]+-e[ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\"))*|[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*)|(?:node|nodejs)[0-9.]*[ \\t]+(?:(?:-e|-p|-pe|--eval|--print)[ \\t=]+(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")|[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*)|php[0-9.]*[ \\t]+(?:-r[ \\t]*(?:'[^']*'|\"(?:[^\"\\\\]|\\\\.)*\")|(?:-f[ \\t]+)?[A-Za-z0-9_./~][A-Za-z0-9_./~+@%:-]*))"
+_unsafe_use := "(?s)[\"'].*(?:(?i:\\b(?:exec\\w*|eval\\w*|system|popen\\w*|proc_open|passthru|shell_exec|spawn\\w*|qx|instance_eval|class_eval|getattr)(?:\\s*\\(|\\s+[\"'$@<{%]|\\s+(?:STDIN|ARGF|gets)\\b))|(?:^|[^.\\w])compile\\s*\\(|\\bFunction\\s*\\(|(?i:\\b(?:subprocess|pty|runpy|importlib|__import__|globals|builtins|ctypes|child_process|pickle|marshal)\\b)|[\"']vm[\"']|`|/[gimsxo]*ee[gimsxo]*(?:[\"';\\s})]|$)|do\\s*\\{?\\s*<?STDIN|%x\\W|(?:^|[^\\w.])(?:ba|da|a|z|k)?sh(?:[^\\w.]|$))|\"\\$|(?i:\\s-[a-z]*m\\s*(?:code|asyncio|pdb|bdb|ipython|ptpython|bpython|runpy|profile|cprofile|trace|timeit|idlelib[a-z.]*)(?:\\s|$))|/dev/(?:stdin|fd/)|/proc/self/fd/"
 
-_unsafe_use := "(?is)[\"'].*(?:\\b(?:exec\\w*|eval\\w*|system|subprocess|popen\\w*|proc_open|passthru|shell_exec|compile|spawn\\w*|fork|qx|pty|runpy|importlib|__import__|getattr|globals|builtins|ctypes|child_process|vm|function|instance_eval|class_eval|assert|pickle|marshal)\\b|`|/[a-z]*ee[a-z]*\\b|do\\s*\\{?\\s*<?stdin)|\"\\$|\\s-[a-z]*m\\s*(?:code|asyncio|pdb|bdb|ipython|ptpython|bpython|runpy|profile|cprofile|trace|timeit|idlelib[a-z.]*)(?:\\s|$)|/dev/(?:stdin|fd/)|/proc/self/fd/|[\"'].*(?:%x\\W|(?:^|[^\\w.])(?:ba|da|a|z|k)?sh(?:[^\\w.]|$))"
+_script_file_call := "(?:^|[\\s=(){}\\[\\],;&|<>\"'`/\\\\!])(?:(?:python|pypy)[0-9.]*(?:[ \\t]+-[A-VYZabd-hj-ln-z]+)*[ \\t]+-m[ \\t]*[A-Za-z0-9_.]+|(?:(?:ba|da|a|z|k|mk|pdk|c|tc|fi|r|rba)?sh[0-9.]*|ksh93|busybox|(?:python|pypy|perl|ruby|node|nodejs|deno|bun|php|lua|luajit|tclsh|expect|Rscript)[0-9.]*|pwsh|powershell|source|\\.)(?:[ \\t]+-[^\\s\"'c]+)*[ \\t]+(?:[A-Za-z0-9_~][A-Za-z0-9_~-]*)?[./][A-Za-z0-9_~./-]*)"
 
-_script_file_call := "(?:^|[\\s=(){}\\[\\],;&|<>\"'`/])(?:(?:python|pypy)[0-9.]*(?:[ \\t]+-[A-VYZabd-hj-ln-z]+)*[ \\t]+-m[ \\t]*[A-Za-z0-9_.]+|(?:(?:ba|da|a|z|k|mk|pdk|c|tc|fi|r|rba|pw)?sh[0-9.]*|ksh93|busybox|powershell|(?:python|pypy|perl|ruby|node|nodejs|deno|bun|php|lua|luajit|tclsh|expect|Rscript)[0-9.]*|source|\\.)(?:[ \\t]+-[^\\s\"'c]+)*[ \\t]+(?:[A-Za-z0-9_~][A-Za-z0-9_~-]*)?[./][A-Za-z0-9_~./-]*)"
+_data_command_pattern := "(?s)^[ \\t]*(?:sudo(?:[ \\t]+-[EHnSk]+)*[ \\t]+)?(?:/\\S*/)?(?:tee|grep|egrep|fgrep|jq|yq|tar|bsdtar|head|tail|cut|tr|uniq|wc|cat|base64|gzip|gunzip|zcat|dd|sha256sum|sha512sum|md5sum)(?:[ \\t][^`]*)?$"
 
-_data_command_pattern := "(?s)^[ \\t]*(?:sudo(?:[ \\t]+-[EHnSk]+)*[ \\t]+)?(?:/\\S*/)?(?:tee|grep|egrep|fgrep|jq|tar|head|tail|cut|tr|wc|cat|base64|gzip|gunzip|zcat|dd|sha256sum|sha512sum|md5sum)(?:[ \\t][^`]*)?$"
-
-_data_command_exception := `(?:[<>$]\(|--(?:to-command|use-compress-program|checkpoint-action|info-script|new-volume-script|rmt-command|rsh-command)|(?:^|\s)-?[a-zA-Z]*[IF](?:\s|$))`
+_data_command_exception := "[<>$]\\(|tar\\s.*(?:--(?:to-c|use-c|checkpoint-a|info-s|new-volume-s|rmt-c|rsh-c))|tar(?:\\s.*)?\\s-?[a-zA-Z]*[IF]"
 
 _printed := "(^|[\\n;]|&&)[ \\t]*(?:echo|printf)(?:[ \\t]+(?:-[a-zA-Z]+|'[^']*'|\"(?:[^\"\\\\$`]|\\\\.|\\$[A-Za-z_{])*\"))*[ \\t]*($|[\\n;]|&&)"
+
+# <<< download rule
+
+violation_df_013 contains msg if {
+	some run_instr in run_instructions
+	_too_long_to_read(run_instr.value)
+	msg := sprintf("SENTINEL-DF-013: A RUN instruction downloads with curl or wget and has %d characters, which is too long to read (the limit is %d), so it cannot be shown that it does not run the download. Move the script to a file and COPY it.", [count(run_instr.value), _longest_read])
+}
 
 violation_df_013 contains msg if {
 	some run_instr in run_instructions
