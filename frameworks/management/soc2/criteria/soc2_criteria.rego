@@ -477,11 +477,13 @@ _meets(f) if {
 # measurement of anything.
 _not_off(commitment, value) if {
 	_interval(commitment)
+	is_number(value)
 	value > 0
 }
 
 _not_off(commitment, value) if {
 	not _interval(commitment)
+	is_number(value)
 	value >= 0
 }
 

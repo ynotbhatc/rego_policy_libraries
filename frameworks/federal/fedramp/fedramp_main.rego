@@ -607,7 +607,8 @@ kev_assessed if is_array(object.get(_cm, "kev_findings", null))
 
 # Left out is "not assessed"; sent as null, a text or an object it is evidence that cannot be read.
 violation_conmon contains msg if {
-	value := _cm.kev_findings
+	some field, value in _cm
+	field == "kev_findings"
 	not is_array(value)
 	msg := sprintf("FedRAMP RA-5: evidence invalid — input.continuous_monitoring.kev_findings is not a list (got %s)", [type_name(value)])
 }

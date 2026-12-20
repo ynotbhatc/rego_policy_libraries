@@ -209,10 +209,11 @@ violations contains msg if {
 	some conduit in _conduits_rows
 	not conduit.unidirectional_gateway == true
 	some end in ["source_zone", "dest_zone"]
-	not _zone_known(conduit[end])
+	zone := object.get(conduit, end, null)
+	not _zone_known(zone)
 	msg := sprintf(
 		"IEC 62443 SR 5.2 RE 1 SL%v (RDF): evidence missing - %s '%v' of the conduit between '%v' and '%v' is not a common IT, OT or DMZ zone name and input.zones states no type for it, so an IT/OT boundary without a unidirectional gateway cannot be ruled out.",
-		[input.target_sl, end, conduit[end], conduit.source_zone, conduit.dest_zone],
+		[input.target_sl, end, zone, conduit.source_zone, conduit.dest_zone],
 	)
 }
 

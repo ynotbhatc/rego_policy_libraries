@@ -387,7 +387,8 @@ violation contains msg if {
 
 # A configuration that cannot be read at all may hold stricter limits than the defaults.
 violation contains msg if {
-	c := input.config
+	some field, c in input
+	field == "config"
 	not is_object(c)
 	msg := sprintf("AAC estate continuity: config must be an object, got %s — the estate's own limits cannot be applied", [type_name(c)])
 }

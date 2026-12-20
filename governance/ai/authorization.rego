@@ -81,7 +81,7 @@ emergency_access_valid if {
 default emergency_ok := false
 
 emergency_ok if {
-	object.get(_input, ["ai_system", "role"], "") != "ai_emergency"
+	object.get(input, ["ai_system", "role"], "") != "ai_emergency"
 }
 
 emergency_ok if {

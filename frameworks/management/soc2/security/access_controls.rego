@@ -106,11 +106,13 @@ _within_max(key) if {
 # 0 is below every maximum: an idle limit or a review interval of 0 is none, and a negative number is no measurement.
 _not_off(key, value) if {
 	key in {"max_idle_minutes", "access_review_interval_days"}
+	is_number(value)
 	value > 0
 }
 
 _not_off(key, value) if {
 	not key in {"max_idle_minutes", "access_review_interval_days"}
+	is_number(value)
 	value >= 0
 }
 

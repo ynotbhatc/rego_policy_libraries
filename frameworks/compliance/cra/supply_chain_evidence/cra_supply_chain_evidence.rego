@@ -100,7 +100,8 @@ violation contains msg if {
 # A component list that cannot be read is no inventory: SLSA counts the entries of a list, and null or a text has none to
 # report on.
 violation contains msg if {
-	components := _document.sbom.components
+	some field, components in _document.sbom
+	field == "components"
 	not is_array(components)
 	msg := sprintf("CRA Annex I Part II (1): evidence invalid — sbom.components is not a list (got %s)", [type_name(components)])
 }
