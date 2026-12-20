@@ -69,13 +69,13 @@ iscm_automation_capabilities_implemented if {
 }
 
 iscm_metrics_defined if {
-	count(input.continuous_monitoring.metrics.security_metrics) > 0
+	_listed(input.continuous_monitoring.metrics.security_metrics)
 	every metric in input.continuous_monitoring.metrics.security_metrics {
-		metric.metric_name != ""
-		metric.measurement_method != ""
-		metric.frequency != ""
-		metric.target_value != ""
-		metric.responsible_party != ""
+		_stated(metric.metric_name)
+		_stated(metric.measurement_method)
+		_stated(metric.frequency)
+		_stated(metric.target_value)
+		_stated(metric.responsible_party)
 	}
 }
 
@@ -105,9 +105,9 @@ monitoring_procedures_documented if {
 }
 
 monitoring_scope_defined if {
-	count(input.continuous_monitoring.scope.monitored_systems) > 0
+	_listed(input.continuous_monitoring.scope.monitored_systems)
 	every system in input.continuous_monitoring.scope.monitored_systems {
-		system.system_id != ""
+		_stated(system.system_id)
 		system.monitoring_level in ["basic", "standard", "enhanced"]
 		system.critical_controls_identified == true
 		system.monitoring_frequency_defined == true
@@ -115,9 +115,9 @@ monitoring_scope_defined if {
 }
 
 monitoring_tools_configured if {
-	count(input.continuous_monitoring.tools.deployed_tools) > 0
+	_listed(input.continuous_monitoring.tools.deployed_tools)
 	every tool in input.continuous_monitoring.tools.deployed_tools {
-		tool.tool_name != ""
+		_stated(tool.tool_name)
 		tool.tool_type in ["vulnerability_scanner", "configuration_scanner", "network_monitor", "log_analyzer", "siem", "other"]
 		tool.configuration_current == true
 		tool.integration_status == "active"
@@ -449,4 +449,29 @@ continuous_monitoring_metadata := {
 	"purpose": "Ongoing monitoring of security controls and system security posture",
 	"scope": "Federal information systems subject to FISMA requirements",
 	"last_updated": "2025-01-06",
+}
+
+# A fact that states something: a text that is not blank, a number, or a list or object that holds at least one such
+# value. `x != ""` was true for null, true and [null].
+_stated(value) if {
+	is_string(value)
+	trim_space(value) != ""
+}
+
+_stated(value) if is_number(value)
+
+_stated(value) if {
+	some entry in value
+	not entry in {null, ""}
+	not entry in [[], {}]
+}
+
+# An evidence list: an array with at least one entry, each entry a text, a number or an object that states something.
+# count() alone also accepts a text, an object and [null].
+_listed(value) if {
+	is_array(value)
+	count(value) > 0
+	every entry in value {
+		_stated(entry)
+	}
 }

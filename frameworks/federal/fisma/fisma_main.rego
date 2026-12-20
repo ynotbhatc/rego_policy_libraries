@@ -64,22 +64,12 @@ risk_management_roles_defined if {
 }
 
 common_controls_identified if {
-	count(input.fisma.prepare.common_controls) > 0
-	violations := [control |
-		control := input.fisma.prepare.common_controls[_]
-		object.get(control, "provider_organization", "") == ""
-	]
-	count(violations) == 0
-	violations2 := [control |
-		control := input.fisma.prepare.common_controls[_]
-		not object.get(control, "authorization_status", "") in ["authorized", "not_authorized", "under_assessment"]
-	]
-	count(violations2) == 0
-	violations3 := [control |
-		control := input.fisma.prepare.common_controls[_]
-		not control.inheritance_documented == true
-	]
-	count(violations3) == 0
+	_listed(input.fisma.prepare.common_controls)
+	every control in input.fisma.prepare.common_controls {
+		_text(control.provider_organization)
+		control.authorization_status in ["authorized", "not_authorized", "under_assessment"]
+		control.inheritance_documented == true
+	}
 }
 
 impact_level_prioritization_established if {
@@ -113,33 +103,22 @@ system_security_categorization_completed if {
 	input.fisma.categorize.system_categorization.overall_impact in ["low", "moderate", "high"]
 }
 
+# FIPS 199: the impact values are LOW, MODERATE and HIGH; NOT APPLICABLE is allowed only for the confidentiality of an
+# information type. Every row must state all three (null or another word is not an impact level).
 information_types_identified if {
-	count(input.fisma.categorize.information_types) > 0
-	violations := [info_type |
-		info_type := input.fisma.categorize.information_types[_]
-		object.get(info_type, "type_name", "") == ""
-	]
-	count(violations) == 0
-	violations2 := [info_type |
-		info_type := input.fisma.categorize.information_types[_]
-		object.get(info_type, "confidentiality_impact", "") == ""
-	]
-	count(violations2) == 0
-	violations3 := [info_type |
-		info_type := input.fisma.categorize.information_types[_]
-		object.get(info_type, "integrity_impact", "") == ""
-	]
-	count(violations3) == 0
-	violations4 := [info_type |
-		info_type := input.fisma.categorize.information_types[_]
-		object.get(info_type, "availability_impact", "") == ""
-	]
-	count(violations4) == 0
-	violations5 := [info_type |
-		info_type := input.fisma.categorize.information_types[_]
-		object.get(info_type, "rationale", "") == ""
-	]
-	count(violations5) == 0
+	_listed(input.fisma.categorize.information_types)
+	every info_type in input.fisma.categorize.information_types {
+		_text(info_type.type_name)
+		_impact(info_type.confidentiality_impact, {"low", "moderate", "high", "not_applicable", "n/a"})
+		_impact(info_type.integrity_impact, {"low", "moderate", "high"})
+		_impact(info_type.availability_impact, {"low", "moderate", "high"})
+		_text(info_type.rationale)
+	}
+}
+
+_impact(value, allowed) if {
+	is_string(value)
+	replace(lower(trim_space(value)), " ", "_") in allowed
 }
 
 impact_analysis_documented if {
@@ -168,7 +147,7 @@ rmf_step_3_select_compliant if {
 security_control_baselines_selected if {
 	input.fisma.select.control_baselines.baseline_applied in ["low", "moderate", "high"]
 	input.fisma.select.control_baselines.nist_sp_800_53_revision == "5"
-	count(input.fisma.select.control_baselines.selected_controls) > 0
+	_listed(input.fisma.select.control_baselines.selected_controls)
 }
 
 # NIST SP 800-53 Rev 5 PL-11: "Tailor the selected control baseline by applying specified tailoring actions."
@@ -198,11 +177,10 @@ compensating_controls_identified if {
 
 # fisma.select.tailoring.tailored_controls is evidence only as an array (missing, null or another type is missing
 # evidence). Empty passes only when fisma.select.tailoring.tailoring_applied is the boolean false; a non-empty list
-# with that fact false is a contradiction.
+# with that fact false is a contradiction, and with it null or not a boolean it is evidence that cannot be read.
 _tailored_controls_evidence if {
-	is_array(input.fisma.select.tailoring.tailored_controls)
-	count(input.fisma.select.tailoring.tailored_controls) > 0
-	not _no_tailored_controls_declared
+	_listed(input.fisma.select.tailoring.tailored_controls)
+	object.get(input.fisma.select.tailoring, "tailoring_applied", true) == true
 }
 
 _tailored_controls_evidence if {
@@ -214,11 +192,10 @@ _no_tailored_controls_declared if input.fisma.select.tailoring.tailoring_applied
 
 # fisma.select.compensating_controls is evidence only as an array (missing, null or another type is missing evidence).
 # Empty passes only when fisma.select.compensating_controls_used is the boolean false; a non-empty list with that fact
-# false is a contradiction.
+# false is a contradiction, and with it null or not a boolean it is evidence that cannot be read.
 _compensating_controls_evidence if {
-	is_array(input.fisma.select.compensating_controls)
-	count(input.fisma.select.compensating_controls) > 0
-	not _no_compensating_controls_declared
+	_listed(input.fisma.select.compensating_controls)
+	object.get(input.fisma.select, "compensating_controls_used", true) == true
 }
 
 _compensating_controls_evidence if {
@@ -362,8 +339,7 @@ remediation_plans_developed if {
 }
 
 _poam_tracks_open_weaknesses if {
-	is_array(input.fisma.assess.remediation.plan_of_actions)
-	count(input.fisma.assess.remediation.plan_of_actions) > 0
+	_listed(input.fisma.assess.remediation.plan_of_actions)
 }
 
 _poam_tracks_open_weaknesses if {
@@ -603,7 +579,7 @@ fisma_compliance_level := "NON_COMPLIANT" if {
 # Authorization Status Determination
 authorization_status := "AUTHORIZED" if {
 	input.fisma.authorize.decision.authorizing_official_decision == "authorize"
-	input.fisma.authorize.decision.authorization_expiration_date != ""
+	_stated(input.fisma.authorize.decision.authorization_expiration_date)
 
 	# Check if authorization is not expired (simplified check)
 	input.fisma.authorize.decision.authorization_current == true
@@ -834,3 +810,28 @@ compliance_report := object.union(fisma_assessment, {
 default _entrypoint_compliant := false
 
 _entrypoint_compliant if fisma_assessment.compliance_status == true
+
+# A fact that states something: a text that is not blank, a number, or a list or object that holds at least one such
+# value. `x != ""` was true for null, true and [null].
+_stated(value) if {
+	is_string(value)
+	trim_space(value) != ""
+}
+
+_stated(value) if is_number(value)
+
+_stated(value) if {
+	some entry in value
+	not entry in {null, ""}
+	not entry in [[], {}]
+}
+
+# An evidence list: an array with at least one entry, each entry a text, a number or an object that states something.
+# count() alone also accepts a text, an object and [null].
+_listed(value) if {
+	is_array(value)
+	count(value) > 0
+	every entry in value {
+		_stated(entry)
+	}
+}

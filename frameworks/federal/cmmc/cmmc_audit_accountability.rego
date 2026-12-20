@@ -229,7 +229,7 @@ default compliant_3_3_6 := false
 
 compliant_3_3_6 if {
 	input.audit.report_generation_capability == true
-	input.audit.log_analysis_tool != ""
+	_log_analysis_tool_named
 }
 
 violation_3_3_6 contains msg if {
@@ -238,9 +238,14 @@ violation_3_3_6 contains msg if {
 	msg := concat("", [finding, _ev_input("audit.report_generation_capability")])
 }
 
-violation_3_3_6 contains msg if {
-	input.audit.log_analysis_tool == ""
-	msg := "3.3.6: No log analysis tool configured for on-demand audit reporting"
+violation_3_3_6 contains "3.3.6: No log analysis tool configured for on-demand audit reporting (input.audit.log_analysis_tool is not the name of a tool)" if {
+	not _log_analysis_tool_named
+}
+
+# The name of the tool: null, true or a list is not one.
+_log_analysis_tool_named if {
+	is_string(input.audit.log_analysis_tool)
+	trim_space(input.audit.log_analysis_tool) != ""
 }
 
 # ---------------------------------------------------------------------------

@@ -56,11 +56,11 @@ system_identification_complete if {
 }
 
 system_overview_adequate if {
-	input.ssp.system_identification.system_name != ""
-	input.ssp.system_identification.system_abbreviation != ""
-	input.ssp.system_identification.system_description != ""
-	input.ssp.system_identification.system_purpose != ""
-	input.ssp.system_identification.system_version != ""
+	_stated(input.ssp.system_identification.system_name)
+	_stated(input.ssp.system_identification.system_abbreviation)
+	_stated(input.ssp.system_identification.system_description)
+	_stated(input.ssp.system_identification.system_purpose)
+	_stated(input.ssp.system_identification.system_version)
 }
 
 system_boundary_defined if {
@@ -68,16 +68,16 @@ system_boundary_defined if {
 	input.ssp.system_identification.boundary.logical_boundary_described == true
 	input.ssp.system_identification.boundary.network_architecture_documented == true
 	input.ssp.system_identification.boundary.data_flows_documented == true
-	count(input.ssp.system_identification.boundary.components) > 0
+	_listed(input.ssp.system_identification.boundary.components)
 }
 
 system_ownership_documented if {
-	input.ssp.system_identification.ownership.system_owner.name != ""
-	input.ssp.system_identification.ownership.system_owner.title != ""
-	input.ssp.system_identification.ownership.system_owner.organization != ""
-	input.ssp.system_identification.ownership.system_owner.contact_info != ""
-	input.ssp.system_identification.ownership.authorizing_official.name != ""
-	input.ssp.system_identification.ownership.authorizing_official.title != ""
+	_stated(input.ssp.system_identification.ownership.system_owner.name)
+	_stated(input.ssp.system_identification.ownership.system_owner.title)
+	_stated(input.ssp.system_identification.ownership.system_owner.organization)
+	_stated(input.ssp.system_identification.ownership.system_owner.contact_info)
+	_stated(input.ssp.system_identification.ownership.authorizing_official.name)
+	_stated(input.ssp.system_identification.ownership.authorizing_official.title)
 }
 
 # System Categorization (Section 2)
@@ -98,14 +98,14 @@ fips_199_categorization_complete if {
 }
 
 information_types_categorized if {
-	count(input.ssp.categorization.information_types) > 0
+	_listed(input.ssp.categorization.information_types)
 	every info_type in input.ssp.categorization.information_types {
-		info_type.name != ""
-		info_type.description != ""
+		_stated(info_type.name)
+		_stated(info_type.description)
 		info_type.confidentiality_impact in ["low", "moderate", "high"]
 		info_type.integrity_impact in ["low", "moderate", "high"]
 		info_type.availability_impact in ["low", "moderate", "high"]
-		info_type.nist_sp_800_60_reference != ""
+		_stated(info_type.nist_sp_800_60_reference)
 	}
 }
 
@@ -117,10 +117,10 @@ impact_analysis_documented if {
 }
 
 categorization_rationale_provided if {
-	input.ssp.categorization.rationale.confidentiality_rationale != ""
-	input.ssp.categorization.rationale.integrity_rationale != ""
-	input.ssp.categorization.rationale.availability_rationale != ""
-	input.ssp.categorization.rationale.overall_rationale != ""
+	_stated(input.ssp.categorization.rationale.confidentiality_rationale)
+	_stated(input.ssp.categorization.rationale.integrity_rationale)
+	_stated(input.ssp.categorization.rationale.availability_rationale)
+	_stated(input.ssp.categorization.rationale.overall_rationale)
 }
 
 # Security Control Implementation (Section 3)
@@ -136,29 +136,27 @@ control_implementation_documented if {
 control_baseline_identified if {
 	input.ssp.controls.baseline.nist_sp_800_53_baseline in ["low", "moderate", "high"]
 	input.ssp.controls.baseline.revision == "5"
-	count(input.ssp.controls.baseline.selected_controls) > 0
+	_listed(input.ssp.controls.baseline.selected_controls)
 }
 
 control_descriptions_complete if {
 	# every is vacuously true for an empty list; documenting zero controls is not complete
-	is_array(input.ssp.controls.implemented_controls)
-	count(input.ssp.controls.implemented_controls) > 0
+	_listed(input.ssp.controls.implemented_controls)
 	every control in input.ssp.controls.implemented_controls {
-		control.control_id != ""
-		control.control_name != ""
-		control.control_description != ""
+		_stated(control.control_id)
+		_stated(control.control_name)
+		_stated(control.control_description)
 		control.implementation_status in ["implemented", "partially_implemented", "planned", "alternative_implementation", "not_applicable"]
-		control.implementation_description != ""
+		_stated(control.implementation_description)
 	}
 }
 
 control_implementation_details_provided if {
 	# every is vacuously true for an empty list; documenting zero controls is not complete
-	is_array(input.ssp.controls.implemented_controls)
-	count(input.ssp.controls.implemented_controls) > 0
+	_listed(input.ssp.controls.implemented_controls)
 	every control in input.ssp.controls.implemented_controls {
-		control.responsible_role != ""
-		control.implementation_guidance != ""
+		_stated(control.responsible_role)
+		_stated(control.implementation_guidance)
 
 		# Parameters filled if control has parameters
 		control_parameters_valid(control)
@@ -172,15 +170,15 @@ control_parameters_valid(control) if {
 control_parameters_valid(control) if {
 	"parameters" in object.keys(control)
 	every param in control.parameters {
-		param.parameter_id != ""
-		param.value != ""
+		_stated(param.parameter_id)
+		_stated(param.value)
 	}
 }
 
 control_responsibility_assigned if {
 	every control in input.ssp.controls.implemented_controls {
 		control.responsibility in ["system_specific", "common", "hybrid"]
-		control.responsible_entity != ""
+		_stated(control.responsible_entity)
 
 		# Common controls must reference provider
 		control_provider_valid(control)
@@ -192,7 +190,7 @@ control_provider_valid(control) if {
 }
 
 control_provider_valid(control) if {
-	control.common_control_provider != ""
+	_stated(control.common_control_provider)
 }
 
 # System Environment (Section 4)
@@ -206,23 +204,23 @@ system_environment_documented if {
 }
 
 hardware_inventory_complete if {
-	count(input.ssp.environment.hardware) > 0
+	_listed(input.ssp.environment.hardware)
 	every hw in input.ssp.environment.hardware {
-		hw.component_name != ""
-		hw.component_type != ""
-		hw.location != ""
-		hw.responsible_organization != ""
+		_stated(hw.component_name)
+		_stated(hw.component_type)
+		_stated(hw.location)
+		_stated(hw.responsible_organization)
 		hw.security_impact_level in ["low", "moderate", "high"]
 	}
 }
 
 software_inventory_complete if {
-	count(input.ssp.environment.software) > 0
+	_listed(input.ssp.environment.software)
 	every sw in input.ssp.environment.software {
-		sw.software_name != ""
-		sw.version != ""
-		sw.vendor != ""
-		sw.purpose != ""
+		_stated(sw.software_name)
+		_stated(sw.version)
+		_stated(sw.vendor)
+		_stated(sw.purpose)
 		sw.security_impact_level in ["low", "moderate", "high"]
 	}
 }
@@ -251,9 +249,8 @@ _port(value) if is_number(value)
 # evidence). Empty passes only when ssp.environment.network.has_network_connections is the boolean false; a non-empty
 # list with that fact false is a contradiction.
 _network_connections_evidence if {
-	is_array(input.ssp.environment.network.network_connections)
-	count(input.ssp.environment.network.network_connections) > 0
-	not _no_network_connections_declared
+	_listed(input.ssp.environment.network.network_connections)
+	object.get(input.ssp.environment.network, "has_network_connections", true) == true
 }
 
 _network_connections_evidence if {
@@ -269,13 +266,13 @@ _text(value) if {
 }
 
 data_flows_mapped if {
-	count(input.ssp.environment.data_flows) > 0
+	_listed(input.ssp.environment.data_flows)
 	every flow in input.ssp.environment.data_flows {
-		flow.data_type != ""
-		flow.source != ""
-		flow.destination != ""
-		flow.protection_mechanisms != ""
-		flow.classification != ""
+		_stated(flow.data_type)
+		_stated(flow.source)
+		_stated(flow.destination)
+		_stated(flow.protection_mechanisms)
+		_stated(flow.classification)
 	}
 }
 
@@ -290,11 +287,11 @@ roles_responsibilities_defined if {
 }
 
 key_personnel_identified if {
-	input.ssp.roles.authorizing_official.name != ""
-	input.ssp.roles.senior_agency_iso.name != ""
-	input.ssp.roles.system_owner.name != ""
-	input.ssp.roles.isso.name != ""
-	input.ssp.roles.system_administrator.name != ""
+	_stated(input.ssp.roles.authorizing_official.name)
+	_stated(input.ssp.roles.senior_agency_iso.name)
+	_stated(input.ssp.roles.system_owner.name)
+	_stated(input.ssp.roles.isso.name)
+	_stated(input.ssp.roles.system_administrator.name)
 }
 
 role_descriptions_complete if {
@@ -305,10 +302,10 @@ role_descriptions_complete if {
 		input.ssp.roles.isso,
 		input.ssp.roles.system_administrator,
 	] {
-		role.role_title != ""
-		role.responsibilities != ""
-		role.authority_level != ""
-		role.required_qualifications != ""
+		_stated(role.role_title)
+		_stated(role.responsibilities)
+		_stated(role.authority_level)
+		_stated(role.required_qualifications)
 	}
 }
 
@@ -320,10 +317,10 @@ contact_information_current if {
 		input.ssp.roles.isso,
 		input.ssp.roles.system_administrator,
 	] {
-		role.contact_info.email != ""
-		role.contact_info.phone != ""
-		role.contact_info.organization != ""
-		role.contact_info.mailing_address != ""
+		_stated(role.contact_info.email)
+		_stated(role.contact_info.phone)
+		_stated(role.contact_info.organization)
+		_stated(role.contact_info.mailing_address)
 	}
 }
 
@@ -344,7 +341,7 @@ ssp_maintenance_current if {
 }
 
 document_version_control_implemented if {
-	input.ssp.maintenance.version_control.version_numbering_scheme != ""
+	_stated(input.ssp.maintenance.version_control.version_numbering_scheme)
 	input.ssp.maintenance.version_control.change_tracking_implemented == true
 	input.ssp.maintenance.version_control.approval_workflow_defined == true
 	input.ssp.maintenance.version_control.historical_versions_maintained == true
@@ -354,7 +351,7 @@ review_cycle_established if {
 	input.ssp.maintenance.review_cycle.frequency in ["annually", "semi_annually", "quarterly"]
 	input.ssp.maintenance.review_cycle.review_criteria_defined == true
 	input.ssp.maintenance.review_cycle.responsible_parties_assigned == true
-	input.ssp.maintenance.review_cycle.next_review_date != ""
+	_stated(input.ssp.maintenance.review_cycle.next_review_date)
 }
 
 change_management_procedures_defined if {
@@ -517,4 +514,29 @@ ssp_metadata := {
 	"purpose": "System Security Plan validation and quality assessment",
 	"scope": "Federal information systems requiring FISMA compliance",
 	"last_updated": "2025-01-06",
+}
+
+# A fact that states something: a text that is not blank, a number, or a list or object that holds at least one such
+# value. `x != ""` was true for null, true and [null].
+_stated(value) if {
+	is_string(value)
+	trim_space(value) != ""
+}
+
+_stated(value) if is_number(value)
+
+_stated(value) if {
+	some entry in value
+	not entry in {null, ""}
+	not entry in [[], {}]
+}
+
+# An evidence list: an array with at least one entry, each entry a text, a number or an object that states something.
+# count() alone also accepts a text, an object and [null].
+_listed(value) if {
+	is_array(value)
+	count(value) > 0
+	every entry in value {
+		_stated(entry)
+	}
 }

@@ -31,11 +31,16 @@ import rego.v1
 
 # Inventory iterated by 3.4.1, 3.4.2, 3.4.6 and 3.4.7: a non-empty array, or
 # each of those practices gets an "evidence missing" finding.
-_systems := s if {
-	s := input.systems
-	is_array(s)
-	count(s) > 0
+# An entry that is not an object (null, text) becomes one without facts, so each of the four practices finds its fact
+# missing for it: "system.name" of a null is undefined and dropped the finding with it.
+_systems := [_row(i, r) | some i, r in input.systems] if {
+	is_array(input.systems)
+	count(input.systems) > 0
 }
+
+_row(i, r) := object.union({"name": "<unnamed>"}, r) if {
+	is_object(r)
+} else := {"name": sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
 
 _name(x) := object.get(x, "name", "<unnamed>") if is_object(x)
 
