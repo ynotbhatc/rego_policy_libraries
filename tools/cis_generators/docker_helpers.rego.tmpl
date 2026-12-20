@@ -153,8 +153,14 @@ _networks_collected if {
 	every n in input.docker.networks {
 		_nonempty(n.Name)
 		is_string(n.Driver)
+		_options_readable(n)
 	}
 }
+
+# docker prints {} or null for a network without options
+_options_readable(n) if object.get(n, "Options", null) == null
+
+_options_readable(n) if is_object(n.Options)
 
 default _containers_collected := false
 
@@ -186,6 +192,14 @@ _nonempty(s) if {
 _as_list(x) := x if is_array(x)
 
 _as_list(x) := [] if is_null(x)
+
+# a list of texts, none of them blank; undefined when an entry says nothing
+_texts(x) := xs if {
+	xs := _as_list(x)
+	every v in xs {
+		_nonempty(v)
+	}
+}
 
 _policy(name, dflt) := object.get(input, ["docker", "policy", name], dflt)
 
@@ -223,7 +237,8 @@ _strip_slash(p) := trim_right(p, "/") if p != "/"
 
 _fpath(k, _) := input.docker.files[k].path if _nonempty(input.docker.files[k].path)
 
-_fpath(k, dflt) := dflt if not _nonempty(object.get(input, ["docker", "files", k, "path"], ""))
+# the default location when no path was sent; a path of another type or a blank one names nothing
+_fpath(k, dflt) := dflt if object.get(input, ["docker", "files", k, "path"], null) == null
 
 _absent(k) if input.docker.files[k].exists == false
 
@@ -276,8 +291,11 @@ mode_readable(m) if octal(m) >= 0
 # ── daemon ───────────────────────────────────────────────────────────────────
 _d(k, dflt) := object.get(input.docker.daemon, k, dflt)
 
+# no hosts set: the daemon listens on the unix socket only. Hosts that cannot be read may hold a TCP listener.
+_daemon_tcp if not _texts(_d("hosts", []))
+
 _daemon_tcp if {
-	some h in _as_list(_d("hosts", []))
+	some h in _texts(_d("hosts", []))
 	startswith(lower(trim_space(h)), "tcp://")
 }
 
@@ -358,7 +376,9 @@ _iname(i) := "unnamed image" if {
 	not _nonempty(object.get(i, "Id", ""))
 }
 
-_caps(hc, k) := {trim_prefix(upper(trim_space(x)), "CAP_") | some x in _as_list(object.get(hc, k, []))}
+# docker inspect always prints CapAdd, CapDrop, Devices, SecurityOpt and Ulimits in HostConfig (null when unset), so a key
+# that is absent was not collected and leaves the value undefined
+_caps(hc, k) := {trim_prefix(upper(trim_space(x)), "CAP_") | some x in xs} if xs := _texts(hc[k])
 
 _allowed_caps := {trim_prefix(upper(trim_space(x)), "CAP_") | some x in _policy("allowed_added_capabilities", [])}
 
@@ -386,9 +406,17 @@ _under_sensitive(s) if {
 	startswith(s, concat("", [d, "/"]))
 }
 
+# docker inspect prints Source for every mount, blank only where the mount has no host path
+_mount_readable(m) if {
+	is_string(m.Source)
+	lower(m.Type) != "bind"
+}
+
+_mount_readable(m) if _nonempty(m.Source)
+
 _is_docker_sock(m) if regex.match(`(^|/)docker\.sock$`, m.Source)
 
-_is_sshd(p) if not is_string(p)
+_is_sshd(p) if not _nonempty(p)
 
 _is_sshd(p) if regex.match(`(^|[/\s])sshd([\s:]|$)`, p)
 
@@ -397,7 +425,17 @@ _bindings(c) := [b |
 	some _, bs in c.NetworkSettings.Ports
 	is_array(bs)
 	some b in bs
-] if is_object(c.NetworkSettings.Ports)
+] if {
+	is_object(c.NetworkSettings.Ports)
+	every _, bs in c.NetworkSettings.Ports {
+		_port_bindings_readable(bs)
+	}
+}
+
+# null: the port is exposed and not published
+_port_bindings_readable(null)
+
+_port_bindings_readable(bs) if is_array(bs)
 
 _host_port_ok(b) if {
 	regex.match(`^[0-9]+$`, b.HostPort)
@@ -418,7 +456,7 @@ _addr_specific(a) if {
 
 _host_ip_specific(b) if _addr_specific(b.HostIp)
 
-_secopts(c) := _as_list(object.get(c.HostConfig, "SecurityOpt", []))
+_secopts(c) := _texts(c.HostConfig.SecurityOpt)
 
 # "seccomp=unconfined", "seccomp:unconfined", "label=disable", "label:disable"
 _opt_is(o, k, v) if {

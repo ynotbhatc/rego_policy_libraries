@@ -1,0 +1,72 @@
+# METADATA
+# title: "Test - CIS Docker: daemon lists, container options and mounts that cannot be read are findings"
+# custom:
+#   class: test
+package cis_docker.unreadable_rows_test
+
+import rego.v1
+
+import data.cis_docker as b
+import data.cis_docker_test.green
+
+_container := green.docker.containers[0]
+
+_with(patch) := json.patch(_container, [object.union({"path": p}, {"op": "add", "value": v}) | some p, v in patch])
+
+_without(path) := json.patch(_container, [{"op": "remove", "path": path}])
+
+test_daemon_hosts_that_cannot_be_read_may_hold_a_tcp_listener if {
+	every hosts in ["tcp://0.0.0.0:2375", {"a": "tcp://0.0.0.0:2375"}, [null], [""], [{}], ["tcp://0.0.0.0:2375"]] {
+		b._daemon_tcp with input as {"docker": {"daemon": {"hosts": hosts}}}
+	}
+	every daemon in [{}, {"hosts": null}, {"hosts": []}, {"hosts": ["unix:///var/run/docker.sock"]}] {
+		not b._daemon_tcp with input as {"docker": {"daemon": daemon}}
+	}
+}
+
+test_registry_config_must_be_collected if {
+	every field in ["InsecureRegistryCIDRs", "IndexConfigs"] {
+		vs := b.violations with input as json.patch(green, [{"op": "remove", "path": sprintf("/docker/info/RegistryConfig/%s", [field])}])
+		"2.5: evidence missing — docker.daemon / docker.info.RegistryConfig not collected" in vs
+	}
+}
+
+test_container_options_must_be_collected if {
+	not b._ok_5_18(_without("/HostConfig/Devices"))
+	not b._ok_5_22(_without("/HostConfig/SecurityOpt"))
+	not b._ok_5_3(_without("/HostConfig/SecurityOpt"))
+	every options in ["seccomp=unconfined", {"a": "seccomp=unconfined"}, [null], [""]] {
+		not b._ok_5_22(_with({"/HostConfig/SecurityOpt": options}))
+	}
+	every options in [null, []] {
+		b._ok_5_22(_with({"/HostConfig/SecurityOpt": options}))
+	}
+	every devices in [null, []] {
+		b._ok_5_18(_with({"/HostConfig/Devices": devices}))
+	}
+}
+
+test_mounts_must_say_what_they_mount if {
+	every mount in [null, {}, {"Type": "bind", "RW": false}, {"Type": "bind", "Source": null}, {"Type": "bind", "Source": ""}, {"Source": ""}] {
+		not b._ok_5_6(_with({"/Mounts": [mount]}))
+		not b._ok_5_20(_with({"/Mounts": [mount]}))
+		not b._ok_5_32(_with({"/Mounts": [mount]}))
+	}
+	tmpfs := {"Type": "tmpfs", "Source": "", "Destination": "/run", "Mode": "", "RW": true, "Propagation": ""}
+	b._ok_5_6(_with({"/Mounts": [tmpfs]}))
+	b._ok_5_20(_with({"/Mounts": [tmpfs]}))
+	b._ok_5_32(_with({"/Mounts": [tmpfs]}))
+}
+
+test_blank_process_and_unreadable_port_bindings if {
+	not b._ok_5_7(_with({"/runtime/processes": [""]}))
+	not b._bindings(_with({"/NetworkSettings/Ports": {"80/tcp": "0.0.0.0:80"}}))
+	b._bindings(_with({"/NetworkSettings/Ports": {"80/tcp": null}})) == []
+}
+
+test_audit_path_of_another_type_names_nothing if {
+	every path in ["", 5, ["/etc/docker"]] {
+		not b._fpath("etc_docker", "/etc/docker") with input as {"docker": {"files": {"etc_docker": {"path": path}}}}
+	}
+	b._fpath("etc_docker", "/etc/docker") == "/etc/docker" with input as {"docker": {"files": {"etc_docker": {"exists": true}}}}
+}
