@@ -67,7 +67,7 @@ test_unlisted_and_conflicting_spellings if {
 		{"name": "a", "EnableNodePublicIP": true}, {"name": "a", "ENABLE_NODE_PUBLIC_IP": true}, {"name": "a", "enable-node-public-ip": true},
 		{"name": "a", "enableNodePublicIP": false, "enable_node_public_ip": true},
 		{"name": "a", "enableNodePublicIP": true, "enable_node_public_ip": false},
-		{"name": "a", "enableNodePublicIP": "true"},
+		{"name": "a", "enableNodePublicIP": "true"}, {"name": "a", "properties": {"enableNodePublicIP": true}}, {"name": "a", "properties": "x"},
 	] {
 		not b._no_public_ip(pool)
 	}
@@ -95,4 +95,16 @@ test_api_server_profile_spellings if {
 	}
 	not b._public_fqdn_off with input as _endpoint({"enablePublicFqdn": false, "enable_private_cluster_public_fqdn": true})
 	not b._public_fqdn_off with input as _endpoint({"enablePublicFqdn": true, "enable_private_cluster_public_fqdn": false})
+}
+
+test_open_range_beside_every_companion if {
+	every open in [["0.0.0.0/0"], ["0.0.0.0/1", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"]] {
+		every other in [["192.0.2.0/24"], ["192.0.2.7"], ["2001:db8::/32"], ["::/1"], ["2000::/3", "10.0.0.0/8"]] {
+			b._whole_space(array.concat(open, other))
+			b._whole_space(array.concat(other, open))
+		}
+	}
+	not b._whole_space(["0.0.0.0/1", "8000::/1"])
+	vs := b.violations with input as _endpoint({"enablePrivateCluster": false, "authorizedIpRanges": ["0.0.0.0/0", "::/1"]})
+	_open(vs)
 }

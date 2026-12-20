@@ -296,7 +296,13 @@ _daemon_tcp if not _texts(_d("hosts", []))
 
 _daemon_tcp if {
 	some h in _texts(_d("hosts", []))
-	startswith(lower(trim_space(h)), "tcp://")
+	not _local_listener(h)
+}
+
+# dockerd reads a host without a scheme ("0.0.0.0:2375", ":2375") as TCP: only these three are not
+_local_listener(h) if {
+	some scheme in ["unix://", "fd://", "npipe://"]
+	startswith(h, scheme)
 }
 
 _loopback_cidrs := {"127.0.0.0/8", "::1/128"}
@@ -454,7 +460,13 @@ _addr_specific(a) if {
 	not lower(trim_space(a)) in _wildcard_addrs
 }
 
-_host_ip_specific(b) if _addr_specific(b.HostIp)
+# the address the port is published on, as docker prints it: one IP address
+_host_ip_specific(b) if {
+	_addr_specific(b.HostIp)
+	some suffix in ["/32", "/128"]
+	net.cidr_is_valid(concat("", [trim_suffix(trim_prefix(b.HostIp, "["), "]"), suffix]))
+	not regex.match(`^\[?[0:.]+\]?$`, b.HostIp)
+}
 
 _secopts(c) := _texts(c.HostConfig.SecurityOpt)
 

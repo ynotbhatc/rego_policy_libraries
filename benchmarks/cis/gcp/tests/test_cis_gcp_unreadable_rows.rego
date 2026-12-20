@@ -172,9 +172,10 @@ test_unknown_words_stay_in_scope if {
 		["bigquery_tables/0", {"id": "t", "encryptionConfiguration": {"kmsKeyName": "false"}}, "7.2"],
 	]
 	doc := json.patch(_green, [{"op": "replace", "path": c[0], "value": c[1]} | some c in cases])
+	found := {f[0] | some f in data.cis_gcp_foundations.findings} with input as doc
+	unread := {f[0] | some f in data.cis_gcp_foundations._unread} with input as doc
 	every c in cases {
-		some found in data.cis_gcp_foundations.findings with input as doc
-		found[0] == c[2]
+		c[2] in (found | unread)
 	}
 }
 
@@ -192,4 +193,71 @@ test_closed_vocabularies if {
 		data.cis_gcp_foundations._readable("role", role)
 	}
 	data.cis_gcp_foundations._readable("members", ["allUsers", "user:a@example.com", "principalSet://iam.googleapis.com/x", "deleted:user:a@example.com?uid=1"])
+}
+
+_open_ranges := [["0.0.0.0/0"], ["0.0.0.0/1", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"], ["::ffff:0:0/96"]]
+
+_companions := [["192.0.2.0/24"], ["2001:db8::/32"], ["::/1"], ["8000::/1"], ["::/3", "2000::/3"], ["::/64"], ["2000::/3", "10.0.0.0/8"], ["0.0.0.0/1"], ["::ffff:0:0/97"]]
+
+# an open range stays open beside any other entry, before it and after it (the two families are merged apart)
+test_open_range_beside_every_companion if {
+	every ranges in _open_ranges {
+		every other in _companions {
+			data.cis_gcp_foundations._whole_space(array.concat(ranges, other))
+			data.cis_gcp_foundations._whole_space(array.concat(other, ranges))
+		}
+	}
+	not data.cis_gcp_foundations._whole_space(["0.0.0.0/1", "8000::/1"])
+	not data.cis_gcp_foundations._whole_space(["128.0.0.0/1", "::/1", "2000::/3"])
+	networks := [{"value": "0.0.0.0/0"}, {"value": "::/1"}]
+	r := _report with input as json.patch(_green, [
+		{"op": "add", "path": "firewall_rules/0/sourceRanges", "value": ["0.0.0.0/0", "::/1"]},
+		{"op": "add", "path": "firewall_rules/0/allowed", "value": [{"IPProtocol": "icmp"}, {"IPProtocol": "tcp", "ports": ["22"]}]},
+		{"op": "add", "path": "sql_instances/0/settings/ipConfiguration/authorizedNetworks", "value": networks},
+	])
+	every id in ["3.6", "6.5"] {
+		some v in r.violations
+		startswith(v, sprintf("CIS GCP %s: ", [id]))
+	}
+}
+
+_half(name, range, network) := {"name": name, "network": network, "sourceRanges": [range, "::/1"], "allowed": [{"IPProtocol": "tcp", "ports": ["22"]}]}
+
+test_firewall_rules_add_up_on_the_same_targets if {
+	same := data.cis_gcp_foundations.findings with input as {"firewall_rules": [_half("a", "0.0.0.0/1", "n"), _half("b", "128.0.0.0/1", "n"), _half("c", "10.0.0.0/8", "n")]}
+	["3.6", "firewall rules a, b, c together allow tcp/22 from the internet"] in same
+	apart := data.cis_gcp_foundations.findings with input as {"firewall_rules": [_half("a", "0.0.0.0/1", "n"), _half("b", "128.0.0.0/1", "m")]}
+	count([1 | some f in apart; f[0] == "3.6"]) == 0
+}
+
+test_words_the_api_does_not_know if {
+	every type, words in {
+		"protocol": ["TCP/IP", "ssh", "", 300], "key purpose": ["false", "encrypt"], "subnet purpose": ["private"], "backend protocol": ["false"],
+		"special group": ["All Users"], "member": ["everyone"], "subnet mode": ["x"],
+	} {
+		every word in words {
+			not data.cis_gcp_foundations._readable(type, word)
+		}
+	}
+	every type, words in {"protocol": ["tcp", "TCP", "6", "58", 6, "all"], "key purpose": ["AES_WRAPPING", "MAC"], "subnet purpose": ["AGGREGATE", "PRIVATE_NAT"]} {
+		every word in words {
+			data.cis_gcp_foundations._readable(type, word)
+		}
+	}
+}
+
+test_other_purposes_are_not_rotated if {
+	every purpose in ["AES_WRAPPING", "ASYMMETRIC_SIGN", "MAC"] {
+		r := _report with input as json.patch(_green, [{"op": "replace", "path": "kms_keys/0", "value": {"name": "k", "purpose": purpose, "iam_policy": {"etag": "x"}}}])
+		r.compliant
+	}
+}
+
+test_contact_without_an_address_and_external_ipv6 if {
+	every email in [false, null, "", "nobody"] {
+		not data.cis_gcp_foundations._contacts_ok with input as {"essential_contacts": [{"email": email, "notificationCategorySubscriptions": ["ALL"]}]}
+	}
+	data.cis_gcp_foundations._contacts_ok with input as {"essential_contacts": [{"email": false}, {"email": "a@example.com", "notificationCategorySubscriptions": ["ALL"]}]}
+	found := data.cis_gcp_foundations.findings with input as {"compute_instances": [{"name": "vm", "networkInterfaces": [{"name": "nic0"}, {"name": "nic1", "ipv6AccessConfigs": [{"type": "DIRECT_IPV6"}]}]}]}
+	["4.9", "instance vm has an external IP address"] in found
 }

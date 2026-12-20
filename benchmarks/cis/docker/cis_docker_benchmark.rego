@@ -427,7 +427,13 @@ _daemon_tcp if not _texts(_d("hosts", []))
 
 _daemon_tcp if {
 	some h in _texts(_d("hosts", []))
-	startswith(lower(trim_space(h)), "tcp://")
+	not _local_listener(h)
+}
+
+# dockerd reads a host without a scheme ("0.0.0.0:2375", ":2375") as TCP: only these three are not
+_local_listener(h) if {
+	some scheme in ["unix://", "fd://", "npipe://"]
+	startswith(h, scheme)
 }
 
 _loopback_cidrs := {"127.0.0.0/8", "::1/128"}
@@ -585,7 +591,13 @@ _addr_specific(a) if {
 	not lower(trim_space(a)) in _wildcard_addrs
 }
 
-_host_ip_specific(b) if _addr_specific(b.HostIp)
+# the address the port is published on, as docker prints it: one IP address
+_host_ip_specific(b) if {
+	_addr_specific(b.HostIp)
+	some suffix in ["/32", "/128"]
+	net.cidr_is_valid(concat("", [trim_suffix(trim_prefix(b.HostIp, "["), "]"), suffix]))
+	not regex.match(`^\[?[0:.]+\]?$`, b.HostIp)
+}
 
 _secopts(c) := _texts(c.HostConfig.SecurityOpt)
 
@@ -1436,7 +1448,7 @@ _v_daemon_configuration contains "2.12: the devicemapper base device size must n
 default r_2_13 := false
 
 r_2_13 if {
-	count(_as_list(_d("authorization-plugins", []))) > 0
+	count(_texts(_d("authorization-plugins", []))) > 0
 }
 
 default e_2_13 := false
@@ -2460,7 +2472,7 @@ _v_images contains "4.4: images must be vulnerability-scanned and rebuilt with s
 _ok_4_5(i) if {
 	is_array(i.Config.Healthcheck.Test)
 	count(i.Config.Healthcheck.Test) > 0
-	upper(i.Config.Healthcheck.Test[0]) != "NONE"
+	upper(i.Config.Healthcheck.Test[0]) in {"CMD", "CMD-SHELL"}
 }
 
 _bad_4_5 contains _iname(i) if {
@@ -2974,7 +2986,7 @@ _v_container_runtime contains "5.9: containers must publish only the ports the w
 
 _ok_5_10(c) if {
 	is_string(c.HostConfig.NetworkMode)
-	c.HostConfig.NetworkMode != "host"
+	lower(trim_space(c.HostConfig.NetworkMode)) != "host"
 }
 
 _bad_5_10 contains _cname(c) if {
@@ -3213,7 +3225,7 @@ _v_container_runtime contains "5.15: a container restart policy must be off or o
 
 _ok_5_16(c) if {
 	is_string(c.HostConfig.PidMode)
-	c.HostConfig.PidMode != "host"
+	lower(trim_space(c.HostConfig.PidMode)) != "host"
 }
 
 _bad_5_16 contains _cname(c) if {
@@ -3252,7 +3264,7 @@ _v_container_runtime contains "5.16: containers must not share the host's proces
 
 _ok_5_17(c) if {
 	is_string(c.HostConfig.IpcMode)
-	c.HostConfig.IpcMode != "host"
+	lower(trim_space(c.HostConfig.IpcMode)) != "host"
 }
 
 _bad_5_17 contains _cname(c) if {
@@ -3374,7 +3386,7 @@ _v_container_runtime contains "5.19: containers must not override ulimits unless
 
 _ok_5_20(c) if {
 	is_array(c.Mounts)
-	every m in c.Mounts { is_string(m.Propagation); not lower(m.Propagation) in {"shared", "rshared"}}
+	every m in c.Mounts { m.Propagation in {"", "private", "rprivate", "slave", "rslave"} }
 }
 
 _bad_5_20 contains _cname(c) if {
@@ -3413,7 +3425,7 @@ _v_container_runtime contains "5.20: container mounts must not use shared propag
 
 _ok_5_21(c) if {
 	is_string(c.HostConfig.UTSMode)
-	c.HostConfig.UTSMode != "host"
+	lower(trim_space(c.HostConfig.UTSMode)) != "host"
 }
 
 _bad_5_21 contains _cname(c) if {
@@ -3751,7 +3763,7 @@ _v_container_runtime contains "5.30: containers must not attach to a network on 
 
 _ok_5_31(c) if {
 	is_string(c.HostConfig.UsernsMode)
-	c.HostConfig.UsernsMode != "host"
+	lower(trim_space(c.HostConfig.UsernsMode)) != "host"
 }
 
 _bad_5_31 contains _cname(c) if {

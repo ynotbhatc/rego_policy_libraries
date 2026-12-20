@@ -170,8 +170,12 @@ perm_open_v6(perm) if whole_space([r.CidrIpv6 | some r in object.get(perm, "Ipv6
 
 # The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
 # the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+# Each family is merged by itself: net.cidr_merge reads an IPv4 address as ::ffff:a.b.c.d, so beside an IPv6 range that
+# holds those addresses ("::/1") "0.0.0.0/0" would be absorbed and lost.
 whole_space(ranges) if {
-	some merged in net.cidr_merge([r | some r in ranges; _mergeable(r)])
+	some ipv6 in [true, false]
+	family := [r | some r in ranges; _mergeable(r); contains(r, ":") == ipv6]
+	some merged in net.cidr_merge(family)
 	endswith(merged, "/0")
 }
 
@@ -195,14 +199,31 @@ canonical_range(r) if {
 	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
 }
 
-# a range, or one address without a prefix length
+# a range, or one address without a prefix length ("0.0.0.0" and "::" are no address anybody has: they mean "any")
 canonical_address(r) if canonical_range(r)
 
 canonical_address(r) if {
 	is_string(r)
 	not contains(r, "/")
+	not r in {"0.0.0.0", "::"}
 	some suffix in ["/32", "/128"]
 	canonical_range(concat("", [r, suffix]))
+}
+
+# The permissions of a group add up: the ranges of those that reach the port over one protocol are together every
+# address, and none of them is by itself (that one is named by its own finding).
+sg_open_together(x, port, list, field) if {
+	some proto in ["6", "17"]
+	reach := [perm |
+		some perm in x.IpPermissions
+		perm_collected(perm)
+		proto_norm(perm.IpProtocol) in {proto, "-1"}
+		perm_covers(perm, port)
+	]
+	whole_space([r[field] | some perm in reach; some r in perm[list]])
+	every perm in reach {
+		not whole_space([r[field] | some r in perm[list]])
+	}
 }
 
 # Protocols that carry an administration port.
@@ -244,14 +265,25 @@ nacl_allow_protos(e) := {"6", "17"} if proto_norm(e.Protocol) == "-1"
 
 nacl_allow_protos(e) := {proto_norm(e.Protocol)} if proto_norm(e.Protocol) in {"6", "17"}
 
-# An earlier (lower-numbered) ingress deny from 0.0.0.0/0 that covers the protocol and port.
+# The earlier (lower-numbered) ingress denies that cover the protocol and port hold every address of the allow entry:
+# nothing of it is left. A deny that holds a part of it leaves the rest open.
 nacl_shadowed(acl, allow, proto, port) if {
-	some d in acl.Entries
-	nacl_ingress(d)
-	lower(d.RuleAction) == "deny"
-	whole_space([d.CidrBlock])
-	d.RuleNumber < allow.RuleNumber
-	nacl_entry_covers(d, proto, port)
+	denied := [d.CidrBlock |
+		some d in acl.Entries
+		nacl_ingress(d)
+		lower(d.RuleAction) == "deny"
+		d.RuleNumber < allow.RuleNumber
+		nacl_entry_covers(d, proto, port)
+		_ipv4_range(d.CidrBlock)
+	]
+	_ipv4_range(allow.CidrBlock)
+	some merged in net.cidr_merge(denied)
+	net.cidr_contains(merged, allow.CidrBlock)
+}
+
+_ipv4_range(r) if {
+	_mergeable(r)
+	not contains(r, ":")
 }
 
 # The allow entries that reach the port, when their sources together are every address.
@@ -400,8 +432,14 @@ key_rotation_days(x, n) := age_days(x[sprintf("access_key_%s_last_rotated", [n])
 
 admin_statement(s) if {
 	stmt_effect(s, "Allow")
-	"*" in as_list(object.get(s, "Action", []))
+	every_action(s)
 	"*" in resource_list(s)
+}
+
+# every action of every service
+every_action(s) if {
+	some a in as_list(object.get(s, "Action", []))
+	a in {"*", "*:*"}
 }
 
 admin_policy(p) if {
@@ -580,11 +618,7 @@ source_arn_ok(r, s) if {
 	}
 }
 
-strength_on(v) if {
-	is_string(v)
-	upper(v) != "NONE"
-	trim_space(v) != ""
-}
+strength_on(v) if upper(v) in {"LOW", "MEDIUM", "HIGH"}
 
 harmful_types := {"HATE", "INSULTS", "SEXUAL", "VIOLENCE", "MISCONDUCT"}
 
@@ -648,7 +682,7 @@ default_endpoint_policy(e) if {
 	some s in statements(e.PolicyDocument)
 	stmt_effect(s, "Allow")
 	principal_any(s)
-	"*" in as_list(object.get(s, "Action", []))
+	every_action(s)
 }
 
 endpoint_policy_restricted(e) if {
@@ -811,6 +845,9 @@ _row_type(k) := "record" if not k in _name_lists
 _row_fields := [
 	["regions", ["2.18", "4.3", "5.16", "6.1.1"], ["RegionName"], "text", true],
 	["credential_report", ["2.10"], ["mfa_active"], "flag", true],
+	["credential_report", ["2.11", "2.12"], ["access_key_1_active"], "flag", false],
+	["credential_report", ["2.11", "2.12"], ["access_key_2_active"], "flag", false],
+	["kms_keys", ["4.6"], ["KeySpec"], "key spec", false],
 	["iam_policies", ["2.14"], ["DefaultVersionDocument"], "identity policy", false],
 	["iam_roles", ["7.1.5"], ["AssumeRolePolicyDocument"], "trust policy", false],
 	["route_tables", ["7.5.2"], ["Routes"], "routes", true],
@@ -898,7 +935,7 @@ _messages contains sprintf("%s: %s — evidence invalid — %s", [id, recommenda
 }
 
 _type_text := {
-	"text": "a name", "texts": "a list of names", "flag": "true or false", "object": "an object",
+	"key spec": "a key spec of the KMS API", "text": "a name", "texts": "a list of names", "flag": "true or false", "object": "an object",
 	"record": "a resource object", "records": "a list of objects", "identity policy": "a policy document",
 	"trust policy": "a policy document", "endpoint policy": "a policy document", "routes": "a list of routes with a destination and a target",
 	"advanced selectors": "a list of selectors with named fields", "IPv4 ranges": "a list of IPv4 ranges",
@@ -916,6 +953,8 @@ readable("texts", v) if {
 }
 
 readable("flag", v) if credential_flag_valid(v)
+
+readable("key spec", v) if regex.match(`^(SYMMETRIC_DEFAULT|SM2|(RSA|ECC|HMAC|ML_DSA|ML_KEM)_[A-Z0-9_]+)$`, v)
 
 readable("object", v) if is_object(v)
 

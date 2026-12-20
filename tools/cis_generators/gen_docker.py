@@ -121,7 +121,7 @@ def img(path, value):
 
 def host_ns(cid, kw, what, field):
     return per(cid, kw, f"containers must not share the host's {what} namespace", "containers",
-               [[f"is_string(c.HostConfig.{field})", f'c.HostConfig.{field} != "host"']], con(0, f"HostConfig/{field}", "host"))
+               [[f"is_string(c.HostConfig.{field})", f'lower(trim_space(c.HostConfig.{field})) != "host"']], con(0, f"HostConfig/{field}", "host"))
 
 
 C = [
@@ -209,7 +209,7 @@ C = [
            ['every o in _texts(_d("storage-opts", [])) { not startswith(lower(trim_space(o)), "dm.basesize") }'],
            rep("/docker/daemon/storage-opts", ["dm.basesize=50G"])),
     daemon("2.13", "authorization", "an authorization plugin must be configured for client commands",
-           ['count(_as_list(_d("authorization-plugins", []))) > 0'], rep("/docker/daemon/authorization-plugins", [])),
+           ['count(_texts(_d("authorization-plugins", []))) > 0'], rep("/docker/daemon/authorization-plugins", [])),
     info("2.14", "remote logging", "the daemon must use a remote logging driver or central log shipping must be attested",
          "LoggingDriver", "string", [f"lower({D}.info.LoggingDriver) in _remote_log_drivers"],
          rep("/docker/info/LoggingDriver", "json-file"), ok2=attested("central_logging_configured")),
@@ -261,7 +261,7 @@ C = [
         "images_scanned_and_rebuilt"),
     per("4.5", "healthcheck", "every image must define a health check", "images",
         [["is_array(i.Config.Healthcheck.Test)", "count(i.Config.Healthcheck.Test) > 0",
-          'upper(i.Config.Healthcheck.Test[0]) != "NONE"']], [{"op": "remove", "path": "/docker/images/0/Config/Healthcheck"}]),
+          'upper(i.Config.Healthcheck.Test[0]) in {"CMD", "CMD-SHELL"}']], [{"op": "remove", "path": "/docker/images/0/Config/Healthcheck"}]),
     per("4.6", "update instructions", "an image build step must not refresh the package index without installing in the same step",
         "images", [["is_array(i.history)", "every h in i.history { not _update_alone(h) }"]],
         img("history/-", "/bin/sh -c apt-get update")),
@@ -324,7 +324,7 @@ C = [
                        ["is_object(c.HostConfig)", f"{D}.attest.container_ulimit_overrides_reviewed == true"]],
         con(0, "HostConfig/Ulimits", [{"Name": "nofile", "Soft": 1024, "Hard": 2048}])),
     per("5.20", "mount propagation", "container mounts must not use shared propagation", "containers",
-        [["is_array(c.Mounts)", 'every m in c.Mounts { is_string(m.Propagation); not lower(m.Propagation) in {"shared", "rshared"} }']],
+        [["is_array(c.Mounts)", 'every m in c.Mounts { m.Propagation in {"", "private", "rprivate", "slave", "rslave"} }']],
         con(0, "Mounts/0/Propagation", "shared")),
     host_ns("5.21", "uts namespace", "UTS", "UTSMode"),
     per("5.22", "seccomp profile", "containers must not run with seccomp unconfined", "containers",

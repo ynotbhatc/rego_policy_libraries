@@ -780,7 +780,7 @@ C2_5 = [
     fact("3.2.1", "minimal audit policy", "the API server audit profile must not be None, audit logs must be returned for both API servers, and the audit configuration must be attested as reviewed (attest.audit_retention_reviewed)",
          ["is_string(input.api_server.audit_profile)", "is_object(input.openshift.audit_logs)"],
          "api_server.audit_profile and openshift.audit_logs",
-         [['input.api_server.audit_profile != "None"', "input.openshift.audit_logs.kube_apiserver_node_logs == true",
+         [['input.api_server.audit_profile in {"Default", "WriteRequestBodies", "AllRequestBodies"}', "input.openshift.audit_logs.kube_apiserver_node_logs == true",
            "input.openshift.audit_logs.openshift_apiserver_node_logs == true", "input.attest.audit_retention_reviewed == true"]],
          add("/api_server/audit_profile", "None"), rm("/api_server/audit_profile"), needs_attest=["audit_retention_reviewed"]),
     att("3.2.2", "key security concerns", "the audit policies must be reviewed against the security events they have to record", "audit_policy_coverage_reviewed"),

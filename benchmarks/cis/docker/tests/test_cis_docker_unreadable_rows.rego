@@ -101,3 +101,26 @@ test_bare_disable_turns_labels_off if {
 		not b._ok_5_3(_with({"/HostConfig/SecurityOpt": [option]}))
 	}
 }
+
+# dockerd takes a host without a scheme as TCP; one such host is found among the local ones
+test_host_without_a_scheme_is_tcp if {
+	every host in ["0.0.0.0:2375", ":2375", "TCP://0.0.0.0:2375", "localhost:2375"] {
+		b._daemon_tcp with input as {"docker": {"daemon": {"hosts": ["unix:///var/run/docker.sock", host, "fd://"]}}}
+	}
+	not b._daemon_tcp with input as {"docker": {"daemon": {"hosts": ["unix:///var/run/docker.sock", "fd://", "npipe:////./pipe/docker_engine"]}}}
+}
+
+test_values_that_name_nothing if {
+	every plugins in [[""], [null], [{}], [], null] {
+		vs := b.violations with input as json.patch(green, [{"op": "replace", "path": "/docker/daemon/authorization-plugins", "value": plugins}])
+		some v in vs
+		startswith(v, "2.13: ")
+	}
+	every ip in ["any", "", "::", "0.0.0.0", "0:0:0:0:0:0:0:0"] {
+		not b._host_ip_specific({"HostIp": ip})
+	}
+	b._host_ip_specific({"HostIp": "fd00::5"})
+	every propagation in ["Shared", "unreadable", "rshared"] {
+		not b._ok_5_20(_with({"/Mounts": [{"Type": "volume", "Source": "/v", "Propagation": ""}, {"Type": "bind", "Source": "/a", "Propagation": propagation}]}))
+	}
+}

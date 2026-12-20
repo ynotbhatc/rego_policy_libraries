@@ -30,8 +30,11 @@ test_etcd_data_dir_must_be_readable if {
 		vs := b.violations with input as json.patch(green, [{"op": "replace", "path": "/etcd/flags/data-dir", "value": dir}])
 		_cites(vs, "1.1.11")
 	}
+
+	# etcd has no fixed default directory: without the flag nobody knows which one to check
 	vs := b.violations with input as json.patch(green, [{"op": "remove", "path": "/etcd/flags/data-dir"}])
-	not _cites(vs, "1.1.11")
+	_cites(vs, "1.1.11")
+	_cites(vs, "1.1.12")
 }
 
 # every spelling Go's strconv.ParseBool reads, and nothing else
@@ -44,5 +47,14 @@ test_boolean_flag_spellings if {
 	every v in ["false", "False", "F", "0"] {
 		vs := b.violations with input as json.patch(green, [{"op": "replace", "path": "/api_server/flags/anonymous-auth", "value": v}])
 		count(vs) == 0
+	}
+}
+
+# Webhook is the one mode besides AlwaysAllow; another word is not a mode
+test_kubelet_authorization_mode if {
+	every mode in ["AlwaysAllow", "webhook", "x", ""] {
+		vs := b.violations with input as json.patch(green, [{"op": "replace", "path": "/kubelet/config/authorization/mode", "value": mode}])
+		some m in vs
+		startswith(m, "4.2.2: ")
 	}
 }

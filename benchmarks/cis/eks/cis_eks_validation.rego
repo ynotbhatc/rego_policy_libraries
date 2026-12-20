@@ -473,6 +473,13 @@ _record_problems contains ["role_bindings", sprintf("role_bindings[%d].subjects[
 	not is_string(object.get(subject, key, null))
 }
 
+_record_problems contains ["role_bindings", sprintf("role_bindings[%d].subjects[%d].kind is not User, Group or ServiceAccount", [i, j])] if {
+	some i, b in eks.role_bindings
+	some j, subject in b.subjects
+	is_string(subject.kind)
+	not subject.kind in {"User", "Group", "ServiceAccount"}
+}
+
 _has_pod_spec(w) if is_object(pod_spec(w))
 
 _invalid_facts contains [id, msg] if {
@@ -930,8 +937,12 @@ vpc := eks.cluster.resourcesVpcConfig
 
 # The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
 # the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+# Each family is merged by itself: net.cidr_merge reads an IPv4 address as ::ffff:a.b.c.d, so beside an IPv6 range that
+# holds those addresses ("::/1") "0.0.0.0/0" would be absorbed and lost.
 _whole_space(ranges) if {
-	some merged in net.cidr_merge([r | some r in ranges; _mergeable(r)])
+	some ipv6 in [true, false]
+	family := [r | some r in ranges; _mergeable(r); contains(r, ":") == ipv6]
+	some merged in net.cidr_merge(family)
 	endswith(merged, "/0")
 }
 
@@ -955,12 +966,13 @@ _canonical_range(r) if {
 	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
 }
 
-# a range, or one address without a prefix length
+# a range, or one address without a prefix length ("0.0.0.0" and "::" are no address anybody has: they mean "any")
 _canonical_address(r) if _canonical_range(r)
 
 _canonical_address(r) if {
 	is_string(r)
 	not contains(r, "/")
+	not r in {"0.0.0.0", "::"}
 	some suffix in ["/32", "/128"]
 	_canonical_range(concat("", [r, suffix]))
 }

@@ -334,9 +334,9 @@ C = [
              [f'_unset("{KUBELET}", "anonymous-auth")', '_kcv(["authentication", "anonymous", "enabled"]) == false']],
             kcfg("authentication/anonymous/enabled", True)),
     kubelet("4.2.2", "alwaysallow", "kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)",
-            [[f'_nonempty_flag("{KUBELET}", "authorization-mode")', f'_fl("{KUBELET}", "authorization-mode") != "AlwaysAllow"'],
+            [[f'_fl("{KUBELET}", "authorization-mode") == "Webhook"'],
              [f'_unset("{KUBELET}", "authorization-mode")', '_nonempty(_kcv(["authorization", "mode"]))',
-              '_kcv(["authorization", "mode"]) != "AlwaysAllow"']],
+              '_kcv(["authorization", "mode"]) == "Webhook"']],
             kflag("authorization-mode", "AlwaysAllow")),
     kubelet("4.2.3", "--client-ca-file", "kubelet client CA file must be given (--client-ca-file or authentication.x509.clientCAFile)",
             [[f'_nonempty_flag("{KUBELET}", "client-ca-file")'],
@@ -995,11 +995,8 @@ _pki_certs(g) := [x | some x in _files(g); is_string(x.path); endswith(x.path, "
 
 _pki_keys(g) := [x | some x in _files(g); is_string(x.path); endswith(x.path, ".key")]
 
-# --data-dir not given: the directory kubeadm uses. A --data-dir that is sent and cannot be read names no directory.
-_etcd_data_dir := "/var/lib/etcd" if not _component_flag_sent("etcd", "data-dir")
-
-_component_flag_sent(c, name) if count(_keys(c, name)) > 0
-
+# etcd has no fixed default directory ("${name}.etcd" in its working directory): without a readable --data-dir the
+# directory to check is not known.
 _etcd_data_dir := d if {
 	d := trim_right(trim_space(_fl("etcd", "data-dir")), "/")
 	d != ""

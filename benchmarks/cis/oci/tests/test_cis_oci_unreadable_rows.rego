@@ -92,3 +92,26 @@ test_sources_that_are_the_internet_together if {
 		_cites(_report("replace", ["oci", "network", "security_groups", 0, "ingress"], rules), "2.3")
 	}
 }
+
+_ssh_from(sources) := [{"protocol": "6", "port_min": 22, "port_max": 22, "source": s} | some s in sources]
+
+# an open rule is found among valid rules of every kind, before and after them
+test_open_rule_among_good_rules if {
+	good := [
+		{"source": "::/1", "protocol": "6", "port_min": 22, "port_max": 22}, {"source": "10.0.0.0/8", "protocol": "all"},
+		{"source": "all-phx-services-in-oracle-services-network", "protocol": "6", "port_min": 22, "port_max": 22},
+		{"source": "ocid1.networksecuritygroup.oc1.phx.aaaa", "protocol": "all"}, {"source": "0.0.0.0/0", "protocol": "1"},
+		{"source": "0.0.0.0/0", "protocol": "6", "port_min": 443, "port_max": 443},
+	]
+	every open in [["0.0.0.0/0"], ["0.0.0.0/1", "128.0.0.0/1"], ["::/0"]] {
+		_cites(_report("replace", ["oci", "network", "security_lists", 1, "ingress"], array.concat(_ssh_from(open), good)), "2.1")
+		_cites(_report("replace", ["oci", "network", "security_groups", 0, "ingress"], array.concat(good, _ssh_from(open))), "2.3")
+	}
+	_report("replace", ["oci", "network", "security_lists", 1, "ingress"], good).compliant
+}
+
+test_source_that_is_not_a_source if {
+	every source in ["any", "Internet", "0.0.0.0", " 0.0.0.0/0 ", "0.0.0.0/00", "*", "all"] {
+		_cites(_report("replace", ["oci", "network", "security_lists", 1, "ingress"], _ssh_from([source])), "2.1")
+	}
+}

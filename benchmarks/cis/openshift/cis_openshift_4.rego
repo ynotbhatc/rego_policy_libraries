@@ -2198,7 +2198,7 @@ _v_control_plane_config contains "3.1.1: users must sign in through a configured
 default r_3_2_1 := false
 
 r_3_2_1 if {
-	input.api_server.audit_profile != "None"
+	input.api_server.audit_profile in {"Default", "WriteRequestBodies", "AllRequestBodies"}
 	input.openshift.audit_logs.kube_apiserver_node_logs == true
 	input.openshift.audit_logs.openshift_apiserver_node_logs == true
 	input.attest.audit_retention_reviewed == true

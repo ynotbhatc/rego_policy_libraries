@@ -62,13 +62,17 @@ test_password_max_age_over_missing_or_mistyped_fails if {
 
 # a credential or key without a readable time, and an inventory of another type, show nothing
 test_unreadable_iam_evidence_fails if {
-	every user in [null, "alice", {}, {"last_used": null}, {"last_used": "unknown"}, {"last_used": "2999-01-01T00:00:00Z"}] {
+	every user in [
+		null, "alice", {}, {"last_used": null}, {"last_used": "unknown"}, {"last_used": "2999-01-01T00:00:00Z"},
+		{"console_access": false}, {"console_access": true, "active_access_keys": 0}, {"console_access": false, "active_access_keys": 1},
+		{"console_access": true, "created_date": "2020-01-01T00:00:00Z"}, {"last_used": "2020-01-01T00:00:00Z", "created_date": time.format(time.now_ns())},
+	] {
 		not data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": user}}
 	}
 	every user in [null, "alice", {}, {"console_access": "true"}, {"console_access": null, "mfa_enabled": false}] {
 		not data.cis.aws.iam.mfa_enabled_for_console_users with input as {"iam_users": {"alice": user}}
 	}
-	every keys in [null, "x", {}, [null], [{"created_date": null}], [{"created_date": "unknown"}]] {
+	every keys in [null, "x", [null], [{"created_date": null}], [{"created_date": "unknown"}]] {
 		not data.cis.aws.iam.access_keys_rotated with input as {"iam_access_keys": keys}
 	}
 	every list in [null, "", [null]] {
@@ -77,4 +81,19 @@ test_unreadable_iam_evidence_fails if {
 	}
 	data.cis.aws.iam.no_root_access_keys with input as {"root_access_keys": []}
 	data.cis.aws.iam.access_keys_rotated with input as {"iam_access_keys": [{"created_date": time.format(time.now_ns())}]}
+}
+
+# a user without a credential passes; one who never used an active credential is judged by the creation date
+test_users_without_a_used_credential if {
+	now := time.format(time.now_ns())
+	every user in [
+		{"console_access": false, "active_access_keys": 0}, {"console_access": false, "active_access_keys": 0, "last_used": "2020-01-01T00:00:00Z"},
+		{"console_access": true, "created_date": now}, {"console_access": true, "last_used": null, "created_date": now},
+		{"console_access": true, "last_used": "N/A", "created_date": now}, {"console_access": true, "last_used": "no_information", "created_date": now},
+	] {
+		data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": user}}
+	}
+	data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": {"console_access": false}}, "iam_access_keys": []}
+	not data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": {"console_access": false}}, "iam_access_keys": [{"created_date": now}]}
+	data.cis.aws.iam.access_keys_rotated with input as {"iam_access_keys": {"AKIA1": {"created_date": now}}}
 }

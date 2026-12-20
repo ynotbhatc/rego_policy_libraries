@@ -121,3 +121,21 @@ test_contradictory_network_policy_arguments if {
 		not data.cis_eks.main.self_managed_network_policy_on with input as {"cis_eks": {"vpc_cni": {"aws_node_args": args}}}
 	}
 }
+
+# the IPv4 and IPv6 ranges are merged apart: an open range stays open beside any other
+test_open_cidr_beside_every_companion if {
+	every open in [["0.0.0.0/0"], ["0.0.0.0/1", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"]] {
+		every other in [["192.0.2.0/24"], ["2001:db8::/32"], ["::/1"], ["2000::/3", "10.0.0.0/8"], ["::/64"]] {
+			data.cis_eks.main._whole_space(array.concat(open, other))
+			data.cis_eks.main._whole_space(array.concat(other, open))
+		}
+	}
+	not data.cis_eks.main._whole_space(["0.0.0.0/1", "8000::/1"])
+	r := _report with input as _endpoint(["0.0.0.0/0", "::/1"])
+	_has_5_4_1(r)
+}
+
+test_unknown_subject_kind if {
+	r := _report with input as json.patch(_green, [{"op": "replace", "path": "/cis_eks/role_bindings/0/subjects/0/kind", "value": "serviceaccount"}])
+	_invalid(r, "4.1.5")
+}

@@ -444,11 +444,8 @@ _pki_certs(g) := [x | some x in _files(g); is_string(x.path); endswith(x.path, "
 
 _pki_keys(g) := [x | some x in _files(g); is_string(x.path); endswith(x.path, ".key")]
 
-# --data-dir not given: the directory kubeadm uses. A --data-dir that is sent and cannot be read names no directory.
-_etcd_data_dir := "/var/lib/etcd" if not _component_flag_sent("etcd", "data-dir")
-
-_component_flag_sent(c, name) if count(_keys(c, name)) > 0
-
+# etcd has no fixed default directory ("${name}.etcd" in its working directory): without a readable --data-dir the
+# directory to check is not known.
 _etcd_data_dir := d if {
 	d := trim_right(trim_space(_fl("etcd", "data-dir")), "/")
 	d != ""
@@ -2516,14 +2513,13 @@ _v_worker_nodes contains "4.2.1: kubelet anonymous authentication must be off (-
 default r_4_2_2 := false
 
 r_4_2_2 if {
-	_nonempty_flag("kubelet", "authorization-mode")
-	_fl("kubelet", "authorization-mode") != "AlwaysAllow"
+	_fl("kubelet", "authorization-mode") == "Webhook"
 }
 
 r_4_2_2 if {
 	_unset("kubelet", "authorization-mode")
 	_nonempty(_kcv(["authorization", "mode"]))
-	_kcv(["authorization", "mode"]) != "AlwaysAllow"
+	_kcv(["authorization", "mode"]) == "Webhook"
 }
 
 default e_4_2_2 := false

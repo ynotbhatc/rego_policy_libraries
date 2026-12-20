@@ -456,7 +456,9 @@ def nsg_exposure(cid, kw, what, protos, ports, bad_rule):
       [(f"network security group %v rule %v allows {what} from the internet", ["nm(x)", "nm(r)"],
         [each(NSG), "some r in nsg_rules(x)", f"internet_inbound_allow(r, {protos}, {ports})"]),
        ("network security group %v: securityRules not collected", ["nm(x)"], [each(NSG), "not nsg_rules_collected(x)"]),
-       ("network security group %v rule %v: access, direction, protocol, source or destination port not collected",
+       (f"network security group %v: its rules together allow {what} from the internet", ["nm(x)"],
+        [each(NSG), f"nsg_open_together(x, {protos}, {ports})"]),
+       ("network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable",
         ["nm(x)", "nm(r)"], [each(NSG), "some r in nsg_rules(x)", "not rule_complete(r)"])],
       add(f"/{NSG}/0/securityRules/-", bad_rule))
 
@@ -536,6 +538,8 @@ F("7.8", "virtualnetwork", [NSG],
     [each(NSG), "is_array(nsg_rules(x))", 'some d in ["inbound", "outbound"]', "not deny_all_after_allows(x, d)"]),
    ("evidence invalid — network security group %v: rule %v has no numeric priority", ["nm(x)", "nm(r)"],
     [each(NSG), "some r in nsg_rules(x)", "not rule_priority_collected(r)"]),
+   ("evidence invalid — network security group %v: rule %v has an access, direction or protocol that cannot be read", ["nm(x)", "nm(r)"],
+    [each(NSG), "some r in nsg_rules(x)", "not rule_words_known(r)"]),
    ("network security group %v: securityRules not collected", ["nm(x)"], [each(NSG), "not nsg_rules_collected(x)"])],
   add(f"/{NSG}/0/securityRules/3/priority", 50))
 A("7.9", "network security perimeter", "network_security_perimeter_enforced")

@@ -44,7 +44,9 @@ package cis_oci.main
 #   input.oci.iam.root_compartment_resources[] : resources whose compartment is the root
 #   input.oci.network.security_lists[]   : {vcn, is_default, ingress[{source, protocol, port_min, port_max}]}
 #                                          protocol is the text OCI sends: "all" or the IANA number ("6");
-#                                          ports are left out only for a rule without a port range
+#                                          ports are left out only for a rule without a port range;
+#                                          source is the CIDR block, service label or NSG OCID OCI sends.
+#                                          The rules of one list are judged together, two lists are not
 #   input.oci.network.security_groups[]  : {ingress[{source, protocol, port_min, port_max}]}
 #   input.oci.network.subnets[]          : {flow_logs_enabled}
 #   input.oci.integration_instances[] / analytics_instances[] / autonomous_databases[] : {network_access}
@@ -73,8 +75,12 @@ compliant if {
 
 # The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
 # the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+# Each family is merged by itself: net.cidr_merge reads an IPv4 address as ::ffff:a.b.c.d, so beside an IPv6 range that
+# holds those addresses ("::/1") "0.0.0.0/0" would be absorbed and lost.
 _whole_space(ranges) if {
-	some merged in net.cidr_merge([r | some r in ranges; _mergeable(r)])
+	some ipv6 in [true, false]
+	family := [r | some r in ranges; _mergeable(r); contains(r, ":") == ipv6]
+	some merged in net.cidr_merge(family)
 	endswith(merged, "/0")
 }
 
@@ -611,6 +617,29 @@ violations contains sprintf("%s: oci.%s[%d].ingress[%d].protocol is not \"all\" 
 	some j, rule in item.ingress
 	_has_text(rule, "protocol")
 	not _protocol_known(rule.protocol)
+}
+
+# A source is a CIDR block, the label of an Oracle service ("all-phx-services-in-oracle-services-network") or the OCID of a
+# network security group. "any", "Internet" or "0.0.0.0" is none of them and cannot be shown to be closed.
+_source_known(source) if _canonical_range(source)
+
+_source_known(source) if regex.match(`^(all|oci)(-[a-z0-9]+){2,}$`, source)
+
+_source_known(source) if regex.match(`^ocid1\.networksecuritygroup\.\S+$`, source)
+
+_canonical_range(r) if {
+	net.cidr_is_valid(r)
+	regex.match(`/(0|[1-9][0-9]*)$`, r)
+	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
+}
+
+violations contains sprintf("%s: oci.%s[%d].ingress[%d].source is not a CIDR block, a service label or a network security group (got %q)", [id, path, i, j, rule.source]) if {
+	some path, ids in _ingress_lists
+	some id in ids
+	some i, item in _fact(path)
+	some j, rule in item.ingress
+	_has_text(rule, "source")
+	not _source_known(rule.source)
 }
 
 # An ingress rule is judged by its source and protocol. A rule that lacks either, or carries it as something

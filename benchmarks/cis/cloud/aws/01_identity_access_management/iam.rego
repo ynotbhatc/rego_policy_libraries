@@ -49,15 +49,45 @@ _console_user_ok(user) if {
 _collected_empty(x) if x in [[], {}]
 
 # CIS 1.3 - credentials unused for 90 days or greater must be turned off
+#   iam_users.<name>.console_access      : true when the user has a console password
+#   iam_users.<name>.active_access_keys  : number of active access keys. When it is not sent, an empty input.iam_access_keys
+#                                          says that nobody has one
+#   iam_users.<name>.last_used           : RFC 3339 time of the latest use of any credential; absent, null, "N/A",
+#                                          "no_information" or "never" for a user who never used one
+#   iam_users.<name>.created_date        : RFC 3339 creation time, read for a user who never used an active credential
 default old_credentials_disabled := false
 
 old_credentials_disabled if {
 	is_object(input.iam_users)
-
-	# last_used is an RFC 3339 time: a user without one, or with a text that is not a time, is not shown to be in use
 	every user in input.iam_users {
-		days_since_last_used(user.last_used) < 90
+		_credentials_current(user)
 	}
+}
+
+_credentials_current(user) if days_since_last_used(user.last_used) < 90
+
+# nothing to turn off
+_credentials_current(user) if {
+	user.console_access == false
+	_no_active_keys(user)
+}
+
+# never used: the age of the user is the longest the credential can have been unused
+_credentials_current(user) if {
+	_never_used(object.get(user, "last_used", null))
+	days_since_created(user.created_date) < 90
+}
+
+_never_used(null)
+
+_never_used(v) if lower(v) in {"n/a", "no_information", "never"}
+
+_no_active_keys(user) if user.active_access_keys == 0
+
+_no_active_keys(user) if {
+	is_object(user)
+	not "active_access_keys" in object.keys(user)
+	input.iam_access_keys == []
 }
 
 days_since_last_used(last_used) := days if {
@@ -70,11 +100,15 @@ days_since_last_used(last_used) := days if {
 default access_keys_rotated := false
 
 access_keys_rotated if {
-	is_array(input.iam_access_keys)
+	_list_or_map(input.iam_access_keys)
 	every key in input.iam_access_keys {
 		days_since_created(key.created_date) < 90
 	}
 }
+
+_list_or_map(x) if is_array(x)
+
+_list_or_map(x) if is_object(x)
 
 days_since_created(created_date) := days if {
 	now := time.now_ns()

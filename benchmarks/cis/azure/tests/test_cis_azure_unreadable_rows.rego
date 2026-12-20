@@ -127,3 +127,56 @@ test_two_names_of_one_setting_must_agree if {
 	}
 	b.storage_default_deny({"networkAcls": {"defaultAction": "Deny"}})
 }
+
+_open_ranges := [["0.0.0.0/0"], ["0.0.0.0/1", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"], ["::ffff:0:0/96"]]
+
+_companions := [["192.0.2.0/24"], ["2001:db8::/32"], ["::/1"], ["8000::/1"], ["::/3", "2000::/3"], ["::/64"], ["2000::/3", "10.0.0.0/8"], ["0.0.0.0/1"], ["::ffff:0:0/97"]]
+
+# an open range stays open beside any other entry, before it and after it (the two families are merged apart)
+test_open_range_beside_every_companion if {
+	every ranges in _open_ranges {
+		every other in _companions {
+			b.whole_space(array.concat(ranges, other))
+			b.whole_space(array.concat(other, ranges))
+		}
+	}
+	every other in [["10.0.0.0/8"], ["VirtualNetwork"], ["::/1"], ["192.0.2.7"]] {
+		b.rule_open({"sourceAddressPrefixes": array.concat(other, ["0.0.0.0/0"])})
+		b.rule_open({"sourceAddressPrefixes": array.concat(["Internet"], other)})
+	}
+}
+
+_allow(source, port) := {"access": "Allow", "direction": "Inbound", "protocol": "Tcp", "sourceAddressPrefix": source, "destinationPortRange": port}
+
+# "Allowed", "In", "TCP/IP" and "ssh" match no check: the rule is reported instead of passing
+test_rule_words_arm_does_not_use if {
+	rule := _allow("10.0.0.0/8", "22")
+	b.rule_complete(rule)
+	every field, words in {
+		"access": ["Allowed", ""], "direction": ["In", "both"], "protocol": ["TCP/IP", "6"], "destinationPortRange": ["ssh", "22-"],
+		"sourceAddressPrefix": ["0.0.0.0", "0.0.0.0-255.255.255.255", "10.0.0.0/08", "any where"],
+	} {
+		every word in words {
+			not b.rule_complete(object.union(rule, {field: word}))
+		}
+	}
+	every source in ["*", "VirtualNetwork", "AzureCloud.WestEurope", "10.1.2.3", "2001:db8::/32"] {
+		b.rule_complete(object.union(rule, {"sourceAddressPrefix": source}))
+	}
+}
+
+test_rules_of_a_group_add_up if {
+	tcp := {"tcp", "*", "any"}
+	b.nsg_open_together({"securityRules": [_allow("0.0.0.0/1", "22"), _allow("128.0.0.0/1", "20-25"), _allow("::/1", "22")]}, tcp, [22])
+	not b.nsg_open_together({"securityRules": [_allow("0.0.0.0/1", "22"), _allow("128.0.0.0/1", "443")]}, tcp, [22])
+	not b.nsg_open_together({"securityRules": [_allow("0.0.0.0/1", "22"), object.union(_allow("128.0.0.0/1", "22"), {"protocol": "Udp"})]}, tcp, [22])
+}
+
+test_closed_words if {
+	every v in [{"policyName": "x"}, {"minProtocolVersion": "TLS1_0"}, "x"] {
+		not b.readable("SSL policy", v)
+	}
+	b.readable("SSL policy", {"policyType": "Predefined", "policyName": "AppGwSslPolicy20220101S", "minProtocolVersion": null})
+	not b.readable("principal type", "App")
+	b.readable("principal type", "ManagedIdentity")
+}

@@ -146,8 +146,12 @@ _public_fqdn_off if _setting(_api_profile, ["enablePublicFqdn", "enablePrivateCl
 
 _private_cluster if _setting(_api_profile, ["enablePrivateCluster"]) == true
 
-# unset is off (the REST default is false)
-_no_public_ip(pool) if _setting(pool, ["enableNodePublicIP"]) in {false, null}
+# unset is off (the REST default is false); the agent pool API nests the setting under properties
+_no_public_ip(pool) if {
+	every holder in [pool, object.get(pool, "properties", {})] {
+		_setting(holder, ["enableNodePublicIP"]) in {false, null}
+	}
+}
 
 default _authorized_ranges := set()
 
@@ -179,8 +183,12 @@ _plain_key(k) := regex.replace(lower(k), `[_\-]`, "")
 
 # The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
 # the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+# Each family is merged by itself: net.cidr_merge reads an IPv4 address as ::ffff:a.b.c.d, so beside an IPv6 range that
+# holds those addresses ("::/1") "0.0.0.0/0" would be absorbed and lost.
 _whole_space(ranges) if {
-	some merged in net.cidr_merge([r | some r in ranges; _mergeable(r)])
+	some ipv6 in [true, false]
+	family := [r | some r in ranges; _mergeable(r); contains(r, ":") == ipv6]
+	some merged in net.cidr_merge(family)
 	endswith(merged, "/0")
 }
 
@@ -204,12 +212,13 @@ _canonical_range(r) if {
 	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
 }
 
-# a range, or one address without a prefix length
+# a range, or one address without a prefix length ("0.0.0.0" and "::" are no address anybody has: they mean "any")
 _canonical_address(r) if _canonical_range(r)
 
 _canonical_address(r) if {
 	is_string(r)
 	not contains(r, "/")
+	not r in {"0.0.0.0", "::"}
 	some suffix in ["/32", "/128"]
 	_canonical_range(concat("", [r, suffix]))
 }
@@ -490,14 +499,13 @@ _v_worker_nodes contains "3.2.1: kubelet anonymous authentication must be off (-
 default r_3_2_2 := false
 
 r_3_2_2 if {
-	_nonempty_flag("kubelet", "authorization-mode")
-	_fl("kubelet", "authorization-mode") != "AlwaysAllow"
+	_fl("kubelet", "authorization-mode") == "Webhook"
 }
 
 r_3_2_2 if {
 	_unset("kubelet", "authorization-mode")
 	_nonempty(_kcv(["authorization", "mode"]))
-	_kcv(["authorization", "mode"]) != "AlwaysAllow"
+	_kcv(["authorization", "mode"]) == "Webhook"
 }
 
 default e_3_2_2 := false

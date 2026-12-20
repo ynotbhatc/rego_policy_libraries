@@ -1588,8 +1588,12 @@ rule_open(r) if whole_space(rule_sources(r))
 
 # The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
 # the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+# Each family is merged by itself: net.cidr_merge reads an IPv4 address as ::ffff:a.b.c.d, so beside an IPv6 range that
+# holds those addresses ("::/1") "0.0.0.0/0" would be absorbed and lost.
 whole_space(ranges) if {
-	some merged in net.cidr_merge([r | some r in ranges; _mergeable(r)])
+	some ipv6 in [true, false]
+	family := [r | some r in ranges; _mergeable(r); contains(r, ":") == ipv6]
+	some merged in net.cidr_merge(family)
 	endswith(merged, "/0")
 }
 
@@ -1613,12 +1617,13 @@ canonical_range(r) if {
 	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
 }
 
-# a range, or one address without a prefix length
+# a range, or one address without a prefix length ("0.0.0.0" and "::" are no address anybody has: they mean "any")
 canonical_address(r) if canonical_range(r)
 
 canonical_address(r) if {
 	is_string(r)
 	not contains(r, "/")
+	not r in {"0.0.0.0", "::"}
 	some suffix in ["/32", "/128"]
 	canonical_range(concat("", [r, suffix]))
 }
@@ -1649,13 +1654,54 @@ _has_source(r) if count(rule_sources(r)) > 0
 
 _has_source(r) if holds_a_record(p(r, "sourceApplicationSecurityGroups"))
 
-# The properties the exposure checks read are all present on the rule.
+# The properties the exposure checks read are all present on the rule, in words ARM uses: "Allowed", "In" or "TCP/IP" would
+# match no check and pass. A service tag is accepted by its form only, the list of tags changes with the platform.
 rule_complete(r) if {
-	is_string(p(r, "access"))
-	is_string(p(r, "direction"))
-	is_string(p(r, "protocol"))
+	rule_words_known(r)
 	count(rule_ports(r)) > 0
+	every ps in rule_ports(r) {
+		_port_known(ps)
+	}
 	_has_source(r)
+	every s in rule_sources(r) {
+		_source_known(s)
+	}
+}
+
+rule_words_known(r) if {
+	rule_field(r, "access") in {"allow", "deny"}
+	rule_field(r, "direction") in {"inbound", "outbound"}
+	rule_field(r, "protocol") in {"tcp", "udp", "icmp", "icmpv6", "esp", "ah", "*", "any"}
+}
+
+_port_known(s) if any_token(s)
+
+_port_known(s) if regex.match(`^[0-9]+(\s*-\s*[0-9]+)?$`, s)
+
+_source_known("*")
+
+_source_known(s) if canonical_address(s)
+
+_source_known(s) if regex.match(`^[a-z][a-z0-9]+(\.[a-z0-9]+)?$`, s)
+
+# The allow rules of a group add up: the sources of those that reach one of the ports over one protocol are together
+# every address, and no rule is open by itself (that one is named by its own finding). Priorities are not weighed, here
+# or in the check of a single rule.
+nsg_open_together(n, protocols, ports) if {
+	some protocol in (protocols - {"*", "any"})
+	some port in ports
+	reach := [r |
+		some r in nsg_rules(n)
+		rule_field(r, "access") == "allow"
+		rule_field(r, "direction") == "inbound"
+		rule_field(r, "protocol") in {protocol, "*", "any"}
+		some ps in rule_ports(r)
+		port_hit(ps, port)
+	]
+	whole_space({s | some r in reach; some s in rule_sources(r)})
+	every r in reach {
+		not rule_open(r)
+	}
 }
 
 internet_inbound_allow(r, protocols, ports) if {
@@ -2133,9 +2179,9 @@ _nsg_exposure_ids := ["7.1.1", "7.1.2", "7.1.3", "7.1.4", "7.1.5", "7.1.6"]
 
 # [inventory, recommendations, property of the row, type, required]
 _row_fields := [
-	["role_assigned_service_principals", ["5.11"], "servicePrincipalType", "name", true],
+	["role_assigned_service_principals", ["5.11"], "servicePrincipalType", "principal type", true],
 	["defender_pricings", ["8.1.4.1"], "name", "name", true],
-	["application_gateways", ["7.2.2", "7.2.3"], "sslPolicy", "object", false],
+	["application_gateways", ["7.2.2", "7.2.3"], "sslPolicy", "SSL policy", false],
 	["application_gateways", ["7.2.2", "7.2.3"], "sslProfiles", "records", true],
 	["application_gateway_waf_policies", ["7.2.4"], "managedRules", "managed rules", true],
 	["virtual_networks", ["7.4", "7.11"], "subnets", "records", false],
@@ -2149,7 +2195,7 @@ _row_fields := [
 
 # [inventory, recommendations, list in the row, property of its entries, type]
 _entry_fields := [
-	["application_gateways", ["7.2.2", "7.2.3"], "sslProfiles", "sslPolicy", "object"],
+	["application_gateways", ["7.2.2", "7.2.3"], "sslProfiles", "sslPolicy", "SSL policy"],
 	["network_security_groups", _nsg_exposure_ids, "securityRules", "sourceAddressPrefixes", "names"],
 	["network_security_groups", _nsg_exposure_ids, "securityRules", "destinationPortRanges", "names"],
 	["virtual_networks", ["7.11"], "subnets", "delegations", "records"],
@@ -2211,6 +2257,8 @@ _messages contains sprintf("%s: %s — evidence invalid — %s", [id, recommenda
 }
 
 _type_text := {
+	"principal type": "Application, ManagedIdentity, Legacy or SocialIdp",
+	"SSL policy": "an SSL policy with a predefined policy name or a protocol version TLSv1_0 to TLSv1_3",
 	"name": "a name", "names": "a list of names", "object": "an object", "record": "a resource object",
 	"records": "a list of objects", "identified": "a list of objects with an id",
 	"managed rules": "rule sets whose overrides name a rule group and its rules",
@@ -2226,6 +2274,18 @@ readable("names", v) if {
 }
 
 readable("object", v) if is_object(v)
+
+readable("principal type", v) if lower(v) in {"application", "managedidentity", "legacy", "socialidp"}
+
+readable("SSL policy", v) if {
+	is_object(v)
+	_unset_or_matches(object.get(v, "policyName", null), `(?i)^AppGwSslPolicy[0-9]{8}S?$`)
+	_unset_or_matches(object.get(v, "minProtocolVersion", null), `(?i)^TLSv1_[0-3]$`)
+}
+
+_unset_or_matches(null, _)
+
+_unset_or_matches(v, pattern) if regex.match(pattern, v)
 
 readable("record", v) if _record(v)
 
@@ -3268,7 +3328,14 @@ _messages contains sprintf("7.1.1: RDP Access from the Internet must be Evaluate
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.1: RDP Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.1: RDP Access from the Internet must be Evaluated and Restricted — network security group %v: its rules together allow RDP (TCP 3389) from the internet", [nm(x)]) if {
+	_in_scope("7.1.1")
+	_ev_7_1_1
+	some x in input.network_security_groups
+	nsg_open_together(x, {"tcp", "*", "any"}, [3389])
+}
+
+_messages contains sprintf("7.1.1: RDP Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.1")
 	_ev_7_1_1
 	some x in input.network_security_groups
@@ -3303,7 +3370,14 @@ _messages contains sprintf("7.1.2: WinRM Access from the Internet must be Evalua
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.2: WinRM Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.2: WinRM Access from the Internet must be Evaluated and Restricted — network security group %v: its rules together allow WinRM (TCP 5985/5986) from the internet", [nm(x)]) if {
+	_in_scope("7.1.2")
+	_ev_7_1_2
+	some x in input.network_security_groups
+	nsg_open_together(x, {"tcp", "*", "any"}, [5985, 5986])
+}
+
+_messages contains sprintf("7.1.2: WinRM Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.2")
 	_ev_7_1_2
 	some x in input.network_security_groups
@@ -3338,7 +3412,14 @@ _messages contains sprintf("7.1.3: HTTP(S) access from the Internet must be eval
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.3: HTTP(S) access from the Internet must be evaluated and restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.3: HTTP(S) access from the Internet must be evaluated and restricted — network security group %v: its rules together allow HTTP or HTTPS (TCP 80/443) from the internet", [nm(x)]) if {
+	_in_scope("7.1.3")
+	_ev_7_1_3
+	some x in input.network_security_groups
+	nsg_open_together(x, {"tcp", "*", "any"}, [80, 443])
+}
+
+_messages contains sprintf("7.1.3: HTTP(S) access from the Internet must be evaluated and restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.3")
 	_ev_7_1_3
 	some x in input.network_security_groups
@@ -3373,7 +3454,14 @@ _messages contains sprintf("7.1.4: UDP Port Access from the Internet must be Eva
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.4: UDP Port Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.4: UDP Port Access from the Internet must be Evaluated and Restricted — network security group %v: its rules together allow a commonly abused UDP service (53, 123, 161, 389, 1900) from the internet", [nm(x)]) if {
+	_in_scope("7.1.4")
+	_ev_7_1_4
+	some x in input.network_security_groups
+	nsg_open_together(x, {"udp", "*", "any"}, [53, 123, 161, 389, 1900])
+}
+
+_messages contains sprintf("7.1.4: UDP Port Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.4")
 	_ev_7_1_4
 	some x in input.network_security_groups
@@ -3408,7 +3496,14 @@ _messages contains sprintf("7.1.5: SSH Access from the Internet must be Evaluate
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.5: SSH Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.5: SSH Access from the Internet must be Evaluated and Restricted — network security group %v: its rules together allow SSH (TCP 22) from the internet", [nm(x)]) if {
+	_in_scope("7.1.5")
+	_ev_7_1_5
+	some x in input.network_security_groups
+	nsg_open_together(x, {"tcp", "*", "any"}, [22])
+}
+
+_messages contains sprintf("7.1.5: SSH Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.5")
 	_ev_7_1_5
 	some x in input.network_security_groups
@@ -3443,7 +3538,14 @@ _messages contains sprintf("7.1.6: Database Port Access from the Internet must b
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.6: Database Port Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.6: Database Port Access from the Internet must be Evaluated and Restricted — network security group %v: its rules together allow a database port (1433, 1434, 1521, 3306, 5432, 6379, 27017) from the internet", [nm(x)]) if {
+	_in_scope("7.1.6")
+	_ev_7_1_6
+	some x in input.network_security_groups
+	nsg_open_together(x, {"tcp", "udp", "*", "any"}, [1433, 1434, 1521, 3306, 5432, 6379, 27017])
+}
+
+_messages contains sprintf("7.1.6: Database Port Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.6")
 	_ev_7_1_6
 	some x in input.network_security_groups
@@ -3757,6 +3859,14 @@ _messages contains sprintf("7.8: checked condition — Network Security Groups o
 	some x in input.network_security_groups
 	some r in nsg_rules(x)
 	not rule_priority_collected(r)
+}
+
+_messages contains sprintf("7.8: checked condition — Network Security Groups override the default 'VirtualNetwork' allow rules — evidence invalid — network security group %v: rule %v has an access, direction or protocol that cannot be read", [nm(x), nm(r)]) if {
+	_in_scope("7.8")
+	_ev_7_8
+	some x in input.network_security_groups
+	some r in nsg_rules(x)
+	not rule_words_known(r)
 }
 
 _messages contains sprintf("7.8: checked condition — Network Security Groups override the default 'VirtualNetwork' allow rules — network security group %v: securityRules not collected", [nm(x)]) if {

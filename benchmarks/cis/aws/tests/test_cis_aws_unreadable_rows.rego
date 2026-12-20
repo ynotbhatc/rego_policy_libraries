@@ -157,3 +157,62 @@ test_two_halves_are_the_internet if {
 		startswith(v, sprintf("%s: ", [id]))
 	}
 }
+
+_open_ranges := [["0.0.0.0/0"], ["0.0.0.0/1", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"], ["::ffff:0:0/96"]]
+
+_companions := [["192.0.2.0/24"], ["2001:db8::/32"], ["::/1"], ["8000::/1"], ["::/3", "2000::/3"], ["::/64"], ["2000::/3", "10.0.0.0/8"], ["0.0.0.0/1"], ["::ffff:0:0/97"]]
+
+# an open range stays open beside any other entry, before it and after it (the two families are merged apart)
+test_open_range_beside_every_companion if {
+	every ranges in _open_ranges {
+		every other in _companions {
+			b.whole_space(array.concat(ranges, other))
+			b.whole_space(array.concat(other, ranges))
+		}
+	}
+	not b.whole_space(["0.0.0.0/1", "8000::/1"])
+}
+
+_acl(entries) := {"Entries": [object.union({"Egress": false, "Protocol": "6", "PortRange": {"From": 0, "To": 65535}}, e) | some e in entries]}
+
+test_network_acl_judges_what_the_denies_leave if {
+	halves := [{"RuleNumber": 20, "RuleAction": "allow", "CidrBlock": "0.0.0.0/1"}, {"RuleNumber": 21, "RuleAction": "allow", "CidrBlock": "128.0.0.0/1"}]
+	b.nacl_exposed(_acl(halves), 22) == {20, 21}
+	b.nacl_exposed(_acl(array.concat([{"RuleNumber": 10, "RuleAction": "deny", "CidrBlock": "128.0.0.0/1"}], halves)), 22) == set()
+	b.nacl_exposed(_acl(array.concat([{"RuleNumber": 30, "RuleAction": "deny", "CidrBlock": "128.0.0.0/1"}], halves)), 22) == {20, 21}
+	b.nacl_exposed(_acl(array.concat([{"RuleNumber": 10, "RuleAction": "deny", "CidrBlock": "10.0.0.0/8"}], halves)), 22) == {20, 21}
+	whole := [{"RuleNumber": 20, "RuleAction": "allow", "CidrBlock": "0.0.0.0/0"}]
+	denies := [{"RuleNumber": 1, "RuleAction": "deny", "CidrBlock": "0.0.0.0/1"}, {"RuleNumber": 2, "RuleAction": "deny", "CidrBlock": "128.0.0.0/1"}]
+	b.nacl_exposed(_acl(array.concat(denies, whole)), 22) == set()
+	b.nacl_exposed(_acl(array.concat([denies[0]], whole)), 22) == {20}
+}
+
+_perm(range, v6, from) := {"IpProtocol": "tcp", "FromPort": from, "ToPort": 22, "IpRanges": [{"CidrIp": range}], "Ipv6Ranges": v6}
+
+# two permissions with different port ranges, each half of the address space
+test_permissions_of_a_group_add_up if {
+	group := {"GroupId": "sg-9", "GroupName": "g", "IpPermissionsEgress": [], "IpPermissions": [_perm("0.0.0.0/1", [{"CidrIpv6": "::/1"}], 22), _perm("128.0.0.0/1", [{"CidrIpv6": "8000::/1"}], 20)]}
+	vs := b.violations with input as json.patch(green, [{"op": "add", "path": "security_groups/-", "value": group}])
+	"6.3: No security group opens administration ports to IPv4 internet — security group sg-9: its rules together allow every IPv4 address to port 22" in vs
+	"6.4: No security group opens administration ports to IPv6 internet — security group sg-9: its rules together allow every IPv6 address to port 22" in vs
+	not b.sg_open_together(json.remove(group, ["IpPermissions/1"]), 22, "IpRanges", "CidrIp")
+}
+
+test_words_aws_does_not_use if {
+	b.admin_statement({"Effect": "Allow", "Action": ["s3:GetObject", "*:*"], "Resource": ["*"]})
+	every v in ["x", "", "low "] {
+		not b.strength_on(v)
+	}
+	every v in ["SYMMETRIC", "x"] {
+		not b.readable("key spec", v)
+	}
+	every v in ["SYMMETRIC_DEFAULT", "RSA_4096", "ECC_NIST_P256", "HMAC_256", "ML_DSA_65"] {
+		b.readable("key spec", v)
+	}
+	vs := b.violations with input as json.patch(green, [{"op": "replace", "path": "credential_report/1/access_key_2_active", "value": "yes"}])
+	every id in ["2.11", "2.12"] {
+		some v in vs
+		startswith(v, sprintf("%s: ", [id]))
+		contains(v, "input.credential_report[1].access_key_2_active")
+	}
+}

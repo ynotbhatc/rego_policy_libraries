@@ -202,10 +202,24 @@ _permissions_readable(role) if {
 	}
 }
 
-# Custom role validation helper. permissions may be a string or an array of strings.
+# Custom role validation helper. permissions may be a string, an array of strings, or the permission objects the Azure CLI
+# prints ({actions[], notActions[], ...}), read by their actions.
 role_permissions(role) := [role.permissions] if is_string(role.permissions)
 
-role_permissions(role) := role.permissions if is_array(role.permissions)
+role_permissions(role) := array.concat(
+	[perm | some perm in role.permissions; not is_object(perm)],
+	[action | some perm in role.permissions; some action in _actions(perm)],
+) if {
+	is_array(role.permissions)
+}
+
+_actions(perm) := perm.actions if is_array(perm.actions)
+
+# a permission object without an action list cannot be read: null is not a text and fails the role
+_actions(perm) := [null] if {
+	is_object(perm)
+	not is_array(object.get(perm, "actions", null))
+}
 
 has_dangerous_permissions(role) if {
 	some perm in role_permissions(role)
