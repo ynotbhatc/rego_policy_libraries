@@ -77,11 +77,16 @@ _user_field_ok(_, row, "id") if _text(row.id)
 
 _user_field_ok(_, row, "id") if is_number(row.id)
 
-_user_field_ok(_, row, "environment_access") if is_object(row.environment_access)
+# The access checks look the environments up by these names: access under another key ("Production", "prod") would be
+# judged by none of them.
+_user_field_ok(_, row, "environment_access") if {
+	is_object(row.environment_access)
+	object.keys(row.environment_access) - {"development", "qa", "production"} == set()
+}
 
 _user_field_note := {
 	"id": "findings about this user cannot name the account",
-	"environment_access": "the environment roles, segregation of duties, privileged access and temporary access of this user could not be judged (send an empty object for a user with no environment access)",
+	"environment_access": "the environment roles, segregation of duties, privileged access and temporary access of this user could not be judged (the keys are development, qa and production; send an empty object for a user with no environment access)",
 }
 
 _user_row_gaps contains {"row": k, "field": f, "reads": f, "note": _user_field_note[f]} if {
@@ -195,22 +200,31 @@ network_separation_adequate if {
 		some env in environments
 		some other_env in environments
 		env != other_env
-		input.environments[env].network.vlan_id == input.environments[other_env].network.vlan_id
+		_vlan(input.environments[env].network.vlan_id) == _vlan(input.environments[other_env].network.vlan_id)
 	]
 	count(shared) == 0
 }
 
-# an 802.1Q VLAN id, or the name of the segment. A number sent as text is neither: "10" would not equal the 10 of another
-# environment on the same VLAN.
-_vlan(v) if {
+# A VLAN as it is compared: the 802.1Q id as a number ("10", "VLAN10" and 10 are one VLAN), or the name of the segment
+# without letter case.
+_vlan(v) := v if {
 	is_number(v)
 	v >= 1
 	v <= 4094
+	floor(v) == v
 }
 
-_vlan(v) if {
+_vlan(v) := id if {
+	is_string(v)
+	digits := regex.find_all_string_submatch_n(`^(?:vlan[ _-]?)?0*([0-9]+)$`, lower(trim_space(v)), 1)[0][1]
+	id := to_number(digits)
+	id >= 1
+	id <= 4094
+}
+
+_vlan(v) := lower(trim_space(v)) if {
 	_text(v)
-	not regex.match(`^\s*[0-9.+-]+\s*$`, v)
+	not regex.match(`^\s*(?i:vlan[ _-]?)?[0-9.+-]+\s*$`, v)
 }
 
 infrastructure_separation_adequate if {
@@ -272,7 +286,7 @@ datasource_controls_adequate(datasource) if {
 datasource_controls_adequate(datasource) if {
 	datasource.contains_production_data == true
 	datasource.data_masked == true
-	datasource.masking_method in ["tokenization", "anonymization", "synthetic"]
+	_word(datasource.masking_method) in ["tokenization", "anonymization", "synthetic"]
 }
 
 # Data Flow Controls
@@ -294,33 +308,33 @@ allowed_data_flows_only if {
 
 data_flow_permitted(flow) if {
 	# Development to QA: Allowed with approval
-	flow.source_environment == "development"
-	flow.destination_environment == "qa"
-	flow.approval_status == "approved"
+	_word(flow.source_environment) == "development"
+	_word(flow.destination_environment) == "qa"
+	_word(flow.approval_status) == "approved"
 }
 
 data_flow_permitted(flow) if {
 	# QA to Production: Only for approved releases
-	flow.source_environment == "qa"
-	flow.destination_environment == "production"
-	flow.flow_type == "application_deployment"
-	flow.approval_status == "approved"
+	_word(flow.source_environment) == "qa"
+	_word(flow.destination_environment) == "production"
+	_word(flow.flow_type) == "application_deployment"
+	_word(flow.approval_status) == "approved"
 	_stated(flow.change_control_number)
 }
 
 data_flow_permitted(flow) if {
 	# Production to QA: Only for debugging (with data masking)
-	flow.source_environment == "production"
-	flow.destination_environment == "qa"
+	_word(flow.source_environment) == "production"
+	_word(flow.destination_environment) == "qa"
 	flow.data_masked == true
-	flow.approval_status == "approved"
-	flow.purpose == "debugging"
+	_word(flow.approval_status) == "approved"
+	_word(flow.purpose) == "debugging"
 }
 
 # Never allow: Production to Development, or any reverse data flows
 data_flow_permitted(flow) if {
-	flow.source_environment == "production"
-	flow.destination_environment == "development"
+	_word(flow.source_environment) == "production"
+	_word(flow.destination_environment) == "development"
 
 	# regal ignore:constant-condition
 	false # Never permitted
@@ -342,7 +356,7 @@ data_flow_approval_required if {
 }
 
 flow_approval_adequate(flow) if {
-	flow.approval_status == "approved"
+	_word(flow.approval_status) == "approved"
 	_stated(flow.approved_by)
 	is_number(flow.approval_date)
 	approval_age_days := (time.now_ns() - flow.approval_date) / (((24 * 60) * 60) * 1000000000)
@@ -351,11 +365,11 @@ flow_approval_adequate(flow) if {
 }
 
 max_approval_age_days(flow) := 30 if {
-	flow.destination_environment == "production"
+	_word(flow.destination_environment) == "production"
 }
 
 max_approval_age_days(flow) := 90 if {
-	flow.destination_environment in ["development", "qa"]
+	_word(flow.destination_environment) in ["development", "qa"]
 }
 
 # Access Segregation
@@ -392,7 +406,7 @@ role_appropriate_for_environment(user, "production") if {
 	user.environment_access.production.authorized == true
 	_stated(user.environment_access.production.business_justification)
 	every role in user.environment_access.production.roles {
-		role in allowed_production_roles
+		_word(role) in allowed_production_roles
 	}
 }
 
@@ -424,8 +438,8 @@ segregation_of_duties_maintained if {
 	# No single user can both develop and deploy to production
 	violations := [user |
 		user := input.users[_]
-		user.environment_access.development.roles[_] in ["developer", "dev_admin"]
-		user.environment_access.production.roles[_] in ["production_deployer", "production_admin"]
+		_word(user.environment_access.development.roles[_]) in {"developer", "dev_admin"}
+		_word(user.environment_access.production.roles[_]) in {"production_deployer", "production_admin"}
 	]
 	count(violations) == 0
 }
@@ -440,7 +454,7 @@ privileged_access_controlled if {
 		user_env_access := user.environment_access[env]
 		privileged_role := [role |
 			role := user_env_access.roles[_]
-			role in privileged_roles
+			_word(role) in privileged_roles
 		][_]
 		not privileged_access_controls_adequate(user, env, privileged_role)
 		violation := {
@@ -481,7 +495,8 @@ temporary_access_managed if {
 		user := input.users[_]
 		env := ["development", "qa", "production"][_]
 		access := user.environment_access[env]
-		access.access_type == "temporary"
+		"access_type" in object.keys(access)
+		not _word(access.access_type) in {"permanent", "standing", "regular"} # another word may mean temporary
 		not temporary_access_valid(access)
 	]
 	count(violations) == 0
@@ -512,7 +527,7 @@ change_control_enforced if {
 	# All production deployments have change control tickets
 	violations := [deployment |
 		deployment := input.deployments[_]
-		deployment.target_environment == "production"
+		_word(deployment.target_environment) == "production"
 		not change_control_adequate(deployment)
 	]
 	count(violations) == 0
@@ -521,8 +536,8 @@ change_control_enforced if {
 change_control_adequate(deployment) if {
 	_stated(deployment.change_control.ticket_number)
 	_stated(deployment.change_control.approver)
-	deployment.change_control.risk_assessment == "completed"
-	deployment.change_control.rollback_plan == "approved"
+	_word(deployment.change_control.risk_assessment) == "completed"
+	_word(deployment.change_control.rollback_plan) == "approved"
 }
 
 automated_deployment_pipelines if {
@@ -552,7 +567,7 @@ rollback_procedure_adequate(deployment) if {
 	deployment.rollback.automated == true
 	is_number(deployment.rollback.rto_minutes)
 	deployment.rollback.rto_minutes >= 0
-	deployment.rollback.rto_minutes <= max_rollback_time(deployment.target_environment)
+	deployment.rollback.rto_minutes <= max_rollback_time(_word(deployment.target_environment))
 }
 
 max_rollback_time("production") := 30 # 30 minutes
@@ -571,20 +586,20 @@ deployment_authorization_required if {
 }
 
 deployment_authorization_adequate(deployment) if {
-	deployment.target_environment == "development"
+	_word(deployment.target_environment) == "development"
 	deployment.authorization.developer_approval == true
 }
 
 deployment_authorization_adequate(deployment) if {
-	deployment.target_environment == "qa"
+	_word(deployment.target_environment) == "qa"
 	deployment.authorization.qa_lead_approval == true
-	deployment.authorization.security_review == "completed"
+	_word(deployment.authorization.security_review) == "completed"
 }
 
 deployment_authorization_adequate(deployment) if {
-	deployment.target_environment == "production"
+	_word(deployment.target_environment) == "production"
 	deployment.authorization.change_board_approval == true
-	deployment.authorization.security_review == "completed"
+	_word(deployment.authorization.security_review) == "completed"
 	deployment.authorization.business_approval == true
 	deployment.authorization.technical_approval == true
 }
@@ -716,7 +731,7 @@ _access_violations_per_item := [violation |
 
 deployment_violations := [violation |
 	deployment := input.deployments[_]
-	deployment.target_environment == "production"
+	_word(deployment.target_environment) == "production"
 	not change_control_adequate(deployment)
 	violation := {
 		"type": "deployment_control",
@@ -809,7 +824,7 @@ environment_control_score := score if {
 }
 
 # Compliance Framework Mapping
-sox_scoped_deployment(deployment) if deployment.target_environment == "production"
+sox_scoped_deployment(deployment) if _word(deployment.target_environment) == "production"
 
 sox_scoped_deployment(deployment) if "financial_reporting" in deployment.impact_areas
 
@@ -863,3 +878,8 @@ _stated(v) if is_number(v)
 _get(row, key, fallback) := object.get(row, key, fallback) if {
 	is_object(row)
 } else := fallback
+
+# A word as it is compared: without letter case, blanks and hyphens. "Production" is production, "Terminated" terminated.
+_word(v) := replace(replace(lower(trim_space(v)), " ", "_"), "-", "_") if {
+	is_string(v)
+} else := null

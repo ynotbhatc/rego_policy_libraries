@@ -18,12 +18,12 @@ test_access_control if {
 	_ac("users/u1/roles/0/approved_by", "m1")
 	every path, values in {
 		"users/u1/roles": [{"name": "developer"}, [null], ["developer"], [{}]],
-		"users/u1/roles/0/approved_by": [null, "", {}, true],
+		"users/u1/roles/0/approved_by": [null, "", {}, true, [], [null], {"name": null}, {"team": "x"}],
 		"users/u1/roles/0/business_justification": [null, " "],
 		"users/u1/roles/0/approval_date": ["2999-01-01T00:00:00Z", null],
 		"users/u1/mfa_methods": [[null, null], ["totp", ""], "totp", ["totp", {}]],
 		"users/u1/manager_id": [null, ""],
-		"role_definitions/developer": [null, "", "writes code", [{"documented": true}], {}, {"documented": false}, {"documented": "true"}],
+		"role_definitions/developer": [null, "", "false", [{"documented": true}], {}, {"documented": false}, {"documented": "true"}],
 		"active_sessions": [[null], [{"user_id": null}], ["s1"]],
 		"emergency_access": [null, [null], ["x"]],
 		"financial_processes": [[null], [{"name": "pay", "criticality_level": null, "participants": [{"user_id": "a", "role": "preparer"}, {"user_id": "a", "role": "reviewer"}]}], [{"name": "pay", "criticality_level": "low", "participants": [{"user_id": "a"}]}]],
@@ -75,7 +75,7 @@ test_environment if {
 		"deployments": [null, "none", [null]],
 		"users/0/environment_access/development": [null, "yes", []],
 		"users/0/environment_access/development/roles": [null, "admin", [null]],
-		"environments/qa/network/vlan_id": [null, 0, -1, "", {}, 5000, "20"],
+		"environments/qa/network/vlan_id": [null, 0, -1, "", {}, 5000, "0", "VLAN 5000"],
 	} {
 		every v in values {
 			not _env(path, v)
@@ -91,4 +91,56 @@ test_password_role_and_history if {
 		entries := {"readable": [{"hash": "x"}], "null_entry": [null], "no_hash": [{}]}[history]
 		data.corporate.password.history_requirements_met == want with input as {"password": {"value_hash": "y"}, "user": {"password_history": entries}}
 	}
+}
+
+test_readable_shapes if {
+	every path, values in {
+		"users/u1/roles/0/approved_by": [{"name": "m1"}, ["m1"], [{"id": "m1"}], 1007],
+		"role_definitions/developer": ["Writes and tests application code", {"description": "Writes code"}, true],
+		"users/u1/status": ["Active"],
+		"users/u1/employment_status": ["Employed", "on leave"],
+		"users/u1/roles/0/name": ["Developer"],
+	} {
+		every v in values {
+			_ac(path, v)
+		}
+	}
+}
+
+# "10", "VLAN10" and 10 are one VLAN
+test_vlans if {
+	qa := "environments/qa/network/vlan_id"
+	every v in ["20", "VLAN20", 20, "segment-qa", "vlan-prod-b"] {
+		_env(qa, v)
+	}
+	every v in ["10", "VLAN10", "vlan-010", 10] { # development is on VLAN 10
+		not _env(qa, v)
+	}
+	names := array.concat([{"op": "replace", "path": "environments/development/network/vlan_id", "value": "seg-a"}], [{"op": "replace", "path": qa, "value": "SEG-A"}])
+	not data.corporate.environment.controls.environment_controls_compliant with input as json.patch(_fx.env_good, names)
+}
+
+# Words that select a row for a check: another spelling is the same word, a word nobody knows is a finding.
+test_words if {
+	every path, values in {
+		"users/u1/status": ["zzz"],
+		"users/u1/employment_status": ["zzz", "Terminated", "resigned"],
+		"systems/0/sensitivity_level": ["Confidential", "secret"],
+		"it_processes": [
+			[{"name": "s", "environment": "Production", "participants": [{"user_id": "a", "role": "Developer"}, {"user_id": "a", "role": "Deployer"}]}],
+			[{"name": "s", "environment": "live", "participants": [{"user_id": "a", "role": "developer"}, {"user_id": "a", "role": "deployer"}]}],
+		],
+		"financial_processes": [[{"name": "p", "criticality_level": "Critical", "participants": [{"user_id": "a", "role": "Preparer"}, {"user_id": "a", "role": "reviewer"}]}]],
+		"approval_workflows": [[{"self_approval_prohibited": true, "escalation_procedures_defined": true, "risk_level": "High", "required_approvers": ["a"]}]],
+	} {
+		every v in values {
+			not _ac(path, v)
+		}
+	}
+	not _env("deployments", [{"target_environment": "Production"}])
+	not _env("users/0/environment_access/Production", {"authorized": true, "roles": ["root"]})
+	not _bk("systems/0/data_types", ["Financial"]) # seven years, the fixture keeps three
+	not _bk("systems/0/data_types", ["zzz"])
+	_bk("systems/0/data_types", ["Operational"])
+	_bk("systems/0/criticality_level", "Critical")
 }

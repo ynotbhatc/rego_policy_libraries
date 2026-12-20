@@ -108,7 +108,7 @@ cryptographic_policy if {
 	is_array(input.cryptography.policy.approved_algorithms)
 	count(input.cryptography.policy.approved_algorithms) > 0
 	every a in input.cryptography.policy.approved_algorithms {
-		_alg_named(a)
+		_policy_algorithm(a)
 	}
 
 	# Policy should address key management
@@ -116,6 +116,14 @@ cryptographic_policy if {
 
 	# Policy should specify encryption requirements
 	input.cryptography.policy.encryption_requirements == true
+}
+
+# an algorithm by name, or an object that names it
+_policy_algorithm(a) if _alg_named(a)
+
+_policy_algorithm(a) if {
+	some key in ["name", "algorithm"]
+	_alg_named(a[key])
 }
 
 # A.10.1.2 - Key management (2022: A.8.24)

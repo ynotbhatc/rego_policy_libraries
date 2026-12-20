@@ -110,9 +110,18 @@ _row_id_ok(_, row) if is_number(row.id)
 
 _user_field_ok(keyed, row, "id") if _row_id_ok(keyed, row)
 
-_user_field_ok(_, row, "status") if _text(row.status)
+# a status nobody knows selects the user for no check, so it is not usable evidence
+_statuses := {"active", "enabled", "disabled", "inactive", "suspended", "locked", "deleted"}
 
-_user_field_ok(_, row, "employment_status") if _text(row.employment_status)
+_employed := {"employed", "active", "on_leave", "leave", "contractor", "transferred", "reassigned", "probation"}
+
+_departed := {"terminated", "resigned", "retired", "separated", "departed"}
+
+_sensitivity_levels := {"public", "internal", "confidential", "restricted"}
+
+_user_field_ok(_, row, "status") if _word(row.status) in _statuses
+
+_user_field_ok(_, row, "employment_status") if _word(row.employment_status) in (_employed | _departed)
 
 _user_field_ok(_, row, "roles") if _rows(row.roles)
 
@@ -147,7 +156,7 @@ _system_field_ok(_, row, "login_monitoring") if is_object(row.login_monitoring)
 
 _system_field_ok(_, row, "privilege_monitoring") if is_object(row.privilege_monitoring)
 
-_system_field_ok(_, row, "sensitivity_level") if _text(row.sensitivity_level)
+_system_field_ok(_, row, "sensitivity_level") if _word(row.sensitivity_level) in _sensitivity_levels
 
 _system_field_note := {
 	"id": "findings about this system cannot name it",
@@ -292,7 +301,7 @@ all_users_have_roles if {
 	_users_have({"status", "roles"})
 	users_without_roles := [user |
 		user = input.users[_]
-		user.status == "active"
+		_word(user.status) in {"active", "enabled"}
 		count(object.get(user, "roles", [])) == 0
 	]
 	count(users_without_roles) == 0
@@ -304,7 +313,7 @@ roles_follow_least_privilege if {
 	# No user should have more permissions than necessary for their job function
 	violations := [user |
 		user = input.users[_]
-		user.status == "active"
+		_word(user.status) in {"active", "enabled"}
 		excessive_permissions(user)
 	]
 	count(violations) == 0
@@ -317,7 +326,7 @@ excessive_permissions(user) if {
 	user_job_function := object.get(user, "job_function", "")
 	inappropriate_roles := [role |
 		role = user.roles[_]
-		not role_appropriate_for_job_function(object.get(role, "name", ""), user_job_function)
+		not role_appropriate_for_job_function(_word(_get(role, "name", null)), _word(user_job_function))
 	]
 	count(inappropriate_roles) > 0
 }
@@ -386,8 +395,14 @@ role_definitions_documented if {
 	count(undefined_roles) == 0
 }
 
-# A definition is an object that describes the role, or true. A text or a list in its place cannot be read as one.
+# A definition is an object that describes the role, its description as a text, or true. A boolean written as text, a
+# list or an empty object defines nothing.
 _role_definition(v) if v == true
+
+_role_definition(v) if {
+	_text(v)
+	not _word(v) in {"true", "false", "yes", "no", "null", "none"}
+}
 
 _role_definition(v) if {
 	is_object(v)
@@ -395,8 +410,10 @@ _role_definition(v) if {
 }
 
 role_definition_exists(role_name) if {
-	_role_definition(input.role_definitions[role_name])
-	_get(input.role_definitions[role_name], "documented", true) == true
+	some name, definition in input.role_definitions
+	_word(name) == _word(role_name)
+	_role_definition(definition)
+	_get(definition, "documented", true) == true
 }
 
 # a stated value: a text, a number, true, or an object that holds one; null, "" and {} state nothing
@@ -408,6 +425,30 @@ _defined(v) if {
 	is_object(v)
 	some _, entry in v
 	entry != null
+}
+
+# who approved: an id, an object that names the person, or a list of either
+_person_stated(v) if _stated(v)
+
+_person_stated(v) if {
+	is_object(v)
+	some key in ["id", "user_id", "name", "email"]
+	_stated(v[key])
+}
+
+_person_stated(v) if {
+	is_array(v)
+	count(v) > 0
+	every person in v {
+		_stated(_person_id(person))
+	}
+}
+
+_person_id(person) := person if {
+	not is_object(person)
+} else := id if {
+	ids := [person[key] | some key in ["id", "user_id", "name", "email"]]
+	id := ids[0]
 }
 
 role_assignments_justified if {
@@ -426,12 +467,12 @@ role_assignments_justified if {
 # regal ignore:argument-always-wildcard
 role_assignment_justified(_, role) if {
 	_stated(role.business_justification)
-	_stated(role.approved_by)
+	_person_stated(role.approved_by)
 
 	# Calculate days since approval using nanosecond timestamps
 	approval_age_days := (time.now_ns() - date_ns(role.approval_date)) / (((24 * 60) * 60) * 1000000000)
 	approval_age_days >= 0 # an approval dated in the future has not been given
-	approval_age_days <= max_approval_age_days(role.risk_level)
+	approval_age_days <= max_approval_age_days(_word(role.risk_level))
 }
 
 max_approval_age_days("high") := 90 # High-risk roles need recent approval
@@ -461,7 +502,7 @@ privileged_accounts_identified if {
 
 user_has_privileged_access(user) if {
 	some role in user.roles
-	role.name in privileged_roles
+	_word(role.name) in privileged_roles
 }
 
 privileged_roles := {
@@ -530,7 +571,7 @@ emergency_access_controlled if {
 emergency_access_valid(access) if {
 	_stated(access.incident_number)
 	_stated(access.business_justification)
-	_stated(access.approver)
+	_person_stated(access.approver)
 	access.time_limited == true
 	access.monitoring_enabled == true
 	emergency_access_not_expired(access)
@@ -564,7 +605,7 @@ conflicting_roles_prevented if {
 
 has_conflicting_roles(user) if {
 	# Check for known conflicting role combinations
-	user_roles := {role.name | role := user.roles[_]}
+	user_roles := {_word(role.name) | role := user.roles[_]}
 	some conflict in conflicting_role_combinations
 	count(user_roles & conflict.roles) >= 2
 }
@@ -601,9 +642,9 @@ financial_process_properly_separated(process) if {
 	# Financial processes need separate people for different roles
 	# Pair user_id with the SAME participant's role (independent wildcards put every
 	# participant's id into every role set as soon as anyone held that role).
-	preparers := {p.user_id | some p in process.participants; p.role == "preparer"}
-	approvers := {p.user_id | some p in process.participants; p.role == "approver"}
-	reviewers := {p.user_id | some p in process.participants; p.role == "reviewer"}
+	preparers := {p.user_id | some p in process.participants; _word(p.role) == "preparer"}
+	approvers := {p.user_id | some p in process.participants; _word(p.role) == "approver"}
+	reviewers := {p.user_id | some p in process.participants; _word(p.role) == "reviewer"}
 
 	# No overlap between preparers and approvers
 	count(preparers & approvers) == 0
@@ -622,8 +663,7 @@ _participants_readable(process) if {
 }
 
 financial_reviewer_separation_ok(process, _, _) if {
-	_text(process.criticality_level)
-	process.criticality_level != "critical"
+	_word(process.criticality_level) in {"high", "important", "medium", "moderate", "standard", "normal", "low", "non_critical"}
 }
 
 financial_reviewer_separation_ok(_, preparers, reviewers) if {
@@ -645,9 +685,9 @@ it_process_separation if {
 
 it_process_properly_separated(process) if {
 	_participants_readable(process)
-	developers := {p.user_id | some p in process.participants; p.role == "developer"}
-	deployers := {p.user_id | some p in process.participants; p.role == "deployer"}
-	approvers := {p.user_id | some p in process.participants; p.role == "approver"}
+	developers := {p.user_id | some p in process.participants; _word(p.role) == "developer"}
+	deployers := {p.user_id | some p in process.participants; _word(p.role) == "deployer"}
+	approvers := {p.user_id | some p in process.participants; _word(p.role) == "approver"}
 
 	# Developers cannot deploy to production
 	it_deployment_separation_ok(process, developers, deployers)
@@ -657,8 +697,7 @@ it_process_properly_separated(process) if {
 }
 
 it_deployment_separation_ok(process, _, _) if {
-	_text(process.environment)
-	process.environment != "production"
+	_word(process.environment) in {"development", "dev", "qa", "test", "testing", "uat", "staging", "integration", "sandbox"}
 }
 
 it_deployment_separation_ok(_, developers, deployers) if {
@@ -686,8 +725,7 @@ approval_workflow_properly_configured(workflow) if {
 }
 
 workflow_approval_count_valid(workflow) if {
-	_text(workflow.risk_level)
-	workflow.risk_level != "high"
+	_word(workflow.risk_level) in {"medium", "moderate", "low"}
 }
 
 workflow_approval_count_valid(workflow) if {
@@ -711,7 +749,7 @@ account_provisioning_controlled if {
 	# New accounts must follow proper procedures
 	violations := [user |
 		user = input.users[_]
-		user.status == "active"
+		_word(user.status) in {"active", "enabled"}
 		not account_provisioning_adequate(user)
 	]
 	count(violations) == 0
@@ -730,7 +768,7 @@ account_maintenance_performed if {
 	# Accounts must be regularly reviewed and updated
 	overdue_reviews := [user |
 		user = input.users[_]
-		user.status == "active"
+		_word(user.status) in {"active", "enabled"}
 		account_review_overdue(user)
 	]
 	count(overdue_reviews) == 0
@@ -762,14 +800,14 @@ account_deprovisioning_timely if {
 	# Terminated users must be deprovisioned promptly
 	violations := [user |
 		user = input.users[_]
-		user.employment_status == "terminated"
+		_word(user.employment_status) in _departed
 		not account_deprovisioning_adequate(user)
 	]
 	count(violations) == 0
 }
 
 account_deprovisioning_adequate(user) if {
-	user.status == "disabled"
+	_word(user.status) == "disabled"
 	termination_hours := (time.now_ns() - date_ns(user.termination_date)) / ((60 * 60) * 1000000000)
 	termination_hours <= max_deprovisioning_hours(user)
 }
@@ -788,7 +826,7 @@ orphaned_accounts_managed if {
 	# Accounts without active owners must be identified and managed
 	orphaned := [user |
 		user = input.users[_]
-		user.status == "active"
+		_word(user.status) in {"active", "enabled"}
 		account_is_orphaned(user)
 	]
 	count(orphaned) == 0
@@ -800,7 +838,7 @@ account_is_orphaned(user) if {
 
 account_is_orphaned(user) if {
 	manager := input.users[user.manager_id]
-	object.get(manager, "status", "") != "active"
+	_word(_get(manager, "status", null)) != "active"
 }
 
 # A manager_id that names no known user is an orphan too.
@@ -849,7 +887,7 @@ suspicious_activity_alerting if {
 		alert_rule.enabled == true
 		is_number(alert_rule.response_time_minutes)
 		alert_rule.response_time_minutes >= 0
-		alert_rule.response_time_minutes <= alert_response_time(alert_rule.severity)
+		alert_rule.response_time_minutes <= alert_response_time(_word(alert_rule.severity))
 	}
 }
 
@@ -892,7 +930,7 @@ sensitive_systems_require_mfa if {
 	# Sensitive systems must enforce MFA
 	violations := [system |
 		system = input.systems[_]
-		system.sensitivity_level in ["confidential", "restricted"]
+		_word(system.sensitivity_level) in {"confidential", "restricted"}
 		not system.mfa_required == true
 	]
 	count(violations) == 0
@@ -996,8 +1034,8 @@ lifecycle_violations := array.concat(_users_evidence("no account could be checke
 _lifecycle_violations_per_item := [violation |
 	some k, user in input.users
 	uid := _row_name(input.users, k, user)
-	user.employment_status == "terminated"
-	user.status == "active"
+	_word(user.employment_status) in _departed
+	_word(user.status) in {"active", "enabled"}
 	violation = {
 		"type": "account_deprovisioning",
 		"severity": "critical",
@@ -1150,3 +1188,8 @@ _stated(v) if is_number(v)
 _get(row, key, fallback) := object.get(row, key, fallback) if {
 	is_object(row)
 } else := fallback
+
+# A word as it is compared: without letter case, blanks and hyphens. "Production" is production, "Terminated" terminated.
+_word(v) := replace(replace(lower(trim_space(v)), " ", "_"), "-", "_") if {
+	is_string(v)
+} else := null
