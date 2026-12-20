@@ -205,3 +205,35 @@ test_cip_004_words if {
 	not _simplified_personnel({"person_id": "x", "access_level": "Authorized_Electronic_Access"})
 	not _simplified_personnel({"person_id": "x", "access_level": "admin"})
 }
+
+# Every control that looks up a record per system fails with a row that names no system, like a system without a
+# record. `not input.x[row.system_id].y == true` is undefined there, so CIP-005 R1 and CIP-007 R1.2 and R5.4 passed.
+test_a_row_that_names_no_system if {
+	every row in [null, {}, "S9", {"impact_categorization": "high"}, {"system_id": "S9"}] {
+		r5 := data.nerc_cip.cip_005.unused_ports_disabled with input as _with_row(data.nerc_cip.cip_005_parts_test.all_pass, row)
+		r7p := data.nerc_cip.cip_007.physical_io_ports_protected with input as _with_row(data.nerc_cip.cip_007_parts_test.all_pass, row)
+		r7d := data.nerc_cip.cip_007.default_passwords_changed with input as _with_row(data.nerc_cip.cip_007_parts_test.all_pass, row)
+		r9 := data.nerc_cip.cip_009.recovery_plans_current with input as _with_row(data.nerc_cip.cip_009_parts_test.all_pass_dated_from_today, row)
+		[r5, r7p, r7d, r9] == [false, false, false, false]
+	}
+}
+
+_with_row(doc, row) := object.union(doc, {"bes_cyber_systems": array.concat(doc.bes_cyber_systems, [row])})
+
+# No inventory, or one that is no list, shows nothing about the high and medium impact criteria.
+test_cip_002_criteria_need_an_inventory if {
+	every inventory in [[], {}, {"a": {"impact_categorization": "low"}}, null, "x"] {
+		doc := object.union(data.nerc_cip.cip_002_test.base, {"bes_cyber_systems": inventory})
+		not data.nerc_cip.cip_002.high_impact_criteria_documented with input as doc
+		not data.nerc_cip.cip_002.medium_impact_criteria_documented with input as doc
+	}
+	low := {"bes_cyber_systems": [{"system_id": "L1", "impact_categorization": "Low"}]}
+	data.nerc_cip.cip_002.high_impact_criteria_documented with input as low
+	data.nerc_cip.cip_002.medium_impact_criteria_documented with input as low
+}
+
+test_the_simplified_verdict_is_false_not_undefined if {
+	data.nerc.cip.simplified.nerc_cip_compliant == false with input as {}
+	bad := object.union(data.nerc.cip.simplified_parts_test.all_pass, {"personnel": [{"person_id": "z", "access_level": ["x"]}]})
+	data.nerc.cip.simplified.nerc_cip_compliant == false with input as bad
+}

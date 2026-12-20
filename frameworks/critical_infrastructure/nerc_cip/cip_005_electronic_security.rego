@@ -170,13 +170,9 @@ unused_ports_disabled if {
 	# Judge only high/medium systems: an out-of-scope (low impact) system must not
 	# make the whole requirement false.
 	every system in [s | some s in input.bes_cyber_systems; _system_in_scope(s)] {
-		not unused_io_ports_vulnerable(system)
+		# Missing port-management evidence, or a row without a system_id, is a finding, not a pass.
+		input.network_port_management[system.system_id].unused_ports_disabled == true
 	}
-}
-
-# Missing port-management evidence is a finding, not a pass.
-unused_io_ports_vulnerable(system) if {
-	not input.network_port_management[system.system_id].unused_ports_disabled == true
 }
 
 # =============================================================================

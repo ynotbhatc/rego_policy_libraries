@@ -175,13 +175,9 @@ physical_io_ports_protected if {
 	# Judge only high/medium systems: a low impact system is out of scope and must
 	# not make the whole requirement false.
 	every system in [s | some s in input.bes_cyber_systems; _in_scope(s)] {
-		not physical_io_unprotected(system)
+		# Missing port-management evidence, or a row without a system_id, is a finding, not a pass.
+		input.network_port_management[system.system_id].physical_ports.unused_disabled == true
 	}
-}
-
-# Missing port-management evidence is a finding, not a pass.
-physical_io_unprotected(system) if {
-	not input.network_port_management[system.system_id].physical_ports.unused_disabled == true
 }
 
 # =============================================================================
@@ -419,13 +415,9 @@ password_policy_enforced if {
 default_passwords_changed if {
 	bes_inventory_present
 	every system in [s | some s in input.bes_cyber_systems; _in_scope(s)] {
-		not default_password_vulnerability(system)
+		# Missing system_configurations evidence, or a row without a system_id, is a finding, not a pass.
+		input.system_configurations[system.system_id].default_passwords.changed == true
 	}
-}
-
-# Missing system_configurations evidence is a finding, not a pass.
-default_password_vulnerability(system) if {
-	not input.system_configurations[system.system_id].default_passwords.changed == true
 }
 
 # R5.3 - Shared accounts: individuals with authorized access are identified and

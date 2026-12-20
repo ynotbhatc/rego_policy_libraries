@@ -162,7 +162,8 @@ valid_impact_categorization(cat) if cat == "low"
 # R1.1 - High Impact BES Cyber Systems — Attachment 1, Section 1 (the fact keys
 # under attachment1.high_impact_criteria keep their historical criterion_2_* names)
 high_impact_criteria_documented if {
-	every system in input.bes_cyber_systems {
+	count(_systems) > 0 # no inventory shows no system without a high rating
+	every system in _systems {
 		valid_impact_categorization(_rating(system)) # an uncategorised system is no evidence
 		_rating(system) != "high"
 	}
@@ -181,7 +182,8 @@ high_impact_criteria_documented if {
 # R1.2 - Medium Impact BES Cyber Systems — Attachment 1, Section 2 (the fact keys
 # under attachment1.medium_impact_criteria keep their historical criterion_3_* names)
 medium_impact_criteria_documented if {
-	every system in input.bes_cyber_systems {
+	count(_systems) > 0
+	every system in _systems {
 		valid_impact_categorization(_rating(system)) # an uncategorised system is no evidence
 		_rating(system) != "medium"
 	}

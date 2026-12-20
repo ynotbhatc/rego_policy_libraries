@@ -54,6 +54,19 @@ _rating_word(v) := lower(trim_space(v)) if {
 	is_string(v)
 } else := null
 
+# A verdict is false, not undefined, when it is not met.
+default bes_cyber_system_categorization_compliant := false
+
+default cyber_security_organization_compliant := false
+
+default electronic_security_perimeter_compliant := false
+
+default nerc_cip_compliant := false
+
+default personnel_risk_assessment_compliant := false
+
+default physical_security_compliant := false
+
 # Main NERC CIP compliance evaluation
 nerc_cip_compliant if {
 	bes_cyber_system_categorization_compliant # CIP-002

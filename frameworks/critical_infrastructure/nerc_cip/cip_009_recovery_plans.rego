@@ -216,13 +216,13 @@ recovery_plans_current if {
 	violations := [system |
 		system := input.bes_cyber_systems[_]
 		_in_scope(system)
-		not recovery_plan_current(object.get(object.get(input, "recovery_plans", {}), object.get(system, "system_id", ""), null))
+		not recovery_plan_current(system)
 	]
 	count(violations) == 0
 }
 
-recovery_plan_current(plan) if {
-	age_days(plan.last_review_date) <= 455
+recovery_plan_current(system) if {
+	age_days(input.recovery_plans[system.system_id].last_review_date) <= 455
 }
 
 # R3.1 - After a recovery plan test or actual recovery, update the plan within
