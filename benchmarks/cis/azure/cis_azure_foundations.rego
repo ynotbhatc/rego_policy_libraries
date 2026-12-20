@@ -52,7 +52,8 @@ package cis_azure
 #   application_insights[]           : az monitor app-insights component show
 #   log_analytics_workspaces[]       : {publicNetworkAccessForIngestion, publicNetworkAccessForQuery}
 #   network_security_groups[]        : az network nsg list -> {name, securityRules[]} (rule fields as the CLI prints them)
-#   application_gateways[]           : az network application-gateway list -> {enableHttp2, sslPolicy, sslProfiles[], firewallPolicy{id}}
+#   application_gateways[]           : az network application-gateway list -> {enableHttp2, sslPolicy, sslProfiles[], firewallPolicy{id}};
+#                                      send sslProfiles [] for a gateway that has none
 #   application_gateway_waf_policies[] : az network application-gateway waf-policy list -> {id, policySettings, managedRules}
 #   virtual_networks[]               : az network vnet list -> {enableDdosProtection, subnets[{name, networkSecurityGroup, delegations[], defaultOutboundAccess}]}
 #   regions_in_use[]                 : the regions that hold resources (az resource list, distinct location)
@@ -1287,6 +1288,11 @@ role_name(r) := n if {
 	is_string(n)
 } else := nm(r)
 
+# The root scope is "/"; an assignment sent without a readable scope is not shown to sit below it.
+root_scope(a) if not nonempty(object.get(a, "scope", null))
+
+root_scope(a) if trim_space(a.scope) == "/"
+
 # A role is collected when its permissions are objects whose actions are strings and its assignable scopes
 # are strings: a list of nulls says nothing about what the role grants or where.
 role_collected(r) if {
@@ -1295,7 +1301,7 @@ role_collected(r) if {
 		is_object(perm)
 		is_array(object.get(perm, "actions", null))
 		every act in perm.actions {
-			is_string(act)
+			nonempty(act)
 		}
 	}
 	is_array(p(r, "assignableScopes"))
@@ -1452,7 +1458,12 @@ alert_conditions(a) := c if {
 
 alert_enabled(a) if p_true(a, "enabled")
 
-alert_has_action_group(a) if count(p(a, "actions").actionGroups) > 0
+alert_has_action_group(a) if {
+	groups := p(a, "actions").actionGroups
+	is_array(groups)
+	some g in groups
+	nonempty(g.actionGroupId)
+}
 
 alert_covers_subscription(a) if {
 	some s in p(a, "scopes")
@@ -1465,7 +1476,9 @@ alert_scope_ok(a, _) if alert_covers_subscription(a)
 # decision attested: input.attest.activity_log_alert_scopes_recorded == true.
 alert_scope_ok(a, true) if {
 	input.attest.activity_log_alert_scopes_recorded == true
-	count(p(a, "scopes")) > 0
+	p_array(a, "scopes")
+	some s in p(a, "scopes")
+	nonempty(s)
 }
 
 _cond_field(c) := lower(c.field)
@@ -1589,7 +1602,7 @@ nsg_rules(n) := rs if {
 
 _has_source(r) if count(rule_sources(r)) > 0
 
-_has_source(r) if count(p(r, "sourceApplicationSecurityGroups")) > 0
+_has_source(r) if holds_a_record(p(r, "sourceApplicationSecurityGroups"))
 
 # The properties the exposure checks read are all present on the rule.
 rule_complete(r) if {
@@ -1671,7 +1684,7 @@ outbound_subnets(v) := [s |
 	not _delegated(s)
 ]
 
-_delegated(s) if count(p(s, "delegations")) > 0
+_delegated(s) if holds_a_record(p(s, "delegations"))
 
 subnet_has_nsg(s) if nonempty(p(s, "networkSecurityGroup").id)
 
@@ -1783,13 +1796,28 @@ bot_protection_on(pol) if {
 	count(_disabled_bad_bot_rules(pol)) == 0
 }
 
-_disabled_bad_bot_rules(pol) := [r |
+# An override of the group turns a rule off unless it says Enabled: the API documents "Defaults to Disabled if not
+# specified" for a rule's state and, for the rules of an override, "If none specified, all rules in the group will be
+# disabled" (https://learn.microsoft.com/en-us/rest/api/application-gateway/web-application-firewall-policies/get).
+_disabled_bad_bot_rules(pol) := array.concat(
+	[r |
+		some o in _bad_bot_overrides(pol)
+		some r in o.rules
+		not _rule_enabled(r)
+	],
+	[o |
+		some o in _bad_bot_overrides(pol)
+		not holds_a_record(object.get(o, "rules", null))
+	],
+)
+
+_bad_bot_overrides(pol) := [o |
 	some rs in p(pol, "managedRules").managedRuleSets
 	some o in rs.ruleGroupOverrides
 	lower(o.ruleGroupName) == "knownbadbots"
-	some r in o.rules
-	lower(r.state) == "disabled"
 ]
+
+_rule_enabled(r) if lower(r.state) == "enabled"
 
 request_body_check_on(pol) if p(pol, "policySettings").requestBodyCheck == true
 
@@ -1915,7 +1943,9 @@ kv_rbac(v) if p_true(v, "enableRbacAuthorization")
 kv_premium(v) if lower(p(v, "sku").name) == "premium"
 
 # Keys, secrets and certificates are checked unless explicitly disabled.
-item_in_scope(k) if object.get(object.get(k, "attributes", {}), "enabled", true) != false
+item_in_scope(k) if not _item_disabled(k)
+
+_item_disabled(k) if k.attributes.enabled == false
 
 # attributes.enabled, when the item carries it, is a boolean; any other value leaves the item in scope and is reported.
 item_enabled_invalid(k) if {
@@ -1995,7 +2025,7 @@ approved_private_endpoint(v) if {
 	lower(p(c, "privateLinkServiceConnectionState").status) == "approved"
 }
 
-has_private_endpoint(v) if count(p(v, "privateEndpointConnections")) > 0
+has_private_endpoint(v) if holds_a_record(p(v, "privateEndpointConnections"))
 
 # ── bastion, public IPs, storage ──────────────────────────────────────────────────────
 
@@ -2029,6 +2059,177 @@ https_only(sa) if {
 	some k in ["enableHttpsTrafficOnly", "supportsHttpsTrafficOnly"]
 	p_true(sa, k)
 }
+
+# ── readable rows ─────────────────────────────────────────────────────────────────────
+# A row or a nested entry the checks cannot read is a finding, never skipped: the checks above iterate what they can
+# read, so a null, a text or an empty object in a list would otherwise leave no trace. The Azure CLI prints null for a
+# property that is not set, so null reads as absent; a property a check cannot do without is required.
+_absent := "\u0000absent"
+
+# The one inventory that lists names; every other list holds one object per resource.
+_name_lists := {"regions_in_use"}
+
+_row_type(k) := "name" if k in _name_lists
+
+_row_type(k) := "record" if not k in _name_lists
+
+_kv_key_ids := ["8.3.1.3", "8.3.2", "8.3.3", "8.3.7"]
+
+_nsg_exposure_ids := ["7.1.1", "7.1.2", "7.1.3", "7.1.4", "7.1.5", "7.1.6"]
+
+# [inventory, recommendations, property of the row, type, required]
+_row_fields := [
+	["role_assigned_service_principals", ["5.11"], "servicePrincipalType", "name", true],
+	["defender_pricings", ["8.1.4.1"], "name", "name", true],
+	["application_gateways", ["7.2.2", "7.2.3"], "sslPolicy", "object", false],
+	["application_gateways", ["7.2.2", "7.2.3"], "sslProfiles", "records", true],
+	["application_gateway_waf_policies", ["7.2.4"], "managedRules", "managed rules", true],
+	["virtual_networks", ["7.4", "7.11"], "subnets", "records", false],
+	["virtual_network_gateways", ["7.7"], "vpnClientConfiguration", "object", false],
+	["front_door_profiles", ["7.10"], "endpoints", "identified", false],
+	["front_door_profiles", ["7.10"], "custom_domains", "identified", false],
+	["key_vaults", _kv_key_ids, "keys", "records", false],
+	["key_vaults", ["8.3.4", "8.3.5"], "secrets", "records", false],
+	["key_vaults", ["8.3.6"], "certificates", "records", false],
+]
+
+# [inventory, recommendations, list in the row, property of its entries, type]
+_entry_fields := [
+	["application_gateways", ["7.2.2", "7.2.3"], "sslProfiles", "sslPolicy", "object"],
+	["network_security_groups", _nsg_exposure_ids, "securityRules", "sourceAddressPrefixes", "names"],
+	["network_security_groups", _nsg_exposure_ids, "securityRules", "destinationPortRanges", "names"],
+	["virtual_networks", ["7.11"], "subnets", "delegations", "records"],
+	["key_vaults", _kv_key_ids, "keys", "attributes", "object"],
+	["key_vaults", ["8.3.4", "8.3.5"], "secrets", "attributes", "object"],
+]
+
+_prop(x, k) := v if {
+	v := p(x, k)
+} else := _absent
+
+# inventory -> the recommendations that read it
+_readers[k] contains id if {
+	some id, keys in evidence
+	some k in keys
+	not k in _object_keys
+}
+
+_unread contains [id, problem[0], problem[1]] if {
+	some k, ids in _readers
+	some i, row in input[k]
+	problem := _problem(sprintf("%s[%d]", [k, i]), _row_type(k), row, true)
+	some id in ids
+}
+
+_unread contains [id, problem[0], problem[1]] if {
+	some [k, ids, field, type, required] in _row_fields
+	some i, row in input[k]
+	is_object(row)
+	problem := _problem(sprintf("%s[%d].%s", [k, i, field]), type, _prop(row, field), required)
+	some id in ids
+}
+
+_unread contains [id, problem[0], problem[1]] if {
+	some [k, ids, list, field, type] in _entry_fields
+	some i, row in input[k]
+	some j, entry in p(row, list)
+	is_object(entry)
+	problem := _problem(sprintf("%s[%d].%s[%d].%s", [k, i, list, j, field]), type, _prop(entry, field), false)
+	some id in ids
+}
+
+# [recommendation, "missing" or "invalid", what]: the values themselves stay out of the set, they can be whole documents
+_problem(label, _, value, true) := ["missing", sprintf("input.%s not collected", [label])] if value == _absent
+
+_problem(label, type, value, _) := ["invalid", sprintf("input.%s cannot be read as %s (got %s)", [label, _type_text[type], type_name(value)])] if {
+	value != _absent
+	not readable(type, value)
+}
+
+_messages contains sprintf("%s: evidence missing — %s", [id, what]) if {
+	some [id, "missing", what] in _unread
+	_in_scope(id)
+}
+
+_messages contains sprintf("%s: %s — evidence invalid — %s", [id, recommendations[id].title, what]) if {
+	some [id, "invalid", what] in _unread
+	_in_scope(id)
+}
+
+_type_text := {
+	"name": "a name", "names": "a list of names", "object": "an object", "record": "a resource object",
+	"records": "a list of objects", "identified": "a list of objects with an id",
+	"managed rules": "rule sets whose overrides name a rule group and its rules",
+}
+
+readable("name", v) if nonempty(v)
+
+readable("names", v) if {
+	is_array(v)
+	every x in v {
+		_value(x)
+	}
+}
+
+readable("object", v) if is_object(v)
+
+readable("record", v) if _record(v)
+
+readable("records", v) if _records(v)
+
+readable("identified", v) if {
+	is_array(v)
+	every x in v {
+		nonempty(x.id)
+	}
+}
+
+readable("managed rules", v) if {
+	is_array(v.managedRuleSets)
+	every rs in v.managedRuleSets {
+		nonempty(rs.ruleSetType)
+		_overrides_readable(object.get(rs, "ruleGroupOverrides", null))
+	}
+}
+
+# not set: the rule set runs without overrides
+_overrides_readable(null)
+
+_overrides_readable(v) if {
+	is_array(v)
+	every o in v {
+		nonempty(o.ruleGroupName)
+		_override_rules_readable(object.get(o, "rules", null))
+	}
+}
+
+_override_rules_readable(null)
+
+_override_rules_readable(v) if _records(v)
+
+_records(v) if {
+	is_array(v)
+	every x in v {
+		_record(x)
+	}
+}
+
+_record(x) if {
+	is_object(x)
+	some v in x
+	v != null
+}
+
+holds_a_record(v) if {
+	is_array(v)
+	some x in v
+	_record(x)
+}
+
+# an address prefix or a port range: a text, or a port sent as a number
+_value(x) if nonempty(x)
+
+_value(x) if is_number(x)
 
 # ── recommendations ───────────────────────────────────────────────────────────────────
 
@@ -2116,7 +2317,7 @@ _messages contains sprintf("5.3.3: no principal holds 'User Access Administrator
 	_ev_5_3_3
 	some x in input.root_role_assignments
 	role_is(x, "User Access Administrator")
-	object.get(x, "scope", "/") == "/"
+	root_scope(x)
 }
 
 _messages contains "5.3.3: no principal holds 'User Access Administrator' at the root scope — a root-scope role assignment was collected without its role name" if {

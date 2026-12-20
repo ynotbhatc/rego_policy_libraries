@@ -326,7 +326,7 @@ A("5.3.1", "daily operations", "admin_accounts_not_used_daily")
 A("5.3.2", "guest users", "guest_users_reviewed")
 F("5.3.3", "user access administrator", ["root_role_assignments"],
   [("%v holds User Access Administrator at the root scope", ['object.get(x, "principalName", object.get(x, "principalId", "a principal"))'],
-    [each("root_role_assignments"), 'role_is(x, "User Access Administrator")', 'object.get(x, "scope", "/") == "/"']),
+    [each("root_role_assignments"), 'role_is(x, "User Access Administrator")', 'root_scope(x)']),
    ("a root-scope role assignment was collected without its role name", [],
     [each("root_role_assignments"), 'not has_text(x, "roleDefinitionName")'])],
   add("/root_role_assignments/-", {"roleDefinitionName": "User Access Administrator", "scope": "/", "principalName": "admin@example.com"}))
@@ -843,7 +843,8 @@ CONTRACT = """#   subscription_id / tenant_id      : the assessed subscription a
 #   application_insights[]           : az monitor app-insights component show
 #   log_analytics_workspaces[]       : {publicNetworkAccessForIngestion, publicNetworkAccessForQuery}
 #   network_security_groups[]        : az network nsg list -> {name, securityRules[]} (rule fields as the CLI prints them)
-#   application_gateways[]           : az network application-gateway list -> {enableHttp2, sslPolicy, sslProfiles[], firewallPolicy{id}}
+#   application_gateways[]           : az network application-gateway list -> {enableHttp2, sslPolicy, sslProfiles[], firewallPolicy{id}};
+#                                      send sslProfiles [] for a gateway that has none
 #   application_gateway_waf_policies[] : az network application-gateway waf-policy list -> {id, policySettings, managedRules}
 #   virtual_networks[]               : az network vnet list -> {enableDdosProtection, subnets[{name, networkSecurityGroup, delegations[], defaultOutboundAccess}]}
 #   regions_in_use[]                 : the regions that hold resources (az resource list, distinct location)

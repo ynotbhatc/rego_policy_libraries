@@ -392,30 +392,27 @@ _label(inventory, _) := inventory if inventory in _object_keys
 
 _label(inventory, i) := sprintf("%s[%d]", [inventory, i]) if not inventory in _object_keys
 
-# [recommendations, label, value, type, always returned]
-_judged contains [ids, sprintf("%s.%s", [_label(inventory, i), concat(".", path)]), object.get(row, path, _absent), type, required] if {
+_unread contains [id, problem] if {
 	some [inventory, ids, path, type, required] in _row_fields
 	some i, row in _inventory_rows(inventory)
+	problem := _problem(sprintf("%s.%s", [_label(inventory, i), concat(".", path)]), type, object.get(row, path, _absent), required)
+	some id in ids
 }
 
-_judged contains [ids, sprintf("%s.%s[%d].%s", [_label(inventory, i), concat(".", list), j, field]), object.get(entry, field, _absent), type, required] if {
+_unread contains [id, problem] if {
 	some [inventory, ids, list, field, type, required] in _entry_fields
 	some i, row in _inventory_rows(inventory)
 	some j, entry in object.get(row, list, [])
 	is_object(entry)
-}
-
-_unread contains [id, sprintf("evidence missing — %s not collected", [label])] if {
-	some [ids, label, value, _, true] in _judged
-	value == _absent
+	problem := _problem(sprintf("%s.%s[%d].%s", [_label(inventory, i), concat(".", list), j, field]), type, object.get(entry, field, _absent), required)
 	some id in ids
 }
 
-_unread contains [id, sprintf("evidence invalid — %s is not readable as %s (got %s)", [label, _type_text[type], type_name(value)])] if {
-	some [ids, label, value, type, _] in _judged
+_problem(label, _, value, true) := sprintf("evidence missing — %s not collected", [label]) if value == _absent
+
+_problem(label, type, value, _) := sprintf("evidence invalid — %s is not readable as %s (got %s)", [label, _type_text[type], type_name(value)]) if {
 	value != _absent
 	not _readable(type, value)
-	some id in ids
 }
 
 # a firewall rule carries either allowed or denied entries: with neither list, what it allows is not known
