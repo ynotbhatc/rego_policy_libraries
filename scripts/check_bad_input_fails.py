@@ -23,7 +23,7 @@ Three sets of entrypoints, one OPA server for all:
                          keys as a boolean (aac.aap.policy returns {"allowed": ..., "violations": ...}), else a deny
                          set. corporate.git_approval approved a change it had no facts about and was never evaluated
                          (2026-12-20). The boolean is the verdict; an undefined boolean gate is a refusal. A
-                         gate that reads the clock is asked at noon UTC of the last Wednesday (working_hour), so the
+                         gate that asks for the weekday or hour of the clock is asked at noon UTC of the last Wednesday (working_hour), so the
                          run does not depend on the day. The name
                          in the lists is `<package>/<rule>`. A gate's evidence is what its own rule reaches: the
                          other gates of its package are judged on their own. Up to GATE_FIXTURE_CAP fixtures, one per
@@ -211,7 +211,7 @@ The lists, and a case is in one of them at most:
     python3 scripts/check_bad_input_fails.py --check --base origin/main   # the packages whose policy, test or fixture
                                                              # files differ, for a quick local run (not what imports them)
     python3 scripts/check_bad_input_fails.py --only a.main --lower-ceilings   # after a fact became scored or left
-    python3 scripts/check_bad_input_fails.py --check --shard 2/6   # one of six parts, as CI runs it: every check
+    python3 scripts/check_bad_input_fails.py --check --shard 2/8   # one of eight parts, as CI runs it: every check
                                                              # for the packages of that part, and its own floor
     python3 scripts/check_bad_input_fails.py --write-known   # rewrite the known-failures list (accepted left out)
     python3 scripts/check_bad_input_fails.py --lint-accepted # form of the accepted file only; no OPA
@@ -711,7 +711,7 @@ class Server:
 
 
 def working_hour(now=None):
-    """Noon UTC of the last Wednesday, in nanoseconds: the clock of the gates that read one. A gate that allows on
+    """Noon UTC of the last Wednesday, in nanoseconds: the clock of the gates that ask for the weekday. A gate that allows on
     weekdays only (aac.aap.policy/maintenance_window without `created`) must give the same result every day; the
     day stays close to today, so a date a test computes from the real clock keeps its meaning."""
     day = int((time.time() if now is None else now) // 86400)
@@ -1299,7 +1299,7 @@ def run(args):
     # name with a library package, so the entrypoints evaluate as they do under `opa test`
     ev = External(args.server) if args.server else Server(True)
 
-    clocked, noon = set(), working_hour()          # the gates that read the clock, and the time they are given
+    clocked, noon = set(), working_hour()          # the gates that ask for the weekday or hour, and the time they get
 
     def ask(e, inp):
         known = inp is not NO_INPUT
@@ -1327,7 +1327,7 @@ def run(args):
                 rules[".".join(scan.pkg[f])] |= shapes.names_of(a)[0]
             covered = {package_of(e): e.rsplit("/", 1)[1] for e in frameworks + sections}
             gates = gate_entrypoints(scan, graph, covered, rules, raw)
-        clocked |= {e for e in gates if input_refs.reads_clock(scan, graph, (tuple(e.split("/")[:-1]), e.rsplit("/", 1)[1]))}
+        clocked |= {e for e in gates if input_refs.reads_weekday(scan, graph, (tuple(e.split("/")[:-1]), e.rsplit("/", 1)[1]))}
         every = sorted(frameworks + sections + gates)
         relay = bridges(frameworks + sections, scan, pf[0])
         shard = getattr(args, "shard", None)
@@ -1508,7 +1508,7 @@ def run(args):
         seconds[e] += t
     stats = {"entrypoint_seconds": {e: round(t, 1) for e, t in seconds.most_common()}, "entrypoints": len(eps), "sections": len(sections), "gates": len(gates), "bridges": relayed,
              "library_entrypoints": len(every), "library_gates": library_gates,
-             "with_fixture": sum(1 for e in eps if fixtures.get(e)), "cases": len(cases), "families": dict(families),
+             "with_fixture": sum(1 for e in eps if fixtures.get(e)), "cases": len(cases), "package_cases": dict(collections.Counter(p for p, _ in cases)), "families": dict(families),
              "fixtures": sum(len(fixtures.get(e, ())) for e in eps), "unread_skipped": unread,
              "inline_unresolved": tests.unresolved, "inline_capped": tests.capped, "inline_undefined": tests.undefined,
              "with_refs": sum(1 for e in eps if refs.get(e)), "leaves": sum(len(v) for v in refs.values()),
@@ -1566,7 +1566,7 @@ def changed(a, b, volatile=()):
 
 
 NO_INPUT = object()
-SHARD_SALT = "s1173:"
+SHARD_SALT = "s3611:"
 Run = collections.namedtuple("Run", "eps fixtures failures stats refs cases excused section_pkgs all_pkgs "
                              "unscored", defaults=(frozenset(), {}))
 
@@ -2161,16 +2161,16 @@ def main():
 # .github/workflows/opa-test.yml). A harness that finds fewer entrypoints or builds fewer cases reports
 # "0 new failures" exactly like a clean run, so the counts themselves are checked. These are floors, not
 # expected counts: about a tenth below the run of 2026-12-20 at bd70e8ff (1,215 entrypoints, 79 of them gates;
-# 341,293 cases), so losing a tree of entrypoints fails while ordinary growth and small refactors do not. Every
+# 365,020 cases), so losing a tree of entrypoints fails while ordinary growth and small refactors do not. Every
 # shard discovers all entrypoints, so each checks MIN_ENTRYPOINTS and MIN_GATES; the cases are checked per shard,
 # because the split is fixed (in_shard). Raise them deliberately
 # as the library grows; lower them only with the change that removes the entrypoints. A change of CI_SHARDS or
 # SHARD_SALT moves entrypoints between shards: run every shard once and set SHARD_MIN_CASES again.
 MIN_ENTRYPOINTS = 1090
 MIN_GATES = 70
-MIN_CASES = 307000
-CI_SHARDS = 6
-SHARD_MIN_CASES = (47500, 55000, 44000, 49500, 43500, 66000)
+MIN_CASES = 328000
+CI_SHARDS = 8
+SHARD_MIN_CASES = (41000, 35000, 36000, 30000, 44500, 52000, 43000, 44500)
 
 
 def discovery_floor(stats, shard=None):

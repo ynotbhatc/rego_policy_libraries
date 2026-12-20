@@ -661,16 +661,18 @@ def reachable_paths(scan, graph, start):
     return maximal(set().union(*(scan.rule_paths.get(k, set()) for k in seen)))
 
 
-def reads_clock(scan, graph, start):
-    """True when `start` (pkg, rule) reaches a rule that calls time.now_ns."""
+def reads_weekday(scan, graph, start):
+    """True when `start` (pkg, rule) reaches rules that take the wall clock and ask for its weekday or hour. A rule
+    that only measures an age against the clock is not one: its tests compute their dates from the real clock."""
     seen, todo = set(), [start]
     while todo:
         k = todo.pop()
         if k not in seen:
             seen.add(k)
             todo += graph.get(k, ())
-    return any(_rule_name(r) and (scan.pkg[f], _rule_name(r)) in seen and '"now_ns"' in json.dumps(r)
-               for f, a in scan.asts.items() if any(scan.pkg[f] == p for p, _ in seen) for r in a.get("rules") or [])
+    text = "".join(json.dumps(r) for f, a in scan.asts.items() if any(scan.pkg[f] == p for p, _ in seen)
+                   for r in a.get("rules") or [] if (scan.pkg[f], _rule_name(r)) in seen)
+    return '"now_ns"' in text and ('"weekday"' in text or '"clock"' in text)
 
 
 class CodeValues:

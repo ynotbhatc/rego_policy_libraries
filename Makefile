@@ -132,7 +132,7 @@ check-no-library-tests:
 # accepted with a reason in scripts/bad_input_accepted.txt (reviewed and right), and on a listed or accepted
 # entry that no longer fails (the lists only shrink).
 # CONTRIBUTING.md, "Bad input never passes". The unit tests of the check scripts (scripts/tests/) run first.
-# SHARD=2/6 runs one of six parts, as CI does side by side; the unit tests run with the first part only.
+# SHARD=2/8 runs one of eight parts, as CI does side by side; the unit tests run with the first part only.
 check-bad-input:
 ifeq ($(filter-out 1,$(firstword $(subst /, ,$(SHARD)))),)
 	@OPA=$(OPA) python3 -m unittest discover -s scripts/tests -q
