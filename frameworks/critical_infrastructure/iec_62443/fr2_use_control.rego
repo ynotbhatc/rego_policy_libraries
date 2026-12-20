@@ -71,6 +71,26 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# The Security Level target is 1, 2, 3 or 4. Any other number (0, -1, 1.5) switched the level dependent requirements
+# off without a finding.
+_target_sl_problem := "not provided" if {
+	not is_number(object.get(_input, "target_sl", null))
+} else := sprintf("is %v, not 1, 2, 3 or 4", [_input.target_sl]) if {
+	not _input.target_sl in {1, 2, 3, 4}
+}
+
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_ics_systems_rows := _rows(input.ics_systems, "name")
+
 # ── Organization-defined limits ──────────────────────────────────────────────
 # The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
 # of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
@@ -121,7 +141,7 @@ log_retention_at_least(n) if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.least_privilege_enforced == true
 	finding := sprintf(
 		"IEC 62443 SR 2.1 (UC): ICS system '%v' does not enforce least privilege. Users must only have the access rights required to perform their authorized functions.",
@@ -166,7 +186,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.wireless_access == true
 	not system.wireless_use_authorized == true
 	finding := sprintf(
@@ -177,7 +197,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.wireless_access == true
 	not system.wireless_monitored == true
 	finding := sprintf(
@@ -193,7 +213,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.portable_device_policy == true
 	finding := sprintf(
 		"IEC 62443 SR 2.3 (UC): ICS system '%v' has no portable/mobile device use policy. USB drives, laptops, and tablets connecting to IACS must be governed by a formal policy.",
@@ -203,7 +223,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.removable_media_controlled == true
 	finding := sprintf(
 		"IEC 62443 SR 2.3 (UC): ICS system '%v' does not control removable media. Removable media must be scanned for malware before use and restricted to authorized devices.",
@@ -230,7 +250,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.mobile_code_controlled == true
 	finding := sprintf(
 		"IEC 62443 SR 2.4 (UC): ICS system '%v' does not control mobile code execution. Scripts, active content, and macros must be restricted to explicitly authorized code.",
@@ -243,7 +263,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.application_whitelisting == true
 	not system.malware_protection == true
 	finding := sprintf(
@@ -259,7 +279,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not lock_timeout_within(system, _org_value("session_lock_timeout_minutes_max", 30))
 	finding := sprintf(
 		"IEC 62443 SR 2.5 (UC): ICS system '%v' session lock timeout is %v minutes. This is above the inactivity limit before lock, or is not a timeout above 0.",
@@ -271,7 +291,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not lock_timeout_within(system, _org_value("session_lock_timeout_minutes_sl2_max", 15))
 	finding := sprintf(
 		"IEC 62443 SR 2.5 RE 1 SL%v (UC): ICS system '%v' session lock timeout is %v minutes. This is above the inactivity limit at Security Level 2+, or is not a timeout above 0.",
@@ -281,7 +301,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.session_lock_enabled == true
 	finding := sprintf(
 		"IEC 62443 SR 2.5 (UC): ICS system '%v' does not enforce session locking. Automatic session lock after inactivity is required.",
@@ -296,7 +316,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.remote_access_enabled == true
 	not system.remote_session_termination == true
 	finding := sprintf(
@@ -314,8 +334,9 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
-	system.concurrent_session_limit == 0
+	some system in _ics_systems_rows
+	is_number(system.concurrent_session_limit)
+	system.concurrent_session_limit <= 0
 	msg := sprintf(
 		"IEC 62443 SR 2.7 SL%v (UC): ICS system '%v' has no concurrent session limit. Limiting concurrent sessions reduces the risk of session hijacking.",
 		[input.target_sl, system.name],
@@ -325,7 +346,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 3
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	is_number(system.concurrent_session_limit)
 	system.concurrent_session_limit > _org_value("concurrent_session_limit_sl3_max", 3)
 	finding := sprintf(
@@ -338,7 +359,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not is_number(object.get(system, "concurrent_session_limit", null))
 	msg := sprintf(
 		"IEC 62443 SR 2.7 SL%v (UC): evidence missing - ICS system '%v' has no numeric concurrent_session_limit, so concurrent session control cannot be verified.",
@@ -352,7 +373,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.audit_logging_enabled == true
 	finding := sprintf(
 		"IEC 62443 SR 2.8 (UC): ICS system '%v' does not have audit logging enabled. Security-relevant events must be logged: login attempts, privilege use, configuration changes, and errors.",
@@ -362,7 +383,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.audit_logging_enabled == true
 	not system.audit_log_includes_required_fields == true
 	finding := sprintf(
@@ -433,7 +454,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.audit_logging_enabled == true
 	not system.ntp_configured == true
 	finding := sprintf(
@@ -451,7 +472,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.non_repudiation_enabled == true
 	finding := sprintf(
 		"IEC 62443 SR 2.12 SL%v (UC): ICS system '%v' does not provide non-repudiation. Cryptographic signing or equivalent mechanism is required at Security Level 2+ for critical actions.",
@@ -503,17 +524,11 @@ violations contains "IEC 62443 SR 2.12 (UC): evidence missing — input.ics_syst
 
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
-violations contains "IEC 62443 FR 2 (UC): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 FR 2 (UC): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
-violations contains "IEC 62443 SR 2.7 (UC): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 SR 2.7 (UC): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
-violations contains "IEC 62443 SR 2.12 (UC): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 SR 2.12 (UC): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
 compliant if count(violations) == 0
 
@@ -652,7 +667,7 @@ _sl_at_least(n) if {
 violations contains msg if {
 	some [fact, requirement, min_sl] in _stated_system_facts
 	_sl_at_least(min_sl)
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not is_boolean(object.get(system, fact, null))
 	msg := sprintf(
 		"IEC 62443 %s (UC): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s",

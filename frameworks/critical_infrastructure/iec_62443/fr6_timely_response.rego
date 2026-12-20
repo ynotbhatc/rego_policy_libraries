@@ -58,6 +58,26 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# The Security Level target is 1, 2, 3 or 4. Any other number (0, -1, 1.5) switched the level dependent requirements
+# off without a finding.
+_target_sl_problem := "not provided" if {
+	not is_number(object.get(_input, "target_sl", null))
+} else := sprintf("is %v, not 1, 2, 3 or 4", [_input.target_sl]) if {
+	not _input.target_sl in {1, 2, 3, 4}
+}
+
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_ics_systems_rows := _rows(input.ics_systems, "name")
+
 # ── Organization-defined limits ──────────────────────────────────────────────
 # The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
 # of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
@@ -95,6 +115,7 @@ monitoring_at_most_or_least(key, "min", n) if {
 
 monitoring_at_most_or_least(key, "max", n) if {
 	is_number(input.monitoring[key])
+	input.monitoring[key] >= 0
 	input.monitoring[key] <= n
 }
 
@@ -119,7 +140,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.audit_logging_enabled == true
 	finding := sprintf(
 		"IEC 62443 SR 6.1 (TRE): ICS system '%v' does not have audit logging enabled. Security event logs are required to enable timely detection and response.",
@@ -238,9 +259,7 @@ violations contains msg if {
 
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
-violations contains "IEC 62443 FR 6 (TRE): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 FR 6 (TRE): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
 compliant if count(violations) == 0
 

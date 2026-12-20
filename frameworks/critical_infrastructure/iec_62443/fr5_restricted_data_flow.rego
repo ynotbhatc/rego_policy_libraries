@@ -46,7 +46,8 @@ _input := input if is_object(input)
 #     .name                                     - string
 #     .security_level_defined                   - bool
 #     .security_level                           - int
-#     .type                                     - optional "it" | "ot" (else inferred from the name)
+#     .type                                     - "it" | "ot" | "dmz" ...; optional when the name is a common
+#                                                 IT, OT or DMZ zone name (then it is inferred from the name)
 #     .assets_inventoried                       - bool
 #   input.conduits[]
 #     .source_zone                              - string
@@ -65,23 +66,65 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# The Security Level target is 1, 2, 3 or 4. Any other number (0, -1, 1.5) switched the level dependent requirements
+# off without a finding.
+_target_sl_problem := "not provided" if {
+	not is_number(object.get(_input, "target_sl", null))
+} else := sprintf("is %v, not 1, 2, 3 or 4", [_input.target_sl]) if {
+	not _input.target_sl in {1, 2, 3, 4}
+}
+
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_ics_systems_rows := _rows(input.ics_systems, "name")
+
+# Only a stated "medium" or "low" takes a system out of the high-criticality requirements: a criticality that is
+# absent, null or another value is judged as high.
+_high_criticality(system) if not object.get(system, "criticality", null) in {"medium", "low"}
+
+_zones_rows := _rows(input.zones, "name")
+
+_conduits_rows := [object.union({"dest_zone": "<no dest_zone>"}, c) | some c in _rows(input.conduits, "source_zone")]
+
 # Zone class for the IT/OT boundary check. An explicit zones[].type wins; else the
 # name is normalised (lower case, spaces/hyphens to underscores) and matched
 # against common IT and OT zone names, so "Corporate-IT" / "OT" / "scada" work.
+dmz_zone_names := {"dmz", "industrial_dmz", "ot_dmz", "it_ot_dmz", "idmz"}
+
 it_zone_names := {"corporate_it", "it", "enterprise", "corporate", "business"}
 
 ot_zone_names := {"ics_control", "ot", "ics", "control", "scada", "process", "ot_control"}
 
 _norm(name) := replace(replace(lower(sprintf("%v", [name])), " ", "_"), "-", "_")
 
-zone_class(name) := z.type if {
-	some z in input.zones
+zone_class(name) := _norm(z.type) if {
+	some z in _zones_rows
 	z.name == name
-	z.type in {"it", "ot"}
+	_norm(z.type) in {"it", "ot"}
 } else := "it" if {
 	_norm(name) in it_zone_names
 } else := "ot" if {
 	_norm(name) in ot_zone_names
+}
+
+_zone_known(name) if zone_class(name)
+
+_zone_known(name) if _norm(name) in dmz_zone_names
+
+# Another zone (a DMZ, a vendor zone): the listed zone states a type that is neither "it" nor "ot".
+_zone_known(name) if {
+	some z in _zones_rows
+	z.name == name
+	is_string(z.type)
+	trim_space(z.type) != ""
 }
 
 # ---------------------------------------------------------------------------
@@ -128,7 +171,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some zone in input.zones
+	some zone in _zones_rows
 	not zone.security_level_defined == true
 	finding := sprintf(
 		"IEC 62443 SR 5.2 (RDF): Zone '%v' does not have a defined security level. Every zone must have an assigned Security Level (SL) target and capability documented.",
@@ -138,7 +181,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some conduit in input.conduits
+	some conduit in _conduits_rows
 	not conduit.firewall_or_dmz == true
 	finding := sprintf(
 		"IEC 62443 SR 5.2 (RDF): Conduit between zones '%v' and '%v' has no firewall or DMZ. Every zone boundary must be protected by a firewall or equivalent boundary control.",
@@ -148,7 +191,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some conduit in input.conduits
+	some conduit in _conduits_rows
 	not conduit.traffic_filtered == true
 	finding := sprintf(
 		"IEC 62443 SR 5.2 (RDF): Conduit between zones '%v' and '%v' does not filter traffic. Only explicitly authorized traffic flows must be permitted across zone boundaries.",
@@ -157,11 +200,26 @@ violations contains msg if {
 	msg := concat("", [finding, _ev_item(conduit, "traffic_filtered")])
 }
 
-# IT/OT boundary requires unidirectional gateway at SL 3+
+# IT/OT boundary requires unidirectional gateway at SL 3+. A conduit is not an IT/OT boundary only when both of its
+# zones are known: an end whose name is not a common zone name and whose type input.zones does not state could be
+# one, so without the gateway it is a finding.
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 3
-	some conduit in input.conduits
+	some conduit in _conduits_rows
+	not conduit.unidirectional_gateway == true
+	some end in ["source_zone", "dest_zone"]
+	not _zone_known(conduit[end])
+	msg := sprintf(
+		"IEC 62443 SR 5.2 RE 1 SL%v (RDF): evidence missing - %s '%v' of the conduit between '%v' and '%v' is not a common IT, OT or DMZ zone name and input.zones states no type for it, so an IT/OT boundary without a unidirectional gateway cannot be ruled out.",
+		[input.target_sl, end, conduit[end], conduit.source_zone, conduit.dest_zone],
+	)
+}
+
+violations contains msg if {
+	is_number(input.target_sl)
+	input.target_sl >= 3
+	some conduit in _conduits_rows
 	zone_class(conduit.source_zone) == "it"
 	zone_class(conduit.dest_zone) == "ot"
 	not conduit.unidirectional_gateway == true
@@ -182,7 +240,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 3
-	some conduit in input.conduits
+	some conduit in _conduits_rows
 	not conduit.encrypted == true
 	finding := sprintf(
 		"IEC 62443 SR 5.2 RE 2 SL%v (RDF): Conduit between zones '%v' and '%v' is not encrypted. All inter-zone IACS communications must be encrypted at Security Level 3+.",
@@ -197,7 +255,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some zone in input.zones
+	some zone in _zones_rows
 	is_number(zone.security_level)
 	zone.security_level >= 2
 	zone.general_purpose_comms_unrestricted == true
@@ -208,7 +266,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some zone in input.zones
+	some zone in _zones_rows
 	zone.general_purpose_comms_unrestricted == true
 	not is_number(object.get(zone, "security_level", null))
 	msg := sprintf(
@@ -234,7 +292,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.application_partitioning == true
 	finding := sprintf(
 		"IEC 62443 SR 5.4 (RDF): ICS system '%v' does not partition IACS applications from general-purpose applications. Business applications must not run on the same platform as control applications.",
@@ -246,7 +304,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.virtualization_isolation == true
 	system.uses_shared_platform == true
 	finding := sprintf(
@@ -259,9 +317,9 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 3
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.dedicated_hardware == true
-	system.criticality == "high"
+	_high_criticality(system)
 	finding := sprintf(
 		"IEC 62443 SR 5.4 RE 2 SL%v (RDF): High-criticality ICS system '%v' does not run on dedicated hardware. Physical hardware separation from non-IACS workloads is required for high-criticality systems at SL 3+.",
 		[input.target_sl, system.name],
@@ -288,13 +346,9 @@ violations contains "IEC 62443 SR 5.3 (RDF): evidence missing — input.network 
 
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
-violations contains "IEC 62443 FR 5 (RDF): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 FR 5 (RDF): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
-violations contains "IEC 62443 SR 5.3 (RDF): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 SR 5.3 (RDF): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
 compliant if count(violations) == 0
 
@@ -340,7 +394,7 @@ _sl_at_least(n) if {
 violations contains msg if {
 	some [fact, requirement, min_sl] in _stated_system_facts
 	_sl_at_least(min_sl)
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not is_boolean(object.get(system, fact, null))
 	msg := sprintf(
 		"IEC 62443 %s (RDF): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s",
@@ -349,7 +403,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some zone in input.zones
+	some zone in _zones_rows
 	not is_boolean(object.get(zone, "general_purpose_comms_unrestricted", null))
 	msg := sprintf(
 		"IEC 62443 SR 5.3 (RDF): zone '%v' does not state general_purpose_comms_unrestricted as true or false, so the requirement cannot be decided.%s",

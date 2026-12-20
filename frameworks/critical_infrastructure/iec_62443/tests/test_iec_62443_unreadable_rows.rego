@@ -1,0 +1,103 @@
+package iec_62443_unreadable_rows_test
+
+import rego.v1
+
+# Regrade 2026-12-20, H7: an entry of an inventory that is not an object (null, text) made every per-system finding
+# undefined, because its message reads system.name. ics_systems [null] was compliant, 55 of 55. An unreadable entry
+# now fails each requirement that reads the list, and only those.
+_fx := data.iec_62443_evidence_rule_test.all_pass
+
+_report(doc) := r if r := data.iec_62443.main.compliance_report with input as doc
+
+_ids(r) := {id |
+	some v in r.violations
+	some id in regex.find_n(`SR [0-9.]+|ZCR [0-9]|62443-2-3`, v, 1)
+}
+
+# list -> requirements that read its entries
+_readers := {
+	"ics_systems": {
+		"SR 1.1", "SR 1.2", "SR 1.3", "SR 1.4", "SR 1.5", "SR 1.6", "SR 1.7", "SR 1.10", "SR 1.11", "SR 1.12", "SR 1.13",
+		"SR 2.1", "SR 2.2", "SR 2.3", "SR 2.4", "SR 2.5", "SR 2.6", "SR 2.7", "SR 2.8", "SR 2.12",
+		"SR 3.1", "SR 3.2", "SR 3.3", "SR 3.4", "SR 3.5", "SR 3.6", "SR 3.7", "SR 3.8", "SR 3.9",
+		"SR 4.1", "SR 4.2", "SR 4.3", "SR 5.4", "SR 6.1",
+		"SR 7.1", "SR 7.2", "SR 7.3", "SR 7.4", "SR 7.5", "SR 7.6", "SR 7.7", "SR 7.8", "62443-2-3",
+	},
+	"zones": {"SR 5.2", "SR 5.3", "ZCR 5"},
+	"conduits": {"SR 5.2"},
+}
+
+test_unreadable_entry_fails_the_requirements_that_read_the_list if {
+	_report(_fx).compliant == true
+	every list, want in _readers {
+		every bad in [null, "plc-02", {}] {
+			r := _report(object.union(_fx, {list: array.concat(_fx[list], [bad])}))
+			r.compliant == false
+			_ids(r) == want
+			r.passed_controls + r.failed_controls == 55
+		}
+	}
+}
+
+test_only_unreadable_entries_is_not_compliant if {
+	every list, want in _readers {
+		r := _report(object.union(_fx, {list: [null]}))
+		r.compliant == false
+		want - _ids(r) == set()
+	}
+}
+
+# Security Level target: 0, a negative number or a fraction switched the level dependent requirements off.
+test_target_sl_outside_1_to_4 if {
+	every sl in [0, -1, 1.5, 5, "3", null] {
+		r := _report(object.union(_fx, {"target_sl": sl}))
+		r.compliant == false
+	}
+	every sl in [1, 2, 3, 4] {
+		_report(object.union(_fx, {"target_sl": sl})).compliant == true
+	}
+}
+
+# A criticality that is not stated as "medium" or "low" is judged as high.
+test_unstated_criticality_is_high if {
+	base := object.remove(_fx.ics_systems[0], ["criticality", "dedicated_hardware"])
+	every c, n in {"low": set(), "medium": set(), "high": {"SR 5.4"}, "High": {"SR 5.4"}, "unknown": {"SR 5.4"}} {
+		r := _report(object.union(_fx, {"ics_systems": [object.union(base, {"criticality": c})]}))
+		_ids(r) == n
+	}
+	_ids(_report(object.union(_fx, {"ics_systems": [base]}))) == {"SR 5.4"}
+}
+
+# A conduit end whose zone class is not known could be an IT/OT boundary.
+_one_conduit(source, zones) := object.union(_fx, {
+	"zones": array.concat(_fx.zones, zones),
+	"conduits": [object.union(object.remove(_fx.conduits[0], ["unidirectional_gateway"]), {"source_zone": source})],
+})
+
+test_zone_class_of_a_conduit_end if {
+	every doc in [
+		_one_conduit(null, []),
+		_one_conduit("plant-7", []),
+		_one_conduit("corporate_it", []),
+	] {
+		_ids(_report(doc)) == {"SR 5.2"}
+	}
+	_report(_one_conduit("dmz", [])).compliant == true
+}
+
+test_limits_where_zero_or_less_is_no_limit if {
+	every path, values in {
+		"backups/backup_frequency_days": [0, -1],
+		"monitoring/mean_time_to_detect_hours": [-1],
+		"patch_management/max_patch_delay_days": [-1],
+	} {
+		every v in values {
+			_report(json.patch(_fx, [{"op": "replace", "path": path, "value": v}])).compliant == false
+		}
+	}
+	_report(json.patch(_fx, [{"op": "replace", "path": "ics_systems/0/concurrent_session_limit", "value": -1}])).compliant == false
+}
+
+test_report_is_defined_without_an_input_document if {
+	data.iec_62443_main.iec_62443_compliance_report.compliant == false
+}

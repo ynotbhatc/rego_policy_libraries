@@ -55,6 +55,18 @@ import rego.v1
 
 default compliant := false
 
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_ics_systems_rows := _rows(input.ics_systems, "name")
+
 # ── Organization-defined limits ──────────────────────────────────────────────
 # The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
 # of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
@@ -106,7 +118,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.patch_status_documented == true
 	finding := sprintf(
 		"IEC 62443-2-3: Patch status for ICS system '%v' is not documented. Every IACS component must have a documented patch status, including exceptions and compensating controls for unpatched vulnerabilities.",
@@ -196,7 +208,7 @@ violations contains msg if {
 
 # System-level checks
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.os_version_current == true
 	finding := sprintf(
 		"IEC 62443-2-3: ICS system '%v' is running an outdated OS version. Unsupported or unpatched operating systems represent unacceptable risk in an IACS environment.",
@@ -206,7 +218,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.firmware_version_current == true
 	finding := sprintf(
 		"IEC 62443-2-3: ICS system '%v' firmware is not current. Outdated firmware may contain unmitigated vulnerabilities — apply vendor-recommended firmware updates following the patch testing process.",
@@ -229,9 +241,7 @@ compliant if count(violations) == 0
 # does not change which values pass.
 _op_path := "iec_62443_parameters"
 
-_op_spec := {
-	"critical_patch_delay_days_max": {"default": 90, "limit": "max"},
-}
+_op_spec := {"critical_patch_delay_days_max": {"default": 90, "limit": "max"}}
 
 _op_block_not_object := type_name(block) if {
 	block := object.get(input, ["iec_62443_parameters"], {})

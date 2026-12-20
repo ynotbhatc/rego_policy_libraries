@@ -53,6 +53,26 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# The Security Level target is 1, 2, 3 or 4. Any other number (0, -1, 1.5) switched the level dependent requirements
+# off without a finding.
+_target_sl_problem := "not provided" if {
+	not is_number(object.get(_input, "target_sl", null))
+} else := sprintf("is %v, not 1, 2, 3 or 4", [_input.target_sl]) if {
+	not _input.target_sl in {1, 2, 3, 4}
+}
+
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_ics_systems_rows := _rows(input.ics_systems, "name")
+
 # ---------------------------------------------------------------------------
 # SR 4.1 — Information confidentiality
 # Protect the confidentiality of information at rest and in transit.
@@ -61,7 +81,7 @@ default compliant := false
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 
 	# unknown (absent) counts as sensitive: only an explicit false exempts the system
 	object.get(system, "sensitive_data_transmitted", true) != false
@@ -76,7 +96,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.data_at_rest_protected == true
 	finding := sprintf(
 		"IEC 62443 SR 4.1 SL%v (DC): ICS system '%v' does not protect data at rest. Configuration databases, historian data, and operational data must be encrypted or access-controlled at Security Level 2+.",
@@ -89,7 +109,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 3
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.data_encrypted_in_transit == true
 	finding := sprintf(
 		"IEC 62443 SR 4.1 RE 1 SL%v (DC): ICS system '%v' does not encrypt all communications in transit. At Security Level 3+, all IACS data in transit must be encrypted regardless of sensitivity classification.",
@@ -99,7 +119,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.data_encrypted_in_transit == true
 	not system.tls_version_current == true
 	finding := sprintf(
@@ -115,7 +135,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.media_sanitization_procedure == true
 	finding := sprintf(
 		"IEC 62443 SR 4.2 (DC): ICS system '%v' has no media sanitization procedure. Storage media must be securely sanitized before reuse or disposal to prevent residual data leakage.",
@@ -125,7 +145,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.memory_scrubbing_on_deallocation == true
 	finding := sprintf(
 		"IEC 62443 SR 4.2 (DC): ICS system '%v' does not clear sensitive data from memory on deallocation. Cryptographic keys, passwords, and process data must be zeroed before memory is released.",
@@ -137,7 +157,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.secure_deletion_capability == true
 	finding := sprintf(
 		"IEC 62443 SR 4.2 RE 1 SL%v (DC): ICS system '%v' has no secure deletion capability. Overwrite or cryptographic erasure of sensitive data must be available at Security Level 2+.",
@@ -152,7 +172,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.approved_cryptographic_algorithms == true
 	finding := sprintf(
 		"IEC 62443 SR 4.3 (DC): ICS system '%v' does not use approved cryptographic algorithms. Cryptography must be based on vetted algorithms (AES-128+, SHA-256+, RSA-2048+, or NIST-approved equivalents).",
@@ -162,7 +182,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.cryptographic_key_management == true
 	finding := sprintf(
 		"IEC 62443 SR 4.3 (DC): ICS system '%v' has no cryptographic key management. Keys must have defined generation, distribution, storage, rotation, and revocation procedures.",
@@ -174,7 +194,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 3
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.fips_140_2_compliant == true
 	finding := sprintf(
 		"IEC 62443 SR 4.3 RE 1 SL%v (DC): ICS system '%v' cryptographic modules are not FIPS 140-2 validated. FIPS 140-2 Level 2+ is required for cryptographic implementations at Security Level 3+.",
@@ -184,7 +204,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.cryptographic_key_management == true
 	not system.key_rotation_policy == true
 	finding := sprintf(
@@ -195,7 +215,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.uses_deprecated_ciphers == true
 	msg := sprintf(
 		"IEC 62443 SR 4.3 (DC): ICS system '%v' uses deprecated cryptographic ciphers (DES, 3DES, RC4, MD5). These must be replaced with currently approved algorithms.",
@@ -213,9 +233,7 @@ violations contains "IEC 62443 SR 4.1 (DC): FAIL-CLOSED - facts 'input.ics_syste
 }
 
 # SL-dependent requirements are gated on target_sl; without it they never run.
-violations contains "IEC 62443 SR 4.1 (DC): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 SR 4.1 (DC): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
 # ---------------------------------------------------------------------------
 # Evidence missing: a requirement with no evidence cannot be reported as passing
@@ -274,7 +292,7 @@ _sl_at_least(n) if {
 violations contains msg if {
 	some [fact, requirement, min_sl] in _stated_system_facts
 	_sl_at_least(min_sl)
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not is_boolean(object.get(system, fact, null))
 	msg := sprintf(
 		"IEC 62443 %s (DC): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s",

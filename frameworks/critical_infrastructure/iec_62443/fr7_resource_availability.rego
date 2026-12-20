@@ -74,6 +74,30 @@ _input := input if is_object(input)
 
 default compliant := false
 
+# The Security Level target is 1, 2, 3 or 4. Any other number (0, -1, 1.5) switched the level dependent requirements
+# off without a finding.
+_target_sl_problem := "not provided" if {
+	not is_number(object.get(_input, "target_sl", null))
+} else := sprintf("is %v, not 1, 2, 3 or 4", [_input.target_sl]) if {
+	not _input.target_sl in {1, 2, 3, 4}
+}
+
+# Every entry of an evidence list, as an object that holds the label the findings print. An entry that is not an
+# object (null, text, a nested list) becomes an object without facts: each requirement that reads the list then finds
+# its fact missing, and the finding names the entry, instead of the entry being skipped. The other entries and the
+# requirements that do not read the list are judged as usual.
+_rows(list, label) := [_row(i, r, label) | some i, r in list]
+
+_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+	is_object(r)
+} else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
+
+_ics_systems_rows := _rows(input.ics_systems, "name")
+
+# Only a stated "medium" or "low" takes a system out of the high-criticality requirements: a criticality that is
+# absent, null or another value is judged as high.
+_high_criticality(system) if not object.get(system, "criticality", null) in {"medium", "low"}
+
 # ── Organization-defined limits ──────────────────────────────────────────────
 # The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
 # of IEC 62443 ("must be 30 minutes or less", "Minimum 90-day retention is required"); this library does not
@@ -106,11 +130,15 @@ violations contains msg if {
 # The value must be a number: null and strings do not compare as numbers.
 backup_frequency_within(n) if {
 	is_number(input.backups.backup_frequency_days)
+
+	# 0 or less is no backup interval
+	input.backups.backup_frequency_days > 0
 	input.backups.backup_frequency_days <= n
 }
 
 rto_within(system, n) if {
 	is_number(system.recovery_time_objective_hours)
+	system.recovery_time_objective_hours >= 0
 	system.recovery_time_objective_hours <= n
 }
 
@@ -126,7 +154,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.rate_limiting_enabled == true
 	finding := sprintf(
 		"IEC 62443 SR 7.1 (RA): ICS system '%v' has no rate limiting. Rate limiting on communication interfaces prevents resource exhaustion from DoS attacks.",
@@ -165,7 +193,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.resource_monitoring_enabled == true
 	finding := sprintf(
 		"IEC 62443 SR 7.2 (RA): ICS system '%v' does not monitor resource usage. CPU, memory, disk, and network resource utilization must be monitored with alerts for degraded capacity.",
@@ -177,7 +205,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.resource_limits_configured == true
 	finding := sprintf(
 		"IEC 62443 SR 7.2 RE 1 SL%v (RA): ICS system '%v' has no resource limits configured. Resource quotas must be enforced to prevent a single process or user from exhausting system resources.",
@@ -192,7 +220,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.backup_configured == true
 	finding := sprintf(
 		"IEC 62443 SR 7.3 (RA): ICS system '%v' has no backup configured. Regular backups of IACS configuration, logic, and data are required for recovery.",
@@ -239,7 +267,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.recovery_procedure_documented == true
 	finding := sprintf(
 		"IEC 62443 SR 7.4 (RA): ICS system '%v' has no documented recovery procedure. A step-by-step recovery procedure enabling restoration to a known secure state is required.",
@@ -249,8 +277,8 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
-	system.criticality == "high"
+	some system in _ics_systems_rows
+	_high_criticality(system)
 	not rto_within(system, _org_value("critical_rto_hours_max", 24))
 	finding := sprintf(
 		"IEC 62443 SR 7.4 (RA): High-criticality ICS system '%v' has an RTO of %v hours. This is above the recovery time limit for critical IACS systems.",
@@ -283,8 +311,8 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
-	system.criticality == "high"
+	some system in _ics_systems_rows
+	_high_criticality(system)
 	not system.emergency_power_backup == true
 	finding := sprintf(
 		"IEC 62443 SR 7.5 (RA): High-criticality ICS system '%v' has no emergency power backup (UPS/generator). Uninterrupted power is required for critical industrial control systems.",
@@ -296,7 +324,7 @@ violations contains msg if {
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 2
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.emergency_power_backup == true
 	finding := sprintf(
 		"IEC 62443 SR 7.5 SL%v (RA): ICS system '%v' has no emergency power backup. Emergency power capability is required at Security Level 2+ for all IACS components.",
@@ -306,7 +334,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.emergency_power_backup == true
 	not system.emergency_power_tested == true
 	finding := sprintf(
@@ -322,7 +350,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.configuration_baseline_documented == true
 	finding := sprintf(
 		"IEC 62443 SR 7.6 (RA): ICS system '%v' has no documented configuration baseline. A hardened baseline configuration must be documented and enforced.",
@@ -348,7 +376,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.unnecessary_services_disabled == true
 	finding := sprintf(
 		"IEC 62443 SR 7.7 (RA): ICS system '%v' has unnecessary services enabled. Disable all services, protocols, and ports not required for IACS operation to reduce the attack surface.",
@@ -358,7 +386,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.os_hardened == true
 	finding := sprintf(
 		"IEC 62443 SR 7.7 (RA): ICS system '%v' OS has not been hardened. Remove unnecessary OS components, disable unused features, and apply a hardening standard (CIS benchmark or equivalent).",
@@ -385,7 +413,7 @@ violations contains msg if {
 # ---------------------------------------------------------------------------
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	not system.inventory_documented == true
 	finding := sprintf(
 		"IEC 62443 SR 7.8 (RA): ICS system '%v' is not documented in the IACS component inventory. Every IACS component must be inventoried with hardware, software, firmware versions, and network information.",
@@ -412,7 +440,7 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some system in input.ics_systems
+	some system in _ics_systems_rows
 	system.inventory_documented == true
 	not system.os_version_current == true
 	finding := sprintf(
@@ -449,13 +477,9 @@ violations contains "IEC 62443 SR 7.7 (RA): evidence missing — input.ics_syste
 
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
-violations contains "IEC 62443 FR 7 (RA): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 FR 7 (RA): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
-violations contains "IEC 62443 SR 7.5 (RA): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
-	not is_number(object.get(_input, "target_sl", null))
-}
+violations contains sprintf("IEC 62443 SR 7.5 (RA): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated", [_target_sl_problem])
 
 compliant if count(violations) == 0
 
