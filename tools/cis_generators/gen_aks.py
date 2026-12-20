@@ -514,9 +514,9 @@ _private_cluster if _setting(_api_profile, ["enablePrivateCluster"]) == true
 
 # unset is off (the REST default is false); the agent pool API nests the setting under properties
 _no_public_ip(pool) if {
-	every holder in [pool, object.get(pool, "properties", {})] {
-		_setting(holder, ["enableNodePublicIP"]) in {false, null}
-	}
+	_setting(pool, ["enableNodePublicIP"]) in {false, null}
+	nested := object.get(pool, "properties", {})
+	_setting(nested, ["enableNodePublicIP"]) in {false, null}
 }
 
 default _authorized_ranges := set()
