@@ -149,6 +149,19 @@ _dv(name) := [trim_space(r)] if {
 	is_string(r)
 }
 
+# configured: at least one occurrence, and none of them without an argument
+_set(name) if {
+	vs := _dv(name)
+	count(vs) > 0
+	every v in vs { v != "" }
+}
+
+# every <limit_except> names HTTP methods; every size is a number with an optional unit
+_set_matching(name, pattern) if {
+	_set(name)
+	every v in _dv(name) { regex.match(pattern, v) }
+}
+
 _tokens(s) := [t | some t in regex.split(`\s+`, trim_space(s)); t != ""]
 
 _first(s) := _tokens(s)[0]
@@ -195,7 +208,16 @@ _tls13_only(name) if {
 # a proxy that sets proxy_ssl_protocols must also use TLS 1.3 only
 default _proxy_protocols_ok := false
 
-_proxy_protocols_ok if count(_dv("proxy_ssl_protocols")) == 0
+# (no proxy_ssl_protocols is nothing to judge only where no upstream connection uses TLS: the NGINX default admits TLS 1.2)
+_proxy_protocols_ok if {
+	count(_dv("proxy_ssl_protocols")) == 0
+	not _proxies_tls
+}
+
+_proxies_tls if {
+	some v in array.concat(_dv("proxy_pass"), _dv("grpc_pass"))
+	regex.match(`^(https|grpcs)://`, lower(v))
+}
 
 _proxy_protocols_ok if _tls13_only("proxy_ssl_protocols")
 
@@ -1049,7 +1071,7 @@ r_4_1_6 if {
 }
 
 r_4_1_6 if {
-	count(_dv("ssl_dhparam")) > 0
+	_set("ssl_dhparam")
 }
 
 default e_4_1_6 := false
@@ -1075,8 +1097,8 @@ default r_4_1_7 := false
 r_4_1_7 if {
 	_all_on("ssl_stapling")
 	_all_on("ssl_stapling_verify")
-	count(_dv("ssl_trusted_certificate")) > 0
-	count(_dv("resolver")) > 0
+	_set("ssl_trusted_certificate")
+	_set("resolver")
 }
 
 default e_4_1_7 := false
@@ -1125,8 +1147,8 @@ _v_ssl_tls contains "4.1.8: HTTP Strict Transport Security (HSTS) must be turned
 default r_4_1_9 := false
 
 r_4_1_9 if {
-	count(_dv("proxy_ssl_certificate")) > 0
-	count(_dv("proxy_ssl_certificate_key")) > 0
+	_set("proxy_ssl_certificate")
+	_set("proxy_ssl_certificate_key")
 }
 
 default e_4_1_9 := false
@@ -1151,8 +1173,8 @@ default r_4_1_10 := false
 
 r_4_1_10 if {
 	_all_on("proxy_ssl_verify")
-	count(_dv("proxy_ssl_trusted_certificate")) > 0
-	count(_dv("proxy_ssl_name")) > 0
+	_set("proxy_ssl_trusted_certificate")
+	_set("proxy_ssl_name")
 }
 
 default e_4_1_10 := false
@@ -1240,7 +1262,7 @@ _v_access_control contains "5.1.1: checked condition — allow and deny filters 
 default r_5_1_2 := false
 
 r_5_1_2 if {
-	count(_dv("limit_except")) > 0
+	_set_matching("limit_except", `^[A-Z]+( +[A-Z]+)*$`)
 }
 
 r_5_1_2 if {
@@ -1293,7 +1315,7 @@ _v_performance contains "5.2.1: timeout values for reading the client header and
 default r_5_2_2 := false
 
 r_5_2_2 if {
-	count(_dv("client_max_body_size")) > 0
+	_set_matching("client_max_body_size", `^[0-9]+[kKmMgG]?$`)
 }
 
 default e_5_2_2 := false

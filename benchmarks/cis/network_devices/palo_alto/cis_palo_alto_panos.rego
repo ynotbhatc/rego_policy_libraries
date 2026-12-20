@@ -198,11 +198,28 @@ _type_ok("yes/no", v) if {
 
 _type_ok("number", v) if is_number(v)
 
-_type_ok("list", v) if is_array(v)
+# every member of a list is a name, a number or an entry: null, "" and {} in it cannot be read
+_type_ok("list", v) if {
+	is_array(v)
+	every x in v { not _unreadable_member(x) }
+}
+
+_unreadable_member(x) if x in {null, {}, []}
+
+_unreadable_member(x) if {
+	is_string(x)
+	trim_space(x) == ""
+}
+
+_type_ok("object", v) if is_object(v)
+
+# a security rule states its action; a row that is no rule would otherwise count as neither an allow nor a deny rule
+# (an action of the wrong type is reported by _bad)
+_rule_readable(r) if "action" in object.keys(r)
 
 _type_ok("string", v) if is_string(v)
 
-_type_want := {"yes/no": "\"yes\" or \"no\"", "number": "a number", "list": "a list", "string": "a string"}
+_type_want := {"yes/no": "\"yes\" or \"no\"", "number": "a number", "list": "a list of readable entries", "string": "a string", "object": "an object"}
 
 # wrong-typed facts under input.panos_config.<root>. keys maps a key name to the type its value must have ("*": every
 # key directly under the root); via, when not empty, names path segments one of which the fact must sit under.
@@ -1395,6 +1412,7 @@ e_2_3 if {
 	count(input.panos_config.zone) > 0
 	is_array(input.panos_config.site.untrusted_zones)
 	count(input.panos_config.site.untrusted_zones) > 0
+	every z in input.panos_config.site.untrusted_zones { _nonempty(z) }
 }
 
 _v_user_identification contains "2.3: evidence missing — panos_config.{zone,site.untrusted_zones} not collected" if {
@@ -1511,8 +1529,10 @@ default e_2_8 := false
 e_2_8 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.site.untrusted_zones)
 	count(input.panos_config.site.untrusted_zones) > 0
+	every z in input.panos_config.site.untrusted_zones { _nonempty(z) }
 }
 
 _v_user_identification contains "2.8: evidence missing — panos_config.{rulebase.security,site.untrusted_zones} not collected" if {
@@ -1630,7 +1650,7 @@ _v_high_availability contains "3.3: evidence missing — panos_config.deviceconf
 	not e_3_3
 }
 
-x_3_3 := _bad(["deviceconfig", "high_availability"], set(), {"preemptive": "yes/no"})
+x_3_3 := _bad(["deviceconfig", "high_availability"], set(), {"election_option": "object", "preemptive": "yes/no"})
 
 _v_high_availability contains msg if {
 	_applies("3.3")
@@ -1721,6 +1741,7 @@ default e_5_2 := false
 e_5_2 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.profiles.wildfire_analysis)
 	every p in input.panos_config.profiles.wildfire_analysis { is_string(p.name) }
 }
@@ -1980,6 +2001,7 @@ default e_6_2 := false
 e_6_2 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.profiles.virus)
 	every p in input.panos_config.profiles.virus { is_string(p.name) }
 }
@@ -2063,6 +2085,7 @@ default e_6_4 := false
 e_6_4 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.profiles.spyware)
 	every p in input.panos_config.profiles.spyware { is_string(p.name) }
 }
@@ -2110,8 +2133,10 @@ default e_6_5 := false
 e_6_5 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.site.internet_zones)
 	count(input.panos_config.site.internet_zones) > 0
+	every z in input.panos_config.site.internet_zones { _nonempty(z) }
 	is_array(input.panos_config.profiles.spyware)
 	every p in input.panos_config.profiles.spyware { is_string(p.name) }
 }
@@ -2193,6 +2218,7 @@ default e_6_7 := false
 e_6_7 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 }
 
 _v_security_profiles contains "6.7: evidence missing — panos_config.rulebase.security not collected" if {
@@ -2389,8 +2415,10 @@ default e_6_12 := false
 e_6_12 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.site.internet_zones)
 	count(input.panos_config.site.internet_zones) > 0
+	every z in input.panos_config.site.internet_zones { _nonempty(z) }
 }
 
 _v_security_profiles contains "6.12: evidence missing — panos_config.{rulebase.security,site.internet_zones} not collected" if {
@@ -2474,8 +2502,10 @@ default e_6_14 := false
 e_6_14 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.site.internet_zones)
 	count(input.panos_config.site.internet_zones) > 0
+	every z in input.panos_config.site.internet_zones { _nonempty(z) }
 }
 
 _v_security_profiles contains "6.14: evidence missing — panos_config.{rulebase.security,site.internet_zones} not collected" if {
@@ -2514,6 +2544,7 @@ e_6_15 if {
 	count(input.panos_config.zone) > 0
 	is_array(input.panos_config.site.untrusted_zones)
 	count(input.panos_config.site.untrusted_zones) > 0
+	every z in input.panos_config.site.untrusted_zones { _nonempty(z) }
 	is_array(input.panos_config.network.profiles.zone_protection)
 }
 
@@ -2553,6 +2584,7 @@ e_6_16 if {
 	count(input.panos_config.zone) > 0
 	is_array(input.panos_config.site.untrusted_zones)
 	count(input.panos_config.site.untrusted_zones) > 0
+	every z in input.panos_config.site.untrusted_zones { _nonempty(z) }
 	is_array(input.panos_config.network.profiles.zone_protection)
 }
 
@@ -2974,8 +3006,10 @@ default e_7_1 := false
 e_7_1 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 	is_array(input.panos_config.site.untrusted_zones)
 	count(input.panos_config.site.untrusted_zones) > 0
+	every z in input.panos_config.site.untrusted_zones { _nonempty(z) }
 }
 
 _v_security_policies contains "7.1: evidence missing — panos_config.{rulebase.security,site.untrusted_zones} not collected" if {
@@ -3011,6 +3045,7 @@ default e_7_2 := false
 e_7_2 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 }
 
 _v_security_policies contains "7.2: evidence missing — panos_config.rulebase.security not collected" if {
@@ -3047,6 +3082,7 @@ default e_7_3 := false
 e_7_3 if {
 	is_array(input.panos_config.rulebase.security)
 	count(input.panos_config.rulebase.security) > 0
+	every r in input.panos_config.rulebase.security { _rule_readable(r) }
 }
 
 _v_security_policies contains "7.3: evidence missing — panos_config.rulebase.security not collected" if {
@@ -3118,6 +3154,7 @@ e_8_1 if {
 	is_array(input.panos_config.rulebase.decryption)
 	is_array(input.panos_config.site.internet_zones)
 	count(input.panos_config.site.internet_zones) > 0
+	every z in input.panos_config.site.internet_zones { _nonempty(z) }
 }
 
 _v_decryption contains "8.1: evidence missing — panos_config.{rulebase.decryption,site.internet_zones} not collected" if {

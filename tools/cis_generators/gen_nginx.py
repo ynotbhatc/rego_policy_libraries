@@ -124,24 +124,24 @@ C = [
     cfg("4.1.4", ['_tls13_only("ssl_protocols")', '_proxy_protocols_ok'], d("ssl_protocols", ["TLSv1.2 TLSv1.3"])),
     cfg("4.1.5", ['_tls13_only("ssl_protocols")'], d("ssl_protocols", ["TLSv1.2 TLSv1.3"])),
     cfg("4.1.6", ['_tls13_only("ssl_protocols")'], d("ssl_protocols", ["TLSv1.2 TLSv1.3"]),
-        ok2=['count(_dv("ssl_dhparam")) > 0']),
-    cfg("4.1.7", ['_all_on("ssl_stapling")', '_all_on("ssl_stapling_verify")', 'count(_dv("ssl_trusted_certificate")) > 0',
-                  'count(_dv("resolver")) > 0'], rm("/nginx/directives/resolver")),
+        ok2=['_set("ssl_dhparam")']),
+    cfg("4.1.7", ['_all_on("ssl_stapling")', '_all_on("ssl_stapling_verify")', '_set("ssl_trusted_certificate")',
+                  '_set("resolver")'], rm("/nginx/directives/resolver")),
     cfg("4.1.8", ['some h in _dv("add_header")', "_hsts_ok(h)"],
         d("add_header", ['Strict-Transport-Security "max-age=300" always'])),
-    cfg("4.1.9", ['count(_dv("proxy_ssl_certificate")) > 0', 'count(_dv("proxy_ssl_certificate_key")) > 0'],
+    cfg("4.1.9", ['_set("proxy_ssl_certificate")', '_set("proxy_ssl_certificate_key")'],
         rm("/nginx/directives/proxy_ssl_certificate")),
-    cfg("4.1.10", ['_all_on("proxy_ssl_verify")', 'count(_dv("proxy_ssl_trusted_certificate")) > 0',
-                   'count(_dv("proxy_ssl_name")) > 0'], d("proxy_ssl_verify", ["off"])),
+    cfg("4.1.10", ['_all_on("proxy_ssl_verify")', '_set("proxy_ssl_trusted_certificate")',
+                   '_set("proxy_ssl_name")'], d("proxy_ssl_verify", ["off"])),
     cfg("4.1.11", ['every v in _dv("ssl_session_tickets") { lower(v) != "off" }'], d("ssl_session_tickets", ["off"])),
     cfg("4.1.12", ['_all_on("http2")', 'some l in _dv("listen")', '"quic" in _tokens(l)',
                    'some h in _dv("add_header")', '_header_name(h) == "alt-svc"'], rm("/nginx/directives/http2")),
     att("5.1.1", "ip_allow_deny_reviewed"),
-    cfg("5.1.2", ['count(_dv("limit_except")) > 0'], rm("/nginx/directives/limit_except"),
+    cfg("5.1.2", ['_set_matching("limit_except", `^[A-Z]+( +[A-Z]+)*$`)'], rm("/nginx/directives/limit_except"),
         ok2=[f"{N}.request_method_filter == true"]),
     cfg("5.2.1", ['_some_secs_within("client_header_timeout", 20)', '_some_secs_within("client_body_timeout", 20)'],
         d("client_body_timeout", ["60"])),
-    cfg("5.2.2", ['count(_dv("client_max_body_size")) > 0'], rm("/nginx/directives/client_max_body_size")),
+    cfg("5.2.2", ['_set_matching("client_max_body_size", `^[0-9]+[kKmMgG]?$`)'], rm("/nginx/directives/client_max_body_size")),
     cfg("5.2.3", ['every v in _dv("large_client_header_buffers") { _tokens(v) == ["4", "8k"] }'],
         d("large_client_header_buffers", ["2 1k"]),
         ok2=[f"{N}.attest.large_client_header_buffers_documented == true"]),
@@ -356,6 +356,19 @@ _dv(name) := [trim_space(r)] if {
 	is_string(r)
 }
 
+# configured: at least one occurrence, and none of them without an argument
+_set(name) if {
+	vs := _dv(name)
+	count(vs) > 0
+	every v in vs { v != "" }
+}
+
+# every <limit_except> names HTTP methods; every size is a number with an optional unit
+_set_matching(name, pattern) if {
+	_set(name)
+	every v in _dv(name) { regex.match(pattern, v) }
+}
+
 _tokens(s) := [t | some t in regex.split(`\s+`, trim_space(s)); t != ""]
 
 _first(s) := _tokens(s)[0]
@@ -402,7 +415,16 @@ _tls13_only(name) if {
 # a proxy that sets proxy_ssl_protocols must also use TLS 1.3 only
 default _proxy_protocols_ok := false
 
-_proxy_protocols_ok if count(_dv("proxy_ssl_protocols")) == 0
+# (no proxy_ssl_protocols is nothing to judge only where no upstream connection uses TLS: the NGINX default admits TLS 1.2)
+_proxy_protocols_ok if {
+	count(_dv("proxy_ssl_protocols")) == 0
+	not _proxies_tls
+}
+
+_proxies_tls if {
+	some v in array.concat(_dv("proxy_pass"), _dv("grpc_pass"))
+	regex.match(`^(https|grpcs)://`, lower(v))
+}
 
 _proxy_protocols_ok if _tls13_only("proxy_ssl_protocols")
 

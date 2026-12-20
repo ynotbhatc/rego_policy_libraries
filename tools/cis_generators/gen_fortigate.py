@@ -33,7 +33,7 @@ def att(cid, key):
     return {"id": cid, "kind": "attest", "attest": key, "attest_root": F}
 
 
-POL = [f"is_array({F}.firewall.policy)", f"count({F}.firewall.policy) > 0", f"every p in {F}.firewall.policy {{ _policy_action(p) }}"]
+POL = [f"is_array({F}.firewall.policy)", f"count({F}.firewall.policy) > 0", f"every p in {F}.firewall.policy {{ _policy_readable(p) }}"]
 POL_IF = POL + [f"is_array({F}.system.interface)", "count(_wan_interfaces) > 0"]
 AVP = [f"is_array({F}.antivirus.profile)", f"count({F}.antivirus.profile) > 0"]
 DNSP = [f"is_array({F}.dnsfilter.profile)", f"count({F}.dnsfilter.profile) > 0"]
@@ -115,13 +115,14 @@ C = [
     fact("2.5.2", HA, "system.ha", [f'count(_names(object.get({F}.system.ha, "monitor", []))) > 0'],
          add("/system/ha/monitor", []), rm("/system/ha"), ok2=["_ha_standalone"]),
     fact("2.5.3", HA, "system.ha",
-         [f'{F}.system.ha.ha_mgmt_status == "enable"', f'count(object.get({F}.system.ha, "ha_mgmt_interfaces", [])) > 0'],
+         [f'{F}.system.ha.ha_mgmt_status == "enable"', f"is_array({F}.system.ha.ha_mgmt_interfaces)", f"count({F}.system.ha.ha_mgmt_interfaces) > 0",
+          f"every m in {F}.system.ha.ha_mgmt_interfaces {{ _mgmt_interface_ok(m) }}"],
          add("/system/ha/ha_mgmt_status", "disable"), rm("/system/ha"), ok2=["_ha_standalone"]),
     fact("2.5.4", HA, "system.ha", [f'_num(object.get({F}.system.ha, "group_id", 0)) > 0'],
          add("/system/ha/group_id", 0), rm("/system/ha")),
     att("3.1", "unused_policies_reviewed"),
     fact("3.2", POL, "firewall.policy",
-         ['every p in _accept_policies { not "all" in {lower(s) | some s in _names(object.get(p, "service", []))} }'],
+         ['every p in _accept_policies { _services_not_all(p) }'],
          add("/firewall/policy/0/service", ["ALL"]), rm("/firewall/policy")),
     fact("3.3", POL, "firewall.policy",
          ["count(_isdb_inbound - _denied_isdb_src) == 0", "count(_isdb_outbound - _denied_isdb_dst) == 0"],
@@ -395,11 +396,24 @@ _global_collected if {
 }
 
 # a FortiOS multi-value field: a list, or a space-separated string
-_names(v) := {sprintf("%v", [x]) | some x in v} if is_array(v)
+# (undefined when it cannot be read: null, an object, or a list with a member that is blank, null or an object)
+_names(v) := {sprintf("%v", [x]) | some x in v} if {
+	is_array(v)
+	every x in v { _name_ok(x) }
+}
+
+_name_ok(x) if is_number(x)
+
+_name_ok(x) if {
+	is_string(x)
+	trim_space(x) != ""
+}
 
 _names(v) := {t | some t in regex.split(`\s+`, trim_space(v)); t != ""} if is_string(v)
 
-_words(v) := {lower(t) | some t in _names(v)}
+_words(v) := {lower(t) | some t in ns} if {
+	ns := _names(v)
+}
 
 _access(i) := _words(object.get(i, "allowaccess", ""))
 
@@ -428,6 +442,27 @@ _app_entry_action(e) := a if {
 	is_string(a)
 }
 
+# A policy the checks can judge: its action, and its interfaces where they are set. A policy whose outgoing interface
+# cannot be read would otherwise drop out of the policies that face a WAN interface.
+_policy_readable(p) if {
+	_policy_action(p)
+	_names(object.get(p, "srcintf", ""))
+	_names(object.get(p, "dstintf", ""))
+}
+
+# Every accept policy names its services, or the Internet Service Database object that stands in for them. A service
+# list that is missing or cannot be read does not show that the policy avoids ALL.
+_services_not_all(p) if {
+	svcs := _words(p.service)
+	count(svcs) > 0
+	not "all" in svcs
+}
+
+_services_not_all(p) if {
+	not "service" in object.keys(p)
+	count(_names(object.get(p, "internet_service_name", ""))) > 0
+}
+
 _accept_policies := [p | some p in input.fortigate_config.firewall.policy; lower(_policy_action(p)) == "accept"]
 
 # accept policies whose destination includes a WAN-role interface (traffic outbound to the Internet)
@@ -436,8 +471,21 @@ _wan_accept_policies := [p |
 	count(_names(object.get(p, "dstintf", [])) & _wan_names) > 0
 ]
 
+# a reserved management interface: its name, or the CLI object that holds it
+_mgmt_interface_ok(m) if {
+	is_string(m)
+	trim_space(m) != ""
+}
+
+_mgmt_interface_ok(m) if {
+	is_string(m.interface)
+	trim_space(m.interface) != ""
+}
+
 _restricted_trusthosts(a) if {
-	hs := {h | some h in object.get(a, "trusthosts", []); not h in {"0.0.0.0 0.0.0.0", "0.0.0.0/0"}}
+	is_array(a.trusthosts)
+	every h in a.trusthosts { _name_ok(h) }
+	hs := {h | some h in a.trusthosts; not h in {"0.0.0.0 0.0.0.0", "0.0.0.0/0"}}
 	count(hs) > 0
 }
 

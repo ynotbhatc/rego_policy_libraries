@@ -187,7 +187,7 @@ default _modules_collected := false
 _modules_collected if {
 	is_array(input.apache.modules)
 	count(input.apache.modules) > 0
-	every m in input.apache.modules { is_string(m) }
+	every m in input.apache.modules { _nonblank(m) }
 }
 
 default _dirs_collected := false
@@ -195,7 +195,39 @@ default _dirs_collected := false
 _dirs_collected if {
 	is_array(input.apache.directories)
 	count(input.apache.directories) > 0
-	every x in input.apache.directories { is_string(x.path) }
+	every x in input.apache.directories { _dir_readable(x) }
+}
+
+_nonblank(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+# a <Directory> block: its path, and every list it carries is readable. A key that is absent means the block does not
+# set the directive; null, a blank member or a value of another type is not "not set", it cannot be read.
+_dir_readable(x) if {
+	_nonblank(x.path)
+	every k in ["options", "allow_override", "allow_override_list", "require", "allow", "deny", "allow_methods"] {
+		_words_or_absent(x, k)
+	}
+	_limit_except_readable(object.get(x, "limit_except", null))
+}
+
+_words_or_absent(x, k) if not k in object.keys(x)
+
+_words_or_absent(x, k) if _nonblank(x[k])
+
+_words_or_absent(x, k) if {
+	is_array(x[k])
+	every w in x[k] { _nonblank(w) }
+}
+
+# no <LimitExcept> in the block, or one with the list of its methods
+_limit_except_readable(null)
+
+_limit_except_readable(le) if {
+	is_array(le.methods)
+	every w in le.methods { _nonblank(w) }
 }
 
 # ── directives ───────────────────────────────────────────────────────────────
@@ -457,7 +489,7 @@ _vhost_inherits_rewrite(v) if {
 # a Listen that names an address (not a bare port, not all-zeros, not a wildcard)
 _listen_has_address(l) if {
 	t := _first(l)
-	not regex.match(`^[0-9]+$`, t)
+	regex.match(`^(\[[0-9A-Fa-f:.%\w]+\]|[^:\s]+):[0-9]+$`, t)
 	not startswith(t, "0.0.0.0")
 	not startswith(t, "[::]")
 	not startswith(t, "*")
@@ -636,6 +668,13 @@ _fs_component(p) if regex.match(`^(ecdhe|dhe|eecdh|edh)[-+]`, p)
 _etag_ok(v) if every t in _tokens(lower(v)) { not t in {"all", "inode", "+inode"} }
 
 # the maximum of each header= / body= RequestReadTimeout setting ("20-40" -> 40, "40" -> 40)
+_rrt_readable if {
+	every v in _dv("RequestReadTimeout") {
+		count(_tokens(v)) > 0
+		every t in _tokens(v) { regex.match(`^(handshake|header|body)=[0-9]+(-[0-9]+)?(,minrate=[0-9]+)?$`, lower(t)) }
+	}
+}
+
 _rrt_max(kind) := {m |
 	some v in _dv("RequestReadTimeout")
 	some t in _tokens(v)
@@ -2260,6 +2299,7 @@ default r_7_10 := false
 
 r_7_10 if {
 	count(_dv("SSLStaplingCache")) > 0
+	every v in _dv("SSLStaplingCache") { regex.match(`^[a-z]+:.+`, v) }
 	_everywhere_ssl("SSLUseStapling", "on")
 }
 
@@ -2534,6 +2574,7 @@ default r_9_5 := false
 
 r_9_5 if {
 	_mod("reqtimeout")
+	_rrt_readable
 	every m in _rrt_max("header") { m <= 40 }
 }
 
@@ -2560,6 +2601,7 @@ default r_9_6 := false
 
 r_9_6 if {
 	_mod("reqtimeout")
+	_rrt_readable
 	every m in _rrt_max("body") { m <= 20 }
 }
 

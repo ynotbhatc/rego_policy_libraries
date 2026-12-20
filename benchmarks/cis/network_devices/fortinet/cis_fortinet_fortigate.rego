@@ -123,11 +123,24 @@ _global_collected if {
 }
 
 # a FortiOS multi-value field: a list, or a space-separated string
-_names(v) := {sprintf("%v", [x]) | some x in v} if is_array(v)
+# (undefined when it cannot be read: null, an object, or a list with a member that is blank, null or an object)
+_names(v) := {sprintf("%v", [x]) | some x in v} if {
+	is_array(v)
+	every x in v { _name_ok(x) }
+}
+
+_name_ok(x) if is_number(x)
+
+_name_ok(x) if {
+	is_string(x)
+	trim_space(x) != ""
+}
 
 _names(v) := {t | some t in regex.split(`\s+`, trim_space(v)); t != ""} if is_string(v)
 
-_words(v) := {lower(t) | some t in _names(v)}
+_words(v) := {lower(t) | some t in ns} if {
+	ns := _names(v)
+}
 
 _access(i) := _words(object.get(i, "allowaccess", ""))
 
@@ -156,6 +169,27 @@ _app_entry_action(e) := a if {
 	is_string(a)
 }
 
+# A policy the checks can judge: its action, and its interfaces where they are set. A policy whose outgoing interface
+# cannot be read would otherwise drop out of the policies that face a WAN interface.
+_policy_readable(p) if {
+	_policy_action(p)
+	_names(object.get(p, "srcintf", ""))
+	_names(object.get(p, "dstintf", ""))
+}
+
+# Every accept policy names its services, or the Internet Service Database object that stands in for them. A service
+# list that is missing or cannot be read does not show that the policy avoids ALL.
+_services_not_all(p) if {
+	svcs := _words(p.service)
+	count(svcs) > 0
+	not "all" in svcs
+}
+
+_services_not_all(p) if {
+	not "service" in object.keys(p)
+	count(_names(object.get(p, "internet_service_name", ""))) > 0
+}
+
 _accept_policies := [p | some p in input.fortigate_config.firewall.policy; lower(_policy_action(p)) == "accept"]
 
 # accept policies whose destination includes a WAN-role interface (traffic outbound to the Internet)
@@ -164,8 +198,21 @@ _wan_accept_policies := [p |
 	count(_names(object.get(p, "dstintf", [])) & _wan_names) > 0
 ]
 
+# a reserved management interface: its name, or the CLI object that holds it
+_mgmt_interface_ok(m) if {
+	is_string(m)
+	trim_space(m) != ""
+}
+
+_mgmt_interface_ok(m) if {
+	is_string(m.interface)
+	trim_space(m.interface) != ""
+}
+
 _restricted_trusthosts(a) if {
-	hs := {h | some h in object.get(a, "trusthosts", []); not h in {"0.0.0.0 0.0.0.0", "0.0.0.0/0"}}
+	is_array(a.trusthosts)
+	every h in a.trusthosts { _name_ok(h) }
+	hs := {h | some h in a.trusthosts; not h in {"0.0.0.0 0.0.0.0", "0.0.0.0/0"}}
 	count(hs) > 0
 }
 
@@ -977,7 +1024,9 @@ default r_2_5_3 := false
 
 r_2_5_3 if {
 	input.fortigate_config.system.ha.ha_mgmt_status == "enable"
-	count(object.get(input.fortigate_config.system.ha, "ha_mgmt_interfaces", [])) > 0
+	is_array(input.fortigate_config.system.ha.ha_mgmt_interfaces)
+	count(input.fortigate_config.system.ha.ha_mgmt_interfaces) > 0
+	every m in input.fortigate_config.system.ha.ha_mgmt_interfaces { _mgmt_interface_ok(m) }
 }
 
 r_2_5_3 if {
@@ -1038,7 +1087,7 @@ _v_firewall contains "3.1: unused policies must be reviewed regularly (manual re
 default r_3_2 := false
 
 r_3_2 if {
-	every p in _accept_policies { not "all" in {lower(s) | some s in _names(object.get(p, "service", []))} }
+	every p in _accept_policies { _services_not_all(p) }
 }
 
 default e_3_2 := false
@@ -1046,7 +1095,7 @@ default e_3_2 := false
 e_3_2 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_firewall contains "3.2: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1071,7 +1120,7 @@ default e_3_3 := false
 e_3_3 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_firewall contains "3.3: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1095,7 +1144,7 @@ default e_3_4 := false
 e_3_4 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_firewall contains "3.4: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1120,7 +1169,7 @@ default e_4_1_1 := false
 e_4_1_1 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 	is_array(input.fortigate_config.system.interface)
 	count(_wan_interfaces) > 0
 	is_array(input.fortigate_config.ips.sensor)
@@ -1147,7 +1196,7 @@ default e_4_1_2 := false
 e_4_1_2 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_security_profiles contains "4.1.2: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1193,7 +1242,7 @@ default e_4_2_2 := false
 e_4_2_2 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_security_profiles contains "4.2.2: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1379,7 +1428,7 @@ default e_4_3_3 := false
 e_4_3_3 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 	is_array(input.fortigate_config.system.interface)
 	count(_wan_interfaces) > 0
 }
@@ -1505,7 +1554,7 @@ default e_4_5_4 := false
 e_4_5_4 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
+	every p in input.fortigate_config.firewall.policy { _policy_readable(p) }
 }
 
 _v_security_profiles contains "4.5.4: evidence missing — fortigate_config.firewall.policy not collected" if {

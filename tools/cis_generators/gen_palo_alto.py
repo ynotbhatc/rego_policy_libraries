@@ -186,9 +186,12 @@ C += [
 
 # ── sections 2-4: User-ID, high availability, dynamic updates ────────────────────
 ZONES = [f"is_array({P}.zone)", f"count({P}.zone) > 0"]
-RULES = [f"is_array({P}.rulebase.security)", f"count({P}.rulebase.security) > 0"]
-UNTR = [f"is_array({P}.site.untrusted_zones)", f"count({P}.site.untrusted_zones) > 0"]
-INET = [f"is_array({P}.site.internet_zones)", f"count({P}.site.internet_zones) > 0"]
+RULES = [f"is_array({P}.rulebase.security)", f"count({P}.rulebase.security) > 0",
+         f"every r in {P}.rulebase.security {{ _rule_readable(r) }}"]
+UNTR = [f"is_array({P}.site.untrusted_zones)", f"count({P}.site.untrusted_zones) > 0",
+        f"every z in {P}.site.untrusted_zones {{ _nonempty(z) }}"]
+INET = [f"is_array({P}.site.internet_zones)", f"count({P}.site.internet_zones) > 0",
+        f"every z in {P}.site.internet_zones {{ _nonempty(z) }}"]
 HA = f"{P}.deviceconfig.high_availability"
 # shape of a security rule: a wrong type here would drop the rule from the allow / Internet-bound sets unnoticed
 RULE_T = T("rulebase.security", dict({"disabled": YN, "action": STR, "group": LST},
@@ -247,7 +250,7 @@ C += [
     fact("3.3", "preemptive", [f"is_object({HA})"], "deviceconfig.high_availability",
          [f'{HA}.active_passive.passive_link_state == "auto"', f'not _yes(object.get({HA}, "election_option", {{}}), "preemptive")'],
          add("/deviceconfig/high_availability/election_option/preemptive", "yes"), rm("/deviceconfig/high_availability"),
-         typed=[T("deviceconfig.high_availability", {"preemptive": YN})]),
+         typed=[T("deviceconfig.high_availability", {"election_option": "object", "preemptive": YN})]),
     fact("4.1", "antivirus update", [f"is_object({US})"], "deviceconfig.system.update_schedule",
          [f'{US}.anti_virus.action == "download-and-install"', f'{US}.anti_virus.recurrence == "hourly"'],
          add("/deviceconfig/system/update_schedule/anti_virus/recurrence", "daily"), rm("/deviceconfig/system/update_schedule")),
@@ -699,11 +702,28 @@ _type_ok("yes/no", v) if {
 
 _type_ok("number", v) if is_number(v)
 
-_type_ok("list", v) if is_array(v)
+# every member of a list is a name, a number or an entry: null, "" and {} in it cannot be read
+_type_ok("list", v) if {
+	is_array(v)
+	every x in v { not _unreadable_member(x) }
+}
+
+_unreadable_member(x) if x in {null, {}, []}
+
+_unreadable_member(x) if {
+	is_string(x)
+	trim_space(x) == ""
+}
+
+_type_ok("object", v) if is_object(v)
+
+# a security rule states its action; a row that is no rule would otherwise count as neither an allow nor a deny rule
+# (an action of the wrong type is reported by _bad)
+_rule_readable(r) if "action" in object.keys(r)
 
 _type_ok("string", v) if is_string(v)
 
-_type_want := {"yes/no": "\"yes\" or \"no\"", "number": "a number", "list": "a list", "string": "a string"}
+_type_want := {"yes/no": "\"yes\" or \"no\"", "number": "a number", "list": "a list of readable entries", "string": "a string", "object": "an object"}
 
 # wrong-typed facts under input.panos_config.<root>. keys maps a key name to the type its value must have ("*": every
 # key directly under the root); via, when not empty, names path segments one of which the fact must sit under.
