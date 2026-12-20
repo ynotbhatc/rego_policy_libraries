@@ -117,7 +117,7 @@ _au11_odp := object.get(_input, ["au_controls", "odp", "retention_period_days"],
 
 _au11_missing contains "input.au_controls.retention_period_days" if not _measured(_au11_retained)
 
-_au11_missing contains "input.au_controls.odp.retention_period_days (organization-defined period)" if not _measured(_au11_odp)
+_au11_missing contains "input.au_controls.odp.retention_period_days (organization-defined period)" if not _quantity("odp.retention_period_days", _au11_odp)
 
 _au11_missing contains "input.au_controls.odp.retention_period_days (an organization-defined period above zero)" if {
 	is_number(_au11_odp)
@@ -168,7 +168,7 @@ _au_count_ok(x) if {
 
 _au_count_missing(ps) := {_au_path(p) | some p in ps; not _au_count_ok(_au_get(p))}
 
-_au_num_missing(ps) := {_au_path(p) | some p in ps; not _measured(_au_get(p))}
+_au_num_missing(ps) := {_au_path(p) | some p in ps; not _quantity(p, _au_get(p))}
 
 _au_bool_false(ps) := {sprintf("%s is not true", [_au_path(p)]) | some p in ps; _au_get(p) == false}
 
@@ -498,4 +498,26 @@ compliance_report := {
 _measured(x) if {
 	is_number(x)
 	x >= 0
+}
+
+# A quantity below `odp` is the organization's own limit, period or count: 0 is no limit anybody set (a review every 0
+# days, 0 days of retention), so it must be above 0. `p` is the path, as a list of keys or dotted.
+_quantity(p, x) if {
+	_measured(x)
+	not _is_odp(p)
+}
+
+_quantity(_, x) if {
+	_measured(x)
+	x > 0
+}
+
+_is_odp(p) if {
+	is_array(p)
+	"odp" in p
+}
+
+_is_odp(p) if {
+	is_string(p)
+	"odp" in split(p, ".")
 }

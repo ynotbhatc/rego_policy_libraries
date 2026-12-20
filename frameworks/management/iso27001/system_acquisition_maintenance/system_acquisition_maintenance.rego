@@ -26,6 +26,7 @@ import rego.v1
 _odp(name) := v if {
 	v := input.iso27001.org_defined[name]
 	is_number(v)
+	v > 0 # 0 is no limit, period or minimum anybody set
 }
 
 _actual(path) := v if {

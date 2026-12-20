@@ -278,7 +278,7 @@ violations contains msg if {
 violations contains msg if {
 	some c in pending_changes
 	value := object.get(c, "duration_days", null)
-	not _measured(value)
+	not _lasting(value) # a change in effect for 0 days is no change
 	msg := sprintf("TSA SD Pipeline-2021-02G VI.C: evidence missing - change '%s' has no measured duration_days (got %s), so the limit cannot be checked", [object.get(c, "description", "unnamed"), _got(value)])
 }
 
@@ -317,6 +317,11 @@ violations contains msg if {
 # absent, null or not a boolean fails its check, and the finding names the
 # evidence problem.
 # ---------------------------------------------------------------------------
+
+_lasting(value) if {
+	is_number(value)
+	value > 0
+}
 
 # A measurement: a number, and not a negative one.
 _measured(value) if {

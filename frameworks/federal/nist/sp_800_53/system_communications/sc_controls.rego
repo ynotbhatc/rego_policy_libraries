@@ -76,7 +76,7 @@ _bool_unmet(sec, reqs) := {d | some k, d in reqs; _val(array.concat(sec, [k])) =
 # Organization-defined frequency: observed <sec>.days_since_last against <sec>.odp.frequency_days.
 _freq_keys := [["days_since_last"], ["odp", "frequency_days"]]
 
-_freq_missing(sec) := {_p(array.concat(sec, k)) | some k in _freq_keys; not _measured(_val(array.concat(sec, k)))}
+_freq_missing(sec) := {_p(array.concat(sec, k)) | some k in _freq_keys; not _quantity(k, _val(array.concat(sec, k)))}
 
 _freq_unmet(sec, what) := {d |
 	obs := _val(array.concat(sec, ["days_since_last"]))
@@ -379,6 +379,7 @@ violation contains msg if {
 # organization-approved limit.
 _sc7_3 := ["boundary_protection", "access_points"]
 
+# 0 is a valid limit here, unlike a period or a retention: an organization may allow no external connection at all.
 _sc7_3_missing := {_p(array.concat(_sc7_3, k)) | some k in [["external_connections"], ["odp", "max_external_connections"]]; not _measured(_val(array.concat(_sc7_3, k)))}
 
 _sc7_3_unmet := {d |
@@ -956,4 +957,26 @@ compliance_report := {
 _measured(x) if {
 	is_number(x)
 	x >= 0
+}
+
+# A quantity below `odp` is the organization's own limit, period or count: 0 is no limit anybody set (a review every 0
+# days, 0 days of retention), so it must be above 0. `p` is the path, as a list of keys or dotted.
+_quantity(p, x) if {
+	_measured(x)
+	not _is_odp(p)
+}
+
+_quantity(_, x) if {
+	_measured(x)
+	x > 0
+}
+
+_is_odp(p) if {
+	is_array(p)
+	"odp" in p
+}
+
+_is_odp(p) if {
+	is_string(p)
+	"odp" in split(p, ".")
 }

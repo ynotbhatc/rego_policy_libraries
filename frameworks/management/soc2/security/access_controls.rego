@@ -40,6 +40,20 @@ import rego.v1
 _commitment(key) := v if {
 	v := input.soc2.commitments[key]
 	is_number(v)
+	_commitment_made(key, v)
+}
+
+# A retention, an interval or an idle limit of 0 commits to nothing; 0 critical vulnerabilities is a commitment.
+_commitment_made(key, v) if {
+	regex.match(`(retention|interval|idle)`, key)
+	is_number(v)
+	v > 0
+}
+
+_commitment_made(key, v) if {
+	not regex.match(`(retention|interval|idle)`, key)
+	is_number(v)
+	v >= 0
 }
 
 _commitment_keys := {

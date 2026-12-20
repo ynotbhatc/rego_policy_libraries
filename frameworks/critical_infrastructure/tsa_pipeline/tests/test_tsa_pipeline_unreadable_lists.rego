@@ -74,3 +74,8 @@ test_a_negative_measurement_is_not_one if {
 		_report({"op": "replace", "path": path, "value": 0}).compliant == true
 	}
 }
+
+test_a_change_of_zero_days if {
+	_report({"op": "replace", "path": "implementation_plan/amendments/pending_permanent_changes/0/duration_days", "value": 0}).compliant == false
+	_report({"op": "replace", "path": "implementation_plan/amendments/pending_permanent_changes/0/duration_days", "value": 30}).compliant == true
+}

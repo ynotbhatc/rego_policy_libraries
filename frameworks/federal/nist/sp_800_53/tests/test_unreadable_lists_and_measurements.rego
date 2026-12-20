@@ -61,3 +61,28 @@ test_ir_sections_that_are_not_objects if {
 		}
 	}
 }
+
+# 0 days since the last review is under a frequency of 0 days, and any retention is at least 0 (P2 of the review).
+test_an_organization_defined_period_of_zero if {
+	every item in [
+		["access_control", "ac_controls/least_privilege/privilege_review"],
+		["contingency_planning", "cp_controls/backup/testing"],
+		["incident_response", "ir_controls/training"],
+	] {
+		_compliant(item[0], sprintf("%s/days_since_last", [item[1]]), 0)
+		not _compliant(item[0], sprintf("%s/odp/frequency_days", [item[1]]), 0)
+		zero := json.patch(_modules[item[0]], [
+			{"op": "replace", "path": sprintf("%s/days_since_last", [item[1]]), "value": 0},
+			{"op": "replace", "path": sprintf("%s/odp/frequency_days", [item[1]]), "value": 0},
+		])
+		data.nist.sp800_53[item[0]].compliance_report.compliant == false with input as zero
+	}
+}
+
+test_configuration_management_zero if {
+	fx := data.nist.sp800_53.configuration_management_logic_test._pass
+	every path in ["baseline_config/previous_versions/odp/retained_count", "change_control/automation/odp/time_period_days", "least_functionality/periodic_review/odp/frequency_days"] {
+		both := [{"op": "replace", "path": sprintf("cm_controls/%s", [path]), "value": 0}]
+		data.nist.sp800_53.configuration_management.compliance_report.compliant == false with input as json.patch(fx, both)
+	}
+}

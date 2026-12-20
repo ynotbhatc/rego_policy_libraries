@@ -414,6 +414,20 @@ _attestations := a if {
 _commitment(key) := v if {
 	v := _soc2.commitments[key]
 	is_number(v)
+	_commitment_made(key, v)
+}
+
+# A retention, an interval or an idle limit of 0 commits to nothing.
+_commitment_made(key, v) if {
+	regex.match(`(retention|interval|idle)`, key)
+	is_number(v)
+	v > 0
+}
+
+_commitment_made(key, v) if {
+	not regex.match(`(retention|interval|idle)`, key)
+	is_number(v)
+	v >= 0
 }
 
 _path(f) := split(f.path, ".")

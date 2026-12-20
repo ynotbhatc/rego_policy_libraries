@@ -28,3 +28,8 @@ test_zones_are_named if {
 		not _compliant("network_security/segmentation/zones", bad)
 	}
 }
+
+test_a_retention_commitment_of_zero if {
+	not _compliant("soc2/commitments/log_retention_days", 0)
+	not _compliant("soc2/commitments/backup_retention_days", 0)
+}

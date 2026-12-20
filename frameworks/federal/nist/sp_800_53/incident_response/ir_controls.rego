@@ -99,7 +99,7 @@ violation contains msg if {
 # with it. Either value missing is reported as missing evidence. (The old *_within_year booleans are not read.)
 _freq_missing(path, obs, odp) := {m |
 	some pair in [[obs, "days_since_last"], [odp, "odp.frequency_days (organization-defined frequency)"]]
-	not _measured(pair[0])
+	not _quantity(split(pair[1], " ")[0], pair[0])
 	m := concat("", ["input.ir_controls.", path, ".", pair[1]])
 }
 
@@ -285,7 +285,7 @@ violation contains msg if {
 # a number is missing evidence. `fmt` takes the observed value and the organization-defined value.
 _max_missing(path, obs, odp) := {_path(concat(".", [path, k[0]])) |
 	some k in [[obs, _get(concat(".", [path, obs]))], [concat(".", ["odp", odp]), _get(concat(".", [path, "odp", odp]))]]
-	not _measured(k[1])
+	not _quantity(k[0], k[1])
 }
 
 _max_over(path, obs, odp, fmt) := {sprintf(fmt, [n, m]) |
@@ -548,4 +548,26 @@ compliance_report := {
 _measured(x) if {
 	is_number(x)
 	x >= 0
+}
+
+# A quantity below `odp` is the organization's own limit, period or count: 0 is no limit anybody set (a review every 0
+# days, 0 days of retention), so it must be above 0. `p` is the path, as a list of keys or dotted.
+_quantity(p, x) if {
+	_measured(x)
+	not _is_odp(p)
+}
+
+_quantity(_, x) if {
+	_measured(x)
+	x > 0
+}
+
+_is_odp(p) if {
+	is_array(p)
+	"odp" in p
+}
+
+_is_odp(p) if {
+	is_string(p)
+	"odp" in split(p, ".")
 }

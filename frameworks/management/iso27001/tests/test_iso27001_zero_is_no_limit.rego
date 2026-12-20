@@ -46,3 +46,9 @@ test_lists_of_unreadable_entries if {
 	}
 	_compliant("cryptography", "key_management/key_specifications", [{"algorithm": "RSA", "length": 3072}])
 }
+
+test_an_organization_defined_minimum_of_zero if {
+	every name, module in {"password_history_count": "access_control", "event_log_retention_days": "operations_security", "network_log_retention_days": "communications_security"} {
+		not _compliant(module, sprintf("iso27001/org_defined/%s", [name]), 0)
+	}
+}

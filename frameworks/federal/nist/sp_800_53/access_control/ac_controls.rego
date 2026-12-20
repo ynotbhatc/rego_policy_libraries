@@ -122,14 +122,14 @@ _ac7_odp_max := object.get(_ac7, ["odp", "max_attempts"], null)
 _ac7_odp_lock := object.get(_ac7, ["odp", "lockout_duration"], null)
 
 ac7_evidence_missing contains "input.ac_controls.logon_attempts.odp.max_attempts (organization-defined limit)" if {
-	not _measured(_ac7_odp_max)
+	not _quantity("odp.max_attempts", _ac7_odp_max)
 }
 
 # The organization's lockout period is optional (the action may be another one), but once sent it is a number: a value
 # of another type was ignored, and the lockout was then not compared with anything.
 ac7_evidence_missing contains "input.ac_controls.logon_attempts.odp.lockout_duration (sent, but not a number of minutes)" if {
 	_ac7_odp_lock != null
-	not _measured(_ac7_odp_lock)
+	not _quantity("odp.lockout_duration", _ac7_odp_lock)
 }
 
 ac7_evidence_missing contains "input.ac_controls.logon_attempts.maximum_attempts" if {
@@ -198,7 +198,7 @@ _ac11 := _obj(object.get(_input, ["ac_controls", "session_lock"], {}))
 _ac11_odp := object.get(_ac11, ["odp", "inactivity_timeout"], null)
 
 ac11_evidence_missing contains "input.ac_controls.session_lock.odp.inactivity_timeout (organization-defined period)" if {
-	not _measured(_ac11_odp)
+	not _quantity("odp.inactivity_timeout", _ac11_odp)
 }
 
 ac11_evidence_missing contains "input.ac_controls.session_lock.inactivity_timeout" if {
@@ -629,7 +629,7 @@ _ac_count_missing(ps) := {_ac_path(p) | some p in ps; not _ac_count_ok(_ac_get(p
 _ac_num_missing(ps) := {_ac_path(p) | some p in ps; not _ac_num_ok(p)}
 
 _ac_num_ok(p) if {
-	_measured(_ac_get(p))
+	_quantity(p, _ac_get(p))
 	not _ac_switched_off(p)
 }
 
@@ -1072,4 +1072,26 @@ compliance_report := {
 _measured(x) if {
 	is_number(x)
 	x >= 0
+}
+
+# A quantity below `odp` is the organization's own limit, period or count: 0 is no limit anybody set (a review every 0
+# days, 0 days of retention), so it must be above 0. `p` is the path, as a list of keys or dotted.
+_quantity(p, x) if {
+	_measured(x)
+	not _is_odp(p)
+}
+
+_quantity(_, x) if {
+	_measured(x)
+	x > 0
+}
+
+_is_odp(p) if {
+	is_array(p)
+	"odp" in p
+}
+
+_is_odp(p) if {
+	is_string(p)
+	"odp" in split(p, ".")
 }

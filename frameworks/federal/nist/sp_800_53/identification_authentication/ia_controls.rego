@@ -587,7 +587,7 @@ violation contains msg if {
 _num_missing(path, obs, odp) := {concat(".", [_path_str(path), pair[0]]) |
 	o := _obj(path)
 	some pair in [[obs, object.get(o, obs, null)], [concat(".", ["odp", odp]), object.get(o, ["odp", odp], null)]]
-	not _measured(pair[1])
+	not _quantity(pair[0], pair[1])
 }
 
 _over(path, obs, odp, fmt) := {sprintf(fmt, [n, m]) |
@@ -774,4 +774,26 @@ compliance_report := {
 _measured(x) if {
 	is_number(x)
 	x >= 0
+}
+
+# A quantity below `odp` is the organization's own limit, period or count: 0 is no limit anybody set (a review every 0
+# days, 0 days of retention), so it must be above 0. `p` is the path, as a list of keys or dotted.
+_quantity(p, x) if {
+	_measured(x)
+	not _is_odp(p)
+}
+
+_quantity(_, x) if {
+	_measured(x)
+	x > 0
+}
+
+_is_odp(p) if {
+	is_array(p)
+	"odp" in p
+}
+
+_is_odp(p) if {
+	is_string(p)
+	"odp" in split(p, ".")
 }

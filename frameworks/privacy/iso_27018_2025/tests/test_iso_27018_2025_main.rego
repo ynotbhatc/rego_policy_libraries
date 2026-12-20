@@ -180,7 +180,7 @@ test_processor_false_needs_a_reason if {
 		r.compliant == false
 		r.violation_count == 1
 		r.not_applicable_controls == 24
-	r.failed_controls == 1 # not compliant never reports 0 failed
+		r.failed_controls == 1 # not compliant never reports 0 failed
 	}
 	r := _r(_inp({"public_cloud_pii_processor": false}))
 	r.violation_count == 1
