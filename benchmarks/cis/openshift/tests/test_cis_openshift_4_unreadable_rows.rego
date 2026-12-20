@@ -15,7 +15,7 @@ _args := "/openshift/kube_scheduler_pod/spec/containers/0/args"
 
 # [path, what is put there, the recommendation that reads it]
 _cases := [
-	["/files/pki/0/path", [null, ""], "1.1.20"],
+	["/files/pki/0/path", [null, "", 5], "1.1.20"],
 	["/scc/items/0", [null, "restricted", {}], "5.2.1"],
 	["/openshift/kube_apiserver_config/apiServerArguments/authorization-mode", [[""], [null], "RBAC"], "1.2.6"],
 	[_gates, [null, [], "x"], "1.2.7"],
@@ -29,12 +29,25 @@ _cites(vs, id) if {
 	startswith(v, sprintf("%s: ", [id]))
 }
 
+# one damaged value of each case per document (every case has at least three)
+_damaged(n) := json.patch(green, [{"op": "replace", "path": c[0], "value": c[1][n]} | some c in _whole_cases])
+
+# feature-gates lies inside another damaged path and has its own test
+_whole_cases := [c | some c in _cases; not endswith(c[0], "/feature-gates")]
+
 test_unreadable_evidence_fails_its_recommendation if {
-	every c in _cases {
-		every bad in c[1] {
-			vs := b.violations with input as json.patch(green, [{"op": "replace", "path": c[0], "value": bad}])
+	every n in [0, 1, 2] {
+		vs := b.violations with input as _damaged(n)
+		every c in _whole_cases {
 			_cites(vs, c[2])
 		}
+	}
+}
+
+test_unreadable_feature_gates if {
+	every bad in [[""], [null], "APIPriorityAndFairness=false"] {
+		vs := b.violations with input as json.patch(green, [{"op": "replace", "path": sprintf("%s/feature-gates", [_gates]), "value": bad}])
+		_cites(vs, "1.2.7")
 	}
 }
 
