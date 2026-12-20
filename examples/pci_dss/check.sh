@@ -26,7 +26,7 @@ def expect(label, got, want):
         problems.append(f"{label}: got {got!r}, expected {want!r}")
 expect("standard", r.get("standard"), "PCI DSS v4.0.1")
 expect("compliant", r.get("compliant"), False)
-expect("total_controls", r.get("total_controls"), 12)
+expect("total_controls", r.get("total_controls"), 14)
 expect("failed_controls", r.get("failed_controls"), 3)
 expect("requirements_passing", r.get("requirements_passing"), 9)
 expect("validation_level", r.get("validation_level"), "Level 2")

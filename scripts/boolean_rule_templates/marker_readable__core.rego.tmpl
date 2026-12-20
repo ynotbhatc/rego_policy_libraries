@@ -1,0 +1,20 @@
+# Variant marker_readable__core: first registered from benchmarks/stig/juniper_ex_switches_l2s/core.rego (root rule _marker_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.marker_readable__core
+
+import rego.v1
+
+_marker_readable(k, _) if not regex.match(`(^|:)(active|inactive)$`, k)
+
+_marker_readable(k, w) if {
+	regex.match(`(^|:)active$`, k)
+	w == true
+}
+
+_marker_readable("inactive", w) if is_boolean(w)
+
+_marker_readable(k, w) if {
+	endswith(k, ":inactive")
+	w == false
+}

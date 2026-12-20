@@ -3,16 +3,14 @@ package cis_oci.unassessed_test
 
 import rego.v1
 
-_lists := {
-	"iam": ["users", "policies", "dynamic_groups", "compartments", "root_compartment_resources"],
-	"network": ["security_lists", "security_groups", "subnets"], "compute": ["instances"], "tagging": ["default_tags"],
-	"notifications": ["topics"], "events": ["rules"], "kms": ["keys"], "object_storage": ["buckets"],
-	"block_storage": ["volumes", "boot_volumes"], "file_storage": ["file_systems"],
-}
-
-_top := ["integration_instances", "analytics_instances", "autonomous_databases"]
-
-_doc(v) := {"oci": object.union({s: {l: v | some l in ls} | some s, ls in _lists}, {l: v | some l in _top})}
+# every list the module reads, each holding v (written out: OPA 1.10.0 does not type a union built from a table)
+_doc(v) := {"oci": {
+	"iam": {"users": v, "policies": v, "dynamic_groups": v, "compartments": v, "root_compartment_resources": v},
+	"network": {"security_lists": v, "security_groups": v, "subnets": v},
+	"compute": {"instances": v}, "tagging": {"default_tags": v}, "notifications": {"topics": v}, "events": {"rules": v},
+	"kms": {"keys": v}, "object_storage": {"buckets": v}, "block_storage": {"volumes": v, "boot_volumes": v},
+	"file_storage": {"file_systems": v}, "integration_instances": v, "analytics_instances": v, "autonomous_databases": v,
+}}
 
 test_nothing_passes_on_absent_null_or_empty_entries if {
 	every doc in [{"oci": {}}, {"oci": null}, _doc(null), _doc([null]), _doc([{}]), _doc([{"name": null}]), _doc([true])] {

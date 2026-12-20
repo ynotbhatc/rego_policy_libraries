@@ -27,7 +27,7 @@ opa eval -d frameworks/financial/pci_dss -i examples/pci_dss/facts.json -f prett
 ## What the output means
 
 - `standard` is `PCI DSS v4.0.1`; `compliant` is `false`.
-- `total_controls` is 12 (the twelve requirements), `failed_controls` is 3 and `requirements_passing` is 9.
+- `total_controls` is 14 (the twelve requirements and two gates: the scope of the cardholder data environment and program management), `failed_controls` is 3 and `requirements_passing` is 9.
 - `violations` names the failing requirements: `req_8_authentication`, `req_10_logging_monitoring`,
   `req_11_security_testing`.
 - `requirement_details` shows why: each requirement breaks down into sub-requirements (8.3, 10.5, 11.3, ...), and the
