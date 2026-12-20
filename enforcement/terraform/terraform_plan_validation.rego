@@ -17,25 +17,21 @@
 #                                             argument; without it an unknown argument is read as set.
 #   input.errored                           — true on a plan that failed; such a plan is refused
 #
+#   input.variables                         — the values of the root module's variables (a null one sets nothing)
+#
 # Values unknown at plan time (format: https://developer.hashicorp.com/terraform/internals/json-format). A value
-# this gate judges and cannot see is never read as a pass:
-#   AAC-TF-012  the author set the attribute and its value is unknown (or the plan does not show who set it).
-#               `terraform show -json` marks an argument nobody set the same way when the provider computes it
-#               (S3 acl, associate_public_ip_address), so a plain argument that is absent from the resource's
-#               configuration is read as unset. An IAM policy document that interpolates the ARN of a resource
-#               created in the same plan is unknown as a whole: it is denied until the ARN is known.
-#   AAC-TF-013  the whole `ingress` of a security group is unknown and the configuration shows no inline rule. That
-#               is how a new group whose rules are separate resources looks, and also how a `dynamic "ingress"` block
-#               can look: Terraform leaves dynamic blocks out of `configuration`. It has an id of its own because
-#               it denies an ordinary plan.
+# this gate judges and cannot see is never read as a pass: AAC-TF-012 names it.
+#   - `terraform show -json` also marks an argument nobody set as unknown when the provider computes it (S3 acl,
+#     associate_public_ip_address, the ingress of a new security group). Such an argument is read as unset when the
+#     plan's configuration does not hold it, or holds only null or module inputs that are null. Without
+#     `configuration` nobody can tell, and it is denied.
+#   - An IAM policy document that interpolates the ARN of a resource created in the same plan is unknown as a whole.
+#     Written with jsonencode it is denied. Written as data.aws_iam_policy_document its statements are in the plan, and
+#     they are judged instead. (The plan shows which data source `policy` refers to and not the expression around it: a
+#     function that rewrites its JSON, such as replace(), is not seen.)
 # Not visible: a `dynamic "grant"` (aws_s3_bucket) or `dynamic "inline_policy"` (aws_iam_role) over an unknown list
 # looks exactly like a block nobody wrote; denying it would deny every new bucket and role, so it has no finding.
 # The entries of a managed prefix list (prefix_list_ids) are not in a plan either.
-#
-# This is the broad pre-apply ruleset (misconfiguration classes that Checkov /
-# tfsec / KICS cover). It is vendor-neutral library content: it makes a decision
-# from the plan JSON and emits both string violations (auditor-readable) and
-# structured findings (id / severity / resource), plus an allow gate.
 
 # METADATA
 # title: "Terraform plan enforcement — pre-apply gate against a Terraform plan"
@@ -72,6 +68,7 @@ _changes contains c if {
 	actions := object.get(c.change, "actions", [])
 	not actions == ["delete"]
 	not actions == ["no-op"]
+	not actions == ["forget"] # a `removed` block: the resource leaves the state and is not changed
 	not _data_read(c)
 }
 
@@ -144,6 +141,7 @@ _change_problems contains [i, "has a change.after that is not an object"] if {
 	_actions_valid(actions)
 	not actions == ["delete"]
 	not actions == ["no-op"]
+	not actions == ["forget"]
 	not is_object(object.get(c.change, "after", null))
 }
 
@@ -197,22 +195,30 @@ _as_list(v) := v if {
 } else := [v]
 
 # ── the plan's configuration: what the author wrote ───────────────────────────
-# Address without instance keys -> the argument names set in the configuration.
-# The path of a resource is (module_calls, <name>, module)* resources, <n>.
-# One object, built once: a partial rule would walk the configuration again for every address asked.
-_configured_arguments := {address: args |
+# Address without instance keys -> the resources as configured.
+# One set of rows per address, built once (asking a partial rule for one address would walk the configuration again).
+# A hand-made document that states an address twice has two rows: an argument is then unset only when both say so.
+_config := _config_rows
+
+_config_rows[address] contains r if {
 	walk(_input.configuration.root_module, [path, r])
 	n := count(path)
 	n % 3 == 2
 	path[n - 2] == "resources"
-	every i, step in array.slice(path, 0, n - 2) {
+	module_path := array.slice(path, 0, n - 2)
+	_module_path(module_path)
+	address := concat("", [_module_prefix(module_path), r.address])
+}
+
+# (module_calls, <name>, module)*
+_module_path(path) if {
+	count(path) % 3 == 0
+	every i, step in path {
 		_module_step(i, step)
 	}
-	modules := [sprintf("module.%s.", [step]) | some i, step in array.slice(path, 0, n - 2); i % 3 == 1]
-	address := concat("", array.concat(modules, [r.address]))
-	args := object.get(r, "expressions", {})
-	is_object(args)
 }
+
+_module_prefix(path) := concat("", [sprintf("module.%s.", [step]) | some i, step in path; i % 3 == 1])
 
 _module_step(i, step) if {
 	i % 3 == 0
@@ -229,14 +235,126 @@ _module_step(i, step) if {
 # module.a["k"].aws_s3_bucket.b[0] -> module.a.aws_s3_bucket.b
 _config_address(address) := regex.replace(address, `\[("([^"\\]|\\.)*"|[0-9]+)\]`, "")
 
-# The plan shows the resource's configuration and the argument is not in it. This proves "unset" for a plain
-# argument only: a dynamic block is missing from the configuration too.
+# the module of a configuration address ("module.a.", "" for the root) and the rest of it
+_module_of(address) := regex.find_n(`^(module\.[^.]+\.)*`, address, 1)[0]
+
+_expression(row, attr) := object.get(object.get(row, "expressions", {}), attr, null)
+
+# The plan shows the resource's configuration and nobody gave the argument a value: it is not there, it is null, or it
+# is a module input that stays null. This proves "unset" for a plain argument and for the ingress of a security group
+# (an attribute in block syntax: Terraform renders a dynamic "ingress" as an element of ingress, never as a wholly
+# unknown ingress). A dynamic block of any other kind is missing from the configuration and looks unset.
 _argument_unset(c, attr) if {
-	args := _configured_arguments[_config_address(c.address)]
-	not attr in object.keys(args)
+	address := _config_address(c.address)
+	rows := _config[address]
+	every row in rows {
+		_no_value(_expression(row, attr), _module_of(address))
+	}
 }
 
-_argument_set(c, attr) if attr in object.keys(_configured_arguments[_config_address(c.address)])
+_no_value(expression, _) if expression == null
+
+_no_value(expression, _) if {
+	"constant_value" in object.keys(expression)
+	expression.constant_value == null
+}
+
+# Only variables, and all of them null. (The caller asks about a value that is unknown: had the expression turned the
+# nulls into a value, the plan would show that value.)
+_no_value(expression, module) if {
+	nodes := _variable_nodes(expression, module)
+	every node in nodes {
+		node in _null_variables
+	}
+}
+
+# The variables an expression refers to, as "<module>var.<name>"; undefined when it refers to anything else or nothing.
+_variable_nodes(expression, module) := nodes if {
+	count(expression.references) > 0
+	every ref in expression.references {
+		startswith(ref, "var.")
+	}
+	nodes := {concat("", [module, regex.find_n(`^var\.[A-Za-z0-9_-]+`, ref, 1)[0]]) | some ref in expression.references}
+}
+
+# Every variable as [node, where its value comes from]: "null", "value", or the set of variables it is passed from.
+_variables contains [node, source] if {
+	walk(_input.configuration.root_module, [path, module])
+	_module_path(path)
+	some name, declared in module.variables
+	node := concat("", [_module_prefix(path), "var.", name])
+	source := _variable_source(path, name, declared)
+}
+
+_variable_source([], name, _) := "null" if {
+	name in object.keys(_input.variables)
+	object.get(_input.variables[name], "value", null) == null
+} else := "value"
+
+_variable_source(path, name, declared) := source if {
+	count(path) > 0
+	call := object.get(_input.configuration.root_module, array.slice(path, 0, count(path) - 1), {})
+	expression := object.get(object.get(call, "expressions", {}), name, "not passed")
+	source := _passed(expression, declared, _module_prefix(array.slice(path, 0, count(path) - 3)))
+}
+
+_passed(expression, declared, parent) := "null" if {
+	expression == "not passed"
+	"default" in object.keys(declared)
+	declared["default"] == null
+} else := "null" if {
+	"constant_value" in object.keys(expression)
+	expression.constant_value == null
+} else := nodes if {
+	nodes := _variable_nodes(expression, parent)
+} else := "value"
+
+_variable_graph[node] contains from if {
+	some [node, source] in _variables
+	is_set(source)
+	some from in source
+}
+
+_variable_graph[node] contains "value" if {
+	some [node, source] in _variables
+	source == "value"
+}
+
+_variable_graph[node] contains "null" if {
+	some [node, source] in _variables
+	source == "null"
+}
+
+# a variable is null when every value it can be traced to is null
+_null_variables contains node if {
+	some [node, _] in _variables
+	found := graph.reachable(_variable_graph_closed, {node})
+	not "value" in found
+}
+
+# with the ends as nodes of their own, and a variable nobody declared read as one that has a value
+_variable_graph_closed := object.union(
+	{end: _end_edges(end) | some end in (_variable_ends | {"value", "null"})},
+	_variable_graph,
+)
+
+_end_edges(end) := set() if {
+	end in {"value", "null"}
+} else := {"value"} if {
+	not end in _declared_variables
+} else := set()
+
+_declared_variables := {node | some [node, _] in _variables}
+
+_variable_ends := {from |
+	some _, sources in _variable_graph
+	some from in sources
+}
+
+_argument_set(c, attr) if {
+	some row in _config[_config_address(c.address)]
+	_expression(row, attr) != null
+}
 
 # ── findings (structured) ─────────────────────────────────────────────────────
 # AAC-TF-001 — S3 bucket must declare server-side encryption.
@@ -259,31 +377,43 @@ _encrypted_by_separate_resource(c) if {
 }
 
 # The name of a new bucket is usually unknown, so the configuration's reference is read: an encryption resource of
-# the same module refers to this bucket. With count / for_each, there must be as many of them as buckets.
+# the same module refers to this bucket and to no other. With count / for_each, there must be as many of them as
+# buckets. A reference through a local value is not in the plan's configuration and does not count.
 _encrypted_by_separate_resource(c) if {
 	bucket := _config_address(c.address)
-	parts := split(bucket, ".")
-	local := concat(".", array.slice(parts, count(parts) - 2, count(parts)))
-	prefix := trim_suffix(bucket, local)
 	linked := {sse.address |
 		some sse in _encryption_resources
-		address := _config_address(sse.address)
-		sse_parts := split(address, ".")
-		trim_suffix(address, concat(".", array.slice(sse_parts, count(sse_parts) - 2, count(sse_parts)))) == prefix
-		local in _configured_arguments[address].bucket.references
+		_encrypted_bucket(_config_address(sse.address)) == bucket
 	}
 	buckets := {b.address |
 		some b in _resource_changes
 		_config_address(b.address) == bucket
-		not b.change.actions == ["delete"]
+		not b.change.actions in [["delete"], ["forget"]]
 	}
 	count(linked) >= count(buckets)
 }
 
+# The address of the one bucket an encryption resource refers to: in `bucket`, or in for_each when `bucket` is each.*
+_encrypted_bucket(address) := concat("", [_module_of(address), name]) if {
+	some row in _config[address]
+	names := {found |
+		some ref in _bucket_references(row)
+		found := regex.find_n(`^aws_s3_bucket\.[^.\[]+`, ref, 1)[0]
+	}
+	count(names) == 1
+	some name in names
+}
+
+_bucket_references(row) := row.for_each_expression.references if {
+	every ref in row.expressions.bucket.references {
+		regex.match(`^each(\.|$)`, ref)
+	}
+} else := row.expressions.bucket.references
+
 _encryption_resources contains c if {
 	some c in _resource_changes
 	c.type == "aws_s3_bucket_server_side_encryption_configuration"
-	not c.change.actions == ["delete"]
+	not c.change.actions in [["delete"], ["forget"]]
 	_configured(object.get(_after(c), "rule", null))
 }
 
@@ -450,8 +580,120 @@ _iam_documents contains [c.address, object.get(inline, "policy", null)] if {
 	c.type == "aws_iam_role"
 	some i, inline in _as_list(object.get(_after(c), "inline_policy", null))
 	is_object(inline)
-	count(inline) > 0 # inline_policy {} is the documented way to say the role has none
+	not _empty_inline_policy(inline)
 	not _child(_child(object.get(_after_unknown(c), "inline_policy", {}), i), "policy") == true
+}
+
+# `inline_policy {}` is the documented way to say the role has none; the plan renders it with empty texts.
+_empty_inline_policy(inline) if {
+	every key in ["name", "policy"] {
+		object.get(inline, key, null) in {null, ""}
+	}
+}
+
+# An unknown policy that refers to one data.aws_iam_policy_document: the address of that data source.
+_policy_document_address(c) := concat("", [_module_of(address), name]) if {
+	address := _config_address(c.address)
+	rows := _config[address]
+	count(rows) == 1
+	some row in rows
+	names := {regex.replace(_config_address(ref), `\.(json|minified_json)$`, "") | some ref in row.expressions.policy.references}
+	count(names) == 1
+	some name in names
+	regex.match(`^data\.aws_iam_policy_document\.[^.]+$`, name)
+}
+
+# [address of the policy, the read of its document], one per instance of the data source
+_policy_document_reads contains [c.address, read] if {
+	some c in _changes
+	c.type in _iam_policy_types
+	_attr_unknown(c, "policy")
+	wanted := _policy_document_address(c)
+	some read in _resource_changes
+	read.type == "aws_iam_policy_document"
+	_data_read(read)
+	_config_address(read.address) == wanted
+}
+
+# Its statements in the shape of a policy document, each with the marks of what is unknown in it.
+_document_statements(read) := [[_as_statement(stmt), _child(object.get(_after_unknown(read), "statement", []), i)] |
+	some i, stmt in _as_list(object.get(_after(read), "statement", null))
+	is_object(stmt)
+]
+
+_as_statement(stmt) := {key: value |
+	some key, field in {"Action": "actions", "NotAction": "not_actions", "Resource": "resources", "NotResource": "not_resources"}
+	value := object.get(stmt, field, null)
+	count(value) > 0
+}
+
+# What the document grants cannot be read from its statements.
+_document_unreadable(read) if count(_document_statements(read)) == 0
+
+_document_unreadable(read) if count(_as_list(_after(read).statement)) != count(_document_statements(read))
+
+_document_unreadable(read) if object.get(_after_unknown(read), "statement", null) == true
+
+_document_unreadable(read) if {
+	some field in ["source_policy_documents", "override_policy_documents", "source_json", "override_json"]
+	_stated(read, field)
+}
+
+_document_unreadable(read) if {
+	some i, stmt in _as_list(_after(read).statement)
+	unknown := _child(object.get(_after_unknown(read), "statement", []), i)
+	not _statement_judged(stmt, unknown)
+}
+
+_stated(read, field) if not object.get(_after(read), field, null) in {null, "", []}
+
+_stated(read, field) if _attr_unknown(read, field)
+
+# a Deny grants nothing
+_statement_judged(stmt, unknown) if {
+	not _unknown_within(_child(unknown, "effect"))
+	stmt.effect == "Deny"
+}
+
+# known actions that are not every action: whatever the resources are, this is not * on *
+_statement_judged(stmt, unknown) if {
+	_effect_allow(stmt, unknown)
+	_actions_known(unknown)
+	not _every_action(_as_statement(stmt))
+}
+
+# every action, on resources that are all known: AAC-TF-009 decides
+_statement_judged(stmt, unknown) if {
+	_effect_allow(stmt, unknown)
+	_actions_known(unknown)
+	not _unknown_within(_child(unknown, "resources"))
+	not _unknown_within(_child(unknown, "not_resources"))
+}
+
+# every action on "*" is found whatever else is in the list
+_statement_judged(stmt, unknown) if {
+	_effect_allow(stmt, unknown)
+	_every_action(_as_statement(stmt))
+	_every_resource(_as_statement(stmt))
+}
+
+_effect_allow(stmt, unknown) if {
+	not _unknown_within(_child(unknown, "effect"))
+	object.get(stmt, "effect", null) in {null, "Allow"} # Allow is the default
+}
+
+_actions_known(unknown) if {
+	not _unknown_within(_child(unknown, "actions"))
+	not _unknown_within(_child(unknown, "not_actions"))
+}
+
+findings contains f if {
+	some [address, read] in _policy_document_reads
+	some i, stmt in _as_list(_after(read).statement)
+	_effect_allow(stmt, _child(object.get(_after_unknown(read), "statement", []), i))
+	_every_action(_as_statement(stmt))
+	_every_resource(_as_statement(stmt))
+	f := _finding("AAC-TF-009", "critical", address, sprintf("IAM policy %q allows Action:* on Resource:* (statement %d of %s)", [address, i, read.address]))
 }
 
 findings contains f if {
@@ -539,12 +781,11 @@ _unknown_judged contains [c.address, "AAC-TF-002", "acl"] if {
 	not _argument_unset(c, "acl")
 }
 
-# access_control_policy and acl exclude each other, so a stated acl proves there is no access_control_policy block.
+# access_control_policy and acl exclude each other, so a known acl proves there is no access_control_policy block.
 # grantee.display_name is always computed; only a grantee that cannot be identified is unknown.
 _unknown_judged contains [c.address, "AAC-TF-002", "access_control_policy"] if {
 	some c in _changes
 	c.type == "aws_s3_bucket_acl"
-	not _argument_set(c, "acl")
 	not is_string(object.get(_after(c), "acl", null))
 	_grantee_unknown(object.get(_after_unknown(c), "access_control_policy", null))
 }
@@ -588,10 +829,21 @@ _unknown_judged contains [c.address, "AAC-TF-008", "associate_public_ip_address"
 	not _argument_unset(c, "associate_public_ip_address")
 }
 
-_unknown_judged contains [c.address, "AAC-TF-009", "policy"] if {
+_unknown_policies contains c.address if {
 	some c in _changes
 	c.type in _iam_policy_types
 	_attr_unknown(c, "policy")
+	count([1 | some [address, _] in _policy_document_reads; address == c.address]) == 0
+}
+
+_unknown_policies contains address if {
+	some [address, read] in _policy_document_reads
+	_document_unreadable(read)
+}
+
+findings contains f if {
+	some address in _unknown_policies
+	f := _finding("AAC-TF-012", "high", address, sprintf("cannot evaluate AAC-TF-009 for %q: policy is not known until apply. Write it as statements of one data.aws_iam_policy_document, without source or override documents and with actions that are known (the gate reads those from the plan), or build the ARN from names that are known", [address]))
 }
 
 _unknown_judged contains [c.address, "AAC-TF-009", "inline_policy"] if {
@@ -634,7 +886,7 @@ _unknown_judged contains [c.address, "AAC-TF-006", "ingress"] if {
 	some c in _changes
 	c.type in _security_group_types
 	_ingress_unknown(object.get(_after_unknown(c), "ingress", null))
-	not _ingress_not_configured(c)
+	not _ingress_unset(c)
 }
 
 _ingress_unknown(u) if u == true
@@ -644,7 +896,8 @@ _ingress_unknown(u) if {
 	item == true
 }
 
-_ingress_not_configured(c) if {
+# nobody wrote a rule in the group: it has none, or its rules are resources of their own, which are judged there
+_ingress_unset(c) if {
 	_after_unknown(c).ingress == true
 	_argument_unset(c, "ingress")
 }
@@ -652,14 +905,6 @@ _ingress_not_configured(c) if {
 findings contains f if {
 	some [address, id, attr] in _unknown_judged
 	f := _finding("AAC-TF-012", "high", address, sprintf("cannot evaluate %s for %q: %s is not known until apply; set it to a value Terraform knows at plan time", [id, address, attr]))
-}
-
-# AAC-TF-013 — a security group whose ingress is wholly unknown and not in the configuration (see the header).
-findings contains f if {
-	some c in _changes
-	c.type in _security_group_types
-	_ingress_not_configured(c)
-	f := _finding("AAC-TF-013", "high", c.address, sprintf("cannot evaluate AAC-TF-006 for security group %q: ingress is not known until apply and the configuration shows no inline rule, so the group either has none (its rules are separate resources) or uses a dynamic block", [c.address]))
 }
 
 # AAC-TF-000 — a plan with no recognisable content is not allowed.
@@ -718,8 +963,11 @@ _cidrs(rule) := {cidr |
 	is_string(cidr)
 }
 
-# A prefix length of 0 is every address, however the address part is spelled (0.0.0.0/0, ::/0, 0:0:0:0:0:0:0:0/0).
-_whole_internet(cidr) if regex.match(`/0+$`, trim_space(cidr))
+# A prefix length of 0 is every address, however the address part is spelled (0.0.0.0/0, ::/0, 0:0:0:0:0:0:0:0/0). Split
+# in halves it still is, so a /1 counts, and for IPv6 anything up to 2000::/3, which is all of the public space.
+_whole_internet(cidr) if regex.match(`/0*[01]$`, trim_space(cidr))
+
+_whole_internet(cidr) if regex.match(`:.*/0*[23]$`, trim_space(cidr))
 
 # a required tag is present when the tags are a map and the tag holds a string (tags: null, the plan's rendering
 # of an untagged resource, has none)
@@ -734,12 +982,20 @@ _tag_block_keys(after) := {item.key |
 	is_string(item.value)
 }
 
-# protocol "-1" is all traffic and ignores from/to (which are 0); otherwise the
-# rule covers a port when it lies inside [from_port, to_port]. aws_vpc_security_group_ingress_rule calls it ip_protocol.
-_rule_covers_port(rule, _, _) if {
-	some field in ["protocol", "ip_protocol"]
-	lower(sprintf("%v", [rule[field]])) in {"-1", "all"}
-}
+# protocol "-1" is all traffic and ignores from/to (which are 0); tcp and udp cover a port when it lies inside
+# [from_port, to_port]. Other protocols (icmp, "50" for ESP, "47" for GRE) have no ports. A rule without a protocol is
+# judged by its range. aws_vpc_security_group_ingress_rule calls it ip_protocol.
+_protocol(rule) := lower(sprintf("%v", [p])) if {
+	p := rule.protocol
+	p != null
+} else := lower(sprintf("%v", [p])) if {
+	p := rule.ip_protocol
+	p != null
+} else := ""
+
+_port_protocols := {"", "tcp", "6", "udp", "17"}
+
+_rule_covers_port(rule, _, _) if _protocol(rule) in {"-1", "all"}
 
 # a protocol that is unknown may be all traffic
 _rule_covers_port(_, unknown, _) if {
@@ -748,6 +1004,7 @@ _rule_covers_port(_, unknown, _) if {
 }
 
 _rule_covers_port(rule, _, port) if {
+	_protocol(rule) in _port_protocols
 	is_number(rule.from_port)
 	is_number(rule.to_port)
 	rule.from_port <= port
@@ -757,11 +1014,9 @@ _rule_covers_port(rule, _, port) if {
 # A range that is missing or not numeric cannot be bounded: the rule is read as covering the port
 # (`rule.from_port <= port` is undefined on a missing field and used to drop the rule from AAC-TF-006).
 _rule_covers_port(rule, _, _) if {
-	not is_number(object.get(rule, "from_port", null))
-}
-
-_rule_covers_port(rule, _, _) if {
-	not is_number(object.get(rule, "to_port", null))
+	_protocol(rule) in _port_protocols
+	some field in ["from_port", "to_port"]
+	not is_number(object.get(rule, field, null))
 }
 
 # ── helper rules ──────────────────────────────────────────────────────────────
@@ -804,7 +1059,7 @@ allow if count(findings) == 0
 compliance_report := {
 	"policy": "Terraform Plan Enforcement",
 	"section": "enforcement.terraform.plan",
-	"controls_evaluated": 13,
+	"controls_evaluated": 12,
 	"allow": allow,
 	"compliant": compliant,
 	"violation_count": count(violation),

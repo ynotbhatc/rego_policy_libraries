@@ -59,9 +59,9 @@ default _upstream := {}
 
 _upstream := _t.result
 
-# Control universe for the product's passed = total - failed arithmetic: seven rule ids (SENTINEL-TF-000 to 006) in sentinel.terraform.
+# Control universe for the product's passed = total - failed arithmetic: six rule ids (SENTINEL-TF-000 to 005) in sentinel.terraform.
 # Never below the finding count, so a fail-closed run cannot report more failures than controls.
-_declared_controls := 7
+_declared_controls := 6
 
 total_controls := _declared_controls
 

@@ -32,16 +32,17 @@ import rego.v1
 #                                             value is read as known, so send the whole plan document.
 #   input.resource_changes[].mode           — "managed" | "data"; a data source read is not judged
 #   input.configuration                     — the plan's configuration tree: shows whether the author set an argument
+#   input.variables                         — the values of the root module's variables (a null one sets nothing)
 #   input.errored                           — true on a plan that failed; such a plan is denied
 #
 # The input is the plan document itself, not wrapped in another object.
 # Encryption is not judged here: enforcement.terraform.plan (terraform_plan_validation.rego) does (AAC-TF-001, 003, 004).
 #
-# A value this gate judges and cannot see at plan time is denied: SENTINEL-TF-005 names the attribute. SENTINEL-TF-006
-# is the one case that also denies an ordinary plan: the whole ingress of a security group is unknown and the
-# configuration shows no inline rule, so its rules are separate resources or come from a dynamic block, which
-# Terraform leaves out of `configuration`. A dynamic "grant" over an unknown list on aws_s3_bucket cannot be told from
-# a bucket without grants and has no finding; nor can the entries of a managed prefix list (prefix_list_ids).
+# A value this gate judges and cannot see at plan time is denied: SENTINEL-TF-005 names the attribute. An argument that
+# nobody set (it is not in the plan's configuration, or is null there, also through module inputs) is read as unset
+# although Terraform marks it unknown: the acl of a new bucket, the ingress of a new security group. Without
+# `configuration` nobody can tell, and it is denied. A dynamic "grant" over an unknown list on aws_s3_bucket cannot be
+# told from a bucket without grants and has no finding; nor can the entries of a managed prefix list (prefix_list_ids).
 #
 # A document that is not a readable plan is denied, never waved through (SENTINEL-TF-000): the gate
 # judges resource_changes, so that list must be there and every entry must have the plan's shape.
@@ -147,6 +148,14 @@ tag_present(change, tag) if {
 	item.value != null
 }
 
+# The changes the rules below judge. A delete, a `removed` block (forget) and a resource the plan leaves as it is
+# (no-op) propose nothing; what a no-op resource looks like is for the scan of the running account.
+_judged contains change if {
+	some change in input.resource_changes
+	not change.change.actions in [["delete"], ["no-op"], ["forget"]]
+	not _data_read(change)
+}
+
 # A data source read during apply creates nothing.
 _data_read(change) if {
 	change.mode == "data"
@@ -163,10 +172,8 @@ _type_without_tags(change) if {
 }
 
 violations contains msg if {
-	some change in input.resource_changes
-	not _data_read(change)
+	some change in _judged
 	not _type_without_tags(change)
-	change.change.actions != ["delete"] # tags don't matter for deletions
 	some required_tag in required_tags
 	not tag_present(change, required_tag)
 	msg := sprintf(
@@ -185,22 +192,19 @@ sensitive_ports := {22, 3389, 5432, 3306, 1433, 6379, 27017}
 _security_group_types := {"aws_security_group", "aws_default_security_group"}
 
 _ingress_rules contains [change.address, "Security group", rule, _child(object.get(_after_unknown(change), "ingress", {}), i)] if {
-	some change in input.resource_changes
-	change.change.actions != ["delete"]
+	some change in _judged
 	change.type in _security_group_types
 	some i, rule in _as_list(object.get(change.change.after, "ingress", null))
 }
 
 _ingress_rules contains [change.address, "Security group rule", change.change.after, _after_unknown(change)] if {
-	some change in input.resource_changes
-	change.change.actions != ["delete"]
+	some change in _judged
 	change.type == "aws_security_group_rule"
 	object.get(change.change.after, "type", "") != "egress"
 }
 
 _ingress_rules contains [change.address, "Security group rule", change.change.after, _after_unknown(change)] if {
-	some change in input.resource_changes
-	change.change.actions != ["delete"]
+	some change in _judged
 	change.type == "aws_vpc_security_group_ingress_rule"
 }
 
@@ -232,7 +236,13 @@ _as_list(v) := v if {
 	v == null
 } else := [v]
 
-# The world-open CIDRs a rule admits, IPv4 or IPv6: a prefix length of 0 is every address however it is spelled.
+# A prefix length of 0 is every address, however the address part is spelled. Split in halves it still is, so a /1
+# counts, and for IPv6 anything up to 2000::/3, which is all of the public space.
+_whole_internet(cidr) if regex.match(`/0*[01]$`, trim_space(cidr))
+
+_whole_internet(cidr) if regex.match(`:.*/0*[23]$`, trim_space(cidr))
+
+# The world-open CIDRs a rule admits, IPv4 or IPv6.
 _list_fields := ["cidr_blocks", "ipv6_cidr_blocks"]
 
 _single_fields := ["cidr_ipv4", "cidr_ipv6"]
@@ -241,7 +251,7 @@ _open_cidrs(rule) := {cidr |
 	some field in array.concat(_list_fields, _single_fields)
 	some cidr in _as_list(object.get(rule, field, null))
 	is_string(cidr)
-	regex.match(`/0+$`, trim_space(cidr))
+	_whole_internet(cidr)
 }
 
 # A CIDR field that is set but cannot be read: the rule is treated as open.
@@ -268,7 +278,13 @@ _exposed_to(rule, unknown) := "an unreadable CIDR list" if {
 }
 
 # aws_vpc_security_group_ingress_rule calls the protocol ip_protocol.
-_protocol(rule) := lower(sprintf("%v", [object.get(rule, "protocol", object.get(rule, "ip_protocol", ""))]))
+_protocol(rule) := lower(sprintf("%v", [p])) if {
+	p := rule.protocol
+	p != null
+} else := lower(sprintf("%v", [p])) if {
+	p := rule.ip_protocol
+	p != null
+} else := ""
 
 # Does the rule cover `port`? Protocol "-1"/"all" covers every port (from_port/to_port are 0
 # for it); tcp/udp use the range; other protocols (icmp...) have no ports. A rule without a
@@ -334,12 +350,10 @@ violations contains msg if {
 approved_regions := {"us-east-1", "us-east-2", "us-west-2", "eu-west-1"}
 
 violations contains msg if {
-	some change in input.resource_changes
-	change.change.actions != ["delete"]
+	some change in _judged
 	region := object.get(change.change.after, "region", "")
 	region != ""
 	region != null
-	not _data_read(change)
 	not approved_regions[region]
 	msg := sprintf(
 		"SENTINEL-TF-003: Resource '%v' uses unapproved region '%v' (allowed: %v)",
@@ -366,9 +380,7 @@ _public_grantee_uris := {
 }
 
 _s3_acl_changes contains change if {
-	some change in input.resource_changes
-	change.change.actions != ["delete"]
-	not _data_read(change)
+	some change in _judged
 	change.type in _s3_acl_types
 }
 
@@ -400,22 +412,30 @@ violations contains msg if {
 # ATTRIBUTES THE GATE JUDGES ARE KNOWN AT PLAN TIME
 # =============================================================================
 
-# Address without instance keys -> the argument names set in the configuration.
-# The path of a resource is (module_calls, <name>, module)* resources, <n>.
-# One object, built once: a partial rule would walk the configuration again for every address asked.
-_configured_arguments := {address: args |
+# Address without instance keys -> the resources as configured.
+# One set of rows per address, built once (asking a partial rule for one address would walk the configuration again).
+# A hand-made document that states an address twice has two rows: an argument is then unset only when both say so.
+_config := _config_rows
+
+_config_rows[address] contains r if {
 	walk(input.configuration.root_module, [path, r])
 	n := count(path)
 	n % 3 == 2
 	path[n - 2] == "resources"
-	every i, step in array.slice(path, 0, n - 2) {
+	module_path := array.slice(path, 0, n - 2)
+	_module_path(module_path)
+	address := concat("", [_module_prefix(module_path), r.address])
+}
+
+# (module_calls, <name>, module)*
+_module_path(path) if {
+	count(path) % 3 == 0
+	every i, step in path {
 		_module_step(i, step)
 	}
-	modules := [sprintf("module.%s.", [step]) | some i, step in array.slice(path, 0, n - 2); i % 3 == 1]
-	address := concat("", array.concat(modules, [r.address]))
-	args := object.get(r, "expressions", {})
-	is_object(args)
 }
+
+_module_prefix(path) := concat("", [sprintf("module.%s.", [step]) | some i, step in path; i % 3 == 1])
 
 _module_step(i, step) if {
 	i % 3 == 0
@@ -432,14 +452,126 @@ _module_step(i, step) if {
 # module.a["k"].aws_s3_bucket.b[0] -> module.a.aws_s3_bucket.b
 _config_address(address) := regex.replace(address, `\[("([^"\\]|\\.)*"|[0-9]+)\]`, "")
 
-# The plan shows the resource's configuration and the argument is not in it. This proves "unset" for a plain
-# argument only: a dynamic block is missing from the configuration too.
+# the module of a configuration address ("module.a.", "" for the root) and the rest of it
+_module_of(address) := regex.find_n(`^(module\.[^.]+\.)*`, address, 1)[0]
+
+_expression(row, attr) := object.get(object.get(row, "expressions", {}), attr, null)
+
+# The plan shows the resource's configuration and nobody gave the argument a value: it is not there, it is null, or it
+# is a module input that stays null. This proves "unset" for a plain argument and for the ingress of a security group
+# (an attribute in block syntax: Terraform renders a dynamic "ingress" as an element of ingress, never as a wholly
+# unknown ingress). A dynamic block of any other kind is missing from the configuration and looks unset.
 _argument_unset(change, attr) if {
-	args := _configured_arguments[_config_address(change.address)]
-	not attr in object.keys(args)
+	address := _config_address(change.address)
+	rows := _config[address]
+	every row in rows {
+		_no_value(_expression(row, attr), _module_of(address))
+	}
 }
 
-_argument_set(change, attr) if attr in object.keys(_configured_arguments[_config_address(change.address)])
+_no_value(expression, _) if expression == null
+
+_no_value(expression, _) if {
+	"constant_value" in object.keys(expression)
+	expression.constant_value == null
+}
+
+# Only variables, and all of them null. (The caller asks about a value that is unknown: had the expression turned the
+# nulls into a value, the plan would show that value.)
+_no_value(expression, module) if {
+	nodes := _variable_nodes(expression, module)
+	every node in nodes {
+		node in _null_variables
+	}
+}
+
+# The variables an expression refers to, as "<module>var.<name>"; undefined when it refers to anything else or nothing.
+_variable_nodes(expression, module) := nodes if {
+	count(expression.references) > 0
+	every ref in expression.references {
+		startswith(ref, "var.")
+	}
+	nodes := {concat("", [module, regex.find_n(`^var\.[A-Za-z0-9_-]+`, ref, 1)[0]]) | some ref in expression.references}
+}
+
+# Every variable as [node, where its value comes from]: "null", "value", or the set of variables it is passed from.
+_variables contains [node, source] if {
+	walk(input.configuration.root_module, [path, module])
+	_module_path(path)
+	some name, declared in module.variables
+	node := concat("", [_module_prefix(path), "var.", name])
+	source := _variable_source(path, name, declared)
+}
+
+_variable_source([], name, _) := "null" if {
+	name in object.keys(input.variables)
+	object.get(input.variables[name], "value", null) == null
+} else := "value"
+
+_variable_source(path, name, declared) := source if {
+	count(path) > 0
+	call := object.get(input.configuration.root_module, array.slice(path, 0, count(path) - 1), {})
+	expression := object.get(object.get(call, "expressions", {}), name, "not passed")
+	source := _passed(expression, declared, _module_prefix(array.slice(path, 0, count(path) - 3)))
+}
+
+_passed(expression, declared, parent) := "null" if {
+	expression == "not passed"
+	"default" in object.keys(declared)
+	declared["default"] == null
+} else := "null" if {
+	"constant_value" in object.keys(expression)
+	expression.constant_value == null
+} else := nodes if {
+	nodes := _variable_nodes(expression, parent)
+} else := "value"
+
+_variable_graph[node] contains from if {
+	some [node, source] in _variables
+	is_set(source)
+	some from in source
+}
+
+_variable_graph[node] contains "value" if {
+	some [node, source] in _variables
+	source == "value"
+}
+
+_variable_graph[node] contains "null" if {
+	some [node, source] in _variables
+	source == "null"
+}
+
+# a variable is null when every value it can be traced to is null
+_null_variables contains node if {
+	some [node, _] in _variables
+	found := graph.reachable(_variable_graph_closed, {node})
+	not "value" in found
+}
+
+# with the ends as nodes of their own, and a variable nobody declared read as one that has a value
+_variable_graph_closed := object.union(
+	{end: _end_edges(end) | some end in (_variable_ends | {"value", "null"})},
+	_variable_graph,
+)
+
+_end_edges(end) := set() if {
+	end in {"value", "null"}
+} else := {"value"} if {
+	not end in _declared_variables
+} else := set()
+
+_declared_variables := {node | some [node, _] in _variables}
+
+_variable_ends := {from |
+	some _, sources in _variable_graph
+	some from in sources
+}
+
+_argument_set(change, attr) if {
+	some row in _config[_config_address(change.address)]
+	_expression(row, attr) != null
+}
 
 _unknown_judged contains [change.address, "SENTINEL-TF-004", "acl"] if {
 	some change in _s3_acl_changes
@@ -447,11 +579,10 @@ _unknown_judged contains [change.address, "SENTINEL-TF-004", "acl"] if {
 	not _argument_unset(change, "acl")
 }
 
-# access_control_policy and acl exclude each other, so a stated acl proves there is no access_control_policy block.
+# access_control_policy and acl exclude each other, so a known acl proves there is no access_control_policy block.
 _unknown_judged contains [change.address, "SENTINEL-TF-004", "access_control_policy"] if {
 	some change in _s3_acl_changes
 	change.type == "aws_s3_bucket_acl"
-	not _argument_set(change, "acl")
 	not is_string(object.get(change.change.after, "acl", null))
 	_grantee_unknown(object.get(_after_unknown(change), "access_control_policy", null))
 }
@@ -482,14 +613,13 @@ _grantee_key(key) if key in {"uri", "grant", "grantee"}
 _grantee_key(key) if is_number(key)
 
 _unknown_judged contains [change.address, "SENTINEL-TF-003", "region"] if {
-	some change in input.resource_changes
-	not _data_read(change)
+	some change in _judged
 	_unknown_within(object.get(_after_unknown(change), "region", null))
 	not _argument_unset(change, "region")
 }
 
 _unknown_judged contains [change.address, "SENTINEL-TF-002", "type"] if {
-	some change in input.resource_changes
+	some change in _judged
 	change.type == "aws_security_group_rule"
 	_unknown_within(object.get(_after_unknown(change), "type", null))
 }
@@ -503,10 +633,10 @@ _unknown_judged contains [address, "SENTINEL-TF-002", field] if {
 }
 
 _unknown_judged contains [change.address, "SENTINEL-TF-002", "ingress"] if {
-	some change in input.resource_changes
+	some change in _judged
 	change.type in _security_group_types
 	_ingress_unknown(object.get(_after_unknown(change), "ingress", null))
-	not _ingress_not_configured(change)
+	not _ingress_unset(change)
 }
 
 _ingress_unknown(u) if u == true
@@ -516,7 +646,8 @@ _ingress_unknown(u) if {
 	item == true
 }
 
-_ingress_not_configured(change) if {
+# nobody wrote a rule in the group: it has none, or its rules are resources of their own, which are judged there
+_ingress_unset(change) if {
 	_after_unknown(change).ingress == true
 	_argument_unset(change, "ingress")
 }
@@ -524,13 +655,6 @@ _ingress_not_configured(change) if {
 violations contains msg if {
 	some [address, id, attr] in _unknown_judged
 	msg := sprintf("SENTINEL-TF-005: Cannot evaluate %v for '%v': %v is not known until apply; set it to a value Terraform knows at plan time", [id, address, attr])
-}
-
-violations contains msg if {
-	some change in input.resource_changes
-	change.type in _security_group_types
-	_ingress_not_configured(change)
-	msg := sprintf("SENTINEL-TF-006: Cannot evaluate SENTINEL-TF-002 for security group '%v': ingress is not known until apply and the configuration shows no inline rule, so the group either has none (its rules are separate resources) or uses a dynamic block", [change.address])
 }
 
 # =============================================================================

@@ -480,7 +480,10 @@ test_ordinary_iam_policies_are_allowed if {
 	] {
 		_allowed(_with("aws_iam_policy", {"policy": json.marshal(doc)}, {}, ["policy"]))
 	}
-	_allowed(_with("aws_iam_role", {"inline_policy": [{}]}, {}, ["inline_policy"]))
+	every none in [{}, {"name": "", "policy": ""}, {"name": null, "policy": null}] {
+		_allowed(_with("aws_iam_role", {"inline_policy": [none]}, {"inline_policy": [{}]}, ["inline_policy"]))
+	}
+	_plan_ids(_with("aws_iam_role", {"inline_policy": [{"name": "x", "policy": ""}]}, {}, ["inline_policy"])) == {"AAC-TF-009"}
 }
 
 test_unreadable_iam_policy_is_denied if {
@@ -549,10 +552,11 @@ test_unknown_attribute_nobody_set_is_allowed if {
 	_allowed(_with("aws_vpc_security_group_ingress_rule", {"ip_protocol": "tcp", "from_port": 5432, "to_port": 5432, "cidr_ipv4": null}, {"referenced_security_group_id": true}, []))
 }
 
-# An ordinary plan, denied under an id of its own (the trade-off is in the module headers).
-test_security_group_without_inline_rules_has_its_own_finding if {
-	_ids(_with("aws_security_group", {}, {"ingress": true}, ["name"])) == [{"AAC-TF-013"}, {"SENTINEL-TF-006"}]
-	_ids(_with("aws_default_security_group", {}, {"ingress": true}, [])) == [{"AAC-TF-013"}, {"SENTINEL-TF-006"}]
+# A new group whose rules are resources of their own. Terraform marks the whole ingress unknown only when nobody wrote
+# one; see test_terraform_unset_arguments.rego for what a dynamic block looks like.
+test_security_group_without_inline_rules_is_allowed if {
+	_allowed(_with("aws_security_group", {}, {"ingress": true}, ["name"]))
+	_allowed(_with("aws_default_security_group", {}, {"ingress": true}, []))
 }
 
 # ── the whole internet, in both address families and every rule type ─────────
@@ -564,6 +568,11 @@ _open_rules := [
 	["aws_vpc_security_group_ingress_rule", {"ip_protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_ipv4": "0.0.0.0/0"}],
 	["aws_vpc_security_group_ingress_rule", {"ip_protocol": "tcp", "from_port": 20, "to_port": 30, "cidr_ipv6": "::/0"}],
 	["aws_vpc_security_group_ingress_rule", {"ip_protocol": "-1", "cidr_ipv4": "0.0.0.0/0"}],
+	["aws_vpc_security_group_ingress_rule", {"ip_protocol": "TCP", "cidr_ipv4": "0.0.0.0/0"}],
+	["aws_vpc_security_group_ingress_rule", {"ip_protocol": null, "cidr_ipv4": "0.0.0.0/0"}],
+	["aws_security_group", {"ingress": [{"protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_blocks": ["0.0.0.0/1", "128.0.0.0/1"]}]}],
+	["aws_vpc_security_group_ingress_rule", {"ip_protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_ipv4": "128.0.0.0/1"}],
+	["aws_vpc_security_group_ingress_rule", {"ip_protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_ipv6": "2000::/3"}],
 ]
 
 test_world_open_ingress_is_denied_in_every_shape if {
@@ -576,6 +585,12 @@ test_egress_and_scoped_rules_are_allowed if {
 	_allowed(_with("aws_security_group_rule", {"type": "egress", "protocol": "-1", "from_port": 0, "to_port": 0, "cidr_blocks": ["0.0.0.0/0"]}, {}, []))
 	_allowed(_with("aws_vpc_security_group_ingress_rule", {"ip_protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_ipv4": "10.0.0.0/8", "cidr_ipv6": null}, {}, []))
 	_allowed(_with("aws_vpc_security_group_ingress_rule", {"ip_protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_ipv6": "fd00::/8"}, {}, []))
+	_allowed(_with("aws_vpc_security_group_ingress_rule", {"ip_protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_ipv4": "10.0.0.0/30"}, {}, []))
+
+	# protocols without ports: ESP, GRE, ICMP
+	every rule in [{"ip_protocol": "50"}, {"ip_protocol": "47"}, {"ip_protocol": "icmp", "from_port": -1, "to_port": -1}, {"ip_protocol": "icmpv6", "from_port": -1, "to_port": -1}] {
+		_allowed(_with("aws_vpc_security_group_ingress_rule", object.union({"cidr_ipv4": "0.0.0.0/0"}, rule), {}, []))
+	}
 }
 
 test_unreadable_ingress_is_denied if {
@@ -658,11 +673,11 @@ test_sensitive_value_is_judged_and_not_printed if {
 
 test_errored_plan_is_denied if {
 	every bad in [true, "false", 1] {
-		doc := object.union(_plans[0], {"errored": bad})
+		doc := object.union(_with("aws_vpc", {}, {}, []), {"errored": bad})
 		not plan.allow with input as doc
 		not sentinel.allow with input as doc
 	}
-	_allowed(object.union(_plans[0], {"errored": false}))
+	_allowed(object.union(_with("aws_vpc", {}, {}, []), {"errored": false}))
 }
 
 test_after_unknown_leaf_that_is_not_a_boolean_is_denied if {
@@ -675,7 +690,7 @@ test_after_unknown_leaf_that_is_not_a_boolean_is_denied if {
 
 test_after_unknown_of_the_wrong_type_is_denied if {
 	every bad in [null, true, "ingress", []] {
-		doc := json.patch(_plans[0], [{"op": "replace", "path": "/resource_changes/0/change/after_unknown", "value": bad}])
+		doc := json.patch(_with("aws_vpc", {}, {}, []), [{"op": "replace", "path": "/resource_changes/0/change/after_unknown", "value": bad}])
 		not plan.allow with input as doc
 		not sentinel.allow with input as doc
 	}
