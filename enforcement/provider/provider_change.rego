@@ -17,7 +17,7 @@
 #   }
 #
 # Query: POST /v1/data/provider_change/main  ->  result.decision
-#   {"allow": bool, "reasons": [string], "policy_version": "1.1.0", "evaluated_rules": int}
+#   {"allow": bool, "reasons": [string], "policy_version": "1.2.0", "evaluated_rules": int}
 #
 # Fail closed: `allow` defaults to false and is true only when `deny` is empty; a document
 # without kind, version, action or resource_type is denied with a PC-000 reason; a rule whose
@@ -58,7 +58,7 @@ package provider_change.main
 
 import rego.v1
 
-policy_version := "1.1.0"
+policy_version := "1.2.0"
 
 supported_versions := {1}
 
@@ -249,13 +249,22 @@ deny contains reason if {
 	reason := "PC-000: malformed input — prior_state must be a non-empty object for a delete or replace; without it a protected resource cannot be recognised"
 }
 
-_path_list_ok(v) if v == null
-
-_path_list_ok(v) if {
-	is_array(v)
-	every p in v {
-		is_string(p)
+_unknown_paths_ok if {
+	is_array(input.unknown_paths)
+	every p in input.unknown_paths {
+		_nonblank(p)
 	}
+}
+
+# nothing is planned for a delete or no-op, so nothing can be unknown
+_unknown_paths_ok if {
+	not _is_write
+	object.get(input, "unknown_paths", null) == null
+}
+
+_nonblank(v) if {
+	is_string(v)
+	trim_space(v) != ""
 }
 
 # METADATA
@@ -265,8 +274,20 @@ _path_list_ok(v) if {
 #   resource_types: ["*"]
 deny contains reason if {
 	is_object(input)
-	not _path_list_ok(object.get(input, "unknown_paths", null))
-	reason := "PC-000: malformed input — unknown_paths must be a list of strings; without it unknown attributes cannot be recognised"
+	not _unknown_paths_ok
+	reason := "PC-000: malformed input — unknown_paths must be a list of strings (an empty one when everything is known); without it unknown attributes cannot be recognised"
+}
+
+# METADATA
+# scope: rule
+# title: "PC-000: config is an object"
+# custom:
+#   resource_types: ["*"]
+deny contains reason if {
+	config := input.config
+	config != null
+	not is_object(config)
+	reason := sprintf("PC-000: malformed input — config must be an object, got %s", [type_name(config)])
 }
 
 # ---------------------------------------------------------------------------
@@ -298,19 +319,42 @@ _config := s if {
 	is_object(s)
 } else := {}
 
-# What the provider will apply: the planned state where it is known, the config otherwise.
-# A null planned value is unknown-until-apply (§4), so the config value stands in for it.
-_effective := object.union(_config, {k: v |
-	some k
-	v := _planned[k]
-	v != null
-})
+# What the provider will apply: the planned state. A value the provider does not know yet is null there and listed in
+# unknown_paths (§4); only for such a value does the config stand in. A value that is null and not listed is null.
+_effective := object.union(
+	{k: v | some k, v in _planned; v != null},
+	{k: v |
+		some k, v in _config
+		v != null
+		object.get(_planned, k, null) == null
+		_listed_unknown(k)
+	},
+)
+
+_listed_unknown(attr) if attr in _unknown_paths
+
+_listed_unknown(attr) if {
+	some p in _unknown_paths
+	startswith(p, concat("", [attr, "."]))
+}
+
+# The same resource as the author wrote it. Where the two halves of the document contradict each other, the rules judge
+# both: either half is enough to deny.
+_written := object.union(
+	{k: v | some k, v in _config; v != null},
+	{k: v | some k, v in _effective; object.get(_config, k, null) == null},
+)
+
+_views := {_effective, _written}
 
 # A known, non-null effective attribute. Undefined when absent or unknown.
 _attr(name) := v if {
 	v := _effective[name]
 	v != null
 }
+
+# Its value in either half
+_stated(name) := {v | some view in _views; v := view[name]; v != null}
 
 # Nested blocks arrive as arrays of objects; a single block may arrive as one object.
 _blocks(v) := v if {
@@ -417,10 +461,27 @@ _source_arguments := {
 	"azurerm_network_security_rule": {"source_address_prefix", "source_address_prefixes", "source_application_security_group_ids"},
 }
 
+# the same for the rules written inside a group
+_block_source_arguments := {
+	"ingress": {"cidr_blocks", "ipv6_cidr_blocks", "prefix_list_ids", "security_groups", "self"},
+	"security_rule": {"source_address_prefix", "source_address_prefixes", "source_application_security_group_ids"},
+}
+
+# self: false, an empty list and blank text name nobody
+_names_a_source(value) if value == true
+
+_names_a_source(value) if _nonblank(value)
+
+_names_a_source(value) if {
+	is_array(value)
+	some x in value
+	_nonblank(x)
+}
+
 _source_missing(attr) if {
 	arguments := _source_arguments[_type]
 	attr in arguments
-	count({a | some a in arguments; object.get(input.config, a, null) != null}) == 0
+	count({a | some a in arguments; _names_a_source(object.get(input.config, a, null))}) == 0
 }
 
 _unknown(attr) if {
@@ -470,7 +531,7 @@ governing_attributes := {
 
 # The parts of a block a rule reads, and their types.
 _judged_parts := {
-	"ingress": {"cidr_blocks": "strings", "ipv6_cidr_blocks": "strings"},
+	"ingress": {"cidr_blocks": "strings", "ipv6_cidr_blocks": "strings", "self": "boolean"},
 	"security_rule": {"direction": "string", "access": "string", "source_address_prefix": "string", "source_address_prefixes": "strings"},
 }
 
@@ -484,12 +545,11 @@ _is_kind(v, "string") if is_string(v)
 
 _is_kind(v, "boolean") if is_boolean(v)
 
-_is_kind(v, "strings") if is_string(v)
-
+# text where a list belongs, and blank text in the list, are not read as a source that is not open
 _is_kind(v, "strings") if {
 	is_array(v)
 	every x in v {
-		is_string(x)
+		_nonblank(x)
 	}
 }
 
@@ -513,11 +573,14 @@ _masked(v) if {
 _not_an_ingress if {
 	_type == "aws_security_group_rule"
 	_attr("type") == "egress"
+	_stated("type") == {"egress"}
 }
 
 _not_an_ingress if {
 	_type == "azurerm_network_security_rule"
-	_azure_no_exposure(_effective)
+	every view in _views {
+		_azure_no_exposure(view)
+	}
 }
 
 _not_an_ingress if {
@@ -626,6 +689,89 @@ deny contains reason if {
 	reason := sprintf("PC-003: %s %s cannot evaluate: %s is missing", [_type, _address, attr])
 }
 
+# METADATA
+# scope: rule
+# title: "PC-001/PC-003: config sets a governing attribute that planned_state does not show"
+# custom:
+#   resource_types: [see governing_attributes]
+deny contains reason if {
+	some id, by_type in governing_attributes
+	id in applicable_rules
+	not _not_an_ingress
+	some attr, _ in by_type[_type]
+	not _empty(object.get(_config, attr, null))
+	object.get(_planned, attr, null) == null
+	not _listed_unknown(attr)
+	reason := sprintf("%s: %s %s cannot evaluate: %s is set in config and missing from planned_state", [id, _type, _address, attr])
+}
+
+# METADATA
+# scope: rule
+# title: "PC-003: an ingress rule names its source"
+# custom:
+#   resource_types: [aws_security_group_rule, aws_vpc_security_group_ingress_rule, azurerm_network_security_rule]
+deny contains reason if {
+	"PC-003" in applicable_rules
+	not _not_an_ingress
+	arguments := _source_arguments[_type]
+	count({a | some a in arguments; some view in _views; _names_a_source(view[a])}) == 0
+	reason := sprintf("PC-003: %s %s cannot evaluate: the rule names no source (one of %s)", [_type, _address, concat(", ", sort([a | some a in arguments]))])
+}
+
+# METADATA
+# scope: rule
+# title: "PC-003: an ingress rule written inside a group names its source"
+# custom:
+#   resource_types: [aws_security_group, aws_default_security_group, azurerm_network_security_group]
+deny contains reason if {
+	"PC-003" in applicable_rules
+	some attr, arguments in _block_source_arguments
+	governing_attributes["PC-003"][_type][attr]
+	some i, block in _blocks(_attr(attr))
+	is_object(block)
+	not _block_admits_nobody(attr, block)
+	count({a | some a in arguments; _names_a_source(block[a])}) == 0
+	count({a | some a in arguments; some index in [sprintf("%v", [i]), "*"]; _listed_unknown(concat(".", [attr, index, a]))}) == 0
+	reason := sprintf("PC-003: %s %s cannot evaluate: %s.%d names no source", [_type, _address, attr, i])
+}
+
+_block_admits_nobody("security_rule", block) if _azure_no_exposure(block)
+
+# METADATA
+# scope: rule
+# title: "PC-003: an AWS source is written in CIDR notation"
+# custom:
+#   resource_types: [aws_security_group, aws_default_security_group, aws_security_group_rule, aws_vpc_security_group_ingress_rule]
+deny contains reason if {
+	"PC-003" in applicable_rules
+	startswith(_type, "aws_")
+	not _not_an_ingress
+	some rule in array.concat([_effective], _blocks(_attr_or_null("ingress")))
+	some field in ["cidr_blocks", "ipv6_cidr_blocks", "cidr_ipv4", "cidr_ipv6"]
+	some cidr in _strings(object.get(rule, field, null))
+	_visible(cidr)
+	not regex.match(`^[0-9A-Fa-f:.]+/[0-9]{1,3}$`, trim_space(cidr))
+	reason := sprintf("PC-003: %s %s cannot evaluate: %s holds text that is not a CIDR", [_type, _address, field])
+}
+
+_attr_or_null(name) := object.get(_effective, name, null)
+
+# METADATA
+# scope: rule
+# title: "PC-003: a firewall states what it allows or denies"
+# custom:
+#   resource_types: [google_compute_firewall]
+deny contains reason if {
+	"PC-003" in applicable_rules
+	_type == "google_compute_firewall"
+	not _not_an_ingress
+	every attr in ["allow", "deny"] {
+		_empty(_attr_or_null(attr))
+	}
+	not _unknown("allow")
+	reason := sprintf("PC-003: %s %s cannot evaluate: neither allow nor deny is stated; the provider requires one of them", [_type, _address])
+}
+
 # ---------------------------------------------------------------------------
 # PC-001 — public S3 bucket ACL
 # ---------------------------------------------------------------------------
@@ -644,7 +790,7 @@ public_grantee_uris := {
 #   resource_types: [aws_s3_bucket, aws_s3_bucket_acl]
 deny contains reason if {
 	"PC-001" in applicable_rules
-	acl := _attr("acl")
+	some acl in _stated("acl")
 	acl in public_acls
 	reason := sprintf("PC-001: %s %s grants public access through its ACL (acl=%s)", [_type, _address, acl])
 }
@@ -657,10 +803,52 @@ deny contains reason if {
 deny contains reason if {
 	"PC-001" in applicable_rules
 	some attr in _grant_attributes
-	walk(_attr(attr), [path, uri])
+	some blocks in _stated(attr)
+	walk(blocks, [path, uri])
 	path[count(path) - 1] == "uri"
 	uri in public_grantee_uris
 	reason := sprintf("PC-001: %s %s grants public access through an ACL grant to %s", [_type, _address, uri])
+}
+
+# METADATA
+# scope: rule
+# title: "PC-001: an ACL resource states its ACL"
+# custom:
+#   resource_types: [aws_s3_bucket_acl]
+deny contains reason if {
+	"PC-001" in applicable_rules
+	_type == "aws_s3_bucket_acl"
+	every attr in ["acl", "access_control_policy"] {
+		_empty(_attr_or_null(attr))
+	}
+	reason := sprintf("PC-001: %s %s cannot evaluate: neither acl nor access_control_policy is stated; the provider requires one of them", [_type, _address])
+}
+
+# METADATA
+# scope: rule
+# title: "PC-001: an ACL grant says whom it admits"
+# custom:
+#   resource_types: [aws_s3_bucket, aws_s3_bucket_acl]
+deny contains reason if {
+	"PC-001" in applicable_rules
+	some attr in _grant_attributes
+	walk(_attr(attr), [path, block])
+	_grantee_lost(attr, path, block)
+	reason := sprintf("PC-001: %s %s cannot evaluate: a block of %s does not say whom it admits", [_type, _address, attr])
+}
+
+_grantee_lost(_, _, block) if block == {}
+
+_grantee_lost(_, _, block) if {
+	block.type == "Group"
+	not _nonblank(object.get(block, "uri", null))
+}
+
+# a grant of access_control_policy names its grantee in a block
+_grantee_lost("access_control_policy", path, block) if {
+	path[count(path) - 2] == "grant"
+	is_object(block)
+	_empty(object.get(block, "grantee", null))
 }
 
 # ---------------------------------------------------------------------------
@@ -669,7 +857,10 @@ deny contains reason if {
 
 public_access_block_flags := {"block_public_acls", "block_public_policy", "ignore_public_acls", "restrict_public_buckets"}
 
-_flag_on(flag) if _attr(flag) == true
+_flag_on(flag) if {
+	_attr(flag) == true
+	_stated(flag) == {true}
+}
 
 # METADATA
 # scope: rule
@@ -729,7 +920,8 @@ _open_cidrs(block) := {c |
 deny contains reason if {
 	"PC-003" in applicable_rules
 	_type in {"aws_security_group", "aws_default_security_group"}
-	some block in _blocks(_attr("ingress"))
+	some blocks in _stated("ingress")
+	some block in _blocks(blocks)
 	some cidr in _open_cidrs(block)
 	reason := sprintf("PC-003: %s %s allows ingress from the whole internet (%s)", [_type, _address, cidr])
 }
@@ -742,8 +934,9 @@ deny contains reason if {
 deny contains reason if {
 	"PC-003" in applicable_rules
 	_type == "aws_security_group_rule"
-	not _attr("type") == "egress"
-	some cidr in _open_cidrs(_effective)
+	not _not_an_ingress
+	some view in _views
+	some cidr in _open_cidrs(view)
 	reason := sprintf("PC-003: %s %s allows ingress from the whole internet (%s)", [_type, _address, cidr])
 }
 
@@ -756,7 +949,7 @@ deny contains reason if {
 	"PC-003" in applicable_rules
 	_type == "aws_vpc_security_group_ingress_rule"
 	some field in {"cidr_ipv4", "cidr_ipv6"}
-	cidr := _attr(field)
+	some cidr in _stated(field)
 	_whole_internet(cidr)
 	reason := sprintf("PC-003: %s %s allows ingress from the whole internet (%s)", [_type, _address, cidr])
 }
@@ -780,9 +973,9 @@ _azure_anywhere(source) if lower(source) in azure_internet_sources
 _azure_anywhere(source) if _whole_internet(source)
 
 # the stand-alone rule, or the inline security_rule blocks of a network security group
-_azure_rules := [_effective] if {
+_azure_rules := [view | some view in _views] if {
 	_type == "azurerm_network_security_rule"
-} else := _blocks(_attr("security_rule")) if {
+} else := [rule | some blocks in _stated("security_rule"); some rule in _blocks(blocks)] if {
 	_type == "azurerm_network_security_group"
 } else := []
 
@@ -800,9 +993,15 @@ deny contains reason if {
 }
 
 # a firewall without a direction is an ingress rule (the provider default)
-_gcp_egress if upper(_attr("direction")) == "EGRESS"
+_gcp_egress if {
+	upper(_attr("direction")) == "EGRESS"
+	{upper(d) | some d in _stated("direction")} == {"EGRESS"}
+}
 
-_gcp_disabled if _attr("disabled") == true
+_gcp_disabled if {
+	_attr("disabled") == true
+	_stated("disabled") == {true}
+}
 
 _gcp_source_fields := {"source_ranges", "source_tags", "source_service_accounts"}
 
@@ -827,7 +1026,8 @@ deny contains reason if {
 	not _gcp_egress
 	not _gcp_disabled
 	count(_blocks(object.get(_effective, "allow", []))) > 0
-	some range in _strings(object.get(_effective, "source_ranges", []))
+	some ranges in _stated("source_ranges")
+	some range in _strings(ranges)
 	_whole_internet(range)
 	reason := sprintf("PC-003: %s %s allows ingress from the whole internet (source range %s)", [_type, _address, range])
 }
@@ -1075,7 +1275,7 @@ _empty(v) if v == []
 _empty(v) if v == {}
 
 _login_profile_declared if {
-	lp := _effective.login_profile
+	some lp in _stated("login_profile")
 	not _empty(lp)
 }
 

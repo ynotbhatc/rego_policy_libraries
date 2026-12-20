@@ -8,7 +8,7 @@ import data.provider_change.main
 
 _tags := {"owner": "platform-team", "environment": "test"}
 
-_doc(type, action, rest) := object.union({"kind": "provider_change", "version": 1, "address": "r.x", "resource_type": type, "action": action}, rest)
+_doc(type, action, rest) := object.union({"kind": "provider_change", "version": 1, "address": "r.x", "resource_type": type, "action": action, "unknown_paths": []}, rest)
 
 _create(type, state) := _doc(type, "create", {"prior_state": null, "planned_state": object.union({"tags": _tags}, state)})
 
@@ -108,10 +108,14 @@ test_governing_attribute_that_cannot_be_read_is_denied if {
 }
 
 test_unknown_paths_must_be_a_list_of_strings if {
-	every bad in ["acl", {"acl": true}, [7], [null], true] {
+	every bad in ["acl", {"acl": true}, [7], [null], true, null, [""], [" "]] {
 		_denied(object.union(_create("aws_s3_bucket", {"acl": "private"}), {"unknown_paths": bad}), "unknown_paths must be a list of strings")
 	}
-	every ok in [null, [], ["arn"]] {
+	_denied(object.remove(_create("aws_s3_bucket", {"acl": "private"}), ["unknown_paths"]), "unknown_paths must be a list of strings")
+	every action, prior in {"delete": {"tags": _tags}, "no-op": null} {
+		_allowed(_doc("aws_s3_bucket", action, {"prior_state": prior, "planned_state": null, "unknown_paths": null}))
+	}
+	every ok in [[], ["arn"]] {
 		_allowed(object.union(_create("aws_s3_bucket", {"acl": "private"}), {"unknown_paths": ok}))
 	}
 }
@@ -125,7 +129,7 @@ test_unknown_attribute_nobody_set_is_the_provider_default if {
 	]
 	others := {"tags": _tags, "cidr_ipv4": "10.0.0.0/8"}
 	every c in cases {
-		doc := object.union(_create(c[0], {c[1]: null}), {"unknown_paths": ["id", c[1]]})
+		doc := object.union(_create(c[0], {c[1]: null, "cidr_ipv4": "10.0.0.0/8"}), {"unknown_paths": ["id", c[1]]})
 		_allowed(object.union(doc, {"config": others}))
 		_allowed(object.union(doc, {"config": object.union(others, {c[1]: null})}))
 
@@ -150,7 +154,12 @@ test_unknown_attribute_that_was_lost_from_config_is_denied if {
 	] {
 		doc := object.union(_create(c[0], c[1]), {"unknown_paths": [c[2]]})
 		_denied(object.union(doc, {"config": c[1]}), sprintf("%s unknown at plan time", [c[2]]))
-		_allowed(object.union(doc, {"config": object.union(c[1], c[3])}))
+		_allowed(object.union(doc, {"config": object.union(c[1], c[3]), "planned_state": c[3]}))
+
+		# arguments that name nobody are no source
+		every nothing in [{"self": false}, {"prefix_list_ids": []}, {"ipv6_cidr_blocks": []}, {"source_address_prefixes": []}, {"prefix_list_id": ""}, {c[2]: []}] {
+			_denied(object.union(doc, {"config": object.union(c[1], nothing)}), sprintf("%s unknown at plan time", [c[2]]))
+		}
 	}
 }
 
@@ -246,5 +255,122 @@ test_scoped_rules_are_allowed if {
 		["azurerm_network_security_group", {"security_rule": null}],
 	] {
 		_allowed(_create(c[0], c[1]))
+	}
+}
+
+# ── 1.2.0: what the document lost ────────────────────────────────────────────
+# every fixture-like document states the same value in config and planned_state
+_both(type, state) := object.union(_create(type, state), {"config": object.union({"tags": _tags}, state)})
+
+# [type, the state, the argument the planned state loses]. `config` still has it, and is not read in its place.
+_lost := [
+	["aws_s3_bucket", {"acl": "private"}, "acl"],
+	["aws_s3_bucket_acl", {"access_control_policy": [{"owner": [{"id": "abc"}]}]}, "access_control_policy"],
+	["aws_security_group", {"ingress": [{"cidr_blocks": ["10.0.0.0/8"]}]}, "ingress"],
+	["aws_security_group_rule", {"type": "egress", "cidr_blocks": ["0.0.0.0/0"]}, "type"],
+	["aws_vpc_security_group_ingress_rule", {"cidr_ipv4": "10.0.0.0/8", "referenced_security_group_id": "sg-1"}, "cidr_ipv4"],
+	["azurerm_network_security_rule", {"direction": "Inbound", "access": "Deny", "source_address_prefix": "10.0.0.0/8"}, "access"],
+	["azurerm_network_security_rule", {"direction": "Outbound", "access": "Allow", "source_address_prefix": "10.0.0.0/8"}, "direction"],
+	["google_compute_firewall", {"allow": [{"protocol": "tcp"}], "source_ranges": ["10.0.0.0/8"]}, "source_ranges"],
+	["google_compute_firewall", {"allow": [{"protocol": "tcp"}], "source_ranges": ["10.0.0.0/8"]}, "allow"],
+]
+
+test_config_does_not_stand_in_for_a_value_the_planned_state_lost if {
+	every c in _lost {
+		doc := _both(c[0], c[1])
+		_allowed(doc)
+		every planned in [object.remove(doc.planned_state, [c[2]]), object.union(doc.planned_state, {c[2]: null})] {
+			_denied(object.union(object.remove(doc, ["planned_state"]), {"planned_state": planned}), "missing")
+		}
+	}
+	flags := {"block_public_acls": true, "block_public_policy": true, "ignore_public_acls": true, "restrict_public_buckets": true}
+	_allowed(_both("aws_s3_bucket_public_access_block", flags))
+	every flag, _ in flags {
+		_denied(object.union(_both("aws_s3_bucket_public_access_block", flags), {"planned_state": {flag: null}}), sprintf("%s is false or not set", [flag]))
+		_denied(object.union(_both("aws_s3_bucket_public_access_block", flags), {"config": {flag: false}}), sprintf("%s is false or not set", [flag]))
+	}
+	_denied(object.union(_both("aws_s3_bucket", {}), {"planned_state": {"tags": null}}), "missing required tag")
+}
+
+# Where the two halves say different things, the open one is judged.
+test_contradicting_halves_are_denied if {
+	every c in [
+		["aws_s3_bucket", {"acl": "private"}, {"acl": "public-read"}],
+		["aws_security_group", {"ingress": [{"cidr_blocks": ["10.0.0.0/8"]}]}, {"ingress": [{"cidr_blocks": ["0.0.0.0/0"]}]}],
+		["aws_security_group_rule", {"type": "egress", "cidr_blocks": ["0.0.0.0/0"]}, {"type": "ingress"}],
+		["aws_vpc_security_group_ingress_rule", {"cidr_ipv4": "10.0.0.0/8"}, {"cidr_ipv4": "0.0.0.0/0"}],
+		["azurerm_network_security_rule", _azure({"direction": "Outbound", "source_address_prefix": "*"}), {"direction": "Inbound"}],
+		["google_compute_firewall", {"allow": [{"protocol": "tcp"}], "direction": "EGRESS", "source_ranges": ["0.0.0.0/0"]}, {"direction": "INGRESS"}],
+	] {
+		_allowed(_both(c[0], c[1]))
+		every half in ["config", "planned_state"] {
+			_denied(object.union(_both(c[0], c[1]), {half: c[2]}), c[0])
+		}
+	}
+}
+
+test_rule_without_a_source_is_denied if {
+	every c in [
+		["aws_security_group_rule", {"type": "ingress"}, {"source_security_group_id": "sg-1"}, ["prefix_list_ids", "ipv6_cidr_blocks"]],
+		["aws_security_group_rule", {"type": "ingress"}, {"self": true}, ["cidr_blocks"]],
+		["aws_vpc_security_group_ingress_rule", {"ip_protocol": "tcp"}, {"prefix_list_id": "pl-1"}, []],
+		["azurerm_network_security_rule", {"direction": "Inbound", "access": "Allow"}, {"source_application_security_group_ids": ["x"]}, ["source_address_prefixes"]],
+	] {
+		_allowed(_create(c[0], object.union(c[1], c[2])))
+		empty := {a: [] | some a in c[3]}
+		_denied(_create(c[0], object.union(c[1], empty)), "the rule names no source")
+		_denied(_both(c[0], object.union(c[1], empty)), "the rule names no source")
+	}
+}
+
+test_row_of_a_group_names_its_source if {
+	every source in [{"security_groups": ["sg-1"]}, {"self": true}, {"prefix_list_ids": ["pl-1"]}] {
+		_allowed(_create("aws_security_group", {"ingress": [object.union({"from_port": 22, "cidr_blocks": null}, source)]}))
+	}
+	every row in [{}, {"from_port": 22}, {"cidr_blocks": [], "self": false}] {
+		_denied(_create("aws_security_group", {"ingress": [row]}), "ingress.0 names no source")
+	}
+	_denied(_create("azurerm_network_security_group", {"security_rule": [_azure({}), {}]}), "security_rule.1 names no source")
+	_allowed(_create("azurerm_network_security_group", {"security_rule": [{"direction": "Inbound", "access": "Deny"}]}))
+	_denied(_create("google_compute_firewall", {"source_ranges": ["10.0.0.0/8"]}), "neither allow nor deny")
+	_allowed(_create("google_compute_firewall", {"source_ranges": ["0.0.0.0/0"], "deny": [{"protocol": "all"}]}))
+}
+
+test_source_that_is_not_readable_text_is_denied if {
+	every bad in ["10.0.0.0/8", [""], [" "], ["any"], ["10.0.0.0"]] {
+		_denied(_create("aws_security_group", {"ingress": [{"cidr_blocks": bad, "self": true}]}), "cannot evaluate")
+		_denied(_create("aws_security_group_rule", {"type": "ingress", "cidr_blocks": bad, "self": true}), "cannot evaluate")
+	}
+	every bad in ["10.0.0.0/8", ["10.0.0.0/8", ""]] {
+		_denied(_create("google_compute_firewall", _firewall(bad)), "source_ranges has a type")
+	}
+	_denied(_create("aws_security_group", {"ingress": [{"cidr_blocks": ["10.0.0.0/8"], "self": "no"}]}), "ingress.0.self has a type")
+}
+
+test_grant_says_whom_it_admits if {
+	owner := {"owner": [{"id": "abc"}]}
+	_allowed(_create("aws_s3_bucket_acl", {"access_control_policy": [owner]}))
+	every grant in [{}, {"permission": "READ"}, {"permission": "READ", "grantee": [{}]}, {"permission": "READ", "grantee": [{"type": "Group", "uri": null}]}] {
+		_denied(_create("aws_s3_bucket_acl", {"access_control_policy": [object.union(owner, {"grant": [grant]})]}), "does not say whom it admits")
+	}
+	_denied(_create("aws_s3_bucket_acl", {"access_control_policy": [{}]}), "does not say whom it admits")
+	_denied(_create("aws_s3_bucket_acl", {"bucket": "b"}), "neither acl nor access_control_policy")
+}
+
+test_config_of_another_type_is_denied if {
+	doc := _create("aws_s3_bucket", {"acl": "private"})
+	every bad in ["x", [], [{"acl": "private"}], true] {
+		_denied(object.union(doc, {"config": bad}), "config must be an object")
+	}
+	_allowed(object.union(doc, {"config": null}))
+}
+
+test_no_input_document_is_denied if {
+	not main.allow
+	not main.decision.allow
+	not main.compliance_report.compliant
+	every bad in [null, [], "", true, 1, [{}], {}] {
+		main.decision.allow == false with input as bad
+		main.compliance_report.compliant == false with input as bad
 	}
 }

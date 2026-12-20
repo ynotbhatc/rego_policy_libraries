@@ -43,7 +43,7 @@ test_decision_has_exactly_the_contract_keys if {
 	object.keys(d) == {"allow", "reasons", "policy_version", "evaluated_rules"}
 	is_boolean(d.allow)
 	is_array(d.reasons)
-	d.policy_version == "1.1.0"
+	d.policy_version == "1.2.0"
 	is_number(d.evaluated_rules)
 }
 
@@ -382,13 +382,19 @@ test_pc003_aws_vpc_ingress_rule_unknown_cidr_fails_closed if {
 	endswith(r, "cannot evaluate: cidr_ipv4 unknown at plan time")
 }
 
-test_pc003_aws_vpc_ingress_rule_without_cidr_is_allowed if {
+test_pc003_aws_vpc_ingress_rule_from_a_security_group_is_allowed if {
 	doc := fixture("aws_vpc_sg_ingress_rule_scoped_allow")
-	d := main.decision with input as _with(doc, {
+	lost := _with(doc, {
 		"planned_state": object.remove(doc.planned_state, ["cidr_ipv4", "cidr_ipv6"]),
 		"config": object.remove(doc.config, ["cidr_ipv4", "cidr_ipv6"]),
 	})
+	source := {"referenced_security_group_id": "sg-1"}
+	d := main.decision with input as object.union(lost, {"planned_state": source, "config": source})
 	d.allow
+	without := main.decision with input as lost
+	without.allow == false
+	some r in without.reasons
+	contains(r, "the rule names no source")
 }
 
 test_pc003_azure_unknown_source_fails_closed if {

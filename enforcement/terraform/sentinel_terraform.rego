@@ -807,15 +807,22 @@ _unreadable contains [c.address, sprintf("has a %s that does not say whom it adm
 	c.type in {"aws_s3_bucket", "aws_s3_bucket_acl"}
 	some attr in ["access_control_policy", "grant"]
 	walk(object.get(c.change.after, attr, null), [path, block])
-	_admits_unknown_party(block)
+	_admits_unknown_party(attr, path, block)
 	not _unknown_within(object.get(_after_unknown(c), array.concat([attr], path), false))
 }
 
-_admits_unknown_party(block) if block == {}
+_admits_unknown_party(_, _, block) if block == {}
 
-_admits_unknown_party(block) if {
+_admits_unknown_party(_, _, block) if {
 	block.type == "Group"
 	not _nonblank(object.get(block, "uri", null))
+}
+
+# a grant of access_control_policy names its grantee in a block
+_admits_unknown_party("access_control_policy", path, block) if {
+	path[count(path) - 2] == "grant"
+	is_object(block)
+	object.get(block, "grantee", null) in {null, []}
 }
 
 _nonblank(v) if {

@@ -163,7 +163,7 @@ test_bucket_acl_states_whom_it_admits if {
 	owner := {"owner": [{"id": "abc"}]}
 	_ids(_plan(acl, {"access_control_policy": [owner]}, {}, {})) == _clean
 	_ids(_plan(acl, {"access_control_policy": [object.union(owner, {"grant": [{"permission": "READ", "grantee": [{"type": "CanonicalUser", "id": "abc", "uri": ""}]}]})]}, {}, {})) == _clean
-	every grant in [{}, {"permission": "READ", "grantee": [{}]}, {"permission": "READ", "grantee": [{"type": "Group"}]}, {"permission": "READ", "grantee": [{"type": "Group", "uri": ""}]}] {
+	every grant in [{}, {"permission": "READ"}, {"permission": "READ", "grantee": null}, {"permission": "READ", "grantee": [{}]}, {"permission": "READ", "grantee": [{"type": "Group"}]}, {"permission": "READ", "grantee": [{"type": "Group", "uri": ""}]}] {
 		_ids(_plan(acl, {"access_control_policy": [object.union(owner, {"grant": [grant]})]}, {}, {})) == _unreadable
 	}
 }
