@@ -26,14 +26,14 @@
 #   source: cis
 #   domains: [saas, m365]
 #   coverage:
-#     checks: 25
+#     checks: 28
 #     cited: 7
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_m365.exchange
 
 import rego.v1

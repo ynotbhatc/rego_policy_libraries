@@ -35,17 +35,17 @@
 #   source: kubernetes
 #   domains: [kubernetes, container]
 #   coverage:
-#     checks: 36
+#     checks: 37
 #     cited: 0
 #     expected: 18
-#     found: 36
+#     found: 37
 #     scope: module
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package k8s_pss.main
 
 import rego.v1

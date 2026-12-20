@@ -6,8 +6,8 @@
 #   source: cis
 #   domains: [cloud, oracle]
 #   coverage:
-#     checks: 66
-#     cited: 54
+#     checks: 72
+#     cited: 57
 #     expected: 54
 #     found: 54
 #     scope: module

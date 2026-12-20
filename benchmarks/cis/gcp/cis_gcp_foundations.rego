@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [cloud, gcp]
 #   coverage:
-#     checks: 148
+#     checks: 149
 #     cited: 93
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis_gcp_foundations
 
 # CIS Google Cloud Platform Foundation Benchmark v5.0.0
