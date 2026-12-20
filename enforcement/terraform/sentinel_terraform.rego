@@ -833,13 +833,20 @@ _nonblank(v) if {
 # ── the region nobody wrote on the resource ───────────────────────────────────
 # A resource without `region` (provider 5, which has no such argument) goes to the region of its provider configuration.
 # Read when the plan shows it as a constant or a root variable; a region from the environment is in no plan, and no
-# finding can name it. The types below are global: the provider's region says nothing about them.
-_global_types := `^aws_(iam|route53|cloudfront|organizations|waf|globalaccelerator|shield)_`
+# finding can name it. The provider's region says nothing about a global type: in a plan of provider 6 that is one
+# without the argument, beside resources that have it; otherwise the types below.
+_global_type(c) if regex.match(`^aws_(iam|route53|cloudfront|organizations|waf|globalaccelerator|shield|budgets|ce|account|networkmanager)_`, c.type)
+
+_global_type(c) if {
+	not "region" in object.keys(c.change.after)
+	some other in _judged
+	"region" in object.keys(other.change.after)
+}
 
 _provider_regions contains [c.address, region] if {
 	some c in _judged
 	startswith(c.type, "aws_")
-	not regex.match(_global_types, c.type)
+	not _global_type(c)
 	object.get(c.change.after, "region", null) in {null, ""}
 	some row in _config[_config_address(c.address)]
 	expression := _input.configuration.provider_config[row.provider_config_key].expressions.region

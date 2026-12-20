@@ -731,6 +731,7 @@ deny contains reason if {
 	not _not_an_ingress
 	arguments := _source_arguments[_type]
 	count({a | some a in arguments; some view in _views; _names_a_source(view[a])}) == 0
+	count({a | some a in arguments; _source_unknown(a)}) == 0
 	reason := sprintf("PC-003: %s %s cannot evaluate: the rule names no source (one of %s)", [_type, _address, concat(", ", sort([a | some a in arguments]))])
 }
 
@@ -750,6 +751,13 @@ deny contains reason if {
 	count({a | some a in arguments; _names_a_source(block[a])}) == 0
 	count({a | some a in arguments; some index in [sprintf("%v", [i]), "*"]; _listed_unknown(concat(".", [attr, index, a]))}) == 0
 	reason := sprintf("PC-003: %s %s cannot evaluate: %s.%d names no source", [_type, _address, attr, i])
+}
+
+# A source in unknown_paths, unless config shows that the author named none: a provider lists the source arguments it
+# computes (source_security_group_id of a rule that lost its CIDR) as unknown.
+_source_unknown(attr) if {
+	_listed_unknown(attr)
+	count(_config) == 0
 }
 
 _block_admits_nobody("security_rule", block) if _azure_no_exposure(block)

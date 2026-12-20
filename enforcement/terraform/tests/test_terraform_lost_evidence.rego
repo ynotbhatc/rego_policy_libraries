@@ -183,4 +183,8 @@ test_region_of_the_provider_is_judged_when_the_resource_has_none if {
 	_ids(_in_region("aws_iam_role", {"constant_value": "ap-south-1"})) == _clean
 	stated := json.patch(_in_region("aws_ebs_volume", {"constant_value": "ap-south-1"}), [{"op": "add", "path": "/resource_changes/0/change/after/region", "value": "us-east-1"}])
 	_ids(stated) == _clean
+
+	# provider 6 writes region on every regional resource: beside one, a type without the argument is global
+	other := {"address": "t.y", "type": "aws_example", "change": {"actions": ["create"], "after": {"tags": _tags, "region": "us-east-1"}}}
+	_ids(json.patch(_in_region("aws_example_global", {"constant_value": "ap-south-1"}), [{"op": "add", "path": "/resource_changes/-", "value": other}])) == _clean
 }

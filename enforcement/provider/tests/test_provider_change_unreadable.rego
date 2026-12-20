@@ -333,6 +333,12 @@ test_rule_without_a_source_is_denied if {
 		_denied(_create(c[0], object.union(c[1], empty)), "the rule names no source")
 		_denied(_both(c[0], object.union(c[1], empty)), "the rule names no source")
 	}
+
+	# unknown: accepted while nothing says that the author named none
+	unknown := object.union(_create("aws_vpc_security_group_ingress_rule", {"ip_protocol": "tcp"}), {"unknown_paths": ["referenced_security_group_id"]})
+	_allowed(unknown)
+	_denied(object.union(unknown, {"config": {"ip_protocol": "tcp"}}), "the rule names no source")
+	_denied(object.union(unknown, {"unknown_paths": ["cidr_ipv4"]}), "cidr_ipv4 unknown at plan time")
 }
 
 test_row_of_a_group_names_its_source if {
