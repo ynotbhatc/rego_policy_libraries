@@ -1,0 +1,23 @@
+# Variant hosts_readable__sentinel_ansible: first registered from enforcement/ansible/sentinel_ansible.rego (root rule _hosts_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.hosts_readable__sentinel_ansible
+
+import rego.v1
+
+_hosts_readable(hosts) if _nonblank(hosts)
+
+_hosts_readable(hosts) if hosts == true
+
+_hosts_readable(hosts) if {
+	is_array(hosts)
+	count(hosts) > 0
+	every pattern in hosts {
+		_nonblank(pattern)
+	}
+}
+
+_nonblank(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
