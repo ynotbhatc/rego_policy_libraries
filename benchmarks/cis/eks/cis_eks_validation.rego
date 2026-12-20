@@ -34,6 +34,8 @@
 #     configz.kubeletconfig  — GET /api/v1/nodes/<node>/proxy/configz, verbatim             3.2.1–3.2.8
 #   workloads[]                — `kubectl get deploy,sts,ds,job,cronjob,pod -A -o json` .items
 #                                                       4.1.5, 4.1.6, 4.2.x, 4.4.1, 4.5.2, 5.2.1
+#                                kind and spec...containers are required; fields Kubernetes leaves
+#                                out (securityContext, labels, subjects) may be absent, not null
 #   namespaces[]               — `kubectl get ns -o json` .items (labels used for PSA)       4.2.x
 #   service_accounts[]         — `kubectl get sa -A -o json` .items                         4.1.6, 5.2.1
 #   role_bindings[]            — `kubectl get rolebindings,clusterrolebindings -A -o json` .items  4.1.5
@@ -340,9 +342,135 @@ _record_problems contains ["service_accounts", sprintf("service_accounts[%d].met
 	not _named(sa)
 }
 
+# kind says where the pod spec is and which checks read it; namespace and serviceAccountName are compared by name.
+# Kubernetes fills the last two in on the server, so kubectl output carries them; one that is sent must be a name.
+_record_problems contains ["workloads", sprintf("workloads[%d].kind is missing or not a string", [i])] if {
+	some i, w in workloads
+	not _text(object.get(w, "kind", null))
+}
+
+_record_problems contains [inventory, sprintf("%s[%d].metadata.namespace is not a name", [inventory, i])] if {
+	some inventory in ["workloads", "service_accounts"]
+	some i, obj in eks[inventory]
+	"namespace" in object.keys(_meta(obj))
+	not _text(_meta(obj).namespace)
+}
+
+_record_problems contains ["workloads", sprintf("workloads[%d]: serviceAccountName is not a name", [i])] if {
+	some i, w in workloads
+	"serviceAccountName" in object.keys(pod_spec(w))
+	not _text(pod_spec(w).serviceAccountName)
+}
+
+# A pod spec always has containers (a required field of PodSpec); without a readable list nothing is known about
+# what the pod runs. The other fields are optional: absent means unset, but one that is sent must be readable.
+_record_problems contains ["workloads", sprintf("workloads[%d]: the pod spec has no readable containers list", [i])] if {
+	some i, w in workloads
+	_has_pod_spec(w)
+	not nonempty_array(object.get(pod_spec(w), "containers", null))
+}
+
+_record_problems contains ["workloads", sprintf("workloads[%d]: %s is not a list", [i, key])] if {
+	some i, w in workloads
+	some key in ["initContainers", "ephemeralContainers"]
+	key in object.keys(pod_spec(w))
+	not is_array(pod_spec(w)[key])
+}
+
+_record_problems contains ["workloads", sprintf("workloads[%d]: %s[%d] is not a container", [i, key, j])] if {
+	some [i, key, j, c] in _container_rows
+	not _filled(c)
+}
+
+_record_problems contains ["workloads", sprintf("workloads[%d]: %s[%d].securityContext is not an object", [i, key, j])] if {
+	some [i, key, j, c] in _container_rows
+	"securityContext" in object.keys(c)
+	not is_object(c.securityContext)
+}
+
+_record_problems contains ["workloads", sprintf("workloads[%d]: %s[%d].%s is not a list of objects", [i, key, j, field])] if {
+	some [i, key, j, c] in _container_rows
+	some field in ["env", "envFrom"]
+	field in object.keys(c)
+	not _object_list(c[field])
+}
+
+_container_rows contains [i, key, j, c] if {
+	some i, w in workloads
+	some key in ["containers", "initContainers", "ephemeralContainers"]
+	some j, c in pod_spec(w)[key]
+}
+
+_record_problems contains ["namespaces", sprintf("namespaces[%d].metadata.labels is not an object", [i])] if {
+	some i, ns in eks.namespaces
+	"labels" in object.keys(_meta(ns))
+	not is_object(_meta(ns).labels)
+}
+
+_record_problems contains ["role_bindings", sprintf("role_bindings[%d].metadata.name is missing or not a string", [i])] if {
+	some i, b in eks.role_bindings
+	not _named(b)
+}
+
+# subjects is optional: a binding without it grants nobody
+_record_problems contains ["role_bindings", sprintf("role_bindings[%d].subjects is not a list", [i])] if {
+	some i, b in eks.role_bindings
+	"subjects" in object.keys(b)
+	not is_array(b.subjects)
+}
+
+_record_problems contains ["role_bindings", sprintf("role_bindings[%d].subjects[%d] is not an object", [i, j])] if {
+	some i, b in eks.role_bindings
+	some j, subject in b.subjects
+	not is_object(subject)
+}
+
+_record_problems contains ["access_entries", sprintf("access_entries[%d].principalArn is missing or not a string", [i])] if {
+	some i, e in eks.access_entries
+	not _text(object.get(_object(e), "principalArn", null))
+}
+
+_record_problems contains ["cluster.resourcesVpcConfig", sprintf("cluster.resourcesVpcConfig.publicAccessCidrs[%d] is not a CIDR", [i])] if {
+	some i, c in eks.cluster.resourcesVpcConfig.publicAccessCidrs
+	not _cidr(c)
+}
+
+_record_problems contains ["ecr.repository_scanning_configurations", sprintf("ecr.repository_scanning_configurations[%d] is not an object", [i])] if {
+	not eks.attest.third_party_image_scanning == true
+	some i, r in eks.ecr.repository_scanning_configurations
+	not _filled(r)
+}
+
+_text(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+_cidr(c) if {
+	is_string(c)
+	net.cidr_is_valid(c)
+}
+
+_object(x) := x if is_object(x)
+
+_object(x) := {} if not is_object(x)
+
+_filled(x) if {
+	is_object(x)
+	count(x) > 0
+}
+
+_object_list(xs) if {
+	is_array(xs)
+	every x in xs {
+		_filled(x)
+	}
+}
+
 _record_problems contains ["role_bindings", sprintf("role_bindings[%d].subjects[%d].%s is missing or not a string", [i, j, key])] if {
 	some i, b in eks.role_bindings
-	some j, subject in object.get(b, "subjects", [])
+	some j, subject in b.subjects
+	is_object(subject)
 	some key in ["kind", "name"]
 	not is_string(object.get(subject, key, null))
 }
@@ -616,9 +744,16 @@ access_entry_modes := {"API", "API_AND_CONFIG_MAP"}
 
 access_entries_enabled if eks.cluster.accessConfig.authenticationMode in access_entry_modes
 
-entry_scoped(e) if nonempty_array(e.accessPolicies)
+entry_scoped(e) if {
+	some p in e.accessPolicies
+	_filled(p)
+}
 
-entry_scoped(e) if nonempty_array(e.kubernetesGroups)
+entry_scoped(e) if {
+	some field in ["accessPolicies", "kubernetesGroups"]
+	some name in e[field]
+	_text(name)
+}
 
 violations contains "CIS EKS 4.1.7: cluster authentication mode is CONFIG_MAP only; access entries are not available" if {
 	evaluated("4.1.7")
