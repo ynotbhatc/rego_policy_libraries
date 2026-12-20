@@ -219,7 +219,13 @@ network_checks := [
 # An absent interface list is not evidence that IPv6 is off: the control is decided only on collected evidence.
 network_violations := array.concat(
 	array.concat(
-		["3.1.1: evidence missing — ansible_facts.ansible_interfaces not collected" | not interfaces_collected],
+		array.concat(
+			["3.1.1: evidence missing — ansible_facts.ansible_interfaces not collected" | not interfaces_collected],
+			[sprintf("3.1.1: evidence missing — ansible_facts.ansible_%s not collected: the IPv6 state of interface %s is not known (nor do the disable_ipv6 values of ansible_facts.ansible_sysctl state it)", [interface_key(name), name]) |
+				some name in interfaces_without_details
+				not ipv6_state_in_sysctl
+			],
+		),
 		[
 		"3.1.1: Verify if IPv6 is enabled on the system" |
 			ipv6_enabled
@@ -231,18 +237,70 @@ network_violations := array.concat(
 
 default interfaces_collected := false
 
+# Every host has an interface (lo), so an empty list is no evidence either.
 interfaces_collected if {
 	is_array(input.ansible_facts.ansible_interfaces)
+	count(input.ansible_facts.ansible_interfaces) > 0
 	every interface in input.ansible_facts.ansible_interfaces {
-		_has_value(interface)
+		interface_readable(interface)
 	}
 }
 
+# Ansible reports ansible_interfaces as a list of names; what it knows of an interface is in ansible_<name>. A
+# collector may send one object per interface instead. Both shapes are read.
+interface_readable(interface) if {
+	is_string(interface)
+	trim_space(interface) != ""
+}
+
+interface_readable(interface) if interface_details_readable(interface)
+
+# an interface without IPv6 addresses has no ipv6 key
+interface_details_readable(details) if {
+	is_object(details)
+	_has_value(details)
+	not "ipv6" in object.keys(details)
+}
+
+interface_details_readable(details) if {
+	is_object(details)
+	_has_value(details)
+	type_name(details.ipv6) in {"array", "object"}
+}
+
+# Ansible replaces the characters a variable name cannot hold ("br-ex" is ansible_br_ex)
+interface_key(name) := regex.replace(name, `[^A-Za-z0-9_]`, "_")
+
+interface_details contains interface if {
+	some interface in input.ansible_facts.ansible_interfaces
+	is_object(interface)
+}
+
+interface_details contains details if {
+	some name in input.ansible_facts.ansible_interfaces
+	is_string(name)
+	details := input.ansible_facts[concat("", ["ansible_", interface_key(name)])]
+	interface_details_readable(details)
+}
+
+interfaces_without_details contains name if {
+	some name in input.ansible_facts.ansible_interfaces
+	is_string(name)
+	not interface_details_readable(object.get(input.ansible_facts, concat("", ["ansible_", interface_key(name)]), null))
+}
+
 ipv6_enabled if {
-	interfaces := input.ansible_facts.ansible_interfaces
-	interface := interfaces[_]
-	interface.ipv6
+	some interface in interface_details
 	count(interface.ipv6) > 0
+}
+
+# the kernel settings state the IPv6 status of the host on their own: on (0) or off (1), for all and default
+ipv6_state_in_sysctl if ipv6_properly_configured
+
+ipv6_state_in_sysctl if {
+	sysctl := input.ansible_facts.ansible_sysctl
+	sysctl["net.ipv6.conf.all.disable_ipv6"] == "1"
+	sysctl["net.ipv6.conf.default.disable_ipv6"] == "1"
 }
 
 ipv6_properly_configured if {
@@ -588,11 +646,17 @@ systemd_services_collected if is_array(input.ansible_facts.systemd_services)
 systemd_security_violations := array.concat(
 	array.concat(
 		["8.1.1: evidence missing — ansible_facts.systemd_services not collected" | not systemd_services_collected],
-		[sprintf("8.1.1: evidence invalid — ansible_facts.systemd_services[%d].custom must be a boolean (got %s %s)", [i, type_name(v), json.marshal(v)]) |
-			some i, service in input.ansible_facts.systemd_services
-			v := object.get(service, "custom", null)
-			not is_boolean(v)
-		],
+		array.concat(
+			[sprintf("8.1.1: evidence missing — ansible_facts.systemd_services[%d] is not an object (got %s)", [i, type_name(service)]) |
+				some i, service in input.ansible_facts.systemd_services
+				not is_object(service)
+			],
+			[sprintf("8.1.1: evidence invalid — ansible_facts.systemd_services[%d].custom must be a boolean (got %s %s)", [i, type_name(v), json.marshal(v)]) |
+				some i, service in input.ansible_facts.systemd_services
+				v := object.get(service, "custom", null)
+				not is_boolean(v)
+			],
+		),
 	),
 	[
 	"8.1.1: checked condition — systemd services use User= directive" |
