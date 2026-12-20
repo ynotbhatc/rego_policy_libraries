@@ -29,8 +29,12 @@ package stig.juniper_ex_switches_ndm.core
 #     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
 #                                    `show configuration | display inheritance no-comments | display json`
 #                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance resolves apply-groups, so settings
-#                                    that live in groups are seen; without it they are not (and the rule fails).
+#                                    config_format=json). display inheritance puts the statements of applied groups
+#                                    where they take effect. Without it no rule sees them; a rule that passes on
+#                                    the absence of a setting then stays Open and names the group.
+#                                    NOT readable: the output of `set system export-format json verbose` (every
+#                                    object a list, values under "data"); every rule stays Open. Run the command
+#                                    above with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -235,10 +239,9 @@ _read_shapes := {
 	"chassis/disk-partition/0/level": {"empty array", "array"},
 	"chassis/disk-partition/0/level/0": {"object"},
 	"chassis/disk-partition/0/level/0/free-space": {"empty object", "flag", "object"},
-	"chassis/disk-partition/0/level/0/free-space/*/0": {"number", "object", "string"},
-	"chassis/disk-partition/0/level/0/free-space/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
-	"chassis/disk-partition/0/level/0/free-space/*!percent": {"number", "string"},
 	"chassis/disk-partition/0/level/0/free-space/percent": {"empty object", "flag", "object", "true"},
+	"chassis/disk-partition/0/level/0/free-space/thres-free": {"number", "string"},
+	"chassis/disk-partition/0/level/0/free-space/value": {"number", "string"},
 	"chassis/disk-partition/0/level/0/name": {"number", "string"},
 	"chassis/disk-partition/0/name": {"number", "string"},
 	"firewall": {"empty object", "flag", "object"},
@@ -355,8 +358,8 @@ _read_shapes := {
 	"system/ntp/authentication-key/0/type": {"string"},
 	"system/ntp/server": {"empty array", "array"},
 	"system/ntp/server/0": {"object"},
-	"system/ntp/server/0/name": {"number", "string"},
 	"system/ntp/server/0/key": {"number", "string"},
+	"system/ntp/server/0/name": {"number", "string"},
 	"system/ntp/trusted-key": {"empty array", "array"},
 	"system/ntp/trusted-key/0": {"number", "string"},
 	"system/radius-server": {"empty array", "array"},
@@ -448,15 +451,14 @@ _entry_identifiers := {
 	"interfaces/interface/0": ["name"],
 	"system/login/class/0": ["name"],
 	"system/ntp/authentication-key/0": ["name"],
+	"system/ntp/server/0": ["name"],
 	"system/syslog/file/0/contents/0": ["name"],
 	"system/syslog/host/0": ["name"],
 	"system/syslog/host/0/contents/0": ["name"],
 }
 
 # objects the rules read under every key: pattern -> {step: the keys it leaves out}
-_any_key_steps := {
-	"chassis/disk-partition/0/level/0/free-space": {"*": [], "*!percent": ["percent"]},
-}
+_any_key_steps := {}
 
 _level_2 := _below(_level_1)
 
@@ -481,11 +483,131 @@ _read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _lev
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent; nor is a tree
+# with a group in force that is not merged)
 _full if {
 	input.collection_status.config == "ok"
-	is_object(_cfg.system)
-	_has_statement(_cfg.system)
+	_has_statement(_at(["system"]))
+	count(_groups_not_merged) == 0
+}
+
+# ── configuration groups ─────────────────────────────────────────────────────────────────────────
+# `| display inheritance` puts the statements of every applied group where they take effect. Without it they stand under
+# groups, where no rule looks, so "not configured" would be wrong. A group in force (apply-groups, at any level) is merged
+# when each of its statements, at the places where it applies, is also in the configuration itself; what the statement says
+# there may differ (the configuration wins over the group). Whether apply-groups is still printed does not matter. An
+# applied group whose definition is not in the document cannot be checked and counts as not merged.
+_groups_not_merged contains name if {
+	some [place, name] in _groups_in_force
+	not startswith(name, "$")
+	not _merged(place, name)
+}
+
+# "${node}", "${re}": one of the node or routing-engine groups is in force, which one is not in the document
+_groups_not_merged contains name if {
+	some [place, name] in _groups_in_force
+	startswith(name, "$")
+	count([g | some g in _groups_defined; regex.match(`^(node|re|member)[0-9]+$`, g); _merged(place, g)]) == 0
+}
+
+_groups_in_force contains [[], name] if some name in _names_applied(_cfg)
+
+_groups_in_force contains [_segments(_cfg, p), name] if {
+	_cfg.groups
+	walk(_cfg, [p, x])
+	count(p) > 0
+	p[0] != "groups"
+	is_object(x)
+	some name in _names_applied(x)
+}
+
+_names_applied(x) := {n |
+	v := _get(x, ["apply-groups"])
+	some n in array.concat([e | some e in v], [v | is_string(v)])
+}
+
+# [group, the place of one of its statements]: keys, and "[name]" for an entry of a list
+_group_statements contains [g.name, _segments(g, p)] if {
+	some g in _get(_cfg, ["groups"])
+	is_object(g)
+	walk(g, [p, v])
+	_statement(p, v)
+	not _switched_off(g, p)
+}
+
+_groups_defined := {g.name | some g in _get(_cfg, ["groups"])}
+
+_statement(p, v) if {
+	is_string(p[count(p) - 1])
+	not p[count(p) - 1] in {"name", "list_name", "address"}
+	not is_object(v)
+	count([s | some s in p; is_string(s); startswith(s, "@")]) == 0
+	count([e | is_array(v); some e in v; is_object(e)]) == 0
+}
+
+_switched_off(o, p) if {
+	some i, k in p
+	_inactive_step(o, array.slice(p, 0, i), k)
+}
+
+_segments(o, p) := [s | some i, k in p; s := _segment(o, array.slice(p, 0, i + 1), k)]
+
+_segment(_, _, k) := k if is_string(k)
+
+_segment(o, p, k) := sprintf("[%v]", [_row_name(object.get(o, p, null))]) if is_number(k)
+
+_row_name(x) := n if {
+	is_object(x)
+	n := [v | some k in ["name", "list_name", "address"]; v := x[k]][0]
+} else := ""
+
+_places := {_segments(_cfg, p) |
+	count(_groups_in_force) > 0
+	some top, sub in _cfg
+	not top in {"groups", "apply-groups"}
+	walk(sub, [below, _])
+	p := array.concat([top], below)
+}
+
+_merged(place, name) if {
+	name in _groups_defined
+	every s in {s | some [g, s] in _group_statements; g == name} { _statement_merged(place, s) }
+}
+
+# the statement does not apply at this place
+_statement_merged(place, s) if not _starts_at(place, s)
+
+_statement_merged(place, s) if {
+	_starts_at(place, s)
+	target := array.concat(place, array.slice(s, count(place), count(s)))
+	wild := [i | some i, seg in target; startswith(seg, "[<")]
+	_present(target, wild)
+}
+
+_starts_at(place, s) if {
+	count(s) > count(place)
+	every i, seg in place { _segment_matches(s[i], seg) }
+}
+
+_present(target, wild) if {
+	count(wild) == 0
+	target in _places
+}
+
+# a name in "<...>" stands for every entry that matches it: each of them must hold the statement
+_present(target, wild) if {
+	count(wild) > 0
+	n := max(wild) + 1
+	matches := {q | some q in _places; count(q) == n; every i, seg in q { _segment_matches(target[i], seg) }}
+	every q in matches { array.concat(q, array.slice(target, n, count(target))) in _places }
+}
+
+_segment_matches(want, seg) if want == seg
+
+_segment_matches(want, seg) if {
+	startswith(want, "[<")
+	startswith(seg, "[")
+	glob.match(trim_suffix(trim_prefix(want, "[<"), ">]"), [], trim_suffix(trim_prefix(seg, "["), "]"))
 }
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
@@ -676,7 +798,7 @@ _users := _entries(["system", "login", "user"])
 
 # every account is assigned a login class (a configured class or a Junos predefined class)
 _users_have_class if {
-	is_object(_at(["system", "login"]))
+	_has_statement(_at(["system", "login"]))
 	every u in _users {
 		cl := _str_in(u, ["class"])
 		cl in (_class_names | _builtin_classes)
@@ -809,6 +931,8 @@ _ntp_authenticated(types) if {
 _cos_interfaces := _entries(["class-of-service", "interfaces"]) if is_array(_at(["class-of-service", "interfaces"]))
 
 _cos_interfaces := _entries(["class-of-service", "interfaces", "interface"]) if not is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := [] if _at(["class-of-service", "interfaces"]) == [null]
 
 # ── interfaces / filters ───────────────────────────────────────────────────────────────────────
 _ifaces := _entries(["interfaces", "interface"])
@@ -960,11 +1084,12 @@ _health_monitor_ok if {
 }
 
 # chassis disk-partition /var: free-space <n> percent at levels high and full, high >= full.
-# The number is read from the free-space object's one numeric member beside the "percent" flag.
+# free-space is {"thres-free": <n>, "percent": [null]} in display json ("mb" instead of "percent": no share of the
+# partition can be told from it, so it does not satisfy the rule), {"value": <n>, "percent": ...} in the simplified form.
 _free_pct(l) := n if {
 	fs := _get(l, ["free-space"])
 	_on_in(fs, ["percent"])
-	ns := [x | some k in _active_keys(fs); k != "percent"; x := _num(fs[k])]
+	ns := [x | some k in ["thres-free", "value"]; x := _n_in(fs, [k])]
 	count(ns) == 1
 	n := ns[0]
 }
@@ -1651,6 +1776,8 @@ else := "JUEX-NM-000230: Not_a_Finding" if r_juex_nm_000230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000230", concat(", ", missing_r_juex_nm_000230)]) if count(missing_r_juex_nm_000230) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no nonsecure management service (telnet, ftp, finger, rlogin, rsh, tftp-server, xnm-clear-text, web-management http) may be enabled; and input.attest.unnecessary_services_disabled must be true (every enabled function, port, protocol and service is necessary)", ["JUEX-NM-000230", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-NM-000230: check failed — no nonsecure management service (telnet, ftp, finger, rlogin, rsh, tftp-server, xnm-clear-text, web-management http) may be enabled; and input.attest.unnecessary_services_disabled must be true (every enabled function, port, protocol and service is necessary)"
 
 finding_r_juex_nm_000230 := {
@@ -2177,7 +2304,7 @@ default r_juex_nm_000410 := false
 
 r_juex_nm_000410 if {
 	count(missing_r_juex_nm_000410) == 0
-	count(_audit_hosts) >= 1
+	count({_name(h) | some h in _audit_hosts}) >= 1
 }
 
 status_r_juex_nm_000410 := "Open" if not _config_readable
@@ -2260,7 +2387,7 @@ default r_juex_nm_000430 := false
 
 r_juex_nm_000430 if {
 	count(missing_r_juex_nm_000430) == 0
-	count(_ntp_servers) >= 2
+	count({_name(s) | some s in _ntp_servers}) >= 2
 }
 
 status_r_juex_nm_000430 := "Open" if not _config_readable
@@ -2444,6 +2571,8 @@ else := "JUEX-NM-000480: Not_a_Finding" if r_juex_nm_000480
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000480", concat(", ", missing_r_juex_nm_000480)]) if count(missing_r_juex_nm_000480) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); SNMP must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512", ["JUEX-NM-000480", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-NM-000480: check failed — SNMP must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512"
 
 finding_r_juex_nm_000480 := {
@@ -2532,6 +2661,8 @@ else := "JUEX-NM-000510: Not_a_Finding" if r_juex_nm_000510
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000510", concat(", ", missing_r_juex_nm_000510)]) if count(missing_r_juex_nm_000510) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); SNMP, if used, must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512; system services ssh protocol-version must be [v2] only; ssh ciphers must be only aes256-ctr; ssh macs must be only hmac-sha2-512, hmac-sha2-256; ssh key-exchange must be only ecdh-sha2-nistp521, ecdh-sha2-nistp384, ecdh-sha2-nistp256", ["JUEX-NM-000510", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-NM-000510: check failed — SNMP, if used, must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512; system services ssh protocol-version must be [v2] only; ssh ciphers must be only aes256-ctr; ssh macs must be only hmac-sha2-512, hmac-sha2-256; ssh key-exchange must be only ecdh-sha2-nistp521, ecdh-sha2-nistp384, ecdh-sha2-nistp256"
 
 finding_r_juex_nm_000510 := {
@@ -2573,6 +2704,8 @@ detail_r_juex_nm_000520 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000520: Not_a_Finding" if r_juex_nm_000520
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000520", concat(", ", missing_r_juex_nm_000520)]) if count(missing_r_juex_nm_000520) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); SNMP, if used, must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512; system services ssh protocol-version must be [v2] only; ssh ciphers must be only aes256-ctr; ssh macs must be only hmac-sha2-512, hmac-sha2-256; ssh key-exchange must be only ecdh-sha2-nistp521, ecdh-sha2-nistp384, ecdh-sha2-nistp256", ["JUEX-NM-000520", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-NM-000520: check failed — SNMP, if used, must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512; system services ssh protocol-version must be [v2] only; ssh ciphers must be only aes256-ctr; ssh macs must be only hmac-sha2-512, hmac-sha2-256; ssh key-exchange must be only ecdh-sha2-nistp521, ecdh-sha2-nistp384, ecdh-sha2-nistp256"
 
@@ -2791,7 +2924,7 @@ default r_juex_nm_000600 := false
 
 r_juex_nm_000600 if {
 	count(missing_r_juex_nm_000600) == 0
-	count(_audit_hosts) >= 1
+	count({_name(h) | some h in _audit_hosts}) >= 1
 }
 
 status_r_juex_nm_000600 := "Open" if not _config_readable
@@ -3029,7 +3162,7 @@ default r_juex_nm_000670 := false
 
 r_juex_nm_000670 if {
 	count(missing_r_juex_nm_000670) == 0
-	count(_audit_hosts) >= 2
+	count({_name(h) | some h in _audit_hosts}) >= 2
 }
 
 status_r_juex_nm_000670 := "Open" if not _config_readable

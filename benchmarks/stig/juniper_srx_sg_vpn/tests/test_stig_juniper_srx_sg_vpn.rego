@@ -161,9 +161,7 @@ green_fixture := {
 					},
 				],
 				"default-policy": {
-					"deny-all": [
-						null,
-					],
+					"default-action": "deny-all",
 				},
 			},
 			"ike": {
@@ -1069,6 +1067,12 @@ test_r_jusx_vn_000031_pass if {
 }
 
 test_r_jusx_vn_000031_fail_1 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000031 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"vpn": [{"name": "vpn1", "bind-interface": "st0.0", "ike": {"gateway": "gw1", "ipsec-policy": "ipsec-pol", "no-anti-replay": [null]}, "establish-tunnels": "immediately"}]}}}}) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	regex.match("check failed|evidence invalid", f.detail)
+}
+
+test_r_jusx_vn_000031_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000031 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"vpn": [{"name": "vpn1", "bind-interface": "st0.0", "ike": {"gateway": "gw1", "ipsec-policy": "ipsec-pol"}, "establish-tunnels": "immediately", "no-anti-replay": [null]}]}}}}) with juniper_srx_sg_vpn.core._config_readable as true
 	f.status == "Open"
 	regex.match("check failed|evidence invalid", f.detail)

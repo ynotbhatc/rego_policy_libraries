@@ -36,6 +36,40 @@ class JuniperShapes(unittest.TestCase):
             with self.subTest(key):
                 self.assertEqual(self.gen.stale(key), [])
 
+    def test_read_shapes_fit_the_yang_models(self):
+        """every form display json gives a node of the YANG model is readable where the rules read it"""
+        import juniper_yang
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "juniper_yang_kinds.txt")) as f:
+            rows = [line.rstrip("\n").split(" ", 2) for line in f if not line.startswith("#")]
+        model = {}
+        for names, kind, path in rows:
+            for name in names.split(","):
+                model.setdefault(name, {})[path] = kind
+        used = set()
+        for name, keys in juniper_yang.MODELS.items():
+            for key in keys:
+                with open(os.path.join(ROOT, "benchmarks", "stig", key, "core.rego")) as f:
+                    shapes = {"/".join(str(s) for s in p): v for p, v in self.shapes.derive(f.read()).items()}
+                for path, (kinds, _) in shapes.items():
+                    if path.endswith("/0"):              # judged with its list
+                        continue
+                    top = path[len(juniper_yang.RI):] if path.startswith(juniper_yang.RI) else path
+                    nodes = model[name].get(path) or model[name].get(top)
+                    if nodes is None:
+                        why = [p for p, _ in NOT_IN_MODEL if re.search(p, path) or re.search(p, top)]
+                        used.update(why)
+                        self.assertTrue(why, f"{key}: {path} is in no {name} model: extract the table again (juniper_yang.py) or correct the reader")
+                        continue
+                    for node in nodes.split("|"):
+                        node, _, ids = node.partition(":")
+                        self.assertLessEqual(DISPLAY_JSON[node], set(kinds), f"{key}: {path} is a {node} in the {name} model")
+                        if node in ("list", "values"):
+                            row, want = shapes[path + "/0"], "object" if node == "list" else "string"
+                            self.assertIn(want, row[0], f"{key}: an entry of {path}")
+                            if node == "list" and row[1]:
+                                self.assertTrue(set(ids.split(",")) & set(row[1]), f"{key}: {path} is keyed by {ids}, the gate wants {row[1]}")
+        self.assertEqual([p for p, _ in NOT_IN_MODEL if p not in used], [], "reasons no path needs any more")
+
     def test_kinds_follow_the_reader(self):
         got = self.derive('''
 _rows(o, p) := v if {
@@ -106,6 +140,43 @@ findings := [x |
     def test_a_changed_primitive_stops_generation(self):
         with self.assertRaises(self.shapes.Unclassified):
             self.shapes.derive('package p\n\nimport rego.v1\n\n_get(o, p) := object.get(o, p, null)\n\nfindings := [_get(input.config, ["a"])]\n')
+
+
+# Paths the rules read that are in none of the YANG models of the platform (juniper_yang_kinds.txt), each with its reason.
+# They are extra forms beside a documented one, or statements of another release or platform: they can only add evidence.
+NOT_IN_MODEL = [
+    (r"(^|/)(list_name|name)$", "an entry of a list of values may be an object with its name (simplified form)"),
+    (r"^class-of-service/interfaces/0(/|$)", "simplified form: the list directly under interfaces"),
+    (r"/loss-priority/0/code-points?(/|$)", "classifiers say code-points, rewrite-rules code-point; one reader takes both"),
+    (r"^class-of-service/interfaces/interface/0/(classifiers|forwarding-class-set)(/|$)", "interface-level CoS of QFX and ELS switches (junos-qfx)"),
+    (r"^firewall/(family/[^/]+/)?filter/0/term/0/from/", "one filter reader for every family and platform: each platform has some of these conditions"),
+    (r"^policy-options/policy-statement/0/(term/0/)?from/(route-filter|source-address-filter|prefix-list-filter)/",
+     "match types are the list keys choice-ident and choice-value in YANG; display json writes them as statements (exact, upto ...)"),
+    (r"^policy-options/route-filter-list/0/(route-filter|address)(/|$)", "simplified form of rf_list"),
+    (r"^policy-options/route-filter-list/0/rf_list/", "match types, as for route-filter"),
+    (r"^protocols/bgp/((group/0/neighbor/0/)?type)$", "type is a group statement; the reader falls back from neighbor to group to global"),
+    (r"^protocols/msdp/(group/0/)?(active-source-limit|authentication-key)(/|$)", "the reader falls back from peer to group to global"),
+    (r"^protocols/ospf3?/area/0/interface/0/authentication/keychain$", "OSPF keychain authentication came after Junos 23.1"),
+    (r"^protocols/ospf3/area/0/interface/0/authentication(/|$)", "OSPFv3 has no authentication stanza; the OSPF reader serves both"),
+    (r"^protocols/rip/(export(/|$)|group/0/authentication-(key|type)$|interface(/|$))", "the reader accepts the setting at any level of rip"),
+    (r"^routing-instances/instance/0/protocols/(igmp|mld|l2circuit|router-advertisement)(/|$)", "not supported in an instance; one reader for the global and the instance protocols"),
+    (r"^protocols/lldp-med/disable$", "lldp-med is disabled per interface; the general reader asks for both"),
+    (r"^interfaces/interface/0/member(/|$)", "a statement of interface-range; one reader for interfaces and ranges"),
+    (r"^interfaces/interface(-range)?/0/(gig)?ether-options/802\.3ad(/|$)", "simplified form of ieee-802.3ad"),
+    (r"^system/(login/user/0/authentication|root-authentication)/plain-text-password$", "a CLI prompt; never stored, so its presence is a finding"),
+    (r"^system/services/(rlogin|rsh|tftp|web-management/http)(/|$)", "removed before Junos 23.1; a finding on the releases that have it"),
+    (r"^system/phone-home(/|$)", "zero-touch provisioning of EX and QFX; not in the 23.1 EX model"),
+    (r"^system/internet-options/no-tcp-reset/drop-all-tcp$", "simplified form of the word drop-all-tcp"),
+    (r"^system/syslog/console/contents(/|$)", "simplified form: console with contents, as file and host have"),
+    (r"^security/policies/default-policy/(deny|permit)-all$", "the form before default-action"),
+    (r"^security/dynamic-vpn(/|$)", "dynamic VPN of the branch SRX; removed before Junos 23.1"),
+    (r"^security/ipsec(/security-association(/|$)|$)", "manual IPsec SA for OSPF: in the junos-ex and junos-es models, not in the junos one"),
+    (r"^security/ipsec/vpn/0/(manual|no-anti-replay)(/|$)", "manual VPN of earlier releases; no-anti-replay stands under ike"),
+    (r"^chassis/disk-partition/0/level/0/free-space/value$", "simplified form of thres-free"),
+]
+# YANG node kind -> the kinds display json uses for it
+DISPLAY_JSON = {"container": {"object", "flag", "empty object"}, "list": {"list"}, "values": {"list"}, "empty": {"flag"}, "enum": {"string"},
+                "number": {"string", "number"}, "text": {"string"}}
 
 
 SWEEP = """package sweep

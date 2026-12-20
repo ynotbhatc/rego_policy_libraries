@@ -249,11 +249,7 @@ green_fixture := {
 				"no-ipv6-path-mtu-discovery": [
 					null,
 				],
-				"no-tcp-reset": {
-					"drop-all-tcp": [
-						null,
-					],
-				},
+				"no-tcp-reset": "drop-all-tcp",
 			},
 		},
 		"snmp": {
@@ -2281,66 +2277,74 @@ test_partial_or_empty_fetch_gives_no_feature_not_applicable if {
 	count([f | some f in fe; f.stig_id in {"JUSX-DM-000146", "JUSX-DM-000149"}; f.status == "Not_Applicable"]) == 0
 }
 
-test_differential_01_r_jusx_dm_000146 if {
+test_differential_01_r_jusx_dm_000162 if {
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000162 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/system/internet-options/no-tcp-reset"]), {"config": {"system": {"internet-options": {"no-tcp-reset": {"drop-all-tcp": [null]}}}}}) with juniper_srx_sg_ndm.core._config_readable as true
+}
+
+test_differential_02_r_jusx_dm_000162 if {
+	juniper_srx_sg_ndm.core.status_r_jusx_dm_000162 == "Open" with input as object.union(green_fixture, {"config": {"system": {"internet-options": {"no-tcp-reset": "drop-tcp-with-syn-only"}}}}) with juniper_srx_sg_ndm.core._config_readable as true
+}
+
+test_differential_03_r_jusx_dm_000146 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000146 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3"]), {"config": {"snmp": {"community": ["public"]}}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_02_r_jusx_dm_000149 if {
+test_differential_04_r_jusx_dm_000149 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000149 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3/notify-filter", "config/snmp/v3/usm/local-engine/user"]), {"config": {"snmp": {"v3": {"usm": {"local-engine": {"user": {"name": "nms"}}}}}}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_03_r_jusx_dm_000001 if {
+test_differential_05_r_jusx_dm_000001 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000001 == "Open" with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"connection-limit": 11}}}}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_04_r_jusx_dm_000059 if {
+test_differential_06_r_jusx_dm_000059 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000059 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"user": [{"name": "*", "contents": [{"name": "daemon", "error": [null]}]}]}}}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_05_r_jusx_dm_000060 if {
+test_differential_07_r_jusx_dm_000060 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000060 == "Open" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"user": [{"name": "*", "contents": [{"name": "daemon", "emergency": [null]}]}]}}}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_06_r_jusx_dm_000019 if {
+test_differential_08_r_jusx_dm_000019 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000019 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/system/syslog/user"]), {"config": {"system": {"syslog": {"console": {"contents": [{"name": "change-log", "info": [null]}]}}}}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_07_r_jusx_dm_000084 if {
+test_differential_09_r_jusx_dm_000084 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000084 == "Open" with input as object.union(green_fixture, {"config": {"interfaces": {"interface": []}}, "collection_status": {"config": "partial"}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_08_r_jusx_dm_000111 if {
+test_differential_10_r_jusx_dm_000111 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000111 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/snmp"]) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_09_r_jusx_dm_000111 if {
+test_differential_11_r_jusx_dm_000111 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000111 == "Open" with input as json.remove(green_fixture, ["config/snmp", "collection_status/config"]) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_10_r_jusx_dm_000113 if {
+test_differential_12_r_jusx_dm_000113 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000113 == "Open" with input as object.union(green_fixture, {"config": {"system": {"login": {"class": [{"name": "sec-admin", "idle-timeout": 5, "permissions": ["all"], "deny-commands": "(start shell)|^rollback"}, {"name": "auditor", "idle-timeout": 5, "permissions": ["shell"], "security-role": "audit-administrator"}]}}}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_11_r_jusx_dm_000152 if {
+test_differential_13_r_jusx_dm_000152 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000152 == "Open" with input as object.union(json.remove(green_fixture, ["config/security/zones/security-zone"]), {"config": {"security": {"zones": {"security-zone": {"name": "trust", "host-inbound-traffic": {"system-services": [{"name": "all"}]}}}}}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_12_r_jusx_dm_000152 if {
+test_differential_14_r_jusx_dm_000152 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000152 == "Open" with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "host-inbound-traffic": {"system-services": {"name": "https"}}, "interfaces": [{"name": "ge-0/0/1.0"}]}]}}}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_13_r_jusx_dm_000152 if {
+test_differential_15_r_jusx_dm_000152 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000152 == "Open" with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "host-inbound-traffic": {"system-services": [{"name": "ssh"}]}, "interfaces": [{"name": "ge-0/0/1.0", "host-inbound-traffic": {"system-services": [{"name": "http"}]}}]}]}}}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_14_r_jusx_dm_000164 if {
+test_differential_16_r_jusx_dm_000164 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000164 == "Open" with input as object.union(json.remove(green_fixture, ["declared/triggered_logout_required"]), {"declared": {"service_redundancy_required": "no"}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_15_r_jusx_dm_000166 if {
+test_differential_17_r_jusx_dm_000166 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000166 == "Open" with input as object.union(green_fixture, {"config": {"version": "12.1R1"}}) with juniper_srx_sg_ndm.core._config_readable as true
 }
 
-test_differential_16_r_jusx_dm_000007 if {
+test_differential_18_r_jusx_dm_000007 if {
 	juniper_srx_sg_ndm.core.status_r_jusx_dm_000007 == "Open" with input as json.remove(green_fixture, ["declared/triggered_logout_required", "declared/service_redundancy_required"]) with juniper_srx_sg_ndm.core._config_readable as true
 }

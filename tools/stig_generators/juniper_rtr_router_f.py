@@ -199,6 +199,15 @@ RULES = {
 RULES["JUNI-RT-000750"]["partial_exempt"] = True
 
 PROBES = [
+    # the documented forms and the simplified ones: loose mode, and strict mode (no mode statement), which is not enough
+    ("JUNI-RT-000720", S(f"{CEIF}.rpf-check", {"mode": "loose"}), "Not_a_Finding"),
+    ("JUNI-RT-000720", S(f"{CEIF}.rpf-check", {"mode": {"loose": N}, "fail-filter": "RPF_FAIL"}), "Not_a_Finding"),
+    ("JUNI-RT-000720", S(f"{CEIF}.rpf-check", {"fail-filter": "RPF_FAIL"}), "Open"),
+    ("JUNI-RT-000720", S(f"{CEIF}.rpf-check", {"mode": {"loose": N, "@loose": {"inactive": True}}}), "Open"),
+    ("JUNI-RT-000570", S("protocols.ldp.transport-address", {"router-id": N}), "Not_a_Finding"),
+    ("JUNI-RT-000570", S("protocols.ldp.transport-address", "router-id"), "Not_a_Finding"),
+    ("JUNI-RT-000570", S("protocols.ldp.transport-address", {"interface": N}), "Open"),
+    ("JUNI-RT-000570", S("protocols.ldp.transport-address", {"address": "198.51.100.99"}), "Open"),
     # a deactivated match condition does not limit the term, and an attribute is not a condition
     ("JUNI-RT-000250", blanket_term("EXT_IN", {"protocol": ["tcp"], "@protocol": {"inactive": True}}), "Open"),
     ("JUNI-RT-000250", blanket_term("EXT_IN", {"@": {"comment": "/* all */"}}), "Open"),

@@ -29,8 +29,12 @@ package stig.juniper_ex_switches_rtr.core
 #     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
 #                                    `show configuration | display inheritance no-comments | display json`
 #                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance resolves apply-groups, so settings
-#                                    that live in groups are seen; without it they are not (and the rule fails).
+#                                    config_format=json). display inheritance puts the statements of applied groups
+#                                    where they take effect. Without it no rule sees them; a rule that passes on
+#                                    the absence of a setting then stays Open and names the group.
+#                                    NOT readable: the output of `set system export-format json verbose` (every
+#                                    object a list, values under "data"); every rule stays Open. Run the command
+#                                    above with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -278,7 +282,7 @@ _read_shapes := {
 	"class-of-service/forwarding-classes/queue": {"empty array", "array"},
 	"class-of-service/forwarding-classes/queue/0": {"object"},
 	"class-of-service/forwarding-classes/queue/0/name": {"number", "string"},
-	"class-of-service/interfaces": {"empty array", "empty object", "array", "object"},
+	"class-of-service/interfaces": {"empty array", "empty object", "flag", "array", "object"},
 	"class-of-service/interfaces/0": {"object"},
 	"class-of-service/interfaces/0/classifiers": {"empty object", "flag", "object"},
 	"class-of-service/interfaces/0/classifiers/dscp/0": {"number", "object", "string"},
@@ -1158,6 +1162,28 @@ _read_shapes := {
 	"policy-options/route-filter-list/0/address/upto/list_name": {"number", "string"},
 	"policy-options/route-filter-list/0/address/upto/name": {"number", "string"},
 	"policy-options/route-filter-list/0/name": {"number", "string"},
+	"policy-options/route-filter-list/0/rf_list": {"empty array", "array", "object"},
+	"policy-options/route-filter-list/0/rf_list/*/0": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/rf_list/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/route-filter-list/0/rf_list/0": {"object"},
+	"policy-options/route-filter-list/0/rf_list/0/*/0": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/rf_list/0/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"policy-options/route-filter-list/0/rf_list/0/address": {"string"},
+	"policy-options/route-filter-list/0/rf_list/0/exact": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/rf_list/0/name": {"string"},
+	"policy-options/route-filter-list/0/rf_list/0/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/rf_list/0/prefix-length-range": {"string"},
+	"policy-options/route-filter-list/0/rf_list/0/upto": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/rf_list/0/upto/list_name": {"number", "string"},
+	"policy-options/route-filter-list/0/rf_list/0/upto/name": {"number", "string"},
+	"policy-options/route-filter-list/0/rf_list/address": {"string"},
+	"policy-options/route-filter-list/0/rf_list/exact": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/rf_list/name": {"string"},
+	"policy-options/route-filter-list/0/rf_list/orlonger": {"empty object", "flag", "object", "true"},
+	"policy-options/route-filter-list/0/rf_list/prefix-length-range": {"string"},
+	"policy-options/route-filter-list/0/rf_list/upto": {"number", "object", "string"},
+	"policy-options/route-filter-list/0/rf_list/upto/list_name": {"number", "string"},
+	"policy-options/route-filter-list/0/rf_list/upto/name": {"number", "string"},
 	"policy-options/route-filter-list/0/route-filter": {"empty array", "array"},
 	"policy-options/route-filter-list/0/route-filter/0": {"object"},
 	"policy-options/route-filter-list/0/route-filter/0/*/0": {"number", "object", "string"},
@@ -1363,9 +1389,11 @@ _read_shapes := {
 	"protocols/ldp/session/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/ldp/session/0/authentication-key-chain": {"string"},
 	"protocols/ldp/session/0/name": {"number", "string"},
-	"protocols/ldp/transport-address": {"number", "object", "string"},
-	"protocols/ldp/transport-address/list_name": {"number", "string"},
-	"protocols/ldp/transport-address/name": {"number", "string"},
+	"protocols/ldp/transport-address": {"empty object", "flag", "object", "string"},
+	"protocols/ldp/transport-address/address": {"string"},
+	"protocols/ldp/transport-address/interface/0": {"number", "object", "string"},
+	"protocols/ldp/transport-address/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/ldp/transport-address/router-id": {"empty object", "flag", "object", "true"},
 	"protocols/lldp": {"empty object", "flag", "object"},
 	"protocols/lldp/disable": {"empty object", "flag", "object", "true"},
 	"protocols/lldp/interface": {"empty array", "array"},
@@ -1807,9 +1835,11 @@ _read_shapes := {
 	"routing-instances/instance/0/protocols/ldp/session/0/authentication-key": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"routing-instances/instance/0/protocols/ldp/session/0/authentication-key-chain": {"string"},
 	"routing-instances/instance/0/protocols/ldp/session/0/name": {"number", "string"},
-	"routing-instances/instance/0/protocols/ldp/transport-address": {"number", "object", "string"},
-	"routing-instances/instance/0/protocols/ldp/transport-address/list_name": {"number", "string"},
-	"routing-instances/instance/0/protocols/ldp/transport-address/name": {"number", "string"},
+	"routing-instances/instance/0/protocols/ldp/transport-address": {"empty object", "flag", "object", "string"},
+	"routing-instances/instance/0/protocols/ldp/transport-address/address": {"string"},
+	"routing-instances/instance/0/protocols/ldp/transport-address/interface/0": {"number", "object", "string"},
+	"routing-instances/instance/0/protocols/ldp/transport-address/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"routing-instances/instance/0/protocols/ldp/transport-address/router-id": {"empty object", "flag", "object", "true"},
 	"routing-instances/instance/0/protocols/mld": {"empty object", "flag", "object"},
 	"routing-instances/instance/0/protocols/mld/interface": {"empty array", "array"},
 	"routing-instances/instance/0/protocols/mld/interface/0": {"object"},
@@ -2392,6 +2422,10 @@ _entry_identifiers := {
 	"policy-options/route-filter-list/0/address/0": ["name", "address"],
 	"policy-options/route-filter-list/0/address/0/upto": ["name", "list_name"],
 	"policy-options/route-filter-list/0/address/upto": ["name", "list_name"],
+	"policy-options/route-filter-list/0/rf_list": ["name", "address"],
+	"policy-options/route-filter-list/0/rf_list/0": ["name", "address"],
+	"policy-options/route-filter-list/0/rf_list/0/upto": ["name", "list_name"],
+	"policy-options/route-filter-list/0/rf_list/upto": ["name", "list_name"],
 	"policy-options/route-filter-list/0/route-filter/0": ["name", "address"],
 	"policy-options/route-filter-list/0/route-filter/0/upto": ["name", "list_name"],
 	"protocols/bgp/export": ["name", "list_name"],
@@ -2431,7 +2465,6 @@ _entry_identifiers := {
 	"protocols/l2circuit/neighbor/0/interface/0/virtual-circuit-id": ["name", "list_name"],
 	"protocols/ldp/interface/0": ["name"],
 	"protocols/ldp/session/0": ["name"],
-	"protocols/ldp/transport-address": ["name", "list_name"],
 	"protocols/lldp/interface/0": ["name"],
 	"protocols/lldp-med/interface/0": ["name"],
 	"protocols/mld/interface/0/group-policy": ["name", "list_name"],
@@ -2516,7 +2549,6 @@ _entry_identifiers := {
 	"routing-instances/instance/0/protocols/l2circuit/neighbor/0/interface/0/virtual-circuit-id": ["name", "list_name"],
 	"routing-instances/instance/0/protocols/ldp/interface/0": ["name"],
 	"routing-instances/instance/0/protocols/ldp/session/0": ["name"],
-	"routing-instances/instance/0/protocols/ldp/transport-address": ["name", "list_name"],
 	"routing-instances/instance/0/protocols/mld/interface/0/group-policy": ["name", "list_name"],
 	"routing-instances/instance/0/protocols/mld/interface/0/group-policy/0": ["name", "list_name"],
 	"routing-instances/instance/0/protocols/msdp/export": ["name", "list_name"],
@@ -2599,6 +2631,8 @@ _any_key_steps := {
 	"policy-options/policy-statement/0/term/0/from/route-filter/0": {"*": []},
 	"policy-options/route-filter-list/0/address": {"*": []},
 	"policy-options/route-filter-list/0/address/0": {"*": []},
+	"policy-options/route-filter-list/0/rf_list": {"*": []},
+	"policy-options/route-filter-list/0/rf_list/0": {"*": []},
 	"policy-options/route-filter-list/0/route-filter/0": {"*": []},
 }
 
@@ -2633,11 +2667,131 @@ _read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _lev
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent; nor is a tree
+# with a group in force that is not merged)
 _full if {
 	input.collection_status.config == "ok"
-	is_object(_cfg.system)
-	_has_statement(_cfg.system)
+	_has_statement(_at(["system"]))
+	count(_groups_not_merged) == 0
+}
+
+# ── configuration groups ─────────────────────────────────────────────────────────────────────────
+# `| display inheritance` puts the statements of every applied group where they take effect. Without it they stand under
+# groups, where no rule looks, so "not configured" would be wrong. A group in force (apply-groups, at any level) is merged
+# when each of its statements, at the places where it applies, is also in the configuration itself; what the statement says
+# there may differ (the configuration wins over the group). Whether apply-groups is still printed does not matter. An
+# applied group whose definition is not in the document cannot be checked and counts as not merged.
+_groups_not_merged contains name if {
+	some [place, name] in _groups_in_force
+	not startswith(name, "$")
+	not _merged(place, name)
+}
+
+# "${node}", "${re}": one of the node or routing-engine groups is in force, which one is not in the document
+_groups_not_merged contains name if {
+	some [place, name] in _groups_in_force
+	startswith(name, "$")
+	count([g | some g in _groups_defined; regex.match(`^(node|re|member)[0-9]+$`, g); _merged(place, g)]) == 0
+}
+
+_groups_in_force contains [[], name] if some name in _names_applied(_cfg)
+
+_groups_in_force contains [_segments(_cfg, p), name] if {
+	_cfg.groups
+	walk(_cfg, [p, x])
+	count(p) > 0
+	p[0] != "groups"
+	is_object(x)
+	some name in _names_applied(x)
+}
+
+_names_applied(x) := {n |
+	v := _get(x, ["apply-groups"])
+	some n in array.concat([e | some e in v], [v | is_string(v)])
+}
+
+# [group, the place of one of its statements]: keys, and "[name]" for an entry of a list
+_group_statements contains [g.name, _segments(g, p)] if {
+	some g in _get(_cfg, ["groups"])
+	is_object(g)
+	walk(g, [p, v])
+	_statement(p, v)
+	not _switched_off(g, p)
+}
+
+_groups_defined := {g.name | some g in _get(_cfg, ["groups"])}
+
+_statement(p, v) if {
+	is_string(p[count(p) - 1])
+	not p[count(p) - 1] in {"name", "list_name", "address"}
+	not is_object(v)
+	count([s | some s in p; is_string(s); startswith(s, "@")]) == 0
+	count([e | is_array(v); some e in v; is_object(e)]) == 0
+}
+
+_switched_off(o, p) if {
+	some i, k in p
+	_inactive_step(o, array.slice(p, 0, i), k)
+}
+
+_segments(o, p) := [s | some i, k in p; s := _segment(o, array.slice(p, 0, i + 1), k)]
+
+_segment(_, _, k) := k if is_string(k)
+
+_segment(o, p, k) := sprintf("[%v]", [_row_name(object.get(o, p, null))]) if is_number(k)
+
+_row_name(x) := n if {
+	is_object(x)
+	n := [v | some k in ["name", "list_name", "address"]; v := x[k]][0]
+} else := ""
+
+_places := {_segments(_cfg, p) |
+	count(_groups_in_force) > 0
+	some top, sub in _cfg
+	not top in {"groups", "apply-groups"}
+	walk(sub, [below, _])
+	p := array.concat([top], below)
+}
+
+_merged(place, name) if {
+	name in _groups_defined
+	every s in {s | some [g, s] in _group_statements; g == name} { _statement_merged(place, s) }
+}
+
+# the statement does not apply at this place
+_statement_merged(place, s) if not _starts_at(place, s)
+
+_statement_merged(place, s) if {
+	_starts_at(place, s)
+	target := array.concat(place, array.slice(s, count(place), count(s)))
+	wild := [i | some i, seg in target; startswith(seg, "[<")]
+	_present(target, wild)
+}
+
+_starts_at(place, s) if {
+	count(s) > count(place)
+	every i, seg in place { _segment_matches(s[i], seg) }
+}
+
+_present(target, wild) if {
+	count(wild) == 0
+	target in _places
+}
+
+# a name in "<...>" stands for every entry that matches it: each of them must hold the statement
+_present(target, wild) if {
+	count(wild) > 0
+	n := max(wild) + 1
+	matches := {q | some q in _places; count(q) == n; every i, seg in q { _segment_matches(target[i], seg) }}
+	every q in matches { array.concat(q, array.slice(target, n, count(target))) in _places }
+}
+
+_segment_matches(want, seg) if want == seg
+
+_segment_matches(want, seg) if {
+	startswith(want, "[<")
+	startswith(seg, "[")
+	glob.match(trim_suffix(trim_prefix(want, "[<"), ">]"), [], trim_suffix(trim_prefix(seg, "["), "]"))
 }
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
@@ -2828,7 +2982,7 @@ _users := _entries(["system", "login", "user"])
 
 # every account is assigned a login class (a configured class or a Junos predefined class)
 _users_have_class if {
-	is_object(_at(["system", "login"]))
+	_has_statement(_at(["system", "login"]))
 	every u in _users {
 		cl := _str_in(u, ["class"])
 		cl in (_class_names | _builtin_classes)
@@ -2961,6 +3115,8 @@ _ntp_authenticated(types) if {
 _cos_interfaces := _entries(["class-of-service", "interfaces"]) if is_array(_at(["class-of-service", "interfaces"]))
 
 _cos_interfaces := _entries(["class-of-service", "interfaces", "interface"]) if not is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := [] if _at(["class-of-service", "interfaces"]) == [null]
 
 # ── interfaces / filters ───────────────────────────────────────────────────────────────────────
 _ifaces := _entries(["interfaces", "interface"])
@@ -4250,7 +4406,19 @@ _rt_rid_ok if _str(["routing-options", "router-id"]) in _rt_lo_addrs
 
 _rt_ldp_transport_ok(x) if not _get(x, ["transport-address"])
 
-_rt_ldp_transport_ok(x) if _rt_str(_get(x, ["transport-address"])) in ({"router-id"} | _rt_lo_addrs)
+# transport-address is {"router-id": [null]}, {"interface": [null]} or {"address": ...} in display json, the word or the
+# address itself in the simplified form
+_rt_ldp_transport_ok(x) if _str_in(x, ["transport-address"]) in ({"router-id"} | _rt_lo_addrs)
+
+_rt_ldp_transport_ok(x) if {
+	not _get(x, ["transport-address", "interface"])
+	_str_in(x, ["transport-address", "address"]) in _rt_lo_addrs
+}
+
+_rt_ldp_transport_ok(x) if {
+	not _get(x, ["transport-address", "interface"])
+	_on_in(x, ["transport-address", "router-id"])
+}
 
 _rt_ldp_ifs := {_rt_norm(_name(e)) | some x in _rt_proto("ldp"); some e in _entries_in(x, ["interface"])}
 
@@ -4400,7 +4568,10 @@ _rt_core_blocked(n) if {
 
 _rt_dst_set(t) := _rt_addrs(t, "destination-address") | {x | some pl in _rt_items(_rt_from(t), ["destination-prefix-list"]); some x in _rt_prefix_items(pl)}
 
+# mode loose is {"loose": [null]} in display json, the word in the simplified form; rpf-check without it is strict mode
 _rt_loose(n) if _str_in(_rt_unit(n), ["family", "inet", "rpf-check", "mode"]) == "loose"
+
+_rt_loose(n) if _on_in(_rt_unit(n), ["family", "inet", "rpf-check", "mode", "loose"])
 
 # ── RTR part F: QoS ────────────────────────────────────────────────────────────────────────────
 # class-of-service entries covering physical interface p (by name, or "all")
@@ -5031,9 +5202,9 @@ _ex_ipfam(ip) := "inet6" if _ex_v6(ip)
 _ex_ipfam(ip) := "inet" if not _ex_v6(ip)
 
 # ── EX: policy route matches ───────────────────────────────────────────────────────────────────
-# route-filter-list items: policy-options.route-filter-list[] {name, route-filter[] {address, orlonger|...}} (the
-# "address" list of {name, ...} is accepted as an alternative shape)
-_ex_rfl_items(l) := array.concat(_entries_in(l, ["route-filter"]), [e | some e in _rt_raw(l, ["address"]); is_object(e)])
+# route-filter-list items: policy-options.route-filter-list[] {name, rf_list[] {address, orlonger|...}} in display json
+# ("route-filter", or an "address" list of {name, ...}, in the simplified form)
+_ex_rfl_items(l) := array.concat(_entries_in(l, ["route-filter"]), [e | some k in ["rf_list", "address"]; some e in _rt_raw(l, [k]); is_object(e)])
 
 _ex_rf_entries(t) := array.concat(
 	[e | some e in _rt_raw(_rt_from(t), ["route-filter"]); is_object(e)],
@@ -6141,6 +6312,8 @@ else := "JUEX-RT-000020: Not_a_Finding" if r_juex_rt_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000020", concat(", ", missing_r_juex_rt_000020)]) if count(missing_r_juex_rt_000020) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's effective import policy chain must reject, orlonger, every minimum bogon prefix (15 IPv4; 17 IPv6 where the neighbor runs inet6) in a route-only term ahead of any accepting term", ["JUEX-RT-000020", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000020: check failed — every eBGP neighbor's effective import policy chain must reject, orlonger, every minimum bogon prefix (15 IPv4; 17 IPv6 where the neighbor runs inet6) in a route-only term ahead of any accepting term"
 
 finding_r_juex_rt_000020 := {
@@ -6198,6 +6371,8 @@ else := "JUEX-RT-000030: Not_a_Finding" if r_juex_rt_000030
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000030", concat(", ", missing_r_juex_rt_000030)]) if count(missing_r_juex_rt_000030) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's effective import chain must reject, orlonger, every declared local-AS prefix ahead of any accept", ["JUEX-RT-000030", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000030: check failed — every eBGP neighbor's effective import chain must reject, orlonger, every declared local-AS prefix ahead of any accept"
 
 finding_r_juex_rt_000030 := {
@@ -6253,6 +6428,8 @@ else := "JUEX-RT-000040: Not_Applicable — CE BGP neighbor (declared.ce_bgp_nei
 else := "JUEX-RT-000040: Not_a_Finding" if r_juex_rt_000040
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000040", concat(", ", missing_r_juex_rt_000040)]) if count(missing_r_juex_rt_000040) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE BGP neighbor (an eBGP neighbor) must import through a policy, not preceded by any accepting policy, whose accepting terms all match listed prefixes and which ends in an unconditional reject; and input.attest.ce_prefix_lists_match_allocation must be true (each CE's accepted prefixes are only those allocated to that customer)", ["JUEX-RT-000040", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000040: check failed — every declared CE BGP neighbor (an eBGP neighbor) must import through a policy, not preceded by any accepting policy, whose accepting terms all match listed prefixes and which ends in an unconditional reject; and input.attest.ce_prefix_lists_match_allocation must be true (each CE's accepted prefixes are only those allocated to that customer)"
 
@@ -6324,6 +6501,8 @@ else := "JUEX-RT-000050: Not_a_Finding" if r_juex_rt_000050
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000050", concat(", ", missing_r_juex_rt_000050)]) if count(missing_r_juex_rt_000050) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's effective export chain must hold a reached policy whose accepting terms all match listed prefixes and which ends in an unconditional reject; and input.attest.export_lists_local_and_customer must be true (the exported prefixes are only the local AS's and its customers')", ["JUEX-RT-000050", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000050: check failed — every eBGP neighbor's effective export chain must hold a reached policy whose accepting terms all match listed prefixes and which ends in an unconditional reject; and input.attest.export_lists_local_and_customer must be true (the exported prefixes are only the local AS's and its customers')"
 
 finding_r_juex_rt_000050 := {
@@ -6380,6 +6559,8 @@ else := "JUEX-RT-000060: Not_a_Finding" if r_juex_rt_000060
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000060", concat(", ", missing_r_juex_rt_000060)]) if count(missing_r_juex_rt_000060) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); enforce-first-as must apply to every eBGP neighbor (bgp or group level)", ["JUEX-RT-000060", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000060: check failed — enforce-first-as must apply to every eBGP neighbor (bgp or group level)"
 
 finding_r_juex_rt_000060 := {
@@ -6434,6 +6615,8 @@ else := "JUEX-RT-000070: Not_Applicable — MSDP peer not configured: requiremen
 else := "JUEX-RT-000070: Not_a_Finding" if r_juex_rt_000070
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000070", concat(", ", missing_r_juex_rt_000070)]) if count(missing_r_juex_rt_000070) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer's effective import policy must reject undesirable groups (route-filter) and sources (source-address-filter)", ["JUEX-RT-000070", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000070: check failed — every MSDP peer's effective import policy must reject undesirable groups (route-filter) and sources (source-address-filter)"
 
@@ -6490,6 +6673,8 @@ else := "JUEX-RT-000080: Not_a_Finding" if r_juex_rt_000080
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000080", concat(", ", missing_r_juex_rt_000080)]) if count(missing_r_juex_rt_000080) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer's effective export policy must reject local-only groups (route-filter) and sources (source-address-filter)", ["JUEX-RT-000080", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000080: check failed — every MSDP peer's effective export policy must reject local-only groups (route-filter) and sources (source-address-filter)"
 
 finding_r_juex_rt_000080 := {
@@ -6544,6 +6729,8 @@ else := "JUEX-RT-000090: Not_Applicable — MSDP peer not configured: requiremen
 else := "JUEX-RT-000090: Not_a_Finding" if r_juex_rt_000090
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000090", concat(", ", missing_r_juex_rt_000090)]) if count(missing_r_juex_rt_000090) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer must be limited by an active-source-limit maximum of 1..1000000 (msdp, group or peer level; every level set must be valid)", ["JUEX-RT-000090", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000090: check failed — every MSDP peer must be limited by an active-source-limit maximum of 1..1000000 (msdp, group or peer level; every level set must be valid)"
 
@@ -6614,6 +6801,8 @@ else := "JUEX-RT-000100: Not_a_Finding" if r_juex_rt_000100
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000100", concat(", ", missing_r_juex_rt_000100)]) if count(missing_r_juex_rt_000100) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE BGP neighbor must import through a reached policy whose accepting terms all match an as-path and which ends in an unconditional reject; and input.attest.ce_as_path_matches_customer must be true (each as-path regular expression matches only that customer's originating AS)", ["JUEX-RT-000100", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000100: check failed — every declared CE BGP neighbor must import through a reached policy whose accepting terms all match an as-path and which ends in an unconditional reject; and input.attest.ce_as_path_matches_customer must be true (each as-path regular expression matches only that customer's originating AS)"
 
 finding_r_juex_rt_000100 := {
@@ -6664,6 +6853,8 @@ detail_r_juex_rt_000110 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000110: Not_a_Finding" if r_juex_rt_000110
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000110", concat(", ", missing_r_juex_rt_000110)]) if count(missing_r_juex_rt_000110) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); system ports auxiliary must be absent or disabled, or attested connected to a secured modem with encryption and authentication", ["JUEX-RT-000110", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000110: check failed — system ports auxiliary must be absent or disabled, or attested connected to a secured modem with encryption and authentication"
 
@@ -6749,6 +6940,8 @@ else := "JUEX-RT-000130: Not_a_Finding" if r_juex_rt_000130
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000130", concat(", ", missing_r_juex_rt_000130)]) if count(missing_r_juex_rt_000130) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); PIM may be enabled (not disabled globally or per interface) only on declared multicast interfaces, never on interface all", ["JUEX-RT-000130", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000130: check failed — PIM may be enabled (not disabled globally or per interface) only on declared multicast interfaces, never on interface all"
 
 finding_r_juex_rt_000130 := {
@@ -6817,6 +7010,8 @@ else := "JUEX-RT-000140: Not_a_Finding" if r_juex_rt_000140
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000140", concat(", ", missing_r_juex_rt_000140)]) if count(missing_r_juex_rt_000140) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every enabled PIM interface must have a neighbor-policy naming configured policies that accept only matched neighbor addresses", ["JUEX-RT-000140", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000140: check failed — every enabled PIM interface must have a neighbor-policy naming configured policies that accept only matched neighbor addresses"
 
 finding_r_juex_rt_000140 := {
@@ -6869,6 +7064,8 @@ else := "JUEX-RT-000150: Not_Applicable — multicast domain edge role (declared
 else := "JUEX-RT-000150: Not_a_Finding" if r_juex_rt_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000150", concat(", ", missing_r_juex_rt_000150)]) if count(missing_r_juex_rt_000150) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); a multicast edge router must bound 239.0.0.0/8 (and ff08::/16 when MLD runs) with routing-options multicast scope on interfaces or a scope-policy rejecting it", ["JUEX-RT-000150", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000150: check failed — a multicast edge router must bound 239.0.0.0/8 (and ff08::/16 when MLD runs) with routing-options multicast scope on interfaces or a scope-policy rejecting it"
 
@@ -6924,6 +7121,8 @@ else := "JUEX-RT-000160: Not_Applicable — unused interface (declared.unused_in
 else := "JUEX-RT-000160: Not_a_Finding" if r_juex_rt_000160
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000160", concat(", ", missing_r_juex_rt_000160)]) if count(missing_r_juex_rt_000160) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared unused interface must be disabled, directly or through an interface-range with disable, or be absent from the configuration and from every interface-range without disable", ["JUEX-RT-000160", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000160: check failed — every declared unused interface must be disabled, directly or through an interface-range with disable, or be absent from the configuration and from every interface-range without disable"
 
@@ -6995,6 +7194,8 @@ else := "JUEX-RT-000170: Not_a_Finding" if r_juex_rt_000170
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000170", concat(", ", missing_r_juex_rt_000170)]) if count(missing_r_juex_rt_000170) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared alternate-gateway interface must have an inbound filter on each configured family whose every permitting term names destination-address or destination-prefix-list (not 0.0.0.0/0 or ::/0); and input.attest.gateway_filter_site_space must be true (the permitted destinations are the site's NIPRNet space or the alternate provider's block)", ["JUEX-RT-000170", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000170: check failed — every declared alternate-gateway interface must have an inbound filter on each configured family whose every permitting term names destination-address or destination-prefix-list (not 0.0.0.0/0 or ::/0); and input.attest.gateway_filter_site_space must be true (the permitted destinations are the site's NIPRNet space or the alternate provider's block)"
 
 finding_r_juex_rt_000170 := {
@@ -7050,6 +7251,8 @@ else := "JUEX-RT-000180: Not_a_Finding" if r_juex_rt_000180
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000180", concat(", ", missing_r_juex_rt_000180)]) if count(missing_r_juex_rt_000180) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no BGP neighbor may peer with an AS in declared.gateway_provider_as", ["JUEX-RT-000180", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000180: check failed — no BGP neighbor may peer with an AS in declared.gateway_provider_as"
 
 finding_r_juex_rt_000180 := {
@@ -7101,6 +7304,8 @@ else := "JUEX-RT-000190: Not_Applicable — declared.dodin_backbone is true (DIS
 else := "JUEX-RT-000190: Not_a_Finding" if r_juex_rt_000190
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000190", concat(", ", missing_r_juex_rt_000190)]) if count(missing_r_juex_rt_000190) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); while a static route (routing-options static or rib static) uses a declared alternate gateway next hop, no export policy of BGP/OSPF/OSPFv3/IS-IS/RIP may accept protocol static, and every export policy must be configured", ["JUEX-RT-000190", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000190: check failed — while a static route (routing-options static or rib static) uses a declared alternate gateway next hop, no export policy of BGP/OSPF/OSPFv3/IS-IS/RIP may accept protocol static, and every export policy must be configured"
 
@@ -7171,6 +7376,8 @@ else := "JUEX-RT-000200: Not_a_Finding" if r_juex_rt_000200
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000200", concat(", ", missing_r_juex_rt_000200)]) if count(missing_r_juex_rt_000200) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared OOBM interface must be in a vrf/virtual-router instance running its own IGP and absent from the default instance's IGP, or be a dedicated management port in mgmt_junos with system management-instance", ["JUEX-RT-000200", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000200: check failed — every declared OOBM interface must be in a vrf/virtual-router instance running its own IGP and absent from the default instance's IGP, or be a dedicated management port in mgmt_junos with system management-instance"
 
 finding_r_juex_rt_000200 := {
@@ -7240,6 +7447,8 @@ else := "JUEX-RT-000210: Not_a_Finding" if r_juex_rt_000210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000210", concat(", ", missing_r_juex_rt_000210)]) if count(missing_r_juex_rt_000210) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no rib-group/instance-import/instance-export/auto-export may join the OOBM instance with another table, and every IGP of the default and OOBM instances must apply a configured export policy with a rejecting term; and input.attest.mgmt_managed_no_redistribution must be true (the export policies keep management and managed routes from being redistributed)", ["JUEX-RT-000210", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000210: check failed — no rib-group/instance-import/instance-export/auto-export may join the OOBM instance with another table, and every IGP of the default and OOBM instances must apply a configured export policy with a rejecting term; and input.attest.mgmt_managed_no_redistribution must be true (the export policies keep management and managed routes from being redistributed)"
 
 finding_r_juex_rt_000210 := {
@@ -7292,6 +7501,8 @@ else := "JUEX-RT-000220: Not_Applicable — PIM rendezvous point (pim rp local) 
 else := "JUEX-RT-000220: Not_a_Finding" if r_juex_rt_000220
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000220", concat(", ", missing_r_juex_rt_000220)]) if count(missing_r_juex_rt_000220) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP (pim rp local) must have an rp-register-policy rejecting undesirable groups (route-filter) and sources (source-address-filter)", ["JUEX-RT-000220", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000220: check failed — an RP (pim rp local) must have an rp-register-policy rejecting undesirable groups (route-filter) and sources (source-address-filter)"
 
@@ -7354,6 +7565,8 @@ else := "JUEX-RT-000230: Not_Applicable — PIM rendezvous point (pim rp local) 
 else := "JUEX-RT-000230: Not_a_Finding" if r_juex_rt_000230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000230", concat(", ", missing_r_juex_rt_000230)]) if count(missing_r_juex_rt_000230) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP must have a pim import policy rejecting undesirable groups (route-filter) and sources (source-address-filter), or every designated router must be attested to filter IGMP membership reports", ["JUEX-RT-000230", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000230: check failed — an RP must have a pim import policy rejecting undesirable groups (route-filter) and sources (source-address-filter), or every designated router must be attested to filter IGMP membership reports"
 
@@ -7516,6 +7729,8 @@ else := "JUEX-RT-000270: Not_a_Finding" if r_juex_rt_000270
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000270", concat(", ", missing_r_juex_rt_000270)]) if count(missing_r_juex_rt_000270) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); system services finger, ftp, rlogin, telnet, tftp-server and web-management must not be configured (active); and input.attest.no_unnecessary_services must be true (no other service or function not required for operation (DNS, mail, FTP or web server) is enabled)", ["JUEX-RT-000270", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000270: check failed — system services finger, ftp, rlogin, telnet, tftp-server and web-management must not be configured (active); and input.attest.no_unnecessary_services must be true (no other service or function not required for operation (DNS, mail, FTP or web server) is enabled)"
 
 finding_r_juex_rt_000270 := {
@@ -7554,6 +7769,8 @@ detail_r_juex_rt_000280 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000280: Not_a_Finding" if r_juex_rt_000280
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000280", concat(", ", missing_r_juex_rt_000280)]) if count(missing_r_juex_rt_000280) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); system phone-home must not be configured", ["JUEX-RT-000280", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000280: check failed — system phone-home must not be configured"
 
@@ -7610,6 +7827,8 @@ else := "JUEX-RT-000290: Not_a_Finding" if r_juex_rt_000290
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000290", concat(", ", missing_r_juex_rt_000290)]) if count(missing_r_juex_rt_000290) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every routing protocol in use must authenticate (BGP key/key chain/IPsec SA, OSPF md5/IPsec SA, OSPFv3 IPsec SA, IS-IS, LDP, RIP) without simple passwords, and every stored key must be in encrypted ($9$/$8$) form", ["JUEX-RT-000290", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000290: check failed — every routing protocol in use must authenticate (BGP key/key chain/IPsec SA, OSPF md5/IPsec SA, OSPFv3 IPsec SA, IS-IS, LDP, RIP) without simple passwords, and every stored key must be in encrypted ($9$/$8$) form"
 
 finding_r_juex_rt_000290 := {
@@ -7662,6 +7881,8 @@ else := "JUEX-RT-000300: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3,
 else := "JUEX-RT-000300: Not_a_Finding" if r_juex_rt_000300
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000300", concat(", ", missing_r_juex_rt_000300)]) if count(missing_r_juex_rt_000300) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); BGP/LDP must use a key chain with hmac-sha-1-96 or aes-128-cmac-96 (or BGP an hmac-sha IPsec SA), OSPF/OSPFv3 an hmac-sha IPsec SA or key chain, IS-IS hmac-sha key chains; RIP must not run", ["JUEX-RT-000300", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000300: check failed — BGP/LDP must use a key chain with hmac-sha-1-96 or aes-128-cmac-96 (or BGP an hmac-sha IPsec SA), OSPF/OSPFv3 an hmac-sha IPsec SA or key chain, IS-IS hmac-sha key chains; RIP must not run"
 
@@ -7717,6 +7938,8 @@ else := "JUEX-RT-000310: Not_a_Finding" if r_juex_rt_000310
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000310", concat(", ", missing_r_juex_rt_000310)]) if count(missing_r_juex_rt_000310) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance must set protocols vpls interface-mac-limit (> 0), globally or on every interface of the instance", ["JUEX-RT-000310", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000310: check failed — every VPLS instance must set protocols vpls interface-mac-limit (> 0), globally or on every interface of the instance"
 
 finding_r_juex_rt_000310 := {
@@ -7769,6 +7992,8 @@ else := "JUEX-RT-000320: Not_Applicable — RSVP not configured: requirement not
 else := "JUEX-RT-000320: Not_a_Finding" if r_juex_rt_000320
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000320", concat(", ", missing_r_juex_rt_000320)]) if count(missing_r_juex_rt_000320) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); with RSVP: Junos before 15.2 needs aggregate on every RSVP interface; 15.2 and later must not set no-aggregate, and no-reliable only where attested not required; the release (config.version) must parse", ["JUEX-RT-000320", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000320: check failed — with RSVP: Junos before 15.2 needs aggregate on every RSVP interface; 15.2 and later must not set no-aggregate, and no-reliable only where attested not required; the release (config.version) must parse"
 
@@ -7823,6 +8048,8 @@ else := "JUEX-RT-000330: Not_Applicable — VPLS instance not configured: requir
 else := "JUEX-RT-000330: Not_a_Finding" if r_juex_rt_000330
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000330", concat(", ", missing_r_juex_rt_000330)]) if count(missing_r_juex_rt_000330) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance must have a family vpls flood input filter whose broadcast term uses a configured policer", ["JUEX-RT-000330", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000330: check failed — every VPLS instance must have a family vpls flood input filter whose broadcast term uses a configured policer"
 
@@ -7884,6 +8111,8 @@ else := "JUEX-RT-000340: Not_a_Finding" if r_juex_rt_000340
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000340", concat(", ", missing_r_juex_rt_000340)]) if count(missing_r_juex_rt_000340) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); a PE must define forwarding classes, a classifier and a scheduler map, and apply classifiers and scheduling to interfaces; and input.attest.qos_capacity_mission_critical must be true (the scheme reserves capacity for mission-critical traffic per the priorities set (interview))", ["JUEX-RT-000340", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000340: check failed — a PE must define forwarding classes, a classifier and a scheduler map, and apply classifiers and scheduling to interfaces; and input.attest.qos_capacity_mission_critical must be true (the scheme reserves capacity for mission-critical traffic per the priorities set (interview))"
 
 finding_r_juex_rt_000340 := {
@@ -7942,6 +8171,8 @@ else := "JUEX-RT-000350: Not_a_Finding" if r_juex_rt_000350
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000350", concat(", ", missing_r_juex_rt_000350)]) if count(missing_r_juex_rt_000350) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); a PE must define a DSCP (or EXP / 802.1) classifier and rewrite rule and apply a scheduler map or forwarding-class-set to every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))", ["JUEX-RT-000350", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000350: check failed — a PE must define a DSCP (or EXP / 802.1) classifier and rewrite rule and apply a scheduler map or forwarding-class-set to every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))"
 
 finding_r_juex_rt_000350 := {
@@ -7998,6 +8229,8 @@ else := "JUEX-RT-000360: Not_Applicable — PE role (declared pe, VPN instances 
 else := "JUEX-RT-000360: Not_a_Finding" if r_juex_rt_000360
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000360", concat(", ", missing_r_juex_rt_000360)]) if count(missing_r_juex_rt_000360) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); a PE must define a classifier and apply one (interface or unit level) to every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))", ["JUEX-RT-000360", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000360: check failed — a PE must define a classifier and apply one (interface or unit level) to every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))"
 
@@ -8353,6 +8586,8 @@ else := "JUEX-RT-000430: Not_a_Finding" if r_juex_rt_000430
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000430", concat(", ", missing_r_juex_rt_000430)]) if count(missing_r_juex_rt_000430) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's effective export chain must reject every declared IP-core prefix (prefix-list, route-filter or route-filter-list) in a route-only term ahead of any accepting term", ["JUEX-RT-000430", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000430: check failed — every eBGP neighbor's effective export chain must reject every declared IP-core prefix (prefix-list, route-filter or route-filter-list) in a route-only term ahead of any accepting term"
 
 finding_r_juex_rt_000430 := {
@@ -8411,6 +8646,8 @@ else := "JUEX-RT-000440: Not_a_Finding" if r_juex_rt_000440
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000440", concat(", ", missing_r_juex_rt_000440)]) if count(missing_r_juex_rt_000440) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE-facing interface's inbound filter (inet6 for IPv6 core prefixes) must discard/reject and log traffic to every declared core prefix before any permit other than ICMP", ["JUEX-RT-000440", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000440: check failed — every declared CE-facing interface's inbound filter (inet6 for IPv6 core prefixes) must discard/reject and log traffic to every declared core prefix before any permit other than ICMP"
 
 finding_r_juex_rt_000440 := {
@@ -8468,6 +8705,8 @@ else := "JUEX-RT-000450: Not_Applicable — PE role (declared pe, VPN instances 
 else := "JUEX-RT-000450: Not_a_Finding" if r_juex_rt_000450
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000450", concat(", ", missing_r_juex_rt_000450)]) if count(missing_r_juex_rt_000450) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE-facing interface must have rpf-check, or an inbound deny-by-default filter whose permits all name sources, on each configured family", ["JUEX-RT-000450", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000450: check failed — every declared CE-facing interface must have rpf-check, or an inbound deny-by-default filter whose permits all name sources, on each configured family"
 
@@ -8546,6 +8785,8 @@ else := "JUEX-RT-000460: Not_a_Finding" if r_juex_rt_000460
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000460", concat(", ", missing_r_juex_rt_000460)]) if count(missing_r_juex_rt_000460) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an OOBM gateway must carry management traffic to the NOC over IPsec (a filter term into a tunnel-mode SA, or a route over a tunnel interface), or a declared dedicated circuit / MPLS VPN that is attested", ["JUEX-RT-000460", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000460: check failed — an OOBM gateway must carry management traffic to the NOC over IPsec (a filter term into a tunnel-mode SA, or a route over a tunnel interface), or a declared dedicated circuit / MPLS VPN that is attested"
 
 finding_r_juex_rt_000460 := {
@@ -8616,6 +8857,8 @@ else := "JUEX-RT-000470: Not_Applicable — OOBM gateway role (declared) not con
 else := "JUEX-RT-000470: Not_a_Finding" if r_juex_rt_000470
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000470", concat(", ", missing_r_juex_rt_000470)]) if count(missing_r_juex_rt_000470) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared OOBM interface must have an outbound deny-by-default filter on each family whose permits all name destinations; and input.attest.oobm_forwards_only_management must be true (the permitted traffic is only authorized management traffic to the NOC)", ["JUEX-RT-000470", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000470: check failed — every declared OOBM interface must have an outbound deny-by-default filter on each family whose permits all name destinations; and input.attest.oobm_forwards_only_management must be true (the permitted traffic is only authorized management traffic to the NOC)"
 
@@ -8699,6 +8942,8 @@ else := "JUEX-RT-000480: Not_Applicable — OOBM gateway role (declared) not con
 else := "JUEX-RT-000480: Not_a_Finding" if r_juex_rt_000480
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000480", concat(", ", missing_r_juex_rt_000480)]) if count(missing_r_juex_rt_000480) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); lo0 must have an inbound deny-by-default filter on each family whose permits all name sources (or, declared receive_path_filter_unsupported, every non-OOBM layer 3 interface); and input.attest.lo0_sources_oobm_or_noc must be true (the admitted sources are the OOBM network and the NOC)", ["JUEX-RT-000480", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000480: check failed — lo0 must have an inbound deny-by-default filter on each family whose permits all name sources (or, declared receive_path_filter_unsupported, every non-OOBM layer 3 interface); and input.attest.lo0_sources_oobm_or_noc must be true (the admitted sources are the OOBM network and the NOC)"
 
@@ -8921,6 +9166,8 @@ else := "JUEX-RT-000520: Not_a_Finding" if r_juex_rt_000520
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000520", concat(", ", missing_r_juex_rt_000520)]) if count(missing_r_juex_rt_000520) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE-facing interface's inbound inet filter must discard ip-options any (no other match) before any permit", ["JUEX-RT-000520", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000520: check failed — every declared CE-facing interface's inbound inet filter must discard ip-options any (no other match) before any permit"
 
 finding_r_juex_rt_000520 := {
@@ -8973,6 +9220,8 @@ else := "JUEX-RT-000530: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3,
 else := "JUEX-RT-000530: Not_a_Finding" if r_juex_rt_000530
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000530", concat(", ", missing_r_juex_rt_000530)]) if count(missing_r_juex_rt_000530) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every routing protocol in use must authenticate: BGP neighbors (key, key chain or IPsec SA), OSPF interfaces (md5, key chain or IPsec SA), OSPFv3 interfaces (IPsec SA), IS-IS levels, LDP sessions, RIP", ["JUEX-RT-000530", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000530: check failed — every routing protocol in use must authenticate: BGP neighbors (key, key chain or IPsec SA), OSPF interfaces (md5, key chain or IPsec SA), OSPFv3 interfaces (IPsec SA), IS-IS levels, LDP sessions, RIP"
 
@@ -9064,6 +9313,8 @@ else := "JUEX-RT-000550: Not_a_Finding" if r_juex_rt_000550
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000550", concat(", ", missing_r_juex_rt_000550)]) if count(missing_r_juex_rt_000550) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every key chain's (and every multi-key OSPF md5 set's) start-times must parse and lie at most 180 days apart; and input.attest.routing_keys_replaced_within_180_days must be true (the newest key of each set and every single static key is replaced within 180 days)", ["JUEX-RT-000550", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000550: check failed — every key chain's (and every multi-key OSPF md5 set's) start-times must parse and lie at most 180 days apart; and input.attest.routing_keys_replaced_within_180_days must be true (the newest key of each set and every single static key is replaced within 180 days)"
 
 finding_r_juex_rt_000550 := {
@@ -9116,6 +9367,8 @@ else := "JUEX-RT-000560: Not_Applicable — targeted LDP peer (l2circuit / LDP V
 else := "JUEX-RT-000560: Not_a_Finding" if r_juex_rt_000560
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000560", concat(", ", missing_r_juex_rt_000560)]) if count(missing_r_juex_rt_000560) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every targeted LDP peer (l2circuit neighbor, VPLS neighbor) must have an LDP session with a key chain and authentication-algorithm aes-128-cmac-96 or hmac-sha-1-96", ["JUEX-RT-000560", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000560: check failed — every targeted LDP peer (l2circuit neighbor, VPLS neighbor) must have an LDP session with a key chain and authentication-algorithm aes-128-cmac-96 or hmac-sha-1-96"
 
@@ -9172,6 +9425,8 @@ else := "JUEX-RT-000570: Not_a_Finding" if r_juex_rt_000570
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000570", concat(", ", missing_r_juex_rt_000570)]) if count(missing_r_juex_rt_000570) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer must have an authentication-key (peer, group or msdp level)", ["JUEX-RT-000570", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000570: check failed — every MSDP peer must have an authentication-key (peer, group or msdp level)"
 
 finding_r_juex_rt_000570 := {
@@ -9226,6 +9481,8 @@ else := "JUEX-RT-000580: Not_Applicable — declared.sdn_provisioned is true (DI
 else := "JUEX-RT-000580: Not_a_Finding" if r_juex_rt_000580
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000580", concat(", ", missing_r_juex_rt_000580)]) if count(missing_r_juex_rt_000580) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); system auto-configuration, system phone-home and chassis auto-image-upgrade must be absent and a root password set (not the factory-default configuration that ZTP needs)", ["JUEX-RT-000580", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000580: check failed — system auto-configuration, system phone-home and chassis auto-image-upgrade must be absent and a root password set (not the factory-default configuration that ZTP needs)"
 
@@ -9344,6 +9601,8 @@ detail_r_juex_rt_000610 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000610: Not_a_Finding" if r_juex_rt_000610
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000610", concat(", ", missing_r_juex_rt_000610)]) if count(missing_r_juex_rt_000610) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no interface unit (irb included) may have family inet targeted-broadcast", ["JUEX-RT-000610", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000610: check failed — no interface unit (irb included) may have family inet targeted-broadcast"
 
@@ -9524,6 +9783,8 @@ else := "JUEX-RT-000650: Not_a_Finding" if r_juex_rt_000650
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000650", concat(", ", missing_r_juex_rt_000650)]) if count(missing_r_juex_rt_000650) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor must have prefix-limit (or accepted-prefix-limit) maximum on each unicast family it runs", ["JUEX-RT-000650", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000650: check failed — every eBGP neighbor must have prefix-limit (or accepted-prefix-limit) maximum on each unicast family it runs"
 
 finding_r_juex_rt_000650 := {
@@ -9593,6 +9854,8 @@ else := "JUEX-RT-000660: Not_a_Finding" if r_juex_rt_000660
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000660", concat(", ", missing_r_juex_rt_000660)]) if count(missing_r_juex_rt_000660) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's effective import chain must reject route-filter 0.0.0.0/0 prefix-length-range /N-/32 (N <= 25) ahead of any accept, or (a declared CE) accept only an exact prefix-list of the customer's prefixes", ["JUEX-RT-000660", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000660: check failed — every eBGP neighbor's effective import chain must reject route-filter 0.0.0.0/0 prefix-length-range /N-/32 (N <= 25) ahead of any accept, or (a declared CE) accept only an exact prefix-list of the customer's prefixes"
 
 finding_r_juex_rt_000660 := {
@@ -9647,6 +9910,8 @@ else := "JUEX-RT-000670: Not_a_Finding" if r_juex_rt_000670
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000670", concat(", ", missing_r_juex_rt_000670)]) if count(missing_r_juex_rt_000670) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance must configure protocols igmp-snooping or mld-snooping", ["JUEX-RT-000670", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000670: check failed — every VPLS instance must configure protocols igmp-snooping or mld-snooping"
 
 finding_r_juex_rt_000670 := {
@@ -9699,6 +9964,8 @@ else := "JUEX-RT-000680: Not_Applicable — PIM rendezvous point (pim rp local) 
 else := "JUEX-RT-000680: Not_a_Finding" if r_juex_rt_000680
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000680", concat(", ", missing_r_juex_rt_000680)]) if count(missing_r_juex_rt_000680) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP (pim rp local) must set routing-options multicast forwarding-cache threshold suppress 1..200000 (reuse, if set, 1..200000)", ["JUEX-RT-000680", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000680: check failed — an RP (pim rp local) must set routing-options multicast forwarding-cache threshold suppress 1..200000 (reuse, if set, 1..200000)"
 
@@ -9754,6 +10021,8 @@ else := "JUEX-RT-000690: Not_Applicable — PIM rendezvous point (pim rp local) 
 else := "JUEX-RT-000690: Not_a_Finding" if r_juex_rt_000690
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000690", concat(", ", missing_r_juex_rt_000690)]) if count(missing_r_juex_rt_000690) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP must set pim rp register-limit maximum 1..65535", ["JUEX-RT-000690", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000690: check failed — an RP must set pim rp register-limit maximum 1..65535"
 
@@ -9812,6 +10081,8 @@ else := "JUEX-RT-000700: Not_a_Finding" if r_juex_rt_000700
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000700", concat(", ", missing_r_juex_rt_000700)]) if count(missing_r_juex_rt_000700) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every IGMP/MLD interface must set group-limit 1..32767", ["JUEX-RT-000700", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000700: check failed — every IGMP/MLD interface must set group-limit 1..32767"
 
 finding_r_juex_rt_000700 := {
@@ -9866,6 +10137,8 @@ else := "JUEX-RT-000710: Not_Applicable — enabled PIM not configured: requirem
 else := "JUEX-RT-000710: Not_a_Finding" if r_juex_rt_000710
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000710", concat(", ", missing_r_juex_rt_000710)]) if count(missing_r_juex_rt_000710) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every enabled PIM stanza must set spt-threshold infinity to a configured policy accepting groups (route-filter)", ["JUEX-RT-000710", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000710: check failed — every enabled PIM stanza must set spt-threshold infinity to a configured policy accepting groups (route-filter)"
 
@@ -9922,6 +10195,8 @@ else := "JUEX-RT-000720: Not_Applicable — eBGP neighbor not configured: requir
 else := "JUEX-RT-000720: Not_a_Finding" if r_juex_rt_000720
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000720", concat(", ", missing_r_juex_rt_000720)]) if count(missing_r_juex_rt_000720) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's connecting interface must drop BGP not at TTL 255 (ttl-except 255, or a ttl 255 permit followed by a BGP drop) before any other permit that may carry BGP", ["JUEX-RT-000720", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000720: check failed — every eBGP neighbor's connecting interface must drop BGP not at TTL 255 (ttl-except 255, or a ttl 255 permit followed by a BGP drop) before any other permit that may carry BGP"
 
@@ -10093,6 +10368,8 @@ else := "JUEX-RT-000750: Not_a_Finding" if r_juex_rt_000750
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000750", concat(", ", missing_r_juex_rt_000750)]) if count(missing_r_juex_rt_000750) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); LLDP and LLDP-MED must be absent, disabled, or enabled only on non-external interfaces (no enabled interface all)", ["JUEX-RT-000750", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000750: check failed — LLDP and LLDP-MED must be absent, disabled, or enabled only on non-external interfaces (no enabled interface all)"
 
 finding_r_juex_rt_000750 := {
@@ -10147,6 +10424,8 @@ else := "JUEX-RT-000760: Not_Applicable — declared.dodin_backbone is true (DIS
 else := "JUEX-RT-000760: Not_a_Finding" if r_juex_rt_000760
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000760", concat(", ", missing_r_juex_rt_000760)]) if count(missing_r_juex_rt_000760) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no declared external interface unit may have proxy-arp", ["JUEX-RT-000760", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000760: check failed — no declared external interface unit may have proxy-arp"
 
@@ -10270,6 +10549,8 @@ else := "JUEX-RT-000780: Not_a_Finding" if r_juex_rt_000780
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000780", concat(", ", missing_r_juex_rt_000780)]) if count(missing_r_juex_rt_000780) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every IGMP/MLD interface must have a group-policy rejecting unapproved groups (route-filter) or accepting only approved ones", ["JUEX-RT-000780", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000780: check failed — every IGMP/MLD interface must have a group-policy rejecting unapproved groups (route-filter) or accepting only approved ones"
 
 finding_r_juex_rt_000780 := {
@@ -10337,6 +10618,8 @@ else := "JUEX-RT-000790: Not_a_Finding" if r_juex_rt_000790
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000790", concat(", ", missing_r_juex_rt_000790)]) if count(missing_r_juex_rt_000790) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every IGMP/MLD interface must have a group-policy rejecting unapproved sources (source-address-filter) or accepting only approved ones", ["JUEX-RT-000790", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000790: check failed — every IGMP/MLD interface must have a group-policy rejecting unapproved sources (source-address-filter) or accepting only approved ones"
 
 finding_r_juex_rt_000790 := {
@@ -10400,6 +10683,8 @@ else := "JUEX-RT-000800: Not_Applicable — MSDP not configured: requirement not
 else := "JUEX-RT-000800: Not_a_Finding" if r_juex_rt_000800
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000800", concat(", ", missing_r_juex_rt_000800)]) if count(missing_r_juex_rt_000800) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); with MSDP, the lo0 (or every external interface's) inbound filters must be deny by default and every term that may permit TCP 639 must name only MSDP peer sources", ["JUEX-RT-000800", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000800: check failed — with MSDP, the lo0 (or every external interface's) inbound filters must be deny by default and every term that may permit TCP 639 must name only MSDP peer sources"
 
@@ -10835,6 +11120,8 @@ else := "JUEX-RT-000880: Not_a_Finding" if r_juex_rt_000880
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000880", concat(", ", missing_r_juex_rt_000880)]) if count(missing_r_juex_rt_000880) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every iBGP neighbor's local-address must be a lo0 address (or local-interface a lo0 unit)", ["JUEX-RT-000880", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000880: check failed — every iBGP neighbor's local-address must be a lo0 address (or local-interface a lo0 unit)"
 
 finding_r_juex_rt_000880 := {
@@ -10887,6 +11174,8 @@ else := "JUEX-RT-000890: Not_Applicable — LDP not configured: requirement not 
 else := "JUEX-RT-000890: Not_a_Finding" if r_juex_rt_000890
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000890", concat(", ", missing_r_juex_rt_000890)]) if count(missing_r_juex_rt_000890) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); with LDP: lo0 must have an inet address, routing-options router-id (if set) must be a lo0 address and LDP transport-address (if set) router-id or a lo0 address", ["JUEX-RT-000890", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000890: check failed — with LDP: lo0 must have an inet address, routing-options router-id (if set) must be a lo0 address and LDP transport-address (if set) router-id or a lo0 address"
 
@@ -10943,6 +11232,8 @@ else := "JUEX-RT-000900: Not_a_Finding" if r_juex_rt_000900
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000900", concat(", ", missing_r_juex_rt_000900)]) if count(missing_r_juex_rt_000900) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every OSPF / IS-IS interface that also runs LDP (or every one with LDP interface all) must have ldp-synchronization", ["JUEX-RT-000900", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000900: check failed — every OSPF / IS-IS interface that also runs LDP (or every one with LDP interface all) must have ldp-synchronization"
 
 finding_r_juex_rt_000900 := {
@@ -10995,6 +11286,8 @@ else := "JUEX-RT-000910: Not_Applicable — MPLS not configured: requirement not
 else := "JUEX-RT-000910: Not_a_Finding" if r_juex_rt_000910
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000910", concat(", ", missing_r_juex_rt_000910)]) if count(missing_r_juex_rt_000910) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MPLS stanza must have no-propagate-ttl", ["JUEX-RT-000910", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000910: check failed — every MPLS stanza must have no-propagate-ttl"
 
@@ -11054,6 +11347,8 @@ else := "JUEX-RT-000920: Not_a_Finding" if r_juex_rt_000920
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000920", concat(", ", missing_r_juex_rt_000920)]) if count(missing_r_juex_rt_000920) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPN instance (any type but forwarding/no-forwarding; mgmt_junos excepted) must be in declared.vrf_plan, every planned instance configured, and its interfaces equal the plan", ["JUEX-RT-000920", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000920: check failed — every VPN instance (any type but forwarding/no-forwarding; mgmt_junos excepted) must be in declared.vrf_plan, every planned instance configured, and its interfaces equal the plan"
 
 finding_r_juex_rt_000920 := {
@@ -11111,6 +11406,8 @@ else := "JUEX-RT-000930: Not_Applicable — PE role (declared pe, VPN instances 
 else := "JUEX-RT-000930: Not_a_Finding" if r_juex_rt_000930
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000930", concat(", ", missing_r_juex_rt_000930)]) if count(missing_r_juex_rt_000930) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPN instance's vrf-target (community, or import and export) must equal its declared route_target", ["JUEX-RT-000930", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000930: check failed — every VPN instance's vrf-target (community, or import and export) must equal its declared route_target"
 
@@ -11170,6 +11467,8 @@ else := "JUEX-RT-000940: Not_a_Finding" if r_juex_rt_000940
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000940", concat(", ", missing_r_juex_rt_000940)]) if count(missing_r_juex_rt_000940) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPN instance's route-distinguisher must equal its declared route_distinguisher", ["JUEX-RT-000940", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000940: check failed — every VPN instance's route-distinguisher must equal its declared route_distinguisher"
 
 finding_r_juex_rt_000940 := {
@@ -11227,6 +11526,8 @@ else := "JUEX-RT-000950: Not_Applicable — PE role (declared pe, VPN instances 
 else := "JUEX-RT-000950: Not_a_Finding" if r_juex_rt_000950
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000950", concat(", ", missing_r_juex_rt_000950)]) if count(missing_r_juex_rt_000950) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every l2circuit interface must match declared.l2circuit_plan (neighbor, VC ID), every planned circuit be configured and no VC ID repeat for a neighbor", ["JUEX-RT-000950", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000950: check failed — every l2circuit interface must match declared.l2circuit_plan (neighbor, VC ID), every planned circuit be configured and no VC ID repeat for a neighbor"
 
@@ -11286,6 +11587,8 @@ else := "JUEX-RT-000960: Not_a_Finding" if r_juex_rt_000960
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000960", concat(", ", missing_r_juex_rt_000960)]) if count(missing_r_juex_rt_000960) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance's vpls-id and attachment interfaces must equal the declared plan", ["JUEX-RT-000960", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000960: check failed — every VPLS instance's vpls-id and attachment interfaces must equal the declared plan"
 
 finding_r_juex_rt_000960 := {
@@ -11330,6 +11633,8 @@ detail_r_juex_rt_000970 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000970: Not_a_Finding" if r_juex_rt_000970
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000970", concat(", ", missing_r_juex_rt_000970)]) if count(missing_r_juex_rt_000970) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no VPLS mesh-group may set local-switching unless attested required (H-VPLS)", ["JUEX-RT-000970", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000970: check failed — no VPLS mesh-group may set local-switching unless attested required (H-VPLS)"
 
@@ -11385,6 +11690,8 @@ else := "JUEX-RT-000980: Not_Applicable — MSDP peer not configured: requiremen
 else := "JUEX-RT-000980: Not_a_Finding" if r_juex_rt_000980
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000980", concat(", ", missing_r_juex_rt_000980)]) if count(missing_r_juex_rt_000980) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer's effective local-address (peer, group or msdp) must be a lo0 address", ["JUEX-RT-000980", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-000980: check failed — every MSDP peer's effective local-address (peer, group or msdp) must be a lo0 address"
 
@@ -11454,6 +11761,8 @@ else := "JUEX-RT-000990: Not_a_Finding" if r_juex_rt_000990
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000990", concat(", ", missing_r_juex_rt_000990)]) if count(missing_r_juex_rt_000990) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every router-advertisement interface's current-hop-limit must be 32..255 (absent means the Junos default 64)", ["JUEX-RT-000990", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-RT-000990: check failed — every router-advertisement interface's current-hop-limit must be 32..255 (absent means the Junos default 64)"
 
 finding_r_juex_rt_000990 := {
@@ -11492,6 +11801,8 @@ detail_r_juex_rt_001000 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-001000: Not_a_Finding" if r_juex_rt_001000
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-001000", concat(", ", missing_r_juex_rt_001000)]) if count(missing_r_juex_rt_001000) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no interface may have an inet6 address in FEC0::/10", ["JUEX-RT-001000", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-001000: check failed — no interface may have an inet6 address in FEC0::/10"
 
@@ -11548,6 +11859,8 @@ else := "JUEX-RT-001010: Not_Applicable — declared.dodin_backbone is true (DIS
 else := "JUEX-RT-001010: Not_a_Finding" if r_juex_rt_001010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-001010", concat(", ", missing_r_juex_rt_001010)]) if count(missing_r_juex_rt_001010) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no declared external interface may be listed under protocols router-advertisement (and each must be configured)", ["JUEX-RT-001010", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-RT-001010: check failed — no declared external interface may be listed under protocols router-advertisement (and each must be configured)"
 

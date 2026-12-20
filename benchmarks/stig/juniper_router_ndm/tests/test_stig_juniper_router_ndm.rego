@@ -1775,30 +1775,38 @@ test_differential_02_r_juni_nd_001130 if {
 	juniper_router_ndm.core.status_r_juni_nd_001130 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/v3"]), {"config": {"snmp": {"community": {"name": "public"}}}}) with juniper_router_ndm.core._config_readable as true
 }
 
-test_differential_03_r_juni_nd_001030 if {
+test_differential_03_r_juni_nd_001020 if {
+	juniper_router_ndm.core.status_r_juni_nd_001020 == "Open" with input as object.union(green_fixture, {"config": {"system": {"ntp": {"server": [{"name": "192.0.2.31"}, {"name": "192.0.2.31"}]}}}}) with juniper_router_ndm.core._config_readable as true
+}
+
+test_differential_04_r_juni_nd_001440 if {
+	juniper_router_ndm.core.status_r_juni_nd_001440 == "Open" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "info": [null]}]}, {"name": "192.0.2.10", "contents": [{"name": "any", "info": [null]}]}]}}}}) with juniper_router_ndm.core._config_readable as true
+}
+
+test_differential_05_r_juni_nd_001030 if {
 	juniper_router_ndm.core.status_r_juni_nd_001030 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/system/time-zone"]) with juniper_router_ndm.core._config_readable as true
 }
 
-test_differential_04_r_juni_nd_000990 if {
+test_differential_06_r_juni_nd_000990 if {
 	juniper_router_ndm.core.status_r_juni_nd_000990 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "error": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "error": [null]}], "structured-data": {}}]}}}}) with juniper_router_ndm.core._config_readable as true
 }
 
-test_differential_05_r_juni_nd_000990 if {
+test_differential_07_r_juni_nd_000990 if {
 	juniper_router_ndm.core.status_r_juni_nd_000990 == "Open" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "authorization", "info": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "authorization", "info": [null]}], "structured-data": {}}]}}}}) with juniper_router_ndm.core._config_readable as true
 }
 
-test_differential_06_r_juni_nd_001360 if {
+test_differential_08_r_juni_nd_001360 if {
 	juniper_router_ndm.core.status_r_juni_nd_001360 == "Open" with input as object.union(green_fixture, {"config": {"system": {"authentication-order": ["tacplus", "radius"]}}}) with juniper_router_ndm.core._config_readable as true
 }
 
-test_differential_07_r_juni_nd_001130 if {
+test_differential_09_r_juni_nd_001130 if {
 	juniper_router_ndm.core.status_r_juni_nd_001130 == "Open" with input as object.union(green_fixture, {"collection_status": {"config": "partial"}}) with juniper_router_ndm.core._config_readable as true
 }
 
-test_differential_08_r_juni_nd_000150 if {
+test_differential_10_r_juni_nd_000150 if {
 	juniper_router_ndm.core.status_r_juni_nd_000150 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"login": {"retry-options": {"lockout-period": "15"}}}}}) with juniper_router_ndm.core._config_readable as true
 }
 
-test_differential_09_r_juni_nd_000710 if {
+test_differential_11_r_juni_nd_000710 if {
 	juniper_router_ndm.core.status_r_juni_nd_000710 == "Open" with input as object.union(green_fixture, {"config": {"system": {"login": {"class": [{"name": "sec-admin", "idle-timeout": 5, "permissions": ["all"], "deny-commands": "^clear (log|security log)|^rollback"}, {"name": "auditor", "idle-timeout": "6", "permissions": ["view-configuration"], "security-role": "audit-administrator"}]}}}}) with juniper_router_ndm.core._config_readable as true
 }

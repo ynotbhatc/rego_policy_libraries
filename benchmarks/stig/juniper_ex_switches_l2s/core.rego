@@ -5,15 +5,6 @@
 #   framework: stig_juniper_ex_switches_l2s
 #   source: disa
 #   domains: [network]
-#   coverage:
-#     checks: 24
-#     cited: 24
-#     density: sized
-#     basis: size
-#     tested: false
-#     entrypoint: none
-#     guard: n/a
-#     as_of: v2.5.0
 package stig.juniper_ex_switches_l2s.core
 
 # DISA STIG — Juniper EX Series Switches Layer 2 Switch Security Technical Implementation Guide
@@ -29,8 +20,12 @@ package stig.juniper_ex_switches_l2s.core
 #     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
 #                                    `show configuration | display inheritance no-comments | display json`
 #                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance resolves apply-groups, so settings
-#                                    that live in groups are seen; without it they are not (and the rule fails).
+#                                    config_format=json). display inheritance puts the statements of applied groups
+#                                    where they take effect. Without it no rule sees them; a rule that passes on
+#                                    the absence of a setting then stays Open and names the group.
+#                                    NOT readable: the output of `set system export-format json verbose` (every
+#                                    object a list, values under "data"); every rule stays Open. Run the command
+#                                    above with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -256,7 +251,7 @@ _read_shapes := {
 	"access/radius-server/0": {"object"},
 	"access/radius-server/0/name": {"number", "string"},
 	"class-of-service": {"empty object", "flag", "object"},
-	"class-of-service/interfaces": {"empty array", "empty object", "array", "object"},
+	"class-of-service/interfaces": {"empty array", "empty object", "flag", "array", "object"},
 	"class-of-service/interfaces/0": {"object"},
 	"class-of-service/interfaces/0/name": {"number", "string"},
 	"class-of-service/interfaces/0/scheduler-map": {"string"},
@@ -301,6 +296,13 @@ _read_shapes := {
 	"interfaces/interface/0/ether-options": {"empty object", "flag", "object"},
 	"interfaces/interface/0/ether-options/802.3ad": {"empty object", "flag", "object", "string"},
 	"interfaces/interface/0/ether-options/802.3ad/bundle": {"string"},
+	"interfaces/interface/0/ether-options/ieee-802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface/0/ether-options/ieee-802.3ad/bundle": {"string"},
+	"interfaces/interface/0/gigether-options": {"empty object", "flag", "object"},
+	"interfaces/interface/0/gigether-options/802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface/0/gigether-options/802.3ad/bundle": {"string"},
+	"interfaces/interface/0/gigether-options/ieee-802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface/0/gigether-options/ieee-802.3ad/bundle": {"string"},
 	"interfaces/interface/0/member": {"empty array", "array"},
 	"interfaces/interface/0/member/0": {"object"},
 	"interfaces/interface/0/member/0/name": {"number", "string"},
@@ -313,7 +315,8 @@ _read_shapes := {
 	"interfaces/interface/0/unit/0/family/ethernet-switching": {"empty object", "flag", "object"},
 	"interfaces/interface/0/unit/0/family/ethernet-switching/interface-mode": {"string"},
 	"interfaces/interface/0/unit/0/family/ethernet-switching/port-mode": {"string"},
-	"interfaces/interface/0/unit/0/family/ethernet-switching/storm-control": {"string"},
+	"interfaces/interface/0/unit/0/family/ethernet-switching/storm-control": {"empty object", "flag", "object", "string"},
+	"interfaces/interface/0/unit/0/family/ethernet-switching/storm-control/profile-name": {"string"},
 	"interfaces/interface/0/unit/0/family/ethernet-switching/vlan": {"empty object", "flag", "object"},
 	"interfaces/interface/0/unit/0/family/ethernet-switching/vlan/members": {"empty array", "array", "number", "string"},
 	"interfaces/interface/0/unit/0/family/ethernet-switching/vlan/members/0": {"number", "string"},
@@ -323,6 +326,13 @@ _read_shapes := {
 	"interfaces/interface-range/0/ether-options": {"empty object", "flag", "object"},
 	"interfaces/interface-range/0/ether-options/802.3ad": {"empty object", "flag", "object", "string"},
 	"interfaces/interface-range/0/ether-options/802.3ad/bundle": {"string"},
+	"interfaces/interface-range/0/ether-options/ieee-802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/ether-options/ieee-802.3ad/bundle": {"string"},
+	"interfaces/interface-range/0/gigether-options": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/gigether-options/802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/gigether-options/802.3ad/bundle": {"string"},
+	"interfaces/interface-range/0/gigether-options/ieee-802.3ad": {"empty object", "flag", "object"},
+	"interfaces/interface-range/0/gigether-options/ieee-802.3ad/bundle": {"string"},
 	"interfaces/interface-range/0/member": {"empty array", "array"},
 	"interfaces/interface-range/0/member/0": {"object"},
 	"interfaces/interface-range/0/member/0/name": {"number", "string"},
@@ -335,7 +345,8 @@ _read_shapes := {
 	"interfaces/interface-range/0/unit/0/family/ethernet-switching": {"empty object", "flag", "object"},
 	"interfaces/interface-range/0/unit/0/family/ethernet-switching/interface-mode": {"string"},
 	"interfaces/interface-range/0/unit/0/family/ethernet-switching/port-mode": {"string"},
-	"interfaces/interface-range/0/unit/0/family/ethernet-switching/storm-control": {"string"},
+	"interfaces/interface-range/0/unit/0/family/ethernet-switching/storm-control": {"empty object", "flag", "object", "string"},
+	"interfaces/interface-range/0/unit/0/family/ethernet-switching/storm-control/profile-name": {"string"},
 	"interfaces/interface-range/0/unit/0/family/ethernet-switching/vlan": {"empty object", "flag", "object"},
 	"interfaces/interface-range/0/unit/0/family/ethernet-switching/vlan/members": {"empty array", "array", "number", "string"},
 	"interfaces/interface-range/0/unit/0/family/ethernet-switching/vlan/members/0": {"number", "string"},
@@ -496,11 +507,131 @@ _read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _lev
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent; nor is a tree
+# with a group in force that is not merged)
 _full if {
 	input.collection_status.config == "ok"
-	is_object(_cfg.system)
-	_has_statement(_cfg.system)
+	_has_statement(_at(["system"]))
+	count(_groups_not_merged) == 0
+}
+
+# ── configuration groups ─────────────────────────────────────────────────────────────────────────
+# `| display inheritance` puts the statements of every applied group where they take effect. Without it they stand under
+# groups, where no rule looks, so "not configured" would be wrong. A group in force (apply-groups, at any level) is merged
+# when each of its statements, at the places where it applies, is also in the configuration itself; what the statement says
+# there may differ (the configuration wins over the group). Whether apply-groups is still printed does not matter. An
+# applied group whose definition is not in the document cannot be checked and counts as not merged.
+_groups_not_merged contains name if {
+	some [place, name] in _groups_in_force
+	not startswith(name, "$")
+	not _merged(place, name)
+}
+
+# "${node}", "${re}": one of the node or routing-engine groups is in force, which one is not in the document
+_groups_not_merged contains name if {
+	some [place, name] in _groups_in_force
+	startswith(name, "$")
+	count([g | some g in _groups_defined; regex.match(`^(node|re|member)[0-9]+$`, g); _merged(place, g)]) == 0
+}
+
+_groups_in_force contains [[], name] if some name in _names_applied(_cfg)
+
+_groups_in_force contains [_segments(_cfg, p), name] if {
+	_cfg.groups
+	walk(_cfg, [p, x])
+	count(p) > 0
+	p[0] != "groups"
+	is_object(x)
+	some name in _names_applied(x)
+}
+
+_names_applied(x) := {n |
+	v := _get(x, ["apply-groups"])
+	some n in array.concat([e | some e in v], [v | is_string(v)])
+}
+
+# [group, the place of one of its statements]: keys, and "[name]" for an entry of a list
+_group_statements contains [g.name, _segments(g, p)] if {
+	some g in _get(_cfg, ["groups"])
+	is_object(g)
+	walk(g, [p, v])
+	_statement(p, v)
+	not _switched_off(g, p)
+}
+
+_groups_defined := {g.name | some g in _get(_cfg, ["groups"])}
+
+_statement(p, v) if {
+	is_string(p[count(p) - 1])
+	not p[count(p) - 1] in {"name", "list_name", "address"}
+	not is_object(v)
+	count([s | some s in p; is_string(s); startswith(s, "@")]) == 0
+	count([e | is_array(v); some e in v; is_object(e)]) == 0
+}
+
+_switched_off(o, p) if {
+	some i, k in p
+	_inactive_step(o, array.slice(p, 0, i), k)
+}
+
+_segments(o, p) := [s | some i, k in p; s := _segment(o, array.slice(p, 0, i + 1), k)]
+
+_segment(_, _, k) := k if is_string(k)
+
+_segment(o, p, k) := sprintf("[%v]", [_row_name(object.get(o, p, null))]) if is_number(k)
+
+_row_name(x) := n if {
+	is_object(x)
+	n := [v | some k in ["name", "list_name", "address"]; v := x[k]][0]
+} else := ""
+
+_places := {_segments(_cfg, p) |
+	count(_groups_in_force) > 0
+	some top, sub in _cfg
+	not top in {"groups", "apply-groups"}
+	walk(sub, [below, _])
+	p := array.concat([top], below)
+}
+
+_merged(place, name) if {
+	name in _groups_defined
+	every s in {s | some [g, s] in _group_statements; g == name} { _statement_merged(place, s) }
+}
+
+# the statement does not apply at this place
+_statement_merged(place, s) if not _starts_at(place, s)
+
+_statement_merged(place, s) if {
+	_starts_at(place, s)
+	target := array.concat(place, array.slice(s, count(place), count(s)))
+	wild := [i | some i, seg in target; startswith(seg, "[<")]
+	_present(target, wild)
+}
+
+_starts_at(place, s) if {
+	count(s) > count(place)
+	every i, seg in place { _segment_matches(s[i], seg) }
+}
+
+_present(target, wild) if {
+	count(wild) == 0
+	target in _places
+}
+
+# a name in "<...>" stands for every entry that matches it: each of them must hold the statement
+_present(target, wild) if {
+	count(wild) > 0
+	n := max(wild) + 1
+	matches := {q | some q in _places; count(q) == n; every i, seg in q { _segment_matches(target[i], seg) }}
+	every q in matches { array.concat(q, array.slice(target, n, count(target))) in _places }
+}
+
+_segment_matches(want, seg) if want == seg
+
+_segment_matches(want, seg) if {
+	startswith(want, "[<")
+	startswith(seg, "[")
+	glob.match(trim_suffix(trim_prefix(want, "[<"), ">]"), [], trim_suffix(trim_prefix(seg, "["), "]"))
 }
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
@@ -691,7 +822,7 @@ _users := _entries(["system", "login", "user"])
 
 # every account is assigned a login class (a configured class or a Junos predefined class)
 _users_have_class if {
-	is_object(_at(["system", "login"]))
+	_has_statement(_at(["system", "login"]))
 	every u in _users {
 		cl := _str_in(u, ["class"])
 		cl in (_class_names | _builtin_classes)
@@ -824,6 +955,8 @@ _ntp_authenticated(types) if {
 _cos_interfaces := _entries(["class-of-service", "interfaces"]) if is_array(_at(["class-of-service", "interfaces"]))
 
 _cos_interfaces := _entries(["class-of-service", "interfaces", "interface"]) if not is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := [] if _at(["class-of-service", "interfaces"]) == [null]
 
 # ── interfaces / filters ───────────────────────────────────────────────────────────────────────
 _ifaces := _entries(["interfaces", "interface"])
@@ -1017,9 +1150,14 @@ _storm_ok(n) if {
 	units := [e | some i in _if_objs(n); some u in _units(i); e := _esw(u)]
 	count(units) > 0
 	every e in units {
-		_storm_profile_ok(_str_in(e, ["storm-control"]))
+		_storm_profile_ok(_storm_profile(e))
 	}
 }
+
+# storm-control <profile> is {"profile-name": ...} in display json, the name itself in the simplified form
+_storm_profile(e) := p if {
+	p := _str_in(e, ["storm-control", "profile-name"])
+} else := _str_in(e, ["storm-control"])
 
 _storm_profile_ok(p) if p == "default"
 
@@ -1047,7 +1185,9 @@ _oam_or_lag(n) if {
 
 _oam_or_lag(n) if {
 	some i in _if_objs(n)
-	startswith(_str_in(i, ["ether-options", "802.3ad", "bundle"]), "ae")
+	some opts in ["ether-options", "gigether-options"] # the statement 802.3ad is ieee-802.3ad in display json
+	some lag in ["ieee-802.3ad", "802.3ad"]
+	startswith(_str_in(i, [opts, lag, "bundle"]), "ae")
 }
 
 _oam_or_lag(n) if {
@@ -1189,6 +1329,8 @@ else := "JUEX-L2-000010: Not_a_Finding" if r_juex_l2_000010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000010", concat(", ", missing_r_juex_l2_000010)]) if count(missing_r_juex_l2_000010) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); finger, ftp, rlogin, telnet, xnm-clear-text, tftp, rest http and web-management (J-Web) must not be enabled (an inactive stanza is not enabled); and input.attest.unnecessary_services_disabled must be true (no other unnecessary service is enabled)", ["JUEX-L2-000010", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-L2-000010: check failed — finger, ftp, rlogin, telnet, xnm-clear-text, tftp, rest http and web-management (J-Web) must not be enabled (an inactive stanza is not enabled); and input.attest.unnecessary_services_disabled must be true (no other unnecessary service is enabled)"
 
 finding_r_juex_l2_000010 := {
@@ -1242,6 +1384,8 @@ else := "JUEX-L2-000020: Not_a_Finding" if r_juex_l2_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000020", concat(", ", missing_r_juex_l2_000020)]) if count(missing_r_juex_l2_000020) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared user-facing interface must have 802.1X or MAC RADIUS (with a RADIUS server) or a static MAC bypass entry", ["JUEX-L2-000020", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-L2-000020: check failed — every declared user-facing interface must have 802.1X or MAC RADIUS (with a RADIUS server) or a static MAC bypass entry"
 
 finding_r_juex_l2_000020 := {
@@ -1280,6 +1424,8 @@ detail_r_juex_l2_000030 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-L2-000030: Not_a_Finding" if r_juex_l2_000030
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000030", concat(", ", missing_r_juex_l2_000030)]) if count(missing_r_juex_l2_000030) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); MVRP (the only dynamic VLAN registration protocol on Junos; it has no message authentication) must not be configured", ["JUEX-L2-000030", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-L2-000030: check failed — MVRP (the only dynamic VLAN registration protocol on Junos; it has no message authentication) must not be configured"
 
@@ -1464,6 +1610,8 @@ else := "JUEX-L2-000070: Not_a_Finding" if r_juex_l2_000070
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000070", concat(", ", missing_r_juex_l2_000070)]) if count(missing_r_juex_l2_000070) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared user-facing interface must have 802.1X or MAC RADIUS (with a RADIUS server) or a static MAC bypass entry", ["JUEX-L2-000070", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-L2-000070: check failed — every declared user-facing interface must have 802.1X or MAC RADIUS (with a RADIUS server) or a static MAC bypass entry"
 
 finding_r_juex_l2_000070 := {
@@ -1516,6 +1664,8 @@ else := "JUEX-L2-000080: Not_Applicable — STP port to an access-layer switch (
 else := "JUEX-L2-000080: Not_a_Finding" if r_juex_l2_000080
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000080", concat(", ", missing_r_juex_l2_000080)]) if count(missing_r_juex_l2_000080) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared interface to an access-layer switch must have no-root-port (Root Protection)", ["JUEX-L2-000080", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-L2-000080: check failed — every declared interface to an access-layer switch must have no-root-port (Root Protection)"
 
@@ -1611,6 +1761,8 @@ else := "JUEX-L2-000100: Not_Applicable — non-designated STP port (declared.no
 else := "JUEX-L2-000100: Not_a_Finding" if r_juex_l2_000100
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000100", concat(", ", missing_r_juex_l2_000100)]) if count(missing_r_juex_l2_000100) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared non-designated STP port must have bpdu-timeout-action block (Loop Protection)", ["JUEX-L2-000100", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-L2-000100: check failed — every declared non-designated STP port must have bpdu-timeout-action block (Loop Protection)"
 
@@ -1819,6 +1971,8 @@ else := "JUEX-L2-000150: Not_a_Finding" if r_juex_l2_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000150", concat(", ", missing_r_juex_l2_000150)]) if count(missing_r_juex_l2_000150) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every ethernet-switching unit of each declared user-facing interface must apply a storm-control profile (configured with a bandwidth level/percentage for all traffic, broadcast not excluded, or the default profile); and input.attest.storm_control_thresholds_appropriate must be true (the storm-control thresholds suit the target network)", ["JUEX-L2-000150", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-L2-000150: check failed — every ethernet-switching unit of each declared user-facing interface must apply a storm-control profile (configured with a bandwidth level/percentage for all traffic, broadcast not excluded, or the default profile); and input.attest.storm_control_thresholds_appropriate must be true (the storm-control thresholds suit the target network)"
 
 finding_r_juex_l2_000150 := {
@@ -1912,6 +2066,8 @@ else := "JUEX-L2-000170: Not_a_Finding" if r_juex_l2_000170
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000170", concat(", ", missing_r_juex_l2_000170)]) if count(missing_r_juex_l2_000170) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); where STP is required (declared), RSTP or MSTP must be configured", ["JUEX-L2-000170", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-L2-000170: check failed — where STP is required (declared), RSTP or MSTP must be configured"
 
 finding_r_juex_l2_000170 := {
@@ -1965,6 +2121,8 @@ else := "JUEX-L2-000180: Not_a_Finding" if r_juex_l2_000180
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000180", concat(", ", missing_r_juex_l2_000180)]) if count(missing_r_juex_l2_000180) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared fiber interswitch interface must run OAM link-fault-management or be a LAG member", ["JUEX-L2-000180", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-L2-000180: check failed — every declared fiber interswitch interface must run OAM link-fault-management or be a LAG member"
 
 finding_r_juex_l2_000180 := {
@@ -2003,6 +2161,8 @@ detail_r_juex_l2_000190 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-L2-000190: Not_a_Finding" if r_juex_l2_000190
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000190", concat(", ", missing_r_juex_l2_000190)]) if count(missing_r_juex_l2_000190) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every disabled access interface not configured for 802.1X must be only in the declared unused VLAN, and that VLAN must not be on any trunk", ["JUEX-L2-000190", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-L2-000190: check failed — every disabled access interface not configured for 802.1X must be only in the declared unused VLAN, and that VLAN must not be on any trunk"
 
@@ -2059,6 +2219,8 @@ else := "JUEX-L2-000200: Not_Applicable — L2 control-traffic VLAN (declared.l2
 else := "JUEX-L2-000200: Not_a_Finding" if r_juex_l2_000200
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000200", concat(", ", missing_r_juex_l2_000200)]) if count(missing_r_juex_l2_000200) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no access interface may be a member of a declared L2 control-traffic VLAN", ["JUEX-L2-000200", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-L2-000200: check failed — no access interface may be a member of a declared L2 control-traffic VLAN"
 
@@ -2117,6 +2279,8 @@ else := "JUEX-L2-000210: Not_a_Finding" if r_juex_l2_000210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000210", concat(", ", missing_r_juex_l2_000210)]) if count(missing_r_juex_l2_000210) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); trunks not declared as needing the default VLAN must not carry it (default, VLAN 1 or all)", ["JUEX-L2-000210", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-L2-000210: check failed — trunks not declared as needing the default VLAN must not carry it (default, VLAN 1 or all)"
 
 finding_r_juex_l2_000210 := {
@@ -2157,6 +2321,8 @@ detail_r_juex_l2_000220 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-L2-000220: Not_a_Finding" if r_juex_l2_000220
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000220", concat(", ", missing_r_juex_l2_000220)]) if count(missing_r_juex_l2_000220) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); the default VLAN (default / vlan-id 1) must not have an l3-interface (management access)", ["JUEX-L2-000220", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-L2-000220: check failed — the default VLAN (default / vlan-id 1) must not have an l3-interface (management access)"
 
@@ -2211,6 +2377,8 @@ else := "JUEX-L2-000230: Not_a_Finding" if r_juex_l2_000230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000230", concat(", ", missing_r_juex_l2_000230)]) if count(missing_r_juex_l2_000230) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no declared user-facing interface may be configured as a trunk", ["JUEX-L2-000230", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-L2-000230: check failed — no declared user-facing interface may be configured as a trunk"
 
 finding_r_juex_l2_000230 := {
@@ -2261,6 +2429,8 @@ else := "JUEX-L2-000240: Not_a_Finding" if r_juex_l2_000240
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000240", concat(", ", missing_r_juex_l2_000240)]) if count(missing_r_juex_l2_000240) > 0
 
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no native-vlan-id on trunks, or each native VLAN is configured, is not VLAN 1, and is attested unique", ["JUEX-L2-000240", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+
 else := "JUEX-L2-000240: check failed — no native-vlan-id on trunks, or each native VLAN is configured, is not VLAN 1, and is attested unique"
 
 finding_r_juex_l2_000240 := {
@@ -2303,6 +2473,8 @@ detail_r_juex_l2_000250 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-L2-000250: Not_a_Finding" if r_juex_l2_000250
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-L2-000250", concat(", ", missing_r_juex_l2_000250)]) if count(missing_r_juex_l2_000250) > 0
+
+else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no access interface may be in a VLAN configured as native on any trunk", ["JUEX-L2-000250", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
 
 else := "JUEX-L2-000250: check failed — no access interface may be in a VLAN configured as native on any trunk"
 

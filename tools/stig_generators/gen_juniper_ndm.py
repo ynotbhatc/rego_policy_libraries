@@ -162,7 +162,7 @@ def logging_all(facs, expect):
 
 
 def ext_syslog(n, expect):
-    return M([[f"count(_audit_hosts) >= {n}"]], expect,
+    return M([[f"count({{_name(h) | some h in _audit_hosts}}) >= {n}"]], expect,
              [Fx(lambda c: c["system"]["syslog"].__setitem__("host", c["system"]["syslog"]["host"][:n - 1])),
               Fx(lambda c: [h.__setitem__("contents", [{"name": "any", "warning": [None]}])
                             for h in c["system"]["syslog"]["host"]]),
@@ -213,7 +213,7 @@ def aaa_server():
 
 
 def ntp_two():
-    return M([["count(_ntp_servers) >= 2"]], "at least two NTP servers (primary and secondary) must be configured",
+    return M([["count({_name(s) | some s in _ntp_servers}) >= 2"]], "at least two NTP servers (primary and secondary) must be configured",
              [Fx(lambda c: c["system"]["ntp"].__setitem__("server", c["system"]["ntp"]["server"][:1])),
               D("system.ntp")], reads="system.ntp.server[]")
 
@@ -356,7 +356,7 @@ def ex_rules():
                                [D("snmp.health-monitor"), S("snmp.health-monitor.falling-threshold", 80)],
                                reads="snmp.health-monitor, chassis.disk-partition[/var].level[]",
                                pass_cases=[seq(D("snmp.health-monitor"), S("chassis", {"disk-partition": [{"name": "/var", "level": [
-                                   {"name": "full", "free-space": {"value": 10, "percent": [None]}},
+                                   {"name": "full", "free-space": {"thres-free": 10, "percent": [None]}},
                                    {"name": "high", "free-space": {"value": 20, "percent": [None]}}]}]}))]),
                              "audit_storage_alert_thresholds_appropriate",
                              "the alert thresholds suit the environment and alerts reach the administrators"),
@@ -499,11 +499,12 @@ _health_monitor_ok if {
 }
 
 # chassis disk-partition /var: free-space <n> percent at levels high and full, high >= full.
-# The number is read from the free-space object's one numeric member beside the "percent" flag.
+# free-space is {"thres-free": <n>, "percent": [null]} in display json ("mb" instead of "percent": no share of the
+# partition can be told from it, so it does not satisfy the rule), {"value": <n>, "percent": ...} in the simplified form.
 _free_pct(l) := n if {
 	fs := _get(l, ["free-space"])
 	_on_in(fs, ["percent"])
-	ns := [x | some k in _active_keys(fs); k != "percent"; x := _num(fs[k])]
+	ns := [x | some k in ["thres-free", "value"]; x := _n_in(fs, [k])]
 	count(ns) == 1
 	n := ns[0]
 }
@@ -542,6 +543,14 @@ def ex_probes():
         # NETCONF absent passes only on a whole-tree fetch
         ("JUEX-NM-000010", seq(D("system.services.netconf"),
                                lambda g: {**g, "collection_status": {"config": "partial"}}), "Open"),
+        ("JUEX-NM-000420", seq(D("snmp.health-monitor"), S("chassis", {"disk-partition": [{"name": "/var", "level": [
+            {"name": "full", "free-space": {"thres-free": 500, "mb": [None]}},
+            {"name": "high", "free-space": {"thres-free": 1000, "mb": [None]}}]}]})), "Open"),
+        # the same server twice is one server; an empty login stanza assigns no class
+        ("JUEX-NM-000430", S("system.ntp.server", [{"name": "192.0.2.31", "key": 1}, {"name": "192.0.2.31", "key": 2}]), "Open"),
+        ("JUEX-NM-000670", S("system.syslog.host", [{"name": "192.0.2.10", "contents": AUDIT_CONTENTS}] * 2), "Open"),
+        ("JUEX-NM-000450", S("system.login", {}), "Open"),
+        ("JUEX-NM-000450", S("system.login", [None]), "Open"),
         # free-space 0 percent at level full alerts only once the disk is already full (a disabling value)
         ("JUEX-NM-000420", seq(D("snmp.health-monitor"), S("chassis", {"disk-partition": [{"name": "/var", "level": [
             {"name": "full", "free-space": {"value": 0, "percent": [None]}},
@@ -630,7 +639,7 @@ _aaa_first_n(n) if {
 	order := _strs(["system", "authentication-order"])
 	k := order[0]
 	k in object.keys(_aaa_kinds)
-	count(_entries(["system", _aaa_kinds[k]])) >= n
+	count({_name(s) | some s in _entries(["system", _aaa_kinds[k]])}) >= n
 }
 
 # syslog archive size and files set (global, or on a file)
@@ -811,6 +820,8 @@ def router_probes():
     return [
         ("JUNI-ND-001120", S("snmp", {"community": ["public"]}), "Open"),        # wrongly typed: not "SNMP absent"
         ("JUNI-ND-001130", S("snmp", {"community": {"name": "public"}}), "Open"),
+        ("JUNI-ND-001020", S("system.ntp.server", [{"name": "192.0.2.31"}, {"name": "192.0.2.31"}]), "Open"),
+        ("JUNI-ND-001440", S("system.syslog.host", [{"name": "192.0.2.10", "contents": AUDIT_CONTENTS}] * 2), "Open"),
         ("JUNI-ND-001030", lambda g: {**g, "config": {**g["config"], "system": {k: v for k, v in g["config"]["system"].items() if k != "time-zone"}}}, "Not_a_Finding"),
         ("JUNI-ND-000990", Fx(lambda c: [h.__setitem__("contents", [{"name": "any", "error": [None]}]) for h in c["system"]["syslog"]["host"]]), "Not_a_Finding"),
         ("JUNI-ND-000990", Fx(lambda c: [h.__setitem__("contents", [{"name": "authorization", "info": [None]}]) for h in c["system"]["syslog"]["host"]]), "Open"),
@@ -876,7 +887,7 @@ _console_logs(fac, floor) if {
 }
 
 _users_on_defined_classes if {
-	is_object(_at(["system", "login"]))
+	_has_statement(_at(["system", "login"]))
 	every u in _users {
 		_user_class_ok(u)
 	}
@@ -1004,13 +1015,18 @@ _ver_ok if {
 	to_number(_ver_parts[4]) >= 46
 }
 
+# no-tcp-reset is the word drop-all-tcp or drop-tcp-with-syn-only in display json, an object in the simplified form
+_no_tcp_reset_all if _str(["system", "internet-options", "no-tcp-reset"]) == "drop-all-tcp"
+
+_no_tcp_reset_all if _on(["system", "internet-options", "no-tcp-reset", "drop-all-tcp"])
+
 _dos_options if {
 	every p in [["system", "no-redirects"], ["system", "no-ping-record-route"], ["system", "no-ping-time-stamp"],
 		["system", "internet-options", "no-ipip-path-mtu-discovery"], ["system", "internet-options", "no-source-quench"],
-		["system", "internet-options", "tcp-drop-synfin-set"], ["system", "internet-options", "no-ipv6-path-mtu-discovery"],
-		["system", "internet-options", "no-tcp-reset", "drop-all-tcp"]] {
+		["system", "internet-options", "tcp-drop-synfin-set"], ["system", "internet-options", "no-ipv6-path-mtu-discovery"]] {
 		_on(p)
 	}
+	_no_tcp_reset_all
 	_n(["system", "internet-options", "icmpv4-rate-limit", "packet-rate"]) > 0
 	_n(["system", "internet-options", "icmpv6-rate-limit", "packet-rate"]) > 0
 }
@@ -1283,7 +1299,7 @@ def srx_base():
                         "internet-options": {"icmpv4-rate-limit": {"packet-rate": 50}, "icmpv6-rate-limit": {"packet-rate": 50},
                                              "no-ipip-path-mtu-discovery": [None], "no-source-quench": [None],
                                              "tcp-drop-synfin-set": [None], "no-ipv6-path-mtu-discovery": [None],
-                                             "no-tcp-reset": {"drop-all-tcp": [None]}}})
+                                             "no-tcp-reset": "drop-all-tcp"}})
     c["snmp"]["v3"]["notify-filter"] = [{"name": "device-traps", "oid": [{"name": "jnxChassisTraps", "include": [None]}]}]
     c["chassis"] = {"cluster": {"reth-count": 2}}
     c["interfaces"]["interface"].append({"name": "lo0", "unit": [{"name": 0, "family": {
@@ -1298,6 +1314,8 @@ def srx_base():
 
 def srx_probes():
     return [
+        ("JUSX-DM-000162", S("system.internet-options.no-tcp-reset", {"drop-all-tcp": [None]}), "Not_a_Finding"),    # simplified form
+        ("JUSX-DM-000162", S("system.internet-options.no-tcp-reset", "drop-tcp-with-syn-only"), "Open"),
         ("JUSX-DM-000146", S("snmp", {"community": ["public"]}), "Open"),        # wrongly typed: not "SNMP absent"
         ("JUSX-DM-000149", S("snmp", {"v3": {"usm": {"local-engine": {"user": {"name": "nms"}}}}}), "Open"),
         ("JUSX-DM-000001", S(f"{SSH}.connection-limit", 11), "Open"),

@@ -1453,7 +1453,7 @@ test_r_juex_nm_000420_evidence_missing_1 if {
 }
 
 test_r_juex_nm_000420_pass_2 if {
-	juniper_ex_switches_ndm.core.status_r_juex_nm_000420 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/snmp/health-monitor"]), {"config": {"chassis": {"disk-partition": [{"name": "/var", "level": [{"name": "full", "free-space": {"value": 10, "percent": [null]}}, {"name": "high", "free-space": {"value": 20, "percent": [null]}}]}]}}}) with juniper_ex_switches_ndm.core._config_readable as true
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000420 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/snmp/health-monitor"]), {"config": {"chassis": {"disk-partition": [{"name": "/var", "level": [{"name": "full", "free-space": {"thres-free": 10, "percent": [null]}}, {"name": "high", "free-space": {"value": 20, "percent": [null]}}]}]}}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
 test_r_juex_nm_000430_pass if {
@@ -2351,69 +2351,89 @@ test_differential_16_r_juex_nm_000010 if {
 }
 
 test_differential_17_r_juex_nm_000420 if {
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000420 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/health-monitor"]), {"config": {"chassis": {"disk-partition": [{"name": "/var", "level": [{"name": "full", "free-space": {"thres-free": 500, "mb": [null]}}, {"name": "high", "free-space": {"thres-free": 1000, "mb": [null]}}]}]}}}) with juniper_ex_switches_ndm.core._config_readable as true
+}
+
+test_differential_18_r_juex_nm_000430 if {
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000430 == "Open" with input as object.union(green_fixture, {"config": {"system": {"ntp": {"server": [{"name": "192.0.2.31", "key": 1}, {"name": "192.0.2.31", "key": 2}]}}}}) with juniper_ex_switches_ndm.core._config_readable as true
+}
+
+test_differential_19_r_juex_nm_000670 if {
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000670 == "Open" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "info": [null]}]}, {"name": "192.0.2.10", "contents": [{"name": "any", "info": [null]}]}]}}}}) with juniper_ex_switches_ndm.core._config_readable as true
+}
+
+test_differential_20_r_juex_nm_000450 if {
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000450 == "Open" with input as json.remove(green_fixture, ["config/system/login/message", "config/system/login/retry-options", "config/system/login/password", "config/system/login/class", "config/system/login/user"]) with juniper_ex_switches_ndm.core._config_readable as true
+}
+
+test_differential_21_r_juex_nm_000450 if {
+	juniper_ex_switches_ndm.core.status_r_juex_nm_000450 == "Open" with input as object.union(green_fixture, {"config": {"system": {"login": [null]}}}) with juniper_ex_switches_ndm.core._config_readable as true
+}
+
+test_differential_22_r_juex_nm_000420 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000420 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/health-monitor"]), {"config": {"chassis": {"disk-partition": [{"name": "/var", "level": [{"name": "full", "free-space": {"value": 0, "percent": [null]}}, {"name": "high", "free-space": {"value": 20, "percent": [null]}}]}]}}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_18_r_juex_nm_000420 if {
+test_differential_23_r_juex_nm_000420 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000420 == "Open" with input as object.union(json.remove(green_fixture, ["config/snmp/health-monitor"]), {"config": {"chassis": {"disk-partition": [{"name": "/var", "level": [{"name": "full", "free-space": "10 percent"}, {"name": "high", "free-space": {"value": 20, "percent": [null]}}]}]}}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_19_r_juex_nm_000090 if {
+test_differential_24_r_juex_nm_000090 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000090 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"login": {"message": "YOU ARE ACCESSING A U.S. GOVERNMENT (USG) INFORMATION SYSTEM (IS) THAT IS PROVIDED FOR USG-AUTHORIZED USE ONLY. BY USING THIS IS (WHICH INCLUDES ANY DEVICE ATTACHED TO THIS IS), YOU CONSENT TO THE FOLLOWING CONDITIONS:  -THE USG ROUTINELY INTERCEPTS AND MONITORS COMMUNICATIONS ON THIS IS FOR PURPOSES INCLUDING, BUT NOT LIMITED TO, PENETRATION TESTING, COMSEC MONITORING, NETWORK OPERATIONS AND DEFENSE, PERSONNEL MISCONDUCT (PM), LAW ENFORCEMENT (LE), AND COUNTERINTELLIGENCE (CI) INVESTIGATIONS.  -AT ANY TIME, THE USG MAY INSPECT AND SEIZE DATA STORED ON THIS IS.  -COMMUNICATIONS USING, OR DATA STORED ON, THIS IS ARE NOT PRIVATE, ARE SUBJECT TO ROUTINE MONITORING, INTERCEPTION, AND SEARCH, AND MAY BE DISCLOSED OR USED FOR ANY USG-AUTHORIZED PURPOSE.  -THIS IS INCLUDES SECURITY MEASURES (E.G., AUTHENTICATION AND ACCESS CONTROLS) TO PROTECT USG INTERESTS--NOT FOR YOUR PERSONAL BENEFIT OR PRIVACY.  -NOTWITHSTANDING THE ABOVE, USING THIS IS DOES NOT CONSTITUTE CONSENT TO PM, LE OR CI INVESTIGATIVE SEARCHING OR MONITORING OF THE CONTENT OF PRIVILEGED COMMUNICATIONS, OR WORK PRODUCT, RELATED TO PERSONAL REPRESENTATION OR SERVICES BY ATTORNEYS, PSYCHOTHERAPISTS, OR CLERGY, AND THEIR ASSISTANTS. SUCH COMMUNICATIONS AND WORK PRODUCT ARE PRIVATE AND CONFIDENTIAL. SEE USER AGREEMENT FOR DETAILS."}}}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_20_r_juex_nm_000090 if {
+test_differential_25_r_juex_nm_000090 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000090 == "Open" with input as object.union(green_fixture, {"config": {"system": {"login": {"message": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions:\\n\\n-The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.\\n\\n-At any time, the USG may inspect and seize data stored on this IS.\\n\\n-Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.\\n\\n-This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.\\n\\n-Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confi"}}}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_21_r_juex_nm_000090 if {
+test_differential_26_r_juex_nm_000090 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000090 == "Open" with input as object.union(json.remove(green_fixture, ["config/system/login/message"]), {"config": {"system": {"login": {"announcement": "You are accessing a U.S. Government (USG) Information System (IS) that is provided for USG-authorized use only. By using this IS (which includes any device attached to this IS), you consent to the following conditions:\\n\\n-The USG routinely intercepts and monitors communications on this IS for purposes including, but not limited to, penetration testing, COMSEC monitoring, network operations and defense, personnel misconduct (PM), law enforcement (LE), and counterintelligence (CI) investigations.\\n\\n-At any time, the USG may inspect and seize data stored on this IS.\\n\\n-Communications using, or data stored on, this IS are not private, are subject to routine monitoring, interception, and search, and may be disclosed or used for any USG-authorized purpose.\\n\\n-This IS includes security measures (e.g., authentication and access controls) to protect USG interests--not for your personal benefit or privacy.\\n\\n-Notwithstanding the above, using this IS does not constitute consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product, related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications and work product are private and confidential. See User Agreement for details."}}}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_22_r_juex_nm_000640 if {
+test_differential_27_r_juex_nm_000640 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000640 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"groups": [{"name": "aaa", "system": {"authentication-order": ["radius"]}}]}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_23_r_juex_nm_000640 if {
+test_differential_28_r_juex_nm_000640 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000640 == "Open" with input as object.union(json.remove(green_fixture, ["config/system/authentication-order"]), {"config": {"groups": [{"name": "aaa", "system": {"authentication-order": ["radius"]}}]}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_24_r_juex_nm_000670 if {
+test_differential_29_r_juex_nm_000670 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000670 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "info": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "info": [null]}, {"name": "any", "@": {"inactive": true}}], "structured-data": {}}]}}}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_25_r_juex_nm_000670 if {
+test_differential_30_r_juex_nm_000670 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000670 == "Open" with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "info": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "info": [null]}], "structured-data": {}, "@": {"inactive": true}}]}}}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_26_r_juex_nm_000010 if {
+test_differential_31_r_juex_nm_000010 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000010 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"connection-limit": "1"}}}}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_27_r_juex_nm_000010 if {
+test_differential_32_r_juex_nm_000010 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000010 == "Open" with input as json.remove(green_fixture, ["config/system/services/netconf/ssh/connection-limit"]) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_28_r_juex_nm_000010 if {
+test_differential_33_r_juex_nm_000010 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000010 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/system/services/netconf"]) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_29_r_juex_nm_000330 if {
+test_differential_34_r_juex_nm_000330 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000330 == "Open" with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$1$a$b"}}, {"name": "remote-auditor", "uid": 2015, "class": "auditor"}]}}}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_30_r_juex_nm_000060 if {
+test_differential_35_r_juex_nm_000060 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000060 == "Open" with input as object.union(green_fixture, {"declared": {"aaa_broker_assigns_authorization": "yes"}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_31_r_juex_nm_000060 if {
+test_differential_36_r_juex_nm_000060 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000060 == "Open" with input as object.union(green_fixture, {"declared": {"aaa_broker_assigns_authorization": null}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_32_r_juex_nm_000060 if {
+test_differential_37_r_juex_nm_000060 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000060 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/system/radius-server"]), {"declared": {"aaa_broker_assigns_authorization": true}}) with juniper_ex_switches_ndm.core._config_readable as true
 }
 
-test_differential_33_r_juex_nm_000930 if {
+test_differential_38_r_juex_nm_000930 if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000930 == "Open" with input as object.union(json.remove(green_fixture, ["config/system/radius-server"]), {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}, "declared": {"aaa_broker_assigns_authorization": true}}) with juniper_ex_switches_ndm.core._config_readable as true
 }

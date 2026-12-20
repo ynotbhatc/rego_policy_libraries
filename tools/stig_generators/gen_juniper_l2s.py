@@ -141,9 +141,14 @@ _storm_ok(n) if {
 	units := [e | some i in _if_objs(n); some u in _units(i); e := _esw(u)]
 	count(units) > 0
 	every e in units {
-		_storm_profile_ok(_str_in(e, ["storm-control"]))
+		_storm_profile_ok(_storm_profile(e))
 	}
 }
+
+# storm-control <profile> is {"profile-name": ...} in display json, the name itself in the simplified form
+_storm_profile(e) := p if {
+	p := _str_in(e, ["storm-control", "profile-name"])
+} else := _str_in(e, ["storm-control"])
 
 _storm_profile_ok(p) if p == "default"
 
@@ -171,7 +176,9 @@ _oam_or_lag(n) if {
 
 _oam_or_lag(n) if {
 	some i in _if_objs(n)
-	startswith(_str_in(i, ["ether-options", "802.3ad", "bundle"]), "ae")
+	some opts in ["ether-options", "gigether-options"] # the statement 802.3ad is ieee-802.3ad in display json
+	some lag in ["ieee-802.3ad", "802.3ad"]
+	startswith(_str_in(i, [opts, lag, "bundle"]), "ae")
 }
 
 _oam_or_lag(n) if {
@@ -250,12 +257,12 @@ def l2s_base():
                            {"name": "mgmt", "vlan-id": 50, "l3-interface": "irb.50"}]},
         "interfaces": {"interface": [
             {"name": "ge-0/0/0", "unit": [{"name": 0, "family": {"ethernet-switching": {
-                "interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]},
+                "interface-mode": "access", "vlan": {"members": ["users"]}, "storm-control": {"profile-name": "sc-level"}}}}]},
             {"name": "ge-0/0/1", "unit": [{"name": 0, "family": {"ethernet-switching": {
                 "vlan": {"members": ["users"]}, "storm-control": "sc-level"}}}]},
             {"name": "ge-0/0/5", "disable": [None], "unit": [{"name": 0, "family": {"ethernet-switching": {
                 "interface-mode": "access", "vlan": {"members": ["vlan_disabled"]}}}}]},
-            {"name": "xe-0/1/0", "ether-options": {"802.3ad": {"bundle": "ae0"}}},
+            {"name": "xe-0/1/0", "ether-options": {"ieee-802.3ad": {"bundle": "ae0"}}},
             {"name": "ae0", "native-vlan-id": 99, "aggregated-ether-options": {"lacp": {"active": [None]}},
              "unit": [{"name": 0, "family": {"ethernet-switching": {
                  "interface-mode": "trunk", "vlan": {"members": ["users", "servers", "mgmt"]}}}}]},
@@ -528,6 +535,18 @@ _disabled_unit_ok(x, uv) if {
 def l2s_probes():
     return [
         ("JUEX-L2-000040", cos_display_json(), "Not_a_Finding"),
+        # telnet only in an applied group that is not merged; a deactivated system stanza is not a whole tree
+        ("JUEX-L2-000010", Fx(lambda c: c.update({"groups": [{"name": "G", "system": {"services": {"telnet": [None]}}}], "apply-groups": ["G"]})), "Open"),
+        ("JUEX-L2-000010", S("system.@", {"inactive": True}), "Open"),
+        # the simplified form of the profile name, the implicit default profile, and a profile that does not exist
+        ("JUEX-L2-000150", Fx(lambda c: _unit(c, "ge-0/0/0").update({"storm-control": "sc-level"})), "Not_a_Finding"),
+        ("JUEX-L2-000150", Fx(lambda c: _unit(c, "ge-0/0/0").update({"storm-control": {"profile-name": "default"}})), "Not_a_Finding"),
+        ("JUEX-L2-000150", Fx(lambda c: _unit(c, "ge-0/0/0").update({"storm-control": {"profile-name": "missing"}})), "Open"),
+        # LAG membership in every spelling
+        ("JUEX-L2-000180", S("interfaces.interface.xe-0/1/0", {"name": "xe-0/1/0", "gigether-options": {"802.3ad": {"bundle": "ae0"}}}), "Not_a_Finding"),
+        ("JUEX-L2-000180", S("interfaces.interface.xe-0/1/0", {"name": "xe-0/1/0", "ether-options": {"802.3ad": "ae0"}}), "Not_a_Finding"),
+        ("JUEX-L2-000180", S("interfaces.interface.xe-0/1/0", {"name": "xe-0/1/0"}), "Open"),
+
         ("JUEX-L2-000020", decl(user_facing_interfaces="ge-0/0/0"), "Open"),           # wrong type
         # a wrongly typed unit list is not "no trunk"
         ("JUEX-L2-000210", Fx(lambda c: [i.__setitem__("unit", i["unit"][0]) for i in c["interfaces"]["interface"] if i["name"] == "ae0"]), "Open"),

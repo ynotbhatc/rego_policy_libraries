@@ -154,9 +154,7 @@ green_fixture := {
 					},
 				],
 				"default-policy": {
-					"deny-all": [
-						null,
-					],
+					"default-action": "deny-all",
 				},
 			},
 		},
@@ -583,12 +581,18 @@ test_r_jusx_ag_000128_pass if {
 }
 
 test_r_jusx_ag_000128_fail_1 if {
-	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000128 with input as object.union(json.remove(green_fixture, ["config/security/policies/default-policy/deny-all"]), {"config": {"security": {"policies": {"default-policy": {"permit-all": [null]}}}}}) with juniper_srx_sg_alg.core._config_readable as true
+	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000128 with input as object.union(json.remove(green_fixture, ["config/security/policies/default-policy/default-action"]), {"config": {"security": {"policies": {"default-policy": {"permit-all": [null]}}}}}) with juniper_srx_sg_alg.core._config_readable as true
 	f.status == "Open"
 	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000128_fail_2 if {
+	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000128 with input as object.union(green_fixture, {"config": {"security": {"policies": {"default-policy": {"default-action": "permit-all"}}}}}) with juniper_srx_sg_alg.core._config_readable as true
+	f.status == "Open"
+	regex.match("check failed|evidence invalid", f.detail)
+}
+
+test_r_jusx_ag_000128_fail_3 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000128 with input as object.union(json.remove(green_fixture, ["config/security/policies/default-policy"]), {"collection_status": {"config": "partial"}}) with juniper_srx_sg_alg.core._config_readable as true
 	f.status == "Open"
 	regex.match("check failed|evidence invalid", f.detail)
@@ -601,6 +605,10 @@ test_r_jusx_ag_000128_evidence_missing_1 if {
 }
 
 test_r_jusx_ag_000128_pass_2 if {
+	juniper_srx_sg_alg.core.status_r_jusx_ag_000128 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/security/policies/default-policy/default-action"]), {"config": {"security": {"policies": {"default-policy": {"deny-all": [null]}}}}}) with juniper_srx_sg_alg.core._config_readable as true
+}
+
+test_r_jusx_ag_000128_pass_3 if {
 	juniper_srx_sg_alg.core.status_r_jusx_ag_000128 == "Not_a_Finding" with input as json.remove(green_fixture, ["config/security/policies/default-policy"]) with juniper_srx_sg_alg.core._config_readable as true
 }
 

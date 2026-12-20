@@ -212,6 +212,64 @@ test_markers_at_read_paths_are_named if {
 	}
 }
 
+# a container without children is [null] in display json: family inet6;  protocols { ospf3; bgp; }
+test_empty_containers_are_readable if {
+	empty := {"inet": [null], "inet6": [null], "ethernet-switching": [null]}
+	cfg := {
+		"interfaces": {"interface": [{"name": "ge-0/0/7", "unit": [{"name": 0, "family": empty}]}, {"name": "lo0", "unit": [{"name": 0, "family": empty}]}]},
+		"protocols": {p: [null] | some p in ["bgp", "ospf", "ospf3", "isis", "rip", "ldp", "pim", "igmp-snooping", "rstp"]},
+		"routing-instances": {"instance": [{"name": "A", "protocols": {"bgp": [null], "ospf3": [null]}}]},
+		"class-of-service": {"interfaces": [null]},
+		"security": [null],
+		"snmp": [null],
+		"firewall": {"family": {"inet": [null], "inet6": [null]}},
+	}
+	data.stig.juniper_srx_sg_ndm.core._config_readable with input as {"config": cfg}
+}
+
+# ── configuration groups ─────────────────────────────────────────────────────────────────────────
+_telnet := {"system": {"services": {"telnet": {"connection-limit": 5}}}}
+
+_group := {"groups": [object.union({"name": "G"}, _telnet)], "apply-groups": ["G"]}
+
+# a group in force whose statements stand only under groups: nothing can be told from absence, as with a partial fetch
+test_a_group_that_is_not_merged_counts_as_a_partial_fetch if {
+	partial := object.union(green_fixture, {"collection_status": {"config": "partial"}})
+	_statuses(object.union(green_fixture, {"config": _group})) == _statuses(partial)
+}
+
+_range_group := {"name": "R", "interfaces": {"interface": [{"name": "<ge-*>", "unit": [{"name": "<*>", "family": {"inet": {"mtu": 1500}}}]}]}}
+
+_ge(family) := {"interfaces": {"interface": [{"name": "ge-0/0/1", "unit": [{"name": 0, "family": family}]}, {"name": "xe-0/0/1", "unit": [{"name": 0}]}]}}
+
+_group_cases := [
+	["applied, not merged", _group, {"G"}],
+	["merged", object.union(_group, _telnet), set()],
+	["merged, the configuration holds its own value", object.union(_group, {"system": {"services": {"telnet": {"connection-limit": 9}}}}), set()],
+	["two definitions of one name", {"groups": [{"name": "G", "system": {"host-name": "a"}}, object.union({"name": "G"}, _telnet)], "apply-groups": ["G"], "system": {"host-name": "a"}}, {"G"}],
+	["not applied", {"groups": _group.groups}, set()],
+	["apply-groups deactivated", object.union(_group, {"@apply-groups": {"inactive": true}}), set()],
+	["the statement deactivated in the group", {"apply-groups": ["G"], "groups": [{"name": "G", "system": {"services": {"telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}]}, set()],
+	["one name as text", {"groups": _group.groups, "apply-groups": "G"}, {"G"}],
+	["the definition is not in the document", {"apply-groups": ["G"]}, {"G"}],
+	["wildcard, not merged", object.union({"groups": [_range_group], "apply-groups": ["R"]}, _ge({"inet": {"address": []}})), {"R"}],
+	["wildcard, merged", object.union({"groups": [_range_group], "apply-groups": ["R"]}, _ge({"inet": {"mtu": 1500}})), set()],
+	["wildcard, nothing matches", {"groups": [_range_group], "apply-groups": ["R"], "system": {"host-name": "x"}}, set()],
+	["applied below the top, not merged", {"groups": [{"name": "L", "protocols": {"bgp": {"damping": [null]}}}], "protocols": {"bgp": {"apply-groups": ["L"]}}}, {"L"}],
+	["applied below the top, merged", {"groups": [{"name": "L", "protocols": {"bgp": {"damping": [null]}}}], "protocols": {"bgp": {"apply-groups": ["L"], "damping": [null]}}}, set()],
+	["node group, not merged", {"groups": [{"name": "node0", "system": {"host-name": "a"}}], "apply-groups": ["${node}"]}, {"${node}"}],
+	["node group, merged", {"groups": [{"name": "node0", "system": {"host-name": "a"}}], "apply-groups": ["${node}"], "system": {"host-name": "a"}}, set()],
+]
+
+test_groups_in_force_that_are_not_merged if {
+	wrong := [[name, got] |
+		some [name, cfg, want] in _group_cases
+		got := data.stig.juniper_srx_sg_ndm.core._groups_not_merged with input as {"config": cfg}
+		got != want
+	]
+	wrong == []
+}
+
 # ── the configuration itself ─────────────────────────────────────────────────────────────────────
 test_config_that_is_not_an_object_is_unreadable if {
 	every c in ["x", [], [green_fixture.config], 7, true, false] {

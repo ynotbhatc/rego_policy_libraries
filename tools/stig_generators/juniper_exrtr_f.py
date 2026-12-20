@@ -198,6 +198,11 @@ RULES = {
 }
 
 PROBES = [
+    ("JUEX-RT-000890", S("protocols.ldp.transport-address", {"router-id": N}), "Not_a_Finding"),
+    ("JUEX-RT-000890", S("protocols.ldp.transport-address", {"interface": N}), "Open"),
+    ("JUEX-RT-000890", S("protocols.ldp.transport-address", {"address": "198.51.100.99"}), "Open"),
+    # route-filter-list as display json prints it
+    ("JUEX-RT-000020", Fx(lambda c: [x.__setitem__("rf_list", x.pop("route-filter")) for x in c["policy-options"]["route-filter-list"]]), "Not_a_Finding"),
     # a list whose entries are all deactivated configures nothing
     ("JUEX-RT-000670", S(f"{VP}.protocols.igmp-snooping", [{"@": {"inactive": True}, "vlan": [{"name": "all"}]}]), "Open"),
     ("JUEX-RT-000780", seq(decl(multicast_asm=True), Fx(lambda c: c["protocols"]["pim"].pop("rp"))), "Not_a_Finding"),   # no RP: checked, passes

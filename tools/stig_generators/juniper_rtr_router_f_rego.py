@@ -16,7 +16,19 @@ _rt_rid_ok if _str(["routing-options", "router-id"]) in _rt_lo_addrs
 
 _rt_ldp_transport_ok(x) if not _get(x, ["transport-address"])
 
-_rt_ldp_transport_ok(x) if _rt_str(_get(x, ["transport-address"])) in ({"router-id"} | _rt_lo_addrs)
+# transport-address is {"router-id": [null]}, {"interface": [null]} or {"address": ...} in display json, the word or the
+# address itself in the simplified form
+_rt_ldp_transport_ok(x) if _str_in(x, ["transport-address"]) in ({"router-id"} | _rt_lo_addrs)
+
+_rt_ldp_transport_ok(x) if {
+	not _get(x, ["transport-address", "interface"])
+	_str_in(x, ["transport-address", "address"]) in _rt_lo_addrs
+}
+
+_rt_ldp_transport_ok(x) if {
+	not _get(x, ["transport-address", "interface"])
+	_on_in(x, ["transport-address", "router-id"])
+}
 
 _rt_ldp_ifs := {_rt_norm(_name(e)) | some x in _rt_proto("ldp"); some e in _entries_in(x, ["interface"])}
 
@@ -166,5 +178,8 @@ _rt_core_blocked(n) if {
 
 _rt_dst_set(t) := _rt_addrs(t, "destination-address") | {x | some pl in _rt_items(_rt_from(t), ["destination-prefix-list"]); some x in _rt_prefix_items(pl)}
 
+# mode loose is {"loose": [null]} in display json, the word in the simplified form; rpf-check without it is strict mode
 _rt_loose(n) if _str_in(_rt_unit(n), ["family", "inet", "rpf-check", "mode"]) == "loose"
+
+_rt_loose(n) if _on_in(_rt_unit(n), ["family", "inet", "rpf-check", "mode", "loose"])
 '''

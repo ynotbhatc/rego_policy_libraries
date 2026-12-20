@@ -85,7 +85,7 @@ _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "
 }''',
     "_collected": '''_collected(path) if object.get(input, path, null) != null''',
 }
-GATE = {"_config_readable", "_unreadable_paths"}
+GATE = {"_config_readable", "_unreadable_paths", "_groups_not_merged"}   # they judge the document, not a setting
 
 
 class Unclassified(SystemExit):
@@ -631,7 +631,9 @@ class Analysis:
             if self.identifier(path, needs):
                 kinds = kinds & SCALAR                   # an identifier
             # an entry of a list, or one value that the reader takes as an object too: it is found by its identifier
-            rows = [k for k in ROW_KEYS if self.identifier(path + (k,), needs)] if path[-1] == ROW or path + (ROW,) in needs or kinds & SCALAR else []
+            # (beside a plain value "address" is an ordinary leaf: transport-address {"address": ...} or {"router-id": ...})
+            row = path[-1] == ROW or path + (ROW,) in needs
+            rows = [k for k in (ROW_KEYS if row else ROW_KEYS[:2] if kinds & SCALAR else ()) if self.identifier(path + (k,), needs)]
             if rows:
                 kinds = kinds - {"flag", "empty object"}
             if path[0] == DEEP:                          # no table covers "any depth": the reader must judge every kind itself

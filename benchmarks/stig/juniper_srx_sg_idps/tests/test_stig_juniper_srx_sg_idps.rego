@@ -158,9 +158,7 @@ green_fixture := {
 					},
 				],
 				"default-policy": {
-					"deny-all": [
-						null,
-					],
+					"default-action": "deny-all",
 				},
 			},
 			"idp": {
