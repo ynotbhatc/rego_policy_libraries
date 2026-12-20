@@ -12,7 +12,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **A rule that passes when a setting is absent needs the whole configuration** (`collection_status.config` is `"ok"`) **with
   its groups resolved.** A setting that stood only in a configuration group was not seen, and the rule passed. Such a rule now
-  stays Open when an applied group says something about it, and names the group. Fetch the configuration with inheritance
+  stays Open when an applied group says something about it, and names the group; an interface range that is not expanded counts
+  the same way. Fetch the configuration with inheritance
   applied; the module headers say how.
 - **A value of a kind the rules cannot read leaves every rule Open and names the path.** An SNMP community, a root password
   hash or a BGP neighbor in the wrong container could hide its finding. The readable kinds are derived from the rules and
