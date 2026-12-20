@@ -75,7 +75,7 @@ test_environment if {
 		"deployments": [null, "none", [null]],
 		"users/0/environment_access/development": [null, "yes", []],
 		"users/0/environment_access/development/roles": [null, "admin", [null]],
-		"environments/qa/network/vlan_id": [null, 0, -1, "", {}, 5000],
+		"environments/qa/network/vlan_id": [null, 0, -1, "", {}, 5000, "20"],
 	} {
 		every v in values {
 			not _env(path, v)

@@ -200,14 +200,18 @@ network_separation_adequate if {
 	count(shared) == 0
 }
 
-# an 802.1Q VLAN id, or the name of the segment
+# an 802.1Q VLAN id, or the name of the segment. A number sent as text is neither: "10" would not equal the 10 of another
+# environment on the same VLAN.
 _vlan(v) if {
 	is_number(v)
 	v >= 1
 	v <= 4094
 }
 
-_vlan(v) if _text(v)
+_vlan(v) if {
+	_text(v)
+	not regex.match(`^\s*[0-9.+-]+\s*$`, v)
+}
 
 infrastructure_separation_adequate if {
 	# Verify production uses dedicated infrastructure
