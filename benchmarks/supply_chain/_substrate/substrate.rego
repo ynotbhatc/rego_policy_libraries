@@ -52,7 +52,23 @@ default sbom_ok := false
 
 sbom_ok if {
 	input.sbom.present == true
+	is_array(input.sbom.components)
 	count(input.sbom.components) > 0
+	every component in input.sbom.components {
+		_names_something(component)
+	}
+}
+
+# A component is an object with at least one value, or the name or purl as a text.
+_names_something(component) if {
+	is_object(component)
+	some value in component
+	value != null
+}
+
+_names_something(component) if {
+	is_string(component)
+	component != ""
 }
 
 default provenance_ok := false

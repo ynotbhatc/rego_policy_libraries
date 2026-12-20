@@ -25,7 +25,7 @@ import rego.v1
 default iam_policies_not_attached_to_users := false
 
 iam_policies_not_attached_to_users if {
-	count(input.iam_user_attached_policies) == 0
+	_collected_empty(input.iam_user_attached_policies)
 }
 
 # CIS 1.2 - MFA must be turned on for all IAM users that have a console password
@@ -33,15 +33,31 @@ default mfa_enabled_for_console_users := false
 
 mfa_enabled_for_console_users if {
 	is_object(input.iam_users)
-	count([name | some name, user in input.iam_users; user.console_access == true; user.mfa_enabled != true]) == 0
+	every user in input.iam_users {
+		_console_user_ok(user)
+	}
 }
+
+_console_user_ok(user) if user.console_access == false
+
+_console_user_ok(user) if {
+	user.console_access == true
+	user.mfa_enabled == true
+}
+
+# Nothing found, as a list or a map; an empty text is not an inventory.
+_collected_empty(x) if x in [[], {}]
 
 # CIS 1.3 - credentials unused for 90 days or greater must be turned off
 default old_credentials_disabled := false
 
 old_credentials_disabled if {
 	is_object(input.iam_users)
-	count([name | some name, user in input.iam_users; user.last_used; days_since_last_used(user.last_used) >= 90]) == 0
+
+	# last_used is an RFC 3339 time: a user without one, or with a text that is not a time, is not shown to be in use
+	every user in input.iam_users {
+		days_since_last_used(user.last_used) < 90
+	}
 }
 
 days_since_last_used(last_used) := days if {
@@ -54,7 +70,10 @@ days_since_last_used(last_used) := days if {
 default access_keys_rotated := false
 
 access_keys_rotated if {
-	count([key | key := input.iam_access_keys[_]; days_since_created(key.created_date) >= 90]) == 0
+	is_array(input.iam_access_keys)
+	every key in input.iam_access_keys {
+		days_since_created(key.created_date) < 90
+	}
 }
 
 days_since_created(created_date) := days if {
@@ -122,7 +141,7 @@ password_policy_max_age if {
 default no_root_access_keys := false
 
 no_root_access_keys if {
-	count(input.root_access_keys) == 0
+	_collected_empty(input.root_access_keys)
 }
 
 # CIS 1.13 - MFA must be turned on for the root account

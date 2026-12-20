@@ -43,7 +43,7 @@ mfa_enabled_non_privileged_users if {
 default no_guest_users := false
 
 no_guest_users if {
-	count(input.guest_users) == 0
+	input.guest_users == []
 }
 
 # CIS 1.4 - required value of 'Allow users to remember multi-factor authentication on devices they trust' is 'Disabled'
@@ -187,7 +187,19 @@ subscription_leaving_restricted if {
 default no_custom_subscription_owner_roles := false
 
 no_custom_subscription_owner_roles if {
-	count([role | some role in input.custom_roles; has_dangerous_permissions(role)]) == 0
+	is_array(input.custom_roles)
+	every role in input.custom_roles {
+		_permissions_readable(role)
+		not has_dangerous_permissions(role)
+	}
+}
+
+# A role whose permissions are missing or not text cannot be shown to be harmless.
+_permissions_readable(role) if {
+	every perm in role_permissions(role) {
+		is_string(perm)
+		perm != ""
+	}
 }
 
 # Custom role validation helper. permissions may be a string or an array of strings.

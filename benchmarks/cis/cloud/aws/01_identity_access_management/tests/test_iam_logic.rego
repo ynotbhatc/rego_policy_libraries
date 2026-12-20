@@ -22,7 +22,7 @@ test_old_credentials_fail if {
 }
 
 test_recent_credentials_pass if {
-	data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": {"last_used": "2999-01-01T00:00:00Z"}}}
+	data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": {"last_used": time.format(time.now_ns() - 86400000000000)}}}
 }
 
 test_report_populated_when_control_fails if {
@@ -58,4 +58,23 @@ test_password_max_age_over_missing_or_mistyped_fails if {
 	not data.cis.aws.iam.password_policy_max_age with input as max_age("90")
 	not data.cis.aws.iam.password_policy_max_age with input as max_age(null)
 	not data.cis.aws.iam.password_policy_max_age with input as {"iam_password_policy": {}}
+}
+
+# a credential or key without a readable time, and an inventory of another type, show nothing
+test_unreadable_iam_evidence_fails if {
+	every user in [null, "alice", {}, {"last_used": null}, {"last_used": "unknown"}, {"last_used": "2999-01-01T00:00:00Z"}] {
+		not data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": user}}
+	}
+	every user in [null, "alice", {}, {"console_access": "true"}, {"console_access": null, "mfa_enabled": false}] {
+		not data.cis.aws.iam.mfa_enabled_for_console_users with input as {"iam_users": {"alice": user}}
+	}
+	every keys in [null, "x", {}, [null], [{"created_date": null}], [{"created_date": "unknown"}]] {
+		not data.cis.aws.iam.access_keys_rotated with input as {"iam_access_keys": keys}
+	}
+	every list in [null, "", [null]] {
+		not data.cis.aws.iam.no_root_access_keys with input as {"root_access_keys": list}
+		not data.cis.aws.iam.iam_policies_not_attached_to_users with input as {"iam_user_attached_policies": list}
+	}
+	data.cis.aws.iam.no_root_access_keys with input as {"root_access_keys": []}
+	data.cis.aws.iam.access_keys_rotated with input as {"iam_access_keys": [{"created_date": time.format(time.now_ns())}]}
 }
