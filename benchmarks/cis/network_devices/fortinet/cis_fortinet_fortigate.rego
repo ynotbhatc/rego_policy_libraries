@@ -40,7 +40,9 @@ package cis_fortinet_fortigate
 #   system.{dns,ntp,auto_install,password_policy,ha,csf,fortiguard} : the matching `config system ...` objects
 #   system.autoupdate.schedule      : `config system autoupdate schedule`
 #   system.interface[]              : {name, role, allowaccess} (allowaccess a space-separated string or a list)
-#   system.zone[]                   : {name, intrazone}
+#   system.zone[]                   : {name, intrazone, interface[]} (interface: the names of the zone's members)
+#   system.sdwan                    : {zone[] {name}, members[] {interface, zone}}, when SD-WAN is used: a policy that names
+#                                     a zone or an SD-WAN zone is judged by its member interfaces (4.1.1, 4.3.3)
 #   system.admin[]                  : {name, trusthosts[]} (trusthost1..10 values, "0.0.0.0 0.0.0.0" = any)
 #   system.snmp.{sysinfo, community[], user[]} : user {name, notify_hosts[], queries}
 #   system.automation_stitch[]      : {name, status, trigger, actions[]}
@@ -192,10 +194,65 @@ _services_not_all(p) if {
 
 _accept_policies := [p | some p in input.fortigate_config.firewall.policy; lower(_policy_action(p)) == "accept"]
 
-# accept policies whose destination includes a WAN-role interface, or "any" (traffic outbound to the Internet)
+# Where a policy's outgoing interface leads. FortiOS takes the name of an interface, of a zone (config system zone,
+# whose `interface` lists the members), of an SD-WAN zone (config system sdwan: `zone` holds the names, each of
+# `members` its interface and its zone, virtual-wan-link unless set) or "any".
+_interface_names := {i.name | some i in input.fortigate_config.system.interface}
+
+_sdwan := object.get(input.fortigate_config.system, "sdwan", {})
+
+_sdwan_zone_names := {z.name | some z in object.get(_sdwan, "zone", []); is_string(z.name)} | {"virtual-wan-link"}
+
+_sdwan_members := [{"interface": m.interface, "zone": object.get(m, "zone", "virtual-wan-link")} |
+	some m in object.get(_sdwan, "members", [])
+]
+
+# the interfaces behind a name; undefined for a name that cannot be resolved: an unknown one, a zone sent without
+# its members, or a zone with a member that is no collected interface
+_egress(name) := {name} if name in _interface_names
+
+_egress(name) := members if {
+	not name in _interface_names
+	some z in input.fortigate_config.system.zone
+	z.name == name
+	members := _names(z.interface)
+	count(members - _interface_names) == 0
+}
+
+_egress(name) := members if {
+	not name in _interface_names
+	name in _sdwan_zone_names
+	members := {m.interface | some m in _sdwan_members; m.zone == name}
+	count(members) > 0
+	count(members - _interface_names) == 0
+}
+
+_egress("any") := _wan_names
+
+_wan_facing(p) if {
+	some n in _names(p.dstintf)
+	count(_egress(n) & _wan_names) > 0
+}
+
+# the outgoing interface names of accept policies that nothing collected resolves: the policy cannot be judged
+_unresolved_egress contains {"policy": object.get(p, "policyid", i), "name": n} if {
+	some i, p in input.fortigate_config.firewall.policy
+	lower(_policy_action(p)) == "accept"
+	some n in _names(p.dstintf)
+	not _egress_known(n)
+}
+
+_egress_known(n) if count(_egress(n)) >= 0
+
+_v_security_profiles contains sprintf("%s: evidence missing — firewall policy %v was not judged: its outgoing interface %q is no collected interface, zone with its members (system.zone[].interface) or SD-WAN zone with its members (system.sdwan.members[])", [id, u.policy, u.name]) if {
+	some u in _unresolved_egress
+	some id in ["4.1.1", "4.3.3"]
+}
+
+# accept policies that lead to a WAN-role interface (traffic outbound to the Internet)
 _wan_accept_policies := [p |
 	some p in _accept_policies
-	count(_names(p.dstintf) & (_wan_names | {"any"})) > 0
+	_wan_facing(p)
 ]
 
 # a reserved management interface: its name, or the CLI object that holds it

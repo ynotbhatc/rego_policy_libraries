@@ -215,6 +215,14 @@ legacy_side_any(r, side) if {
 	"any" in object.keys(r[side])
 }
 
+# every address, spelled out
+every_address := {"0.0.0.0/0", "::/0"}
+
+legacy_side_any(r, side) if {
+	some k in ["network", "address"]
+	str(r[side][k]) in every_address
+}
+
 legacy_self(r) if str(r.destination.network) == "(self)"
 
 legacy_self(r) if regex.match(`^[a-z0-9_]+ip$`, str(r.destination.network))
@@ -346,8 +354,8 @@ mvc_rules := [n |
 		"descr": str(object.get(r, "description", "")),
 		"interfaces": ifs,
 		"floating": b_mvc_floating(r, ifs),
-		"src_any": lower(str(object.get(r, "source_net", "any"))) in {"", "any"},
-		"dst_any": lower(str(object.get(r, "destination_net", "any"))) in {"", "any"},
+		"src_any": lower(str(object.get(r, "source_net", "any"))) in ({"", "any"} | every_address),
+		"dst_any": lower(str(object.get(r, "destination_net", "any"))) in ({"", "any"} | every_address),
 		"dst_self": b_mvc_self(r),
 		"dst_port": str(object.get(r, "destination_port", "")),
 		"protocol": lower(str(object.get(r, "protocol", "any"))),

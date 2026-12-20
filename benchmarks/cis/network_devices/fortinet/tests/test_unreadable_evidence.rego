@@ -14,6 +14,15 @@ _bad := [
 	["4.1.1", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": null}]],
 	["4.1.1", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": [""]}]],
 	["4.1.1", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["any"]}, {"op": "add", "path": "/fortigate_config/firewall/policy/0/ips_sensor", "value": "other"}]],
+	["4.3.3", [{"op": "remove", "path": "/fortigate_config/firewall/policy/0/dnsfilter_profile"}, {"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["outside"]}, {"op": "add", "path": "/fortigate_config/system/zone/-", "value": {"name": "outside", "intrazone": "deny", "interface": ["wan1"]}}]],
+	["4.3.3", [{"op": "remove", "path": "/fortigate_config/firewall/policy/0/dnsfilter_profile"}, {"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["virtual-wan-link"]}, {"op": "add", "path": "/fortigate_config/system/sdwan", "value": {"members": [{"interface": "wan1"}]}}]],
+	["4.3.3", [{"op": "remove", "path": "/fortigate_config/firewall/policy/0/dnsfilter_profile"}, {"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["sdw"]}, {"op": "add", "path": "/fortigate_config/system/sdwan", "value": {"zone": [{"name": "sdw"}], "members": [{"interface": "wan1", "zone": "sdw"}]}}]],
+	["4.3.3", [{"op": "remove", "path": "/fortigate_config/firewall/policy/0/dnsfilter_profile"}, {"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["any"]}]],
+	["4.1.1", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["unknown-zone"]}]],
+	["4.3.3", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["wan1", "unknown-zone"]}]],
+	["4.1.1", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["DMZ"]}]],
+	["4.1.1", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["virtual-wan-link"]}]],
+	["4.1.1", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["outside"]}, {"op": "add", "path": "/fortigate_config/system/zone/-", "value": {"name": "outside", "intrazone": "deny", "interface": ["port99"]}}]],
 	["3.2", [{"op": "remove", "path": "/fortigate_config/firewall/policy/0/service"}]],
 	["3.2", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/service", "value": null}]],
 	["3.2", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/service", "value": {"0": "HTTPS"}}]],
@@ -27,6 +36,9 @@ _bad := [
 
 # valid forms that must keep passing: [what it is, JSON patch]
 _good := [
+	["a zone with a WAN member, judged and met", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["outside"]}, {"op": "add", "path": "/fortigate_config/system/zone/-", "value": {"name": "outside", "intrazone": "deny", "interface": ["wan1"]}}]],
+	["an SD-WAN zone, judged and met", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["sdw"]}, {"op": "add", "path": "/fortigate_config/system/sdwan", "value": {"zone": [{"name": "sdw"}], "members": [{"interface": "wan1", "zone": "sdw"}]}}]],
+	["a zone without a WAN member needs no WAN profile", [{"op": "add", "path": "/fortigate_config/system/zone/-", "value": {"name": "inside", "intrazone": "deny", "interface": ["mgmt"]}}, {"op": "add", "path": "/fortigate_config/firewall/policy/-", "value": {"policyid": 90, "srcintf": ["mgmt"], "dstintf": ["inside"], "action": "accept", "service": ["HTTPS"], "logtraffic": "all", "av_profile": "av-default", "ips_sensor": "other", "application_list": "app-default"}}]],
 	["services as one text", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/service", "value": "HTTPS DNS"}]],
 	["access left at its default", [{"op": "remove", "path": "/fortigate_config/system/interface/0/allowaccess"}]],
 ]

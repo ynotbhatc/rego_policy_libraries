@@ -20,6 +20,8 @@ _bad := [
 	["5.4.3", [{"op": "replace", "path": "/openvpn/openvpn-server", "value": "unreadable"}]],
 	["5.5.1", [{"op": "replace", "path": "/openvpn/openvpn-server/0", "value": null}]],
 	["5.4.1", [{"op": "replace", "path": "/openvpn/openvpn-server/0/mode", "value": null}]],
+	["4.1.2", [{"op": "replace", "path": "/filter/rule/0/source", "value": {"network": "0.0.0.0/0"}}]],
+	["4.1.1", [{"op": "replace", "path": "/filter/rule/0/destination", "value": {"address": "::/0", "port": "443"}}]],
 	["3.2", [{"op": "replace", "path": "/system/sshguard_threshold", "value": true}]],
 	["3.2", [{"op": "replace", "path": "/system/sshguard_threshold", "value": "0"}]],
 ]

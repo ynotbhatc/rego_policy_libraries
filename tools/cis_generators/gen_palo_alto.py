@@ -808,6 +808,44 @@ _untrusted := {lower(z) | some z in input.panos_config.site.untrusted_zones}
 # a rule zone of "any" reaches the Internet
 _inet := {lower(z) | some z in input.panos_config.site.internet_zones} | {"any"}
 
+# The operator's zone lists decide which rules face the Internet or an untrusted network. A listed zone that the device
+# does not have (a typing error, a renamed zone), and a rule zone that the zone list does not have, cannot be resolved:
+# rules would drop out of the checks without a word.
+_zone_names := {lower(z.name) | some z in input.panos_config.zone}
+
+_zone_checks := {
+	"untrusted_zones": {"2.3": "user", "2.8": "user", "7.1": "policy"},
+	"internet_zones": {"6.5": "profile", "6.12": "profile", "6.14": "profile"},
+}
+
+_zone_problems(section) := {msg |
+	some list, ids in _zone_checks
+	some id, s in ids
+	s == section
+	_applies(id)
+	some z in input.panos_config.site[list]
+	_nonempty(z)
+	not lower(z) in _zone_names
+	msg := sprintf("%s: evidence missing — site.%s names %q, which is no collected zone (panos_config.zone[].name); rules for it were not judged", [id, list, z])
+} | {msg |
+	some list, ids in _zone_checks
+	some id, s in ids
+	s == section
+	id != "2.3"
+	_applies(id)
+	some r in _allow_rules
+	some side in ["from", "to"]
+	some z in _ls(r, side)
+	not z in _zone_names | {"any"}
+	msg := sprintf("%s: evidence missing — rule %v names zone %q, which is no collected zone (panos_config.zone[].name); the rule was not judged", [id, object.get(r, "name", "?"), z])
+}
+
+_v_user_identification contains msg if some msg in _zone_problems("user")
+
+_v_security_policies contains msg if some msg in _zone_problems("policy")
+
+_v_security_profiles contains msg if some msg in _zone_problems("profile")
+
 _to_inet(r) if {
 	some z in _ls(r, "to")
 	z in _inet

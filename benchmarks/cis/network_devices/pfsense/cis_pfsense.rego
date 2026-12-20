@@ -475,6 +475,7 @@ side_any(r, side) if {
 side_named(r, side) if {
 	some k in ["network", "address"]
 	nonblank(r[side][k])
+	not trim_space(r[side][k]) in {"0.0.0.0/0", "::/0"} # every address, spelled out
 }
 
 dest_port_set(r) if nonblank(r.destination.port)

@@ -17,6 +17,10 @@ _bad := [
 	["7.2", [{"op": "replace", "path": "/panos_config/rulebase/security/0/service/0", "value": {}}]],
 	["3.3", [{"op": "replace", "path": "/panos_config/deviceconfig/high_availability/election_option", "value": null}]],
 	["3.3", [{"op": "replace", "path": "/panos_config/deviceconfig/high_availability/election_option", "value": "unreadable"}]],
+	["7.1", [{"op": "replace", "path": "/panos_config/site/untrusted_zones/0", "value": "untrsut"}]],
+	["6.12", [{"op": "replace", "path": "/panos_config/site/internet_zones/0", "value": "untrsut"}]],
+	["6.14", [{"op": "replace", "path": "/panos_config/rulebase/security/0/to", "value": ["no-such-zone"]}]],
+	["2.8", [{"op": "replace", "path": "/panos_config/rulebase/security/0/from", "value": ["no-such-zone"]}]],
 	["7.1", [{"op": "replace", "path": "/panos_config/site/untrusted_zones/0", "value": null}]],
 	["6.12", [{"op": "replace", "path": "/panos_config/site/internet_zones/0", "value": ""}]],
 ]
