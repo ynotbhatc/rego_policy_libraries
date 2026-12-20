@@ -59,16 +59,11 @@ sbom_ok if {
 	}
 }
 
-# A component is an object with at least one value, or the name or purl as a text.
+# A component is an object with at least one value (CycloneDX components, SPDX packages).
 _names_something(component) if {
 	is_object(component)
 	some value in component
 	value != null
-}
-
-_names_something(component) if {
-	is_string(component)
-	component != ""
 }
 
 default provenance_ok := false

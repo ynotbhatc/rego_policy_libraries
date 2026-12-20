@@ -23,10 +23,10 @@ test_source_control_ok_number_type_traps if {
 
 # an SBOM whose components cannot be read holds no inventory
 test_unreadable_components_are_no_sbom if {
-	every components in [null, "x", {}, {"0": {"name": "openssl"}}, [], [null], [""], [{}], [{"name": null}]] {
+	every components in [null, "x", {}, {"0": {"name": "openssl"}}, [], [null], [""], ["pkg:rpm/openssl"], [{}], [{"name": null}]] {
 		not data.supply_chain.substrate.sbom_ok with input as {"sbom": {"present": true, "components": components}}
 	}
-	every components in [[{"name": "openssl", "version": "3.2"}], ["pkg:rpm/openssl"]] {
+	every components in [[{"name": "openssl", "version": "3.2"}], [{"purl": "pkg:rpm/openssl"}]] {
 		data.supply_chain.substrate.sbom_ok with input as {"sbom": {"present": true, "components": components}}
 	}
 }

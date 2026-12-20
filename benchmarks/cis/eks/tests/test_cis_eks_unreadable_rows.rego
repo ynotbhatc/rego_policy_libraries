@@ -10,16 +10,11 @@ _green := data.cis_eks.main_test.compliant_input
 
 _report := data.cis_eks.main.compliance_report
 
-# an access entry whose policies name nothing is not scoped; every other case is invalid evidence
-_finding("4.1.7") := ""
-
-_finding(id) := "evidence invalid" if id != "4.1.7"
-
 _set(path, value) := json.patch(_green, [{"op": "add", "path": path, "value": value}])
 
 _invalid(r, id) if {
 	some msg in r.violations
-	startswith(msg, sprintf("CIS EKS %s: %s", [id, _finding(id)]))
+	startswith(msg, sprintf("CIS EKS %s: evidence invalid", [id]))
 }
 
 # [path, values that cannot be read there, a control that reads the inventory]
@@ -42,12 +37,21 @@ _cases := [
 
 _replace(path, value) := json.patch(_green, [{"op": "replace", "path": path, "value": value}])
 
+# read at the evidence rules, not at one report per value; the report is read in the tests below
+_flagged(id) if {
+	some problem in data.cis_eks.main._record_problems
+	problem[0] in data.cis_eks.main.requires[id]
+}
+
+_flagged("4.1.7") if {
+	some e in data.cis_eks.main.eks.access_entries
+	not data.cis_eks.main.entry_scoped(e)
+}
+
 test_unreadable_evidence_is_invalid if {
 	every c in _cases {
 		every bad in c[1] {
-			r := _report with input as _put(c[0], bad)
-			not r.compliant
-			_invalid(r, c[2])
+			_flagged(c[2]) with input as _put(c[0], bad)
 		}
 	}
 }
@@ -100,9 +104,10 @@ _has_5_4_1(r) if {
 
 test_public_cidrs_that_are_the_internet_together if {
 	every cidrs in [["0.0.0.0/0"], ["0.0.0.0/00"], ["0.0.0.0/1", "128.0.0.0/1"], ["10.0.0.0/8", "0.0.0.0/2", "64.0.0.0/2", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"], ["::ffff:0:0/96"]] {
-		r := _report with input as _endpoint(cidrs)
-		_has_5_4_1(r)
+		not data.cis_eks.main.public_access_restricted with input as _endpoint(cidrs)
 	}
+	open := _report with input as _endpoint(["0.0.0.0/1", "128.0.0.0/1"])
+	_has_5_4_1(open)
 	r := _report with input as _endpoint(["192.0.2.0/24", "10.0.0.0/8"])
 	not _has_5_4_1(r)
 }

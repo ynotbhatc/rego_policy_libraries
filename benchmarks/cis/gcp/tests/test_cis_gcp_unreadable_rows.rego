@@ -30,13 +30,32 @@ _cases := [
 	["sql_instances/0/databaseVersion", [null, "", "unreadable"], "6.1.2"],
 ]
 
+# read at the evidence rules (the report carries them, see the next test): one report per value would be slow
+_not_evidence(id) if {
+	some found in data.cis_gcp_foundations._unread
+	found[0] == id
+}
+
+_not_evidence(id) if {
+	some found in data.cis_gcp_foundations.missing_evidence
+	found[0] == id
+}
+
 test_unreadable_fields_are_findings if {
 	every c in _cases {
 		every bad in c[1] {
-			r := _report with input as _replace(c[0], bad)
-			not r.compliant
-			_cites(r, c[2])
+			_not_evidence(c[2]) with input as _replace(c[0], bad)
 		}
+	}
+}
+
+test_the_report_carries_the_evidence_findings if {
+	r := _report with input as json.patch(_green, [{"op": "replace", "path": c[0], "value": c[1][0]} |
+		some c in _cases
+		c[0] in {"iam_policy/bindings/0/role", "iam_policy/bindings/1/members", "firewall_rules/0/allowed", "dns_managed_zones/0/dnssecConfig", "compute_instances/0/networkInterfaces", "sql_instances/0/databaseVersion"}
+	])
+	every id in ["1.6", "1.9", "3.6", "3.3", "4.9", "6.1.2"] {
+		_cites(r, id)
 	}
 }
 
@@ -49,8 +68,7 @@ test_text_row_is_a_finding if {
 		"dataproc_clusters": "8.1",
 	}
 	every list, id in lists {
-		r := _report with input as _replace(sprintf("%s/0", [list]), "unreadable")
-		_cites(r, id)
+		_not_evidence(id) with input as _replace(sprintf("%s/0", [list]), "unreadable")
 	}
 	r := _report with input as object.union(_green, {"api_keys": ["unreadable"]})
 	_cites(r, "1.13")
@@ -62,8 +80,7 @@ test_fields_the_api_always_returns_are_required if {
 		"compute_instances/0/networkInterfaces": "4.9", "sql_instances/0/databaseVersion": "6.3.1",
 	}
 	every path, id in fields {
-		r := _report with input as json.patch(_green, [{"op": "remove", "path": path}])
-		_cites(r, id)
+		_not_evidence(id) with input as json.patch(_green, [{"op": "remove", "path": path}])
 	}
 }
 
@@ -119,8 +136,7 @@ test_signed_zone_without_key_specs_is_a_finding if {
 
 test_ranges_that_are_the_internet_together if {
 	every ranges in [["0.0.0.0/0"], ["0.0.0.0/00"], ["0.0.0.0/1", "128.0.0.0/1"], ["10.0.0.0/8", "0.0.0.0/2", "64.0.0.0/2", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"], ["::ffff:0:0/96"]] {
-		r := _report with input as object.union(_green, {"firewall_rules": [{"name": "r", "sourceRanges": ranges, "allowed": [{"IPProtocol": "tcp", "ports": ["22"]}]}]})
-		_open(r)
+		data.cis_gcp_foundations.open_to_internet({"name": "r", "sourceRanges": ranges, "allowed": [{"IPProtocol": "tcp", "ports": ["22"]}]}, 22)
 	}
 	networks := [{"value": "0.0.0.0/1"}, {"value": "128.0.0.0/1"}]
 	sql := _report with input as json.patch(_green, [{"op": "add", "path": "sql_instances/0/settings/ipConfiguration/authorizedNetworks", "value": networks}])
@@ -130,18 +146,18 @@ test_ranges_that_are_the_internet_together if {
 
 _metadata(key, value) := json.patch(_green, [{"op": "add", "path": "compute_instances/0/metadata/items/-", "value": {"key": key, "value": value}}])
 
+_switch_findings := count([1 | some [id, _] in data.cis_gcp_foundations.findings; id in {"4.4", "4.5"}])
+
 # the guest agent and the serial console read more spellings than true and false
 test_metadata_switches_in_every_spelling if {
 	every key, values in {"serial-port-enable": ["TRUE", "1", "yes", "Y", "t", "on", ""], "enable-oslogin": ["FALSE", "0", "no", "F", "off", ""]} {
 		every value in values {
-			r := _report with input as _metadata(key, value)
-			not r.compliant
+			_switch_findings > 0 with input as _metadata(key, value)
 		}
 	}
 	every key, values in {"serial-port-enable": ["FALSE", "0", "No"], "enable-oslogin": ["TRUE", "1"]} {
 		every value in values {
-			r := _report with input as _metadata(key, value)
-			r.compliant
+			_switch_findings == 0 with input as _metadata(key, value)
 		}
 	}
 }
