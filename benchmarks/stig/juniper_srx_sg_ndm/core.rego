@@ -78,28 +78,40 @@ _unreadable_paths contains "config" if {
 _unreadable_paths contains _cfg_path(p, k) if {
 	is_object(input.config)
 	walk(input.config, [p, x])
+	not _in_attr(p)
 	is_object(x)
 	some k, v in x
+	not startswith(k, "@")
 	_unreadable_member(k, v)
 }
 
 _unreadable_paths contains _cfg_path(p, i) if {
 	is_object(input.config)
 	walk(input.config, [p, x])
+	not _in_attr(p)
 	is_array(x)
 	some i, v in x
 	_unreadable_element(x, v)
+}
+
+# Junos attribute objects: every key that starts with "@" ("@", "@name", "@host-name") and everything under it
+# (protect, comment, active, inactive, "@key": [null, {"inactive": true}] for one value of a list) is not configuration
+_in_attr(p) if {
+	some s in p
+	is_string(s)
+	startswith(s, "@")
 }
 
 _unreadable_member(_, v) if v == null
 
 _unreadable_member(k, v) if {
 	is_boolean(v)
-	k != "inactive"
+	not k in {"inactive", "active"}
 }
 
 _unreadable_member(k, v) if {
 	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
+	not is_array(v)
 	not _ident_ok(v)
 }
 
@@ -149,10 +161,36 @@ _unreadable_paths contains _cfg_path(p, i) if {
 	is_object(input.config)
 	walk(input.config, [p, x])
 	count(p) > 0
+	not _in_attr(p)
 	p[count(p) - 1] in _value_list_keys
 	is_array(x)
 	some i, v in x
 	not _value_ok(v)
+	not _flag_null(p, x, v)
+}
+
+# [null] as the whole value is Junos' valueless statement. Under a key the rules read as a list of values it is damage,
+# except where the same word is also a statement of its own: `infinity` (spt-threshold infinity), the `interface` of
+# source-nat (`source-nat interface;`) and a protocol under `protocols` (`protocols { rip; }`)
+_flag_null_keys := {"infinity"}
+
+_flag_null_parents := {"source-nat", "protocols", "family"}
+
+_flag_null(p, x, v) if {
+	v == null
+	count(x) == 1
+	p[count(p) - 1] in _flag_null_keys
+}
+
+_flag_null(p, x, v) if {
+	v == null
+	count(x) == 1
+	_parent_key(p) in _flag_null_parents
+}
+
+_parent_key(p) := ks[count(ks) - 1] if {
+	ks := [s | some s in array.slice(p, 0, count(p) - 1); is_string(s)]
+	count(ks) > 0
 }
 
 _value_ok(v) if {
