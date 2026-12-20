@@ -23,9 +23,19 @@ import rego.v1
 
 # Mount options and module lists arrive as arrays or as comma/space separated text.
 # Absent evidence leaves the helper undefined, so the dependent check fails closed.
-as_set(v) := {x | some x in v} if is_array(v)
+# So does a blank text, and a list with an entry that is not a name: what that entry was is not known.
+as_set(v) := {x | some x in v} if {
+	is_array(v)
+	every x in v {
+		is_string(x)
+		trim_space(x) != ""
+	}
+}
 
-as_set(v) := {x | some x in regex.split(`[\s,]+`, v); x != ""} if is_string(v)
+as_set(v) := {x | some x in regex.split(`[\s,]+`, v); x != ""} if {
+	is_string(v)
+	trim_space(v) != ""
+}
 
 # CIS 1.1.1.1 - mounting of cramfs filesystems must be turned off
 default cramfs_disabled := false
