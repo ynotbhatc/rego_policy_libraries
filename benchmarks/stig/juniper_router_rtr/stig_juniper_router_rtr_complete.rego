@@ -13,7 +13,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package stig.juniper_router_rtr
 
 # DISA STIG — Juniper Router RTR Security Technical Implementation Guide — Master Aggregator

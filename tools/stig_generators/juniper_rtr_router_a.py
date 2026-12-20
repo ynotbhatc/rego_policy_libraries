@@ -22,7 +22,11 @@ _rt_copp if {
 	count(pols) >= 2
 }
 
-_rt_copp if count(object.keys(object.get(_cfg, ["system", "ddos-protection", "protocols"], {}))) > 0
+_rt_copp if {
+	ps := _at(["system", "ddos-protection", "protocols"])
+	is_object(ps)
+	count(_active_keys(ps)) > 0
+}
 
 # lo0 chain: a term dropping fragmented ICMP before any term that may permit ICMP
 _rt_icmp_frag_drop if {
@@ -212,6 +216,12 @@ RULES = {
 }
 
 PROBES = [
+    # a ddos-protection protocol that is deactivated or has no value protects nothing
+    ("JUNI-RT-000120", seq(S(f"{LO}.input-list", ["PROTECT_RE"]), S("system.ddos-protection", {"protocols": {"bgp": {"@": {"inactive": True}, "aggregate": {"bandwidth": 1000}}}})), "Open"),
+    ("JUNI-RT-000120", seq(S(f"{LO}.input-list", ["PROTECT_RE"]), S("system.ddos-protection", {"protocols": {"bgp": {"aggregate": {"bandwidth": 1000}}, "@bgp": {"inactive": True}}})), "Open"),
+    ("JUNI-RT-000120", seq(S(f"{LO}.input-list", ["PROTECT_RE"]), S("system.ddos-protection", {"protocols": {"bgp": None}})), "Open"),
+    ("JUNI-RT-000120", seq(S(f"{LO}.input-list", ["PROTECT_RE"]), S("system.ddos-protection", {"protocols": {"bgp": False}})), "Open"),
+    ("JUNI-RT-000120", seq(S(f"{LO}.input-list", ["PROTECT_RE"]), S("system.ddos-protection", {"protocols": {"@": {"comment": "/* none */"}}})), "Open"),
     # the J-Web / DHCP server declarations are evidence: text or null is Open even with the service unconfigured
     ("JUNI-RT-000070", decl(jweb_used="true"), "Open"),
     ("JUNI-RT-000070", decl(dhcp_server_deployed=None), "Open"),

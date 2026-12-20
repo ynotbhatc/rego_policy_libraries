@@ -607418,7 +607418,7 @@
        {
         "uuid": "8adaf501-8b8e-5d04-b07f-49749f516748",
         "control-id": "stig_juniper_ex_switches_ndm-JUEX-NM-000360",
-        "description": "Evaluated by Rego package stig.juniper_ex_switches_ndm.core (benchmarks/stig/juniper_ex_switches_ndm/core.rego): The Juniper EX switch must be configured to end all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to ",
+        "description": "Evaluated by Rego package stig.juniper_ex_switches_ndm.core (benchmarks/stig/juniper_ex_switches_ndm/core.rego): The Juniper EX switch must be configured to end all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to fulfill mission requirements.",
         "props": [
          {
           "name": "label",
@@ -607443,7 +607443,7 @@
        {
         "uuid": "d87326cf-71d7-517f-a5be-a77c43bbc7ab",
         "control-id": "stig_juniper_ex_switches_ndm-JUEX-NM-000370",
-        "description": "Evaluated by Rego package stig.juniper_ex_switches_ndm.core (benchmarks/stig/juniper_ex_switches_ndm/core.rego): The Juniper device must be configured to only allow authorized administrators to view or change the device configuration, system files, and other files stored either in the device or on removable media (such as a flash d",
+        "description": "Evaluated by Rego package stig.juniper_ex_switches_ndm.core (benchmarks/stig/juniper_ex_switches_ndm/core.rego): The Juniper device must be configured to only allow authorized administrators to view or change the device configuration, system files, and other files stored either in the device or on removable media (such as a flash drive).",
         "props": [
          {
           "name": "label",
@@ -608357,7 +608357,7 @@
        {
         "uuid": "0af6c9d8-cdea-5203-b7b8-5597585df0b8",
         "control-id": "stig_juniper_ex_switches_rtr-JUEX-RT-000080",
-        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper router configured for Multicast Source Discovery Protocol (MSDP) must filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups",
+        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper router configured for Multicast Source Discovery Protocol (MSDP) must filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups.",
         "props": [
          {
           "name": "label",
@@ -608707,7 +608707,7 @@
        {
         "uuid": "32ae7ec7-4861-5769-857a-2dd86c2ef98b",
         "control-id": "stig_juniper_ex_switches_rtr-JUEX-RT-000220",
-        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sou",
+        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sources.",
         "props": [
          {
           "name": "label",
@@ -609407,7 +609407,7 @@
        {
         "uuid": "643c400a-2669-5137-a260-a4272bf28ae8",
         "control-id": "stig_juniper_ex_switches_rtr-JUEX-RT-000500",
-        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path For",
+        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF).",
         "props": [
          {
           "name": "label",
@@ -609907,7 +609907,7 @@
        {
         "uuid": "b8f441fd-6890-50cf-8748-8c8e1c3720de",
         "control-id": "stig_juniper_ex_switches_rtr-JUEX-RT-000700",
-        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports",
+        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports.",
         "props": [
          {
           "name": "label",
@@ -609932,7 +609932,7 @@
        {
         "uuid": "a33744d3-7844-5b36-8ad1-fe787450f469",
         "control-id": "stig_juniper_ex_switches_rtr-JUEX-RT-000710",
-        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to increase the shortest-path tree (SPT) threshold or set it to infinity to minimalize source-group (S, G) state within the multicast topology where Any Sou",
+        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to increase the shortest-path tree (SPT) threshold or set it to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed.",
         "props": [
          {
           "name": "label",
@@ -610557,7 +610557,7 @@
        {
         "uuid": "7d4bf15d-ad25-5ae9-9bac-d9795ee1013c",
         "control-id": "stig_juniper_ex_switches_rtr-JUEX-RT-000960",
-        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the virtual forwarding instance (VFI) with the globally unique VPN ID assigned for each cu",
+        "description": "Evaluated by Rego package stig.juniper_ex_switches_rtr.core (benchmarks/stig/juniper_ex_switches_rtr/core.rego): The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the virtual forwarding instance (VFI) with the globally unique VPN ID assigned for each customer VLAN.",
         "props": [
          {
           "name": "label",
@@ -612735,7 +612735,7 @@
        {
         "uuid": "8d968734-ad73-563f-8c40-7c5e0441d07b",
         "control-id": "stig_juniper_router_rtr-JUNI-RT-000310",
-        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path For",
+        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF).",
         "props": [
          {
           "name": "label",
@@ -613760,7 +613760,7 @@
        {
         "uuid": "c271f8b4-0587-502d-ad61-6aa9e8556334",
         "control-id": "stig_juniper_router_rtr-JUNI-RT-000640",
-        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) informati",
+        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper PE router providing MPLS Layer 2 Virtual Private Network (L2VPN) services must be configured to authenticate targeted Label Distribution Protocol (LDP) sessions used to exchange virtual circuit (VC) information using a FIPS-approved message authentication code algorithm.",
         "props": [
          {
           "name": "label",
@@ -614135,7 +614135,7 @@
        {
         "uuid": "1a63c97c-ce98-5d4b-afe7-f08f98d89e6a",
         "control-id": "stig_juniper_router_rtr-JUNI-RT-000810",
-        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (",
+        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Rendezvous Point (RP) router must be configured to limit the multicast forwarding cache so that its resources are not saturated by managing an overwhelming number of Protocol Independent Multicast (PIM) and Multicast Source Discovery Protocol (MSDP) source-active entries.",
         "props": [
          {
           "name": "label",
@@ -614160,7 +614160,7 @@
        {
         "uuid": "4db9cb98-df29-53ec-b54f-7e8926e07228",
         "control-id": "stig_juniper_router_rtr-JUNI-RT-000820",
-        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sou",
+        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sources.",
         "props": [
          {
           "name": "label",
@@ -614235,7 +614235,7 @@
        {
         "uuid": "a007428a-b8a9-57d8-98a5-6d4ee2c57f87",
         "control-id": "stig_juniper_router_rtr-JUNI-RT-000850",
-        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups ",
+        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join only multicast groups that have been approved by the organization.",
         "props": [
          {
           "name": "label",
@@ -614260,7 +614260,7 @@
        {
         "uuid": "0d5c519f-427f-54f5-b8ef-6790d2d3e376",
         "control-id": "stig_juniper_router_rtr-JUNI-RT-000860",
-        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only",
+        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to filter the Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Report messages to allow hosts to join a multicast group only from sources that have been approved by the organization.",
         "props": [
          {
           "name": "label",
@@ -614285,7 +614285,7 @@
        {
         "uuid": "7a6292ac-3a3b-5013-b176-d5eb037b5407",
         "control-id": "stig_juniper_router_rtr-JUNI-RT-000870",
-        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports",
+        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports.",
         "props": [
          {
           "name": "label",
@@ -614310,7 +614310,7 @@
        {
         "uuid": "5cc120d4-a480-515c-ab55-ac5fb97859c4",
         "control-id": "stig_juniper_router_rtr-JUNI-RT-000880",
-        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (",
+        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper multicast Designated Router (DR) must be configured to set the shortest-path tree (SPT) threshold to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed.",
         "props": [
          {
           "name": "label",
@@ -614410,7 +614410,7 @@
        {
         "uuid": "4f5ddc01-cae4-5c66-a328-664b5f5b244b",
         "control-id": "stig_juniper_router_rtr-JUNI-RT-000920",
-        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and grou",
+        "description": "Evaluated by Rego package stig.juniper_router_rtr.core (benchmarks/stig/juniper_router_rtr/core.rego): The Juniper Multicast Source Discovery Protocol (MSDP) router must be configured to filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups.",
         "props": [
          {
           "name": "label",
@@ -614899,7 +614899,7 @@
        {
         "uuid": "a6d559d5-17bd-5fd7-bd3e-36ad55770970",
         "control-id": "stig_juniper_srx_sg_alg-JUSX-AG-000124",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_alg.core (benchmarks/stig/juniper_srx_sg_alg/core.rego): The Juniper SRX Services Gateway Firewall must block outbound traffic containing known and unknown denial-of-service (DoS) attacks to protect against the use of internal information systems to launch any DoS attacks agai",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_alg.core (benchmarks/stig/juniper_srx_sg_alg/core.rego): The Juniper SRX Services Gateway Firewall must block outbound traffic containing known and unknown denial-of-service (DoS) attacks to protect against the use of internal information systems to launch any DoS attacks against other networks or endpoints.",
         "props": [
          {
           "name": "label",
@@ -615074,7 +615074,7 @@
        {
         "uuid": "80b27b7a-81c3-5f2b-b50d-be54f64fc91a",
         "control-id": "stig_juniper_srx_sg_alg-JUSX-AG-000146",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_alg.core (benchmarks/stig/juniper_srx_sg_alg/core.rego): The Juniper SRX Services Gateway Firewall must generate an alert to, at a minimum, the ISSO and ISSM when unusual/unauthorized activities or conditions are detected during continuous monitoring of communications traffic ",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_alg.core (benchmarks/stig/juniper_srx_sg_alg/core.rego): The Juniper SRX Services Gateway Firewall must generate an alert to, at a minimum, the ISSO and ISSM when unusual/unauthorized activities or conditions are detected during continuous monitoring of communications traffic as it traverses inbound or outbound across internal security boundaries.",
         "props": [
          {
           "name": "label",
@@ -615238,7 +615238,7 @@
        {
         "uuid": "98065ac8-7123-59fd-9a37-ec1df997e668",
         "control-id": "stig_juniper_srx_sg_idps-JUSX-IP-000002",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): The Juniper Networks SRX Series Gateway IDPS must enforce approved authorizations by restricting or blocking the flow of harmful or suspicious communications traffic within the network as defined in the PPSM CAL and vuln",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): The Juniper Networks SRX Series Gateway IDPS must enforce approved authorizations by restricting or blocking the flow of harmful or suspicious communications traffic within the network as defined in the PPSM CAL and vulnerability assessments.",
         "props": [
          {
           "name": "label",
@@ -615263,7 +615263,7 @@
        {
         "uuid": "c705010c-a1fb-583a-b552-68b0064058e3",
         "control-id": "stig_juniper_srx_sg_idps-JUSX-IP-000003",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): The Juniper Networks SRX Series Gateway IDPS must restrict or block harmful or suspicious communications traffic between interconnected networks based on attribute- and content-based inspection of the source, destination",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): The Juniper Networks SRX Series Gateway IDPS must restrict or block harmful or suspicious communications traffic between interconnected networks based on attribute- and content-based inspection of the source, destination, headers, and/or content of the communications traffic.",
         "props": [
          {
           "name": "label",
@@ -615388,7 +615388,7 @@
        {
         "uuid": "b77d46c8-6804-5eae-bb69-afcda30ba815",
         "control-id": "stig_juniper_srx_sg_idps-JUSX-IP-000008",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): The Juniper Networks SRX Series Gateway IDPS must detect, at a minimum, mobile code that is unsigned or exhibiting unusual behavior, has not undergone a risk assessment, or is prohibited for use based on a risk assessmen",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): The Juniper Networks SRX Series Gateway IDPS must detect, at a minimum, mobile code that is unsigned or exhibiting unusual behavior, has not undergone a risk assessment, or is prohibited for use based on a risk assessment.",
         "props": [
          {
           "name": "label",
@@ -615438,7 +615438,7 @@
        {
         "uuid": "0d033ae8-610e-53a5-95a2-355922822868",
         "control-id": "stig_juniper_srx_sg_idps-JUSX-IP-000010",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): The Juniper Networks SRX Series Gateway IDPS must install updates for predefined signature objects, applications signatures, IDPS policy templates, and device software when new releases are available in accordance with o",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): The Juniper Networks SRX Series Gateway IDPS must install updates for predefined signature objects, applications signatures, IDPS policy templates, and device software when new releases are available in accordance with organizational configuration management policy and procedures.",
         "props": [
          {
           "name": "label",
@@ -615463,7 +615463,7 @@
        {
         "uuid": "4341918f-f7c6-575d-8abb-7de9404721b9",
         "control-id": "stig_juniper_srx_sg_idps-JUSX-IP-000011",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against data storage objects, including, at a minimum, databases, database records, q",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against data storage objects, including, at a minimum, databases, database records, queries, and fields.",
         "props": [
          {
           "name": "label",
@@ -615488,7 +615488,7 @@
        {
         "uuid": "851ea8b2-64ea-5f49-9de8-0f96e839edec",
         "control-id": "stig_juniper_srx_sg_idps-JUSX-IP-000012",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against application objects, including, at a minimum, application URLs and applicatio",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against application objects, including, at a minimum, application URLs and application code.",
         "props": [
          {
           "name": "label",
@@ -615513,7 +615513,7 @@
        {
         "uuid": "fe95a399-4e2c-5dc0-86f1-b489d5980ed7",
         "control-id": "stig_juniper_srx_sg_idps-JUSX-IP-000013",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, an",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and database fields.",
         "props": [
          {
           "name": "label",
@@ -615538,7 +615538,7 @@
        {
         "uuid": "785fc4e3-9d66-5fd3-9354-2fe982b50761",
         "control-id": "stig_juniper_srx_sg_idps-JUSX-IP-000014",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against data storage objects, including, at a minimum, databases, database records, qu",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against data storage objects, including, at a minimum, databases, database records, queries, and fields.",
         "props": [
          {
           "name": "label",
@@ -615563,7 +615563,7 @@
        {
         "uuid": "231e6825-5fe8-5620-b8fe-69ceb5c15dc2",
         "control-id": "stig_juniper_srx_sg_idps-JUSX-IP-000015",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against application objects, including, at a minimum, application URLs and application",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against application objects, including, at a minimum, application URLs and application code.",
         "props": [
          {
           "name": "label",
@@ -615588,7 +615588,7 @@
        {
         "uuid": "e5f8db0d-fe12-56d0-9eaf-a9bc492f5404",
         "control-id": "stig_juniper_srx_sg_idps-JUSX-IP-000016",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and database fields.",
         "props": [
          {
           "name": "label",
@@ -615888,7 +615888,7 @@
        {
         "uuid": "c5194030-ad83-5374-8a93-f0081560a4f1",
         "control-id": "stig_juniper_srx_sg_idps-JUSX-IP-000031",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): The Juniper Networks SRX Series Gateway IDPS must either forward the traffic from inbound connections to be more deeply inspected for malicious code and Layer 7 threats, or the Antivirus and Unified Threat Management (UT",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_idps.core (benchmarks/stig/juniper_srx_sg_idps/core.rego): The Juniper Networks SRX Series Gateway IDPS must either forward the traffic from inbound connections to be more deeply inspected for malicious code and Layer 7 threats, or the Antivirus and Unified Threat Management (UTM) license must be installed, active, and policies and rules configured.",
         "props": [
          {
           "name": "label",
@@ -616127,7 +616127,7 @@
        {
         "uuid": "93ae244a-9d41-565f-8f6c-46780f01f6b5",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000019",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts, the Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when lo",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts, the Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when local accounts are created.",
         "props": [
          {
           "name": "label",
@@ -616152,7 +616152,7 @@
        {
         "uuid": "403d38f6-21d4-5b83-8ea7-bac1e2540414",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000020",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account of last resort or root account) are modified.",
         "props": [
          {
           "name": "label",
@@ -616202,7 +616202,7 @@
        {
         "uuid": "1ca647e3-192e-56a8-b800-15d013bfaf6d",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000022",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): The Juniper SRX Services Gateway must generate alerts to the management console and generate a log record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account ",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): The Juniper SRX Services Gateway must generate alerts to the management console and generate a log record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account of last resort or root account) are deleted.",
         "props": [
          {
           "name": "label",
@@ -616377,7 +616377,7 @@
        {
         "uuid": "4e5ca840-7f34-5c79-ae47-85cb51a4eb93",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000039",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): The Juniper SRX Services Gateway must allow only the information system security manager (ISSM) (or administrators/roles appointed by the ISSM) to select which auditable events are to be generated and forwarded to the sy",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): The Juniper SRX Services Gateway must allow only the information system security manager (ISSM) (or administrators/roles appointed by the ISSM) to select which auditable events are to be generated and forwarded to the syslog and/or local logs.",
         "props": [
          {
           "name": "label",
@@ -616577,7 +616577,7 @@
        {
         "uuid": "032c6e84-e2b7-5956-9b31-40f84c79cd46",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000056",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local log files, the Juniper SRX Services Gateway must allocate log storage capacity in accordance with organization-defined log record storage requirements so that the log files do not grow to a size that causes ope",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local log files, the Juniper SRX Services Gateway must allocate log storage capacity in accordance with organization-defined log record storage requirements so that the log files do not grow to a size that causes operational issues.",
         "props": [
          {
           "name": "label",
@@ -617202,7 +617202,7 @@
        {
         "uuid": "c8881d3d-9629-5447-a1ec-48ab21201474",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000129",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by setting the password change type to character",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by setting the password change type to character sets.",
         "props": [
          {
           "name": "label",
@@ -617227,7 +617227,7 @@
        {
         "uuid": "d6a3ad0b-6e0b-5252-9eea-950dbb6c6da2",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000130",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one uppercase character be",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one uppercase character be used.",
         "props": [
          {
           "name": "label",
@@ -617252,7 +617252,7 @@
        {
         "uuid": "82325a2c-8149-5100-8b8f-116bd36debc0",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000131",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one lowercase character be",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one lowercase character be used.",
         "props": [
          {
           "name": "label",
@@ -617277,7 +617277,7 @@
        {
         "uuid": "6312e070-ca37-57e2-951b-a40bd625261a",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000132",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one numeric character be u",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one numeric character be used.",
         "props": [
          {
           "name": "label",
@@ -617302,7 +617302,7 @@
        {
         "uuid": "35243ab7-6711-519c-890f-7c6e44fd58cd",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000133",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one special character be u",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one special character be used.",
         "props": [
          {
           "name": "label",
@@ -617377,7 +617377,7 @@
        {
         "uuid": "fdcc7196-d4fa-56c1-a1f2-34f5b0abef35",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000147",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): The Juniper SRX Services Gateway must securely configure SSHv2 FIPS 140-2/140-3 validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of maintenance and diagnostic communications for nonlocal m",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): The Juniper SRX Services Gateway must securely configure SSHv2 FIPS 140-2/140-3 validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of maintenance and diagnostic communications for nonlocal maintenance sessions.",
         "props": [
          {
           "name": "label",
@@ -617527,7 +617527,7 @@
        {
         "uuid": "c14e4f28-8cd5-551f-b756-bb273f64f580",
         "control-id": "stig_juniper_srx_sg_ndm-JUSX-DM-000162",
-        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): The Juniper SRX Services Gateway must configure the control plane to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself by configuring applicable system options a",
+        "description": "Evaluated by Rego package stig.juniper_srx_sg_ndm.core (benchmarks/stig/juniper_srx_sg_ndm/core.rego): The Juniper SRX Services Gateway must configure the control plane to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself by configuring applicable system options and internet-options.",
         "props": [
          {
           "name": "label",

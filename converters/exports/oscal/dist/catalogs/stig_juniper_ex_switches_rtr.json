@@ -324,7 +324,7 @@
        {
         "id": "stig_juniper_ex_switches_rtr-JUEX-RT-000080_stmt",
         "name": "statement",
-        "prose": "The Juniper router configured for Multicast Source Discovery Protocol (MSDP) must filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups"
+        "prose": "The Juniper router configured for Multicast Source Discovery Protocol (MSDP) must filter source-active multicast advertisements to external MSDP peers to avoid global visibility of local-only multicast sources and groups."
        }
       ],
       "class": "security"
@@ -786,7 +786,7 @@
        {
         "id": "stig_juniper_ex_switches_rtr-JUEX-RT-000220_stmt",
         "name": "statement",
-        "prose": "The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sou"
+        "prose": "The Juniper multicast Rendezvous Point (RP) router must be configured to filter Protocol Independent Multicast (PIM) Register messages received from the Designated Router (DR) for any undesirable multicast groups and sources."
        }
       ],
       "class": "security"
@@ -1710,7 +1710,7 @@
        {
         "id": "stig_juniper_ex_switches_rtr-JUEX-RT-000500_stmt",
         "name": "statement",
-        "prose": "The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path For"
+        "prose": "The Juniper perimeter router must be configured to restrict it from accepting outbound IP packets that contain an illegitimate address in the source address field via egress filter or by enabling Unicast Reverse Path Forwarding (uRPF)."
        }
       ],
       "class": "security"
@@ -2370,7 +2370,7 @@
        {
         "id": "stig_juniper_ex_switches_rtr-JUEX-RT-000700_stmt",
         "name": "statement",
-        "prose": "The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports"
+        "prose": "The Juniper multicast Designated Router (DR) must be configured to limit the number of mroute states resulting from Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Host Membership Reports."
        }
       ],
       "class": "security"
@@ -2403,7 +2403,7 @@
        {
         "id": "stig_juniper_ex_switches_rtr-JUEX-RT-000710_stmt",
         "name": "statement",
-        "prose": "The Juniper multicast Designated Router (DR) must be configured to increase the shortest-path tree (SPT) threshold or set it to infinity to minimalize source-group (S, G) state within the multicast topology where Any Sou"
+        "prose": "The Juniper multicast Designated Router (DR) must be configured to increase the shortest-path tree (SPT) threshold or set it to infinity to minimalize source-group (S, G) state within the multicast topology where Any Source Multicast (ASM) is deployed."
        }
       ],
       "class": "security"
@@ -3228,7 +3228,7 @@
        {
         "id": "stig_juniper_ex_switches_rtr-JUEX-RT-000960_stmt",
         "name": "statement",
-        "prose": "The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the virtual forwarding instance (VFI) with the globally unique VPN ID assigned for each cu"
+        "prose": "The Juniper PE router providing Virtual Private LAN Services (VPLS) must be configured to have all attachment circuits defined to the virtual forwarding instance (VFI) with the globally unique VPN ID assigned for each customer VLAN."
        }
       ],
       "class": "security"

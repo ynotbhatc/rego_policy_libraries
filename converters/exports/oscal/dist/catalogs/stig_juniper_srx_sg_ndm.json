@@ -291,7 +291,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000019_stmt",
         "name": "statement",
-        "prose": "For local accounts, the Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when lo"
+        "prose": "For local accounts, the Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when local accounts are created."
        }
       ],
       "class": "security"
@@ -324,7 +324,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000020_stmt",
         "name": "statement",
-        "prose": "The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when the local accounts (i."
+        "prose": "The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account of last resort or root account) are modified."
        }
       ],
       "class": "security"
@@ -390,7 +390,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000022_stmt",
         "name": "statement",
-        "prose": "The Juniper SRX Services Gateway must generate alerts to the management console and generate a log record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account "
+        "prose": "The Juniper SRX Services Gateway must generate alerts to the management console and generate a log record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account of last resort or root account) are deleted."
        }
       ],
       "class": "security"
@@ -621,7 +621,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000039_stmt",
         "name": "statement",
-        "prose": "The Juniper SRX Services Gateway must allow only the information system security manager (ISSM) (or administrators/roles appointed by the ISSM) to select which auditable events are to be generated and forwarded to the sy"
+        "prose": "The Juniper SRX Services Gateway must allow only the information system security manager (ISSM) (or administrators/roles appointed by the ISSM) to select which auditable events are to be generated and forwarded to the syslog and/or local logs."
        }
       ],
       "class": "security"
@@ -885,7 +885,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000056_stmt",
         "name": "statement",
-        "prose": "For local log files, the Juniper SRX Services Gateway must allocate log storage capacity in accordance with organization-defined log record storage requirements so that the log files do not grow to a size that causes ope"
+        "prose": "For local log files, the Juniper SRX Services Gateway must allocate log storage capacity in accordance with organization-defined log record storage requirements so that the log files do not grow to a size that causes operational issues."
        }
       ],
       "class": "security"
@@ -1710,7 +1710,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000129_stmt",
         "name": "statement",
-        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by setting the password change type to character"
+        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by setting the password change type to character sets."
        }
       ],
       "class": "security"
@@ -1743,7 +1743,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000130_stmt",
         "name": "statement",
-        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one uppercase character be"
+        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one uppercase character be used."
        }
       ],
       "class": "security"
@@ -1776,7 +1776,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000131_stmt",
         "name": "statement",
-        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one lowercase character be"
+        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one lowercase character be used."
        }
       ],
       "class": "security"
@@ -1809,7 +1809,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000132_stmt",
         "name": "statement",
-        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one numeric character be u"
+        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one numeric character be used."
        }
       ],
       "class": "security"
@@ -1842,7 +1842,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000133_stmt",
         "name": "statement",
-        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one special character be u"
+        "prose": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one special character be used."
        }
       ],
       "class": "security"
@@ -1941,7 +1941,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000147_stmt",
         "name": "statement",
-        "prose": "The Juniper SRX Services Gateway must securely configure SSHv2 FIPS 140-2/140-3 validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of maintenance and diagnostic communications for nonlocal m"
+        "prose": "The Juniper SRX Services Gateway must securely configure SSHv2 FIPS 140-2/140-3 validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of maintenance and diagnostic communications for nonlocal maintenance sessions."
        }
       ],
       "class": "security"
@@ -2139,7 +2139,7 @@
        {
         "id": "stig_juniper_srx_sg_ndm-JUSX-DM-000162_stmt",
         "name": "statement",
-        "prose": "The Juniper SRX Services Gateway must configure the control plane to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself by configuring applicable system options a"
+        "prose": "The Juniper SRX Services Gateway must configure the control plane to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself by configuring applicable system options and internet-options."
        }
       ],
       "class": "security"

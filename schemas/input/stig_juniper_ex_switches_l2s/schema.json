@@ -508,7 +508,7 @@
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
           "type": "object",
           "properties": {
-           "802.3ad": {
+           "ieee-802.3ad": {
             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
             "type": "object",
             "properties": {
@@ -566,8 +566,21 @@
                 },
                 "storm-control": {
                  "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-                 "type": "string",
+                 "type": [
+                  "object",
+                  "string"
+                 ],
                  "x-type-source": "fixture",
+                 "properties": {
+                  "profile-name": {
+                   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+                   "type": "string",
+                   "x-type-source": "fixture",
+                   "examples": [
+                    "sc-level"
+                   ]
+                  }
+                 },
                  "examples": [
                   "sc-level"
                  ]
@@ -1194,13 +1207,14 @@
   "config.interfaces.interface[].unit[].family[\"ethernet-switching\"].vlan.members",
   "config.interfaces.interface[].unit[].family[\"ethernet-switching\"][\"interface-mode\"]",
   "config.interfaces.interface[].unit[].family[\"ethernet-switching\"][\"storm-control\"]",
+  "config.interfaces.interface[].unit[].family[\"ethernet-switching\"][\"storm-control\"][\"profile-name\"]",
   "config.interfaces.interface[].unit[].name",
   "config.interfaces.interface[][\"aggregated-ether-options\"]",
   "config.interfaces.interface[][\"aggregated-ether-options\"].lacp",
   "config.interfaces.interface[][\"aggregated-ether-options\"].lacp.active",
   "config.interfaces.interface[][\"ether-options\"]",
-  "config.interfaces.interface[][\"ether-options\"][\"802.3ad\"]",
-  "config.interfaces.interface[][\"ether-options\"][\"802.3ad\"].bundle",
+  "config.interfaces.interface[][\"ether-options\"][\"ieee-802.3ad\"]",
+  "config.interfaces.interface[][\"ether-options\"][\"ieee-802.3ad\"].bundle",
   "config.interfaces.interface[][\"native-vlan-id\"]",
   "config.protocols",
   "config.protocols.dot1x",

@@ -216,17 +216,12 @@
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "object",
          "properties": {
-          "deny-all": {
+          "default-action": {
            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-           "type": "array",
+           "type": "string",
            "x-type-source": "fixture",
-           "items": {
-            "description": "From the all-pass test fixture; no direct input reference found by the static scan."
-           },
            "examples": [
-            [
-             null
-            ]
+            "deny-all"
            ]
           }
          }
@@ -720,6 +715,21 @@
        "description": "Read in core.rego."
       }
      }
+    },
+    "policies": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "default-policy": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "object",
+       "properties": {
+        "default-action": {
+         "description": "Read in core.rego."
+        }
+       }
+      }
+     }
     }
    }
   },
@@ -779,7 +789,7 @@
   "config.security.policies.policy[][\"from-zone-name\"]",
   "config.security.policies.policy[][\"to-zone-name\"]",
   "config.security.policies[\"default-policy\"]",
-  "config.security.policies[\"default-policy\"][\"deny-all\"]",
+  "config.security.policies[\"default-policy\"][\"default-action\"]",
   "config.security.screen",
   "config.security.screen[\"ids-option\"]",
   "config.security.screen[\"ids-option\"][].icmp",
@@ -814,6 +824,9 @@
   "security",
   "security.log",
   "security.log.mode",
+  "security.policies",
+  "security.policies[\"default-policy\"]",
+  "security.policies[\"default-policy\"][\"default-action\"]",
   "system_info",
   "system_info.hostname"
  ]

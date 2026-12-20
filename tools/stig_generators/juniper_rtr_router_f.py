@@ -1,5 +1,5 @@
 """Juniper Router RTR V3R2, part F: JUNI-RT-000570 .. 000770 (MPLS, PE VPN services, CE-facing, QoS)."""
-from gen_juniper_lib import D, Fx, M, MA, S, seq
+from gen_juniper_lib import blanket_term, cos_display_json, D, Fx, M, MA, S, seq
 from juniper_rtr_common import DEL, DM, decl, every_decl
 from juniper_rtr_router_f_rego import HELPERS as _H
 
@@ -12,7 +12,7 @@ ROLES = ["perimeter", "pe", "oobm_gateway", "noc_inband", "multicast_edge"]
 HELPERS = _H + r'''
 # ── RTR part F: QoS ────────────────────────────────────────────────────────────────────────────
 # class-of-service entries covering physical interface p (by name, or "all")
-_rt_cos_for(p) := [c | some c in _entries(["class-of-service", "interfaces"]); _name(c) in {p, "all"}]
+_rt_cos_for(p) := [c | some c in _cos_interfaces; _name(c) in {p, "all"}]
 
 _rt_ba_on(p) if {
 	some c in _rt_cos_for(p)
@@ -73,7 +73,8 @@ _rt_ba_cs1_all if {
 	every p in ps {
 		some c in _rt_cos_for(p)
 		some u in _entries_in(c, ["unit"])
-		_str_in(_get(u, ["classifiers", "dscp"])[0], ["name"]) in _rt_cs1_ba
+		some e in _entries_in(u, ["classifiers", "dscp"])
+		_str_in(e, ["name"]) in _rt_cs1_ba
 	}
 }
 
@@ -198,5 +199,26 @@ RULES = {
 RULES["JUNI-RT-000750"]["partial_exempt"] = True
 
 PROBES = [
+    # the documented forms and the simplified ones: loose mode, and strict mode (no mode statement), which is not enough
+    ("JUNI-RT-000720", S(f"{CEIF}.rpf-check", {"mode": "loose"}), "Not_a_Finding"),
+    ("JUNI-RT-000720", S(f"{CEIF}.rpf-check", {"mode": {"loose": N}, "fail-filter": "RPF_FAIL"}), "Not_a_Finding"),
+    ("JUNI-RT-000720", S(f"{CEIF}.rpf-check", {"fail-filter": "RPF_FAIL"}), "Open"),
+    ("JUNI-RT-000720", S(f"{CEIF}.rpf-check", {"mode": {"loose": N, "@loose": {"inactive": True}}}), "Open"),
+    ("JUNI-RT-000570", S("protocols.ldp.transport-address", {"router-id": N}), "Not_a_Finding"),
+    ("JUNI-RT-000570", S("protocols.ldp.transport-address", "router-id"), "Not_a_Finding"),
+    ("JUNI-RT-000570", S("protocols.ldp.transport-address", {"interface": N}), "Open"),
+    ("JUNI-RT-000570", S("protocols.ldp.transport-address", {"address": "198.51.100.99"}), "Open"),
+    # a deactivated match condition does not limit the term, and an attribute is not a condition
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"protocol": ["tcp"], "@protocol": {"inactive": True}}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"@": {"comment": "/* all */"}}), "Open"),
+    # nor does a condition without a value, under its marker in any form, or with every entry of its list deactivated
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"packet-length": None}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"packet-length": False}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"packet-length": ""}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"packet-length": []}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"packet-length": ["64"], "@packet-length": {"junos-configuration-metadata:inactive": True}}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"inactive:packet-length": ["64"]}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"destination-prefix-list": [{"name": "OOBM", "@": {"inactive": True}}]}), "Open"),
+    ("JUNI-RT-000740", cos_display_json(), "Not_a_Finding"),
     ("JUNI-RT-000610", seq(decl(router_roles=["perimeter"]), decl(vrf_plan={})), "Open"),   # VRFs configured: a PE whatever the role says
 ]

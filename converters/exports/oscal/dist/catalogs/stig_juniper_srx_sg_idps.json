@@ -126,7 +126,7 @@
        {
         "id": "stig_juniper_srx_sg_idps-JUSX-IP-000002_stmt",
         "name": "statement",
-        "prose": "The Juniper Networks SRX Series Gateway IDPS must enforce approved authorizations by restricting or blocking the flow of harmful or suspicious communications traffic within the network as defined in the PPSM CAL and vuln"
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must enforce approved authorizations by restricting or blocking the flow of harmful or suspicious communications traffic within the network as defined in the PPSM CAL and vulnerability assessments."
        }
       ],
       "class": "security"
@@ -159,7 +159,7 @@
        {
         "id": "stig_juniper_srx_sg_idps-JUSX-IP-000003_stmt",
         "name": "statement",
-        "prose": "The Juniper Networks SRX Series Gateway IDPS must restrict or block harmful or suspicious communications traffic between interconnected networks based on attribute- and content-based inspection of the source, destination"
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must restrict or block harmful or suspicious communications traffic between interconnected networks based on attribute- and content-based inspection of the source, destination, headers, and/or content of the communications traffic."
        }
       ],
       "class": "security"
@@ -324,7 +324,7 @@
        {
         "id": "stig_juniper_srx_sg_idps-JUSX-IP-000008_stmt",
         "name": "statement",
-        "prose": "The Juniper Networks SRX Series Gateway IDPS must detect, at a minimum, mobile code that is unsigned or exhibiting unusual behavior, has not undergone a risk assessment, or is prohibited for use based on a risk assessmen"
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must detect, at a minimum, mobile code that is unsigned or exhibiting unusual behavior, has not undergone a risk assessment, or is prohibited for use based on a risk assessment."
        }
       ],
       "class": "security"
@@ -390,7 +390,7 @@
        {
         "id": "stig_juniper_srx_sg_idps-JUSX-IP-000010_stmt",
         "name": "statement",
-        "prose": "The Juniper Networks SRX Series Gateway IDPS must install updates for predefined signature objects, applications signatures, IDPS policy templates, and device software when new releases are available in accordance with o"
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must install updates for predefined signature objects, applications signatures, IDPS policy templates, and device software when new releases are available in accordance with organizational configuration management policy and procedures."
        }
       ],
       "class": "security"
@@ -423,7 +423,7 @@
        {
         "id": "stig_juniper_srx_sg_idps-JUSX-IP-000011_stmt",
         "name": "statement",
-        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against data storage objects, including, at a minimum, databases, database records, q"
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against data storage objects, including, at a minimum, databases, database records, queries, and fields."
        }
       ],
       "class": "security"
@@ -456,7 +456,7 @@
        {
         "id": "stig_juniper_srx_sg_idps-JUSX-IP-000012_stmt",
         "name": "statement",
-        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against application objects, including, at a minimum, application URLs and applicatio"
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent code injection attacks launched against application objects, including, at a minimum, application URLs and application code."
        }
       ],
       "class": "security"
@@ -489,7 +489,7 @@
        {
         "id": "stig_juniper_srx_sg_idps-JUSX-IP-000013_stmt",
         "name": "statement",
-        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, an"
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must prevent SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and database fields."
        }
       ],
       "class": "security"
@@ -522,7 +522,7 @@
        {
         "id": "stig_juniper_srx_sg_idps-JUSX-IP-000014_stmt",
         "name": "statement",
-        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against data storage objects, including, at a minimum, databases, database records, qu"
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against data storage objects, including, at a minimum, databases, database records, queries, and fields."
        }
       ],
       "class": "security"
@@ -555,7 +555,7 @@
        {
         "id": "stig_juniper_srx_sg_idps-JUSX-IP-000015_stmt",
         "name": "statement",
-        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against application objects, including, at a minimum, application URLs and application"
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect code injection attacks launched against application objects, including, at a minimum, application URLs and application code."
        }
       ],
       "class": "security"
@@ -588,7 +588,7 @@
        {
         "id": "stig_juniper_srx_sg_idps-JUSX-IP-000016_stmt",
         "name": "statement",
-        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and"
+        "prose": "To protect against unauthorized data mining, the Juniper Networks SRX Series Gateway IDPS must detect SQL injection attacks launched against data storage objects, including, at a minimum, databases, database records, and database fields."
        }
       ],
       "class": "security"
@@ -984,7 +984,7 @@
        {
         "id": "stig_juniper_srx_sg_idps-JUSX-IP-000031_stmt",
         "name": "statement",
-        "prose": "The Juniper Networks SRX Series Gateway IDPS must either forward the traffic from inbound connections to be more deeply inspected for malicious code and Layer 7 threats, or the Antivirus and Unified Threat Management (UT"
+        "prose": "The Juniper Networks SRX Series Gateway IDPS must either forward the traffic from inbound connections to be more deeply inspected for malicious code and Layer 7 threats, or the Antivirus and Unified Threat Management (UTM) license must be installed, active, and policies and rules configured."
        }
       ],
       "class": "security"

@@ -105,5 +105,6 @@ def ex_base():
     _named(ris, "VRF_MGMT")["protocols"]["ospf"]["export"] = ["EX_MGMT_EXPORT"]
     vp = _named(ris, "VPLS_CUST2")["protocols"]
     vp["vpls"]["interface-mac-limit"] = {"limit": 1000}
+    del vp["vpls"]["mac-table-size"]                  # read by the router rule only
     vp["igmp-snooping"] = {"vlan": nm("all")}
     return g
