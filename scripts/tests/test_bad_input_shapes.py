@@ -202,7 +202,8 @@ v contains "state" if is_bad(input.cert.state)
 v contains "port" if { some r in input.rules; r.port == 22 }
 v contains sprintf("a long message about %v", [input.other]) if input.other == "x"
 now := time.now_ns()
-allow if { count(v) == 0; now > 0 }
+allow if { count(v) == 0; time.weekday(now) != "Sunday" }
+fresh if now - input.seen < 1000
 '''
         scan = ir.Scan({"t": ir.parse_sources({"t": src})["t"]}).run()
         graph = ir.rule_graph(scan)
@@ -212,8 +213,9 @@ allow if { count(v) == 0; now > 0 }
         self.assertIn(22, code.beside(readers, ("rules", ir.ANY, "port")))
         self.assertNotIn(22, code.beside(readers, ("cert", "state")))
         self.assertEqual(shapes.code_values("ok", ["ok", "expired", 22]), [("a value the code names", "expired")])
-        self.assertTrue(ir.reads_clock(scan, graph, (("t", "main"), "allow")))
-        self.assertFalse(ir.reads_clock(scan, graph, (("t", "main"), "v")))
+        self.assertTrue(ir.reads_weekday(scan, graph, (("t", "main"), "allow")))
+        self.assertFalse(ir.reads_weekday(scan, graph, (("t", "main"), "v")))
+        self.assertFalse(ir.reads_weekday(scan, graph, (("t", "main"), "fresh")))      # an age, not a weekday
 
     def test_the_clock_of_the_gates_is_a_wednesday_noon(self):
         import datetime

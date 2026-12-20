@@ -210,7 +210,7 @@ that are not in the baseline yet).
 
 The bad-input harness has a floor of its own: `make check-bad-input` fails when a whole run finds fewer
 entrypoints or builds fewer cases than `MIN_ENTRYPOINTS` and `MIN_CASES` in
-`scripts/check_bad_input_fails.py`. CI runs it in six parts side by side (`make check-bad-input SHARD=2/6`), each
+`scripts/check_bad_input_fails.py`. CI runs it in eight parts side by side (`make check-bad-input SHARD=2/8`), each
 with a floor of its own in `SHARD_MIN_CASES`. Lower them only in the change that removes entrypoints.
 
 #### Bad input never passes (`make check-bad-input`)

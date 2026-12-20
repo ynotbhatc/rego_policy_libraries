@@ -50,12 +50,12 @@ jobs:
         # parse and type check on 1.10.0 (step below); pushes to main and the weekly run keep both legs.
         opa: ${{ fromJSON(github.event_name == 'pull_request' && '["1.23.2"]' || '["1.10.0", "1.23.2"]') }}
         # lint: compile, lint and the static checks. tests: the unit tests. coverage: make check-coverage-static.
-        # harness-N: part N of six of make check-bad-input (the entrypoints are spread by package; every part
+        # harness-N: part N of eight of make check-bad-input (the entrypoints are spread by package; every part
         # checks its own share and its own floor). converters: wasm bundles and round-trip tests.
-        part: [lint, tests, coverage, harness-1, harness-2, harness-3, harness-4, harness-5, harness-6, converters]
+        part: [lint, tests, coverage, harness-1, harness-2, harness-3, harness-4, harness-5, harness-6, harness-7, harness-8, converters]
         # The harness judges the policies, not the engine, and is the most expensive part: on 1.10.0 it runs in the
-        # weekly run only. Pull requests and pushes to main run all six parts on 1.23.2.
-        exclude: ${{ fromJSON(github.event_name == 'schedule' && '[]' || '[{"opa":"1.10.0","part":"harness-1"},{"opa":"1.10.0","part":"harness-2"},{"opa":"1.10.0","part":"harness-3"},{"opa":"1.10.0","part":"harness-4"},{"opa":"1.10.0","part":"harness-5"},{"opa":"1.10.0","part":"harness-6"}]') }}
+        # weekly run only. Pull requests and pushes to main run all eight parts on 1.23.2.
+        exclude: ${{ fromJSON(github.event_name == 'schedule' && '[]' || '[{"opa":"1.10.0","part":"harness-1"},{"opa":"1.10.0","part":"harness-2"},{"opa":"1.10.0","part":"harness-3"},{"opa":"1.10.0","part":"harness-4"},{"opa":"1.10.0","part":"harness-5"},{"opa":"1.10.0","part":"harness-6"},{"opa":"1.10.0","part":"harness-7"},{"opa":"1.10.0","part":"harness-8"}]') }}
 
     steps:
       - name: Checkout
@@ -151,7 +151,7 @@ jobs:
         # reads as a clean run).
         env:
           PART: ${{ matrix.part }}
-        run: make check-bad-input SHARD="${PART#harness-}/6"
+        run: make check-bad-input SHARD="${PART#harness-}/8"
 
       - name: Validate workflow YAML (a bad workflow file registers silently and never runs)
         if: matrix.part == 'lint'
