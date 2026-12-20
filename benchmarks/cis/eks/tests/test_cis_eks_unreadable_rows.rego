@@ -90,3 +90,29 @@ test_public_cidr_that_is_not_a_range if {
 		_invalid(r, "5.4.1")
 	}
 }
+
+_endpoint(cidrs) := object.union(_green, {"cis_eks": {"cluster": {"resourcesVpcConfig": {"endpointPublicAccess": true, "endpointPrivateAccess": true, "publicAccessCidrs": cidrs}}}})
+
+_has_5_4_1(r) if {
+	some v in r.violations
+	startswith(v, "CIS EKS 5.4.1:")
+}
+
+test_public_cidrs_that_are_the_internet_together if {
+	every cidrs in [["0.0.0.0/0"], ["0.0.0.0/00"], ["0.0.0.0/1", "128.0.0.0/1"], ["10.0.0.0/8", "0.0.0.0/2", "64.0.0.0/2", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"], ["::ffff:0:0/96"]] {
+		r := _report with input as _endpoint(cidrs)
+		_has_5_4_1(r)
+	}
+	r := _report with input as _endpoint(["192.0.2.0/24", "10.0.0.0/8"])
+	not _has_5_4_1(r)
+}
+
+# a Go flag: the last value wins, so every one must be true
+test_contradictory_network_policy_arguments if {
+	every args in [["--enable-network-policy=true"], ["--enable-network-policy"], ["--enable-network-policy=1"]] {
+		data.cis_eks.main.self_managed_network_policy_on with input as {"cis_eks": {"vpc_cni": {"aws_node_args": args}}}
+	}
+	every args in [["--enable-network-policy=true", "--enable-network-policy=false"], ["--enable-network-policy=0"], ["--enable-network-policy-x=true"], []] {
+		not data.cis_eks.main.self_managed_network_policy_on with input as {"cis_eks": {"vpc_cni": {"aws_node_args": args}}}
+	}
+}

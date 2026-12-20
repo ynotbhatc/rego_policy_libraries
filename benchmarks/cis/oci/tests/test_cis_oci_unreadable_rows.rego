@@ -83,3 +83,12 @@ test_unknown_network_access_is_a_finding if {
 test_key_id_must_be_text if {
 	_cites(_report("replace", ["oci", "block_storage", "volumes", 0, "kms_key_id"], true), "5.2.1")
 }
+
+test_sources_that_are_the_internet_together if {
+	rule := {"protocol": "6", "port_min": 22, "port_max": 22}
+	every sources in [["0.0.0.0/0"], ["0.0.0.0/00"], ["0.0.0.0/1", "128.0.0.0/1"], ["10.0.0.0/8", "0.0.0.0/2", "64.0.0.0/2", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"], ["::ffff:0:0/96"]] {
+		rules := [object.union(rule, {"source": s}) | some s in sources]
+		_cites(_report("replace", ["oci", "network", "security_lists", 1, "ingress"], rules), "2.1")
+		_cites(_report("replace", ["oci", "network", "security_groups", 0, "ingress"], rules), "2.3")
+	}
+}

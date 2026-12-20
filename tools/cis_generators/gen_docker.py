@@ -334,7 +334,7 @@ C = [
         [['c.HostConfig.CgroupParent == ""']], con(0, "HostConfig/CgroupParent", "/custom")),
     per("5.26", "additional privileges", "every container must run with no-new-privileges (its own option or the daemon default)",
         "containers", [["is_object(c.HostConfig)", "_nnp_on(c)"],
-                       ["is_object(c.HostConfig)", "is_array(_secopts(c))", "not _nnp_off(c)", '_d("no-new-privileges", false) == true']],
+                       ["is_object(c.HostConfig)", "_nnp_unset(c)", '_d("no-new-privileges", false) == true']],
         [{"op": "add", "path": "/docker/containers/0/HostConfig/SecurityOpt", "value": ["no-new-privileges=false", "label=type:container_t"]}]),
     per("5.27", "health", "every running container must report a health status", "containers",
         [['lower(c.State.Health.Status) in {"healthy", "unhealthy", "starting"}']],

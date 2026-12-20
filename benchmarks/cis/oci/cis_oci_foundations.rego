@@ -71,14 +71,31 @@ compliant if {
 
 # ── helpers ──────────────────────────────────────────────────────────────────
 
-_internet(src) if src == "0.0.0.0/0"
+# The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
+# the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+_whole_space(ranges) if {
+	some merged in net.cidr_merge([r | some r in ranges; _mergeable(r)])
+	endswith(merged, "/0")
+}
 
-_internet(src) if src == "::/0"
+# every IPv4 address, written as IPv6
+_whole_space(ranges) if {
+	some r in ranges
+	regex.match(`(?i)^[0:]+ffff:(0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-6]$`, r)
+}
 
-# a rule opens `port` to the internet when its range covers the port (protocol "all" or tcp; OCI sends "all" or the IANA
+# net.cidr_merge of OPA 1.10 panics on IPv4-mapped IPv6 ranges: none of the reserved ranges below ::/80 is handed to it
+_mergeable(r) if {
+	net.cidr_is_valid(r)
+	not regex.match(`^[0:]*:.*/0*([89][0-9]|1[0-9][0-9])$`, r)
+}
+
+# The rules of one list open `port` to the internet when the sources of those that cover it are together every address.
+_list_opens(rules, port) if _whole_space([r.source | some r in rules; _opens(r, port)])
+
+# a rule covers the port when its range does (protocol "all" or tcp; OCI sends "all" or the IANA
 # protocol number, a converted export may carry the name in any case)
 _opens(rule, port) if {
-	_internet(rule.source)
 	lower(rule.protocol) in {"all", "6", "tcp"}
 	_covers(rule, port)
 }
@@ -254,26 +271,22 @@ violations contains sprintf("1.17: there must be only one active API Key for any
 
 violations contains "2.1: checked condition — no security lists allow ingress from 0.0.0.0/0 to port 22" if {
 	some sl in input.oci.network.security_lists
-	some r in sl.ingress
-	_opens(r, 22)
+	_list_opens(sl.ingress, 22)
 }
 
 violations contains "2.2: checked condition — no security lists allow ingress from 0.0.0.0/0 to port 3389" if {
 	some sl in input.oci.network.security_lists
-	some r in sl.ingress
-	_opens(r, 3389)
+	_list_opens(sl.ingress, 3389)
 }
 
 violations contains "2.3: checked condition — no network security groups allow ingress from 0.0.0.0/0 to port 22" if {
 	some g in input.oci.network.security_groups
-	some r in g.ingress
-	_opens(r, 22)
+	_list_opens(g.ingress, 22)
 }
 
 violations contains "2.4: checked condition — no network security groups allow ingress from 0.0.0.0/0 to port 3389" if {
 	some g in input.oci.network.security_groups
-	some r in g.ingress
-	_opens(r, 3389)
+	_list_opens(g.ingress, 3389)
 }
 
 violations contains sprintf("2.5: checked condition — the default security list of every VCN restricts all traffic except ICMP (%s)", [object.get(sl, "vcn", "vcn not collected")]) if {

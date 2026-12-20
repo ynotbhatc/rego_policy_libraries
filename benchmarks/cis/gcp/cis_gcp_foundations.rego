@@ -476,12 +476,12 @@ _readable("objects", v) if {
 	}
 }
 
-_readable("cidr", v) if _address_range(v)
+_readable("cidr", v) if _canonical_address(v)
 
 _readable("cidrs", v) if {
 	is_array(v)
 	every x in v {
-		_address_range(x)
+		_canonical_address(x)
 	}
 }
 
@@ -506,16 +506,41 @@ _port_text(x) := x if is_string(x)
 
 _port_text(x) := format_int(x, 10) if is_number(x)
 
-# "0.0.0.0/0", or one address without a prefix length (Cloud SQL accepts both)
-_address_range(v) if {
-	is_string(v)
-	net.cidr_is_valid(v)
+# The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
+# the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+_whole_space(ranges) if {
+	some merged in net.cidr_merge([r | some r in ranges; _mergeable(r)])
+	endswith(merged, "/0")
 }
 
-_address_range(v) if {
-	is_string(v)
+# every IPv4 address, written as IPv6
+_whole_space(ranges) if {
+	some r in ranges
+	regex.match(`(?i)^[0:]+ffff:(0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-6]$`, r)
+}
+
+# net.cidr_merge of OPA 1.10 panics on IPv4-mapped IPv6 ranges: none of the reserved ranges below ::/80 is handed to it
+_mergeable(r) if {
+	net.cidr_is_valid(r)
+	not regex.match(`^[0:]*:.*/0*([89][0-9]|1[0-9][0-9])$`, r)
+}
+
+# one range, written one way: no leading zero in the prefix length, and no IPv4 range dressed as IPv6
+_canonical_range(r) if {
+	is_string(r)
+	net.cidr_is_valid(r)
+	regex.match(`/(0|[1-9][0-9]*)$`, r)
+	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
+}
+
+# a range, or one address without a prefix length
+_canonical_address(r) if _canonical_range(r)
+
+_canonical_address(r) if {
+	is_string(r)
+	not contains(r, "/")
 	some suffix in ["/32", "/128"]
-	net.cidr_is_valid(concat("", [v, suffix]))
+	_canonical_range(concat("", [r, suffix]))
 }
 
 _filled_objects(v) if {
@@ -607,8 +632,7 @@ port_covers(a, port) if {
 open_to_internet(rule, port) if {
 	upper(object.get(rule, "direction", "INGRESS")) == "INGRESS"
 	not rule.disabled == true
-	some src in object.get(rule, "sourceRanges", [])
-	src in {"0.0.0.0/0", "::/0"}
+	_whole_space(object.get(rule, "sourceRanges", []))
 	some a in object.get(rule, "allowed", [])
 	lower(sprintf("%v", [a.IPProtocol])) in {"tcp", "all", "6"}
 	port_covers(a, port)
@@ -983,13 +1007,15 @@ findings contains ["4.4", sprintf("instance %s turns OS Login off in its own met
 	some i in input.compute_instances
 	not gke_node(i)
 	some v in instance_meta(i, "enable-oslogin")
-	v in {"false", "0"}
+	not v in {"true", "1", "t", "yes", "y"}
 }
 
 findings contains ["4.5", sprintf("instance %s allows serial port connections", [nm(i, "name")])] if {
 	some i in input.compute_instances
 	some v in instance_meta(i, "serial-port-enable")
-	v in {"true", "1"}
+
+	# any value that does not clearly say no is read as on: the key is meant to be absent or FALSE
+	not v in {"false", "0", "f", "no", "n"}
 }
 
 findings contains ["4.6", sprintf("instance %s has IP forwarding enabled", [nm(i, "name")])] if {
@@ -1068,8 +1094,7 @@ findings contains ["6.4", sprintf("instance %s accepts unencrypted connections",
 
 findings contains ["6.5", sprintf("instance %s authorizes every public address", [nm(i, "name")])] if {
 	some i in input.sql_instances
-	some an in object.get(object.get(object.get(i, "settings", {}), "ipConfiguration", {}), "authorizedNetworks", [])
-	an.value in {"0.0.0.0/0", "::/0"}
+	_whole_space([an.value | some an in object.get(object.get(object.get(i, "settings", {}), "ipConfiguration", {}), "authorizedNetworks", [])])
 }
 
 _ip_types(i) := {ip.type | some ip in object.get(i, "ipAddresses", [])}

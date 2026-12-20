@@ -97,3 +97,20 @@ test_root_assignment_with_an_unreadable_scope_is_at_root if {
 	b.root_scope({})
 	not b.root_scope({"scope": "/subscriptions/x"})
 }
+
+# "open to the world" is judged on the parsed ranges, and on all of them together
+test_whole_address_space if {
+	every ranges in [["0.0.0.0/0"], ["0.0.0.0/00"], ["0.0.0.0/1", "128.0.0.0/1"], ["10.0.0.0/8", "0.0.0.0/2", "64.0.0.0/2", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"], ["::ffff:0:0/96"]] {
+		b.whole_space(ranges)
+	}
+	every ranges in [[], ["10.0.0.0/8", "172.16.0.0/12"], ["0.0.0.0/1"], ["2000::/3"], ["::1/128"], ["x", null], "0.0.0.0/0"] {
+		not b.whole_space(ranges)
+	}
+}
+
+test_rule_sources_that_are_everywhere if {
+	every sources in [["0.0.0.0/1", "128.0.0.0/1"], ["::/00"], ["10.0.0.0/8", "Internet"]] {
+		b.rule_open({"sourceAddressPrefixes": sources})
+	}
+	not b.rule_open({"sourceAddressPrefixes": ["10.0.0.0/8", "VirtualNetwork"]})
+}

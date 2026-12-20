@@ -116,3 +116,32 @@ test_signed_zone_without_key_specs_is_a_finding if {
 	_cites(r, "3.4")
 	_cites(r, "3.5")
 }
+
+test_ranges_that_are_the_internet_together if {
+	every ranges in [["0.0.0.0/0"], ["0.0.0.0/00"], ["0.0.0.0/1", "128.0.0.0/1"], ["10.0.0.0/8", "0.0.0.0/2", "64.0.0.0/2", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"], ["::ffff:0:0/96"]] {
+		r := _report with input as object.union(_green, {"firewall_rules": [{"name": "r", "sourceRanges": ranges, "allowed": [{"IPProtocol": "tcp", "ports": ["22"]}]}]})
+		_open(r)
+	}
+	networks := [{"value": "0.0.0.0/1"}, {"value": "128.0.0.0/1"}]
+	sql := _report with input as json.patch(_green, [{"op": "add", "path": "sql_instances/0/settings/ipConfiguration/authorizedNetworks", "value": networks}])
+	some v in sql.violations
+	startswith(v, "CIS GCP 6.5: ")
+}
+
+_metadata(key, value) := json.patch(_green, [{"op": "add", "path": "compute_instances/0/metadata/items/-", "value": {"key": key, "value": value}}])
+
+# the guest agent and the serial console read more spellings than true and false
+test_metadata_switches_in_every_spelling if {
+	every key, values in {"serial-port-enable": ["TRUE", "1", "yes", "Y", "t", "on", ""], "enable-oslogin": ["FALSE", "0", "no", "F", "off", ""]} {
+		every value in values {
+			r := _report with input as _metadata(key, value)
+			not r.compliant
+		}
+	}
+	every key, values in {"serial-port-enable": ["FALSE", "0", "No"], "enable-oslogin": ["TRUE", "1"]} {
+		every value in values {
+			r := _report with input as _metadata(key, value)
+			r.compliant
+		}
+	}
+}

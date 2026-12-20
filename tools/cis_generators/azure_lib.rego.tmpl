@@ -377,10 +377,55 @@ rule_ports(r) := rule_values(r, ["destinationPortRange", "destinationPortRanges"
 
 rule_field(r, k) := lower(trim_space(p(r, k)))
 
-# Sources that mean "anywhere": *, Internet, Any, 0.0.0.0/0, ::/0 (and any other /0 prefix).
-open_source(s) if lower(trim_space(s)) in {"*", "internet", "any", "0.0.0.0/0", "::/0"}
+# Sources that mean "anywhere": *, Internet, Any, and every range with a zero prefix length.
+open_source(s) if lower(trim_space(s)) in {"*", "internet", "any"}
 
-open_source(s) if endswith(trim_space(s), "/0")
+open_source(s) if whole_space([s])
+
+# a rule is open when one source is, or when its ranges together are every address
+rule_open(r) if {
+	some s in rule_sources(r)
+	open_source(s)
+}
+
+rule_open(r) if whole_space(rule_sources(r))
+
+# The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
+# the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+whole_space(ranges) if {
+	some merged in net.cidr_merge([r | some r in ranges; _mergeable(r)])
+	endswith(merged, "/0")
+}
+
+# every IPv4 address, written as IPv6
+whole_space(ranges) if {
+	some r in ranges
+	regex.match(`(?i)^[0:]+ffff:(0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-6]$`, r)
+}
+
+# net.cidr_merge of OPA 1.10 panics on IPv4-mapped IPv6 ranges: none of the reserved ranges below ::/80 is handed to it
+_mergeable(r) if {
+	net.cidr_is_valid(r)
+	not regex.match(`^[0:]*:.*/0*([89][0-9]|1[0-9][0-9])$`, r)
+}
+
+# one range, written one way: no leading zero in the prefix length, and no IPv4 range dressed as IPv6
+canonical_range(r) if {
+	is_string(r)
+	net.cidr_is_valid(r)
+	regex.match(`/(0|[1-9][0-9]*)$`, r)
+	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
+}
+
+# a range, or one address without a prefix length
+canonical_address(r) if canonical_range(r)
+
+canonical_address(r) if {
+	is_string(r)
+	not contains(r, "/")
+	some suffix in ["/32", "/128"]
+	canonical_range(concat("", [r, suffix]))
+}
 
 any_token(s) if lower(trim_space(s)) in {"*", "any"}
 
@@ -421,8 +466,7 @@ internet_inbound_allow(r, protocols, ports) if {
 	rule_field(r, "access") == "allow"
 	rule_field(r, "direction") == "inbound"
 	rule_field(r, "protocol") in protocols
-	some s in rule_sources(r)
-	open_source(s)
+	rule_open(r)
 	some ps in rule_ports(r)
 	some port in ports
 	port_hit(ps, port)

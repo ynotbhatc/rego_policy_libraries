@@ -70,3 +70,34 @@ test_audit_path_of_another_type_names_nothing if {
 	}
 	b._fpath("etc_docker", "/etc/docker") == "/etc/docker" with input as {"docker": {"files": {"etc_docker": {"exists": true}}}}
 }
+
+_nnp_daemon := {"docker": {"daemon": {"no-new-privileges": true}}}
+
+# dockerd reads the value with strconv.ParseBool: an explicit false in any spelling, a value it does not know and
+# entries that contradict each other do not inherit the daemon's true
+test_no_new_privileges_spellings if {
+	every options in [
+		["no-new-privileges=0"], ["no-new-privileges=f"], ["no-new-privileges=F"], ["no-new-privileges:0"], ["no-new-privileges:false"],
+		["no-new-privileges=False"], ["no-new-privileges=FALSE"], ["no-new-privileges=junk"], ["no-new-privileges="], ["no-new-privileges=tRUE"],
+		["no-new-privileges=true", "no-new-privileges=0"], ["no-new-privileges=0", "no-new-privileges=true"],
+		["no-new-privileges", "no-new-privileges=f"], ["no-new-privileges=junk", "no-new-privileges"],
+	] {
+		not b._ok_5_26(_with({"/HostConfig/SecurityOpt": options})) with input as _nnp_daemon
+	}
+	every options in [
+		["no-new-privileges"], ["no-new-privileges=true"], ["no-new-privileges=1"], ["no-new-privileges=T"], ["no-new-privileges:True"],
+		["no-new-privileges:1", "label=type:container_t"], ["no-new-privileges", "no-new-privileges=TRUE"],
+	] {
+		b._ok_5_26(_with({"/HostConfig/SecurityOpt": options})) with input as {"docker": {"daemon": {}}}
+	}
+	every options in [null, [], ["label=type:container_t"]] {
+		b._ok_5_26(_with({"/HostConfig/SecurityOpt": options})) with input as _nnp_daemon
+		not b._ok_5_26(_with({"/HostConfig/SecurityOpt": options})) with input as {"docker": {"daemon": {}}}
+	}
+}
+
+test_bare_disable_turns_labels_off if {
+	every option in ["disable", "label=disable", "label:disable"] {
+		not b._ok_5_3(_with({"/HostConfig/SecurityOpt": [option]}))
+	}
+}

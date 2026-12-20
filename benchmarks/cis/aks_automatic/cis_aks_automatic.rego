@@ -127,21 +127,73 @@ _api_profile := {} if {
 	object.get(_cluster, "apiServerAccessProfile", null) == null
 }
 
+# off under every spelling that was sent, and sent at least once
+_public_fqdn_off if {
+	vs := _spelled(_api_profile, {"enablepublicfqdn", "enableprivateclusterpublicfqdn"})
+	count(vs) > 0
+	every v in vs { v == false }
+}
+
+# unset is off (the REST default is false); true under any spelling is on
+_no_public_ip(pool) if {
+	every v in _spelled(pool, {"enablenodepublicip"}) { v in {false, null} }
+}
+
 default _authorized_ranges := set()
 
 # every entry is an address or an address range: a list with one that is neither restricts nothing that can be shown
-_authorized_ranges := {trim_space(r) | some r in _api_profile.authorizedIpRanges} if {
-	is_array(_api_profile.authorizedIpRanges)
-	every r in _api_profile.authorizedIpRanges {
-		_address_range(r)
+_authorized_ranges := {r | some rs in _range_lists; some r in rs} if {
+	count(_range_lists) > 0
+	every rs in _range_lists {
+		is_array(rs)
+		every r in rs {
+			_canonical_address(r)
+		}
 	}
 }
 
-_address_range(r) if net.cidr_is_valid(trim_space(r))
+_range_lists := _spelled(_api_profile, {"authorizedipranges"})
 
-_address_range(r) if {
+# The values of a property under every spelling in use: the REST API writes enableNodePublicIP, authorizedIPRanges and
+# enablePrivateClusterPublicFQDN, the Azure CLI enableNodePublicIp, authorizedIpRanges and
+# enablePrivateClusterPublicFqdn, and the Ansible modules snake case.
+_spelled(o, names) := [v | some k, v in o; replace(lower(k), "_", "") in names]
+
+# The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
+# the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+_whole_space(ranges) if {
+	some merged in net.cidr_merge([r | some r in ranges; _mergeable(r)])
+	endswith(merged, "/0")
+}
+
+# every IPv4 address, written as IPv6
+_whole_space(ranges) if {
+	some r in ranges
+	regex.match(`(?i)^[0:]+ffff:(0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-6]$`, r)
+}
+
+# net.cidr_merge of OPA 1.10 panics on IPv4-mapped IPv6 ranges: none of the reserved ranges below ::/80 is handed to it
+_mergeable(r) if {
+	net.cidr_is_valid(r)
+	not regex.match(`^[0:]*:.*/0*([89][0-9]|1[0-9][0-9])$`, r)
+}
+
+# one range, written one way: no leading zero in the prefix length, and no IPv4 range dressed as IPv6
+_canonical_range(r) if {
+	is_string(r)
+	net.cidr_is_valid(r)
+	regex.match(`/(0|[1-9][0-9]*)$`, r)
+	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
+}
+
+# a range, or one address without a prefix length
+_canonical_address(r) if _canonical_range(r)
+
+_canonical_address(r) if {
+	is_string(r)
+	not contains(r, "/")
 	some suffix in ["/32", "/128"]
-	net.cidr_is_valid(concat("", [trim_space(r), suffix]))
+	_canonical_range(concat("", [r, suffix]))
 }
 
 _same_tenant if {
@@ -672,7 +724,7 @@ r_5_4_1 if {
 r_5_4_1 if {
 	object.get(_api_profile, "enablePrivateCluster", false) != true
 	count(_authorized_ranges) > 0
-	every r in _authorized_ranges { not endswith(r, "/0") }
+	not _whole_space(_authorized_ranges)
 }
 
 default e_5_4_1 := false
@@ -697,7 +749,7 @@ default r_5_4_2 := false
 
 r_5_4_2 if {
 	_api_profile.enablePrivateCluster == true
-	_api_profile.enablePublicFqdn == false
+	_public_fqdn_off
 }
 
 default e_5_4_2 := false
@@ -721,7 +773,7 @@ _v_managed_service contains "5.4.2: the API server must be a private cluster wit
 default r_5_4_3 := false
 
 r_5_4_3 if {
-	every p in _cluster.agentPoolProfiles { is_string(p.name); object.get(p, "enableNodePublicIP", null) in {false, null}}
+	every p in _cluster.agentPoolProfiles { is_string(p.name); _no_public_ip(p)}
 }
 
 default e_5_4_3 := false

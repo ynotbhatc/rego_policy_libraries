@@ -164,14 +164,45 @@ perm_collected(perm) if {
 	is_number(perm.ToPort)
 }
 
-perm_open_v4(perm) if {
-	some r in object.get(perm, "IpRanges", [])
-	r.CidrIp == "0.0.0.0/0"
+perm_open_v4(perm) if whole_space([r.CidrIp | some r in object.get(perm, "IpRanges", [])])
+
+perm_open_v6(perm) if whole_space([r.CidrIpv6 | some r in object.get(perm, "Ipv6Ranges", [])])
+
+# The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
+# the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+whole_space(ranges) if {
+	some merged in net.cidr_merge([r | some r in ranges; _mergeable(r)])
+	endswith(merged, "/0")
 }
 
-perm_open_v6(perm) if {
-	some r in object.get(perm, "Ipv6Ranges", [])
-	r.CidrIpv6 == "::/0"
+# every IPv4 address, written as IPv6
+whole_space(ranges) if {
+	some r in ranges
+	regex.match(`(?i)^[0:]+ffff:(0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-6]$`, r)
+}
+
+# net.cidr_merge of OPA 1.10 panics on IPv4-mapped IPv6 ranges: none of the reserved ranges below ::/80 is handed to it
+_mergeable(r) if {
+	net.cidr_is_valid(r)
+	not regex.match(`^[0:]*:.*/0*([89][0-9]|1[0-9][0-9])$`, r)
+}
+
+# one range, written one way: no leading zero in the prefix length, and no IPv4 range dressed as IPv6
+canonical_range(r) if {
+	is_string(r)
+	net.cidr_is_valid(r)
+	regex.match(`/(0|[1-9][0-9]*)$`, r)
+	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
+}
+
+# a range, or one address without a prefix length
+canonical_address(r) if canonical_range(r)
+
+canonical_address(r) if {
+	is_string(r)
+	not contains(r, "/")
+	some suffix in ["/32", "/128"]
+	canonical_range(concat("", [r, suffix]))
 }
 
 # Protocols that carry an administration port.
@@ -218,19 +249,37 @@ nacl_shadowed(acl, allow, proto, port) if {
 	some d in acl.Entries
 	nacl_ingress(d)
 	lower(d.RuleAction) == "deny"
-	d.CidrBlock == "0.0.0.0/0"
+	whole_space([d.CidrBlock])
 	d.RuleNumber < allow.RuleNumber
 	nacl_entry_covers(d, proto, port)
 }
 
+# The allow entries that reach the port, when their sources together are every address.
 nacl_exposed(acl, port) := {e.RuleNumber |
+	some proto in ["6", "17"]
+	reach := nacl_reaching(acl, proto, port)
+	whole_space([e.CidrBlock | some e in reach])
+	some e in reach
+	_nacl_source_counts(e, reach)
+}
+
+nacl_reaching(acl, proto, port) := [e |
 	some e in acl.Entries
 	nacl_ingress(e)
 	lower(e.RuleAction) == "allow"
-	e.CidrBlock == "0.0.0.0/0"
-	some proto in nacl_allow_protos(e)
+	has_str(e, "CidrBlock")
+	proto in nacl_allow_protos(e)
 	nacl_entry_covers(e, proto, port)
 	not nacl_shadowed(acl, e, proto, port)
+]
+
+# name the entries that are open by themselves; when none is, every entry that takes part
+_nacl_source_counts(e, _) if whole_space([e.CidrBlock])
+
+_nacl_source_counts(_, reach) if {
+	every e in reach {
+		not whole_space([e.CidrBlock])
+	}
 }
 
 # ── CloudTrail ────────────────────────────────────────────────────────────────────────
@@ -637,18 +686,13 @@ subnet_tables(s) := explicit_tables(s) if count(explicit_tables(s)) > 0
 
 subnet_tables(s) := main_tables(s) if count(explicit_tables(s)) == 0
 
-dest_default(r) if r.DestinationCidrBlock == "0.0.0.0/0"
-
-dest_default(r) if r.DestinationIpv6CidrBlock == "::/0"
-
 out_target(r) if startswith(object.get(r, "GatewayId", ""), "igw-")
 
 out_target(r) if startswith(object.get(r, "NatGatewayId", ""), "nat-")
 
 default_route_out(t) if {
-	some r in t.Routes
-	dest_default(r)
-	out_target(r)
+	some field in ["DestinationCidrBlock", "DestinationIpv6CidrBlock"]
+	whole_space([r[field] | some r in t.Routes; out_target(r)])
 }
 
 kb_collection_name(kb) := c.name if {
@@ -933,10 +977,7 @@ readable("protocol", v) if ec2_protocol_known(v)
 
 readable("address range", v) if _address_range(v)
 
-_address_range(v) if {
-	is_string(v)
-	net.cidr_is_valid(v)
-}
+_address_range(v) if canonical_range(v)
 
 _record(x) if {
 	is_object(x)

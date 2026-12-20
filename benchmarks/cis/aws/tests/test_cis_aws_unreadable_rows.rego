@@ -129,3 +129,31 @@ test_lists_that_name_nothing if {
 	some v in vs
 	startswith(v, "2.15:")
 }
+
+# "open to the world" is judged on the parsed ranges, and on all of them together
+test_whole_address_space if {
+	every ranges in [["0.0.0.0/0"], ["0.0.0.0/00"], ["0.0.0.0/1", "128.0.0.0/1"], ["10.0.0.0/8", "0.0.0.0/2", "64.0.0.0/2", "128.0.0.0/1"], ["::/0"], ["::/1", "8000::/1"], ["::ffff:0:0/96"]] {
+		b.whole_space(ranges)
+	}
+	every ranges in [[], ["10.0.0.0/8", "172.16.0.0/12"], ["0.0.0.0/1"], ["2000::/3"], ["::1/128"], ["x", null], "0.0.0.0/0"] {
+		not b.whole_space(ranges)
+	}
+}
+
+_halves(field) := [{field: "0.0.0.0/1"}, {field: "128.0.0.0/1"}]
+
+test_two_halves_are_the_internet if {
+	entry := {"Protocol": "6", "RuleAction": "allow", "Egress": false, "PortRange": {"From": 22, "To": 22}}
+	vs := b.violations with input as json.patch(green, [
+		{"op": "add", "path": "security_groups/0/IpPermissions/-", "value": {"IpProtocol": "tcp", "FromPort": 22, "ToPort": 22, "IpRanges": _halves("CidrIp"), "Ipv6Ranges": [{"CidrIpv6": "::/00"}]}},
+		{"op": "add", "path": "network_acls/0/Entries/-", "value": object.union(entry, {"RuleNumber": 10, "CidrBlock": "0.0.0.0/1"})},
+		{"op": "add", "path": "network_acls/0/Entries/-", "value": object.union(entry, {"RuleNumber": 11, "CidrBlock": "128.0.0.0/1"})},
+		{"op": "add", "path": "route_tables/0/Routes/-", "value": {"DestinationCidrBlock": "0.0.0.0/1", "GatewayId": "igw-1"}},
+		{"op": "add", "path": "route_tables/0/Routes/-", "value": {"DestinationCidrBlock": "128.0.0.0/1", "NatGatewayId": "nat-1"}},
+	])
+	"6.2: No network ACL opens administration ports to the internet — network ACL acl-1 allows 0.0.0.0/0 to port 22 (rules [10, 11, 100])" in vs
+	every id in ["6.3", "6.4", "7.5.2"] {
+		some v in vs
+		startswith(v, sprintf("%s: ", [id]))
+	}
+}

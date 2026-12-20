@@ -458,26 +458,38 @@ _host_ip_specific(b) if _addr_specific(b.HostIp)
 
 _secopts(c) := _texts(c.HostConfig.SecurityOpt)
 
-# "seccomp=unconfined", "seccomp:unconfined", "label=disable", "label:disable"
+# "seccomp=unconfined", "seccomp:unconfined", "label=disable", "label:disable"; the bare "disable" is label=disable
+_opt_is(o, "label", "disable") if lower(trim_space(o)) == "disable"
+
 _opt_is(o, k, v) if {
 	ps := regex.split(`[=:]`, lower(trim_space(o)))
 	ps[0] == k
 	ps[1] == v
 }
 
-_nnp_on(c) if {
-	some o in _secopts(c)
-	lower(trim_space(o)) == "no-new-privileges"
-}
+# What each no-new-privileges entry says. dockerd reads the bare option as true and the value after "=" (or the deprecated
+# ":") with Go's strconv.ParseBool; the last entry wins (moby daemon/daemon_unix.go, parseSecurityOpt). An entry with
+# any other value is "invalid": dockerd refuses it, so a report that carries one cannot be read as set or as unset.
+_nnp_values(c) := {_nnp_value(o) | some o in _secopts(c); contains(lower(o), "no-new-privileges")}
 
-_nnp_on(c) if {
-	some o in _secopts(c)
-	_opt_is(o, "no-new-privileges", "true")
-}
+_go_true := {"1", "t", "T", "TRUE", "true", "True"}
 
-_nnp_off(c) if {
-	some o in _secopts(c)
-	_opt_is(o, "no-new-privileges", "false")
+_go_false := {"0", "f", "F", "FALSE", "false", "False"}
+
+_nnp_spellings(values) := {concat("", ["no-new-privileges", sep, v]) | some sep in ["=", ":"]; some v in values}
+
+_nnp_value(o) := "true" if o in ({"no-new-privileges"} | _nnp_spellings(_go_true))
+
+_nnp_value(o) := "false" if o in _nnp_spellings(_go_false)
+
+_nnp_value(o) := "invalid" if not o in (({"no-new-privileges"} | _nnp_spellings(_go_true)) | _nnp_spellings(_go_false))
+
+# every entry says true: one that says otherwise beside it is a contradiction, whatever its place in the list
+_nnp_on(c) if _nnp_values(c) == {"true"}
+
+_nnp_unset(c) if {
+	is_array(_secopts(c))
+	_nnp_values(c) == set()
 }
 
 # a build step that refreshes the package index (apt, apk) without installing or upgrading in the same step

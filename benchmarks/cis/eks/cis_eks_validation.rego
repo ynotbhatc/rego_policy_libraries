@@ -447,10 +447,7 @@ _text(v) if {
 	trim_space(v) != ""
 }
 
-_cidr(c) if {
-	is_string(c)
-	net.cidr_is_valid(c)
-}
+_cidr(c) if _canonical_range(c)
 
 _object(x) := x if is_object(x)
 
@@ -845,7 +842,21 @@ addon_network_policy_on if {
 	cfg.enableNetworkPolicy in {true, "true"}
 }
 
-self_managed_network_policy_on if "--enable-network-policy=true" in eks.vpc_cni.aws_node_args
+# Go flags: a bare flag is true, strconv.ParseBool reads the value, and the last one wins. Every time the flag is given it
+# must say true.
+self_managed_network_policy_on if {
+	values := {v |
+		some arg in eks.vpc_cni.aws_node_args
+		regex.match(`^--?enable-network-policy(=|$)`, arg)
+		v := trim_left(arg, "-")
+	}
+	count(values) > 0
+	every v in values {
+		v in _network_policy_true
+	}
+}
+
+_network_policy_true := {"enable-network-policy"} | {sprintf("enable-network-policy=%s", [v]) | some v in ["1", "t", "T", "TRUE", "true", "True"]}
 
 violations contains "CIS EKS 4.3.1: VPC CNI network policy support is not enabled" if {
 	evaluated("4.3.1")
@@ -917,16 +928,49 @@ violations contains msg if {
 
 vpc := eks.cluster.resourcesVpcConfig
 
-open_cidrs := {"0.0.0.0/0", "::/0"}
+# The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
+# the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+_whole_space(ranges) if {
+	some merged in net.cidr_merge([r | some r in ranges; _mergeable(r)])
+	endswith(merged, "/0")
+}
+
+# every IPv4 address, written as IPv6
+_whole_space(ranges) if {
+	some r in ranges
+	regex.match(`(?i)^[0:]+ffff:(0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-6]$`, r)
+}
+
+# net.cidr_merge of OPA 1.10 panics on IPv4-mapped IPv6 ranges: none of the reserved ranges below ::/80 is handed to it
+_mergeable(r) if {
+	net.cidr_is_valid(r)
+	not regex.match(`^[0:]*:.*/0*([89][0-9]|1[0-9][0-9])$`, r)
+}
+
+# one range, written one way: no leading zero in the prefix length, and no IPv4 range dressed as IPv6
+_canonical_range(r) if {
+	is_string(r)
+	net.cidr_is_valid(r)
+	regex.match(`/(0|[1-9][0-9]*)$`, r)
+	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
+}
+
+# a range, or one address without a prefix length
+_canonical_address(r) if _canonical_range(r)
+
+_canonical_address(r) if {
+	is_string(r)
+	not contains(r, "/")
+	some suffix in ["/32", "/128"]
+	_canonical_range(concat("", [r, suffix]))
+}
 
 public_access_restricted if vpc.endpointPublicAccess == false
 
 public_access_restricted if {
 	vpc.endpointPublicAccess == true
 	nonempty_array(vpc.publicAccessCidrs)
-	every c in vpc.publicAccessCidrs {
-		not c in open_cidrs
-	}
+	not _whole_space(vpc.publicAccessCidrs)
 }
 
 violations contains "CIS EKS 5.4.1: control plane endpoint is not private-enabled with a restricted public CIDR allowlist" if {
