@@ -25,3 +25,13 @@ test_keepalive_idle_zero_is_the_system_default if {
 	data.cis.postgresql_14.tcp_keepalives_configured with input as _idle(600)
 	data.cis.postgresql_15.tcp_keepalives_configured with input as _idle(600)
 }
+
+# rows that cannot be read do not show that no row is a finding
+test_unreadable_user_rows_are_not_few_superusers if {
+	every v in [null, "unreadable", [null], [{}]] {
+		not data.cis.postgresql_13.excessive_admin_privileges_revoked with input as {"postgresql": {"users": v}}
+		not data.cis.postgresql_14.excessive_admin_privileges_revoked with input as {"postgresql": {"users": v}}
+		not data.cis.postgresql_15.excessive_admin_privileges_revoked with input as {"postgresql": {"users": v}}
+	}
+	data.cis.postgresql_14.excessive_admin_privileges_revoked with input as {"postgresql": {"users": [{"name": "app", "is_superuser": false}]}}
+}

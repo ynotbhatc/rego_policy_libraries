@@ -574,6 +574,7 @@ user_access_violations := [v |
 
 sudo_configured_correctly if {
 	sudo_config := input.postgresql.system.sudo_config
+	_rows_readable(sudo_config)
 	postgres_sudo := [rule | rule := sudo_config[_]; rule.user == "postgres"]
 	count(postgres_sudo) > 0
 	count([r | some r in postgres_sudo; r.allow_all_commands]) == 0
@@ -581,6 +582,7 @@ sudo_configured_correctly if {
 
 excessive_admin_privileges_revoked if {
 	users := input.postgresql.users
+	_rows_readable(users)
 	superusers := [u | u := users[_]; u.is_superuser == true]
 	superuser_count := count(superusers)
 	superuser_count <= 2
@@ -588,6 +590,7 @@ excessive_admin_privileges_revoked if {
 
 excessive_function_privileges_revoked if {
 	functions := input.postgresql.functions
+	_rows_readable(functions)
 	public_functions := [f | f := functions[_]; "public" in f.execute_privileges]
 	dangerous_public_functions := [f |
 		f := public_functions[_]
@@ -598,6 +601,7 @@ excessive_function_privileges_revoked if {
 
 excessive_dml_privileges_revoked if {
 	roles := input.postgresql.roles
+	_rows_readable(roles)
 	public_role := [r | r := roles[_]; r.name == "public"][0]
 	not "CONNECT" in public_role.privileges
 	not "CREATE" in public_role.privileges
@@ -605,6 +609,7 @@ excessive_dml_privileges_revoked if {
 
 row_level_security_enabled if {
 	tables := input.postgresql.tables
+	_rows_readable(tables)
 	sensitive_tables := [t | t := tables[_]; t.contains_sensitive_data == true]
 	rls_enabled_tables := [t | t := sensitive_tables[_]; t.row_level_security == true]
 	count(rls_enabled_tables) == count(sensitive_tables)
@@ -612,6 +617,7 @@ row_level_security_enabled if {
 
 postgres_db_protected if {
 	databases := input.postgresql.databases
+	_rows_readable(databases)
 	postgres_db := [db | db := databases[_]; db.name == "postgres"][0]
 	postgres_db.public_access == false
 	is_number(postgres_db.connection_limit)
@@ -620,6 +626,7 @@ postgres_db_protected if {
 
 database_names_appropriate if {
 	databases := input.postgresql.databases
+	_rows_readable(databases)
 	default_names := ["postgres", "template0", "template1"]
 	user_databases := [db | db := databases[_]; not db.name in default_names]
 
@@ -675,6 +682,7 @@ password_complexity_configured if {
 
 password_expiration_enforced if {
 	users := input.postgresql.users
+	_rows_readable(users)
 	users_with_expiration := [u | u := users[_]; u.password_expires_at != null]
 	count(users_with_expiration) == count(users)
 }
@@ -714,6 +722,7 @@ superuser_usage_limited if {
 
 role_membership_controlled if {
 	roles := input.postgresql.roles
+	_rows_readable(roles)
 	inherited_roles := [r | r := roles[_]; count(r.members) > 0]
 	documented_roles := [r | r := inherited_roles[_]; r.membership_documented == true]
 	count(documented_roles) == count(inherited_roles)
@@ -721,6 +730,7 @@ role_membership_controlled if {
 
 object_ownership_controlled if {
 	objects := input.postgresql.objects
+	_rows_readable(objects)
 	owned_by_users := [obj | obj := objects[_]; obj.owner_type == "user"]
 	sensitive_owned := [obj | obj := owned_by_users[_]; obj.sensitive == true]
 	count(sensitive_owned) == 0
@@ -728,6 +738,7 @@ object_ownership_controlled if {
 
 schema_usage_controlled if {
 	schemas := input.postgresql.schemas
+	_rows_readable(schemas)
 	public_schema := [s | s := schemas[_]; s.name == "public"][0]
 	not "CREATE" in public_schema.default_privileges
 	not "USAGE" in public_schema.default_privileges
@@ -735,12 +746,14 @@ schema_usage_controlled if {
 
 table_access_controlled if {
 	tables := input.postgresql.tables
+	_rows_readable(tables)
 	public_readable_tables := [t | t := tables[_]; "public" in t.select_privileges]
 	count(public_readable_tables) == 0
 }
 
 column_level_security_implemented if {
 	columns := input.postgresql.columns
+	_rows_readable(columns)
 	sensitive_columns := [c | c := columns[_]; c.contains_pii == true]
 	secured_columns := [c | c := sensitive_columns[_]; c.access_controlled == true]
 	count(secured_columns) == count(sensitive_columns)
@@ -748,6 +761,7 @@ column_level_security_implemented if {
 
 function_execution_controlled if {
 	functions := input.postgresql.functions
+	_rows_readable(functions)
 	public_executable := [f | f := functions[_]; "public" in f.execute_privileges]
 	security_definer_functions := [f | f := public_executable[_]; f.security_definer == true]
 	count(security_definer_functions) == 0
@@ -755,18 +769,21 @@ function_execution_controlled if {
 
 sequence_access_controlled if {
 	sequences := input.postgresql.sequences
+	_rows_readable(sequences)
 	public_sequences := [s | s := sequences[_]; "public" in s.usage_privileges]
 	count(public_sequences) == 0
 }
 
 fdw_access_controlled if {
 	fdws := input.postgresql.foreign_data_wrappers
+	_rows_readable(fdws)
 	public_fdws := [f | f := fdws[_]; "public" in f.usage_privileges]
 	count(public_fdws) == 0
 }
 
 language_usage_controlled if {
 	languages := input.postgresql.languages
+	_rows_readable(languages)
 	trusted_languages := [l | l := languages[_]; l.trusted == true]
 	public_languages := [l | l := trusted_languages[_]; "public" in l.usage_privileges]
 	count(public_languages) == 0
@@ -774,19 +791,23 @@ language_usage_controlled if {
 
 large_object_access_controlled if {
 	large_objects := input.postgresql.large_objects
+	_rows_readable(large_objects)
 	public_readable_los := [lo | lo := large_objects[_]; "public" in lo.select_privileges]
 	count(public_readable_los) == 0
 }
 
 tablespace_usage_controlled if {
 	tablespaces := input.postgresql.tablespaces
+	_rows_readable(tablespaces)
 	public_tablespaces := [ts | ts := tablespaces[_]; "public" in ts.create_privileges]
 	count(public_tablespaces) == 0
 }
 
 publication_subscription_security if {
 	publications := input.postgresql.publications
+	_rows_readable(publications)
 	subscriptions := input.postgresql.subscriptions
+	_rows_readable(subscriptions)
 
 	secure_publications := [p | p := publications[_]; p.access_controlled == true]
 	secure_subscriptions := [s | s := subscriptions[_]; s.ssl_required == true]
@@ -1402,6 +1423,7 @@ backup_recovery_policy_in_place if {
 
 backup_using_appropriate_tools if {
 	backup_methods := input.postgresql.backup_methods
+	_rows_readable(backup_methods)
 	appropriate_tools := ["pg_basebackup", "pg_dump", "pg_dumpall", "barman", "pgbackrest"]
 	used_tools := [tool | tool := backup_methods[_]; tool in appropriate_tools]
 	count(used_tools) > 0
@@ -1504,6 +1526,7 @@ server_network_protected if {
 
 unnecessary_extensions_disabled if {
 	extensions := input.postgresql.extensions
+	_rows_readable(extensions)
 	enabled_extensions := [ext | ext := extensions[_]; ext.enabled == true]
 	approved_extensions := ["pgaudit", "pg_stat_statements", "uuid-ossp", "citext", "pgcrypto"]
 	unapproved_extensions := [ext | ext := enabled_extensions[_]; not object.get(ext, "name", null) in approved_extensions]
@@ -1536,4 +1559,11 @@ compliance_requirements_met if {
 	compliance.requirements_documented == true
 	compliance.controls_implemented == true
 	compliance.regular_audits == true
+}
+
+# the rows a check looks through: a list (or a map) in which no entry is null, blank or empty. Anything else would
+# read as "no row of the kind that is a finding".
+_rows_readable(v) if {
+	type_name(v) in {"array", "object"}
+	every x in v { not x in {null, "", {}, []} }
 }
