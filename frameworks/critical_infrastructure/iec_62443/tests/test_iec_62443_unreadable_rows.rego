@@ -61,7 +61,7 @@ test_target_sl_outside_1_to_4 if {
 # A criticality that is not stated as "medium" or "low" is judged as high.
 test_unstated_criticality_is_high if {
 	base := object.remove(_fx.ics_systems[0], ["criticality", "dedicated_hardware"])
-	every c, n in {"low": set(), "medium": set(), "high": {"SR 5.4"}, "High": {"SR 5.4"}, "unknown": {"SR 5.4"}} {
+	every c, n in {"low": set(), "medium": set(), " Medium": set(), "moderate": set(), "high": {"SR 5.4"}, "High": {"SR 5.4"}, "unknown": {"SR 5.4"}} {
 		r := _report(object.union(_fx, {"ics_systems": [object.union(base, {"criticality": c})]}))
 		_ids(r) == n
 	}
@@ -105,5 +105,51 @@ test_report_is_defined_without_an_input_document if {
 test_zone_type_is_a_text if {
 	every bad in [null, 1, ["ot"]] {
 		_ids(_report(json.patch(_fx, [{"op": "add", "path": "zones/1/type", "value": bad}]))) == {"SR 5.2"}
+	}
+}
+
+_gateway_ids(zones, conduit) := _ids(_report(object.union(_fx, {
+	"zones": zones,
+	"conduits": [object.union({"firewall_or_dmz": true, "traffic_filtered": true, "encrypted": true}, conduit)],
+})))
+
+_zone(name) := object.union(object.remove(_fx.zones[0], ["name", "type"]), {"name": name})
+
+_three := [_zone("corporate_it"), _zone("dmz"), _zone("ics_control")]
+
+# Zones and conduits without a name are not each other's: the label printed for them joined them, and two such zones of
+# different type ended the evaluation (the report was lost).
+test_nameless_zones_and_conduits if {
+	nameless := object.remove(_fx.zones[0], ["name", "type"])
+	zones := array.concat(_three, [object.union(nameless, {"type": "it"}), object.union(nameless, {"type": "ot"})])
+	_gateway_ids(zones, {"dest_zone": "dmz"}) == {"SR 5.2"}
+	_gateway_ids(zones, {"source_zone": "", "dest_zone": "dmz"}) == {"SR 5.2"}
+	_gateway_ids(zones, {"source_zone": "corporate_it", "dest_zone": "dmz"}) == set()
+}
+
+test_zones_that_share_a_name if {
+	zones := array.concat(_three, [object.union(_zone("plant"), {"type": "it"}), object.union(_zone("plant"), {"type": "ot"})])
+	_gateway_ids(zones, {"source_zone": "corporate_it", "dest_zone": "plant"}) == {"SR 5.2"}
+	_gateway_ids(zones, {"source_zone": "dmz", "dest_zone": "plant"}) == set()
+}
+
+# "enterprise" and "control" are an IT and an OT zone; another word is a finding; the direction does not matter.
+test_zone_types_in_other_words if {
+	a := object.union(_zone("z-a"), {"type": "Enterprise"})
+	b := object.union(_zone("z-b"), {"type": "control"})
+	c := object.union(_zone("z-c"), {"type": "vendor"})
+	zones := array.concat(_three, [a, b, c])
+	_gateway_ids(zones, {"source_zone": "z-a", "dest_zone": "z-b"}) == {"SR 5.2"}
+	_gateway_ids(zones, {"source_zone": "z-b", "dest_zone": "z-a"}) == {"SR 5.2"}
+	_gateway_ids(zones, {"source_zone": "z-c", "dest_zone": "z-b"}) == set()
+	_gateway_ids(array.concat(zones, [object.union(_zone("z-d"), {"type": "zzz"})]), {"source_zone": "corporate_it", "dest_zone": "dmz"}) == {"SR 5.2"}
+}
+
+test_zone_levels_and_criticality if {
+	every level in [0, 5, 1.5] {
+		"ZCR 5" in _ids(_report(json.patch(_fx, [{"op": "replace", "path": "zones/0/security_level", "value": level}])))
+	}
+	every c, want in {"High": {"ZCR 5"}, "severe": {"ZCR 5"}, "Moderate": set(), "low": set()} {
+		_ids(_report(json.patch(_fx, [{"op": "replace", "path": "zones/0/security_level", "value": 1}, {"op": "add", "path": "zones/0/criticality", "value": c}]))) == want
 	}
 }

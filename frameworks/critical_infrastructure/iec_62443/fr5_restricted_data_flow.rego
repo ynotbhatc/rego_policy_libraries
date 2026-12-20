@@ -46,8 +46,9 @@ _input := input if is_object(input)
 #     .name                                     - string
 #     .security_level_defined                   - bool
 #     .security_level                           - int
-#     .type                                     - "it" | "ot" | "dmz" ...; optional when the name is a common
-#                                                 IT, OT or DMZ zone name (then it is inferred from the name)
+#     .type                                     - "it" | "ot" | "dmz" | "external", or a common name of one
+#                                                 ("enterprise", "control"); optional when the zone name is such
+#                                                 a word (then it is inferred from the name)
 #     .assets_inventoried                       - bool
 #   input.conduits[]
 #     .source_zone                              - string
@@ -89,54 +90,84 @@ _row(i, r, label) := r if {
 
 _ics_systems_rows := _rows(input.ics_systems, "name")
 
-# Only a stated "medium" or "low" takes a system out of the high-criticality requirements: a criticality that is
-# absent, null or another value is judged as high.
-_high_criticality(system) if not object.get(system, "criticality", null) in {"medium", "low"}
+# Only a stated "medium" ("moderate") or "low", in any letter case, takes a row out of the high-criticality requirements:
+# null or another word is judged as high. (The same rule in FR 5, FR 7 and part 3-2.)
+_high_criticality(row) if {
+	"criticality" in object.keys(row)
+	not _lower_criticality(row.criticality)
+}
+
+_lower_criticality(v) if {
+	is_string(v)
+	lower(trim_space(v)) in {"medium", "moderate", "low"}
+}
+
+# A system that does not state it is judged as high as well: it is part of the documented input.
+_high_criticality(row) if not "criticality" in object.keys(row)
 
 _zones_rows := _rows(input.zones, "name")
 
 _conduits_rows := [object.union({"dest_zone": "<no dest_zone>"}, c) | some c in _rows(input.conduits, "source_zone")]
 
-# Zone class for the IT/OT boundary check. An explicit zones[].type wins; else the
-# name is normalised (lower case, spaces/hyphens to underscores) and matched
-# against common IT and OT zone names, so "Corporate-IT" / "OT" / "scada" work.
+# Zone classes for the IT/OT boundary check. The words are matched without letter case, blanks and hyphens, so
+# "Corporate-IT", "OT" and "scada" work. A zone's type decides; when it states none, its name does.
 dmz_zone_names := {"dmz", "industrial_dmz", "ot_dmz", "it_ot_dmz", "idmz"}
 
-it_zone_names := {"corporate_it", "it", "enterprise", "corporate", "business"}
+it_zone_names := {"corporate_it", "it", "enterprise", "corporate", "business", "office"}
 
-ot_zone_names := {"ics_control", "ot", "ics", "control", "scada", "process", "ot_control"}
-
-_norm(name) := replace(replace(lower(sprintf("%v", [name])), " ", "_"), "-", "_")
-
-zone_class(name) := _norm(z.type) if {
-	some z in _zones_rows
-	z.name == name
-	_norm(z.type) in {"it", "ot"}
-} else := "it" if {
-	_norm(name) in it_zone_names
-} else := "ot" if {
-	_norm(name) in ot_zone_names
+ot_zone_names := {
+	"ics_control", "ot", "ics", "iacs", "control", "scada", "process", "ot_control", "control_system", "dcs", "plc",
+	"field", "supervisory", "manufacturing", "production", "substation", "safety", "sis",
 }
 
-# The type may be left out when the name is a common one; sent as null or another type it cannot be read.
+external_zone_names := {"external", "internet", "vendor", "remote", "third_party", "cloud"}
+
+_norm(name) := replace(replace(lower(trim_space(name)), " ", "_"), "-", "_") if is_string(name)
+
+_word_class(word) := "it" if _norm(word) in it_zone_names
+
+_word_class(word) := "ot" if _norm(word) in ot_zone_names
+
+_word_class(word) := "dmz" if _norm(word) in dmz_zone_names
+
+_word_class(word) := "external" if _norm(word) in external_zone_names
+
+# The listed zones that state a type, by their real name. Two zones may share a name: both are judged.
+_typed_zones := [z |
+	some z in input.zones
+	is_object(z)
+	_norm(z.name) != ""
+	"type" in object.keys(z)
+]
+
+# Every class the end of a conduit can have: the types of the zones of that name, else the class of the name itself. An
+# end without a name, and a type that is no word of the lists above, give "unknown".
+zone_classes(name) := {"unknown"} if {
+	not _named(name)
+} else := {_type_class(z) | some z in _typed_zones; _norm(z.name) == _norm(name)} if {
+	some z in _typed_zones
+	_norm(z.name) == _norm(name)
+} else := {_word_class(name)} if {
+	_word_class(name)
+} else := {"unknown"}
+
+_named(name) if {
+	is_string(name)
+	_norm(name) != ""
+}
+
+_type_class(z) := _word_class(z.type) if {
+	_word_class(z.type)
+} else := "unknown"
+
+# The type may be left out when the name is a common one. A type that is sent must be one of the words above: "another
+# word" was no IT and no OT zone, and a boundary to it was never judged.
 violations contains msg if {
 	some zone in _zones_rows
 	some field, value in zone
 	field == "type"
-	not is_string(value)
-	msg := sprintf("IEC 62443 SR 5.2 (RDF): evidence invalid - type of zone '%v' is not a text (got %s), so the boundaries of the zone cannot be decided.", [object.get(zone, "name", "<unnamed>"), type_name(value)])
-}
-
-_zone_known(name) if zone_class(name)
-
-_zone_known(name) if _norm(name) in dmz_zone_names
-
-# Another zone (a DMZ, a vendor zone): the listed zone states a type that is neither "it" nor "ot".
-_zone_known(name) if {
-	some z in _zones_rows
-	z.name == name
-	is_string(z.type)
-	trim_space(z.type) != ""
+	not _word_class(value)
+	msg := sprintf("IEC 62443 SR 5.2 (RDF): evidence invalid - type of zone '%v' is %s, not a zone type this module knows (it, ot, dmz, external or a common name of one), so the boundaries of the zone cannot be decided.", [object.get(zone, "name", "<unnamed>"), json.marshal(value)])
 }
 
 # ---------------------------------------------------------------------------
@@ -212,29 +243,32 @@ violations contains msg if {
 	msg := concat("", [finding, _ev_item(conduit, "traffic_filtered")])
 }
 
-# IT/OT boundary requires unidirectional gateway at SL 3+. A conduit is not an IT/OT boundary only when both of its
-# zones are known: an end whose name is not a common zone name and whose type input.zones does not state could be
-# one, so without the gateway it is a finding.
+# IT/OT boundary requires unidirectional gateway at SL 3+, whichever end is the source. A conduit is not an IT/OT boundary
+# only when the class of both ends is known: an end nobody can class could be one, so without the gateway it is a
+# finding.
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 3
-	some conduit in _conduits_rows
+	some conduit in input.conduits
+	is_object(conduit)
 	not conduit.unidirectional_gateway == true
 	some end in ["source_zone", "dest_zone"]
 	zone := object.get(conduit, end, null)
-	not _zone_known(zone)
+	"unknown" in zone_classes(zone)
 	msg := sprintf(
-		"IEC 62443 SR 5.2 RE 1 SL%v (RDF): evidence missing - %s '%v' of the conduit between '%v' and '%v' is not a common IT, OT or DMZ zone name and input.zones states no type for it, so an IT/OT boundary without a unidirectional gateway cannot be ruled out.",
-		[input.target_sl, end, zone, conduit.source_zone, conduit.dest_zone],
+		"IEC 62443 SR 5.2 RE 1 SL%v (RDF): evidence missing - %s %s of the conduit between '%v' and '%v' is not a common IT, OT, DMZ or external zone name and input.zones states no readable type for it, so an IT/OT boundary without a unidirectional gateway cannot be ruled out.",
+		[input.target_sl, end, json.marshal(zone), object.get(conduit, "source_zone", "<unnamed>"), object.get(conduit, "dest_zone", "<no dest_zone>")],
 	)
 }
 
 violations contains msg if {
 	is_number(input.target_sl)
 	input.target_sl >= 3
-	some conduit in _conduits_rows
-	zone_class(conduit.source_zone) == "it"
-	zone_class(conduit.dest_zone) == "ot"
+	some conduit in input.conduits
+	is_object(conduit)
+	source := zone_classes(object.get(conduit, "source_zone", null))
+	dest := zone_classes(object.get(conduit, "dest_zone", null))
+	_it_ot_boundary(source, dest)
 	not conduit.unidirectional_gateway == true
 	finding := sprintf(
 		"IEC 62443 SR 5.2 RE 1 SL%v (RDF): The IT/OT boundary between corporate and ICS control zones lacks a unidirectional gateway (data diode). Required at Security Level 3+ for critical infrastructure.",
@@ -247,6 +281,16 @@ violations contains msg if {
 	not input.network.dmz_implemented == true
 	finding := "IEC 62443 SR 5.2 (RDF): No DMZ is implemented between corporate IT and OT networks. A DMZ with controlled ingress/egress is required to isolate IACS from external networks."
 	msg := concat("", [finding, _ev_input("network.dmz_implemented")])
+}
+
+_it_ot_boundary(a, b) if {
+	"it" in a
+	"ot" in b
+}
+
+_it_ot_boundary(a, b) if {
+	"ot" in a
+	"it" in b
 }
 
 # SR 5.2 RE 2 (SL 3+): Encrypted zone-to-zone communications
@@ -281,9 +325,9 @@ violations contains msg if {
 violations contains msg if {
 	some zone in _zones_rows
 	zone.general_purpose_comms_unrestricted == true
-	not is_number(object.get(zone, "security_level", null))
+	not object.get(zone, "security_level", null) in {1, 2, 3, 4}
 	msg := sprintf(
-		"IEC 62443 SR 5.3 (RDF): evidence missing - zone '%v' permits unrestricted general-purpose communications and has no numeric security_level, so the restriction cannot be evaluated.",
+		"IEC 62443 SR 5.3 (RDF): evidence missing - zone '%v' permits unrestricted general-purpose communications and has no numeric security_level from 1 to 4, so the restriction cannot be evaluated.",
 		[object.get(zone, "name", "<unnamed>")],
 	)
 }

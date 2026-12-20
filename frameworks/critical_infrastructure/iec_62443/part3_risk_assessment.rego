@@ -230,10 +230,23 @@ violations contains msg if {
 	msg := concat("", [finding, _ev_item(zone, "security_level_defined")])
 }
 
-# Validate that high-criticality zones have appropriate SL
+# Only a stated "medium" ("moderate") or "low", in any letter case, takes a row out of the high-criticality requirements:
+# null or another word is judged as high. (The same rule in FR 5, FR 7 and part 3-2.)
+_high_criticality(row) if {
+	"criticality" in object.keys(row)
+	not _lower_criticality(row.criticality)
+}
+
+_lower_criticality(v) if {
+	is_string(v)
+	lower(trim_space(v)) in {"medium", "moderate", "low"}
+}
+
+# Validate that high-criticality zones have appropriate SL. A zone's criticality is optional (it is not in the input
+# shape above): a zone that does not state it is judged on its SL-T only.
 violations contains msg if {
 	some zone in _zones_rows
-	zone.criticality == "high"
+	_high_criticality(zone)
 	is_number(zone.security_level)
 	zone.security_level < 2
 	msg := sprintf(
@@ -242,13 +255,18 @@ violations contains msg if {
 	)
 }
 
-# Every zone: the SL-T itself is evidence, and it must be a number (a string such as "3" is a collection error).
+# Every zone: the SL-T itself is evidence, and it must be the number 1, 2, 3 or 4 (a string such as "3" is a collection
+# error, and 0 is no target level).
+_shown_level(v) := sprintf("%v", [v]) if {
+	is_number(v)
+} else := type_name(v)
+
 violations contains msg if {
 	some zone in _zones_rows
-	not is_number(object.get(zone, "security_level", null))
+	not object.get(zone, "security_level", null) in {1, 2, 3, 4}
 	msg := sprintf(
-		"IEC 62443-3-2 ZCR 5: evidence missing - zone '%v' has no numeric security_level (got %s), so its SL-T cannot be verified.",
-		[object.get(zone, "name", "<unnamed>"), type_name(object.get(zone, "security_level", null))],
+		"IEC 62443-3-2 ZCR 5: evidence missing - zone '%v' has no numeric security_level from 1 to 4 (got %s), so its SL-T cannot be verified.",
+		[object.get(zone, "name", "<unnamed>"), _shown_level(object.get(zone, "security_level", null))],
 	)
 }
 

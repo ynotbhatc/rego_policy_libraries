@@ -97,9 +97,20 @@ _row(i, r, label) := r if {
 
 _ics_systems_rows := _rows(input.ics_systems, "name")
 
-# Only a stated "medium" or "low" takes a system out of the high-criticality requirements: a criticality that is
-# absent, null or another value is judged as high.
-_high_criticality(system) if not object.get(system, "criticality", null) in {"medium", "low"}
+# Only a stated "medium" ("moderate") or "low", in any letter case, takes a row out of the high-criticality requirements:
+# null or another word is judged as high. (The same rule in FR 5, FR 7 and part 3-2.)
+_high_criticality(row) if {
+	"criticality" in object.keys(row)
+	not _lower_criticality(row.criticality)
+}
+
+_lower_criticality(v) if {
+	is_string(v)
+	lower(trim_space(v)) in {"medium", "moderate", "low"}
+}
+
+# A system that does not state it is judged as high as well: it is part of the documented input.
+_high_criticality(row) if not "criticality" in object.keys(row)
 
 # ── Organization-defined limits ──────────────────────────────────────────────
 # The numbers below are limits the organization sets. Until 2026-12-16 the findings stated them as requirements
