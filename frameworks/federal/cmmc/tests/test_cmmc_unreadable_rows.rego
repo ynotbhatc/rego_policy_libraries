@@ -27,11 +27,11 @@ test_log_analysis_tool_is_a_name if {
 }
 
 test_hash_and_auditd_words_in_any_spelling if {
-	every bad in ["md5", "MD5", "SHA-1", "sha_1", "", null, true] {
+	every bad in ["md5", "MD5", "SHA-1", "sha_1", "no", "", null, true] {
 		not data.cmmc.identification_authentication.compliant_3_5_10 with input as {"identity": {"passwords_hashed": true, "passwords_transmitted_encrypted": true, "hash_algorithm": bad}}
 	}
 	data.cmmc.identification_authentication.compliant_3_5_10 with input as {"identity": {"passwords_hashed": true, "passwords_transmitted_encrypted": true, "hash_algorithm": "SHA-512"}}
-	every bad in ["ignore", "IGNORE", null, ""] {
+	every bad in ["ignore", "IGNORE", "no", "true", null, ""] {
 		doc := {"audit": {"failure_alerting_enabled": true, "space_left_action": "email", "admin_space_left_action": bad}}
 		not data.cmmc.audit_accountability.compliant_3_3_4 with input as doc
 		count(data.cmmc.audit_accountability.violation_3_3_4) == 1 with input as doc

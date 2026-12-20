@@ -288,7 +288,7 @@ default compliant_3_5_10 := false
 # The name of the hash without letter case and punctuation: "MD5", "SHA-1" and "sha_1" are md5 and sha1.
 _hash := regex.replace(lower(input.identity.hash_algorithm), `[^a-z0-9]`, "") if is_string(input.identity.hash_algorithm)
 
-_hash_named if not _hash in {"", "true", "false", "null", "none"}
+_hash_named if not _hash in {"", "true", "false", "yes", "no", "null", "none"}
 
 violation_3_5_10 contains "3.5.10: evidence missing - input.identity.hash_algorithm does not name the password hash" if {
 	not _hash_named

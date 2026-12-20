@@ -174,10 +174,10 @@ violation_3_3_3 contains msg if {
 
 default compliant_3_3_4 := false
 
-# auditd.conf takes the actions in any letter case; "ignore" in any of them, null or a blank is no action.
+# auditd.conf takes the actions in any letter case; "ignore", null, a blank or a yes/no word names no action.
 _action_taken(value) if {
 	is_string(value)
-	not lower(trim_space(value)) in {"", "ignore"}
+	not lower(trim_space(value)) in {"", "ignore", "none", "null", "true", "false", "yes", "no"}
 }
 
 compliant_3_3_4 if {
