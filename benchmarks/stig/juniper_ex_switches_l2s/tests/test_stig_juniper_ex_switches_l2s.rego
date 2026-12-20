@@ -881,6 +881,12 @@ test_r_juex_l2_000150_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.user_facing_interfaces")
 }
 
+test_r_juex_l2_000150_evidence_missing_3 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000150 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_l2s.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_l2_000150_feature_absent_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000150 with input as object.union(green_fixture, {"declared": {"user_facing_interfaces": []}}) with juniper_ex_switches_l2s.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -915,6 +921,12 @@ test_r_juex_l2_000160_evidence_missing_1 if {
 	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000160 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_l2s.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_l2_000160_evidence_missing_2 if {
+	f := juniper_ex_switches_l2s.core.finding_r_juex_l2_000160 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_l2s.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_l2_000160_pass_2 if {

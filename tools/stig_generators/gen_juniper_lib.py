@@ -459,66 +459,102 @@ _cfg_path(p) := concat(".", [sprintf("%v", [s]) | some s in p])
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent; nor is a tree
-# with a group in force that is not merged)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent)
 _full if {
 	input.collection_status.config == "ok"
 	_has_statement(_at(["system"]))
-	count(_groups_not_merged) == 0
 }
 
 # ── configuration groups ─────────────────────────────────────────────────────────────────────────
-# `| display inheritance` puts the statements of every applied group where they take effect. Without it they stand under
-# groups, where no rule looks, so "not configured" would be wrong. A group in force (apply-groups, at any level) is merged
-# when each of its statements, at the places where it applies, is also in the configuration itself; what the statement says
-# there may differ (the configuration wins over the group). Whether apply-groups is still printed does not matter. An
-# applied group whose definition is not in the document cannot be checked and counts as not merged.
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	not startswith(name, "$")
-	not _merged(place, name)
+# With inheritance resolved (<get-configuration inherit="inherit">) Junos puts the statements of applied groups where they take
+# effect, and the output holds no groups, apply-groups or apply-groups-except. A tree that still holds an apply-groups is
+# not resolved: what its groups say stands where no rule looks. Whether a group changes what a rule reads is not worked out
+# here (wildcards, exceptions and order decide that on the device). A rule that absence can help stays Open when an applied
+# group says anything at, above or below a path the rule reads, and names the group; the other rules do not depend on it.
+# Read in favour of the group: it counts wherever it is applied, <...> stands for any entry, and a group without a
+# definition in the tree, or a name that cannot be read, says anything.
+_hidden_in_groups(reads) := {name |
+	some [name, said] in _said_by_groups
+	some read in reads
+	_overlap(said, read)
 }
 
-# "${node}", "${re}": one of the node or routing-engine groups is in force, which one is not in the document
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	startswith(name, "$")
-	count([g | some g in _groups_defined; regex.match(`^(node|re|member)[0-9]+$`, g); _merged(place, g)]) == 0
-}
+_overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
-_groups_in_force contains [[], name] if some name in _names_applied(_cfg)
+_overlap(said, read) if startswith(_below_path(read), _below_path(said))
 
-_groups_in_force contains [_segments(_cfg, p), name] if {
-	_cfg.groups
-	walk(_cfg, [p, x])
-	count(p) > 0
-	p[0] != "groups"
+_below_path("") := ""
+
+_below_path(p) := concat("", [p, "/"]) if p != ""
+
+_groups_applied := {name |
+	contains(json.marshal(_cfg), `"apply-groups"`)
+	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(x)
+	some name in _names_applied(_get(x, ["apply-groups"]))
 }
 
-_names_applied(x) := {n |
-	v := _get(x, ["apply-groups"])
-	some n in array.concat([e | some e in v], [v | is_string(v)])
+_names_applied(v) := {v} if is_string(v)
+
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+
+_names_applied(v) := {"(unreadable)"} if {
+	not is_string(v)
+	not is_array(v)
 }
 
-# [group, the place of one of its statements]: keys, and "[name]" for an entry of a list
-_group_statements contains [g.name, _segments(g, p)] if {
-	some g in _get(_cfg, ["groups"])
-	is_object(g)
+_applied_name(e) := e if is_string(e)
+
+_applied_name(e) := "(unreadable)" if not is_string(e)
+
+_group_definitions(name) := [g |
+	some g in _cfg.groups
+	_may_be(name, g)
+]
+
+_may_be(name, g) if g.name == name
+
+_may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
+
+# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+_said_by_groups contains [name, concat("/", _group_steps(p))] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
 	walk(g, [p, v])
-	_statement(p, v)
+	_says_something(p, v)
 	not _switched_off(g, p)
 }
 
-_groups_defined := {g.name | some g in _get(_cfg, ["groups"])}
+_said_by_groups contains [name, ""] if {
+	some name in _groups_applied
+	count(_group_definitions(name)) == 0
+}
 
-_statement(p, v) if {
-	is_string(p[count(p) - 1])
-	not p[count(p) - 1] in {"name", "list_name", "address"}
+_says_something(p, v) if {
+	count(p) > 0
+	p != ["name"]
+	not _is_attribute(p)
 	not is_object(v)
-	count([s | some s in p; is_string(s); startswith(s, "@")]) == 0
-	count([e | is_array(v); some e in v; is_object(e)]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	not _is_attribute(p)
+	is_object(v)
+	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _is_attribute(p)
+	is_object(v)
+}
+
+_is_attribute(p) if {
+	some k in p
+	is_string(k)
+	startswith(k, "@")
 }
 
 _switched_off(o, p) if {
@@ -526,65 +562,11 @@ _switched_off(o, p) if {
 	_inactive_step(o, array.slice(p, 0, i), k)
 }
 
-_segments(o, p) := [s | some i, k in p; s := _segment(o, array.slice(p, 0, i + 1), k)]
+_group_steps(p) := [s | some k in p; s := _group_step(k)]
 
-_segment(_, _, k) := k if is_string(k)
+_group_step(k) := k if is_string(k)
 
-_segment(o, p, k) := sprintf("[%v]", [_row_name(object.get(o, p, null))]) if is_number(k)
-
-_row_name(x) := n if {
-	is_object(x)
-	n := [v | some k in ["name", "list_name", "address"]; v := x[k]][0]
-} else := ""
-
-_places := {_segments(_cfg, p) |
-	count(_groups_in_force) > 0
-	some top, sub in _cfg
-	not top in {"groups", "apply-groups"}
-	walk(sub, [below, _])
-	p := array.concat([top], below)
-}
-
-_merged(place, name) if {
-	name in _groups_defined
-	every s in {s | some [g, s] in _group_statements; g == name} { _statement_merged(place, s) }
-}
-
-# the statement does not apply at this place
-_statement_merged(place, s) if not _starts_at(place, s)
-
-_statement_merged(place, s) if {
-	_starts_at(place, s)
-	target := array.concat(place, array.slice(s, count(place), count(s)))
-	wild := [i | some i, seg in target; startswith(seg, "[<")]
-	_present(target, wild)
-}
-
-_starts_at(place, s) if {
-	count(s) > count(place)
-	every i, seg in place { _segment_matches(s[i], seg) }
-}
-
-_present(target, wild) if {
-	count(wild) == 0
-	target in _places
-}
-
-# a name in "<...>" stands for every entry that matches it: each of them must hold the statement
-_present(target, wild) if {
-	count(wild) > 0
-	n := max(wild) + 1
-	matches := {q | some q in _places; count(q) == n; every i, seg in q { _segment_matches(target[i], seg) }}
-	every q in matches { array.concat(q, array.slice(target, n, count(target))) in _places }
-}
-
-_segment_matches(want, seg) if want == seg
-
-_segment_matches(want, seg) if {
-	startswith(want, "[<")
-	startswith(seg, "[")
-	glob.match(trim_suffix(trim_prefix(want, "[<"), ">]"), [], trim_suffix(trim_prefix(seg, "["), "]"))
-}
+_group_step(k) := "0" if is_number(k)
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
 # tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)

@@ -2323,6 +2323,12 @@ test_r_juni_rt_000010_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juni_rt_000010_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000010 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000010_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000010 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -2450,6 +2456,12 @@ test_r_juni_rt_000030_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000030 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juni_rt_000030_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000030 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000030_not_applicable_1 if {
@@ -2750,6 +2762,12 @@ test_r_juni_rt_000120_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_rt_000120_evidence_missing_2 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000120 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000120_pass_2 if {
 	juniper_router_rtr.core.status_r_juni_rt_000120 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"ddos-protection": {"protocols": {"bgp": {"aggregate": {"bandwidth": 1000}}}}}, "interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": {"loose": [null]}}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -2788,6 +2806,12 @@ test_r_juni_rt_000130_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_rt_000130_evidence_missing_2 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000130 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000130_pass_2 if {
 	juniper_router_rtr.core.status_r_juni_rt_000130 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": {"loose": [null]}}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "PROTECT_RE"}}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -2818,6 +2842,12 @@ test_r_juni_rt_000140_evidence_missing_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000140 with input as json.remove(green_fixture, ["config"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_rt_000140_evidence_missing_2 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000140 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000150_pass if {
@@ -2888,6 +2918,12 @@ test_r_juni_rt_000170_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000170_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000170 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000180_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000180 == "Not_a_Finding" with input as green_fixture with juniper_router_rtr.core._config_readable as true
 }
@@ -2908,6 +2944,12 @@ test_r_juni_rt_000180_evidence_missing_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000180 with input as json.remove(green_fixture, ["config"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_rt_000180_evidence_missing_2 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000180 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000190_pass if {
@@ -2968,6 +3010,12 @@ test_r_juni_rt_000200_evidence_missing_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000200 with input as json.remove(green_fixture, ["config"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_rt_000200_evidence_missing_2 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000200 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000210_pass if {
@@ -3138,6 +3186,12 @@ test_r_juni_rt_000240_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juni_rt_000240_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000240 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000240_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000240 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -3210,6 +3264,12 @@ test_r_juni_rt_000250_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000250 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juni_rt_000250_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000250 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000250_not_applicable_1 if {
@@ -3286,6 +3346,12 @@ test_r_juni_rt_000260_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juni_rt_000260_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000260 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000260_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000260 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -3348,6 +3414,12 @@ test_r_juni_rt_000270_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juni_rt_000270_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000270 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000270_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000270 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -3408,6 +3480,12 @@ test_r_juni_rt_000280_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000280 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juni_rt_000280_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000280 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000280_not_applicable_1 if {
@@ -3588,6 +3666,12 @@ test_r_juni_rt_000310_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juni_rt_000310_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000310 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000310_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000310 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -3670,6 +3754,12 @@ test_r_juni_rt_000320_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juni_rt_000320_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000320 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000320_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000320 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -3732,6 +3822,12 @@ test_r_juni_rt_000330_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juni_rt_000330_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000330 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000330_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000330 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -3788,6 +3884,12 @@ test_r_juni_rt_000340_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juni_rt_000340_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000340 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000340_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000340 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -3842,6 +3944,12 @@ test_r_juni_rt_000350_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000350 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juni_rt_000350_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000350 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000350_not_applicable_1 if {
@@ -4002,6 +4110,12 @@ test_r_juni_rt_000380_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000380 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juni_rt_000380_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000380 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000380_not_applicable_1 if {
@@ -4666,6 +4780,12 @@ test_r_juni_rt_000400_evidence_missing_4 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juni_rt_000400_evidence_missing_5 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000400 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000400_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000400 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -4754,6 +4874,12 @@ test_r_juni_rt_000410_evidence_missing_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000410 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juni_rt_000410_evidence_missing_5 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000410 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000410_not_applicable_1 if {
@@ -4908,6 +5034,12 @@ test_r_juni_rt_000430_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juni_rt_000430_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000430 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000430_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000430 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -4984,6 +5116,12 @@ test_r_juni_rt_000440_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.true_oobm")
 }
 
+test_r_juni_rt_000440_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000440 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000440_not_applicable_1 if {
 	juniper_router_rtr.core.status_r_juni_rt_000440 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"oobm_interfaces": ["fxp0.0"], "true_oobm": true}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -5034,6 +5172,12 @@ test_r_juni_rt_000450_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000450 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juni_rt_000450_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000450 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000450_not_applicable_1 if {
@@ -5286,6 +5430,12 @@ test_r_juni_rt_000500_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.ce_bgp_neighbors")
 }
 
+test_r_juni_rt_000500_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000500 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000500_feature_absent_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000500 with input as object.union(green_fixture, {"declared": {"ce_bgp_neighbors": []}}) with juniper_router_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -5501,6 +5651,12 @@ test_r_juni_rt_000535_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000535 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juni_rt_000535_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000535 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000535_not_applicable_1 if {
@@ -5888,6 +6044,12 @@ test_r_juni_rt_000610_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.vrf_plan")
 }
 
+test_r_juni_rt_000610_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000610 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000610_feature_absent_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000610 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}}) with juniper_router_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -5950,6 +6112,12 @@ test_r_juni_rt_000620_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.vrf_plan")
 }
 
+test_r_juni_rt_000620_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000620 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000620_feature_absent_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000620 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}}) with juniper_router_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -6000,6 +6168,12 @@ test_r_juni_rt_000630_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000630 with input as json.remove(green_fixture, ["declared/vrf_plan"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.vrf_plan")
+}
+
+test_r_juni_rt_000630_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000630 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000630_feature_absent_1 if {
@@ -6155,6 +6329,12 @@ test_r_juni_rt_000660_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000660 with input as json.remove(green_fixture, ["declared/vrf_plan"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.vrf_plan")
+}
+
+test_r_juni_rt_000660_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000660 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000660_feature_absent_1 if {
@@ -6344,6 +6524,12 @@ test_r_juni_rt_000710_evidence_missing_4 if {
 	contains(f.detail, "evidence missing — declared.core_prefixes")
 }
 
+test_r_juni_rt_000710_evidence_missing_5 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000710 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000710_feature_absent_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000710 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}}) with juniper_router_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -6392,6 +6578,12 @@ test_r_juni_rt_000720_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.ce_facing_interfaces")
 }
 
+test_r_juni_rt_000720_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000720 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000720_feature_absent_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000720 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}}) with juniper_router_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -6432,6 +6624,12 @@ test_r_juni_rt_000730_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000730 with input as json.remove(green_fixture, ["declared/ce_facing_interfaces"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.ce_facing_interfaces")
+}
+
+test_r_juni_rt_000730_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000730 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000730_feature_absent_1 if {
@@ -6480,6 +6678,12 @@ test_r_juni_rt_000740_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000740 with input as json.remove(green_fixture, ["declared/router_roles"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.router_roles")
+}
+
+test_r_juni_rt_000740_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000740 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000740_feature_absent_1 if {
@@ -6588,6 +6792,12 @@ test_r_juni_rt_000770_evidence_missing_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000770 with input as json.remove(green_fixture, ["declared/core_facing_interfaces"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.core_facing_interfaces")
+}
+
+test_r_juni_rt_000770_evidence_missing_4 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000770 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000770_feature_absent_1 if {
@@ -6735,6 +6945,12 @@ test_r_juni_rt_000800_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000800 with input as json.remove(green_fixture, ["declared/router_roles"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.router_roles")
+}
+
+test_r_juni_rt_000800_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000800 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000800_feature_absent_1 if {

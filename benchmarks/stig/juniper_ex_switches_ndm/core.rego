@@ -26,15 +26,16 @@ package stig.juniper_ex_switches_ndm.core
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true. Input contract (gen_juniper.py docstring):
 #   Juniper input contract (one evaluation per device):
-#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
-#                                    `show configuration | display inheritance no-comments | display json`
-#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance puts the statements of applied groups
-#                                    where they take effect. Without it no rule sees them; a rule that passes on
-#                                    the absence of a setting then stays Open and names the group.
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" — with
+#                                    configuration groups resolved: NETCONF <get-configuration inherit="inherit"
+#                                    format="json"> (junipernetworks.junos.junos_rpc), or on the CLI
+#                                    `show configuration | display inheritance no-comments | display json`. The
+#                                    result holds no apply-groups. Where one is still there, a rule that passes
+#                                    when a setting is absent stays Open if an applied group says anything about
+#                                    what it reads, and names the group; the other rules read the tree as it is.
 #                                    NOT readable: the output of `set system export-format json verbose` (every
-#                                    object a list, values under "data"); every rule stays Open. Run the command
-#                                    above with `set system export-format json ietf`, the default from Junos 16.1.
+#                                    object a list, values under "data"); every rule stays Open. Fetch it again
+#                                    with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -483,66 +484,102 @@ _read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _lev
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent; nor is a tree
-# with a group in force that is not merged)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent)
 _full if {
 	input.collection_status.config == "ok"
 	_has_statement(_at(["system"]))
-	count(_groups_not_merged) == 0
 }
 
 # ── configuration groups ─────────────────────────────────────────────────────────────────────────
-# `| display inheritance` puts the statements of every applied group where they take effect. Without it they stand under
-# groups, where no rule looks, so "not configured" would be wrong. A group in force (apply-groups, at any level) is merged
-# when each of its statements, at the places where it applies, is also in the configuration itself; what the statement says
-# there may differ (the configuration wins over the group). Whether apply-groups is still printed does not matter. An
-# applied group whose definition is not in the document cannot be checked and counts as not merged.
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	not startswith(name, "$")
-	not _merged(place, name)
+# With inheritance resolved (<get-configuration inherit="inherit">) Junos puts the statements of applied groups where they take
+# effect, and the output holds no groups, apply-groups or apply-groups-except. A tree that still holds an apply-groups is
+# not resolved: what its groups say stands where no rule looks. Whether a group changes what a rule reads is not worked out
+# here (wildcards, exceptions and order decide that on the device). A rule that absence can help stays Open when an applied
+# group says anything at, above or below a path the rule reads, and names the group; the other rules do not depend on it.
+# Read in favour of the group: it counts wherever it is applied, <...> stands for any entry, and a group without a
+# definition in the tree, or a name that cannot be read, says anything.
+_hidden_in_groups(reads) := {name |
+	some [name, said] in _said_by_groups
+	some read in reads
+	_overlap(said, read)
 }
 
-# "${node}", "${re}": one of the node or routing-engine groups is in force, which one is not in the document
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	startswith(name, "$")
-	count([g | some g in _groups_defined; regex.match(`^(node|re|member)[0-9]+$`, g); _merged(place, g)]) == 0
-}
+_overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
-_groups_in_force contains [[], name] if some name in _names_applied(_cfg)
+_overlap(said, read) if startswith(_below_path(read), _below_path(said))
 
-_groups_in_force contains [_segments(_cfg, p), name] if {
-	_cfg.groups
-	walk(_cfg, [p, x])
-	count(p) > 0
-	p[0] != "groups"
+_below_path("") := ""
+
+_below_path(p) := concat("", [p, "/"]) if p != ""
+
+_groups_applied := {name |
+	contains(json.marshal(_cfg), `"apply-groups"`)
+	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(x)
+	some name in _names_applied(_get(x, ["apply-groups"]))
 }
 
-_names_applied(x) := {n |
-	v := _get(x, ["apply-groups"])
-	some n in array.concat([e | some e in v], [v | is_string(v)])
+_names_applied(v) := {v} if is_string(v)
+
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+
+_names_applied(v) := {"(unreadable)"} if {
+	not is_string(v)
+	not is_array(v)
 }
 
-# [group, the place of one of its statements]: keys, and "[name]" for an entry of a list
-_group_statements contains [g.name, _segments(g, p)] if {
-	some g in _get(_cfg, ["groups"])
-	is_object(g)
+_applied_name(e) := e if is_string(e)
+
+_applied_name(e) := "(unreadable)" if not is_string(e)
+
+_group_definitions(name) := [g |
+	some g in _cfg.groups
+	_may_be(name, g)
+]
+
+_may_be(name, g) if g.name == name
+
+_may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
+
+# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+_said_by_groups contains [name, concat("/", _group_steps(p))] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
 	walk(g, [p, v])
-	_statement(p, v)
+	_says_something(p, v)
 	not _switched_off(g, p)
 }
 
-_groups_defined := {g.name | some g in _get(_cfg, ["groups"])}
+_said_by_groups contains [name, ""] if {
+	some name in _groups_applied
+	count(_group_definitions(name)) == 0
+}
 
-_statement(p, v) if {
-	is_string(p[count(p) - 1])
-	not p[count(p) - 1] in {"name", "list_name", "address"}
+_says_something(p, v) if {
+	count(p) > 0
+	p != ["name"]
+	not _is_attribute(p)
 	not is_object(v)
-	count([s | some s in p; is_string(s); startswith(s, "@")]) == 0
-	count([e | is_array(v); some e in v; is_object(e)]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	not _is_attribute(p)
+	is_object(v)
+	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _is_attribute(p)
+	is_object(v)
+}
+
+_is_attribute(p) if {
+	some k in p
+	is_string(k)
+	startswith(k, "@")
 }
 
 _switched_off(o, p) if {
@@ -550,65 +587,11 @@ _switched_off(o, p) if {
 	_inactive_step(o, array.slice(p, 0, i), k)
 }
 
-_segments(o, p) := [s | some i, k in p; s := _segment(o, array.slice(p, 0, i + 1), k)]
+_group_steps(p) := [s | some k in p; s := _group_step(k)]
 
-_segment(_, _, k) := k if is_string(k)
+_group_step(k) := k if is_string(k)
 
-_segment(o, p, k) := sprintf("[%v]", [_row_name(object.get(o, p, null))]) if is_number(k)
-
-_row_name(x) := n if {
-	is_object(x)
-	n := [v | some k in ["name", "list_name", "address"]; v := x[k]][0]
-} else := ""
-
-_places := {_segments(_cfg, p) |
-	count(_groups_in_force) > 0
-	some top, sub in _cfg
-	not top in {"groups", "apply-groups"}
-	walk(sub, [below, _])
-	p := array.concat([top], below)
-}
-
-_merged(place, name) if {
-	name in _groups_defined
-	every s in {s | some [g, s] in _group_statements; g == name} { _statement_merged(place, s) }
-}
-
-# the statement does not apply at this place
-_statement_merged(place, s) if not _starts_at(place, s)
-
-_statement_merged(place, s) if {
-	_starts_at(place, s)
-	target := array.concat(place, array.slice(s, count(place), count(s)))
-	wild := [i | some i, seg in target; startswith(seg, "[<")]
-	_present(target, wild)
-}
-
-_starts_at(place, s) if {
-	count(s) > count(place)
-	every i, seg in place { _segment_matches(s[i], seg) }
-}
-
-_present(target, wild) if {
-	count(wild) == 0
-	target in _places
-}
-
-# a name in "<...>" stands for every entry that matches it: each of them must hold the statement
-_present(target, wild) if {
-	count(wild) > 0
-	n := max(wild) + 1
-	matches := {q | some q in _places; count(q) == n; every i, seg in q { _segment_matches(target[i], seg) }}
-	every q in matches { array.concat(q, array.slice(target, n, count(target))) in _places }
-}
-
-_segment_matches(want, seg) if want == seg
-
-_segment_matches(want, seg) if {
-	startswith(want, "[<")
-	startswith(seg, "[")
-	glob.match(trim_suffix(trim_prefix(want, "[<"), ">]"), [], trim_suffix(trim_prefix(seg, "["), "]"))
-}
+_group_step(k) := "0" if is_number(k)
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
 # tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
@@ -1107,14 +1090,19 @@ _var_partition_ok if {
 
 # JUEX-NM-000010 | V-253878 | CAT II | machine
 # reads: system.services.ssh.connection-limit, system.services.netconf.ssh.connection-limit
-missing_r_juex_nm_000010 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000010 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000010 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000010 := _hidden_in_groups({"system/services/netconf/ssh", "system/services/ssh/connection-limit"})
+
 r_juex_nm_000010 if {
 	count(missing_r_juex_nm_000010) == 0
+	_full
 	_limit_ok(_n(["system", "services", "ssh", "connection-limit"]))
 	_netconf_session_limit_ok
+	count(groups_r_juex_nm_000010) == 0
 }
 
 status_r_juex_nm_000010 := "Open" if not _config_readable
@@ -1131,6 +1119,8 @@ detail_r_juex_nm_000010 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000010: Not_a_Finding" if r_juex_nm_000010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000010", concat(", ", missing_r_juex_nm_000010)]) if count(missing_r_juex_nm_000010) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000010", concat(", ", sort([g | some g in groups_r_juex_nm_000010]))]) if count(groups_r_juex_nm_000010) > 0
 
 else := "JUEX-NM-000010: check failed — ssh connection-limit (and netconf ssh connection-limit, when NETCONF over SSH is configured) must be 1 or declared.max_concurrent_management_sessions"
 
@@ -1190,15 +1180,20 @@ finding_r_juex_nm_000020 := {
 
 # JUEX-NM-000060 | V-253883 | CAT I | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000060 := [concat(".", p) | some p in [["config"], ["declared", "aaa_broker_assigns_authorization"]]; not _collected(p)]
+missing_r_juex_nm_000060 := [concat(".", p) | some p in [["config"], ["declared", "aaa_broker_assigns_authorization"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000060 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000060 := _hidden_in_groups({"system/login"})
+
 r_juex_nm_000060 if {
 	count(missing_r_juex_nm_000060) == 0
+	_full
 	_users_have_class
 	input.attest.login_classes_grant_appropriate_privilege == true
 	is_boolean(input.declared.aaa_broker_assigns_authorization)
+	count(groups_r_juex_nm_000060) == 0
 }
 
 default na_r_juex_nm_000060 := false
@@ -1227,6 +1222,8 @@ else := "JUEX-NM-000060: Not_a_Finding" if r_juex_nm_000060
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000060", concat(", ", missing_r_juex_nm_000060)]) if count(missing_r_juex_nm_000060) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000060", concat(", ", sort([g | some g in groups_r_juex_nm_000060]))]) if count(groups_r_juex_nm_000060) > 0
+
 else := "JUEX-NM-000060: check failed — every account in system login user must be assigned a login class; and input.attest.login_classes_grant_appropriate_privilege must be true (each login class grants the access level appropriate to its accounts)"
 
 finding_r_juex_nm_000060 := {
@@ -1241,14 +1238,19 @@ finding_r_juex_nm_000060 := {
 
 # JUEX-NM-000070 | V-253884 | CAT II | machine+attestation
 # reads: interfaces.interface[fxp0|me0|em0|vme|lo0|declared.management_interfaces].unit[].family.inet/inet6.filter.input(-list), firewall.family.<fam>.filter[]
-missing_r_juex_nm_000070 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000070 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000070 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000070 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_nm_000070 if {
 	count(missing_r_juex_nm_000070) == 0
+	_full
 	_mgmt_filtered
 	input.attest.management_filter_permits_only_authorized_networks == true
+	count(groups_r_juex_nm_000070) == 0
 }
 
 status_r_juex_nm_000070 := "Open" if not _config_readable
@@ -1265,6 +1267,8 @@ detail_r_juex_nm_000070 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000070: Not_a_Finding" if r_juex_nm_000070
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000070", concat(", ", missing_r_juex_nm_000070)]) if count(missing_r_juex_nm_000070) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000070", concat(", ", sort([g | some g in groups_r_juex_nm_000070]))]) if count(groups_r_juex_nm_000070) > 0
 
 else := "JUEX-NM-000070: check failed — an existing input firewall filter must be applied to the management (or lo0) interface for inet, and for inet6 where that interface carries inet6; and input.attest.management_filter_permits_only_authorized_networks must be true (the management filter terms admit only the authorized management networks and account for all management traffic)"
 
@@ -1587,14 +1591,19 @@ finding_r_juex_nm_000170 := {
 
 # JUEX-NM-000190 | V-253896 | CAT II | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000190 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000190 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000190 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000190 := _hidden_in_groups({"system/login"})
+
 r_juex_nm_000190 if {
 	count(missing_r_juex_nm_000190) == 0
+	_full
 	_users_have_class
 	input.attest.audit_logs_protected_from_modification_by_class_permissions == true
+	count(groups_r_juex_nm_000190) == 0
 }
 
 status_r_juex_nm_000190 := "Open" if not _config_readable
@@ -1612,6 +1621,8 @@ else := "JUEX-NM-000190: Not_a_Finding" if r_juex_nm_000190
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000190", concat(", ", missing_r_juex_nm_000190)]) if count(missing_r_juex_nm_000190) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000190", concat(", ", sort([g | some g in groups_r_juex_nm_000190]))]) if count(groups_r_juex_nm_000190) > 0
+
 else := "JUEX-NM-000190: check failed — every account in system login user must be assigned a login class; and input.attest.audit_logs_protected_from_modification_by_class_permissions must be true (login class permissions keep audit configuration and logs from unauthorized modification)"
 
 finding_r_juex_nm_000190 := {
@@ -1626,14 +1637,19 @@ finding_r_juex_nm_000190 := {
 
 # JUEX-NM-000200 | V-253897 | CAT II | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000200 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000200 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000200 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000200 := _hidden_in_groups({"system/login"})
+
 r_juex_nm_000200 if {
 	count(missing_r_juex_nm_000200) == 0
+	_full
 	_users_have_class
 	input.attest.audit_logs_protected_from_deletion_by_class_permissions == true
+	count(groups_r_juex_nm_000200) == 0
 }
 
 status_r_juex_nm_000200 := "Open" if not _config_readable
@@ -1651,6 +1667,8 @@ else := "JUEX-NM-000200: Not_a_Finding" if r_juex_nm_000200
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000200", concat(", ", missing_r_juex_nm_000200)]) if count(missing_r_juex_nm_000200) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000200", concat(", ", sort([g | some g in groups_r_juex_nm_000200]))]) if count(groups_r_juex_nm_000200) > 0
+
 else := "JUEX-NM-000200: check failed — every account in system login user must be assigned a login class; and input.attest.audit_logs_protected_from_deletion_by_class_permissions must be true (login class permissions keep audit logs from unauthorized deletion)"
 
 finding_r_juex_nm_000200 := {
@@ -1665,14 +1683,19 @@ finding_r_juex_nm_000200 := {
 
 # JUEX-NM-000210 | V-253898 | CAT II | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000210 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000210 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000210 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000210 := _hidden_in_groups({"system/login"})
+
 r_juex_nm_000210 if {
 	count(missing_r_juex_nm_000210) == 0
+	_full
 	_users_have_class
 	input.attest.audit_tools_restricted_by_class_permissions == true
+	count(groups_r_juex_nm_000210) == 0
 }
 
 status_r_juex_nm_000210 := "Open" if not _config_readable
@@ -1690,6 +1713,8 @@ else := "JUEX-NM-000210: Not_a_Finding" if r_juex_nm_000210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000210", concat(", ", missing_r_juex_nm_000210)]) if count(missing_r_juex_nm_000210) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000210", concat(", ", sort([g | some g in groups_r_juex_nm_000210]))]) if count(groups_r_juex_nm_000210) > 0
+
 else := "JUEX-NM-000210: check failed — every account in system login user must be assigned a login class; and input.attest.audit_tools_restricted_by_class_permissions must be true (login class permissions (and deny-commands) restrict show/clear log to authorized accounts)"
 
 finding_r_juex_nm_000210 := {
@@ -1704,14 +1729,19 @@ finding_r_juex_nm_000210 := {
 
 # JUEX-NM-000220 | V-253899 | CAT II | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000220 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000220 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000220 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000220 := _hidden_in_groups({"system/login"})
+
 r_juex_nm_000220 if {
 	count(missing_r_juex_nm_000220) == 0
+	_full
 	_users_have_class
 	input.attest.software_change_privilege_restricted_by_class == true
+	count(groups_r_juex_nm_000220) == 0
 }
 
 status_r_juex_nm_000220 := "Open" if not _config_readable
@@ -1728,6 +1758,8 @@ detail_r_juex_nm_000220 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000220: Not_a_Finding" if r_juex_nm_000220
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000220", concat(", ", missing_r_juex_nm_000220)]) if count(missing_r_juex_nm_000220) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000220", concat(", ", sort([g | some g in groups_r_juex_nm_000220]))]) if count(groups_r_juex_nm_000220) > 0
 
 else := "JUEX-NM-000220: check failed — every account in system login user must be assigned a login class; and input.attest.software_change_privilege_restricted_by_class must be true (only authorized login classes hold maintenance / request system software)"
 
@@ -1747,6 +1779,9 @@ missing_r_juex_nm_000230 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_nm_000230 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000230 := _hidden_in_groups({"system/services/finger", "system/services/ftp", "system/services/rlogin", "system/services/rsh", "system/services/telnet", "system/services/tftp-server", "system/services/web-management/http", "system/services/xnm-clear-text"})
+
 r_juex_nm_000230 if {
 	count(missing_r_juex_nm_000230) == 0
 	_full
@@ -1759,6 +1794,7 @@ r_juex_nm_000230 if {
 	not _set(["system", "services", "xnm-clear-text"])
 	not _set(["system", "services", "web-management", "http"])
 	input.attest.unnecessary_services_disabled == true
+	count(groups_r_juex_nm_000230) == 0
 }
 
 status_r_juex_nm_000230 := "Open" if not _config_readable
@@ -1776,7 +1812,7 @@ else := "JUEX-NM-000230: Not_a_Finding" if r_juex_nm_000230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000230", concat(", ", missing_r_juex_nm_000230)]) if count(missing_r_juex_nm_000230) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no nonsecure management service (telnet, ftp, finger, rlogin, rsh, tftp-server, xnm-clear-text, web-management http) may be enabled; and input.attest.unnecessary_services_disabled must be true (every enabled function, port, protocol and service is necessary)", ["JUEX-NM-000230", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000230", concat(", ", sort([g | some g in groups_r_juex_nm_000230]))]) if count(groups_r_juex_nm_000230) > 0
 
 else := "JUEX-NM-000230: check failed — no nonsecure management service (telnet, ftp, finger, rlogin, rsh, tftp-server, xnm-clear-text, web-management http) may be enabled; and input.attest.unnecessary_services_disabled must be true (every enabled function, port, protocol and service is necessary)"
 
@@ -1792,16 +1828,21 @@ finding_r_juex_nm_000230 := {
 
 # JUEX-NM-000240 | V-253901 | CAT II | machine+attestation
 # reads: system.login.user[].authentication, system.authentication-order, system.services.ssh.root-login
-missing_r_juex_nm_000240 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000240 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000240 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000240 := _hidden_in_groups({"system/authentication-order", "system/login/user", "system/radius-server", "system/services/ssh", "system/tacplus-server"})
+
 r_juex_nm_000240 if {
 	count(missing_r_juex_nm_000240) == 0
+	_full
 	count(_local_users) == 1
 	_aaa_first
 	_ssh_root_login_denied
 	input.attest.last_resort_and_root_credentials_sealed_in_safe == true
+	count(groups_r_juex_nm_000240) == 0
 }
 
 status_r_juex_nm_000240 := "Open" if not _config_readable
@@ -1819,6 +1860,8 @@ else := "JUEX-NM-000240: Not_a_Finding" if r_juex_nm_000240
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000240", concat(", ", missing_r_juex_nm_000240)]) if count(missing_r_juex_nm_000240) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000240", concat(", ", sort([g | some g in groups_r_juex_nm_000240]))]) if count(groups_r_juex_nm_000240) > 0
+
 else := "JUEX-NM-000240: check failed — exactly one account with an authentication stanza (the account of last resort), external AAA first in authentication-order, and ssh root-login deny (or unset); and input.attest.last_resort_and_root_credentials_sealed_in_safe must be true (the root and last-resort account credentials are in sealed envelopes kept in a safe)"
 
 finding_r_juex_nm_000240 := {
@@ -1833,13 +1876,18 @@ finding_r_juex_nm_000240 := {
 
 # JUEX-NM-000260 | V-253903 | CAT II | machine
 # reads: system.services.ssh.protocol-version
-missing_r_juex_nm_000260 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000260 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000260 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000260 := _hidden_in_groups({"system/services/ssh/protocol-version"})
+
 r_juex_nm_000260 if {
 	count(missing_r_juex_nm_000260) == 0
+	_full
 	_ssh_v2_only
+	count(groups_r_juex_nm_000260) == 0
 }
 
 status_r_juex_nm_000260 := "Open" if not _config_readable
@@ -1856,6 +1904,8 @@ detail_r_juex_nm_000260 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000260: Not_a_Finding" if r_juex_nm_000260
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000260", concat(", ", missing_r_juex_nm_000260)]) if count(missing_r_juex_nm_000260) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000260", concat(", ", sort([g | some g in groups_r_juex_nm_000260]))]) if count(groups_r_juex_nm_000260) > 0
 
 else := "JUEX-NM-000260: check failed — system services ssh protocol-version must be [v2] only"
 
@@ -2099,14 +2149,19 @@ finding_r_juex_nm_000320 := {
 
 # JUEX-NM-000330 | V-253910 | CAT I | machine
 # reads: system.login.password.format, system.login.user[].authentication, system.root-authentication
-missing_r_juex_nm_000330 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000330 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000330 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000330 := _hidden_in_groups({"system/login/password/format", "system/login/user", "system/root-authentication/encrypted-password", "system/root-authentication/plain-text-password", "system/root-authentication/plain-text-password-value"})
+
 r_juex_nm_000330 if {
 	count(missing_r_juex_nm_000330) == 0
+	_full
 	_str(["system", "login", "password", "format"]) in {"sha1", "sha256", "sha512"}
 	_no_md5_hashes
+	count(groups_r_juex_nm_000330) == 0
 }
 
 status_r_juex_nm_000330 := "Open" if not _config_readable
@@ -2124,6 +2179,8 @@ else := "JUEX-NM-000330: Not_a_Finding" if r_juex_nm_000330
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000330", concat(", ", missing_r_juex_nm_000330)]) if count(missing_r_juex_nm_000330) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000330", concat(", ", sort([g | some g in groups_r_juex_nm_000330]))]) if count(groups_r_juex_nm_000330) > 0
+
 else := "JUEX-NM-000330: check failed — system login password format must be set and not md5, and no stored hash may be MD5-crypt ($1$) or plain text"
 
 finding_r_juex_nm_000330 := {
@@ -2137,18 +2194,23 @@ finding_r_juex_nm_000330 := {
 }
 
 # JUEX-NM-000340 | V-253911 | CAT I | machine
-missing_r_juex_nm_000340 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000340 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000340 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000340 := _hidden_in_groups({"system/login/password/format", "system/rng/hmac-drbg", "system/services/ssh/ciphers", "system/services/ssh/key-exchange", "system/services/ssh/macs", "system/services/ssh/protocol-version"})
+
 r_juex_nm_000340 if {
 	count(missing_r_juex_nm_000340) == 0
+	_full
 	_str(["system", "login", "password", "format"]) in {"sha256", "sha512"}
 	_ssh_v2_only
 	_subset_of(["system", "services", "ssh", "ciphers"], {"aes256-ctr", "aes256-cbc"})
 	_subset_of(["system", "services", "ssh", "macs"], {"hmac-sha2-512", "hmac-sha2-256"})
 	_subset_of(["system", "services", "ssh", "key-exchange"], {"ecdh-sha2-nistp521", "ecdh-sha2-nistp384", "ecdh-sha2-nistp256"})
 	_on(["system", "rng", "hmac-drbg"])
+	count(groups_r_juex_nm_000340) == 0
 }
 
 status_r_juex_nm_000340 := "Open" if not _config_readable
@@ -2166,6 +2228,8 @@ else := "JUEX-NM-000340: Not_a_Finding" if r_juex_nm_000340
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000340", concat(", ", missing_r_juex_nm_000340)]) if count(missing_r_juex_nm_000340) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000340", concat(", ", sort([g | some g in groups_r_juex_nm_000340]))]) if count(groups_r_juex_nm_000340) > 0
+
 else := "JUEX-NM-000340: check failed — password format must be sha256 or sha512; system services ssh protocol-version must be [v2] only; ssh ciphers must be only aes256-ctr, aes256-cbc; ssh macs must be only hmac-sha2-512, hmac-sha2-256; ssh key-exchange must be only ecdh-sha2-nistp521, ecdh-sha2-nistp384, ecdh-sha2-nistp256; system rng hmac-drbg must be set"
 
 finding_r_juex_nm_000340 := {
@@ -2180,13 +2244,18 @@ finding_r_juex_nm_000340 := {
 
 # JUEX-NM-000360 | V-253913 | CAT I | machine
 # reads: system.login.class[].idle-timeout, system.login.user[].class
-missing_r_juex_nm_000360 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000360 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000360 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000360 := _hidden_in_groups({"system/login/class", "system/login/user"})
+
 r_juex_nm_000360 if {
 	count(missing_r_juex_nm_000360) == 0
+	_full
 	_idle_timeout_le(5)
+	count(groups_r_juex_nm_000360) == 0
 }
 
 status_r_juex_nm_000360 := "Open" if not _config_readable
@@ -2204,6 +2273,8 @@ else := "JUEX-NM-000360: Not_a_Finding" if r_juex_nm_000360
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000360", concat(", ", missing_r_juex_nm_000360)]) if count(missing_r_juex_nm_000360) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000360", concat(", ", sort([g | some g in groups_r_juex_nm_000360]))]) if count(groups_r_juex_nm_000360) > 0
+
 else := "JUEX-NM-000360: check failed — every login class must set idle-timeout 1..5 minutes and every account must use a configured class"
 
 finding_r_juex_nm_000360 := {
@@ -2218,16 +2289,21 @@ finding_r_juex_nm_000360 := {
 
 # JUEX-NM-000370 | V-253914 | CAT I | machine+attestation
 # reads: system.syslog.archive, system.syslog.file[].archive
-missing_r_juex_nm_000370 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000370 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000370 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000370 := _hidden_in_groups({"system/login", "system/syslog/archive/no-world-readable", "system/syslog/file"})
+
 r_juex_nm_000370 if {
 	count(missing_r_juex_nm_000370) == 0
+	_full
 	_on(["system", "syslog", "archive", "no-world-readable"])
 	_no_world_readable_files
 	_users_have_class
 	input.attest.file_access_restricted_by_class_permissions == true
+	count(groups_r_juex_nm_000370) == 0
 }
 
 status_r_juex_nm_000370 := "Open" if not _config_readable
@@ -2245,6 +2321,8 @@ else := "JUEX-NM-000370: Not_a_Finding" if r_juex_nm_000370
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000370", concat(", ", missing_r_juex_nm_000370)]) if count(missing_r_juex_nm_000370) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000370", concat(", ", sort([g | some g in groups_r_juex_nm_000370]))]) if count(groups_r_juex_nm_000370) > 0
+
 else := "JUEX-NM-000370: check failed — system syslog archive no-world-readable must be set, no file archive may be world-readable, and every account must be assigned a login class; and input.attest.file_access_restricted_by_class_permissions must be true (login class permissions restrict configuration, system and audit files to authorized administrators)"
 
 finding_r_juex_nm_000370 := {
@@ -2259,14 +2337,19 @@ finding_r_juex_nm_000370 := {
 
 # JUEX-NM-000390 | V-253916 | CAT II | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000390 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000390 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000390 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000390 := _hidden_in_groups({"system/login"})
+
 r_juex_nm_000390 if {
 	count(missing_r_juex_nm_000390) == 0
+	_full
 	_users_have_class
 	input.attest.rbac_policy_enforced_by_login_classes == true
+	count(groups_r_juex_nm_000390) == 0
 }
 
 status_r_juex_nm_000390 := "Open" if not _config_readable
@@ -2283,6 +2366,8 @@ detail_r_juex_nm_000390 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000390: Not_a_Finding" if r_juex_nm_000390
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000390", concat(", ", missing_r_juex_nm_000390)]) if count(missing_r_juex_nm_000390) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000390", concat(", ", sort([g | some g in groups_r_juex_nm_000390]))]) if count(groups_r_juex_nm_000390) > 0
 
 else := "JUEX-NM-000390: check failed — every account in system login user must be assigned a login class; and input.attest.rbac_policy_enforced_by_login_classes must be true (login classes implement the organization-defined role-based access control policy)"
 
@@ -2457,14 +2542,19 @@ finding_r_juex_nm_000440 := {
 
 # JUEX-NM-000450 | V-253922 | CAT II | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000450 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000450 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000450 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000450 := _hidden_in_groups({"system/login"})
+
 r_juex_nm_000450 if {
 	count(missing_r_juex_nm_000450) == 0
+	_full
 	_users_have_class
 	input.attest.software_install_restricted_by_class == true
+	count(groups_r_juex_nm_000450) == 0
 }
 
 status_r_juex_nm_000450 := "Open" if not _config_readable
@@ -2482,6 +2572,8 @@ else := "JUEX-NM-000450: Not_a_Finding" if r_juex_nm_000450
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000450", concat(", ", missing_r_juex_nm_000450)]) if count(missing_r_juex_nm_000450) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000450", concat(", ", sort([g | some g in groups_r_juex_nm_000450]))]) if count(groups_r_juex_nm_000450) > 0
+
 else := "JUEX-NM-000450: check failed — every account in system login user must be assigned a login class; and input.attest.software_install_restricted_by_class must be true (only privileged login classes can install software (maintenance bit / deny-commands))"
 
 finding_r_juex_nm_000450 := {
@@ -2496,14 +2588,19 @@ finding_r_juex_nm_000450 := {
 
 # JUEX-NM-000460 | V-253923 | CAT II | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000460 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000460 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000460 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000460 := _hidden_in_groups({"system/login"})
+
 r_juex_nm_000460 if {
 	count(missing_r_juex_nm_000460) == 0
+	_full
 	_users_have_class
 	input.attest.config_change_restricted_by_class == true
+	count(groups_r_juex_nm_000460) == 0
 }
 
 status_r_juex_nm_000460 := "Open" if not _config_readable
@@ -2520,6 +2617,8 @@ detail_r_juex_nm_000460 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000460: Not_a_Finding" if r_juex_nm_000460
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000460", concat(", ", missing_r_juex_nm_000460)]) if count(missing_r_juex_nm_000460) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000460", concat(", ", sort([g | some g in groups_r_juex_nm_000460]))]) if count(groups_r_juex_nm_000460) > 0
 
 else := "JUEX-NM-000460: check failed — every account in system login user must be assigned a login class; and input.attest.config_change_restricted_by_class must be true (login class permissions restrict configuration changes to authorized administrators)"
 
@@ -2539,10 +2638,14 @@ missing_r_juex_nm_000480 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_nm_000480 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000480 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user", "snmp/v3/usm/remote-engine"})
+
 r_juex_nm_000480 if {
 	count(missing_r_juex_nm_000480) == 0
 	_full
 	_snmp_v3_sha
+	count(groups_r_juex_nm_000480) == 0
 }
 
 default fna_r_juex_nm_000480 := false
@@ -2550,6 +2653,7 @@ default fna_r_juex_nm_000480 := false
 fna_r_juex_nm_000480 if {
 	_na_evidence
 	not _snmp_used
+	count(groups_r_juex_nm_000480) == 0
 }
 
 status_r_juex_nm_000480 := "Open" if not _config_readable
@@ -2571,7 +2675,7 @@ else := "JUEX-NM-000480: Not_a_Finding" if r_juex_nm_000480
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000480", concat(", ", missing_r_juex_nm_000480)]) if count(missing_r_juex_nm_000480) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); SNMP must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512", ["JUEX-NM-000480", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000480", concat(", ", sort([g | some g in groups_r_juex_nm_000480]))]) if count(groups_r_juex_nm_000480) > 0
 
 else := "JUEX-NM-000480: check failed — SNMP must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512"
 
@@ -2587,21 +2691,28 @@ finding_r_juex_nm_000480 := {
 
 # JUEX-NM-000490 | V-253926 | CAT III | machine+attestation
 # reads: system.ntp.server[].key, system.ntp.authentication-key[].type, system.ntp.trusted-key
-missing_r_juex_nm_000490 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000490 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000490 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000490 := _hidden_in_groups({"system/ntp/authentication-key", "system/ntp/server", "system/ntp/trusted-key"})
+
 r_juex_nm_000490 if {
 	count(missing_r_juex_nm_000490) == 0
+	_full
 	_ntp_authenticated({"sha1", "sha256"})
 	input.attest.ntp_servers_trusted_dod_sources == true
+	count(groups_r_juex_nm_000490) == 0
 }
 
 r_juex_nm_000490 if {
 	count(missing_r_juex_nm_000490) == 0
+	_full
 	_ntp_authenticated({"md5"} | {"sha1", "sha256"})
 	input.declared.ntp_fips_auth_unsupported == true
 	input.attest.ntp_servers_trusted_dod_sources == true
+	count(groups_r_juex_nm_000490) == 0
 }
 
 status_r_juex_nm_000490 := "Open" if not _config_readable
@@ -2618,6 +2729,8 @@ detail_r_juex_nm_000490 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000490: Not_a_Finding" if r_juex_nm_000490
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000490", concat(", ", missing_r_juex_nm_000490)]) if count(missing_r_juex_nm_000490) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000490", concat(", ", sort([g | some g in groups_r_juex_nm_000490]))]) if count(groups_r_juex_nm_000490) > 0
 
 else := "JUEX-NM-000490: check failed — every NTP server must use an authentication key of type sha1, sha256 that is a trusted-key (md5 only where declared.ntp_fips_auth_unsupported is true); and input.attest.ntp_servers_trusted_dod_sources must be true (the NTP servers are a trusted source or DoD-compliant enterprise/local servers)"
 
@@ -2636,6 +2749,9 @@ missing_r_juex_nm_000510 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_nm_000510 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000510 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user", "snmp/v3/usm/remote-engine", "system/services/ssh/ciphers", "system/services/ssh/key-exchange", "system/services/ssh/macs", "system/services/ssh/protocol-version"})
+
 r_juex_nm_000510 if {
 	count(missing_r_juex_nm_000510) == 0
 	_full
@@ -2644,6 +2760,7 @@ r_juex_nm_000510 if {
 	_subset_of(["system", "services", "ssh", "ciphers"], {"aes256-ctr"})
 	_subset_of(["system", "services", "ssh", "macs"], {"hmac-sha2-512", "hmac-sha2-256"})
 	_subset_of(["system", "services", "ssh", "key-exchange"], {"ecdh-sha2-nistp521", "ecdh-sha2-nistp384", "ecdh-sha2-nistp256"})
+	count(groups_r_juex_nm_000510) == 0
 }
 
 status_r_juex_nm_000510 := "Open" if not _config_readable
@@ -2661,7 +2778,7 @@ else := "JUEX-NM-000510: Not_a_Finding" if r_juex_nm_000510
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000510", concat(", ", missing_r_juex_nm_000510)]) if count(missing_r_juex_nm_000510) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); SNMP, if used, must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512; system services ssh protocol-version must be [v2] only; ssh ciphers must be only aes256-ctr; ssh macs must be only hmac-sha2-512, hmac-sha2-256; ssh key-exchange must be only ecdh-sha2-nistp521, ecdh-sha2-nistp384, ecdh-sha2-nistp256", ["JUEX-NM-000510", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000510", concat(", ", sort([g | some g in groups_r_juex_nm_000510]))]) if count(groups_r_juex_nm_000510) > 0
 
 else := "JUEX-NM-000510: check failed — SNMP, if used, must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512; system services ssh protocol-version must be [v2] only; ssh ciphers must be only aes256-ctr; ssh macs must be only hmac-sha2-512, hmac-sha2-256; ssh key-exchange must be only ecdh-sha2-nistp521, ecdh-sha2-nistp384, ecdh-sha2-nistp256"
 
@@ -2680,6 +2797,9 @@ missing_r_juex_nm_000520 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_nm_000520 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000520 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user", "snmp/v3/usm/remote-engine", "system/services/ssh/ciphers", "system/services/ssh/key-exchange", "system/services/ssh/macs", "system/services/ssh/protocol-version"})
+
 r_juex_nm_000520 if {
 	count(missing_r_juex_nm_000520) == 0
 	_full
@@ -2688,6 +2808,7 @@ r_juex_nm_000520 if {
 	_subset_of(["system", "services", "ssh", "ciphers"], {"aes256-ctr"})
 	_subset_of(["system", "services", "ssh", "macs"], {"hmac-sha2-512", "hmac-sha2-256"})
 	_subset_of(["system", "services", "ssh", "key-exchange"], {"ecdh-sha2-nistp521", "ecdh-sha2-nistp384", "ecdh-sha2-nistp256"})
+	count(groups_r_juex_nm_000520) == 0
 }
 
 status_r_juex_nm_000520 := "Open" if not _config_readable
@@ -2705,7 +2826,7 @@ else := "JUEX-NM-000520: Not_a_Finding" if r_juex_nm_000520
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000520", concat(", ", missing_r_juex_nm_000520)]) if count(missing_r_juex_nm_000520) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); SNMP, if used, must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512; system services ssh protocol-version must be [v2] only; ssh ciphers must be only aes256-ctr; ssh macs must be only hmac-sha2-512, hmac-sha2-256; ssh key-exchange must be only ecdh-sha2-nistp521, ecdh-sha2-nistp384, ecdh-sha2-nistp256", ["JUEX-NM-000520", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000520", concat(", ", sort([g | some g in groups_r_juex_nm_000520]))]) if count(groups_r_juex_nm_000520) > 0
 
 else := "JUEX-NM-000520: check failed — SNMP, if used, must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512; system services ssh protocol-version must be [v2] only; ssh ciphers must be only aes256-ctr; ssh macs must be only hmac-sha2-512, hmac-sha2-256; ssh key-exchange must be only ecdh-sha2-nistp521, ecdh-sha2-nistp384, ecdh-sha2-nistp256"
 
@@ -2721,18 +2842,23 @@ finding_r_juex_nm_000520 := {
 
 # JUEX-NM-000530 | V-253930 | CAT II | machine+attestation
 # reads: system.services.ssh.connection-limit/rate-limit, system.services.netconf.ssh
-missing_r_juex_nm_000530 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000530 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000530 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000530 := _hidden_in_groups({"system/services/netconf/ssh", "system/services/ssh/connection-limit", "system/services/ssh/rate-limit"})
+
 r_juex_nm_000530 if {
 	count(missing_r_juex_nm_000530) == 0
+	_full
 	_n(["system", "services", "ssh", "connection-limit"]) >= 1
 	_n(["system", "services", "ssh", "rate-limit"]) >= 1
 	_n(["system", "services", "ssh", "connection-limit"]) <= 250
 	_n(["system", "services", "ssh", "rate-limit"]) <= 250
 	_netconf_limits_ok
 	input.attest.management_plane_policers_applied == true
+	count(groups_r_juex_nm_000530) == 0
 }
 
 status_r_juex_nm_000530 := "Open" if not _config_readable
@@ -2749,6 +2875,8 @@ detail_r_juex_nm_000530 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000530: Not_a_Finding" if r_juex_nm_000530
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000530", concat(", ", missing_r_juex_nm_000530)]) if count(missing_r_juex_nm_000530) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000530", concat(", ", sort([g | some g in groups_r_juex_nm_000530]))]) if count(groups_r_juex_nm_000530) > 0
 
 else := "JUEX-NM-000530: check failed — ssh (and netconf ssh, when configured) connection-limit and rate-limit must be set (1..250); and input.attest.management_plane_policers_applied must be true (policers and filters limit management traffic per the organization-defined safeguards)"
 
@@ -2995,15 +3123,20 @@ finding_r_juex_nm_000620 := {
 
 # JUEX-NM-000630 | V-253940 | CAT II | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000630 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000630 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000630 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000630 := _hidden_in_groups({"system/login"})
+
 r_juex_nm_000630 if {
 	count(missing_r_juex_nm_000630) == 0
+	_full
 	_users_have_class
 	input.attest.component_change_restricted_by_class == true
 	input.attest.maintenance_log_shows_only_admin_changes == true
+	count(groups_r_juex_nm_000630) == 0
 }
 
 status_r_juex_nm_000630 := "Open" if not _config_readable
@@ -3020,6 +3153,8 @@ detail_r_juex_nm_000630 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000630: Not_a_Finding" if r_juex_nm_000630
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000630", concat(", ", missing_r_juex_nm_000630)]) if count(missing_r_juex_nm_000630) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000630", concat(", ", sort([g | some g in groups_r_juex_nm_000630]))]) if count(groups_r_juex_nm_000630) > 0
 
 else := "JUEX-NM-000630: check failed — every account in system login user must be assigned a login class; and input.attest.component_change_restricted_by_class must be true (only authorized administrators hold change/delete/update permissions); and input.attest.maintenance_log_shows_only_admin_changes must be true (the maintenance log shows changes made only by system administrators)"
 
@@ -3268,15 +3403,20 @@ finding_r_juex_nm_000910 := {
 
 # JUEX-NM-000930 | V-253947 | CAT I | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_juex_nm_000930 := [concat(".", p) | some p in [["config"], ["declared", "aaa_broker_assigns_authorization"]]; not _collected(p)]
+missing_r_juex_nm_000930 := [concat(".", p) | some p in [["config"], ["declared", "aaa_broker_assigns_authorization"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000930 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000930 := _hidden_in_groups({"system/login"})
+
 r_juex_nm_000930 if {
 	count(missing_r_juex_nm_000930) == 0
+	_full
 	_users_have_class
 	input.attest.nonprivileged_classes_cannot_alter_safeguards == true
 	is_boolean(input.declared.aaa_broker_assigns_authorization)
+	count(groups_r_juex_nm_000930) == 0
 }
 
 default na_r_juex_nm_000930 := false
@@ -3304,6 +3444,8 @@ else := "JUEX-NM-000930: Not_Applicable — declared.aaa_broker_assigns_authoriz
 else := "JUEX-NM-000930: Not_a_Finding" if r_juex_nm_000930
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000930", concat(", ", missing_r_juex_nm_000930)]) if count(missing_r_juex_nm_000930) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000930", concat(", ", sort([g | some g in groups_r_juex_nm_000930]))]) if count(groups_r_juex_nm_000930) > 0
 
 else := "JUEX-NM-000930: check failed — every account in system login user must be assigned a login class; and input.attest.nonprivileged_classes_cannot_alter_safeguards must be true (nonprivileged login classes cannot disable, circumvent or alter security safeguards)"
 

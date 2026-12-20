@@ -26,15 +26,16 @@ package stig.juniper_router_ndm.core
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true. Input contract (gen_juniper.py docstring):
 #   Juniper input contract (one evaluation per device):
-#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
-#                                    `show configuration | display inheritance no-comments | display json`
-#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance puts the statements of applied groups
-#                                    where they take effect. Without it no rule sees them; a rule that passes on
-#                                    the absence of a setting then stays Open and names the group.
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" — with
+#                                    configuration groups resolved: NETCONF <get-configuration inherit="inherit"
+#                                    format="json"> (junipernetworks.junos.junos_rpc), or on the CLI
+#                                    `show configuration | display inheritance no-comments | display json`. The
+#                                    result holds no apply-groups. Where one is still there, a rule that passes
+#                                    when a setting is absent stays Open if an applied group says anything about
+#                                    what it reads, and names the group; the other rules read the tree as it is.
 #                                    NOT readable: the output of `set system export-format json verbose` (every
-#                                    object a list, values under "data"); every rule stays Open. Run the command
-#                                    above with `set system export-format json ietf`, the default from Junos 16.1.
+#                                    object a list, values under "data"); every rule stays Open. Fetch it again
+#                                    with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -448,66 +449,102 @@ _read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _lev
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent; nor is a tree
-# with a group in force that is not merged)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent)
 _full if {
 	input.collection_status.config == "ok"
 	_has_statement(_at(["system"]))
-	count(_groups_not_merged) == 0
 }
 
 # ── configuration groups ─────────────────────────────────────────────────────────────────────────
-# `| display inheritance` puts the statements of every applied group where they take effect. Without it they stand under
-# groups, where no rule looks, so "not configured" would be wrong. A group in force (apply-groups, at any level) is merged
-# when each of its statements, at the places where it applies, is also in the configuration itself; what the statement says
-# there may differ (the configuration wins over the group). Whether apply-groups is still printed does not matter. An
-# applied group whose definition is not in the document cannot be checked and counts as not merged.
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	not startswith(name, "$")
-	not _merged(place, name)
+# With inheritance resolved (<get-configuration inherit="inherit">) Junos puts the statements of applied groups where they take
+# effect, and the output holds no groups, apply-groups or apply-groups-except. A tree that still holds an apply-groups is
+# not resolved: what its groups say stands where no rule looks. Whether a group changes what a rule reads is not worked out
+# here (wildcards, exceptions and order decide that on the device). A rule that absence can help stays Open when an applied
+# group says anything at, above or below a path the rule reads, and names the group; the other rules do not depend on it.
+# Read in favour of the group: it counts wherever it is applied, <...> stands for any entry, and a group without a
+# definition in the tree, or a name that cannot be read, says anything.
+_hidden_in_groups(reads) := {name |
+	some [name, said] in _said_by_groups
+	some read in reads
+	_overlap(said, read)
 }
 
-# "${node}", "${re}": one of the node or routing-engine groups is in force, which one is not in the document
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	startswith(name, "$")
-	count([g | some g in _groups_defined; regex.match(`^(node|re|member)[0-9]+$`, g); _merged(place, g)]) == 0
-}
+_overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
-_groups_in_force contains [[], name] if some name in _names_applied(_cfg)
+_overlap(said, read) if startswith(_below_path(read), _below_path(said))
 
-_groups_in_force contains [_segments(_cfg, p), name] if {
-	_cfg.groups
-	walk(_cfg, [p, x])
-	count(p) > 0
-	p[0] != "groups"
+_below_path("") := ""
+
+_below_path(p) := concat("", [p, "/"]) if p != ""
+
+_groups_applied := {name |
+	contains(json.marshal(_cfg), `"apply-groups"`)
+	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(x)
+	some name in _names_applied(_get(x, ["apply-groups"]))
 }
 
-_names_applied(x) := {n |
-	v := _get(x, ["apply-groups"])
-	some n in array.concat([e | some e in v], [v | is_string(v)])
+_names_applied(v) := {v} if is_string(v)
+
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+
+_names_applied(v) := {"(unreadable)"} if {
+	not is_string(v)
+	not is_array(v)
 }
 
-# [group, the place of one of its statements]: keys, and "[name]" for an entry of a list
-_group_statements contains [g.name, _segments(g, p)] if {
-	some g in _get(_cfg, ["groups"])
-	is_object(g)
+_applied_name(e) := e if is_string(e)
+
+_applied_name(e) := "(unreadable)" if not is_string(e)
+
+_group_definitions(name) := [g |
+	some g in _cfg.groups
+	_may_be(name, g)
+]
+
+_may_be(name, g) if g.name == name
+
+_may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
+
+# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+_said_by_groups contains [name, concat("/", _group_steps(p))] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
 	walk(g, [p, v])
-	_statement(p, v)
+	_says_something(p, v)
 	not _switched_off(g, p)
 }
 
-_groups_defined := {g.name | some g in _get(_cfg, ["groups"])}
+_said_by_groups contains [name, ""] if {
+	some name in _groups_applied
+	count(_group_definitions(name)) == 0
+}
 
-_statement(p, v) if {
-	is_string(p[count(p) - 1])
-	not p[count(p) - 1] in {"name", "list_name", "address"}
+_says_something(p, v) if {
+	count(p) > 0
+	p != ["name"]
+	not _is_attribute(p)
 	not is_object(v)
-	count([s | some s in p; is_string(s); startswith(s, "@")]) == 0
-	count([e | is_array(v); some e in v; is_object(e)]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	not _is_attribute(p)
+	is_object(v)
+	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _is_attribute(p)
+	is_object(v)
+}
+
+_is_attribute(p) if {
+	some k in p
+	is_string(k)
+	startswith(k, "@")
 }
 
 _switched_off(o, p) if {
@@ -515,65 +552,11 @@ _switched_off(o, p) if {
 	_inactive_step(o, array.slice(p, 0, i), k)
 }
 
-_segments(o, p) := [s | some i, k in p; s := _segment(o, array.slice(p, 0, i + 1), k)]
+_group_steps(p) := [s | some k in p; s := _group_step(k)]
 
-_segment(_, _, k) := k if is_string(k)
+_group_step(k) := k if is_string(k)
 
-_segment(o, p, k) := sprintf("[%v]", [_row_name(object.get(o, p, null))]) if is_number(k)
-
-_row_name(x) := n if {
-	is_object(x)
-	n := [v | some k in ["name", "list_name", "address"]; v := x[k]][0]
-} else := ""
-
-_places := {_segments(_cfg, p) |
-	count(_groups_in_force) > 0
-	some top, sub in _cfg
-	not top in {"groups", "apply-groups"}
-	walk(sub, [below, _])
-	p := array.concat([top], below)
-}
-
-_merged(place, name) if {
-	name in _groups_defined
-	every s in {s | some [g, s] in _group_statements; g == name} { _statement_merged(place, s) }
-}
-
-# the statement does not apply at this place
-_statement_merged(place, s) if not _starts_at(place, s)
-
-_statement_merged(place, s) if {
-	_starts_at(place, s)
-	target := array.concat(place, array.slice(s, count(place), count(s)))
-	wild := [i | some i, seg in target; startswith(seg, "[<")]
-	_present(target, wild)
-}
-
-_starts_at(place, s) if {
-	count(s) > count(place)
-	every i, seg in place { _segment_matches(s[i], seg) }
-}
-
-_present(target, wild) if {
-	count(wild) == 0
-	target in _places
-}
-
-# a name in "<...>" stands for every entry that matches it: each of them must hold the statement
-_present(target, wild) if {
-	count(wild) > 0
-	n := max(wild) + 1
-	matches := {q | some q in _places; count(q) == n; every i, seg in q { _segment_matches(target[i], seg) }}
-	every q in matches { array.concat(q, array.slice(target, n, count(target))) in _places }
-}
-
-_segment_matches(want, seg) if want == seg
-
-_segment_matches(want, seg) if {
-	startswith(want, "[<")
-	startswith(seg, "[")
-	glob.match(trim_suffix(trim_prefix(want, "[<"), ">]"), [], trim_suffix(trim_prefix(seg, "["), "]"))
-}
+_group_step(k) := "0" if is_number(k)
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
 # tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
@@ -1688,6 +1671,9 @@ missing_r_juni_nd_000470 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_nd_000470 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000470 := _hidden_in_groups({"system/services/finger", "system/services/telnet", "system/services/xnm-clear-text"})
+
 r_juni_nd_000470 if {
 	count(missing_r_juni_nd_000470) == 0
 	_full
@@ -1695,6 +1681,7 @@ r_juni_nd_000470 if {
 	not _set(["system", "services", "telnet"])
 	not _set(["system", "services", "xnm-clear-text"])
 	input.attest.enabled_services_operationally_required == true
+	count(groups_r_juni_nd_000470) == 0
 }
 
 status_r_juni_nd_000470 := "Open" if not _config_readable
@@ -1712,7 +1699,7 @@ else := "JUNI-ND-000470: Not_a_Finding" if r_juni_nd_000470
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000470", concat(", ", missing_r_juni_nd_000470)]) if count(missing_r_juni_nd_000470) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); finger, telnet and xnm-clear-text must not be enabled; and input.attest.enabled_services_operationally_required must be true (every other enabled service (NETCONF, FTP, DHCP, xnm-ssl, ...) is operationally required)", ["JUNI-ND-000470", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000470", concat(", ", sort([g | some g in groups_r_juni_nd_000470]))]) if count(groups_r_juni_nd_000470) > 0
 
 else := "JUNI-ND-000470: check failed — finger, telnet and xnm-clear-text must not be enabled; and input.attest.enabled_services_operationally_required must be true (every other enabled service (NETCONF, FTP, DHCP, xnm-ssl, ...) is operationally required)"
 
@@ -1728,14 +1715,19 @@ finding_r_juni_nd_000470 := {
 
 # JUNI-ND-000490 | V-217321 | CAT II | machine
 # reads: system.login.user[].authentication, system.authentication-order
-missing_r_juni_nd_000490 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000490 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000490 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000490 := _hidden_in_groups({"system/authentication-order", "system/login/user", "system/radius-server", "system/tacplus-server"})
+
 r_juni_nd_000490 if {
 	count(missing_r_juni_nd_000490) == 0
+	_full
 	count(_local_users) == 1
 	_aaa_first
+	count(groups_r_juni_nd_000490) == 0
 }
 
 status_r_juni_nd_000490 := "Open" if not _config_readable
@@ -1753,6 +1745,8 @@ else := "JUNI-ND-000490: Not_a_Finding" if r_juni_nd_000490
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000490", concat(", ", missing_r_juni_nd_000490)]) if count(missing_r_juni_nd_000490) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000490", concat(", ", sort([g | some g in groups_r_juni_nd_000490]))]) if count(groups_r_juni_nd_000490) > 0
+
 else := "JUNI-ND-000490: check failed — exactly one account with an authentication stanza (last resort) and an authentication server first in authentication-order"
 
 finding_r_juni_nd_000490 := {
@@ -1766,14 +1760,19 @@ finding_r_juni_nd_000490 := {
 }
 
 # JUNI-ND-000530 | V-217322 | CAT II | machine
-missing_r_juni_nd_000530 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000530 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000530 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000530 := _hidden_in_groups({"system/services/ssh/macs", "system/services/ssh/protocol-version"})
+
 r_juni_nd_000530 if {
 	count(missing_r_juni_nd_000530) == 0
+	_full
 	_ssh_v2_only
 	_subset_of(["system", "services", "ssh", "macs"], {"hmac-sha2-256", "hmac-sha2-512"})
+	count(groups_r_juni_nd_000530) == 0
 }
 
 status_r_juni_nd_000530 := "Open" if not _config_readable
@@ -1790,6 +1789,8 @@ detail_r_juni_nd_000530 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-ND-000530: Not_a_Finding" if r_juni_nd_000530
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000530", concat(", ", missing_r_juni_nd_000530)]) if count(missing_r_juni_nd_000530) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000530", concat(", ", sort([g | some g in groups_r_juni_nd_000530]))]) if count(groups_r_juni_nd_000530) > 0
 
 else := "JUNI-ND-000530: check failed — system services ssh protocol-version must be [v2] only; ssh macs must be only hmac-sha2-256, hmac-sha2-512"
 
@@ -1995,13 +1996,18 @@ finding_r_juni_nd_000600 := {
 
 # JUNI-ND-000710 | V-217328 | CAT I | machine
 # reads: system.login.class[].idle-timeout, system.login.user[].class
-missing_r_juni_nd_000710 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000710 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000710 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000710 := _hidden_in_groups({"system/login/class", "system/login/user"})
+
 r_juni_nd_000710 if {
 	count(missing_r_juni_nd_000710) == 0
+	_full
 	_idle_timeout_le(5)
+	count(groups_r_juni_nd_000710) == 0
 }
 
 status_r_juni_nd_000710 := "Open" if not _config_readable
@@ -2018,6 +2024,8 @@ detail_r_juni_nd_000710 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-ND-000710: Not_a_Finding" if r_juni_nd_000710
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000710", concat(", ", missing_r_juni_nd_000710)]) if count(missing_r_juni_nd_000710) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000710", concat(", ", sort([g | some g in groups_r_juni_nd_000710]))]) if count(groups_r_juni_nd_000710) > 0
 
 else := "JUNI-ND-000710: check failed — every login class must set idle-timeout 1..5 minutes and every account must use a configured class"
 
@@ -2225,13 +2233,18 @@ finding_r_juni_nd_001020 := {
 
 # JUNI-ND-001030 | V-217335 | CAT II | machine
 # reads: system.time-zone
-missing_r_juni_nd_001030 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001030 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001030 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001030 := _hidden_in_groups({"system"})
+
 r_juni_nd_001030 if {
 	count(missing_r_juni_nd_001030) == 0
+	_full
 	_tz_utc
+	count(groups_r_juni_nd_001030) == 0
 }
 
 status_r_juni_nd_001030 := "Open" if not _config_readable
@@ -2248,6 +2261,8 @@ detail_r_juni_nd_001030 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-ND-001030: Not_a_Finding" if r_juni_nd_001030
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001030", concat(", ", missing_r_juni_nd_001030)]) if count(missing_r_juni_nd_001030) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001030", concat(", ", sort([g | some g in groups_r_juni_nd_001030]))]) if count(groups_r_juni_nd_001030) > 0
 
 else := "JUNI-ND-001030: check failed — system time-zone must be UTC/GMT or unset (UTC is the default)"
 
@@ -2304,10 +2319,14 @@ missing_r_juni_nd_001120 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_nd_001120 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001120 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user", "snmp/v3/usm/remote-engine"})
+
 r_juni_nd_001120 if {
 	count(missing_r_juni_nd_001120) == 0
 	_full
 	_snmp_v3_sha
+	count(groups_r_juni_nd_001120) == 0
 }
 
 default fna_r_juni_nd_001120 := false
@@ -2315,6 +2334,7 @@ default fna_r_juni_nd_001120 := false
 fna_r_juni_nd_001120 if {
 	_na_evidence
 	not _snmp_used
+	count(groups_r_juni_nd_001120) == 0
 }
 
 status_r_juni_nd_001120 := "Open" if not _config_readable
@@ -2336,7 +2356,7 @@ else := "JUNI-ND-001120: Not_a_Finding" if r_juni_nd_001120
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001120", concat(", ", missing_r_juni_nd_001120)]) if count(missing_r_juni_nd_001120) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); SNMP must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512", ["JUNI-ND-001120", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001120", concat(", ", sort([g | some g in groups_r_juni_nd_001120]))]) if count(groups_r_juni_nd_001120) > 0
 
 else := "JUNI-ND-001120: check failed — SNMP must be SNMPv3 only with every USM user on authentication-sha/sha224/256/384/512"
 
@@ -2356,10 +2376,14 @@ missing_r_juni_nd_001130 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_nd_001130 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001130 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user", "snmp/v3/usm/remote-engine"})
+
 r_juni_nd_001130 if {
 	count(missing_r_juni_nd_001130) == 0
 	_full
 	_snmp_v3_priv
+	count(groups_r_juni_nd_001130) == 0
 }
 
 default fna_r_juni_nd_001130 := false
@@ -2367,6 +2391,7 @@ default fna_r_juni_nd_001130 := false
 fna_r_juni_nd_001130 if {
 	_na_evidence
 	not _snmp_used
+	count(groups_r_juni_nd_001130) == 0
 }
 
 status_r_juni_nd_001130 := "Open" if not _config_readable
@@ -2388,7 +2413,7 @@ else := "JUNI-ND-001130: Not_a_Finding" if r_juni_nd_001130
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001130", concat(", ", missing_r_juni_nd_001130)]) if count(missing_r_juni_nd_001130) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); SNMP must be SNMPv3 only with every USM user on SHA authentication and privacy-aes128, every target-parameters at security-level privacy", ["JUNI-ND-001130", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001130", concat(", ", sort([g | some g in groups_r_juni_nd_001130]))]) if count(groups_r_juni_nd_001130) > 0
 
 else := "JUNI-ND-001130: check failed — SNMP must be SNMPv3 only with every USM user on SHA authentication and privacy-aes128, every target-parameters at security-level privacy"
 
@@ -2404,19 +2429,26 @@ finding_r_juni_nd_001130 := {
 
 # JUNI-ND-001140 | V-217339 | CAT II | machine
 # reads: system.ntp.server[].key, system.ntp.authentication-key[].type, system.ntp.trusted-key
-missing_r_juni_nd_001140 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001140 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001140 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001140 := _hidden_in_groups({"system/ntp/authentication-key", "system/ntp/server", "system/ntp/trusted-key"})
+
 r_juni_nd_001140 if {
 	count(missing_r_juni_nd_001140) == 0
+	_full
 	_ntp_authenticated({"md5", "sha1", "sha256"})
+	count(groups_r_juni_nd_001140) == 0
 }
 
 r_juni_nd_001140 if {
 	count(missing_r_juni_nd_001140) == 0
+	_full
 	_ntp_authenticated({"md5"} | {"md5", "sha1", "sha256"})
 	input.declared.ntp_fips_auth_unsupported == true
+	count(groups_r_juni_nd_001140) == 0
 }
 
 status_r_juni_nd_001140 := "Open" if not _config_readable
@@ -2434,6 +2466,8 @@ else := "JUNI-ND-001140: Not_a_Finding" if r_juni_nd_001140
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001140", concat(", ", missing_r_juni_nd_001140)]) if count(missing_r_juni_nd_001140) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001140", concat(", ", sort([g | some g in groups_r_juni_nd_001140]))]) if count(groups_r_juni_nd_001140) > 0
+
 else := "JUNI-ND-001140: check failed — every NTP server must use an authentication key of type md5, sha1, sha256 that is a trusted-key (md5 only where declared.ntp_fips_auth_unsupported is true)"
 
 finding_r_juni_nd_001140 := {
@@ -2447,14 +2481,19 @@ finding_r_juni_nd_001140 := {
 }
 
 # JUNI-ND-001190 | V-217340 | CAT I | machine
-missing_r_juni_nd_001190 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001190 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001190 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001190 := _hidden_in_groups({"system/services/ssh/macs", "system/services/ssh/protocol-version"})
+
 r_juni_nd_001190 if {
 	count(missing_r_juni_nd_001190) == 0
+	_full
 	_ssh_v2_only
 	_subset_of(["system", "services", "ssh", "macs"], {"hmac-sha2-256", "hmac-sha2-512"})
+	count(groups_r_juni_nd_001190) == 0
 }
 
 status_r_juni_nd_001190 := "Open" if not _config_readable
@@ -2472,6 +2511,8 @@ else := "JUNI-ND-001190: Not_a_Finding" if r_juni_nd_001190
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001190", concat(", ", missing_r_juni_nd_001190)]) if count(missing_r_juni_nd_001190) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001190", concat(", ", sort([g | some g in groups_r_juni_nd_001190]))]) if count(groups_r_juni_nd_001190) > 0
+
 else := "JUNI-ND-001190: check failed — system services ssh protocol-version must be [v2] only; ssh macs must be only hmac-sha2-256, hmac-sha2-512"
 
 finding_r_juni_nd_001190 := {
@@ -2485,14 +2526,19 @@ finding_r_juni_nd_001190 := {
 }
 
 # JUNI-ND-001200 | V-217341 | CAT I | machine
-missing_r_juni_nd_001200 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001200 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001200 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001200 := _hidden_in_groups({"system/services/ssh/ciphers", "system/services/ssh/protocol-version"})
+
 r_juni_nd_001200 if {
 	count(missing_r_juni_nd_001200) == 0
+	_full
 	_ssh_v2_only
 	_subset_of(["system", "services", "ssh", "ciphers"], {"aes128-ctr", "aes192-ctr", "aes256-ctr", "aes128-cbc", "aes192-cbc", "aes256-cbc", "aes128-gcm@openssh.com", "aes256-gcm@openssh.com"})
+	count(groups_r_juni_nd_001200) == 0
 }
 
 status_r_juni_nd_001200 := "Open" if not _config_readable
@@ -2509,6 +2555,8 @@ detail_r_juni_nd_001200 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-ND-001200: Not_a_Finding" if r_juni_nd_001200
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001200", concat(", ", missing_r_juni_nd_001200)]) if count(missing_r_juni_nd_001200) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001200", concat(", ", sort([g | some g in groups_r_juni_nd_001200]))]) if count(groups_r_juni_nd_001200) > 0
 
 else := "JUNI-ND-001200: check failed — system services ssh protocol-version must be [v2] only; ssh ciphers must be FIPS-approved AES modes only"
 

@@ -26,15 +26,16 @@ package stig.juniper_srx_sg_vpn.core
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true. Input contract (gen_juniper.py docstring):
 #   Juniper input contract (one evaluation per device):
-#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
-#                                    `show configuration | display inheritance no-comments | display json`
-#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance puts the statements of applied groups
-#                                    where they take effect. Without it no rule sees them; a rule that passes on
-#                                    the absence of a setting then stays Open and names the group.
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" — with
+#                                    configuration groups resolved: NETCONF <get-configuration inherit="inherit"
+#                                    format="json"> (junipernetworks.junos.junos_rpc), or on the CLI
+#                                    `show configuration | display inheritance no-comments | display json`. The
+#                                    result holds no apply-groups. Where one is still there, a rule that passes
+#                                    when a setting is absent stays Open if an applied group says anything about
+#                                    what it reads, and names the group; the other rules read the tree as it is.
 #                                    NOT readable: the output of `set system export-format json verbose` (every
-#                                    object a list, values under "data"); every rule stays Open. Run the command
-#                                    above with `set system export-format json ietf`, the default from Junos 16.1.
+#                                    object a list, values under "data"); every rule stays Open. Fetch it again
+#                                    with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -380,66 +381,102 @@ _read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _lev
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent; nor is a tree
-# with a group in force that is not merged)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent)
 _full if {
 	input.collection_status.config == "ok"
 	_has_statement(_at(["system"]))
-	count(_groups_not_merged) == 0
 }
 
 # ── configuration groups ─────────────────────────────────────────────────────────────────────────
-# `| display inheritance` puts the statements of every applied group where they take effect. Without it they stand under
-# groups, where no rule looks, so "not configured" would be wrong. A group in force (apply-groups, at any level) is merged
-# when each of its statements, at the places where it applies, is also in the configuration itself; what the statement says
-# there may differ (the configuration wins over the group). Whether apply-groups is still printed does not matter. An
-# applied group whose definition is not in the document cannot be checked and counts as not merged.
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	not startswith(name, "$")
-	not _merged(place, name)
+# With inheritance resolved (<get-configuration inherit="inherit">) Junos puts the statements of applied groups where they take
+# effect, and the output holds no groups, apply-groups or apply-groups-except. A tree that still holds an apply-groups is
+# not resolved: what its groups say stands where no rule looks. Whether a group changes what a rule reads is not worked out
+# here (wildcards, exceptions and order decide that on the device). A rule that absence can help stays Open when an applied
+# group says anything at, above or below a path the rule reads, and names the group; the other rules do not depend on it.
+# Read in favour of the group: it counts wherever it is applied, <...> stands for any entry, and a group without a
+# definition in the tree, or a name that cannot be read, says anything.
+_hidden_in_groups(reads) := {name |
+	some [name, said] in _said_by_groups
+	some read in reads
+	_overlap(said, read)
 }
 
-# "${node}", "${re}": one of the node or routing-engine groups is in force, which one is not in the document
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	startswith(name, "$")
-	count([g | some g in _groups_defined; regex.match(`^(node|re|member)[0-9]+$`, g); _merged(place, g)]) == 0
-}
+_overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
-_groups_in_force contains [[], name] if some name in _names_applied(_cfg)
+_overlap(said, read) if startswith(_below_path(read), _below_path(said))
 
-_groups_in_force contains [_segments(_cfg, p), name] if {
-	_cfg.groups
-	walk(_cfg, [p, x])
-	count(p) > 0
-	p[0] != "groups"
+_below_path("") := ""
+
+_below_path(p) := concat("", [p, "/"]) if p != ""
+
+_groups_applied := {name |
+	contains(json.marshal(_cfg), `"apply-groups"`)
+	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(x)
+	some name in _names_applied(_get(x, ["apply-groups"]))
 }
 
-_names_applied(x) := {n |
-	v := _get(x, ["apply-groups"])
-	some n in array.concat([e | some e in v], [v | is_string(v)])
+_names_applied(v) := {v} if is_string(v)
+
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+
+_names_applied(v) := {"(unreadable)"} if {
+	not is_string(v)
+	not is_array(v)
 }
 
-# [group, the place of one of its statements]: keys, and "[name]" for an entry of a list
-_group_statements contains [g.name, _segments(g, p)] if {
-	some g in _get(_cfg, ["groups"])
-	is_object(g)
+_applied_name(e) := e if is_string(e)
+
+_applied_name(e) := "(unreadable)" if not is_string(e)
+
+_group_definitions(name) := [g |
+	some g in _cfg.groups
+	_may_be(name, g)
+]
+
+_may_be(name, g) if g.name == name
+
+_may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
+
+# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+_said_by_groups contains [name, concat("/", _group_steps(p))] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
 	walk(g, [p, v])
-	_statement(p, v)
+	_says_something(p, v)
 	not _switched_off(g, p)
 }
 
-_groups_defined := {g.name | some g in _get(_cfg, ["groups"])}
+_said_by_groups contains [name, ""] if {
+	some name in _groups_applied
+	count(_group_definitions(name)) == 0
+}
 
-_statement(p, v) if {
-	is_string(p[count(p) - 1])
-	not p[count(p) - 1] in {"name", "list_name", "address"}
+_says_something(p, v) if {
+	count(p) > 0
+	p != ["name"]
+	not _is_attribute(p)
 	not is_object(v)
-	count([s | some s in p; is_string(s); startswith(s, "@")]) == 0
-	count([e | is_array(v); some e in v; is_object(e)]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	not _is_attribute(p)
+	is_object(v)
+	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _is_attribute(p)
+	is_object(v)
+}
+
+_is_attribute(p) if {
+	some k in p
+	is_string(k)
+	startswith(k, "@")
 }
 
 _switched_off(o, p) if {
@@ -447,65 +484,11 @@ _switched_off(o, p) if {
 	_inactive_step(o, array.slice(p, 0, i), k)
 }
 
-_segments(o, p) := [s | some i, k in p; s := _segment(o, array.slice(p, 0, i + 1), k)]
+_group_steps(p) := [s | some k in p; s := _group_step(k)]
 
-_segment(_, _, k) := k if is_string(k)
+_group_step(k) := k if is_string(k)
 
-_segment(o, p, k) := sprintf("[%v]", [_row_name(object.get(o, p, null))]) if is_number(k)
-
-_row_name(x) := n if {
-	is_object(x)
-	n := [v | some k in ["name", "list_name", "address"]; v := x[k]][0]
-} else := ""
-
-_places := {_segments(_cfg, p) |
-	count(_groups_in_force) > 0
-	some top, sub in _cfg
-	not top in {"groups", "apply-groups"}
-	walk(sub, [below, _])
-	p := array.concat([top], below)
-}
-
-_merged(place, name) if {
-	name in _groups_defined
-	every s in {s | some [g, s] in _group_statements; g == name} { _statement_merged(place, s) }
-}
-
-# the statement does not apply at this place
-_statement_merged(place, s) if not _starts_at(place, s)
-
-_statement_merged(place, s) if {
-	_starts_at(place, s)
-	target := array.concat(place, array.slice(s, count(place), count(s)))
-	wild := [i | some i, seg in target; startswith(seg, "[<")]
-	_present(target, wild)
-}
-
-_starts_at(place, s) if {
-	count(s) > count(place)
-	every i, seg in place { _segment_matches(s[i], seg) }
-}
-
-_present(target, wild) if {
-	count(wild) == 0
-	target in _places
-}
-
-# a name in "<...>" stands for every entry that matches it: each of them must hold the statement
-_present(target, wild) if {
-	count(wild) > 0
-	n := max(wild) + 1
-	matches := {q | some q in _places; count(q) == n; every i, seg in q { _segment_matches(target[i], seg) }}
-	every q in matches { array.concat(q, array.slice(target, n, count(target))) in _places }
-}
-
-_segment_matches(want, seg) if want == seg
-
-_segment_matches(want, seg) if {
-	startswith(want, "[<")
-	startswith(seg, "[")
-	glob.match(trim_suffix(trim_prefix(want, "[<"), ">]"), [], trim_suffix(trim_prefix(seg, "["), "]"))
-}
+_group_step(k) := "0" if is_number(k)
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
 # tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
@@ -1051,6 +1034,9 @@ missing_r_jusx_vn_000001 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_vn_000001 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000001 := _hidden_in_groups({"security/ike/gateway"})
+
 r_jusx_vn_000001 if {
 	count(missing_r_jusx_vn_000001) == 0
 	_full
@@ -1059,6 +1045,7 @@ r_jusx_vn_000001 if {
 	every g in _ike_gws {
 		_gw_limit_ok(g)
 	}
+	count(groups_r_jusx_vn_000001) == 0
 }
 
 default fna_r_jusx_vn_000001 := false
@@ -1067,6 +1054,7 @@ fna_r_jusx_vn_000001 if {
 	_na_evidence
 	is_array(_ike_gws)
 	count([g | some g in _ike_gws; _get(g, ["dynamic"])]) == 0
+	count(groups_r_jusx_vn_000001) == 0
 }
 
 status_r_jusx_vn_000001 := "Open" if not _config_readable
@@ -1088,7 +1076,7 @@ else := "JUSX-VN-000001: Not_a_Finding" if r_jusx_vn_000001
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000001", concat(", ", missing_r_jusx_vn_000001)]) if count(missing_r_jusx_vn_000001) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every dynamic (remote access) IKE gateway must set connections-limit 1 (users) or 3 (administrators), or declared.vpn_connections_limit", ["JUSX-VN-000001", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000001", concat(", ", sort([g | some g in groups_r_jusx_vn_000001]))]) if count(groups_r_jusx_vn_000001) > 0
 
 else := "JUSX-VN-000001: check failed — every dynamic (remote access) IKE gateway must set connections-limit 1 (users) or 3 (administrators), or declared.vpn_connections_limit"
 
@@ -1104,12 +1092,16 @@ finding_r_jusx_vn_000001 := {
 
 # JUSX-VN-000002 | V-214669 | CAT II | machine
 # reads: security.ipsec.proposal[].lifetime-seconds
-missing_r_jusx_vn_000002 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000002 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000002 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000002 := _hidden_in_groups({"security/ipsec/policy", "security/ipsec/proposal"})
+
 r_jusx_vn_000002 if {
 	count(missing_r_jusx_vn_000002) == 0
+	_full
 	count(_ipsec_props) > 0
 	every p in _ipsec_props {
 		t := _n_in(p, ["lifetime-seconds"])
@@ -1118,6 +1110,7 @@ r_jusx_vn_000002 if {
 		t <= 28800
 	}
 	_explicit_proposals("ipsec")
+	count(groups_r_jusx_vn_000002) == 0
 }
 
 status_r_jusx_vn_000002 := "Open" if not _config_readable
@@ -1135,6 +1128,8 @@ else := "JUSX-VN-000002: Not_a_Finding" if r_jusx_vn_000002
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000002", concat(", ", missing_r_jusx_vn_000002)]) if count(missing_r_jusx_vn_000002) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000002", concat(", ", sort([g | some g in groups_r_jusx_vn_000002]))]) if count(groups_r_jusx_vn_000002) > 0
+
 else := "JUSX-VN-000002: check failed — every IPsec proposal must set lifetime-seconds of 28800 (8 hours) or less; every ipsec policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000002 := {
@@ -1149,17 +1144,22 @@ finding_r_jusx_vn_000002 := {
 
 # JUSX-VN-000003 | V-214670 | CAT II | machine
 # reads: security.ike.proposal[].lifetime-seconds
-missing_r_jusx_vn_000003 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000003 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000003 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000003 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal"})
+
 r_jusx_vn_000003 if {
 	count(missing_r_jusx_vn_000003) == 0
+	_full
 	count(_ike_props) > 0
 	every p in _ike_props {
 		_ike_life_ok(p)
 	}
 	_explicit_proposals("ike")
+	count(groups_r_jusx_vn_000003) == 0
 }
 
 status_r_jusx_vn_000003 := "Open" if not _config_readable
@@ -1176,6 +1176,8 @@ detail_r_jusx_vn_000003 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000003: Not_a_Finding" if r_jusx_vn_000003
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000003", concat(", ", missing_r_jusx_vn_000003)]) if count(missing_r_jusx_vn_000003) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000003", concat(", ", sort([g | some g in groups_r_jusx_vn_000003]))]) if count(groups_r_jusx_vn_000003) > 0
 
 else := "JUSX-VN-000003: check failed — every IKE proposal lifetime-seconds must be 86400 (24 hours) or less (unset = 28800 default, compliant); every ike policy must name explicit proposals (no proposal-set)"
 
@@ -1228,14 +1230,19 @@ finding_r_jusx_vn_000004 := {
 
 # JUSX-VN-000005 | V-214672 | CAT I | machine
 # reads: security.ipsec.proposal[].encryption-algorithm
-missing_r_jusx_vn_000005 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000005 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000005 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000005 := _hidden_in_groups({"security/ipsec/policy", "security/ipsec/proposal"})
+
 r_jusx_vn_000005 if {
 	count(missing_r_jusx_vn_000005) == 0
+	_full
 	_all_in(_ipsec_props, "encryption-algorithm", {"aes-256-cbc", "aes-256-gcm"})
 	_explicit_proposals("ipsec")
+	count(groups_r_jusx_vn_000005) == 0
 }
 
 status_r_jusx_vn_000005 := "Open" if not _config_readable
@@ -1253,6 +1260,8 @@ else := "JUSX-VN-000005: Not_a_Finding" if r_jusx_vn_000005
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000005", concat(", ", missing_r_jusx_vn_000005)]) if count(missing_r_jusx_vn_000005) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000005", concat(", ", sort([g | some g in groups_r_jusx_vn_000005]))]) if count(groups_r_jusx_vn_000005) > 0
+
 else := "JUSX-VN-000005: check failed — every IPsec proposal encryption-algorithm must be AES-256 (aes-256-cbc or aes-256-gcm); every ipsec policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000005 := {
@@ -1267,14 +1276,19 @@ finding_r_jusx_vn_000005 := {
 
 # JUSX-VN-000006 | V-214673 | CAT I | machine
 # reads: security.ike.proposal[].encryption-algorithm
-missing_r_jusx_vn_000006 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000006 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000006 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000006 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal"})
+
 r_jusx_vn_000006 if {
 	count(missing_r_jusx_vn_000006) == 0
+	_full
 	_all_in(_ike_props, "encryption-algorithm", {"aes-256-cbc", "aes-256-gcm"})
 	_explicit_proposals("ike")
+	count(groups_r_jusx_vn_000006) == 0
 }
 
 status_r_jusx_vn_000006 := "Open" if not _config_readable
@@ -1292,6 +1306,8 @@ else := "JUSX-VN-000006: Not_a_Finding" if r_jusx_vn_000006
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000006", concat(", ", missing_r_jusx_vn_000006)]) if count(missing_r_jusx_vn_000006) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000006", concat(", ", sort([g | some g in groups_r_jusx_vn_000006]))]) if count(groups_r_jusx_vn_000006) > 0
+
 else := "JUSX-VN-000006: check failed — every IKE proposal encryption-algorithm must be AES-256; every ike policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000006 := {
@@ -1306,14 +1322,19 @@ finding_r_jusx_vn_000006 := {
 
 # JUSX-VN-000007 | V-214674 | CAT I | machine
 # reads: security.ike.proposal[].dh-group
-missing_r_jusx_vn_000007 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000007 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000007 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000007 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal"})
+
 r_jusx_vn_000007 if {
 	count(missing_r_jusx_vn_000007) == 0
+	_full
 	_all_in(_ike_props, "dh-group", {"group15", "group16", "group19", "group20", "group21", "group24"})
 	_explicit_proposals("ike")
+	count(groups_r_jusx_vn_000007) == 0
 }
 
 status_r_jusx_vn_000007 := "Open" if not _config_readable
@@ -1331,6 +1352,8 @@ else := "JUSX-VN-000007: Not_a_Finding" if r_jusx_vn_000007
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000007", concat(", ", missing_r_jusx_vn_000007)]) if count(missing_r_jusx_vn_000007) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000007", concat(", ", sort([g | some g in groups_r_jusx_vn_000007]))]) if count(groups_r_jusx_vn_000007) > 0
+
 else := "JUSX-VN-000007: check failed — every IKE proposal dh-group must be group 15 or higher (group15, 16, 19, 20, 21, 24); every ike policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000007 := {
@@ -1345,17 +1368,22 @@ finding_r_jusx_vn_000007 := {
 
 # JUSX-VN-000008 | V-214675 | CAT II | machine
 # reads: security.ipsec.proposal[].authentication-algorithm
-missing_r_jusx_vn_000008 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000008 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000008 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000008 := _hidden_in_groups({"security/ipsec/policy", "security/ipsec/proposal"})
+
 r_jusx_vn_000008 if {
 	count(missing_r_jusx_vn_000008) == 0
+	_full
 	count(_ipsec_props) > 0
 	every p in _ipsec_props {
 		_ipsec_auth_ok(p)
 	}
 	_explicit_proposals("ipsec")
+	count(groups_r_jusx_vn_000008) == 0
 }
 
 status_r_jusx_vn_000008 := "Open" if not _config_readable
@@ -1373,6 +1401,8 @@ else := "JUSX-VN-000008: Not_a_Finding" if r_jusx_vn_000008
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000008", concat(", ", missing_r_jusx_vn_000008)]) if count(missing_r_jusx_vn_000008) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000008", concat(", ", sort([g | some g in groups_r_jusx_vn_000008]))]) if count(groups_r_jusx_vn_000008) > 0
+
 else := "JUSX-VN-000008: check failed — every IPsec proposal must use hmac-sha-256-128 or stronger (or AES-GCM); every ipsec policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000008 := {
@@ -1387,16 +1417,21 @@ finding_r_jusx_vn_000008 := {
 
 # JUSX-VN-000009 | V-214676 | CAT II | machine
 # reads: security.ipsec.vpn[].ike.ipsec-policy, security.ipsec.policy[]
-missing_r_jusx_vn_000009 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000009 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000009 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000009 := _hidden_in_groups({"security/ipsec/policy", "security/ipsec/vpn"})
+
 r_jusx_vn_000009 if {
 	count(missing_r_jusx_vn_000009) == 0
+	_full
 	count(_ipsec_vpns) > 0
 	every v in _ipsec_vpns {
 		_str_in(v, ["ike", "ipsec-policy"]) in {_name(p) | some p in _ipsec_pols}
 	}
+	count(groups_r_jusx_vn_000009) == 0
 }
 
 status_r_jusx_vn_000009 := "Open" if not _config_readable
@@ -1414,6 +1449,8 @@ else := "JUSX-VN-000009: Not_a_Finding" if r_jusx_vn_000009
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000009", concat(", ", missing_r_jusx_vn_000009)]) if count(missing_r_jusx_vn_000009) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000009", concat(", ", sort([g | some g in groups_r_jusx_vn_000009]))]) if count(groups_r_jusx_vn_000009) > 0
+
 else := "JUSX-VN-000009: check failed — every IPsec VPN must reference a configured IPsec policy"
 
 finding_r_jusx_vn_000009 := {
@@ -1428,17 +1465,22 @@ finding_r_jusx_vn_000009 := {
 
 # JUSX-VN-000010 | V-214677 | CAT I | machine
 # reads: security.ipsec.vpn[].ike.gateway / manual
-missing_r_jusx_vn_000010 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000010 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000010 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000010 := _hidden_in_groups({"security/ike/gateway", "security/ipsec/vpn"})
+
 r_jusx_vn_000010 if {
 	count(missing_r_jusx_vn_000010) == 0
+	_full
 	count(_ipsec_vpns) > 0
 	every v in _ipsec_vpns {
 		_str_in(v, ["ike", "gateway"]) in {_name(g) | some g in _ike_gws}
 		not _get(v, ["manual"])
 	}
+	count(groups_r_jusx_vn_000010) == 0
 }
 
 status_r_jusx_vn_000010 := "Open" if not _config_readable
@@ -1455,6 +1497,8 @@ detail_r_jusx_vn_000010 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000010: Not_a_Finding" if r_jusx_vn_000010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000010", concat(", ", missing_r_jusx_vn_000010)]) if count(missing_r_jusx_vn_000010) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000010", concat(", ", sort([g | some g in groups_r_jusx_vn_000010]))]) if count(groups_r_jusx_vn_000010) > 0
 
 else := "JUSX-VN-000010: check failed — every IPsec VPN must use IKE (ike gateway configured, no manual SA)"
 
@@ -1511,12 +1555,17 @@ missing_r_jusx_vn_000012 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_vn_000012 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000012 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal", "security/pki", "security/pki/ca-profile"})
+
 r_jusx_vn_000012 if {
 	count(missing_r_jusx_vn_000012) == 0
+	_full
 	count(_entries(["security", "pki", "ca-profile"])) > 0
 	every ca in _entries(["security", "pki", "ca-profile"]) {
 		_revocation_on(ca)
 	}
+	count(groups_r_jusx_vn_000012) == 0
 }
 
 default fna_r_jusx_vn_000012 := false
@@ -1530,6 +1579,7 @@ fna_r_jusx_vn_000012 if {
 		not _get(p, ["certificate"])
 		not regex.match("^suiteb", sprintf("%v", [object.get(p, "proposal-set", "")]))
 	}
+	count(groups_r_jusx_vn_000012) == 0
 }
 
 status_r_jusx_vn_000012 := "Open" if not _config_readable
@@ -1551,7 +1601,7 @@ else := "JUSX-VN-000012: Not_a_Finding" if r_jusx_vn_000012
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000012", concat(", ", missing_r_jusx_vn_000012)]) if count(missing_r_jusx_vn_000012) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); with PKI authentication, every CA profile must enable revocation-check (crl or ocsp, not disable)", ["JUSX-VN-000012", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000012", concat(", ", sort([g | some g in groups_r_jusx_vn_000012]))]) if count(groups_r_jusx_vn_000012) > 0
 
 else := "JUSX-VN-000012: check failed — with PKI authentication, every CA profile must enable revocation-check (crl or ocsp, not disable)"
 
@@ -1567,16 +1617,21 @@ finding_r_jusx_vn_000012 := {
 
 # JUSX-VN-000013 | V-214680 | CAT II | machine
 # reads: security.ipsec.policy[].perfect-forward-secrecy
-missing_r_jusx_vn_000013 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000013 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000013 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000013 := _hidden_in_groups({"security/ipsec/policy"})
+
 r_jusx_vn_000013 if {
 	count(missing_r_jusx_vn_000013) == 0
+	_full
 	count(_ipsec_pols) > 0
 	every p in _ipsec_pols {
 		_str_in(p, ["perfect-forward-secrecy", "keys"])
 	}
+	count(groups_r_jusx_vn_000013) == 0
 }
 
 status_r_jusx_vn_000013 := "Open" if not _config_readable
@@ -1594,6 +1649,8 @@ else := "JUSX-VN-000013: Not_a_Finding" if r_jusx_vn_000013
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000013", concat(", ", missing_r_jusx_vn_000013)]) if count(missing_r_jusx_vn_000013) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000013", concat(", ", sort([g | some g in groups_r_jusx_vn_000013]))]) if count(groups_r_jusx_vn_000013) > 0
+
 else := "JUSX-VN-000013: check failed — every IPsec policy must set perfect-forward-secrecy keys"
 
 finding_r_jusx_vn_000013 := {
@@ -1608,17 +1665,22 @@ finding_r_jusx_vn_000013 := {
 
 # JUSX-VN-000014 | V-214681 | CAT II | machine
 # reads: security.ipsec.proposal[].protocol, security.ike.gateway[].external-interface, zones host-inbound-traffic
-missing_r_jusx_vn_000014 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000014 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000014 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000014 := _hidden_in_groups({"security/ike/gateway", "security/ipsec/proposal", "security/zones/security-zone"})
+
 r_jusx_vn_000014 if {
 	count(missing_r_jusx_vn_000014) == 0
+	_full
 	_all_in(_ipsec_props, "protocol", {"esp"})
 	count(_ike_gws) > 0
 	every g in _ike_gws {
 		_ike_inbound(g)
 	}
+	count(groups_r_jusx_vn_000014) == 0
 }
 
 status_r_jusx_vn_000014 := "Open" if not _config_readable
@@ -1635,6 +1697,8 @@ detail_r_jusx_vn_000014 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000014: Not_a_Finding" if r_jusx_vn_000014
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000014", concat(", ", missing_r_jusx_vn_000014)]) if count(missing_r_jusx_vn_000014) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000014", concat(", ", sort([g | some g in groups_r_jusx_vn_000014]))]) if count(groups_r_jusx_vn_000014) > 0
 
 else := "JUSX-VN-000014: check failed — every IPsec proposal must use protocol esp, and each IKE gateway's external interface must be in a zone allowing host-inbound-traffic system-services ike"
 
@@ -1801,15 +1865,20 @@ finding_r_jusx_vn_000018 := {
 
 # JUSX-VN-000019 | V-214686 | CAT I | machine+attestation
 # reads: access.profile[declared].authentication-order
-missing_r_jusx_vn_000019 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"]]; not _collected(p)]
+missing_r_jusx_vn_000019 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000019 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000019 := _hidden_in_groups({"access/profile"})
+
 r_jusx_vn_000019 if {
 	count(missing_r_jusx_vn_000019) == 0
+	_full
 	_vpn_order[0] == "ldap"
 	not "password" in _vpn_order
 	input.attest.vpn_ldap_uses_pki_authentication == true
+	count(groups_r_jusx_vn_000019) == 0
 }
 
 status_r_jusx_vn_000019 := "Open" if not _config_readable
@@ -1826,6 +1895,8 @@ detail_r_jusx_vn_000019 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000019: Not_a_Finding" if r_jusx_vn_000019
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000019", concat(", ", missing_r_jusx_vn_000019)]) if count(missing_r_jusx_vn_000019) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000019", concat(", ", sort([g | some g in groups_r_jusx_vn_000019]))]) if count(groups_r_jusx_vn_000019) > 0
 
 else := "JUSX-VN-000019: check failed — the declared VPN access profile must list ldap first in authentication-order and must not include password; and input.attest.vpn_ldap_uses_pki_authentication must be true (the LDAP server used by the VPN access profile authenticates users through DoD PKI)"
 
@@ -1879,16 +1950,21 @@ finding_r_jusx_vn_000021 := {
 
 # JUSX-VN-000022 | V-214689 | CAT II | machine
 # reads: security.ike.gateway[].dead-peer-detection
-missing_r_jusx_vn_000022 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000022 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000022 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000022 := _hidden_in_groups({"security/ike/gateway"})
+
 r_jusx_vn_000022 if {
 	count(missing_r_jusx_vn_000022) == 0
+	_full
 	count(_ike_gws) > 0
 	every g in _ike_gws {
 		_get(g, ["dead-peer-detection"])
 	}
+	count(groups_r_jusx_vn_000022) == 0
 }
 
 status_r_jusx_vn_000022 := "Open" if not _config_readable
@@ -1905,6 +1981,8 @@ detail_r_jusx_vn_000022 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000022: Not_a_Finding" if r_jusx_vn_000022
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000022", concat(", ", missing_r_jusx_vn_000022)]) if count(missing_r_jusx_vn_000022) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000022", concat(", ", sort([g | some g in groups_r_jusx_vn_000022]))]) if count(groups_r_jusx_vn_000022) > 0
 
 else := "JUSX-VN-000022: check failed — every IKE gateway must configure dead-peer-detection"
 
@@ -1968,15 +2046,20 @@ finding_r_jusx_vn_000023 := {
 
 # JUSX-VN-000024 | V-214691 | CAT II | machine
 # reads: security.ike.proposal[].encryption-algorithm, authentication-method
-missing_r_jusx_vn_000024 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000024 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000024 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000024 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal"})
+
 r_jusx_vn_000024 if {
 	count(missing_r_jusx_vn_000024) == 0
+	_full
 	_all_in(_ike_props, "encryption-algorithm", {"aes-256-cbc", "aes-256-gcm"})
 	_all_in(_ike_props, "authentication-method", {"rsa-signatures", "ecdsa-signatures-256", "ecdsa-signatures-384"})
 	_explicit_proposals("ike")
+	count(groups_r_jusx_vn_000024) == 0
 }
 
 status_r_jusx_vn_000024 := "Open" if not _config_readable
@@ -1994,6 +2077,8 @@ else := "JUSX-VN-000024: Not_a_Finding" if r_jusx_vn_000024
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000024", concat(", ", missing_r_jusx_vn_000024)]) if count(missing_r_jusx_vn_000024) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000024", concat(", ", sort([g | some g in groups_r_jusx_vn_000024]))]) if count(groups_r_jusx_vn_000024) > 0
+
 else := "JUSX-VN-000024: check failed — every IKE proposal must use AES-256 and a FIPS-validated certificate authentication-method (rsa / ecdsa signatures); every ike policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000024 := {
@@ -2008,17 +2093,22 @@ finding_r_jusx_vn_000024 := {
 
 # JUSX-VN-000025 | V-214692 | CAT I | machine
 # reads: security.ike.proposal[].authentication-algorithm
-missing_r_jusx_vn_000025 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000025 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000025 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000025 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal"})
+
 r_jusx_vn_000025 if {
 	count(missing_r_jusx_vn_000025) == 0
+	_full
 	count(_ike_props) > 0
 	every p in _ike_props {
 		_ike_auth_ok(p)
 	}
 	_explicit_proposals("ike")
+	count(groups_r_jusx_vn_000025) == 0
 }
 
 status_r_jusx_vn_000025 := "Open" if not _config_readable
@@ -2035,6 +2125,8 @@ detail_r_jusx_vn_000025 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000025: Not_a_Finding" if r_jusx_vn_000025
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000025", concat(", ", missing_r_jusx_vn_000025)]) if count(missing_r_jusx_vn_000025) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000025", concat(", ", sort([g | some g in groups_r_jusx_vn_000025]))]) if count(groups_r_jusx_vn_000025) > 0
 
 else := "JUSX-VN-000025: check failed — every IKE proposal authentication-algorithm must be sha1 or stronger (sha-256/384/512); every ike policy must name explicit proposals (no proposal-set)"
 
@@ -2128,6 +2220,9 @@ missing_r_jusx_vn_000028 := [concat(".", p) | some p in [["config"]]; not _colle
 
 default r_jusx_vn_000028 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000028 := _hidden_in_groups({"security/dynamic-vpn", "security/remote-access"})
+
 r_jusx_vn_000028 if {
 	count(missing_r_jusx_vn_000028) == 0
 	clients := _entries(["security", "dynamic-vpn", "clients"])
@@ -2143,6 +2238,7 @@ fna_r_jusx_vn_000028 if {
 	_na_evidence
 	not _set(["security", "dynamic-vpn"])
 	not _set(["security", "remote-access"])
+	count(groups_r_jusx_vn_000028) == 0
 }
 
 status_r_jusx_vn_000028 := "Open" if not _config_readable
@@ -2164,7 +2260,7 @@ else := "JUSX-VN-000028: Not_a_Finding" if r_jusx_vn_000028
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000028", concat(", ", missing_r_jusx_vn_000028)]) if count(missing_r_jusx_vn_000028) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every dynamic-vpn client configuration must list remote-protected-resources 0.0.0.0/0 (no split tunnel)", ["JUSX-VN-000028", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000028", concat(", ", sort([g | some g in groups_r_jusx_vn_000028]))]) if count(groups_r_jusx_vn_000028) > 0
 
 else := "JUSX-VN-000028: check failed — every dynamic-vpn client configuration must list remote-protected-resources 0.0.0.0/0 (no split tunnel)"
 
@@ -2180,17 +2276,22 @@ finding_r_jusx_vn_000028 := {
 
 # JUSX-VN-000031 | V-214696 | CAT II | machine
 # reads: security.ipsec.vpn[].ike.no-anti-replay
-missing_r_jusx_vn_000031 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000031 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000031 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000031 := _hidden_in_groups({"security/ipsec/vpn"})
+
 r_jusx_vn_000031 if {
 	count(missing_r_jusx_vn_000031) == 0
+	_full
 	count(_ipsec_vpns) > 0
 	every v in _ipsec_vpns {
 		not _get(v, ["no-anti-replay"])
 		not _get(v, ["ike", "no-anti-replay"])
 	}
+	count(groups_r_jusx_vn_000031) == 0
 }
 
 status_r_jusx_vn_000031 := "Open" if not _config_readable
@@ -2207,6 +2308,8 @@ detail_r_jusx_vn_000031 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000031: Not_a_Finding" if r_jusx_vn_000031
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000031", concat(", ", missing_r_jusx_vn_000031)]) if count(missing_r_jusx_vn_000031) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000031", concat(", ", sort([g | some g in groups_r_jusx_vn_000031]))]) if count(groups_r_jusx_vn_000031) > 0
 
 else := "JUSX-VN-000031: check failed — no IPsec VPN may set no-anti-replay (anti-replay is on by default)"
 

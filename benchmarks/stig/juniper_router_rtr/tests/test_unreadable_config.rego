@@ -229,47 +229,52 @@ test_empty_containers_are_readable if {
 }
 
 # ── configuration groups ─────────────────────────────────────────────────────────────────────────
-_telnet := {"system": {"services": {"telnet": {"connection-limit": 5}}}}
-
-_group := {"groups": [object.union({"name": "G"}, _telnet)], "apply-groups": ["G"]}
-
-# a group in force whose statements stand only under groups: nothing can be told from absence, as with a partial fetch
-test_a_group_that_is_not_merged_counts_as_a_partial_fetch if {
-	partial := object.union(green_fixture, {"collection_status": {"config": "partial"}})
-	_statuses(object.union(green_fixture, {"config": _group})) == _statuses(partial)
-}
-
-_range_group := {"name": "R", "interfaces": {"interface": [{"name": "<ge-*>", "unit": [{"name": "<*>", "family": {"inet": {"mtu": 1500}}}]}]}}
-
-_ge(family) := {"interfaces": {"interface": [{"name": "ge-0/0/1", "unit": [{"name": 0, "family": family}]}, {"name": "xe-0/0/1", "unit": [{"name": 0}]}]}}
+_group := {"groups": [{"name": "G", "system": {"services": {"telnet": {"connection-limit": 5}}}}], "apply-groups": ["G"]}
 
 _group_cases := [
-	["applied, not merged", _group, {"G"}],
-	["merged", object.union(_group, _telnet), set()],
-	["merged, the configuration holds its own value", object.union(_group, {"system": {"services": {"telnet": {"connection-limit": 9}}}}), set()],
-	["two definitions of one name", {"groups": [{"name": "G", "system": {"host-name": "a"}}, object.union({"name": "G"}, _telnet)], "apply-groups": ["G"], "system": {"host-name": "a"}}, {"G"}],
-	["not applied", {"groups": _group.groups}, set()],
-	["apply-groups deactivated", object.union(_group, {"@apply-groups": {"inactive": true}}), set()],
-	["the statement deactivated in the group", {"apply-groups": ["G"], "groups": [{"name": "G", "system": {"services": {"telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}]}, set()],
-	["one name as text", {"groups": _group.groups, "apply-groups": "G"}, {"G"}],
-	["the definition is not in the document", {"apply-groups": ["G"]}, {"G"}],
-	["wildcard, not merged", object.union({"groups": [_range_group], "apply-groups": ["R"]}, _ge({"inet": {"address": []}})), {"R"}],
-	["wildcard, merged", object.union({"groups": [_range_group], "apply-groups": ["R"]}, _ge({"inet": {"mtu": 1500}})), set()],
-	["wildcard, nothing matches", {"groups": [_range_group], "apply-groups": ["R"], "system": {"host-name": "x"}}, set()],
-	["applied below the top, not merged", {"groups": [{"name": "L", "protocols": {"bgp": {"damping": [null]}}}], "protocols": {"bgp": {"apply-groups": ["L"]}}}, {"L"}],
-	["applied below the top, merged", {"groups": [{"name": "L", "protocols": {"bgp": {"damping": [null]}}}], "protocols": {"bgp": {"apply-groups": ["L"], "damping": [null]}}}, set()],
-	["node group, not merged", {"groups": [{"name": "node0", "system": {"host-name": "a"}}], "apply-groups": ["${node}"]}, {"${node}"}],
-	["node group, merged", {"groups": [{"name": "node0", "system": {"host-name": "a"}}], "apply-groups": ["${node}"], "system": {"host-name": "a"}}, set()],
+	# [case, configuration, what a rule reads, the groups named]
+	["a statement at the path", _group, {"system/services/telnet"}, {"G"}],
+	["below the path", _group, {"system/services"}, {"G"}],
+	["above the path: an entry of the list it reads", {"groups": [{"name": "G", "snmp": {"community": [{"name": "public"}]}}], "apply-groups": ["G"]}, {"snmp/community/0/authorization"}, {"G"}],
+	["an empty container is a statement", {"groups": [{"name": "G", "protocols": {"ospf": {}}}], "apply-groups": ["G"]}, {"protocols/ospf"}, {"G"}],
+	["a statement without a value", {"groups": [{"name": "G", "protocols": {"mvrp": [null]}}], "apply-groups": ["G"]}, {"protocols/mvrp"}, {"G"}],
+	["another path", _group, {"system/services/ssh", "snmp"}, set()],
+	["a path that only begins alike", _group, {"system/services/telnet-x"}, set()],
+	["a name with dots under a wildcard", {"groups": [{"name": "G", "interfaces": {"interface": [{"name": "<*>", "unit": [{"name": "<*>", "proxy-arp": [null]}]}]}}], "apply-groups": ["G"], "interfaces": {"interface": [{"name": "ge-0/0/1.0"}]}}, {"interfaces/interface/0/unit/0/proxy-arp"}, {"G"}],
+	["also in the tree, even deactivated", object.union(_group, {"system": {"services": {"telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}), {"system/services/telnet"}, {"G"}],
+	["not applied", {"groups": _group.groups}, {"system"}, set()],
+	["apply-groups deactivated", object.union(_group, {"@apply-groups": {"inactive": true}}), {"system"}, set()],
+	["the statement deactivated in the group", {"apply-groups": ["G"], "groups": [{"name": "G", "system": {"services": {"telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}]}, {"system/services/telnet"}, set()],
+	["one name as text", {"groups": _group.groups, "apply-groups": "G"}, {"system/services"}, {"G"}],
+	["no definition in the tree", {"apply-groups": ["G"]}, {"snmp"}, {"G"}],
+	["no definition, applied below the top", {"protocols": {"bgp": {"apply-groups": ["G"]}}}, {"snmp"}, {"G"}],
+	["applied below the top", {"groups": _group.groups, "system": {"services": {"apply-groups": ["G"]}}}, {"system/services/telnet"}, {"G"}],
+	["applied by another group", {"groups": array.concat(_group.groups, [{"name": "H", "system": {"apply-groups": ["G"]}}]), "apply-groups": ["H"]}, {"system/services/telnet"}, {"G"}],
+	["a name that cannot be read", {"groups": _group.groups, "apply-groups": [7]}, {"snmp"}, {"(unreadable)"}],
+	["the node group", {"groups": [{"name": "node0", "system": {"host-name": "a"}}], "apply-groups": ["${node}"]}, {"system/host-name"}, {"${node}"}],
+	["resolved: no groups", {"system": {"services": {"telnet": {"connection-limit": 5}}}}, {"system"}, set()],
 ]
 
-test_groups_in_force_that_are_not_merged if {
+test_applied_groups_are_named_for_what_they_say if {
 	wrong := [[name, got] |
-		some [name, cfg, want] in _group_cases
-		got := data.stig.juniper_router_rtr.core._groups_not_merged with input as {"config": cfg}
+		some [name, cfg, reads, want] in _group_cases
+		got := data.stig.juniper_router_rtr.core._hidden_in_groups(reads) with input as {"config": cfg}
 		got != want
 	]
 	wrong == []
 }
+
+# a group without a definition can say anything: every rule that absence can help is Open and names it, the others pass
+test_rules_that_absence_helps_wait_for_resolved_groups if {
+	fs := data.stig.juniper_router_rtr.core.findings with input as object.union(green_fixture, {"config": {"apply-groups": ["G"]}})
+	open := {f.stig_id | some f in fs; f.status != "Not_a_Finding"}
+	count({"JUNI-RT-000010", "JUNI-RT-000020", "JUNI-RT-000030", "JUNI-RT-000040", "JUNI-RT-000050", "JUNI-RT-000070", "JUNI-RT-000120", "JUNI-RT-000130", "JUNI-RT-000140", "JUNI-RT-000150", "JUNI-RT-000170", "JUNI-RT-000180", "JUNI-RT-000200", "JUNI-RT-000235", "JUNI-RT-000240", "JUNI-RT-000250", "JUNI-RT-000260", "JUNI-RT-000270", "JUNI-RT-000280", "JUNI-RT-000290", "JUNI-RT-000300", "JUNI-RT-000310", "JUNI-RT-000320", "JUNI-RT-000330", "JUNI-RT-000340", "JUNI-RT-000350", "JUNI-RT-000360", "JUNI-RT-000370", "JUNI-RT-000380", "JUNI-RT-000381", "JUNI-RT-000382", "JUNI-RT-000383", "JUNI-RT-000384", "JUNI-RT-000385", "JUNI-RT-000386", "JUNI-RT-000387", "JUNI-RT-000400", "JUNI-RT-000410", "JUNI-RT-000420", "JUNI-RT-000430", "JUNI-RT-000440", "JUNI-RT-000450", "JUNI-RT-000460", "JUNI-RT-000470", "JUNI-RT-000480", "JUNI-RT-000490", "JUNI-RT-000500", "JUNI-RT-000510", "JUNI-RT-000520", "JUNI-RT-000530", "JUNI-RT-000535", "JUNI-RT-000540", "JUNI-RT-000550", "JUNI-RT-000560", "JUNI-RT-000570", "JUNI-RT-000580", "JUNI-RT-000590", "JUNI-RT-000600", "JUNI-RT-000610", "JUNI-RT-000620", "JUNI-RT-000630", "JUNI-RT-000640", "JUNI-RT-000650", "JUNI-RT-000660", "JUNI-RT-000680", "JUNI-RT-000690", "JUNI-RT-000700", "JUNI-RT-000710", "JUNI-RT-000720", "JUNI-RT-000730", "JUNI-RT-000740", "JUNI-RT-000770", "JUNI-RT-000780", "JUNI-RT-000790", "JUNI-RT-000800", "JUNI-RT-000820", "JUNI-RT-000830", "JUNI-RT-000840", "JUNI-RT-000850", "JUNI-RT-000860", "JUNI-RT-000870", "JUNI-RT-000880", "JUNI-RT-000890", "JUNI-RT-000900", "JUNI-RT-000910", "JUNI-RT-000920", "JUNI-RT-000930", "JUNI-RT-000940"} - open) == 0
+	every f in fs { _waits(f) }
+}
+
+_waits(f) if f.status == "Not_a_Finding"
+
+_waits(f) if contains(f.detail, "applied configuration group(s) G not resolved")
 
 # ── the configuration itself ─────────────────────────────────────────────────────────────────────
 test_config_that_is_not_an_object_is_unreadable if {

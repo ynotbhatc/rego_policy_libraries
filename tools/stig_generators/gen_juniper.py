@@ -16,15 +16,16 @@ otherwise). Not_Applicable is given only where DISA's text states the clause, an
 declaration. Every finding carries check_type (machine / attestation / machine+attestation) and detail.
 
 Juniper input contract (one evaluation per device):
-  input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
-                                 `show configuration | display inheritance no-comments | display json`
-                                 (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-                                 config_format=json). display inheritance puts the statements of applied groups
-                                 where they take effect. Without it no rule sees them; a rule that passes on
-                                 the absence of a setting then stays Open and names the group.
+  input.config                 : the Junos configuration tree as JSON — the object under "configuration" — with
+                                 configuration groups resolved: NETCONF <get-configuration inherit="inherit"
+                                 format="json"> (junipernetworks.junos.junos_rpc), or on the CLI
+                                 `show configuration | display inheritance no-comments | display json`. The
+                                 result holds no apply-groups. Where one is still there, a rule that passes
+                                 when a setting is absent stays Open if an applied group says anything about
+                                 what it reads, and names the group; the other rules read the tree as it is.
                                  NOT readable: the output of `set system export-format json verbose` (every
-                                 object a list, values under "data"); every rule stays Open. Run the command
-                                 above with `set system export-format json ietf`, the default from Junos 16.1.
+                                 object a list, values under "data"); every rule stays Open. Fetch it again
+                                 with `set system export-format json ietf`, the default from Junos 16.1.
                                  Named lists are arrays of {"name": ...}; presence flags are [null]; integers
                                  may be numbers or decimal strings (converted, never defaulted). Elements
                                  marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -403,47 +404,52 @@ test_empty_containers_are_readable if {
 }
 
 # ── configuration groups ─────────────────────────────────────────────────────────────────────────
-_telnet := {"system": {"services": {"telnet": {"connection-limit": 5}}}}
-
-_group := {"groups": [object.union({"name": "G"}, _telnet)], "apply-groups": ["G"]}
-
-# a group in force whose statements stand only under groups: nothing can be told from absence, as with a partial fetch
-test_a_group_that_is_not_merged_counts_as_a_partial_fetch if {
-	partial := object.union(green_fixture, {"collection_status": {"config": "partial"}})
-	_statuses(object.union(green_fixture, {"config": _group})) == _statuses(partial)
-}
-
-_range_group := {"name": "R", "interfaces": {"interface": [{"name": "<ge-*>", "unit": [{"name": "<*>", "family": {"inet": {"mtu": 1500}}}]}]}}
-
-_ge(family) := {"interfaces": {"interface": [{"name": "ge-0/0/1", "unit": [{"name": 0, "family": family}]}, {"name": "xe-0/0/1", "unit": [{"name": 0}]}]}}
+_group := {"groups": [{"name": "G", "system": {"services": {"telnet": {"connection-limit": 5}}}}], "apply-groups": ["G"]}
 
 _group_cases := [
-	["applied, not merged", _group, {"G"}],
-	["merged", object.union(_group, _telnet), set()],
-	["merged, the configuration holds its own value", object.union(_group, {"system": {"services": {"telnet": {"connection-limit": 9}}}}), set()],
-	["two definitions of one name", {"groups": [{"name": "G", "system": {"host-name": "a"}}, object.union({"name": "G"}, _telnet)], "apply-groups": ["G"], "system": {"host-name": "a"}}, {"G"}],
-	["not applied", {"groups": _group.groups}, set()],
-	["apply-groups deactivated", object.union(_group, {"@apply-groups": {"inactive": true}}), set()],
-	["the statement deactivated in the group", {"apply-groups": ["G"], "groups": [{"name": "G", "system": {"services": {"telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}]}, set()],
-	["one name as text", {"groups": _group.groups, "apply-groups": "G"}, {"G"}],
-	["the definition is not in the document", {"apply-groups": ["G"]}, {"G"}],
-	["wildcard, not merged", object.union({"groups": [_range_group], "apply-groups": ["R"]}, _ge({"inet": {"address": []}})), {"R"}],
-	["wildcard, merged", object.union({"groups": [_range_group], "apply-groups": ["R"]}, _ge({"inet": {"mtu": 1500}})), set()],
-	["wildcard, nothing matches", {"groups": [_range_group], "apply-groups": ["R"], "system": {"host-name": "x"}}, set()],
-	["applied below the top, not merged", {"groups": [{"name": "L", "protocols": {"bgp": {"damping": [null]}}}], "protocols": {"bgp": {"apply-groups": ["L"]}}}, {"L"}],
-	["applied below the top, merged", {"groups": [{"name": "L", "protocols": {"bgp": {"damping": [null]}}}], "protocols": {"bgp": {"apply-groups": ["L"], "damping": [null]}}}, set()],
-	["node group, not merged", {"groups": [{"name": "node0", "system": {"host-name": "a"}}], "apply-groups": ["${node}"]}, {"${node}"}],
-	["node group, merged", {"groups": [{"name": "node0", "system": {"host-name": "a"}}], "apply-groups": ["${node}"], "system": {"host-name": "a"}}, set()],
+	# [case, configuration, what a rule reads, the groups named]
+	["a statement at the path", _group, {"system/services/telnet"}, {"G"}],
+	["below the path", _group, {"system/services"}, {"G"}],
+	["above the path: an entry of the list it reads", {"groups": [{"name": "G", "snmp": {"community": [{"name": "public"}]}}], "apply-groups": ["G"]}, {"snmp/community/0/authorization"}, {"G"}],
+	["an empty container is a statement", {"groups": [{"name": "G", "protocols": {"ospf": {}}}], "apply-groups": ["G"]}, {"protocols/ospf"}, {"G"}],
+	["a statement without a value", {"groups": [{"name": "G", "protocols": {"mvrp": [null]}}], "apply-groups": ["G"]}, {"protocols/mvrp"}, {"G"}],
+	["another path", _group, {"system/services/ssh", "snmp"}, set()],
+	["a path that only begins alike", _group, {"system/services/telnet-x"}, set()],
+	["a name with dots under a wildcard", {"groups": [{"name": "G", "interfaces": {"interface": [{"name": "<*>", "unit": [{"name": "<*>", "proxy-arp": [null]}]}]}}], "apply-groups": ["G"], "interfaces": {"interface": [{"name": "ge-0/0/1.0"}]}}, {"interfaces/interface/0/unit/0/proxy-arp"}, {"G"}],
+	["also in the tree, even deactivated", object.union(_group, {"system": {"services": {"telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}), {"system/services/telnet"}, {"G"}],
+	["not applied", {"groups": _group.groups}, {"system"}, set()],
+	["apply-groups deactivated", object.union(_group, {"@apply-groups": {"inactive": true}}), {"system"}, set()],
+	["the statement deactivated in the group", {"apply-groups": ["G"], "groups": [{"name": "G", "system": {"services": {"telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}]}, {"system/services/telnet"}, set()],
+	["one name as text", {"groups": _group.groups, "apply-groups": "G"}, {"system/services"}, {"G"}],
+	["no definition in the tree", {"apply-groups": ["G"]}, {"snmp"}, {"G"}],
+	["no definition, applied below the top", {"protocols": {"bgp": {"apply-groups": ["G"]}}}, {"snmp"}, {"G"}],
+	["applied below the top", {"groups": _group.groups, "system": {"services": {"apply-groups": ["G"]}}}, {"system/services/telnet"}, {"G"}],
+	["applied by another group", {"groups": array.concat(_group.groups, [{"name": "H", "system": {"apply-groups": ["G"]}}]), "apply-groups": ["H"]}, {"system/services/telnet"}, {"G"}],
+	["a name that cannot be read", {"groups": _group.groups, "apply-groups": [7]}, {"snmp"}, {"(unreadable)"}],
+	["the node group", {"groups": [{"name": "node0", "system": {"host-name": "a"}}], "apply-groups": ["${node}"]}, {"system/host-name"}, {"${node}"}],
+	["resolved: no groups", {"system": {"services": {"telnet": {"connection-limit": 5}}}}, {"system"}, set()],
 ]
 
-test_groups_in_force_that_are_not_merged if {
+test_applied_groups_are_named_for_what_they_say if {
 	wrong := [[name, got] |
-		some [name, cfg, want] in _group_cases
-		got := data.stig.@KEY@.core._groups_not_merged with input as {"config": cfg}
+		some [name, cfg, reads, want] in _group_cases
+		got := data.stig.@KEY@.core._hidden_in_groups(reads) with input as {"config": cfg}
 		got != want
 	]
 	wrong == []
 }
+
+# a group without a definition can say anything: every rule that absence can help is Open and names it, the others pass
+test_rules_that_absence_helps_wait_for_resolved_groups if {
+	fs := data.stig.@KEY@.core.findings with input as object.union(green_fixture, {"config": {"apply-groups": ["G"]}})
+	open := {f.stig_id | some f in fs; f.status != "Not_a_Finding"}
+	count(@ABSENCE@ - open) == 0
+	every f in fs { _waits(f) }
+}
+
+_waits(f) if f.status == "Not_a_Finding"
+
+_waits(f) if contains(f.detail, "applied configuration group(s) G not resolved")
 
 # ── the configuration itself ─────────────────────────────────────────────────────────────────────
 test_config_that_is_not_an_object_is_unreadable if {
@@ -460,14 +466,17 @@ test_config_that_is_null_or_absent_leaves_no_rule_passed if {
 	}
 }
 """
-def unreadable_test(key, green, rules):
+def unreadable_test(key, green, rules, group_reads):
     hidden = []
     for sid, path, value in HIDDEN[key]:
         wrong = ["neighbor names"] if path == _NBR[0] else ["names", "list"] if isinstance(value, list) else ["list"]
         hidden.append({"finding": f"finding_{rego_ident(sid)}", "place": ["config"] + path.split("."),
                        "patch": _set_op(green, path, value), "wrong": wrong})
+    # rules that pass on the pass fixture only through an alternative that waits for resolved groups
+    waits = lambda s: all(any(x.startswith("count(groups_") for x in a) for a in s["alts"])
+    absence = [sid for sid in group_reads if waits(rules[sid])]
     table = lambda xs: "[\n" + "".join(f"\t{json.dumps(x)},\n" for x in xs) + "]"
-    return _UT_HEAD.replace("@KEY@", key).replace("@HIDDEN@", table(hidden))
+    return _UT_HEAD.replace("@KEY@", key).replace("@HIDDEN@", table(hidden)).replace("@ABSENCE@", json.dumps(sorted(absence)).replace("[", "{").replace("]", "}") if absence else "set()")
 
 
 _GATED = re.compile(r"^(?P<call>(?:\t\w+ := |\t)(?P<core>\w+\.core)\.(?:status|finding)_\w+(?: == \"\w+\")?) with input as (?P<doc>.+)$", re.M)
@@ -640,6 +649,36 @@ def write_stamps(outdir, stamps):
         open(p, "w").write(f"{head}\n{block}package {rest}")
 
 
+def whole_tree(key, cfg, rules):
+    """Every alternative, and every Not_Applicable clause, that the absence of a statement can help gets `_full` (the whole
+    tree was fetched) and the check that no applied group hides a statement from it. Which ones those are is read from
+    the rules (gen_juniper_shapes.rule_reads), so a rule cannot be written without them. {rule: the paths of that check}"""
+    text, names = ["package p", "", "import rego.v1", HELPERS, cfg.get("helpers", ""), "findings := []", ""], {}
+    for sid in sorted(rules):
+        text += [f"missing_{rego_ident(sid)} := []", ""]
+        for part in ("alts", "na", "fna"):
+            for n, body in enumerate(rules[sid].get(part) or []):
+                names[f"probe_{part}_{n}_{rego_ident(sid)}"] = (sid, part, n)
+                text += [f"probe_{part}_{n}_{rego_ident(sid)} if {{"] + rego_lines(body) + ["}", ""]
+    out = {}
+    for name, (paths, absence) in SH.rule_reads("\n".join(text) + "\n", names).items():
+        sid, part, n = names[name]
+        if not absence:
+            continue
+        s, body = rules[sid], list(rules[sid][part][n])
+        if not any(re.search(r"\b(_full|_na_evidence)\b", x) for x in body):
+            body = ["_full"] + body
+        L.jmerge(s["green"], {"collection_status": {"config": "ok"}})
+        s[part] = list(s[part])
+        s[part][n] = body + [f"count(groups_{rego_ident(sid)}) == 0"]
+        out.setdefault(sid, set()).update(paths)
+    for sid in out:                                      # required evidence when no alternative passes without it
+        s = rules[sid]
+        if L.FULL not in s["ev"] and all(any(re.search(r"\b(_full|_na_evidence)\b", x) for x in a) for a in s["alts"]):
+            s["ev"] = list(s["ev"]) + [L.FULL]
+    return {sid: sorted(p) for sid, p in out.items()}
+
+
 def emit(key, cfg):
     cat = json.load(open(os.path.join(CATS, f"{key}.json")))
     by = {r["stig_id"]: r for r in cat["rules"]}
@@ -687,6 +726,7 @@ def emit(key, cfg):
         for n in range(0, len(feat), 5):
             lines.append("#   " + ", ".join(f"{sid} ({rules[sid]['na_feature']})" for sid in feat[n:n + 5]))
     lines += ["", "import rego.v1", HELPERS.rstrip(), cfg.get("helpers", "").rstrip(), ""]
+    group_reads = whole_tree(key, cfg, rules)
     green = {}
     for sid in sorted(rules):
         L.jmerge(green, rules[sid]["green"], sid)
@@ -708,6 +748,9 @@ def emit(key, cfg):
         if s.get("reads"):
             lines += [f"# reads: {s['reads']}"]
         lines += [miss, "", f"default {i} := false", ""]
+        if sid in group_reads:
+            lines += [f"# what an applied configuration group must not say anything about for this rule to pass or not apply",
+                      f"groups_{i} := _hidden_in_groups({{{', '.join(json.dumps(p) for p in group_reads[sid])}}})", ""]
         for alt in s["alts"]:
             lines += [i + " if {", f"\tcount(missing_{i}) == 0"] + rego_lines(alt) + ["}", ""]
         if s.get("na"):
@@ -733,8 +776,8 @@ def emit(key, cfg):
         dt.append(("else := " if dt else f"detail_{i} := ") + f'"{sid}: Not_a_Finding" if {i}')
         st.append('else := "Open"')
         dt.append(f'else := sprintf("%s: evidence missing — %s not collected", ["{sid}", concat(", ", missing_{i})]) if count(missing_{i}) > 0')
-        if any("_full" in a for a in s["alts"]) or s.get("fna"):
-            dt.append(f'else := sprintf("%s: {fail_word} — group(s) %s are applied but not merged (fetch with display inheritance); {esc(s["expect"]).replace("%", "%%")}", ["{sid}", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0')
+        if sid in group_reads:
+            dt.append(f'else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["{sid}", concat(", ", sort([g | some g in groups_{i}]))]) if count(groups_{i}) > 0')
         dt.append(f'else := "{sid}: {fail_word} — {esc(s["expect"])}"')
         title = esc(" ".join(r["title"].split()))
         lines += st + [""] + dt + ["",
@@ -883,7 +926,7 @@ def emit(key, cfg):
               f'\t{pkg}.core.status_{rego_ident(sid)} == "{want}" with input as {mut_expr(green, m)}', "}", ""]
     tests_text, n_docs, n_read, n_gate = judge_rules_alone(key, "\n".join(t).rstrip() + "\n")
     open(os.path.join(outdir, "tests", f"test_stig_{key}.rego"), "w").write(tests_text)
-    open(os.path.join(outdir, "tests", "test_unreadable_config.rego"), "w").write(unreadable_test(key, green, rules))
+    open(os.path.join(outdir, "tests", "test_unreadable_config.rego"), "w").write(unreadable_test(key, green, rules, group_reads))
     mmeta = "\n".join(meta[:1] + [f'# title: "Wrapper exposing the {cfg["platform"]} STIG compliance report at the package path"'] + meta[2:])
     open(os.path.join(outdir, f"stig_{key}_main.rego"), "w").write(
         MAIN_TMPL.format(name=cfg["platform"], pkg=pkg, meta=mmeta).replace("gen_k8s.py", "gen_juniper.py")

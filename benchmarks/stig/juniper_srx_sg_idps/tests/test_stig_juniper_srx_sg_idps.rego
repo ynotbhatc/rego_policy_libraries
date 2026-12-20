@@ -300,6 +300,9 @@ green_fixture := {
 		"all_licenses_active": true,
 		"inbound_traffic_forwarded_for_av_utm_inspection": true,
 	},
+	"collection_status": {
+		"config": "ok",
+	},
 }
 
 test_report_wellformed_on_empty_input if {
@@ -398,6 +401,12 @@ test_r_jusx_ip_000003_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_jusx_ip_000003_evidence_missing_2 if {
+	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000003 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_idps.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_ip_000004_pass if {
 	juniper_srx_sg_idps.core.status_r_jusx_ip_000004 == "Not_a_Finding" with input as green_fixture with juniper_srx_sg_idps.core._config_readable as true
 }
@@ -418,6 +427,12 @@ test_r_jusx_ip_000004_evidence_missing_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000004 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_idps.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_ip_000004_evidence_missing_2 if {
+	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000004 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_idps.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_jusx_ip_000005_pass if {
@@ -574,6 +589,12 @@ test_r_jusx_ip_000011_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_jusx_ip_000011_evidence_missing_2 if {
+	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000011 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_idps.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_ip_000012_pass if {
 	juniper_srx_sg_idps.core.status_r_jusx_ip_000012 == "Not_a_Finding" with input as green_fixture with juniper_srx_sg_idps.core._config_readable as true
 }
@@ -602,6 +623,12 @@ test_r_jusx_ip_000012_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_jusx_ip_000012_evidence_missing_2 if {
+	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000012 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_idps.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_ip_000013_pass if {
 	juniper_srx_sg_idps.core.status_r_jusx_ip_000013 == "Not_a_Finding" with input as green_fixture with juniper_srx_sg_idps.core._config_readable as true
 }
@@ -628,6 +655,12 @@ test_r_jusx_ip_000013_evidence_missing_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000013 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_idps.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_ip_000013_evidence_missing_2 if {
+	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000013 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_idps.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_jusx_ip_000014_pass if {

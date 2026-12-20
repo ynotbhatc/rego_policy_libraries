@@ -440,6 +440,12 @@ test_r_jusx_vn_000002_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_jusx_vn_000002_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000002 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_vn_000003_pass if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000003 == "Not_a_Finding" with input as green_fixture with juniper_srx_sg_vpn.core._config_readable as true
 }
@@ -472,6 +478,12 @@ test_r_jusx_vn_000003_evidence_missing_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000003 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_vpn.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_vn_000003_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000003 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_jusx_vn_000003_pass_2 if {
@@ -522,6 +534,12 @@ test_r_jusx_vn_000005_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_jusx_vn_000005_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000005 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_vn_000006_pass if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000006 == "Not_a_Finding" with input as green_fixture with juniper_srx_sg_vpn.core._config_readable as true
 }
@@ -548,6 +566,12 @@ test_r_jusx_vn_000006_evidence_missing_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000006 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_vpn.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_vn_000006_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000006 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_jusx_vn_000007_pass if {
@@ -584,6 +608,12 @@ test_r_jusx_vn_000007_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_jusx_vn_000007_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000007 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_vn_000008_pass if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000008 == "Not_a_Finding" with input as green_fixture with juniper_srx_sg_vpn.core._config_readable as true
 }
@@ -612,6 +642,12 @@ test_r_jusx_vn_000008_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_jusx_vn_000008_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000008 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_vn_000008_pass_2 if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000008 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"proposal": [{"name": "ipsec-p2", "protocol": "esp", "encryption-algorithm": "aes-256-gcm", "lifetime-seconds": 3600}]}}}}) with juniper_srx_sg_vpn.core._config_readable as true
 }
@@ -638,6 +674,12 @@ test_r_jusx_vn_000009_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_jusx_vn_000009_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000009 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_vn_000010_pass if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000010 == "Not_a_Finding" with input as green_fixture with juniper_srx_sg_vpn.core._config_readable as true
 }
@@ -658,6 +700,12 @@ test_r_jusx_vn_000010_evidence_missing_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000010 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_vpn.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_vn_000010_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000010 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_jusx_vn_000011_pass if {
@@ -731,6 +779,12 @@ test_r_jusx_vn_000013_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_jusx_vn_000013_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000013 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_vn_000014_pass if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000014 == "Not_a_Finding" with input as green_fixture with juniper_srx_sg_vpn.core._config_readable as true
 }
@@ -751,6 +805,12 @@ test_r_jusx_vn_000014_evidence_missing_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000014 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_vpn.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_vn_000014_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000014 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_jusx_vn_000014_pass_2 if {
@@ -873,6 +933,12 @@ test_r_jusx_vn_000019_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.vpn_access_profile")
 }
 
+test_r_jusx_vn_000019_evidence_missing_3 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000019 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_vn_000021_pass if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000021 == "Not_a_Finding" with input as green_fixture with juniper_srx_sg_vpn.core._config_readable as true
 }
@@ -915,6 +981,12 @@ test_r_jusx_vn_000022_evidence_missing_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000022 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_vpn.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_vn_000022_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000022 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_jusx_vn_000023_pass if {
@@ -973,6 +1045,12 @@ test_r_jusx_vn_000024_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_jusx_vn_000024_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000024 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_vn_000025_pass if {
 	juniper_srx_sg_vpn.core.status_r_jusx_vn_000025 == "Not_a_Finding" with input as green_fixture with juniper_srx_sg_vpn.core._config_readable as true
 }
@@ -999,6 +1077,12 @@ test_r_jusx_vn_000025_evidence_missing_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000025 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_vpn.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_vn_000025_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000025 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_jusx_vn_000026_pass if {
@@ -1082,6 +1166,12 @@ test_r_jusx_vn_000031_evidence_missing_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000031 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_vpn.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_vn_000031_evidence_missing_2 if {
+	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000031 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_vpn.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_partial_fetch_passes_no_machine_rule if {

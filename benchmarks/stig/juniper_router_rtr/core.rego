@@ -17,15 +17,16 @@ package stig.juniper_router_rtr.core
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true. Input contract (gen_juniper.py docstring):
 #   Juniper input contract (one evaluation per device):
-#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
-#                                    `show configuration | display inheritance no-comments | display json`
-#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance puts the statements of applied groups
-#                                    where they take effect. Without it no rule sees them; a rule that passes on
-#                                    the absence of a setting then stays Open and names the group.
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" — with
+#                                    configuration groups resolved: NETCONF <get-configuration inherit="inherit"
+#                                    format="json"> (junipernetworks.junos.junos_rpc), or on the CLI
+#                                    `show configuration | display inheritance no-comments | display json`. The
+#                                    result holds no apply-groups. Where one is still there, a rule that passes
+#                                    when a setting is absent stays Open if an applied group says anything about
+#                                    what it reads, and names the group; the other rules read the tree as it is.
 #                                    NOT readable: the output of `set system export-format json verbose` (every
-#                                    object a list, values under "data"); every rule stays Open. Run the command
-#                                    above with `set system export-format json ietf`, the default from Junos 16.1.
+#                                    object a list, values under "data"); every rule stays Open. Fetch it again
+#                                    with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -2110,66 +2111,102 @@ _read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _lev
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent; nor is a tree
-# with a group in force that is not merged)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent)
 _full if {
 	input.collection_status.config == "ok"
 	_has_statement(_at(["system"]))
-	count(_groups_not_merged) == 0
 }
 
 # ── configuration groups ─────────────────────────────────────────────────────────────────────────
-# `| display inheritance` puts the statements of every applied group where they take effect. Without it they stand under
-# groups, where no rule looks, so "not configured" would be wrong. A group in force (apply-groups, at any level) is merged
-# when each of its statements, at the places where it applies, is also in the configuration itself; what the statement says
-# there may differ (the configuration wins over the group). Whether apply-groups is still printed does not matter. An
-# applied group whose definition is not in the document cannot be checked and counts as not merged.
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	not startswith(name, "$")
-	not _merged(place, name)
+# With inheritance resolved (<get-configuration inherit="inherit">) Junos puts the statements of applied groups where they take
+# effect, and the output holds no groups, apply-groups or apply-groups-except. A tree that still holds an apply-groups is
+# not resolved: what its groups say stands where no rule looks. Whether a group changes what a rule reads is not worked out
+# here (wildcards, exceptions and order decide that on the device). A rule that absence can help stays Open when an applied
+# group says anything at, above or below a path the rule reads, and names the group; the other rules do not depend on it.
+# Read in favour of the group: it counts wherever it is applied, <...> stands for any entry, and a group without a
+# definition in the tree, or a name that cannot be read, says anything.
+_hidden_in_groups(reads) := {name |
+	some [name, said] in _said_by_groups
+	some read in reads
+	_overlap(said, read)
 }
 
-# "${node}", "${re}": one of the node or routing-engine groups is in force, which one is not in the document
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	startswith(name, "$")
-	count([g | some g in _groups_defined; regex.match(`^(node|re|member)[0-9]+$`, g); _merged(place, g)]) == 0
-}
+_overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
-_groups_in_force contains [[], name] if some name in _names_applied(_cfg)
+_overlap(said, read) if startswith(_below_path(read), _below_path(said))
 
-_groups_in_force contains [_segments(_cfg, p), name] if {
-	_cfg.groups
-	walk(_cfg, [p, x])
-	count(p) > 0
-	p[0] != "groups"
+_below_path("") := ""
+
+_below_path(p) := concat("", [p, "/"]) if p != ""
+
+_groups_applied := {name |
+	contains(json.marshal(_cfg), `"apply-groups"`)
+	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(x)
+	some name in _names_applied(_get(x, ["apply-groups"]))
 }
 
-_names_applied(x) := {n |
-	v := _get(x, ["apply-groups"])
-	some n in array.concat([e | some e in v], [v | is_string(v)])
+_names_applied(v) := {v} if is_string(v)
+
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+
+_names_applied(v) := {"(unreadable)"} if {
+	not is_string(v)
+	not is_array(v)
 }
 
-# [group, the place of one of its statements]: keys, and "[name]" for an entry of a list
-_group_statements contains [g.name, _segments(g, p)] if {
-	some g in _get(_cfg, ["groups"])
-	is_object(g)
+_applied_name(e) := e if is_string(e)
+
+_applied_name(e) := "(unreadable)" if not is_string(e)
+
+_group_definitions(name) := [g |
+	some g in _cfg.groups
+	_may_be(name, g)
+]
+
+_may_be(name, g) if g.name == name
+
+_may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
+
+# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+_said_by_groups contains [name, concat("/", _group_steps(p))] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
 	walk(g, [p, v])
-	_statement(p, v)
+	_says_something(p, v)
 	not _switched_off(g, p)
 }
 
-_groups_defined := {g.name | some g in _get(_cfg, ["groups"])}
+_said_by_groups contains [name, ""] if {
+	some name in _groups_applied
+	count(_group_definitions(name)) == 0
+}
 
-_statement(p, v) if {
-	is_string(p[count(p) - 1])
-	not p[count(p) - 1] in {"name", "list_name", "address"}
+_says_something(p, v) if {
+	count(p) > 0
+	p != ["name"]
+	not _is_attribute(p)
 	not is_object(v)
-	count([s | some s in p; is_string(s); startswith(s, "@")]) == 0
-	count([e | is_array(v); some e in v; is_object(e)]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	not _is_attribute(p)
+	is_object(v)
+	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _is_attribute(p)
+	is_object(v)
+}
+
+_is_attribute(p) if {
+	some k in p
+	is_string(k)
+	startswith(k, "@")
 }
 
 _switched_off(o, p) if {
@@ -2177,65 +2214,11 @@ _switched_off(o, p) if {
 	_inactive_step(o, array.slice(p, 0, i), k)
 }
 
-_segments(o, p) := [s | some i, k in p; s := _segment(o, array.slice(p, 0, i + 1), k)]
+_group_steps(p) := [s | some k in p; s := _group_step(k)]
 
-_segment(_, _, k) := k if is_string(k)
+_group_step(k) := k if is_string(k)
 
-_segment(o, p, k) := sprintf("[%v]", [_row_name(object.get(o, p, null))]) if is_number(k)
-
-_row_name(x) := n if {
-	is_object(x)
-	n := [v | some k in ["name", "list_name", "address"]; v := x[k]][0]
-} else := ""
-
-_places := {_segments(_cfg, p) |
-	count(_groups_in_force) > 0
-	some top, sub in _cfg
-	not top in {"groups", "apply-groups"}
-	walk(sub, [below, _])
-	p := array.concat([top], below)
-}
-
-_merged(place, name) if {
-	name in _groups_defined
-	every s in {s | some [g, s] in _group_statements; g == name} { _statement_merged(place, s) }
-}
-
-# the statement does not apply at this place
-_statement_merged(place, s) if not _starts_at(place, s)
-
-_statement_merged(place, s) if {
-	_starts_at(place, s)
-	target := array.concat(place, array.slice(s, count(place), count(s)))
-	wild := [i | some i, seg in target; startswith(seg, "[<")]
-	_present(target, wild)
-}
-
-_starts_at(place, s) if {
-	count(s) > count(place)
-	every i, seg in place { _segment_matches(s[i], seg) }
-}
-
-_present(target, wild) if {
-	count(wild) == 0
-	target in _places
-}
-
-# a name in "<...>" stands for every entry that matches it: each of them must hold the statement
-_present(target, wild) if {
-	count(wild) > 0
-	n := max(wild) + 1
-	matches := {q | some q in _places; count(q) == n; every i, seg in q { _segment_matches(target[i], seg) }}
-	every q in matches { array.concat(q, array.slice(target, n, count(target))) in _places }
-}
-
-_segment_matches(want, seg) if want == seg
-
-_segment_matches(want, seg) if {
-	startswith(want, "[<")
-	startswith(seg, "[")
-	glob.match(trim_suffix(trim_prefix(want, "[<"), ">]"), [], trim_suffix(trim_prefix(seg, "["), "]"))
-}
+_group_step(k) := "0" if is_number(k)
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
 # tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
@@ -4258,18 +4241,23 @@ _rt_msdp_sa(x, dir) if {
 
 # JUNI-RT-000010 | V-217011 | CAT II | machine+attestation
 # reads: internal interfaces' inet input filters, firewall filters
-missing_r_juni_rt_000010 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000010 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000010 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000010 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000010 if {
 	count(missing_r_juni_rt_000010) == 0
+	_full
 	count(_rt_decl_list("internal_interfaces")) > 0
 	every n in _rt_decl_list("internal_interfaces") {
 		_rt_default_deny(_rt_chain(n, "inet", "input"))
 	}
 	input.attest.flow_control_policy_enforced == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000010) == 0
 }
 
 default na_r_juni_rt_000010 := false
@@ -4297,6 +4285,8 @@ else := "JUNI-RT-000010: Not_a_Finding" if r_juni_rt_000010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000010", concat(", ", missing_r_juni_rt_000010)]) if count(missing_r_juni_rt_000010) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000010", concat(", ", sort([g | some g in groups_r_juni_rt_000010]))]) if count(groups_r_juni_rt_000010) > 0
+
 else := "JUNI-RT-000010: check failed — every declared internal interface must have an inbound inet filter with match conditions ending in a deny; and input.attest.flow_control_policy_enforced must be true (the filters implement the organization-defined information flow control policy)"
 
 finding_r_juni_rt_000010 := {
@@ -4315,11 +4305,15 @@ missing_r_juni_rt_000020 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000020 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000020 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000020 if {
 	count(missing_r_juni_rt_000020) == 0
 	_full
 	_rt_cp_auth
 	_rt_routing_used
+	count(groups_r_juni_rt_000020) == 0
 }
 
 default fna_r_juni_rt_000020 := false
@@ -4329,6 +4323,7 @@ fna_r_juni_rt_000020 if {
 	_rt_roots_ok
 	_rt_routing_typed
 	not _rt_routing_used
+	count(groups_r_juni_rt_000020) == 0
 }
 
 status_r_juni_rt_000020 := "Open" if not _config_readable
@@ -4350,7 +4345,7 @@ else := "JUNI-RT-000020: Not_a_Finding" if r_juni_rt_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000020", concat(", ", missing_r_juni_rt_000020)]) if count(missing_r_juni_rt_000020) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every routing protocol in use must authenticate: BGP neighbors, OSPF/OSPFv3 non-passive interfaces, IS-IS levels (or level disabled), LDP sessions (at least one), RIP", ["JUNI-RT-000020", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000020", concat(", ", sort([g | some g in groups_r_juni_rt_000020]))]) if count(groups_r_juni_rt_000020) > 0
 
 else := "JUNI-RT-000020: check failed — every routing protocol in use must authenticate: BGP neighbors, OSPF/OSPFv3 non-passive interfaces, IS-IS levels (or level disabled), LDP sessions (at least one), RIP"
 
@@ -4366,15 +4361,20 @@ finding_r_juni_rt_000020 := {
 
 # JUNI-RT-000030 | V-217013 | CAT II | machine+attestation
 # reads: security.authentication-key-chains.key-chain[].key[].start-time
-missing_r_juni_rt_000030 := [concat(".", p) | some p in [["config"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000030 := [concat(".", p) | some p in [["config"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000030 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000030 := _hidden_in_groups({"security/authentication-key-chains/key-chain"})
+
 r_juni_rt_000030 if {
 	count(missing_r_juni_rt_000030) == 0
+	_full
 	_rt_key_lifetimes
 	input.attest.routing_keys_replaced_within_180_days == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000030) == 0
 }
 
 default na_r_juni_rt_000030 := false
@@ -4402,6 +4402,8 @@ else := "JUNI-RT-000030: Not_a_Finding" if r_juni_rt_000030
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000030", concat(", ", missing_r_juni_rt_000030)]) if count(missing_r_juni_rt_000030) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000030", concat(", ", sort([g | some g in groups_r_juni_rt_000030]))]) if count(groups_r_juni_rt_000030) > 0
+
 else := "JUNI-RT-000030: check failed — every key chain's key start-times must parse and be at most 180 days apart; and input.attest.routing_keys_replaced_within_180_days must be true (the newest key of each chain and every key outside a chain is replaced within 180 days)"
 
 finding_r_juni_rt_000030 := {
@@ -4420,12 +4422,16 @@ missing_r_juni_rt_000040 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000040 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000040 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000040 if {
 	count(missing_r_juni_rt_000040) == 0
 	_full
 	_rt_cp_auth
 	_rt_no_clear_auth
 	_rt_routing_used
+	count(groups_r_juni_rt_000040) == 0
 }
 
 default fna_r_juni_rt_000040 := false
@@ -4435,6 +4441,7 @@ fna_r_juni_rt_000040 if {
 	_rt_roots_ok
 	_rt_routing_typed
 	not _rt_routing_used
+	count(groups_r_juni_rt_000040) == 0
 }
 
 status_r_juni_rt_000040 := "Open" if not _config_readable
@@ -4456,7 +4463,7 @@ else := "JUNI-RT-000040: Not_a_Finding" if r_juni_rt_000040
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000040", concat(", ", missing_r_juni_rt_000040)]) if count(missing_r_juni_rt_000040) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every routing protocol in use must authenticate with a hashed key: no OSPF simple-password, no IS-IS or RIP authentication-type simple", ["JUNI-RT-000040", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000040", concat(", ", sort([g | some g in groups_r_juni_rt_000040]))]) if count(groups_r_juni_rt_000040) > 0
 
 else := "JUNI-RT-000040: check failed — every routing protocol in use must authenticate with a hashed key: no OSPF simple-password, no IS-IS or RIP authentication-type simple"
 
@@ -4476,11 +4483,15 @@ missing_r_juni_rt_000050 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000050 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000050 := _hidden_in_groups({"protocols", "routing-instances/instance", "security/authentication-key-chains/key-chain", "security/ipsec/security-association"})
+
 r_juni_rt_000050 if {
 	count(missing_r_juni_rt_000050) == 0
 	_full
 	_rt_mac_fips
 	_rt_routing_used
+	count(groups_r_juni_rt_000050) == 0
 }
 
 default fna_r_juni_rt_000050 := false
@@ -4490,6 +4501,7 @@ fna_r_juni_rt_000050 if {
 	_rt_roots_ok
 	_rt_routing_typed
 	not _rt_routing_used
+	count(groups_r_juni_rt_000050) == 0
 }
 
 status_r_juni_rt_000050 := "Open" if not _config_readable
@@ -4511,7 +4523,7 @@ else := "JUNI-RT-000050: Not_a_Finding" if r_juni_rt_000050
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000050", concat(", ", missing_r_juni_rt_000050)]) if count(missing_r_juni_rt_000050) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); BGP and LDP must use a key chain with authentication-algorithm hmac-sha-1-96 or aes-128-cmac-96, IS-IS key chains with hmac-sha keys, OSPF/OSPFv3 an IPsec SA (or key chain) with hmac-sha; RIP must not be used", ["JUNI-RT-000050", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000050", concat(", ", sort([g | some g in groups_r_juni_rt_000050]))]) if count(groups_r_juni_rt_000050) > 0
 
 else := "JUNI-RT-000050: check failed — BGP and LDP must use a key chain with authentication-algorithm hmac-sha-1-96 or aes-128-cmac-96, IS-IS key chains with hmac-sha keys, OSPF/OSPFv3 an IPsec SA (or key chain) with hmac-sha; RIP must not be used"
 
@@ -4567,8 +4579,6 @@ else := "JUNI-RT-000060: Not_a_Finding" if r_juni_rt_000060
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000060", concat(", ", missing_r_juni_rt_000060)]) if count(missing_r_juni_rt_000060) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared unused interface must be configured with disable", ["JUNI-RT-000060", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
-
 else := "JUNI-RT-000060: check failed — every declared unused interface must be configured with disable"
 
 finding_r_juni_rt_000060 := {
@@ -4587,6 +4597,9 @@ missing_r_juni_rt_000070 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000070 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000070 := _hidden_in_groups({"system/services/dhcp-local-server", "system/services/finger", "system/services/ftp", "system/services/telnet", "system/services/web-management"})
+
 r_juni_rt_000070 if {
 	count(missing_r_juni_rt_000070) == 0
 	_full
@@ -4598,6 +4611,7 @@ r_juni_rt_000070 if {
 	is_boolean(input.declared.jweb_used)
 	is_boolean(input.declared.dhcp_server_deployed)
 	input.attest.no_unnecessary_services == true
+	count(groups_r_juni_rt_000070) == 0
 }
 
 status_r_juni_rt_000070 := "Open" if not _config_readable
@@ -4615,7 +4629,7 @@ else := "JUNI-RT-000070: Not_a_Finding" if r_juni_rt_000070
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000070", concat(", ", missing_r_juni_rt_000070)]) if count(missing_r_juni_rt_000070) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); finger, ftp and telnet must not be configured; web-management only with declared.jweb_used, dhcp-local-server only with declared.dhcp_server_deployed; and input.attest.no_unnecessary_services must be true (no other service not required for operation is enabled)", ["JUNI-RT-000070", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000070", concat(", ", sort([g | some g in groups_r_juni_rt_000070]))]) if count(groups_r_juni_rt_000070) > 0
 
 else := "JUNI-RT-000070: check failed — finger, ftp and telnet must not be configured; web-management only with declared.jweb_used, dhcp-local-server only with declared.dhcp_server_deployed; and input.attest.no_unnecessary_services must be true (no other service not required for operation is enabled)"
 
@@ -4631,13 +4645,18 @@ finding_r_juni_rt_000070 := {
 
 # JUNI-RT-000120 | V-217018 | CAT II | machine
 # reads: lo0 unit 0 inet filter, firewall filters and policers, system.ddos-protection
-missing_r_juni_rt_000120 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_rt_000120 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000120 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000120 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "firewall/policer", "interfaces/interface", "system/ddos-protection/protocols"})
+
 r_juni_rt_000120 if {
 	count(missing_r_juni_rt_000120) == 0
+	_full
 	_rt_copp
+	count(groups_r_juni_rt_000120) == 0
 }
 
 status_r_juni_rt_000120 := "Open" if not _config_readable
@@ -4655,6 +4674,8 @@ else := "JUNI-RT-000120: Not_a_Finding" if r_juni_rt_000120
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000120", concat(", ", missing_r_juni_rt_000120)]) if count(missing_r_juni_rt_000120) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000120", concat(", ", sort([g | some g in groups_r_juni_rt_000120]))]) if count(groups_r_juni_rt_000120) > 0
+
 else := "JUNI-RT-000120: check failed — the lo0 inbound filter chain must police traffic classes with at least two configured policers (if-exceeding bandwidth-limit), or system ddos-protection protocols must be configured"
 
 finding_r_juni_rt_000120 := {
@@ -4669,13 +4690,18 @@ finding_r_juni_rt_000120 := {
 
 # JUNI-RT-000130 | V-217019 | CAT I | machine
 # reads: lo0 unit 0 family inet filter input / input-list, firewall filters
-missing_r_juni_rt_000130 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_rt_000130 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000130 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000130 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000130 if {
 	count(missing_r_juni_rt_000130) == 0
+	_full
 	_rt_default_deny(_rt_lo_chain("inet"))
+	count(groups_r_juni_rt_000130) == 0
 }
 
 status_r_juni_rt_000130 := "Open" if not _config_readable
@@ -4693,6 +4719,8 @@ else := "JUNI-RT-000130: Not_a_Finding" if r_juni_rt_000130
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000130", concat(", ", missing_r_juni_rt_000130)]) if count(missing_r_juni_rt_000130) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000130", concat(", ", sort([g | some g in groups_r_juni_rt_000130]))]) if count(groups_r_juni_rt_000130) > 0
+
 else := "JUNI-RT-000130: check failed — lo0 unit 0 must have an inbound inet filter whose permitting terms all have match conditions and which ends in an unconditional discard/reject term"
 
 finding_r_juni_rt_000130 := {
@@ -4707,13 +4735,18 @@ finding_r_juni_rt_000130 := {
 
 # JUNI-RT-000140 | V-217020 | CAT II | machine
 # reads: lo0 inbound filter terms
-missing_r_juni_rt_000140 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_rt_000140 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000140 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000140 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000140 if {
 	count(missing_r_juni_rt_000140) == 0
+	_full
 	_rt_icmp_frag_drop
+	count(groups_r_juni_rt_000140) == 0
 }
 
 status_r_juni_rt_000140 := "Open" if not _config_readable
@@ -4730,6 +4763,8 @@ detail_r_juni_rt_000140 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-RT-000140: Not_a_Finding" if r_juni_rt_000140
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000140", concat(", ", missing_r_juni_rt_000140)]) if count(missing_r_juni_rt_000140) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000140", concat(", ", sort([g | some g in groups_r_juni_rt_000140]))]) if count(groups_r_juni_rt_000140) > 0
 
 else := "JUNI-RT-000140: check failed — the lo0 inbound filter must discard/reject is-fragment ICMP before any term that may permit ICMP"
 
@@ -4749,6 +4784,9 @@ missing_r_juni_rt_000150 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000150 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000150 := _hidden_in_groups({"interfaces/interface"})
+
 r_juni_rt_000150 if {
 	count(missing_r_juni_rt_000150) == 0
 	_full
@@ -4756,6 +4794,7 @@ r_juni_rt_000150 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_garp_off(n)
 	}
+	count(groups_r_juni_rt_000150) == 0
 }
 
 status_r_juni_rt_000150 := "Open" if not _config_readable
@@ -4773,7 +4812,7 @@ else := "JUNI-RT-000150: Not_a_Finding" if r_juni_rt_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000150", concat(", ", missing_r_juni_rt_000150)]) if count(missing_r_juni_rt_000150) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no declared external interface may have gratuitous-arp-reply", ["JUNI-RT-000150", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000150", concat(", ", sort([g | some g in groups_r_juni_rt_000150]))]) if count(groups_r_juni_rt_000150) > 0
 
 else := "JUNI-RT-000150: check failed — no declared external interface may have gratuitous-arp-reply"
 
@@ -4789,16 +4828,21 @@ finding_r_juni_rt_000150 := {
 
 # JUNI-RT-000170 | V-217022 | CAT II | machine
 # reads: external interfaces' inbound inet/inet6 filters
-missing_r_juni_rt_000170 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000170 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000170 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000170 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000170 if {
 	count(missing_r_juni_rt_000170) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_silent(n)
 	}
+	count(groups_r_juni_rt_000170) == 0
 }
 
 status_r_juni_rt_000170 := "Open" if not _config_readable
@@ -4816,6 +4860,8 @@ else := "JUNI-RT-000170: Not_a_Finding" if r_juni_rt_000170
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000170", concat(", ", missing_r_juni_rt_000170)]) if count(missing_r_juni_rt_000170) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000170", concat(", ", sort([g | some g in groups_r_juni_rt_000170]))]) if count(groups_r_juni_rt_000170) > 0
+
 else := "JUNI-RT-000170: check failed — every declared external interface must have inbound filters that drop with discard, never reject"
 
 finding_r_juni_rt_000170 := {
@@ -4830,13 +4876,18 @@ finding_r_juni_rt_000170 := {
 
 # JUNI-RT-000180 | V-217023 | CAT II | machine
 # reads: lo0 inbound filter terms
-missing_r_juni_rt_000180 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_rt_000180 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000180 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000180 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000180 if {
 	count(missing_r_juni_rt_000180) == 0
+	_full
 	_rt_mask_drop
+	count(groups_r_juni_rt_000180) == 0
 }
 
 status_r_juni_rt_000180 := "Open" if not _config_readable
@@ -4853,6 +4904,8 @@ detail_r_juni_rt_000180 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-RT-000180: Not_a_Finding" if r_juni_rt_000180
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000180", concat(", ", missing_r_juni_rt_000180)]) if count(missing_r_juni_rt_000180) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000180", concat(", ", sort([g | some g in groups_r_juni_rt_000180]))]) if count(groups_r_juni_rt_000180) > 0
 
 else := "JUNI-RT-000180: check failed — the lo0 inbound filter must discard (silently) ICMP mask-request before any term that may permit ICMP"
 
@@ -4909,13 +4962,18 @@ finding_r_juni_rt_000190 := {
 
 # JUNI-RT-000200 | V-217025 | CAT III | machine
 # reads: firewall filters (all families), system.syslog
-missing_r_juni_rt_000200 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_rt_000200 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000200 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000200 := _hidden_in_groups({"firewall/family", "firewall/filter", "system/syslog/file", "system/syslog/host"})
+
 r_juni_rt_000200 if {
 	count(missing_r_juni_rt_000200) == 0
+	_full
 	_rt_drops_logged
+	count(groups_r_juni_rt_000200) == 0
 }
 
 status_r_juni_rt_000200 := "Open" if not _config_readable
@@ -4932,6 +4990,8 @@ detail_r_juni_rt_000200 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-RT-000200: Not_a_Finding" if r_juni_rt_000200
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000200", concat(", ", missing_r_juni_rt_000200)]) if count(missing_r_juni_rt_000200) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000200", concat(", ", sort([g | some g in groups_r_juni_rt_000200]))]) if count(groups_r_juni_rt_000200) > 0
 
 else := "JUNI-RT-000200: check failed — every discard/reject filter term must log (syslog or log) and a syslog file/host must record firewall (or any)"
 
@@ -5027,6 +5087,9 @@ missing_r_juni_rt_000230 := [concat(".", p) | some p in [["config"]]; not _colle
 
 default r_juni_rt_000230 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000230 := _hidden_in_groups({"system/ports/auxiliary"})
+
 r_juni_rt_000230 if {
 	count(missing_r_juni_rt_000230) == 0
 	_on(["system", "ports", "auxiliary", "disable"])
@@ -5034,9 +5097,11 @@ r_juni_rt_000230 if {
 
 r_juni_rt_000230 if {
 	count(missing_r_juni_rt_000230) == 0
+	_full
 	_set(["system", "ports", "auxiliary"])
 	not _on(["system", "ports", "auxiliary", "disable"])
 	input.attest.aux_port_secured_modem == true
+	count(groups_r_juni_rt_000230) == 0
 }
 
 default na_r_juni_rt_000230 := false
@@ -5045,6 +5110,7 @@ na_r_juni_rt_000230 if {
 	_full
 	_collected(["config"])
 	not _at(["system", "ports", "auxiliary"])
+	count(groups_r_juni_rt_000230) == 0
 }
 
 status_r_juni_rt_000230 := "Open" if not _config_readable
@@ -5066,6 +5132,8 @@ else := "JUNI-RT-000230: Not_a_Finding" if r_juni_rt_000230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000230", concat(", ", missing_r_juni_rt_000230)]) if count(missing_r_juni_rt_000230) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000230", concat(", ", sort([g | some g in groups_r_juni_rt_000230]))]) if count(groups_r_juni_rt_000230) > 0
+
 else := "JUNI-RT-000230: check failed — system ports auxiliary must be disabled, or attested connected to a secured modem with encryption and authentication"
 
 finding_r_juni_rt_000230 := {
@@ -5084,10 +5152,14 @@ missing_r_juni_rt_000235 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000235 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000235 := _hidden_in_groups({"interfaces/interface"})
+
 r_juni_rt_000235 if {
 	count(missing_r_juni_rt_000235) == 0
 	_full
 	_rt_no_site_local
+	count(groups_r_juni_rt_000235) == 0
 }
 
 status_r_juni_rt_000235 := "Open" if not _config_readable
@@ -5105,7 +5177,7 @@ else := "JUNI-RT-000235: Not_a_Finding" if r_juni_rt_000235
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000235", concat(", ", missing_r_juni_rt_000235)]) if count(missing_r_juni_rt_000235) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no interface may have an inet6 address in FEC0::/10", ["JUNI-RT-000235", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000235", concat(", ", sort([g | some g in groups_r_juni_rt_000235]))]) if count(groups_r_juni_rt_000235) > 0
 
 else := "JUNI-RT-000235: check failed — no interface may have an inet6 address in FEC0::/10"
 
@@ -5121,17 +5193,22 @@ finding_r_juni_rt_000235 := {
 
 # JUNI-RT-000240 | V-217029 | CAT I | machine
 # reads: external interfaces' inet (and inet6) input filters, firewall filters
-missing_r_juni_rt_000240 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000240 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000240 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000240 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000240 if {
 	count(missing_r_juni_rt_000240) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_ext_dd(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000240) == 0
 }
 
 default na_r_juni_rt_000240 := false
@@ -5159,6 +5236,8 @@ else := "JUNI-RT-000240: Not_a_Finding" if r_juni_rt_000240
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000240", concat(", ", missing_r_juni_rt_000240)]) if count(missing_r_juni_rt_000240) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000240", concat(", ", sort([g | some g in groups_r_juni_rt_000240]))]) if count(groups_r_juni_rt_000240) > 0
+
 else := "JUNI-RT-000240: check failed — every declared external interface must have an inbound inet (and inet6 where configured) filter whose permitting terms all match specific traffic, ending in an unconditional deny"
 
 finding_r_juni_rt_000240 := {
@@ -5173,18 +5252,23 @@ finding_r_juni_rt_000240 := {
 
 # JUNI-RT-000250 | V-217030 | CAT II | machine+attestation
 # reads: external interfaces' inet (and inet6) input filters, firewall filters
-missing_r_juni_rt_000250 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000250 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000250 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000250 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000250 if {
 	count(missing_r_juni_rt_000250) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_ext_dd(n)
 	}
 	input.attest.interconnection_flow_policy_enforced == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000250) == 0
 }
 
 default na_r_juni_rt_000250 := false
@@ -5212,6 +5296,8 @@ else := "JUNI-RT-000250: Not_a_Finding" if r_juni_rt_000250
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000250", concat(", ", missing_r_juni_rt_000250)]) if count(missing_r_juni_rt_000250) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000250", concat(", ", sort([g | some g in groups_r_juni_rt_000250]))]) if count(groups_r_juni_rt_000250) > 0
+
 else := "JUNI-RT-000250: check failed — every declared external interface must have an inbound filter of specific permits ending in a deny; and input.attest.interconnection_flow_policy_enforced must be true (the external inbound filters permit only the flows approved for the interconnected networks)"
 
 finding_r_juni_rt_000250 := {
@@ -5226,18 +5312,23 @@ finding_r_juni_rt_000250 := {
 
 # JUNI-RT-000260 | V-217031 | CAT II | machine+attestation
 # reads: external interfaces' inet (and inet6) input filters, firewall filters
-missing_r_juni_rt_000260 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000260 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000260 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000260 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000260 if {
 	count(missing_r_juni_rt_000260) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_ext_dd(n)
 	}
 	input.attest.inbound_sources_destinations_authorized == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000260) == 0
 }
 
 default na_r_juni_rt_000260 := false
@@ -5265,6 +5356,8 @@ else := "JUNI-RT-000260: Not_a_Finding" if r_juni_rt_000260
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000260", concat(", ", missing_r_juni_rt_000260)]) if count(missing_r_juni_rt_000260) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000260", concat(", ", sort([g | some g in groups_r_juni_rt_000260]))]) if count(groups_r_juni_rt_000260) > 0
+
 else := "JUNI-RT-000260: check failed — every declared external interface must have an inbound filter of specific permits ending in a deny; and input.attest.inbound_sources_destinations_authorized must be true (the permitted source/destination pairs in the external inbound filters are the authorized ones)"
 
 finding_r_juni_rt_000260 := {
@@ -5279,18 +5372,23 @@ finding_r_juni_rt_000260 := {
 
 # JUNI-RT-000270 | V-217032 | CAT II | machine+attestation
 # reads: external inbound filters, policy-options.prefix-list[]
-missing_r_juni_rt_000270 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000270 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000270 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000270 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juni_rt_000270 if {
 	count(missing_r_juni_rt_000270) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_bogon_block(n)
 	}
 	input.attest.isp_full_bogons_current == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000270) == 0
 }
 
 default na_r_juni_rt_000270 := false
@@ -5318,6 +5416,8 @@ else := "JUNI-RT-000270: Not_a_Finding" if r_juni_rt_000270
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000270", concat(", ", missing_r_juni_rt_000270)]) if count(missing_r_juni_rt_000270) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000270", concat(", ", sort([g | some g in groups_r_juni_rt_000270]))]) if count(groups_r_juni_rt_000270) > 0
+
 else := "JUNI-RT-000270: check failed — every declared external interface's inbound filter must discard/reject all 14 RFC 5735/6598 bogon sources (source-prefix-list or source-address) before any permitting term; and input.attest.isp_full_bogons_current must be true (interfaces to a commercial ISP or non-DoD network also block the current full bogon list)"
 
 finding_r_juni_rt_000270 := {
@@ -5332,18 +5432,23 @@ finding_r_juni_rt_000270 := {
 
 # JUNI-RT-000280 | V-217033 | CAT I | machine+attestation
 # reads: gateway interfaces' inbound filters
-missing_r_juni_rt_000280 := [concat(".", p) | some p in [["config"], ["declared", "gateway_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000280 := [concat(".", p) | some p in [["config"], ["declared", "gateway_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000280 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000280 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000280 if {
 	count(missing_r_juni_rt_000280) == 0
+	_full
 	count(_rt_decl_list("gateway_interfaces")) > 0
 	every n in _rt_decl_list("gateway_interfaces") {
 		_rt_dest_restricted(n)
 	}
 	input.attest.gateway_filter_site_space == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000280) == 0
 }
 
 default na_r_juni_rt_000280 := false
@@ -5371,6 +5476,8 @@ else := "JUNI-RT-000280: Not_a_Finding" if r_juni_rt_000280
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000280", concat(", ", missing_r_juni_rt_000280)]) if count(missing_r_juni_rt_000280) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000280", concat(", ", sort([g | some g in groups_r_juni_rt_000280]))]) if count(groups_r_juni_rt_000280) > 0
+
 else := "JUNI-RT-000280: check failed — every declared gateway interface's inbound filter must deny 0.0.0.0/0 except the site space before any permit, or name a destination in every permitting term and end in a deny; and input.attest.gateway_filter_site_space must be true (the permitted destinations are the site's NIPRNet space or the provider-assigned block)"
 
 finding_r_juni_rt_000280 := {
@@ -5389,6 +5496,9 @@ missing_r_juni_rt_000290 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000290 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000290 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000290 if {
 	count(missing_r_juni_rt_000290) == 0
 	_full
@@ -5397,6 +5507,7 @@ r_juni_rt_000290 if {
 		not _rt_gw_peer(x)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000290) == 0
 }
 
 default na_r_juni_rt_000290 := false
@@ -5424,7 +5535,7 @@ else := "JUNI-RT-000290: Not_a_Finding" if r_juni_rt_000290
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000290", concat(", ", missing_r_juni_rt_000290)]) if count(missing_r_juni_rt_000290) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no BGP neighbor may peer with an AS in declared.gateway_provider_as", ["JUNI-RT-000290", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000290", concat(", ", sort([g | some g in groups_r_juni_rt_000290]))]) if count(groups_r_juni_rt_000290) > 0
 
 else := "JUNI-RT-000290: check failed — no BGP neighbor may peer with an AS in declared.gateway_provider_as"
 
@@ -5444,11 +5555,15 @@ missing_r_juni_rt_000300 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000300 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000300 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance", "routing-options/static/route"})
+
 r_juni_rt_000300 if {
 	count(missing_r_juni_rt_000300) == 0
 	_full
 	_rt_no_alt_redist
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000300) == 0
 }
 
 default na_r_juni_rt_000300 := false
@@ -5476,7 +5591,7 @@ else := "JUNI-RT-000300: Not_a_Finding" if r_juni_rt_000300
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000300", concat(", ", missing_r_juni_rt_000300)]) if count(missing_r_juni_rt_000300) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no export policy applied to BGP/OSPF/OSPFv3/IS-IS/RIP may accept protocol static while a static route uses a declared alternate gateway next hop (every export policy must be configured)", ["JUNI-RT-000300", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000300", concat(", ", sort([g | some g in groups_r_juni_rt_000300]))]) if count(groups_r_juni_rt_000300) > 0
 
 else := "JUNI-RT-000300: check failed — no export policy applied to BGP/OSPF/OSPFv3/IS-IS/RIP may accept protocol static while a static route uses a declared alternate gateway next hop (every export policy must be configured)"
 
@@ -5492,17 +5607,22 @@ finding_r_juni_rt_000300 := {
 
 # JUNI-RT-000310 | V-217036 | CAT I | machine
 # reads: internal interfaces' rpf-check and inbound filters
-missing_r_juni_rt_000310 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000310 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000310 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000310 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juni_rt_000310 if {
 	count(missing_r_juni_rt_000310) == 0
+	_full
 	count(_rt_decl_list("internal_interfaces")) > 0
 	every n in _rt_decl_list("internal_interfaces") {
 		_rt_urpf_or_egress(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000310) == 0
 }
 
 default na_r_juni_rt_000310 := false
@@ -5530,6 +5650,8 @@ else := "JUNI-RT-000310: Not_a_Finding" if r_juni_rt_000310
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000310", concat(", ", missing_r_juni_rt_000310)]) if count(missing_r_juni_rt_000310) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000310", concat(", ", sort([g | some g in groups_r_juni_rt_000310]))]) if count(groups_r_juni_rt_000310) > 0
+
 else := "JUNI-RT-000310: check failed — every declared internal interface must have family inet rpf-check, or an inbound filter whose permits all match source addresses and which ends in a deny"
 
 finding_r_juni_rt_000310 := {
@@ -5544,18 +5666,23 @@ finding_r_juni_rt_000310 := {
 
 # JUNI-RT-000320 | V-217037 | CAT II | machine+attestation
 # reads: external interfaces' inet (and inet6) input filters, firewall filters
-missing_r_juni_rt_000320 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000320 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000320 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000320 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000320 if {
 	count(missing_r_juni_rt_000320) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_ext_dd(n)
 	}
 	input.attest.dod_8551_ppsm_filtering == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000320) == 0
 }
 
 default na_r_juni_rt_000320 := false
@@ -5583,6 +5710,8 @@ else := "JUNI-RT-000320: Not_a_Finding" if r_juni_rt_000320
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000320", concat(", ", missing_r_juni_rt_000320)]) if count(missing_r_juni_rt_000320) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000320", concat(", ", sort([g | some g in groups_r_juni_rt_000320]))]) if count(groups_r_juni_rt_000320) > 0
+
 else := "JUNI-RT-000320: check failed — every declared external interface must have an inbound filter of specific permits ending in a deny; and input.attest.dod_8551_ppsm_filtering must be true (the external inbound filters follow DoDI 8551.01 (PPSM CAL / vulnerability assessments))"
 
 finding_r_juni_rt_000320 := {
@@ -5597,17 +5726,22 @@ finding_r_juni_rt_000320 := {
 
 # JUNI-RT-000330 | V-217038 | CAT II | machine
 # reads: external interfaces' family inet/inet6 filter input
-missing_r_juni_rt_000330 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000330 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000330 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000330 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000330 if {
 	count(missing_r_juni_rt_000330) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_in_filtered(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000330) == 0
 }
 
 default na_r_juni_rt_000330 := false
@@ -5635,6 +5769,8 @@ else := "JUNI-RT-000330: Not_a_Finding" if r_juni_rt_000330
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000330", concat(", ", missing_r_juni_rt_000330)]) if count(missing_r_juni_rt_000330) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000330", concat(", ", sort([g | some g in groups_r_juni_rt_000330]))]) if count(groups_r_juni_rt_000330) > 0
+
 else := "JUNI-RT-000330: check failed — every declared external interface must have an inbound inet filter (and inet6 where configured), every named filter configured"
 
 finding_r_juni_rt_000330 := {
@@ -5649,17 +5785,22 @@ finding_r_juni_rt_000330 := {
 
 # JUNI-RT-000340 | V-217039 | CAT II | machine
 # reads: internal interfaces' family inet/inet6 filter input
-missing_r_juni_rt_000340 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000340 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000340 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000340 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000340 if {
 	count(missing_r_juni_rt_000340) == 0
+	_full
 	count(_rt_decl_list("internal_interfaces")) > 0
 	every n in _rt_decl_list("internal_interfaces") {
 		_rt_in_filtered(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000340) == 0
 }
 
 default na_r_juni_rt_000340 := false
@@ -5687,6 +5828,8 @@ else := "JUNI-RT-000340: Not_a_Finding" if r_juni_rt_000340
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000340", concat(", ", missing_r_juni_rt_000340)]) if count(missing_r_juni_rt_000340) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000340", concat(", ", sort([g | some g in groups_r_juni_rt_000340]))]) if count(groups_r_juni_rt_000340) > 0
+
 else := "JUNI-RT-000340: check failed — every declared internal interface must have an inbound inet filter (and inet6 where configured)"
 
 finding_r_juni_rt_000340 := {
@@ -5701,17 +5844,22 @@ finding_r_juni_rt_000340 := {
 
 # JUNI-RT-000350 | V-217040 | CAT II | machine
 # reads: external inbound filters (from ip-options)
-missing_r_juni_rt_000350 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000350 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000350 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000350 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000350 if {
 	count(missing_r_juni_rt_000350) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_ipopt_drop(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000350) == 0
 }
 
 default na_r_juni_rt_000350 := false
@@ -5739,6 +5887,8 @@ else := "JUNI-RT-000350: Not_a_Finding" if r_juni_rt_000350
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000350", concat(", ", missing_r_juni_rt_000350)]) if count(missing_r_juni_rt_000350) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000350", concat(", ", sort([g | some g in groups_r_juni_rt_000350]))]) if count(groups_r_juni_rt_000350) > 0
+
 else := "JUNI-RT-000350: check failed — every declared external interface's inbound filter must discard/reject ip-options any before any permitting term"
 
 finding_r_juni_rt_000350 := {
@@ -5757,11 +5907,15 @@ missing_r_juni_rt_000360 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000360 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000360 := _hidden_in_groups({"protocols/lldp"})
+
 r_juni_rt_000360 if {
 	count(missing_r_juni_rt_000360) == 0
 	_full
 	_rt_lldp_ok
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000360) == 0
 }
 
 default na_r_juni_rt_000360 := false
@@ -5789,7 +5943,7 @@ else := "JUNI-RT-000360: Not_a_Finding" if r_juni_rt_000360
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000360", concat(", ", missing_r_juni_rt_000360)]) if count(missing_r_juni_rt_000360) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); LLDP must not be configured globally (interface all) or on any declared external interface (unless disabled)", ["JUNI-RT-000360", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000360", concat(", ", sort([g | some g in groups_r_juni_rt_000360]))]) if count(groups_r_juni_rt_000360) > 0
 
 else := "JUNI-RT-000360: check failed — LLDP must not be configured globally (interface all) or on any declared external interface (unless disabled)"
 
@@ -5809,6 +5963,9 @@ missing_r_juni_rt_000370 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000370 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000370 := _hidden_in_groups({"interfaces/interface"})
+
 r_juni_rt_000370 if {
 	count(missing_r_juni_rt_000370) == 0
 	_full
@@ -5816,6 +5973,7 @@ r_juni_rt_000370 if {
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_no_proxy_arp(n)
 	}
+	count(groups_r_juni_rt_000370) == 0
 }
 
 status_r_juni_rt_000370 := "Open" if not _config_readable
@@ -5833,7 +5991,7 @@ else := "JUNI-RT-000370: Not_a_Finding" if r_juni_rt_000370
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000370", concat(", ", missing_r_juni_rt_000370)]) if count(missing_r_juni_rt_000370) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no declared external interface unit may have proxy-arp", ["JUNI-RT-000370", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000370", concat(", ", sort([g | some g in groups_r_juni_rt_000370]))]) if count(groups_r_juni_rt_000370) > 0
 
 else := "JUNI-RT-000370: check failed — no declared external interface unit may have proxy-arp"
 
@@ -5849,18 +6007,23 @@ finding_r_juni_rt_000370 := {
 
 # JUNI-RT-000380 | V-217043 | CAT II | machine+attestation
 # reads: external interfaces' inet output filters
-missing_r_juni_rt_000380 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000380 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000380 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000380 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000380 if {
 	count(missing_r_juni_rt_000380) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_mgmt_blocked(n)
 	}
 	input.attest.all_outbound_management_blocked == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000380) == 0
 }
 
 default na_r_juni_rt_000380 := false
@@ -5888,6 +6051,8 @@ else := "JUNI-RT-000380: Not_a_Finding" if r_juni_rt_000380
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000380", concat(", ", missing_r_juni_rt_000380)]) if count(missing_r_juni_rt_000380) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000380", concat(", ", sort([g | some g in groups_r_juni_rt_000380]))]) if count(groups_r_juni_rt_000380) > 0
+
 else := "JUNI-RT-000380: check failed — every declared external interface must have an outbound inet filter discarding/rejecting TACACS+ (49), SNMP (161) and SNMP trap (162) before any permit; and input.attest.all_outbound_management_blocked must be true (every other management protocol (e.g. NetFlow, syslog) is blocked outbound too)"
 
 finding_r_juni_rt_000380 := {
@@ -5906,6 +6071,9 @@ missing_r_juni_rt_000381 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000381 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000381 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000381 if {
 	count(missing_r_juni_rt_000381) == 0
 	_full
@@ -5914,6 +6082,7 @@ r_juni_rt_000381 if {
 		not _rt_ra_on(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000381) == 0
 }
 
 default na_r_juni_rt_000381 := false
@@ -5941,7 +6110,7 @@ else := "JUNI-RT-000381: Not_a_Finding" if r_juni_rt_000381
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000381", concat(", ", missing_r_juni_rt_000381)]) if count(missing_r_juni_rt_000381) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no declared external interface may be listed under protocols router-advertisement", ["JUNI-RT-000381", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000381", concat(", ", sort([g | some g in groups_r_juni_rt_000381]))]) if count(groups_r_juni_rt_000381) > 0
 
 else := "JUNI-RT-000381: check failed — no declared external interface may be listed under protocols router-advertisement"
 
@@ -5961,6 +6130,9 @@ missing_r_juni_rt_000382 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000382 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000382 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juni_rt_000382 if {
 	count(missing_r_juni_rt_000382) == 0
 	_full
@@ -5969,6 +6141,7 @@ r_juni_rt_000382 if {
 		_rt_v6_hdrs(n, ["routing"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000382) == 0
 }
 
 default na_r_juni_rt_000382 := false
@@ -5996,7 +6169,7 @@ else := "JUNI-RT-000382: Not_a_Finding" if r_juni_rt_000382
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000382", concat(", ", missing_r_juni_rt_000382)]) if count(missing_r_juni_rt_000382) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared external IPv6-enabled interface's inet6 inbound filter must drop next-header routing before any permit", ["JUNI-RT-000382", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000382", concat(", ", sort([g | some g in groups_r_juni_rt_000382]))]) if count(groups_r_juni_rt_000382) > 0
 
 else := "JUNI-RT-000382: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop next-header routing before any permit"
 
@@ -6016,6 +6189,9 @@ missing_r_juni_rt_000383 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000383 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000383 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juni_rt_000383 if {
 	count(missing_r_juni_rt_000383) == 0
 	_full
@@ -6024,6 +6200,7 @@ r_juni_rt_000383 if {
 		_rt_v6_hdrs(n, ["hop-by-hop"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000383) == 0
 }
 
 default na_r_juni_rt_000383 := false
@@ -6051,7 +6228,7 @@ else := "JUNI-RT-000383: Not_a_Finding" if r_juni_rt_000383
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000383", concat(", ", missing_r_juni_rt_000383)]) if count(missing_r_juni_rt_000383) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared external IPv6-enabled interface's inet6 inbound filter must drop next-header hop-by-hop before any permit", ["JUNI-RT-000383", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000383", concat(", ", sort([g | some g in groups_r_juni_rt_000383]))]) if count(groups_r_juni_rt_000383) > 0
 
 else := "JUNI-RT-000383: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop next-header hop-by-hop before any permit"
 
@@ -6071,6 +6248,9 @@ missing_r_juni_rt_000384 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000384 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000384 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juni_rt_000384 if {
 	count(missing_r_juni_rt_000384) == 0
 	_full
@@ -6079,6 +6259,7 @@ r_juni_rt_000384 if {
 		_rt_v6_hdrs(n, ["dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000384) == 0
 }
 
 default na_r_juni_rt_000384 := false
@@ -6106,7 +6287,7 @@ else := "JUNI-RT-000384: Not_a_Finding" if r_juni_rt_000384
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000384", concat(", ", missing_r_juni_rt_000384)]) if count(missing_r_juni_rt_000384) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared external IPv6-enabled interface's inet6 inbound filter must drop next-header dstopts before any permit", ["JUNI-RT-000384", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000384", concat(", ", sort([g | some g in groups_r_juni_rt_000384]))]) if count(groups_r_juni_rt_000384) > 0
 
 else := "JUNI-RT-000384: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop next-header dstopts before any permit"
 
@@ -6126,6 +6307,9 @@ missing_r_juni_rt_000385 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000385 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000385 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juni_rt_000385 if {
 	count(missing_r_juni_rt_000385) == 0
 	_full
@@ -6134,6 +6318,7 @@ r_juni_rt_000385 if {
 		_rt_v6_hdrs(n, ["hop-by-hop", "dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000385) == 0
 }
 
 default na_r_juni_rt_000385 := false
@@ -6161,7 +6346,7 @@ else := "JUNI-RT-000385: Not_a_Finding" if r_juni_rt_000385
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000385", concat(", ", missing_r_juni_rt_000385)]) if count(missing_r_juni_rt_000385) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared external IPv6-enabled interface's inet6 inbound filter must drop hop-by-hop and dstopts headers before any permit", ["JUNI-RT-000385", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000385", concat(", ", sort([g | some g in groups_r_juni_rt_000385]))]) if count(groups_r_juni_rt_000385) > 0
 
 else := "JUNI-RT-000385: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop hop-by-hop and dstopts headers before any permit"
 
@@ -6181,6 +6366,9 @@ missing_r_juni_rt_000386 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000386 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000386 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juni_rt_000386 if {
 	count(missing_r_juni_rt_000386) == 0
 	_full
@@ -6189,6 +6377,7 @@ r_juni_rt_000386 if {
 		_rt_v6_hdrs(n, ["dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000386) == 0
 }
 
 default na_r_juni_rt_000386 := false
@@ -6216,7 +6405,7 @@ else := "JUNI-RT-000386: Not_a_Finding" if r_juni_rt_000386
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000386", concat(", ", missing_r_juni_rt_000386)]) if count(missing_r_juni_rt_000386) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared external IPv6-enabled interface's inet6 inbound filter must drop next-header dstopts before any permit", ["JUNI-RT-000386", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000386", concat(", ", sort([g | some g in groups_r_juni_rt_000386]))]) if count(groups_r_juni_rt_000386) > 0
 
 else := "JUNI-RT-000386: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop next-header dstopts before any permit"
 
@@ -6236,6 +6425,9 @@ missing_r_juni_rt_000387 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000387 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000387 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juni_rt_000387 if {
 	count(missing_r_juni_rt_000387) == 0
 	_full
@@ -6244,6 +6436,7 @@ r_juni_rt_000387 if {
 		_rt_v6_hdrs(n, ["hop-by-hop", "dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000387) == 0
 }
 
 default na_r_juni_rt_000387 := false
@@ -6271,7 +6464,7 @@ else := "JUNI-RT-000387: Not_a_Finding" if r_juni_rt_000387
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000387", concat(", ", missing_r_juni_rt_000387)]) if count(missing_r_juni_rt_000387) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared external IPv6-enabled interface's inet6 inbound filter must drop hop-by-hop and dstopts headers before any permit", ["JUNI-RT-000387", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000387", concat(", ", sort([g | some g in groups_r_juni_rt_000387]))]) if count(groups_r_juni_rt_000387) > 0
 
 else := "JUNI-RT-000387: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop hop-by-hop and dstopts headers before any permit"
 
@@ -6291,14 +6484,19 @@ missing_r_juni_rt_000390 := [concat(".", p) | some p in [["config"], ["declared"
 
 default r_juni_rt_000390 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000390 := _hidden_in_groups({"firewall/family", "firewall/filter", "security/ipsec/security-association"})
+
 r_juni_rt_000390 if {
 	count(missing_r_juni_rt_000390) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	input.declared.oobm_transport == "ipsec"
 	_rt_ipsec_mgmt
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000390) == 0
 }
 
 r_juni_rt_000390 if {
@@ -6348,7 +6546,7 @@ else := "JUNI-RT-000390: Not_a_Finding" if r_juni_rt_000390
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000390", concat(", ", missing_r_juni_rt_000390)]) if count(missing_r_juni_rt_000390) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an OOBM gateway must carry management traffic to the NOC over a declared dedicated circuit or MPLS/VPN (attested), or IPsec: a filter term sending management ports into a tunnel-mode security association", ["JUNI-RT-000390", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000390", concat(", ", sort([g | some g in groups_r_juni_rt_000390]))]) if count(groups_r_juni_rt_000390) > 0
 
 else := "JUNI-RT-000390: check failed — an OOBM gateway must carry management traffic to the NOC over a declared dedicated circuit or MPLS/VPN (attested), or IPsec: a filter term sending management ports into a tunnel-mode security association"
 
@@ -6364,12 +6562,16 @@ finding_r_juni_rt_000390 := {
 
 # JUNI-RT-000400 | V-217045 | CAT II | machine+attestation
 # reads: OOBM interfaces' outbound filters
-missing_r_juni_rt_000400 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000400 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000400 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000400 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000400 if {
 	count(missing_r_juni_rt_000400) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
@@ -6379,6 +6581,7 @@ r_juni_rt_000400 if {
 	input.attest.oobm_forwards_only_management == true
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000400) == 0
 }
 
 default na_r_juni_rt_000400 := false
@@ -6418,7 +6621,7 @@ else := "JUNI-RT-000400: Not_a_Finding" if r_juni_rt_000400
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000400", concat(", ", missing_r_juni_rt_000400)]) if count(missing_r_juni_rt_000400) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared OOBM interface of an OOBM gateway must have an outbound filter of specific permits ending in a deny; and input.attest.oobm_forwards_only_management must be true (the OOBM outbound filter (or IPsec tunnel filter) permits only authorized management traffic)", ["JUNI-RT-000400", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000400", concat(", ", sort([g | some g in groups_r_juni_rt_000400]))]) if count(groups_r_juni_rt_000400) > 0
 
 else := "JUNI-RT-000400: check failed — every declared OOBM interface of an OOBM gateway must have an outbound filter of specific permits ending in a deny; and input.attest.oobm_forwards_only_management must be true (the OOBM outbound filter (or IPsec tunnel filter) permits only authorized management traffic)"
 
@@ -6434,12 +6637,16 @@ finding_r_juni_rt_000400 := {
 
 # JUNI-RT-000410 | V-217046 | CAT II | machine
 # reads: routing-instances.instance[], protocols IGP interfaces
-missing_r_juni_rt_000410 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000410 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000410 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000410 := _hidden_in_groups({"protocols/isis/interface", "protocols/ospf/area", "protocols/ospf3/area", "protocols/rip/interface", "routing-instances/instance"})
+
 r_juni_rt_000410 if {
 	count(missing_r_juni_rt_000410) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
@@ -6448,6 +6655,7 @@ r_juni_rt_000410 if {
 	}
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000410) == 0
 }
 
 default na_r_juni_rt_000410 := false
@@ -6487,7 +6695,7 @@ else := "JUNI-RT-000410: Not_a_Finding" if r_juni_rt_000410
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000410", concat(", ", missing_r_juni_rt_000410)]) if count(missing_r_juni_rt_000410) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared OOBM interface must be in a vrf/virtual-router instance running its own IGP and absent from the global IGP", ["JUNI-RT-000410", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000410", concat(", ", sort([g | some g in groups_r_juni_rt_000410]))]) if count(groups_r_juni_rt_000410) > 0
 
 else := "JUNI-RT-000410: check failed — every declared OOBM interface must be in a vrf/virtual-router instance running its own IGP and absent from the global IGP"
 
@@ -6507,6 +6715,9 @@ missing_r_juni_rt_000420 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000420 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000420 := _hidden_in_groups({"routing-instances/instance", "routing-options/rib-groups"})
+
 r_juni_rt_000420 if {
 	count(missing_r_juni_rt_000420) == 0
 	_full
@@ -6515,6 +6726,7 @@ r_juni_rt_000420 if {
 	_rt_no_leak
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000420) == 0
 }
 
 default na_r_juni_rt_000420 := false
@@ -6554,7 +6766,7 @@ else := "JUNI-RT-000420: Not_a_Finding" if r_juni_rt_000420
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000420", concat(", ", missing_r_juni_rt_000420)]) if count(missing_r_juni_rt_000420) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no rib-group may import an OOBM instance's table together with another table, and the OOBM instance must have no instance-import/instance-export/auto-export", ["JUNI-RT-000420", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000420", concat(", ", sort([g | some g in groups_r_juni_rt_000420]))]) if count(groups_r_juni_rt_000420) > 0
 
 else := "JUNI-RT-000420: check failed — no rib-group may import an OOBM instance's table together with another table, and the OOBM instance must have no instance-import/instance-export/auto-export"
 
@@ -6570,18 +6782,23 @@ finding_r_juni_rt_000420 := {
 
 # JUNI-RT-000430 | V-217048 | CAT II | machine+attestation
 # reads: lo0 inbound filter
-missing_r_juni_rt_000430 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000430 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000430 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000430 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juni_rt_000430 if {
 	count(missing_r_juni_rt_000430) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	_rt_lo_src_restricted
 	input.attest.lo0_sources_oobm_or_noc == true
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000430) == 0
 }
 
 default na_r_juni_rt_000430 := false
@@ -6621,7 +6838,7 @@ else := "JUNI-RT-000430: Not_a_Finding" if r_juni_rt_000430
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000430", concat(", ", missing_r_juni_rt_000430)]) if count(missing_r_juni_rt_000430) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); the lo0 inbound filter must deny 0.0.0.0/0 except the allowed sources (any protocol) before any permit, or name sources in every permitting term and end in a deny; and input.attest.lo0_sources_oobm_or_noc must be true (the sources the lo0 filter admits are the OOBM network and the NOC)", ["JUNI-RT-000430", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000430", concat(", ", sort([g | some g in groups_r_juni_rt_000430]))]) if count(groups_r_juni_rt_000430) > 0
 
 else := "JUNI-RT-000430: check failed — the lo0 inbound filter must deny 0.0.0.0/0 except the allowed sources (any protocol) before any permit, or name sources in every permitting term and end in a deny; and input.attest.lo0_sources_oobm_or_noc must be true (the sources the lo0 filter admits are the OOBM network and the NOC)"
 
@@ -6637,17 +6854,22 @@ finding_r_juni_rt_000430 := {
 
 # JUNI-RT-000440 | V-217049 | CAT II | machine
 # reads: management interfaces' inbound/outbound filters
-missing_r_juni_rt_000440 := [concat(".", p) | some p in [["config"], ["declared", "oobm_interfaces"], ["declared", "true_oobm"]]; not _collected(p)]
+missing_r_juni_rt_000440 := [concat(".", p) | some p in [["config"], ["declared", "oobm_interfaces"], ["declared", "true_oobm"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000440 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000440 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_rt_000440 if {
 	count(missing_r_juni_rt_000440) == 0
+	_full
 	count(_rt_decl_list("oobm_interfaces")) > 0
 	every n in _rt_decl_list("oobm_interfaces") {
 		_rt_oobm_filtered(n)
 	}
 	is_boolean(input.declared.true_oobm)
+	count(groups_r_juni_rt_000440) == 0
 }
 
 default na_r_juni_rt_000440 := false
@@ -6675,6 +6897,8 @@ else := "JUNI-RT-000440: Not_a_Finding" if r_juni_rt_000440
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000440", concat(", ", missing_r_juni_rt_000440)]) if count(missing_r_juni_rt_000440) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000440", concat(", ", sort([g | some g in groups_r_juni_rt_000440]))]) if count(groups_r_juni_rt_000440) > 0
+
 else := "JUNI-RT-000440: check failed — every declared management interface must have inbound and outbound filters permitting only ICMP or management ports and ending in a deny"
 
 finding_r_juni_rt_000440 := {
@@ -6689,18 +6913,23 @@ finding_r_juni_rt_000440 := {
 
 # JUNI-RT-000450 | V-217050 | CAT II | machine+attestation
 # reads: security.ipsec, firewall filter terms then ipsec-sa
-missing_r_juni_rt_000450 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000450 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000450 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000450 := _hidden_in_groups({"firewall/family", "firewall/filter", "security/ipsec/security-association"})
+
 r_juni_rt_000450 if {
 	count(missing_r_juni_rt_000450) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("noc_inband")
 	_rt_ipsec_mgmt
 	input.attest.all_inband_mgmt_via_ipsec == true
 	_rt_role("noc_inband")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000450) == 0
 }
 
 default na_r_juni_rt_000450 := false
@@ -6740,7 +6969,7 @@ else := "JUNI-RT-000450: Not_a_Finding" if r_juni_rt_000450
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000450", concat(", ", missing_r_juni_rt_000450)]) if count(missing_r_juni_rt_000450) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); a router providing in-band NOC connectivity must send management traffic into a tunnel-mode IPsec SA by filter; and input.attest.all_inband_mgmt_via_ipsec must be true (all management traffic between the managed and management networks uses the tunnel)", ["JUNI-RT-000450", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000450", concat(", ", sort([g | some g in groups_r_juni_rt_000450]))]) if count(groups_r_juni_rt_000450) > 0
 
 else := "JUNI-RT-000450: check failed — a router providing in-band NOC connectivity must send management traffic into a tunnel-mode IPsec SA by filter; and input.attest.all_inband_mgmt_via_ipsec must be true (all management traffic between the managed and management networks uses the tunnel)"
 
@@ -6760,6 +6989,9 @@ missing_r_juni_rt_000460 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000460 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000460 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000460 if {
 	count(missing_r_juni_rt_000460) == 0
 	_full
@@ -6767,6 +6999,7 @@ r_juni_rt_000460 if {
 		_rt_gtsm(x)
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juni_rt_000460) == 0
 }
 
 default fna_r_juni_rt_000460 := false
@@ -6777,6 +7010,7 @@ fna_r_juni_rt_000460 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juni_rt_000460) == 0
 }
 
 status_r_juni_rt_000460 := "Open" if not _config_readable
@@ -6798,7 +7032,7 @@ else := "JUNI-RT-000460: Not_a_Finding" if r_juni_rt_000460
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000460", concat(", ", missing_r_juni_rt_000460)]) if count(missing_r_juni_rt_000460) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's connecting interface must drop BGP (port 179) with ttl-except 255 before any TCP permit", ["JUNI-RT-000460", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000460", concat(", ", sort([g | some g in groups_r_juni_rt_000460]))]) if count(groups_r_juni_rt_000460) > 0
 
 else := "JUNI-RT-000460: check failed — every eBGP neighbor's connecting interface must drop BGP (port 179) with ttl-except 255 before any TCP permit"
 
@@ -6818,6 +7052,9 @@ missing_r_juni_rt_000470 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000470 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000470 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000470 if {
 	count(missing_r_juni_rt_000470) == 0
 	_full
@@ -6827,6 +7064,7 @@ r_juni_rt_000470 if {
 	not _rt_chain_shared
 	input.attest.bgp_keys_unique_per_as == true
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juni_rt_000470) == 0
 }
 
 default fna_r_juni_rt_000470 := false
@@ -6837,6 +7075,7 @@ fna_r_juni_rt_000470 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juni_rt_000470) == 0
 }
 
 status_r_juni_rt_000470 := "Open" if not _config_readable
@@ -6858,7 +7097,7 @@ else := "JUNI-RT-000470: Not_a_Finding" if r_juni_rt_000470
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000470", concat(", ", missing_r_juni_rt_000470)]) if count(missing_r_juni_rt_000470) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor must authenticate and no key chain may be shared across peer ASes; and input.attest.bgp_keys_unique_per_as must be true (each peer AS uses a unique key (salted secrets cannot be compared from the configuration))", ["JUNI-RT-000470", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000470", concat(", ", sort([g | some g in groups_r_juni_rt_000470]))]) if count(groups_r_juni_rt_000470) > 0
 
 else := "JUNI-RT-000470: check failed — every eBGP neighbor must authenticate and no key chain may be shared across peer ASes; and input.attest.bgp_keys_unique_per_as must be true (each peer AS uses a unique key (salted secrets cannot be compared from the configuration))"
 
@@ -6878,6 +7117,9 @@ missing_r_juni_rt_000480 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000480 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000480 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/prefix-list", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000480 if {
 	count(missing_r_juni_rt_000480) == 0
 	_full
@@ -6885,6 +7127,7 @@ r_juni_rt_000480 if {
 		_rt_rejects_all(_rt_pols(x, "import"), _rt_bogons)
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juni_rt_000480) == 0
 }
 
 default fna_r_juni_rt_000480 := false
@@ -6895,6 +7138,7 @@ fna_r_juni_rt_000480 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juni_rt_000480) == 0
 }
 
 status_r_juni_rt_000480 := "Open" if not _config_readable
@@ -6916,7 +7160,7 @@ else := "JUNI-RT-000480: Not_a_Finding" if r_juni_rt_000480
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000480", concat(", ", missing_r_juni_rt_000480)]) if count(missing_r_juni_rt_000480) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's import policy chain must reject (prefix-list or route-filter) all 14 bogon prefixes", ["JUNI-RT-000480", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000480", concat(", ", sort([g | some g in groups_r_juni_rt_000480]))]) if count(groups_r_juni_rt_000480) > 0
 
 else := "JUNI-RT-000480: check failed — every eBGP neighbor's import policy chain must reject (prefix-list or route-filter) all 14 bogon prefixes"
 
@@ -6936,6 +7180,9 @@ missing_r_juni_rt_000490 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000490 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000490 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/prefix-list", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000490 if {
 	count(missing_r_juni_rt_000490) == 0
 	_full
@@ -6943,6 +7190,7 @@ r_juni_rt_000490 if {
 		_rt_rejects_all(_rt_pols(x, "import"), {p | some p in _rt_decl_list("local_prefixes")})
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juni_rt_000490) == 0
 }
 
 default fna_r_juni_rt_000490 := false
@@ -6953,6 +7201,7 @@ fna_r_juni_rt_000490 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juni_rt_000490) == 0
 }
 
 status_r_juni_rt_000490 := "Open" if not _config_readable
@@ -6974,7 +7223,7 @@ else := "JUNI-RT-000490: Not_a_Finding" if r_juni_rt_000490
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000490", concat(", ", missing_r_juni_rt_000490)]) if count(missing_r_juni_rt_000490) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's import policy chain must reject every declared local-AS prefix", ["JUNI-RT-000490", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000490", concat(", ", sort([g | some g in groups_r_juni_rt_000490]))]) if count(groups_r_juni_rt_000490) > 0
 
 else := "JUNI-RT-000490: check failed — every eBGP neighbor's import policy chain must reject every declared local-AS prefix"
 
@@ -6990,18 +7239,23 @@ finding_r_juni_rt_000490 := {
 
 # JUNI-RT-000500 | V-217055 | CAT II | machine+attestation
 # reads: CE neighbors' import policies
-missing_r_juni_rt_000500 := [concat(".", p) | some p in [["config"], ["declared", "ce_bgp_neighbors"]]; not _collected(p)]
+missing_r_juni_rt_000500 := [concat(".", p) | some p in [["config"], ["declared", "ce_bgp_neighbors"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000500 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000500 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000500 if {
 	count(missing_r_juni_rt_000500) == 0
+	_full
 	_rt_ce_declared_ok
 	every x in _rt_ce_nbrs {
 		_rt_allow_list_pol(_rt_pols(x, "import"), "prefix-list")
 	}
 	input.attest.ce_prefix_lists_match_allocation == true
 	count(_rt_decl_list("ce_bgp_neighbors")) > 0
+	count(groups_r_juni_rt_000500) == 0
 }
 
 default fna_r_juni_rt_000500 := false
@@ -7031,7 +7285,7 @@ else := "JUNI-RT-000500: Not_a_Finding" if r_juni_rt_000500
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000500", concat(", ", missing_r_juni_rt_000500)]) if count(missing_r_juni_rt_000500) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE BGP neighbor (an eBGP neighbor) must import through a policy that accepts listed prefixes and rejects all else; and input.attest.ce_prefix_lists_match_allocation must be true (each CE's accepted prefix list holds only that customer's allocation)", ["JUNI-RT-000500", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000500", concat(", ", sort([g | some g in groups_r_juni_rt_000500]))]) if count(groups_r_juni_rt_000500) > 0
 
 else := "JUNI-RT-000500: check failed — every declared CE BGP neighbor (an eBGP neighbor) must import through a policy that accepts listed prefixes and rejects all else; and input.attest.ce_prefix_lists_match_allocation must be true (each CE's accepted prefix list holds only that customer's allocation)"
 
@@ -7051,6 +7305,9 @@ missing_r_juni_rt_000510 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000510 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000510 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000510 if {
 	count(missing_r_juni_rt_000510) == 0
 	_full
@@ -7060,6 +7317,7 @@ r_juni_rt_000510 if {
 	input.attest.export_lists_local_and_customer == true
 	count(_rt_ebgp_nbrs) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000510) == 0
 }
 
 default na_r_juni_rt_000510 := false
@@ -7076,6 +7334,7 @@ fna_r_juni_rt_000510 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juni_rt_000510) == 0
 }
 
 status_r_juni_rt_000510 := "Open" if not _config_readable
@@ -7101,7 +7360,7 @@ else := "JUNI-RT-000510: Not_a_Finding" if r_juni_rt_000510
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000510", concat(", ", missing_r_juni_rt_000510)]) if count(missing_r_juni_rt_000510) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's export chain must hold a policy accepting listed prefixes and rejecting all else; and input.attest.export_lists_local_and_customer must be true (the exported prefix lists hold only local-AS and customer prefixes)", ["JUNI-RT-000510", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000510", concat(", ", sort([g | some g in groups_r_juni_rt_000510]))]) if count(groups_r_juni_rt_000510) > 0
 
 else := "JUNI-RT-000510: check failed — every eBGP neighbor's export chain must hold a policy accepting listed prefixes and rejecting all else; and input.attest.export_lists_local_and_customer must be true (the exported prefix lists hold only local-AS and customer prefixes)"
 
@@ -7121,6 +7380,9 @@ missing_r_juni_rt_000520 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000520 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000520 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/prefix-list", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000520 if {
 	count(missing_r_juni_rt_000520) == 0
 	_full
@@ -7128,6 +7390,7 @@ r_juni_rt_000520 if {
 		_rt_rejects_first(_rt_pols(x, "export"), {p | some p in _rt_decl_list("core_prefixes")})
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juni_rt_000520) == 0
 }
 
 default fna_r_juni_rt_000520 := false
@@ -7138,6 +7401,7 @@ fna_r_juni_rt_000520 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juni_rt_000520) == 0
 }
 
 status_r_juni_rt_000520 := "Open" if not _config_readable
@@ -7159,7 +7423,7 @@ else := "JUNI-RT-000520: Not_a_Finding" if r_juni_rt_000520
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000520", concat(", ", missing_r_juni_rt_000520)]) if count(missing_r_juni_rt_000520) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's export chain must reject every declared IP-core prefix before any accepting term", ["JUNI-RT-000520", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000520", concat(", ", sort([g | some g in groups_r_juni_rt_000520]))]) if count(groups_r_juni_rt_000520) > 0
 
 else := "JUNI-RT-000520: check failed — every eBGP neighbor's export chain must reject every declared IP-core prefix before any accepting term"
 
@@ -7179,6 +7443,9 @@ missing_r_juni_rt_000530 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000530 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000530 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000530 if {
 	count(missing_r_juni_rt_000530) == 0
 	_full
@@ -7186,6 +7453,7 @@ r_juni_rt_000530 if {
 		_rt_eff_on(x, "enforce-first-as")
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juni_rt_000530) == 0
 }
 
 default fna_r_juni_rt_000530 := false
@@ -7196,6 +7464,7 @@ fna_r_juni_rt_000530 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juni_rt_000530) == 0
 }
 
 status_r_juni_rt_000530 := "Open" if not _config_readable
@@ -7217,7 +7486,7 @@ else := "JUNI-RT-000530: Not_a_Finding" if r_juni_rt_000530
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000530", concat(", ", missing_r_juni_rt_000530)]) if count(missing_r_juni_rt_000530) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); enforce-first-as must be set (bgp, group or neighbor) for every eBGP neighbor", ["JUNI-RT-000530", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000530", concat(", ", sort([g | some g in groups_r_juni_rt_000530]))]) if count(groups_r_juni_rt_000530) > 0
 
 else := "JUNI-RT-000530: check failed — enforce-first-as must be set (bgp, group or neighbor) for every eBGP neighbor"
 
@@ -7233,12 +7502,16 @@ finding_r_juni_rt_000530 := {
 
 # JUNI-RT-000535 | V-217059 | CAT III | machine+attestation
 # reads: CE neighbors' import policies, policy-options.as-path
-missing_r_juni_rt_000535 := [concat(".", p) | some p in [["config"], ["declared", "ce_bgp_neighbors"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juni_rt_000535 := [concat(".", p) | some p in [["config"], ["declared", "ce_bgp_neighbors"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000535 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000535 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000535 if {
 	count(missing_r_juni_rt_000535) == 0
+	_full
 	_rt_ce_declared_ok
 	every x in _rt_ce_nbrs {
 		_rt_allow_list_pol(_rt_pols(x, "import"), "as-path")
@@ -7246,6 +7519,7 @@ r_juni_rt_000535 if {
 	input.attest.ce_as_path_matches_customer == true
 	count(_rt_decl_list("ce_bgp_neighbors")) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000535) == 0
 }
 
 default na_r_juni_rt_000535 := false
@@ -7285,7 +7559,7 @@ else := "JUNI-RT-000535: Not_a_Finding" if r_juni_rt_000535
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000535", concat(", ", missing_r_juni_rt_000535)]) if count(missing_r_juni_rt_000535) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE BGP neighbor must import through a policy accepting from an as-path and rejecting all else; and input.attest.ce_as_path_matches_customer must be true (each as-path expression matches only that customer's AS)", ["JUNI-RT-000535", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000535", concat(", ", sort([g | some g in groups_r_juni_rt_000535]))]) if count(groups_r_juni_rt_000535) > 0
 
 else := "JUNI-RT-000535: check failed — every declared CE BGP neighbor must import through a policy accepting from an as-path and rejecting all else; and input.attest.ce_as_path_matches_customer must be true (each as-path expression matches only that customer's AS)"
 
@@ -7305,6 +7579,9 @@ missing_r_juni_rt_000540 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000540 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000540 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000540 if {
 	count(missing_r_juni_rt_000540) == 0
 	_full
@@ -7312,6 +7589,7 @@ r_juni_rt_000540 if {
 		_rt_plim_ok(x)
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juni_rt_000540) == 0
 }
 
 default fna_r_juni_rt_000540 := false
@@ -7322,6 +7600,7 @@ fna_r_juni_rt_000540 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juni_rt_000540) == 0
 }
 
 status_r_juni_rt_000540 := "Open" if not _config_readable
@@ -7343,7 +7622,7 @@ else := "JUNI-RT-000540: Not_a_Finding" if r_juni_rt_000540
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000540", concat(", ", missing_r_juni_rt_000540)]) if count(missing_r_juni_rt_000540) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor must have prefix-limit or accepted-prefix-limit maximum on each unicast family", ["JUNI-RT-000540", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000540", concat(", ", sort([g | some g in groups_r_juni_rt_000540]))]) if count(groups_r_juni_rt_000540) > 0
 
 else := "JUNI-RT-000540: check failed — every eBGP neighbor must have prefix-limit or accepted-prefix-limit maximum on each unicast family"
 
@@ -7363,6 +7642,9 @@ missing_r_juni_rt_000550 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000550 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000550 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000550 if {
 	count(missing_r_juni_rt_000550) == 0
 	_full
@@ -7371,6 +7653,7 @@ r_juni_rt_000550 if {
 	}
 	count(_rt_ebgp_nbrs) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000550) == 0
 }
 
 default na_r_juni_rt_000550 := false
@@ -7387,6 +7670,7 @@ fna_r_juni_rt_000550 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juni_rt_000550) == 0
 }
 
 status_r_juni_rt_000550 := "Open" if not _config_readable
@@ -7412,7 +7696,7 @@ else := "JUNI-RT-000550: Not_a_Finding" if r_juni_rt_000550
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000550", concat(", ", missing_r_juni_rt_000550)]) if count(missing_r_juni_rt_000550) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's import chain must reject route-filter 0.0.0.0/0 prefix-length-range /N-/32 with N <= 25", ["JUNI-RT-000550", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000550", concat(", ", sort([g | some g in groups_r_juni_rt_000550]))]) if count(groups_r_juni_rt_000550) > 0
 
 else := "JUNI-RT-000550: check failed — every eBGP neighbor's import chain must reject route-filter 0.0.0.0/0 prefix-length-range /N-/32 with N <= 25"
 
@@ -7432,6 +7716,9 @@ missing_r_juni_rt_000560 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000560 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000560 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000560 if {
 	count(missing_r_juni_rt_000560) == 0
 	_full
@@ -7439,6 +7726,7 @@ r_juni_rt_000560 if {
 		_rt_eff(x, "local-address") in _rt_lo_addrs
 	}
 	count(_rt_ibgp_nbrs) > 0
+	count(groups_r_juni_rt_000560) == 0
 }
 
 default fna_r_juni_rt_000560 := false
@@ -7449,6 +7737,7 @@ fna_r_juni_rt_000560 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ibgp_nbrs) == 0
+	count(groups_r_juni_rt_000560) == 0
 }
 
 status_r_juni_rt_000560 := "Open" if not _config_readable
@@ -7470,7 +7759,7 @@ else := "JUNI-RT-000560: Not_a_Finding" if r_juni_rt_000560
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000560", concat(", ", missing_r_juni_rt_000560)]) if count(missing_r_juni_rt_000560) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every iBGP neighbor's local-address must be a lo0 address", ["JUNI-RT-000560", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000560", concat(", ", sort([g | some g in groups_r_juni_rt_000560]))]) if count(groups_r_juni_rt_000560) > 0
 
 else := "JUNI-RT-000560: check failed — every iBGP neighbor's local-address must be a lo0 address"
 
@@ -7490,11 +7779,15 @@ missing_r_juni_rt_000570 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000570 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000570 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance", "routing-options/router-id"})
+
 r_juni_rt_000570 if {
 	count(missing_r_juni_rt_000570) == 0
 	_full
 	_rt_ldp_lo
 	_rt_uses("ldp")
+	count(groups_r_juni_rt_000570) == 0
 }
 
 default fna_r_juni_rt_000570 := false
@@ -7504,6 +7797,7 @@ fna_r_juni_rt_000570 if {
 	_rt_roots_ok
 	_rt_proto_typed("ldp")
 	not _rt_uses("ldp")
+	count(groups_r_juni_rt_000570) == 0
 }
 
 status_r_juni_rt_000570 := "Open" if not _config_readable
@@ -7525,7 +7819,7 @@ else := "JUNI-RT-000570: Not_a_Finding" if r_juni_rt_000570
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000570", concat(", ", missing_r_juni_rt_000570)]) if count(missing_r_juni_rt_000570) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); with LDP: lo0 has an inet address, router-id (if set) is a lo0 address, and LDP transport-address is router-id or a lo0 address", ["JUNI-RT-000570", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000570", concat(", ", sort([g | some g in groups_r_juni_rt_000570]))]) if count(groups_r_juni_rt_000570) > 0
 
 else := "JUNI-RT-000570: check failed — with LDP: lo0 has an inet address, router-id (if set) is a lo0 address, and LDP transport-address is router-id or a lo0 address"
 
@@ -7545,11 +7839,15 @@ missing_r_juni_rt_000580 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000580 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000580 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000580 if {
 	count(missing_r_juni_rt_000580) == 0
 	_full
 	_rt_ldp_sync
 	_rt_uses("ldp")
+	count(groups_r_juni_rt_000580) == 0
 }
 
 default fna_r_juni_rt_000580 := false
@@ -7559,6 +7857,7 @@ fna_r_juni_rt_000580 if {
 	_rt_roots_ok
 	_rt_proto_typed("ldp")
 	not _rt_uses("ldp")
+	count(groups_r_juni_rt_000580) == 0
 }
 
 status_r_juni_rt_000580 := "Open" if not _config_readable
@@ -7580,7 +7879,7 @@ else := "JUNI-RT-000580: Not_a_Finding" if r_juni_rt_000580
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000580", concat(", ", missing_r_juni_rt_000580)]) if count(missing_r_juni_rt_000580) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every OSPF/IS-IS interface that also runs LDP must have ldp-synchronization", ["JUNI-RT-000580", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000580", concat(", ", sort([g | some g in groups_r_juni_rt_000580]))]) if count(groups_r_juni_rt_000580) > 0
 
 else := "JUNI-RT-000580: check failed — every OSPF/IS-IS interface that also runs LDP must have ldp-synchronization"
 
@@ -7600,11 +7899,15 @@ missing_r_juni_rt_000590 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000590 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000590 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000590 if {
 	count(missing_r_juni_rt_000590) == 0
 	_full
 	_rt_rsvp_rr
 	_rt_uses("rsvp")
+	count(groups_r_juni_rt_000590) == 0
 }
 
 default fna_r_juni_rt_000590 := false
@@ -7614,6 +7917,7 @@ fna_r_juni_rt_000590 if {
 	_rt_roots_ok
 	_rt_proto_typed("rsvp")
 	not _rt_uses("rsvp")
+	count(groups_r_juni_rt_000590) == 0
 }
 
 status_r_juni_rt_000590 := "Open" if not _config_readable
@@ -7635,7 +7939,7 @@ else := "JUNI-RT-000590: Not_a_Finding" if r_juni_rt_000590
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000590", concat(", ", missing_r_juni_rt_000590)]) if count(missing_r_juni_rt_000590) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every RSVP interface must have aggregate and reliable", ["JUNI-RT-000590", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000590", concat(", ", sort([g | some g in groups_r_juni_rt_000590]))]) if count(groups_r_juni_rt_000590) > 0
 
 else := "JUNI-RT-000590: check failed — every RSVP interface must have aggregate and reliable"
 
@@ -7655,11 +7959,15 @@ missing_r_juni_rt_000600 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000600 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000600 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000600 if {
 	count(missing_r_juni_rt_000600) == 0
 	_full
 	_rt_mpls_no_ttl
 	_rt_uses("mpls")
+	count(groups_r_juni_rt_000600) == 0
 }
 
 default fna_r_juni_rt_000600 := false
@@ -7669,6 +7977,7 @@ fna_r_juni_rt_000600 if {
 	_rt_roots_ok
 	_rt_proto_typed("mpls")
 	not _rt_uses("mpls")
+	count(groups_r_juni_rt_000600) == 0
 }
 
 status_r_juni_rt_000600 := "Open" if not _config_readable
@@ -7690,7 +7999,7 @@ else := "JUNI-RT-000600: Not_a_Finding" if r_juni_rt_000600
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000600", concat(", ", missing_r_juni_rt_000600)]) if count(missing_r_juni_rt_000600) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MPLS stanza must have no-propagate-ttl", ["JUNI-RT-000600", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000600", concat(", ", sort([g | some g in groups_r_juni_rt_000600]))]) if count(groups_r_juni_rt_000600) > 0
 
 else := "JUNI-RT-000600: check failed — every MPLS stanza must have no-propagate-ttl"
 
@@ -7706,16 +8015,21 @@ finding_r_juni_rt_000600 := {
 
 # JUNI-RT-000610 | V-217067 | CAT I | machine
 # reads: routing-instances.instance[].interface, declared.vrf_plan
-missing_r_juni_rt_000610 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juni_rt_000610 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000610 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000610 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000610 if {
 	count(missing_r_juni_rt_000610) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_vrf_bound
 	_rt_pe
+	count(groups_r_juni_rt_000610) == 0
 }
 
 default fna_r_juni_rt_000610 := false
@@ -7726,6 +8040,7 @@ fna_r_juni_rt_000610 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
+	count(groups_r_juni_rt_000610) == 0
 }
 
 status_r_juni_rt_000610 := "Open" if not _config_readable
@@ -7747,7 +8062,7 @@ else := "JUNI-RT-000610: Not_a_Finding" if r_juni_rt_000610
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000610", concat(", ", missing_r_juni_rt_000610)]) if count(missing_r_juni_rt_000610) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPN instance must be in declared.vrf_plan, every planned instance configured, interfaces equal to the plan", ["JUNI-RT-000610", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000610", concat(", ", sort([g | some g in groups_r_juni_rt_000610]))]) if count(groups_r_juni_rt_000610) > 0
 
 else := "JUNI-RT-000610: check failed — every VPN instance must be in declared.vrf_plan, every planned instance configured, interfaces equal to the plan"
 
@@ -7763,12 +8078,16 @@ finding_r_juni_rt_000610 := {
 
 # JUNI-RT-000620 | V-217068 | CAT I | machine
 # reads: routing-instances.instance[].vrf-target
-missing_r_juni_rt_000620 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juni_rt_000620 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000620 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000620 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000620 if {
 	count(missing_r_juni_rt_000620) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_plan_covers
@@ -7776,6 +8095,7 @@ r_juni_rt_000620 if {
 		_rt_rt_ok(ri)
 	}
 	_rt_pe
+	count(groups_r_juni_rt_000620) == 0
 }
 
 default fna_r_juni_rt_000620 := false
@@ -7786,6 +8106,7 @@ fna_r_juni_rt_000620 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
+	count(groups_r_juni_rt_000620) == 0
 }
 
 status_r_juni_rt_000620 := "Open" if not _config_readable
@@ -7807,7 +8128,7 @@ else := "JUNI-RT-000620: Not_a_Finding" if r_juni_rt_000620
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000620", concat(", ", missing_r_juni_rt_000620)]) if count(missing_r_juni_rt_000620) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPN instance's vrf-target must equal its declared route_target", ["JUNI-RT-000620", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000620", concat(", ", sort([g | some g in groups_r_juni_rt_000620]))]) if count(groups_r_juni_rt_000620) > 0
 
 else := "JUNI-RT-000620: check failed — every VPN instance's vrf-target must equal its declared route_target"
 
@@ -7823,12 +8144,16 @@ finding_r_juni_rt_000620 := {
 
 # JUNI-RT-000630 | V-217069 | CAT II | machine
 # reads: routing-instances.instance[].route-distinguisher
-missing_r_juni_rt_000630 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juni_rt_000630 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000630 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000630 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000630 if {
 	count(missing_r_juni_rt_000630) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_plan_covers
@@ -7836,6 +8161,7 @@ r_juni_rt_000630 if {
 		_rt_rd_ok(ri)
 	}
 	_rt_pe
+	count(groups_r_juni_rt_000630) == 0
 }
 
 default fna_r_juni_rt_000630 := false
@@ -7846,6 +8172,7 @@ fna_r_juni_rt_000630 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
+	count(groups_r_juni_rt_000630) == 0
 }
 
 status_r_juni_rt_000630 := "Open" if not _config_readable
@@ -7867,7 +8194,7 @@ else := "JUNI-RT-000630: Not_a_Finding" if r_juni_rt_000630
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000630", concat(", ", missing_r_juni_rt_000630)]) if count(missing_r_juni_rt_000630) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPN instance's route-distinguisher must equal its declared route_distinguisher", ["JUNI-RT-000630", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000630", concat(", ", sort([g | some g in groups_r_juni_rt_000630]))]) if count(groups_r_juni_rt_000630) > 0
 
 else := "JUNI-RT-000630: check failed — every VPN instance's route-distinguisher must equal its declared route_distinguisher"
 
@@ -7887,11 +8214,15 @@ missing_r_juni_rt_000640 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000640 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000640 := _hidden_in_groups({"protocols", "routing-instances/instance", "security/authentication-key-chains/key-chain"})
+
 r_juni_rt_000640 if {
 	count(missing_r_juni_rt_000640) == 0
 	_full
 	_rt_tldp_auth
 	count(_rt_tldp_peers) > 0
+	count(groups_r_juni_rt_000640) == 0
 }
 
 default fna_r_juni_rt_000640 := false
@@ -7901,6 +8232,7 @@ fna_r_juni_rt_000640 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	count(_rt_tldp_peers) == 0
+	count(groups_r_juni_rt_000640) == 0
 }
 
 status_r_juni_rt_000640 := "Open" if not _config_readable
@@ -7922,7 +8254,7 @@ else := "JUNI-RT-000640: Not_a_Finding" if r_juni_rt_000640
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000640", concat(", ", missing_r_juni_rt_000640)]) if count(missing_r_juni_rt_000640) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every targeted LDP peer (l2circuit / LDP VPLS neighbor) must have an LDP session with a key chain and authentication-algorithm hmac-sha-1-96 or aes-128-cmac-96", ["JUNI-RT-000640", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000640", concat(", ", sort([g | some g in groups_r_juni_rt_000640]))]) if count(groups_r_juni_rt_000640) > 0
 
 else := "JUNI-RT-000640: check failed — every targeted LDP peer (l2circuit / LDP VPLS neighbor) must have an LDP session with a key chain and authentication-algorithm hmac-sha-1-96 or aes-128-cmac-96"
 
@@ -7942,6 +8274,9 @@ missing_r_juni_rt_000650 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000650 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000650 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000650 if {
 	count(missing_r_juni_rt_000650) == 0
 	_full
@@ -7950,6 +8285,7 @@ r_juni_rt_000650 if {
 	_rt_l2c_plan
 	_rt_vc_ok
 	_rt_pe
+	count(groups_r_juni_rt_000650) == 0
 }
 
 default fna_r_juni_rt_000650 := false
@@ -7960,6 +8296,7 @@ fna_r_juni_rt_000650 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
+	count(groups_r_juni_rt_000650) == 0
 }
 
 status_r_juni_rt_000650 := "Open" if not _config_readable
@@ -7981,7 +8318,7 @@ else := "JUNI-RT-000650: Not_a_Finding" if r_juni_rt_000650
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000650", concat(", ", missing_r_juni_rt_000650)]) if count(missing_r_juni_rt_000650) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every l2circuit interface must match declared.l2circuit_plan (neighbor, VC ID) and every planned circuit be configured", ["JUNI-RT-000650", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000650", concat(", ", sort([g | some g in groups_r_juni_rt_000650]))]) if count(groups_r_juni_rt_000650) > 0
 
 else := "JUNI-RT-000650: check failed — every l2circuit interface must match declared.l2circuit_plan (neighbor, VC ID) and every planned circuit be configured"
 
@@ -7997,12 +8334,16 @@ finding_r_juni_rt_000650 := {
 
 # JUNI-RT-000660 | V-217072 | CAT I | machine
 # reads: routing-instances vpls vpls-id, interface
-missing_r_juni_rt_000660 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juni_rt_000660 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000660 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000660 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000660 if {
 	count(missing_r_juni_rt_000660) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_plan_covers
@@ -8011,6 +8352,7 @@ r_juni_rt_000660 if {
 		_rt_ri_ifs(ri) == _rt_plan_ifs(_name(ri))
 	}
 	_rt_pe
+	count(groups_r_juni_rt_000660) == 0
 }
 
 default fna_r_juni_rt_000660 := false
@@ -8021,6 +8363,7 @@ fna_r_juni_rt_000660 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
+	count(groups_r_juni_rt_000660) == 0
 }
 
 status_r_juni_rt_000660 := "Open" if not _config_readable
@@ -8042,7 +8385,7 @@ else := "JUNI-RT-000660: Not_a_Finding" if r_juni_rt_000660
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000660", concat(", ", missing_r_juni_rt_000660)]) if count(missing_r_juni_rt_000660) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance's vpls-id and attachment interfaces must equal the declared plan", ["JUNI-RT-000660", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000660", concat(", ", sort([g | some g in groups_r_juni_rt_000660]))]) if count(groups_r_juni_rt_000660) > 0
 
 else := "JUNI-RT-000660: check failed — every VPLS instance's vpls-id and attachment interfaces must equal the declared plan"
 
@@ -8062,6 +8405,9 @@ missing_r_juni_rt_000680 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000680 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000680 := _hidden_in_groups({"firewall/family/vpls/filter", "firewall/policer", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000680 if {
 	count(missing_r_juni_rt_000680) == 0
 	_full
@@ -8069,6 +8415,7 @@ r_juni_rt_000680 if {
 		_rt_storm(ri)
 	}
 	count(_rt_vpls_ris) > 0
+	count(groups_r_juni_rt_000680) == 0
 }
 
 default fna_r_juni_rt_000680 := false
@@ -8077,6 +8424,7 @@ fna_r_juni_rt_000680 if {
 	_na_evidence
 	_rt_roots_ok
 	count(_rt_vpls_ris) == 0
+	count(groups_r_juni_rt_000680) == 0
 }
 
 status_r_juni_rt_000680 := "Open" if not _config_readable
@@ -8098,7 +8446,7 @@ else := "JUNI-RT-000680: Not_a_Finding" if r_juni_rt_000680
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000680", concat(", ", missing_r_juni_rt_000680)]) if count(missing_r_juni_rt_000680) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance must have a flood input filter policing broadcast, multicast and unknown-unicast with configured policers", ["JUNI-RT-000680", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000680", concat(", ", sort([g | some g in groups_r_juni_rt_000680]))]) if count(groups_r_juni_rt_000680) > 0
 
 else := "JUNI-RT-000680: check failed — every VPLS instance must have a flood input filter policing broadcast, multicast and unknown-unicast with configured policers"
 
@@ -8118,6 +8466,9 @@ missing_r_juni_rt_000690 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000690 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000690 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000690 if {
 	count(missing_r_juni_rt_000690) == 0
 	_full
@@ -8125,6 +8476,7 @@ r_juni_rt_000690 if {
 		_on_in(ri, ["protocols", "pim-snooping"])
 	}
 	count(_rt_vpls_ris) > 0
+	count(groups_r_juni_rt_000690) == 0
 }
 
 default fna_r_juni_rt_000690 := false
@@ -8133,6 +8485,7 @@ fna_r_juni_rt_000690 if {
 	_na_evidence
 	_rt_roots_ok
 	count(_rt_vpls_ris) == 0
+	count(groups_r_juni_rt_000690) == 0
 }
 
 status_r_juni_rt_000690 := "Open" if not _config_readable
@@ -8154,7 +8507,7 @@ else := "JUNI-RT-000690: Not_a_Finding" if r_juni_rt_000690
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000690", concat(", ", missing_r_juni_rt_000690)]) if count(missing_r_juni_rt_000690) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance must have protocols pim-snooping", ["JUNI-RT-000690", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000690", concat(", ", sort([g | some g in groups_r_juni_rt_000690]))]) if count(groups_r_juni_rt_000690) > 0
 
 else := "JUNI-RT-000690: check failed — every VPLS instance must have protocols pim-snooping"
 
@@ -8174,6 +8527,9 @@ missing_r_juni_rt_000700 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000700 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000700 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000700 if {
 	count(missing_r_juni_rt_000700) == 0
 	_full
@@ -8181,6 +8537,7 @@ r_juni_rt_000700 if {
 		_rt_mac_limit(ri)
 	}
 	count(_rt_vpls_ris) > 0
+	count(groups_r_juni_rt_000700) == 0
 }
 
 default fna_r_juni_rt_000700 := false
@@ -8189,6 +8546,7 @@ fna_r_juni_rt_000700 if {
 	_na_evidence
 	_rt_roots_ok
 	count(_rt_vpls_ris) == 0
+	count(groups_r_juni_rt_000700) == 0
 }
 
 status_r_juni_rt_000700 := "Open" if not _config_readable
@@ -8210,7 +8568,7 @@ else := "JUNI-RT-000700: Not_a_Finding" if r_juni_rt_000700
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000700", concat(", ", missing_r_juni_rt_000700)]) if count(missing_r_juni_rt_000700) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance must set protocols vpls mac-table-size", ["JUNI-RT-000700", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000700", concat(", ", sort([g | some g in groups_r_juni_rt_000700]))]) if count(groups_r_juni_rt_000700) > 0
 
 else := "JUNI-RT-000700: check failed — every VPLS instance must set protocols vpls mac-table-size"
 
@@ -8226,12 +8584,16 @@ finding_r_juni_rt_000700 := {
 
 # JUNI-RT-000710 | V-217076 | CAT I | machine
 # reads: CE-facing inbound filters, declared.core_prefixes
-missing_r_juni_rt_000710 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["declared", "core_prefixes"]]; not _collected(p)]
+missing_r_juni_rt_000710 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["declared", "core_prefixes"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000710 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000710 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000710 if {
 	count(missing_r_juni_rt_000710) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
@@ -8239,6 +8601,7 @@ r_juni_rt_000710 if {
 		_rt_core_blocked(n)
 	}
 	_rt_pe
+	count(groups_r_juni_rt_000710) == 0
 }
 
 default fna_r_juni_rt_000710 := false
@@ -8249,6 +8612,7 @@ fna_r_juni_rt_000710 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
+	count(groups_r_juni_rt_000710) == 0
 }
 
 status_r_juni_rt_000710 := "Open" if not _config_readable
@@ -8270,7 +8634,7 @@ else := "JUNI-RT-000710: Not_a_Finding" if r_juni_rt_000710
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000710", concat(", ", missing_r_juni_rt_000710)]) if count(missing_r_juni_rt_000710) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE-facing interface's inbound filter must discard and log destinations covering every declared core prefix before any permit", ["JUNI-RT-000710", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000710", concat(", ", sort([g | some g in groups_r_juni_rt_000710]))]) if count(groups_r_juni_rt_000710) > 0
 
 else := "JUNI-RT-000710: check failed — every declared CE-facing interface's inbound filter must discard and log destinations covering every declared core prefix before any permit"
 
@@ -8286,12 +8650,16 @@ finding_r_juni_rt_000710 := {
 
 # JUNI-RT-000720 | V-217077 | CAT II | machine
 # reads: CE-facing family inet rpf-check
-missing_r_juni_rt_000720 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000720 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000720 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000720 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000720 if {
 	count(missing_r_juni_rt_000720) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
@@ -8299,6 +8667,7 @@ r_juni_rt_000720 if {
 		_rt_loose(n)
 	}
 	_rt_pe
+	count(groups_r_juni_rt_000720) == 0
 }
 
 default fna_r_juni_rt_000720 := false
@@ -8309,6 +8678,7 @@ fna_r_juni_rt_000720 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
+	count(groups_r_juni_rt_000720) == 0
 }
 
 status_r_juni_rt_000720 := "Open" if not _config_readable
@@ -8330,7 +8700,7 @@ else := "JUNI-RT-000720: Not_a_Finding" if r_juni_rt_000720
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000720", concat(", ", missing_r_juni_rt_000720)]) if count(missing_r_juni_rt_000720) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE-facing interface must have rpf-check mode loose", ["JUNI-RT-000720", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000720", concat(", ", sort([g | some g in groups_r_juni_rt_000720]))]) if count(groups_r_juni_rt_000720) > 0
 
 else := "JUNI-RT-000720: check failed — every declared CE-facing interface must have rpf-check mode loose"
 
@@ -8346,12 +8716,16 @@ finding_r_juni_rt_000720 := {
 
 # JUNI-RT-000730 | V-217078 | CAT II | machine
 # reads: CE-facing inbound filters
-missing_r_juni_rt_000730 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000730 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000730 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000730 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000730 if {
 	count(missing_r_juni_rt_000730) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
@@ -8359,6 +8733,7 @@ r_juni_rt_000730 if {
 		_rt_ipopt_drop(n)
 	}
 	_rt_pe
+	count(groups_r_juni_rt_000730) == 0
 }
 
 default fna_r_juni_rt_000730 := false
@@ -8369,6 +8744,7 @@ fna_r_juni_rt_000730 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
+	count(groups_r_juni_rt_000730) == 0
 }
 
 status_r_juni_rt_000730 := "Open" if not _config_readable
@@ -8390,7 +8766,7 @@ else := "JUNI-RT-000730: Not_a_Finding" if r_juni_rt_000730
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000730", concat(", ", missing_r_juni_rt_000730)]) if count(missing_r_juni_rt_000730) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE-facing interface's inbound filter must discard/reject ip-options any before any permit", ["JUNI-RT-000730", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000730", concat(", ", sort([g | some g in groups_r_juni_rt_000730]))]) if count(groups_r_juni_rt_000730) > 0
 
 else := "JUNI-RT-000730: check failed — every declared CE-facing interface's inbound filter must discard/reject ip-options any before any permit"
 
@@ -8406,17 +8782,22 @@ finding_r_juni_rt_000730 := {
 
 # JUNI-RT-000740 | V-217079 | CAT III | machine+attestation
 # reads: class-of-service.interfaces
-missing_r_juni_rt_000740 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juni_rt_000740 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000740 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000740 := _hidden_in_groups({"class-of-service/interfaces", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000740 if {
 	count(missing_r_juni_rt_000740) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_ba_all
 	input.attest.qos_per_gtp_0009 == true
 	_rt_pe
+	count(groups_r_juni_rt_000740) == 0
 }
 
 default fna_r_juni_rt_000740 := false
@@ -8427,6 +8808,7 @@ fna_r_juni_rt_000740 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe
+	count(groups_r_juni_rt_000740) == 0
 }
 
 status_r_juni_rt_000740 := "Open" if not _config_readable
@@ -8448,7 +8830,7 @@ else := "JUNI-RT-000740: Not_a_Finding" if r_juni_rt_000740
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000740", concat(", ", missing_r_juni_rt_000740)]) if count(missing_r_juni_rt_000740) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every interface must have a BA classifier (class-of-service interfaces, or all); and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))", ["JUNI-RT-000740", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000740", concat(", ", sort([g | some g in groups_r_juni_rt_000740]))]) if count(groups_r_juni_rt_000740) > 0
 
 else := "JUNI-RT-000740: check failed — every interface must have a BA classifier (class-of-service interfaces, or all); and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))"
 
@@ -8504,8 +8886,6 @@ else := "JUNI-RT-000750: Not_a_Finding" if r_juni_rt_000750
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000750", concat(", ", missing_r_juni_rt_000750)]) if count(missing_r_juni_rt_000750) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); a P router must have a BA classifier on every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))", ["JUNI-RT-000750", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
-
 else := "JUNI-RT-000750: check failed — a P router must have a BA classifier on every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))"
 
 finding_r_juni_rt_000750 := {
@@ -8520,25 +8900,32 @@ finding_r_juni_rt_000750 := {
 
 # JUNI-RT-000770 | V-217081 | CAT II | machine
 # reads: class-of-service, firewall MF classifier
-missing_r_juni_rt_000770 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "core_facing_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000770 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "core_facing_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000770 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000770 := _hidden_in_groups({"class-of-service/classifiers/dscp", "class-of-service/forwarding-classes/class", "class-of-service/forwarding-classes/queue", "class-of-service/interfaces", "class-of-service/rewrite-rules/dscp", "class-of-service/scheduler-maps", "class-of-service/schedulers", "firewall/family", "firewall/filter", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000770 if {
 	count(missing_r_juni_rt_000770) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_pe
 	_rt_scavenger_pe
 	_rt_pe_or_p
+	count(groups_r_juni_rt_000770) == 0
 }
 
 r_juni_rt_000770 if {
 	count(missing_r_juni_rt_000770) == 0
+	_full
 	is_array(input.declared.router_roles)
 	not _rt_pe
 	_rt_role("p")
 	_rt_scavenger_p
 	_rt_pe_or_p
+	count(groups_r_juni_rt_000770) == 0
 }
 
 default fna_r_juni_rt_000770 := false
@@ -8549,6 +8936,7 @@ fna_r_juni_rt_000770 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _rt_pe_or_p
+	count(groups_r_juni_rt_000770) == 0
 }
 
 status_r_juni_rt_000770 := "Open" if not _config_readable
@@ -8570,7 +8958,7 @@ else := "JUNI-RT-000770: Not_a_Finding" if r_juni_rt_000770
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000770", concat(", ", missing_r_juni_rt_000770)]) if count(missing_r_juni_rt_000770) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); forwarding class CS1; PE: MF classifier (dscp cs1 -> CS1), CS1 BA classifier, scheduler-map and rewrite rule on every declared core-facing interface; P: CS1 BA classifier on every interface", ["JUNI-RT-000770", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000770", concat(", ", sort([g | some g in groups_r_juni_rt_000770]))]) if count(groups_r_juni_rt_000770) > 0
 
 else := "JUNI-RT-000770: check failed — forwarding class CS1; PE: MF classifier (dscp cs1 -> CS1), CS1 BA classifier, scheduler-map and rewrite rule on every declared core-facing interface; P: CS1 BA classifier on every interface"
 
@@ -8590,12 +8978,16 @@ missing_r_juni_rt_000780 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000780 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000780 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000780 if {
 	count(missing_r_juni_rt_000780) == 0
 	_full
 	every e in _rt_pim_ifs {
 		_rt_pim_if_ok(e)
 	}
+	count(groups_r_juni_rt_000780) == 0
 }
 
 status_r_juni_rt_000780 := "Open" if not _config_readable
@@ -8613,7 +9005,7 @@ else := "JUNI-RT-000780: Not_a_Finding" if r_juni_rt_000780
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000780", concat(", ", missing_r_juni_rt_000780)]) if count(missing_r_juni_rt_000780) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); PIM may be enabled only on declared multicast interfaces (no interface all)", ["JUNI-RT-000780", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000780", concat(", ", sort([g | some g in groups_r_juni_rt_000780]))]) if count(groups_r_juni_rt_000780) > 0
 
 else := "JUNI-RT-000780: check failed — PIM may be enabled only on declared multicast interfaces (no interface all)"
 
@@ -8633,6 +9025,9 @@ missing_r_juni_rt_000790 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000790 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000790 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000790 if {
 	count(missing_r_juni_rt_000790) == 0
 	_full
@@ -8641,6 +9036,7 @@ r_juni_rt_000790 if {
 	}
 	_rt_uses("pim")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juni_rt_000790) == 0
 }
 
 default na_r_juni_rt_000790 := false
@@ -8656,6 +9052,7 @@ fna_r_juni_rt_000790 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_uses("pim")
+	count(groups_r_juni_rt_000790) == 0
 }
 
 status_r_juni_rt_000790 := "Open" if not _config_readable
@@ -8681,7 +9078,7 @@ else := "JUNI-RT-000790: Not_a_Finding" if r_juni_rt_000790
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000790", concat(", ", missing_r_juni_rt_000790)]) if count(missing_r_juni_rt_000790) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every enabled PIM interface must have a neighbor-policy naming a configured policy", ["JUNI-RT-000790", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000790", concat(", ", sort([g | some g in groups_r_juni_rt_000790]))]) if count(groups_r_juni_rt_000790) > 0
 
 else := "JUNI-RT-000790: check failed — every enabled PIM interface must have a neighbor-policy naming a configured policy"
 
@@ -8697,16 +9094,21 @@ finding_r_juni_rt_000790 := {
 
 # JUNI-RT-000800 | V-217084 | CAT III | machine
 # reads: routing-options.multicast.scope[]
-missing_r_juni_rt_000800 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juni_rt_000800 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000800 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000800 := _hidden_in_groups({"routing-options/multicast/scope"})
+
 r_juni_rt_000800 if {
 	count(missing_r_juni_rt_000800) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("multicast_edge")
 	_rt_admin_scope
 	_rt_role("multicast_edge")
+	count(groups_r_juni_rt_000800) == 0
 }
 
 default fna_r_juni_rt_000800 := false
@@ -8736,7 +9138,7 @@ else := "JUNI-RT-000800: Not_a_Finding" if r_juni_rt_000800
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000800", concat(", ", missing_r_juni_rt_000800)]) if count(missing_r_juni_rt_000800) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); a multicast domain edge router must have a routing-options multicast scope for 239.0.0.0/8 on interfaces", ["JUNI-RT-000800", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000800", concat(", ", sort([g | some g in groups_r_juni_rt_000800]))]) if count(groups_r_juni_rt_000800) > 0
 
 else := "JUNI-RT-000800: check failed — a multicast domain edge router must have a routing-options multicast scope for 239.0.0.0/8 on interfaces"
 
@@ -8756,6 +9158,9 @@ missing_r_juni_rt_000810 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000810 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000810 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000810 if {
 	count(missing_r_juni_rt_000810) == 0
 	_full
@@ -8771,6 +9176,7 @@ fna_r_juni_rt_000810 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juni_rt_000810) == 0
 }
 
 status_r_juni_rt_000810 := "Open" if not _config_readable
@@ -8792,7 +9198,7 @@ else := "JUNI-RT-000810: Not_a_Finding" if r_juni_rt_000810
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000810", concat(", ", missing_r_juni_rt_000810)]) if count(missing_r_juni_rt_000810) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP (pim rp local) must set routing-options multicast forwarding-cache threshold suppress", ["JUNI-RT-000810", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000810", concat(", ", sort([g | some g in groups_r_juni_rt_000810]))]) if count(groups_r_juni_rt_000810) > 0
 
 else := "JUNI-RT-000810: check failed — an RP (pim rp local) must set routing-options multicast forwarding-cache threshold suppress"
 
@@ -8812,11 +9218,15 @@ missing_r_juni_rt_000820 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000820 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000820 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000820 if {
 	count(missing_r_juni_rt_000820) == 0
 	_full
 	_rt_rp_register_ok
 	_rt_rp
+	count(groups_r_juni_rt_000820) == 0
 }
 
 default fna_r_juni_rt_000820 := false
@@ -8826,6 +9236,7 @@ fna_r_juni_rt_000820 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juni_rt_000820) == 0
 }
 
 status_r_juni_rt_000820 := "Open" if not _config_readable
@@ -8847,7 +9258,7 @@ else := "JUNI-RT-000820: Not_a_Finding" if r_juni_rt_000820
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000820", concat(", ", missing_r_juni_rt_000820)]) if count(missing_r_juni_rt_000820) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP must have an rp-register-policy rejecting bad groups (route-filter) and bad sources (source-address-filter)", ["JUNI-RT-000820", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000820", concat(", ", sort([g | some g in groups_r_juni_rt_000820]))]) if count(groups_r_juni_rt_000820) > 0
 
 else := "JUNI-RT-000820: check failed — an RP must have an rp-register-policy rejecting bad groups (route-filter) and bad sources (source-address-filter)"
 
@@ -8867,6 +9278,9 @@ missing_r_juni_rt_000830 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000830 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000830 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000830 if {
 	count(missing_r_juni_rt_000830) == 0
 	_full
@@ -8874,6 +9288,7 @@ r_juni_rt_000830 if {
 		_rt_rp_join_one(p)
 	}
 	_rt_rp
+	count(groups_r_juni_rt_000830) == 0
 }
 
 default fna_r_juni_rt_000830 := false
@@ -8883,6 +9298,7 @@ fna_r_juni_rt_000830 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juni_rt_000830) == 0
 }
 
 status_r_juni_rt_000830 := "Open" if not _config_readable
@@ -8904,7 +9320,7 @@ else := "JUNI-RT-000830: Not_a_Finding" if r_juni_rt_000830
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000830", concat(", ", missing_r_juni_rt_000830)]) if count(missing_r_juni_rt_000830) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP must have a pim import policy rejecting undesirable groups (route-filter)", ["JUNI-RT-000830", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000830", concat(", ", sort([g | some g in groups_r_juni_rt_000830]))]) if count(groups_r_juni_rt_000830) > 0
 
 else := "JUNI-RT-000830: check failed — an RP must have a pim import policy rejecting undesirable groups (route-filter)"
 
@@ -8924,6 +9340,9 @@ missing_r_juni_rt_000840 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000840 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000840 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000840 if {
 	count(missing_r_juni_rt_000840) == 0
 	_full
@@ -8931,6 +9350,7 @@ r_juni_rt_000840 if {
 		_rt_rp_limit_one(p)
 	}
 	_rt_rp
+	count(groups_r_juni_rt_000840) == 0
 }
 
 default fna_r_juni_rt_000840 := false
@@ -8940,6 +9360,7 @@ fna_r_juni_rt_000840 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juni_rt_000840) == 0
 }
 
 status_r_juni_rt_000840 := "Open" if not _config_readable
@@ -8961,7 +9382,7 @@ else := "JUNI-RT-000840: Not_a_Finding" if r_juni_rt_000840
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000840", concat(", ", missing_r_juni_rt_000840)]) if count(missing_r_juni_rt_000840) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP must set pim rp register-limit maximum", ["JUNI-RT-000840", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000840", concat(", ", sort([g | some g in groups_r_juni_rt_000840]))]) if count(groups_r_juni_rt_000840) > 0
 
 else := "JUNI-RT-000840: check failed — an RP must set pim rp register-limit maximum"
 
@@ -8981,12 +9402,16 @@ missing_r_juni_rt_000850 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000850 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000850 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000850 if {
 	count(missing_r_juni_rt_000850) == 0
 	_full
 	_rt_igmp_filters("route-filter")
 	count(_rt_igmp_ifs) > 0
 	is_boolean(input.declared.multicast_asm)
+	count(groups_r_juni_rt_000850) == 0
 }
 
 default na_r_juni_rt_000850 := false
@@ -9005,6 +9430,7 @@ fna_r_juni_rt_000850 if {
 	_rt_proto_typed("pim")
 	count(_rt_igmp_ifs) == 0
 	not _rt_uses("pim")
+	count(groups_r_juni_rt_000850) == 0
 }
 
 status_r_juni_rt_000850 := "Open" if not _config_readable
@@ -9030,7 +9456,7 @@ else := "JUNI-RT-000850: Not_a_Finding" if r_juni_rt_000850
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000850", concat(", ", missing_r_juni_rt_000850)]) if count(missing_r_juni_rt_000850) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every IGMP/MLD interface must have a group-policy that rejects unapproved groups (route-filter) or accepts only approved ones", ["JUNI-RT-000850", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000850", concat(", ", sort([g | some g in groups_r_juni_rt_000850]))]) if count(groups_r_juni_rt_000850) > 0
 
 else := "JUNI-RT-000850: check failed — every IGMP/MLD interface must have a group-policy that rejects unapproved groups (route-filter) or accepts only approved ones"
 
@@ -9050,12 +9476,16 @@ missing_r_juni_rt_000860 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000860 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000860 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000860 if {
 	count(missing_r_juni_rt_000860) == 0
 	_full
 	_rt_igmp_filters("source-address-filter")
 	count(_rt_igmp_ifs) > 0
 	is_boolean(input.declared.multicast_asm)
+	count(groups_r_juni_rt_000860) == 0
 }
 
 default na_r_juni_rt_000860 := false
@@ -9074,6 +9504,7 @@ fna_r_juni_rt_000860 if {
 	_rt_proto_typed("pim")
 	count(_rt_igmp_ifs) == 0
 	not _rt_uses("pim")
+	count(groups_r_juni_rt_000860) == 0
 }
 
 status_r_juni_rt_000860 := "Open" if not _config_readable
@@ -9099,7 +9530,7 @@ else := "JUNI-RT-000860: Not_a_Finding" if r_juni_rt_000860
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000860", concat(", ", missing_r_juni_rt_000860)]) if count(missing_r_juni_rt_000860) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every IGMP/MLD interface must have a group-policy that rejects unapproved sources (source-address-filter) or accepts only approved ones", ["JUNI-RT-000860", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000860", concat(", ", sort([g | some g in groups_r_juni_rt_000860]))]) if count(groups_r_juni_rt_000860) > 0
 
 else := "JUNI-RT-000860: check failed — every IGMP/MLD interface must have a group-policy that rejects unapproved sources (source-address-filter) or accepts only approved ones"
 
@@ -9119,6 +9550,9 @@ missing_r_juni_rt_000870 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000870 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000870 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000870 if {
 	count(missing_r_juni_rt_000870) == 0
 	_full
@@ -9126,6 +9560,7 @@ r_juni_rt_000870 if {
 		_n_in(e, ["group-limit"]) > 0
 	}
 	count(_rt_igmp_ifs) > 0
+	count(groups_r_juni_rt_000870) == 0
 }
 
 default fna_r_juni_rt_000870 := false
@@ -9137,6 +9572,7 @@ fna_r_juni_rt_000870 if {
 	_rt_proto_typed("pim")
 	count(_rt_igmp_ifs) == 0
 	not _rt_uses("pim")
+	count(groups_r_juni_rt_000870) == 0
 }
 
 status_r_juni_rt_000870 := "Open" if not _config_readable
@@ -9158,7 +9594,7 @@ else := "JUNI-RT-000870: Not_a_Finding" if r_juni_rt_000870
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000870", concat(", ", missing_r_juni_rt_000870)]) if count(missing_r_juni_rt_000870) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every IGMP/MLD interface must set group-limit", ["JUNI-RT-000870", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000870", concat(", ", sort([g | some g in groups_r_juni_rt_000870]))]) if count(groups_r_juni_rt_000870) > 0
 
 else := "JUNI-RT-000870: check failed — every IGMP/MLD interface must set group-limit"
 
@@ -9178,6 +9614,9 @@ missing_r_juni_rt_000880 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000880 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000880 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000880 if {
 	count(missing_r_juni_rt_000880) == 0
 	_full
@@ -9185,6 +9624,7 @@ r_juni_rt_000880 if {
 		_rt_spt_inf(p)
 	}
 	_rt_uses("pim")
+	count(groups_r_juni_rt_000880) == 0
 }
 
 default fna_r_juni_rt_000880 := false
@@ -9194,6 +9634,7 @@ fna_r_juni_rt_000880 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_uses("pim")
+	count(groups_r_juni_rt_000880) == 0
 }
 
 status_r_juni_rt_000880 := "Open" if not _config_readable
@@ -9215,7 +9656,7 @@ else := "JUNI-RT-000880: Not_a_Finding" if r_juni_rt_000880
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000880", concat(", ", missing_r_juni_rt_000880)]) if count(missing_r_juni_rt_000880) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every PIM stanza must set spt-threshold infinity to a configured policy accepting groups/sources", ["JUNI-RT-000880", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000880", concat(", ", sort([g | some g in groups_r_juni_rt_000880]))]) if count(groups_r_juni_rt_000880) > 0
 
 else := "JUNI-RT-000880: check failed — every PIM stanza must set spt-threshold infinity to a configured policy accepting groups/sources"
 
@@ -9235,12 +9676,16 @@ missing_r_juni_rt_000890 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000890 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000890 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000890 if {
 	count(missing_r_juni_rt_000890) == 0
 	_full
 	_rt_uses("msdp")
 	_rt_msdp_lo
 	_rt_uses("msdp")
+	count(groups_r_juni_rt_000890) == 0
 }
 
 default fna_r_juni_rt_000890 := false
@@ -9251,6 +9696,7 @@ fna_r_juni_rt_000890 if {
 	_rt_proto_typed("msdp")
 	_rt_msdp_typed
 	not _rt_uses("msdp")
+	count(groups_r_juni_rt_000890) == 0
 }
 
 status_r_juni_rt_000890 := "Open" if not _config_readable
@@ -9272,7 +9718,7 @@ else := "JUNI-RT-000890: Not_a_Finding" if r_juni_rt_000890
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000890", concat(", ", missing_r_juni_rt_000890)]) if count(missing_r_juni_rt_000890) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); with MSDP, the lo0 inbound filter must drop MSDP (639) from any source other than the configured peers before any TCP permit", ["JUNI-RT-000890", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000890", concat(", ", sort([g | some g in groups_r_juni_rt_000890]))]) if count(groups_r_juni_rt_000890) > 0
 
 else := "JUNI-RT-000890: check failed — with MSDP, the lo0 inbound filter must drop MSDP (639) from any source other than the configured peers before any TCP permit"
 
@@ -9292,6 +9738,9 @@ missing_r_juni_rt_000900 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000900 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000900 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000900 if {
 	count(missing_r_juni_rt_000900) == 0
 	_full
@@ -9299,6 +9748,7 @@ r_juni_rt_000900 if {
 		_rt_eff(x, "authentication-key")
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juni_rt_000900) == 0
 }
 
 default fna_r_juni_rt_000900 := false
@@ -9308,6 +9758,7 @@ fna_r_juni_rt_000900 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juni_rt_000900) == 0
 }
 
 status_r_juni_rt_000900 := "Open" if not _config_readable
@@ -9329,7 +9780,7 @@ else := "JUNI-RT-000900: Not_a_Finding" if r_juni_rt_000900
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000900", concat(", ", missing_r_juni_rt_000900)]) if count(missing_r_juni_rt_000900) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer must have an authentication-key (peer, group or msdp)", ["JUNI-RT-000900", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000900", concat(", ", sort([g | some g in groups_r_juni_rt_000900]))]) if count(groups_r_juni_rt_000900) > 0
 
 else := "JUNI-RT-000900: check failed — every MSDP peer must have an authentication-key (peer, group or msdp)"
 
@@ -9349,6 +9800,9 @@ missing_r_juni_rt_000910 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000910 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000910 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000910 if {
 	count(missing_r_juni_rt_000910) == 0
 	_full
@@ -9356,6 +9810,7 @@ r_juni_rt_000910 if {
 		_rt_msdp_sa(x, "import")
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juni_rt_000910) == 0
 }
 
 default fna_r_juni_rt_000910 := false
@@ -9365,6 +9820,7 @@ fna_r_juni_rt_000910 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juni_rt_000910) == 0
 }
 
 status_r_juni_rt_000910 := "Open" if not _config_readable
@@ -9386,7 +9842,7 @@ else := "JUNI-RT-000910: Not_a_Finding" if r_juni_rt_000910
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000910", concat(", ", missing_r_juni_rt_000910)]) if count(missing_r_juni_rt_000910) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer must import through a policy rejecting bad groups (route-filter) and bad sources (source-address-filter)", ["JUNI-RT-000910", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000910", concat(", ", sort([g | some g in groups_r_juni_rt_000910]))]) if count(groups_r_juni_rt_000910) > 0
 
 else := "JUNI-RT-000910: check failed — every MSDP peer must import through a policy rejecting bad groups (route-filter) and bad sources (source-address-filter)"
 
@@ -9406,6 +9862,9 @@ missing_r_juni_rt_000920 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000920 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000920 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000920 if {
 	count(missing_r_juni_rt_000920) == 0
 	_full
@@ -9413,6 +9872,7 @@ r_juni_rt_000920 if {
 		_rt_msdp_sa(x, "export")
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juni_rt_000920) == 0
 }
 
 default fna_r_juni_rt_000920 := false
@@ -9422,6 +9882,7 @@ fna_r_juni_rt_000920 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juni_rt_000920) == 0
 }
 
 status_r_juni_rt_000920 := "Open" if not _config_readable
@@ -9443,7 +9904,7 @@ else := "JUNI-RT-000920: Not_a_Finding" if r_juni_rt_000920
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000920", concat(", ", missing_r_juni_rt_000920)]) if count(missing_r_juni_rt_000920) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer must export through a policy rejecting local-only groups (route-filter) and sources (source-address-filter)", ["JUNI-RT-000920", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000920", concat(", ", sort([g | some g in groups_r_juni_rt_000920]))]) if count(groups_r_juni_rt_000920) > 0
 
 else := "JUNI-RT-000920: check failed — every MSDP peer must export through a policy rejecting local-only groups (route-filter) and sources (source-address-filter)"
 
@@ -9463,6 +9924,9 @@ missing_r_juni_rt_000930 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000930 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000930 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juni_rt_000930 if {
 	count(missing_r_juni_rt_000930) == 0
 	_full
@@ -9470,6 +9934,7 @@ r_juni_rt_000930 if {
 		_n_in(_rt_eff(x, "active-source-limit"), ["maximum"]) > 0
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juni_rt_000930) == 0
 }
 
 default fna_r_juni_rt_000930 := false
@@ -9479,6 +9944,7 @@ fna_r_juni_rt_000930 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juni_rt_000930) == 0
 }
 
 status_r_juni_rt_000930 := "Open" if not _config_readable
@@ -9500,7 +9966,7 @@ else := "JUNI-RT-000930: Not_a_Finding" if r_juni_rt_000930
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000930", concat(", ", missing_r_juni_rt_000930)]) if count(missing_r_juni_rt_000930) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer must have active-source-limit maximum", ["JUNI-RT-000930", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000930", concat(", ", sort([g | some g in groups_r_juni_rt_000930]))]) if count(groups_r_juni_rt_000930) > 0
 
 else := "JUNI-RT-000930: check failed — every MSDP peer must have active-source-limit maximum"
 
@@ -9520,6 +9986,9 @@ missing_r_juni_rt_000940 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juni_rt_000940 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000940 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juni_rt_000940 if {
 	count(missing_r_juni_rt_000940) == 0
 	_full
@@ -9527,6 +9996,7 @@ r_juni_rt_000940 if {
 		_rt_eff(x, "local-address") in _rt_lo_addrs
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juni_rt_000940) == 0
 }
 
 default fna_r_juni_rt_000940 := false
@@ -9536,6 +10006,7 @@ fna_r_juni_rt_000940 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juni_rt_000940) == 0
 }
 
 status_r_juni_rt_000940 := "Open" if not _config_readable
@@ -9557,7 +10028,7 @@ else := "JUNI-RT-000940: Not_a_Finding" if r_juni_rt_000940
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000940", concat(", ", missing_r_juni_rt_000940)]) if count(missing_r_juni_rt_000940) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer's local-address must be a lo0 address", ["JUNI-RT-000940", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000940", concat(", ", sort([g | some g in groups_r_juni_rt_000940]))]) if count(groups_r_juni_rt_000940) > 0
 
 else := "JUNI-RT-000940: check failed — every MSDP peer's local-address must be a lo0 address"
 

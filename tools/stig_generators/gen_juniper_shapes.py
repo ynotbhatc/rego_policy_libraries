@@ -85,7 +85,21 @@ _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "
 }''',
     "_collected": '''_collected(path) if object.get(input, path, null) != null''',
 }
-GATE = {"_config_readable", "_unreadable_paths", "_groups_not_merged"}   # they judge the document, not a setting
+GATE = {"_config_readable", "_unreadable_paths", "_hidden_in_groups"}   # they judge the document, not a setting
+
+
+WHOLE_TREE = {"_full", "_na_evidence"}                  # the tree is whole: no reads of the rule that asks
+
+LIST_READERS = {"_raw_list", "_entries_in", "_entries", "_strs_in", "_strs"}
+
+
+def counts(t):
+    """the term holds a count(...)"""
+    if isinstance(t, dict):
+        if t.get("type") == "call" and t["value"][0]["value"][0]["value"] == "count":
+            return True
+        return any(counts(x) for x in t.values())
+    return isinstance(t, list) and any(counts(x) for x in t)
 
 
 class Unclassified(SystemExit):
@@ -129,17 +143,21 @@ class Analysis:
                 raise Unclassified(f"gen_juniper_shapes: the primitive reader {name} changed; classify it again")
         for r in parse(text)["rules"]:
             self.rules.setdefault(r["head"]["name"], []).append(r)
-        self.memo, self.stack, self.narrow, self.settled, self.keys = {}, [], {}, {}, {}   # stack: [rule name, {path: kinds needed so far in this clause}]
+        self.memo, self.stack, self.narrow, self.settled, self.keys = {}, [], {}, {}, {}   
+        # stack: (rule name, {path: kinds needed so far in this clause}, paths read, paths whose absence helps the rule)
 
     # ── uses ─────────────────────────────────────────────────────────────────────────────────────
     def fail(self, what):
         raise Unclassified(f"gen_juniper_shapes: cannot classify {what} (in {' > '.join(s[0] for s in self.stack[-6:])})")
 
-    def use(self, av, kinds):
+    def use(self, av, kinds, step=False):
         """the clause needs each configuration value of av to be one of kinds (None: it only has to be there). A value that
-        an earlier test keeps from getting here is judged by that test, not by this use"""
+        an earlier test keeps from getting here is judged by that test, not by this use. step: the value is only passed
+        on the way to one below it"""
         for a in av:
             if a[0] == "C" and a[1]:
+                if not step:
+                    self.stack[-1][2].add(a[1])
                 k = None if kinds is None else (kinds - {"flag"} if a[1][-1] == ROW else kinds) | (ALL - a[2])
                 self.need({a[1]: k})
 
@@ -157,6 +175,17 @@ class Analysis:
         for path, k in needs.items():
             have = clause.get(path)
             clause[path] = have if k is None else (k if have is None else have & k)
+
+    def absent(self, look):
+        """look() reads something whose absence helps the rule: a negated condition, the range of an `every`, a count that
+        must be zero or small. What it reads is noted, except the identifier of an entry that is there"""
+        self.stack.append((self.stack[-1][0], {}, set(), set()))
+        value = look()
+        _, needs, reads, absences = self.stack.pop()
+        self.need(needs)
+        self.stack[-1][2].update(reads)
+        self.stack[-1][3].update(absences, {p for p in reads if not (len(p) > 1 and p[-1] in ROW_KEYS and p[-2] == ROW)})
+        return value
 
     def rebase(self, av):
         """drop the values that the type tests made so far rule out"""
@@ -179,12 +208,12 @@ class Analysis:
         for a in av:
             if a[0] == "C":
                 if isinstance(key, int):
-                    self.use([a], LST)
+                    self.use([a], LST, step=True)
                     out.add(C(a[1] + (ROW,)))
                 elif key == T:
                     self.fail(f"a computed key under {show(a[1])}")
                 elif "object" in a[2]:
-                    self.use([a], CONTAINER)
+                    self.use([a], CONTAINER, step=True)
                     path = a[1] + (any_key(key) if isinstance(key, tuple) else key,)
                     out.add(C(path, ALL - self.settled.get(path, frozenset())))
             elif a[0] == "O":
@@ -434,6 +463,7 @@ class Analysis:
             for a in avs[0]:
                 if a[0] == "C":                          # each key counts as a statement, so each value must be there
                     self.need({a[1] + (ANYKEY,): None})
+                    self.stack[-1][2].add(a[1] + (ANYKEY,))
                     keys.add(KEY)
                 elif a[0] == "O":
                     keys |= self.elements([a])[0]
@@ -451,21 +481,25 @@ class Analysis:
             self.fail(f"the rule {name}")
         if (name, args) not in self.memo:
             self.memo[name, args] = self.evaluate(name, args)
-        value, needs = self.memo[name, args]
+        value, needs, reads, absences = self.memo[name, args]
         if self.stack:
             self.need(needs)
+            if name not in WHOLE_TREE:
+                self.stack[-1][2].update(reads)
+                if name not in LIST_READERS:             # an absent list is []: what is made of [] decides, not the reader
+                    self.stack[-1][3].update(absences)
         return value
 
     def evaluate(self, name, args):
         """(the value of the rule, {path: the kinds the rule reads there}); the clauses are alternatives"""
         out, partial, needs, outer, outer_keys, self.keys = set(), False, {}, self.narrow, self.keys, {}
-        settled = self.settled
+        settled, reads, absences = self.settled, set(), set()
         for r in self.rules[name]:
             self.settled = settled
             while r:
                 h, env, given = r["head"], {}, set()
                 self.narrow = self.guards(r["body"])
-                self.stack.append((name, {}))
+                self.stack.append((name, {}, reads, absences))
                 if args is None or all([self.param(p, a, env) for p, a in zip(h["args"], args)]):
                     env = self.body(r["body"], env)
                     if "key" in h:
@@ -487,7 +521,7 @@ class Analysis:
         needs = {p: None if k == HANDED_ON else k and k - HANDED_ON | (ALL if k >= HANDED_ON else frozenset())
                  for p, k in needs.items()}
         res = self.rebase(out)
-        return (frozenset({("S", res)}) if partial else res), needs
+        return (frozenset({("S", res)}) if partial else res), needs, reads, absences
 
     def settle(self, body, env):
         """a body that is only `v := <read>` and one type test on v: its `else` meets the other kinds only"""
@@ -577,6 +611,8 @@ class Analysis:
                     av = env.get((t[1]["value"], "untested")) if t[1]["type"] == "var" else None
                     self.use(self.term(t[1], env) if av is None else av,
                              ALL - NARROWS[name] if e.get("negated") else TYPE_TESTS[name])
+                elif e.get("negated") or (name in ("equal", "neq", "lt", "lte") and any(counts(x) for x in t[1:])):
+                    self.absent(lambda: self.use(self.call(t[0], t[1:], env), None))
                 else:
                     self.use(self.call(t[0], t[1:], env), None)
             elif "symbols" in t:
@@ -591,16 +627,18 @@ class Analysis:
                         self.bind(a[0], ks, env)
                     self.bind(a[-2], vs, env)
             elif "domain" in t:
-                coll = self.term(t["domain"], env)
+                coll = self.absent(lambda: self.term(t["domain"], env))
                 if t["key"] and not t["key"]["value"].startswith("$"):
                     self.keyed(coll)
-                ks, vs = self.elements(coll)
+                ks, vs = self.absent(lambda: self.elements(coll))
                 inner = dict(env)
                 for p, v in ((t["key"], ks), (t["value"], vs)):
                     if p:
                         inner.pop(p["value"], None)
                         inner[p["value"]] = v
                 self.body(t["body"], inner)
+            elif e.get("negated"):
+                self.absent(lambda: self.use(self.term(t, env), None))
             else:
                 self.use(self.term(t, env), None)
         self.narrow, self.keys = outer, outer_keys
@@ -658,6 +696,32 @@ def wild(step):
 
 def show(path):
     return ".".join("[]" if s == ROW else s for s in path)
+
+
+def rule_reads(core_text, names):
+    """{rule: (paths it reads, whether the absence of something helps it)} for rules of a module. Absence helps a rule when it
+    negates a read, ranges over a list with `every`, or wants a count to be zero or small: it then passes when the
+    statement is missing from the tree for any reason"""
+    a, out = Analysis(core_text), {}
+    for name in names:
+        a.rule(name)
+        _, _, reads, absences = a.memo[name, None]
+        paths = set()
+        for p in reads:
+            steps = []
+            for x in p:
+                if x == DEEP or wild(x):
+                    break
+                steps.append(str(x))
+            while sum(x != "0" for x in steps) > GROUP_DEPTH:
+                steps.pop()
+            paths.add("/".join(steps))
+        # a path covers the ones below it
+        out[name] = (sorted(p for p in paths if not any(p != q and (q == "" or p.startswith(q + "/")) for q in paths)), bool(absences))
+    return out
+
+
+GROUP_DEPTH = 5                                          # the paths compared with what a group says end after this many keys
 
 
 def derive(core_text):

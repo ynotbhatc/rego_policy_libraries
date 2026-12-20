@@ -3251,6 +3251,12 @@ test_r_juex_rt_000010_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000010_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000010 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000010_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000010 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -3908,6 +3914,12 @@ test_r_juex_rt_000120_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000120_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000120 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000130_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000130 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -4080,6 +4092,12 @@ test_r_juex_rt_000150_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000150 with input as json.remove(green_fixture, ["declared/router_roles"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.router_roles")
+}
+
+test_r_juex_rt_000150_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000150 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000150_feature_absent_1 if {
@@ -4504,6 +4522,12 @@ test_r_juex_rt_000200_evidence_missing_4 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000200_evidence_missing_5 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000200 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000200_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000200 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -4777,6 +4801,12 @@ test_r_juex_rt_000240_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_rt_000240_evidence_missing_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000240 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000250_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000250 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -4797,6 +4827,12 @@ test_r_juex_rt_000250_evidence_missing_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000250 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_rt_000250_evidence_missing_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000250 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000260_pass if {
@@ -4825,6 +4861,12 @@ test_r_juex_rt_000260_evidence_missing_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000260 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_rt_000260_evidence_missing_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000260 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000270_pass if {
@@ -5110,6 +5152,12 @@ test_r_juex_rt_000320_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_rt_000320_evidence_missing_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000320 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000320_feature_absent_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000320 with input as json.remove(green_fixture, ["config/protocols/rsvp"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -5241,6 +5289,12 @@ test_r_juex_rt_000340_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.router_roles")
 }
 
+test_r_juex_rt_000340_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000340 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000340_feature_absent_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000340 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}}) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -5315,6 +5369,12 @@ test_r_juex_rt_000350_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.router_roles")
 }
 
+test_r_juex_rt_000350_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000350 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000350_feature_absent_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000350 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}}) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -5361,6 +5421,12 @@ test_r_juex_rt_000360_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000360 with input as json.remove(green_fixture, ["declared/router_roles"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.router_roles")
+}
+
+test_r_juex_rt_000360_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000360 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000360_feature_absent_1 if {
@@ -5441,6 +5507,12 @@ test_r_juex_rt_000370_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000370_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000370 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000370_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000370 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -5493,6 +5565,12 @@ test_r_juex_rt_000380_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_rt_000380_evidence_missing_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000380 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000390_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000390 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -5525,6 +5603,12 @@ test_r_juex_rt_000390_evidence_missing_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000390 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_rt_000390_evidence_missing_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000390 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000390_pass_2 if {
@@ -5577,6 +5661,12 @@ test_r_juex_rt_000400_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000400 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juex_rt_000400_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000400 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000400_not_applicable_1 if {
@@ -5641,6 +5731,12 @@ test_r_juex_rt_000410_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000410_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000410 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000410_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000410 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -5701,6 +5797,12 @@ test_r_juex_rt_000420_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000420 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juex_rt_000420_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000420 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000420_not_applicable_1 if {
@@ -5821,6 +5923,12 @@ test_r_juex_rt_000440_evidence_missing_4 if {
 	contains(f.detail, "evidence missing — declared.core_prefixes")
 }
 
+test_r_juex_rt_000440_evidence_missing_5 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000440 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000440_feature_absent_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000440 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}}) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -5891,6 +5999,12 @@ test_r_juex_rt_000450_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000450 with input as json.remove(green_fixture, ["declared/ce_facing_interfaces"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.ce_facing_interfaces")
+}
+
+test_r_juex_rt_000450_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000450 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000450_feature_absent_1 if {
@@ -6065,6 +6179,12 @@ test_r_juex_rt_000470_evidence_missing_4 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000470_evidence_missing_5 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000470 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000470_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000470 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -6133,6 +6253,12 @@ test_r_juex_rt_000480_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000480 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juex_rt_000480_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000480 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000480_not_applicable_1 if {
@@ -6211,6 +6337,12 @@ test_r_juex_rt_000490_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.true_oobm")
 }
 
+test_r_juex_rt_000490_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000490 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000490_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000490 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"oobm_interfaces": ["me0.0"], "true_oobm": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -6271,6 +6403,12 @@ test_r_juex_rt_000500_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000500 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juex_rt_000500_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000500 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000500_not_applicable_1 if {
@@ -6343,6 +6481,12 @@ test_r_juex_rt_000510_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000510_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000510 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000510_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000510 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -6383,6 +6527,12 @@ test_r_juex_rt_000520_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000520 with input as json.remove(green_fixture, ["declared/ce_facing_interfaces"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.ce_facing_interfaces")
+}
+
+test_r_juex_rt_000520_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000520 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000520_feature_absent_1 if {
@@ -6742,6 +6892,12 @@ test_r_juex_rt_000590_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_rt_000590_evidence_missing_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000590 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000600_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000600 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -6774,6 +6930,12 @@ test_r_juex_rt_000600_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000600 with input as json.remove(green_fixture, ["declared/external_interfaces"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.external_interfaces")
+}
+
+test_r_juex_rt_000600_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000600 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000600_pass_2 if {
@@ -6848,6 +7010,12 @@ test_r_juex_rt_000620_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000620_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000620 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000630_pass if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000630 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -6886,6 +7054,12 @@ test_r_juex_rt_000630_evidence_missing_2 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000630 with input as json.remove(green_fixture, ["declared/external_interfaces"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.external_interfaces")
+}
+
+test_r_juex_rt_000630_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000630 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000640_pass if {
@@ -7123,6 +7297,12 @@ test_r_juex_rt_000680_evidence_missing_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000680 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_rt_000680_evidence_missing_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000680 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000680_feature_absent_1 if {
@@ -7415,6 +7595,12 @@ test_r_juex_rt_000730_evidence_missing_4 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000730_evidence_missing_5 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000730 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000730_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000730 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -7487,6 +7673,12 @@ test_r_juex_rt_000740_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000740 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juex_rt_000740_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000740 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000740_not_applicable_1 if {
@@ -7689,6 +7881,12 @@ test_r_juex_rt_000770_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000770_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000770 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000770_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000770 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -7857,6 +8055,12 @@ test_r_juex_rt_000800_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_rt_000800_evidence_missing_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000800 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000800_feature_absent_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000800 with input as json.remove(green_fixture, ["config/protocols/msdp"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -7943,6 +8147,12 @@ test_r_juex_rt_000810_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000810_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000810 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000810_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000810 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -8015,6 +8225,12 @@ test_r_juex_rt_000820_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000820_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000820 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000820_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000820 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -8079,6 +8295,12 @@ test_r_juex_rt_000830_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000830 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juex_rt_000830_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000830 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000830_not_applicable_1 if {
@@ -8147,6 +8369,12 @@ test_r_juex_rt_000840_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000840_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000840 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000840_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000840 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -8213,6 +8441,12 @@ test_r_juex_rt_000850_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
 }
 
+test_r_juex_rt_000850_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000850 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000850_not_applicable_1 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000850 == "Not_Applicable" with input as object.union(green_fixture, {"declared": {"dodin_backbone": true}}) with juniper_ex_switches_rtr.core._config_readable as true
 }
@@ -8277,6 +8511,12 @@ test_r_juex_rt_000860_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000860 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juex_rt_000860_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000860 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000860_not_applicable_1 if {
@@ -8349,6 +8589,12 @@ test_r_juex_rt_000870_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000870 with input as json.remove(green_fixture, ["declared/dodin_backbone"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.dodin_backbone")
+}
+
+test_r_juex_rt_000870_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000870 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000870_not_applicable_1 if {
@@ -8434,6 +8680,12 @@ test_r_juex_rt_000890_evidence_missing_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000890 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_rt_000890_evidence_missing_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000890 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000890_feature_absent_1 if {
@@ -8593,6 +8845,12 @@ test_r_juex_rt_000920_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.vrf_plan")
 }
 
+test_r_juex_rt_000920_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000920 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000920_feature_absent_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000920 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}}) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -8669,6 +8927,12 @@ test_r_juex_rt_000930_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.vrf_plan")
 }
 
+test_r_juex_rt_000930_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000930 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000930_feature_absent_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000930 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}}) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -8719,6 +8983,12 @@ test_r_juex_rt_000940_evidence_missing_3 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000940 with input as json.remove(green_fixture, ["declared/vrf_plan"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.vrf_plan")
+}
+
+test_r_juex_rt_000940_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000940 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000940_feature_absent_1 if {
@@ -8841,6 +9111,12 @@ test_r_juex_rt_000960_evidence_missing_3 if {
 	contains(f.detail, "evidence missing — declared.vrf_plan")
 }
 
+test_r_juex_rt_000960_evidence_missing_4 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000960 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000960_feature_absent_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000960 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": ["perimeter", "p", "oobm_gateway", "noc_inband", "multicast_edge"]}}) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -8869,6 +9145,12 @@ test_r_juex_rt_000970_evidence_missing_1 if {
 	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000970 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_rt_000970_evidence_missing_2 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000970 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_rt_000970_pass_2 if {

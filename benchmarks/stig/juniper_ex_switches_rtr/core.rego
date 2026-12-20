@@ -26,15 +26,16 @@ package stig.juniper_ex_switches_rtr.core
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true. Input contract (gen_juniper.py docstring):
 #   Juniper input contract (one evaluation per device):
-#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
-#                                    `show configuration | display inheritance no-comments | display json`
-#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance puts the statements of applied groups
-#                                    where they take effect. Without it no rule sees them; a rule that passes on
-#                                    the absence of a setting then stays Open and names the group.
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" — with
+#                                    configuration groups resolved: NETCONF <get-configuration inherit="inherit"
+#                                    format="json"> (junipernetworks.junos.junos_rpc), or on the CLI
+#                                    `show configuration | display inheritance no-comments | display json`. The
+#                                    result holds no apply-groups. Where one is still there, a rule that passes
+#                                    when a setting is absent stays Open if an applied group says anything about
+#                                    what it reads, and names the group; the other rules read the tree as it is.
 #                                    NOT readable: the output of `set system export-format json verbose` (every
-#                                    object a list, values under "data"); every rule stays Open. Run the command
-#                                    above with `set system export-format json ietf`, the default from Junos 16.1.
+#                                    object a list, values under "data"); every rule stays Open. Fetch it again
+#                                    with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -2667,66 +2668,102 @@ _read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _lev
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent; nor is a tree
-# with a group in force that is not merged)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent)
 _full if {
 	input.collection_status.config == "ok"
 	_has_statement(_at(["system"]))
-	count(_groups_not_merged) == 0
 }
 
 # ── configuration groups ─────────────────────────────────────────────────────────────────────────
-# `| display inheritance` puts the statements of every applied group where they take effect. Without it they stand under
-# groups, where no rule looks, so "not configured" would be wrong. A group in force (apply-groups, at any level) is merged
-# when each of its statements, at the places where it applies, is also in the configuration itself; what the statement says
-# there may differ (the configuration wins over the group). Whether apply-groups is still printed does not matter. An
-# applied group whose definition is not in the document cannot be checked and counts as not merged.
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	not startswith(name, "$")
-	not _merged(place, name)
+# With inheritance resolved (<get-configuration inherit="inherit">) Junos puts the statements of applied groups where they take
+# effect, and the output holds no groups, apply-groups or apply-groups-except. A tree that still holds an apply-groups is
+# not resolved: what its groups say stands where no rule looks. Whether a group changes what a rule reads is not worked out
+# here (wildcards, exceptions and order decide that on the device). A rule that absence can help stays Open when an applied
+# group says anything at, above or below a path the rule reads, and names the group; the other rules do not depend on it.
+# Read in favour of the group: it counts wherever it is applied, <...> stands for any entry, and a group without a
+# definition in the tree, or a name that cannot be read, says anything.
+_hidden_in_groups(reads) := {name |
+	some [name, said] in _said_by_groups
+	some read in reads
+	_overlap(said, read)
 }
 
-# "${node}", "${re}": one of the node or routing-engine groups is in force, which one is not in the document
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	startswith(name, "$")
-	count([g | some g in _groups_defined; regex.match(`^(node|re|member)[0-9]+$`, g); _merged(place, g)]) == 0
-}
+_overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
-_groups_in_force contains [[], name] if some name in _names_applied(_cfg)
+_overlap(said, read) if startswith(_below_path(read), _below_path(said))
 
-_groups_in_force contains [_segments(_cfg, p), name] if {
-	_cfg.groups
-	walk(_cfg, [p, x])
-	count(p) > 0
-	p[0] != "groups"
+_below_path("") := ""
+
+_below_path(p) := concat("", [p, "/"]) if p != ""
+
+_groups_applied := {name |
+	contains(json.marshal(_cfg), `"apply-groups"`)
+	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(x)
+	some name in _names_applied(_get(x, ["apply-groups"]))
 }
 
-_names_applied(x) := {n |
-	v := _get(x, ["apply-groups"])
-	some n in array.concat([e | some e in v], [v | is_string(v)])
+_names_applied(v) := {v} if is_string(v)
+
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+
+_names_applied(v) := {"(unreadable)"} if {
+	not is_string(v)
+	not is_array(v)
 }
 
-# [group, the place of one of its statements]: keys, and "[name]" for an entry of a list
-_group_statements contains [g.name, _segments(g, p)] if {
-	some g in _get(_cfg, ["groups"])
-	is_object(g)
+_applied_name(e) := e if is_string(e)
+
+_applied_name(e) := "(unreadable)" if not is_string(e)
+
+_group_definitions(name) := [g |
+	some g in _cfg.groups
+	_may_be(name, g)
+]
+
+_may_be(name, g) if g.name == name
+
+_may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
+
+# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+_said_by_groups contains [name, concat("/", _group_steps(p))] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
 	walk(g, [p, v])
-	_statement(p, v)
+	_says_something(p, v)
 	not _switched_off(g, p)
 }
 
-_groups_defined := {g.name | some g in _get(_cfg, ["groups"])}
+_said_by_groups contains [name, ""] if {
+	some name in _groups_applied
+	count(_group_definitions(name)) == 0
+}
 
-_statement(p, v) if {
-	is_string(p[count(p) - 1])
-	not p[count(p) - 1] in {"name", "list_name", "address"}
+_says_something(p, v) if {
+	count(p) > 0
+	p != ["name"]
+	not _is_attribute(p)
 	not is_object(v)
-	count([s | some s in p; is_string(s); startswith(s, "@")]) == 0
-	count([e | is_array(v); some e in v; is_object(e)]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	not _is_attribute(p)
+	is_object(v)
+	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _is_attribute(p)
+	is_object(v)
+}
+
+_is_attribute(p) if {
+	some k in p
+	is_string(k)
+	startswith(k, "@")
 }
 
 _switched_off(o, p) if {
@@ -2734,65 +2771,11 @@ _switched_off(o, p) if {
 	_inactive_step(o, array.slice(p, 0, i), k)
 }
 
-_segments(o, p) := [s | some i, k in p; s := _segment(o, array.slice(p, 0, i + 1), k)]
+_group_steps(p) := [s | some k in p; s := _group_step(k)]
 
-_segment(_, _, k) := k if is_string(k)
+_group_step(k) := k if is_string(k)
 
-_segment(o, p, k) := sprintf("[%v]", [_row_name(object.get(o, p, null))]) if is_number(k)
-
-_row_name(x) := n if {
-	is_object(x)
-	n := [v | some k in ["name", "list_name", "address"]; v := x[k]][0]
-} else := ""
-
-_places := {_segments(_cfg, p) |
-	count(_groups_in_force) > 0
-	some top, sub in _cfg
-	not top in {"groups", "apply-groups"}
-	walk(sub, [below, _])
-	p := array.concat([top], below)
-}
-
-_merged(place, name) if {
-	name in _groups_defined
-	every s in {s | some [g, s] in _group_statements; g == name} { _statement_merged(place, s) }
-}
-
-# the statement does not apply at this place
-_statement_merged(place, s) if not _starts_at(place, s)
-
-_statement_merged(place, s) if {
-	_starts_at(place, s)
-	target := array.concat(place, array.slice(s, count(place), count(s)))
-	wild := [i | some i, seg in target; startswith(seg, "[<")]
-	_present(target, wild)
-}
-
-_starts_at(place, s) if {
-	count(s) > count(place)
-	every i, seg in place { _segment_matches(s[i], seg) }
-}
-
-_present(target, wild) if {
-	count(wild) == 0
-	target in _places
-}
-
-# a name in "<...>" stands for every entry that matches it: each of them must hold the statement
-_present(target, wild) if {
-	count(wild) > 0
-	n := max(wild) + 1
-	matches := {q | some q in _places; count(q) == n; every i, seg in q { _segment_matches(target[i], seg) }}
-	every q in matches { array.concat(q, array.slice(target, n, count(target))) in _places }
-}
-
-_segment_matches(want, seg) if want == seg
-
-_segment_matches(want, seg) if {
-	startswith(want, "[<")
-	startswith(seg, "[")
-	glob.match(trim_suffix(trim_prefix(want, "[<"), ">]"), [], trim_suffix(trim_prefix(seg, "["), "]"))
-}
+_group_step(k) := "0" if is_number(k)
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
 # tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
@@ -6215,18 +6198,23 @@ _ex_hop_ok(e) if {
 
 # JUEX-RT-000010 | V-253973 | CAT II | machine+attestation
 # reads: internal interfaces' family inet/inet6 filter input / input-list, firewall filters
-missing_r_juex_rt_000010 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000010 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000010 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000010 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000010 if {
 	count(missing_r_juex_rt_000010) == 0
+	_full
 	count(_rt_decl_list("internal_interfaces")) > 0
 	every n in _rt_decl_list("internal_interfaces") {
 		_ex_dd_all(n, "input")
 	}
 	input.attest.flow_control_policy_enforced == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000010) == 0
 }
 
 default na_r_juex_rt_000010 := false
@@ -6256,6 +6244,8 @@ else := "JUEX-RT-000010: Not_a_Finding" if r_juex_rt_000010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000010", concat(", ", missing_r_juex_rt_000010)]) if count(missing_r_juex_rt_000010) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000010", concat(", ", sort([g | some g in groups_r_juex_rt_000010]))]) if count(groups_r_juex_rt_000010) > 0
+
 else := "JUEX-RT-000010: check failed — every declared internal interface must have an inbound filter for each configured family (inet, inet6) whose reachable permits all match specific traffic; a filter list must end in a deny-all filter; and input.attest.flow_control_policy_enforced must be true (the permitted addresses, ports and protocols implement the organization's flow control policy)"
 
 finding_r_juex_rt_000010 := {
@@ -6274,6 +6264,9 @@ missing_r_juex_rt_000020 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000020 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000020 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/prefix-list", "policy-options/route-filter-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000020 if {
 	count(missing_r_juex_rt_000020) == 0
 	_full
@@ -6281,6 +6274,7 @@ r_juex_rt_000020 if {
 		_ex_rejects_first(_rt_pols(x, "import"), _ex_nbr_bogons(x), "orlonger")
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juex_rt_000020) == 0
 }
 
 default fna_r_juex_rt_000020 := false
@@ -6291,6 +6285,7 @@ fna_r_juex_rt_000020 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000020) == 0
 }
 
 status_r_juex_rt_000020 := "Open" if not _config_readable
@@ -6312,7 +6307,7 @@ else := "JUEX-RT-000020: Not_a_Finding" if r_juex_rt_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000020", concat(", ", missing_r_juex_rt_000020)]) if count(missing_r_juex_rt_000020) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's effective import policy chain must reject, orlonger, every minimum bogon prefix (15 IPv4; 17 IPv6 where the neighbor runs inet6) in a route-only term ahead of any accepting term", ["JUEX-RT-000020", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000020", concat(", ", sort([g | some g in groups_r_juex_rt_000020]))]) if count(groups_r_juex_rt_000020) > 0
 
 else := "JUEX-RT-000020: check failed — every eBGP neighbor's effective import policy chain must reject, orlonger, every minimum bogon prefix (15 IPv4; 17 IPv6 where the neighbor runs inet6) in a route-only term ahead of any accepting term"
 
@@ -6332,6 +6327,9 @@ missing_r_juex_rt_000030 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000030 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000030 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/prefix-list", "policy-options/route-filter-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000030 if {
 	count(missing_r_juex_rt_000030) == 0
 	_full
@@ -6340,6 +6338,7 @@ r_juex_rt_000030 if {
 		_ex_rejects_first(_rt_pols(x, "import"), {p | some p in _rt_decl_list("local_prefixes")}, "orlonger")
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juex_rt_000030) == 0
 }
 
 default fna_r_juex_rt_000030 := false
@@ -6350,6 +6349,7 @@ fna_r_juex_rt_000030 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000030) == 0
 }
 
 status_r_juex_rt_000030 := "Open" if not _config_readable
@@ -6371,7 +6371,7 @@ else := "JUEX-RT-000030: Not_a_Finding" if r_juex_rt_000030
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000030", concat(", ", missing_r_juex_rt_000030)]) if count(missing_r_juex_rt_000030) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's effective import chain must reject, orlonger, every declared local-AS prefix ahead of any accept", ["JUEX-RT-000030", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000030", concat(", ", sort([g | some g in groups_r_juex_rt_000030]))]) if count(groups_r_juex_rt_000030) > 0
 
 else := "JUEX-RT-000030: check failed — every eBGP neighbor's effective import chain must reject, orlonger, every declared local-AS prefix ahead of any accept"
 
@@ -6391,6 +6391,9 @@ missing_r_juex_rt_000040 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000040 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000040 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000040 if {
 	count(missing_r_juex_rt_000040) == 0
 	_full
@@ -6400,6 +6403,7 @@ r_juex_rt_000040 if {
 	}
 	input.attest.ce_prefix_lists_match_allocation == true
 	count(_rt_decl_list("ce_bgp_neighbors")) > 0
+	count(groups_r_juex_rt_000040) == 0
 }
 
 default fna_r_juex_rt_000040 := false
@@ -6429,7 +6433,7 @@ else := "JUEX-RT-000040: Not_a_Finding" if r_juex_rt_000040
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000040", concat(", ", missing_r_juex_rt_000040)]) if count(missing_r_juex_rt_000040) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE BGP neighbor (an eBGP neighbor) must import through a policy, not preceded by any accepting policy, whose accepting terms all match listed prefixes and which ends in an unconditional reject; and input.attest.ce_prefix_lists_match_allocation must be true (each CE's accepted prefixes are only those allocated to that customer)", ["JUEX-RT-000040", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000040", concat(", ", sort([g | some g in groups_r_juex_rt_000040]))]) if count(groups_r_juex_rt_000040) > 0
 
 else := "JUEX-RT-000040: check failed — every declared CE BGP neighbor (an eBGP neighbor) must import through a policy, not preceded by any accepting policy, whose accepting terms all match listed prefixes and which ends in an unconditional reject; and input.attest.ce_prefix_lists_match_allocation must be true (each CE's accepted prefixes are only those allocated to that customer)"
 
@@ -6449,6 +6453,9 @@ missing_r_juex_rt_000050 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000050 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000050 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000050 if {
 	count(missing_r_juex_rt_000050) == 0
 	_full
@@ -6458,6 +6465,7 @@ r_juex_rt_000050 if {
 	input.attest.export_lists_local_and_customer == true
 	count(_rt_ebgp_nbrs) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000050) == 0
 }
 
 default na_r_juex_rt_000050 := false
@@ -6476,6 +6484,7 @@ fna_r_juex_rt_000050 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000050) == 0
 }
 
 status_r_juex_rt_000050 := "Open" if not _config_readable
@@ -6501,7 +6510,7 @@ else := "JUEX-RT-000050: Not_a_Finding" if r_juex_rt_000050
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000050", concat(", ", missing_r_juex_rt_000050)]) if count(missing_r_juex_rt_000050) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's effective export chain must hold a reached policy whose accepting terms all match listed prefixes and which ends in an unconditional reject; and input.attest.export_lists_local_and_customer must be true (the exported prefixes are only the local AS's and its customers')", ["JUEX-RT-000050", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000050", concat(", ", sort([g | some g in groups_r_juex_rt_000050]))]) if count(groups_r_juex_rt_000050) > 0
 
 else := "JUEX-RT-000050: check failed — every eBGP neighbor's effective export chain must hold a reached policy whose accepting terms all match listed prefixes and which ends in an unconditional reject; and input.attest.export_lists_local_and_customer must be true (the exported prefixes are only the local AS's and its customers')"
 
@@ -6521,6 +6530,9 @@ missing_r_juex_rt_000060 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000060 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000060 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000060 if {
 	count(missing_r_juex_rt_000060) == 0
 	_full
@@ -6528,6 +6540,7 @@ r_juex_rt_000060 if {
 		_rt_eff_on(x, "enforce-first-as")
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juex_rt_000060) == 0
 }
 
 default fna_r_juex_rt_000060 := false
@@ -6538,6 +6551,7 @@ fna_r_juex_rt_000060 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000060) == 0
 }
 
 status_r_juex_rt_000060 := "Open" if not _config_readable
@@ -6559,7 +6573,7 @@ else := "JUEX-RT-000060: Not_a_Finding" if r_juex_rt_000060
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000060", concat(", ", missing_r_juex_rt_000060)]) if count(missing_r_juex_rt_000060) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); enforce-first-as must apply to every eBGP neighbor (bgp or group level)", ["JUEX-RT-000060", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000060", concat(", ", sort([g | some g in groups_r_juex_rt_000060]))]) if count(groups_r_juex_rt_000060) > 0
 
 else := "JUEX-RT-000060: check failed — enforce-first-as must apply to every eBGP neighbor (bgp or group level)"
 
@@ -6579,6 +6593,9 @@ missing_r_juex_rt_000070 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000070 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000070 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000070 if {
 	count(missing_r_juex_rt_000070) == 0
 	_full
@@ -6586,6 +6603,7 @@ r_juex_rt_000070 if {
 		_rt_msdp_sa(x, "import")
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juex_rt_000070) == 0
 }
 
 default fna_r_juex_rt_000070 := false
@@ -6595,6 +6613,7 @@ fna_r_juex_rt_000070 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juex_rt_000070) == 0
 }
 
 status_r_juex_rt_000070 := "Open" if not _config_readable
@@ -6616,7 +6635,7 @@ else := "JUEX-RT-000070: Not_a_Finding" if r_juex_rt_000070
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000070", concat(", ", missing_r_juex_rt_000070)]) if count(missing_r_juex_rt_000070) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer's effective import policy must reject undesirable groups (route-filter) and sources (source-address-filter)", ["JUEX-RT-000070", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000070", concat(", ", sort([g | some g in groups_r_juex_rt_000070]))]) if count(groups_r_juex_rt_000070) > 0
 
 else := "JUEX-RT-000070: check failed — every MSDP peer's effective import policy must reject undesirable groups (route-filter) and sources (source-address-filter)"
 
@@ -6636,6 +6655,9 @@ missing_r_juex_rt_000080 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000080 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000080 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000080 if {
 	count(missing_r_juex_rt_000080) == 0
 	_full
@@ -6643,6 +6665,7 @@ r_juex_rt_000080 if {
 		_rt_msdp_sa(x, "export")
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juex_rt_000080) == 0
 }
 
 default fna_r_juex_rt_000080 := false
@@ -6652,6 +6675,7 @@ fna_r_juex_rt_000080 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juex_rt_000080) == 0
 }
 
 status_r_juex_rt_000080 := "Open" if not _config_readable
@@ -6673,7 +6697,7 @@ else := "JUEX-RT-000080: Not_a_Finding" if r_juex_rt_000080
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000080", concat(", ", missing_r_juex_rt_000080)]) if count(missing_r_juex_rt_000080) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer's effective export policy must reject local-only groups (route-filter) and sources (source-address-filter)", ["JUEX-RT-000080", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000080", concat(", ", sort([g | some g in groups_r_juex_rt_000080]))]) if count(groups_r_juex_rt_000080) > 0
 
 else := "JUEX-RT-000080: check failed — every MSDP peer's effective export policy must reject local-only groups (route-filter) and sources (source-address-filter)"
 
@@ -6693,6 +6717,9 @@ missing_r_juex_rt_000090 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000090 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000090 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000090 if {
 	count(missing_r_juex_rt_000090) == 0
 	_full
@@ -6700,6 +6727,7 @@ r_juex_rt_000090 if {
 		_ex_sa_limit(x)
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juex_rt_000090) == 0
 }
 
 default fna_r_juex_rt_000090 := false
@@ -6709,6 +6737,7 @@ fna_r_juex_rt_000090 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juex_rt_000090) == 0
 }
 
 status_r_juex_rt_000090 := "Open" if not _config_readable
@@ -6730,7 +6759,7 @@ else := "JUEX-RT-000090: Not_a_Finding" if r_juex_rt_000090
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000090", concat(", ", missing_r_juex_rt_000090)]) if count(missing_r_juex_rt_000090) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer must be limited by an active-source-limit maximum of 1..1000000 (msdp, group or peer level; every level set must be valid)", ["JUEX-RT-000090", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000090", concat(", ", sort([g | some g in groups_r_juex_rt_000090]))]) if count(groups_r_juex_rt_000090) > 0
 
 else := "JUEX-RT-000090: check failed — every MSDP peer must be limited by an active-source-limit maximum of 1..1000000 (msdp, group or peer level; every level set must be valid)"
 
@@ -6750,6 +6779,9 @@ missing_r_juex_rt_000100 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000100 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000100 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000100 if {
 	count(missing_r_juex_rt_000100) == 0
 	_full
@@ -6760,6 +6792,7 @@ r_juex_rt_000100 if {
 	input.attest.ce_as_path_matches_customer == true
 	count(_rt_decl_list("ce_bgp_neighbors")) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000100) == 0
 }
 
 default na_r_juex_rt_000100 := false
@@ -6801,7 +6834,7 @@ else := "JUEX-RT-000100: Not_a_Finding" if r_juex_rt_000100
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000100", concat(", ", missing_r_juex_rt_000100)]) if count(missing_r_juex_rt_000100) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE BGP neighbor must import through a reached policy whose accepting terms all match an as-path and which ends in an unconditional reject; and input.attest.ce_as_path_matches_customer must be true (each as-path regular expression matches only that customer's originating AS)", ["JUEX-RT-000100", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000100", concat(", ", sort([g | some g in groups_r_juex_rt_000100]))]) if count(groups_r_juex_rt_000100) > 0
 
 else := "JUEX-RT-000100: check failed — every declared CE BGP neighbor must import through a reached policy whose accepting terms all match an as-path and which ends in an unconditional reject; and input.attest.ce_as_path_matches_customer must be true (each as-path regular expression matches only that customer's originating AS)"
 
@@ -6821,10 +6854,14 @@ missing_r_juex_rt_000110 := [concat(".", p) | some p in [["config"]]; not _colle
 
 default r_juex_rt_000110 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000110 := _hidden_in_groups({"system/ports/auxiliary"})
+
 r_juex_rt_000110 if {
 	count(missing_r_juex_rt_000110) == 0
 	_full
 	not _set(["system", "ports", "auxiliary"])
+	count(groups_r_juex_rt_000110) == 0
 }
 
 r_juex_rt_000110 if {
@@ -6834,9 +6871,11 @@ r_juex_rt_000110 if {
 
 r_juex_rt_000110 if {
 	count(missing_r_juex_rt_000110) == 0
+	_full
 	_set(["system", "ports", "auxiliary"])
 	not _on(["system", "ports", "auxiliary", "disable"])
 	input.attest.aux_port_secured_modem == true
+	count(groups_r_juex_rt_000110) == 0
 }
 
 status_r_juex_rt_000110 := "Open" if not _config_readable
@@ -6854,7 +6893,7 @@ else := "JUEX-RT-000110: Not_a_Finding" if r_juex_rt_000110
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000110", concat(", ", missing_r_juex_rt_000110)]) if count(missing_r_juex_rt_000110) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); system ports auxiliary must be absent or disabled, or attested connected to a secured modem with encryption and authentication", ["JUEX-RT-000110", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000110", concat(", ", sort([g | some g in groups_r_juex_rt_000110]))]) if count(groups_r_juex_rt_000110) > 0
 
 else := "JUEX-RT-000110: check failed — system ports auxiliary must be absent or disabled, or attested connected to a secured modem with encryption and authentication"
 
@@ -6870,18 +6909,23 @@ finding_r_juex_rt_000110 := {
 
 # JUEX-RT-000120 | V-253984 | CAT II | machine+attestation
 # reads: external interfaces' family inet/inet6 rpf-check and filter input
-missing_r_juex_rt_000120 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000120 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000120 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000120 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000120 if {
 	count(missing_r_juex_rt_000120) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_urpf_all(n)
 		_ex_filtered(n, "input")
 	}
 	input.attest.interconnection_flow_policy_enforced == true
+	count(groups_r_juex_rt_000120) == 0
 }
 
 status_r_juex_rt_000120 := "Open" if not _config_readable
@@ -6898,6 +6942,8 @@ detail_r_juex_rt_000120 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000120: Not_a_Finding" if r_juex_rt_000120
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000120", concat(", ", missing_r_juex_rt_000120)]) if count(missing_r_juex_rt_000120) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000120", concat(", ", sort([g | some g in groups_r_juex_rt_000120]))]) if count(groups_r_juex_rt_000120) > 0
 
 else := "JUEX-RT-000120: check failed — every declared external interface must have rpf-check and an inbound filter (every named filter configured) on each configured family (inet, inet6); and input.attest.interconnection_flow_policy_enforced must be true (the filters and uRPF enforce the approved flows between the interconnected networks)"
 
@@ -6917,12 +6963,16 @@ missing_r_juex_rt_000130 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000130 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000130 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000130 if {
 	count(missing_r_juex_rt_000130) == 0
 	_full
 	every e in _ex_pim_ifs {
 		_rt_pim_if_ok(e)
 	}
+	count(groups_r_juex_rt_000130) == 0
 }
 
 status_r_juex_rt_000130 := "Open" if not _config_readable
@@ -6940,7 +6990,7 @@ else := "JUEX-RT-000130: Not_a_Finding" if r_juex_rt_000130
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000130", concat(", ", missing_r_juex_rt_000130)]) if count(missing_r_juex_rt_000130) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); PIM may be enabled (not disabled globally or per interface) only on declared multicast interfaces, never on interface all", ["JUEX-RT-000130", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000130", concat(", ", sort([g | some g in groups_r_juex_rt_000130]))]) if count(groups_r_juex_rt_000130) > 0
 
 else := "JUEX-RT-000130: check failed — PIM may be enabled (not disabled globally or per interface) only on declared multicast interfaces, never on interface all"
 
@@ -6960,6 +7010,9 @@ missing_r_juex_rt_000140 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000140 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000140 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000140 if {
 	count(missing_r_juex_rt_000140) == 0
 	_full
@@ -6968,6 +7021,7 @@ r_juex_rt_000140 if {
 	}
 	count(_ex_pim_on) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000140) == 0
 }
 
 default na_r_juex_rt_000140 := false
@@ -6985,6 +7039,7 @@ fna_r_juex_rt_000140 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	count(_ex_pim_on) == 0
+	count(groups_r_juex_rt_000140) == 0
 }
 
 status_r_juex_rt_000140 := "Open" if not _config_readable
@@ -7010,7 +7065,7 @@ else := "JUEX-RT-000140: Not_a_Finding" if r_juex_rt_000140
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000140", concat(", ", missing_r_juex_rt_000140)]) if count(missing_r_juex_rt_000140) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every enabled PIM interface must have a neighbor-policy naming configured policies that accept only matched neighbor addresses", ["JUEX-RT-000140", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000140", concat(", ", sort([g | some g in groups_r_juex_rt_000140]))]) if count(groups_r_juex_rt_000140) > 0
 
 else := "JUEX-RT-000140: check failed — every enabled PIM interface must have a neighbor-policy naming configured policies that accept only matched neighbor addresses"
 
@@ -7026,16 +7081,21 @@ finding_r_juex_rt_000140 := {
 
 # JUEX-RT-000150 | V-253987 | CAT III | machine
 # reads: routing-options.multicast scope / scope-policy
-missing_r_juex_rt_000150 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juex_rt_000150 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000150 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000150 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/prefix-list", "policy-options/route-filter-list", "protocols", "routing-instances/instance", "routing-options/multicast/scope", "routing-options/multicast/scope-policy"})
+
 r_juex_rt_000150 if {
 	count(missing_r_juex_rt_000150) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("multicast_edge")
 	_ex_admin_scope
 	_rt_role("multicast_edge")
+	count(groups_r_juex_rt_000150) == 0
 }
 
 default fna_r_juex_rt_000150 := false
@@ -7065,7 +7125,7 @@ else := "JUEX-RT-000150: Not_a_Finding" if r_juex_rt_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000150", concat(", ", missing_r_juex_rt_000150)]) if count(missing_r_juex_rt_000150) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); a multicast edge router must bound 239.0.0.0/8 (and ff08::/16 when MLD runs) with routing-options multicast scope on interfaces or a scope-policy rejecting it", ["JUEX-RT-000150", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000150", concat(", ", sort([g | some g in groups_r_juex_rt_000150]))]) if count(groups_r_juex_rt_000150) > 0
 
 else := "JUEX-RT-000150: check failed — a multicast edge router must bound 239.0.0.0/8 (and ff08::/16 when MLD runs) with routing-options multicast scope on interfaces or a scope-policy rejecting it"
 
@@ -7085,6 +7145,9 @@ missing_r_juex_rt_000160 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000160 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000160 := _hidden_in_groups({"interfaces/interface", "interfaces/interface-range"})
+
 r_juex_rt_000160 if {
 	count(missing_r_juex_rt_000160) == 0
 	_full
@@ -7093,6 +7156,7 @@ r_juex_rt_000160 if {
 		_ex_unused_ok(n)
 	}
 	count(_rt_decl_list("unused_interfaces")) > 0
+	count(groups_r_juex_rt_000160) == 0
 }
 
 default fna_r_juex_rt_000160 := false
@@ -7122,7 +7186,7 @@ else := "JUEX-RT-000160: Not_a_Finding" if r_juex_rt_000160
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000160", concat(", ", missing_r_juex_rt_000160)]) if count(missing_r_juex_rt_000160) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared unused interface must be disabled, directly or through an interface-range with disable, or be absent from the configuration and from every interface-range without disable", ["JUEX-RT-000160", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000160", concat(", ", sort([g | some g in groups_r_juex_rt_000160]))]) if count(groups_r_juex_rt_000160) > 0
 
 else := "JUEX-RT-000160: check failed — every declared unused interface must be disabled, directly or through an interface-range with disable, or be absent from the configuration and from every interface-range without disable"
 
@@ -7142,6 +7206,9 @@ missing_r_juex_rt_000170 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000170 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000170 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000170 if {
 	count(missing_r_juex_rt_000170) == 0
 	_full
@@ -7153,6 +7220,7 @@ r_juex_rt_000170 if {
 	input.attest.gateway_filter_site_space == true
 	count(_rt_decl_list("gateway_interfaces")) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000170) == 0
 }
 
 default na_r_juex_rt_000170 := false
@@ -7194,7 +7262,7 @@ else := "JUEX-RT-000170: Not_a_Finding" if r_juex_rt_000170
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000170", concat(", ", missing_r_juex_rt_000170)]) if count(missing_r_juex_rt_000170) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared alternate-gateway interface must have an inbound filter on each configured family whose every permitting term names destination-address or destination-prefix-list (not 0.0.0.0/0 or ::/0); and input.attest.gateway_filter_site_space must be true (the permitted destinations are the site's NIPRNet space or the alternate provider's block)", ["JUEX-RT-000170", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000170", concat(", ", sort([g | some g in groups_r_juex_rt_000170]))]) if count(groups_r_juex_rt_000170) > 0
 
 else := "JUEX-RT-000170: check failed — every declared alternate-gateway interface must have an inbound filter on each configured family whose every permitting term names destination-address or destination-prefix-list (not 0.0.0.0/0 or ::/0); and input.attest.gateway_filter_site_space must be true (the permitted destinations are the site's NIPRNet space or the alternate provider's block)"
 
@@ -7214,6 +7282,9 @@ missing_r_juex_rt_000180 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000180 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000180 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000180 if {
 	count(missing_r_juex_rt_000180) == 0
 	_full
@@ -7222,6 +7293,7 @@ r_juex_rt_000180 if {
 		not _rt_gw_peer(x)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000180) == 0
 }
 
 default na_r_juex_rt_000180 := false
@@ -7251,7 +7323,7 @@ else := "JUEX-RT-000180: Not_a_Finding" if r_juex_rt_000180
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000180", concat(", ", missing_r_juex_rt_000180)]) if count(missing_r_juex_rt_000180) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no BGP neighbor may peer with an AS in declared.gateway_provider_as", ["JUEX-RT-000180", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000180", concat(", ", sort([g | some g in groups_r_juex_rt_000180]))]) if count(groups_r_juex_rt_000180) > 0
 
 else := "JUEX-RT-000180: check failed — no BGP neighbor may peer with an AS in declared.gateway_provider_as"
 
@@ -7271,11 +7343,15 @@ missing_r_juex_rt_000190 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000190 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000190 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance", "routing-options/rib", "routing-options/static/route"})
+
 r_juex_rt_000190 if {
 	count(missing_r_juex_rt_000190) == 0
 	_full
 	_ex_no_alt_redist
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000190) == 0
 }
 
 default na_r_juex_rt_000190 := false
@@ -7305,7 +7381,7 @@ else := "JUEX-RT-000190: Not_a_Finding" if r_juex_rt_000190
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000190", concat(", ", missing_r_juex_rt_000190)]) if count(missing_r_juex_rt_000190) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); while a static route (routing-options static or rib static) uses a declared alternate gateway next hop, no export policy of BGP/OSPF/OSPFv3/IS-IS/RIP may accept protocol static, and every export policy must be configured", ["JUEX-RT-000190", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000190", concat(", ", sort([g | some g in groups_r_juex_rt_000190]))]) if count(groups_r_juex_rt_000190) > 0
 
 else := "JUEX-RT-000190: check failed — while a static route (routing-options static or rib static) uses a declared alternate gateway next hop, no export policy of BGP/OSPF/OSPFv3/IS-IS/RIP may accept protocol static, and every export policy must be configured"
 
@@ -7321,12 +7397,16 @@ finding_r_juex_rt_000190 := {
 
 # JUEX-RT-000200 | V-253992 | CAT II | machine
 # reads: routing-instances, protocols IGP interfaces, system.management-instance
-missing_r_juex_rt_000200 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000200 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000200 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000200 := _hidden_in_groups({"protocols/isis/interface", "protocols/ospf/area", "protocols/ospf3/area", "protocols/rip/interface", "routing-instances/instance", "system/management-instance"})
+
 r_juex_rt_000200 if {
 	count(missing_r_juex_rt_000200) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
@@ -7335,6 +7415,7 @@ r_juex_rt_000200 if {
 	}
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000200) == 0
 }
 
 default na_r_juex_rt_000200 := false
@@ -7376,7 +7457,7 @@ else := "JUEX-RT-000200: Not_a_Finding" if r_juex_rt_000200
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000200", concat(", ", missing_r_juex_rt_000200)]) if count(missing_r_juex_rt_000200) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared OOBM interface must be in a vrf/virtual-router instance running its own IGP and absent from the default instance's IGP, or be a dedicated management port in mgmt_junos with system management-instance", ["JUEX-RT-000200", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000200", concat(", ", sort([g | some g in groups_r_juex_rt_000200]))]) if count(groups_r_juex_rt_000200) > 0
 
 else := "JUEX-RT-000200: check failed — every declared OOBM interface must be in a vrf/virtual-router instance running its own IGP and absent from the default instance's IGP, or be a dedicated management port in mgmt_junos with system management-instance"
 
@@ -7396,6 +7477,9 @@ missing_r_juex_rt_000210 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000210 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000210 := _hidden_in_groups({"policy-options/policy-statement", "protocols/isis", "protocols/ospf", "protocols/ospf3", "protocols/rip", "routing-instances/instance", "routing-options/rib-groups"})
+
 r_juex_rt_000210 if {
 	count(missing_r_juex_rt_000210) == 0
 	_full
@@ -7406,6 +7490,7 @@ r_juex_rt_000210 if {
 	input.attest.mgmt_managed_no_redistribution == true
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000210) == 0
 }
 
 default na_r_juex_rt_000210 := false
@@ -7447,7 +7532,7 @@ else := "JUEX-RT-000210: Not_a_Finding" if r_juex_rt_000210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000210", concat(", ", missing_r_juex_rt_000210)]) if count(missing_r_juex_rt_000210) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no rib-group/instance-import/instance-export/auto-export may join the OOBM instance with another table, and every IGP of the default and OOBM instances must apply a configured export policy with a rejecting term; and input.attest.mgmt_managed_no_redistribution must be true (the export policies keep management and managed routes from being redistributed)", ["JUEX-RT-000210", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000210", concat(", ", sort([g | some g in groups_r_juex_rt_000210]))]) if count(groups_r_juex_rt_000210) > 0
 
 else := "JUEX-RT-000210: check failed — no rib-group/instance-import/instance-export/auto-export may join the OOBM instance with another table, and every IGP of the default and OOBM instances must apply a configured export policy with a rejecting term; and input.attest.mgmt_managed_no_redistribution must be true (the export policies keep management and managed routes from being redistributed)"
 
@@ -7467,11 +7552,15 @@ missing_r_juex_rt_000220 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000220 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000220 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000220 if {
 	count(missing_r_juex_rt_000220) == 0
 	_full
 	_rt_rp_register_ok
 	_rt_rp
+	count(groups_r_juex_rt_000220) == 0
 }
 
 default fna_r_juex_rt_000220 := false
@@ -7481,6 +7570,7 @@ fna_r_juex_rt_000220 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juex_rt_000220) == 0
 }
 
 status_r_juex_rt_000220 := "Open" if not _config_readable
@@ -7502,7 +7592,7 @@ else := "JUEX-RT-000220: Not_a_Finding" if r_juex_rt_000220
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000220", concat(", ", missing_r_juex_rt_000220)]) if count(missing_r_juex_rt_000220) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP (pim rp local) must have an rp-register-policy rejecting undesirable groups (route-filter) and sources (source-address-filter)", ["JUEX-RT-000220", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000220", concat(", ", sort([g | some g in groups_r_juex_rt_000220]))]) if count(groups_r_juex_rt_000220) > 0
 
 else := "JUEX-RT-000220: check failed — an RP (pim rp local) must have an rp-register-policy rejecting undesirable groups (route-filter) and sources (source-address-filter)"
 
@@ -7522,6 +7612,9 @@ missing_r_juex_rt_000230 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000230 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000230 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000230 if {
 	count(missing_r_juex_rt_000230) == 0
 	_full
@@ -7529,6 +7622,7 @@ r_juex_rt_000230 if {
 		_ex_rp_join(p)
 	}
 	_rt_rp
+	count(groups_r_juex_rt_000230) == 0
 }
 
 r_juex_rt_000230 if {
@@ -7545,6 +7639,7 @@ fna_r_juex_rt_000230 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juex_rt_000230) == 0
 }
 
 status_r_juex_rt_000230 := "Open" if not _config_readable
@@ -7566,7 +7661,7 @@ else := "JUEX-RT-000230: Not_a_Finding" if r_juex_rt_000230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000230", concat(", ", missing_r_juex_rt_000230)]) if count(missing_r_juex_rt_000230) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP must have a pim import policy rejecting undesirable groups (route-filter) and sources (source-address-filter), or every designated router must be attested to filter IGMP membership reports", ["JUEX-RT-000230", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000230", concat(", ", sort([g | some g in groups_r_juex_rt_000230]))]) if count(groups_r_juex_rt_000230) > 0
 
 else := "JUEX-RT-000230: check failed — an RP must have a pim import policy rejecting undesirable groups (route-filter) and sources (source-address-filter), or every designated router must be attested to filter IGMP membership reports"
 
@@ -7582,14 +7677,19 @@ finding_r_juex_rt_000230 := {
 
 # JUEX-RT-000240 | V-253996 | CAT II | machine
 # reads: firewall filters (every family), system.syslog
-missing_r_juex_rt_000240 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000240 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000240 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000240 := _hidden_in_groups({"firewall/family", "firewall/filter", "system/syslog/file", "system/syslog/host"})
+
 r_juex_rt_000240 if {
 	count(missing_r_juex_rt_000240) == 0
+	_full
 	_ex_drops_syslog
 	_some_dest_logs("firewall")
+	count(groups_r_juex_rt_000240) == 0
 }
 
 status_r_juex_rt_000240 := "Open" if not _config_readable
@@ -7607,6 +7707,8 @@ else := "JUEX-RT-000240: Not_a_Finding" if r_juex_rt_000240
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000240", concat(", ", missing_r_juex_rt_000240)]) if count(missing_r_juex_rt_000240) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000240", concat(", ", sort([g | some g in groups_r_juex_rt_000240]))]) if count(groups_r_juex_rt_000240) > 0
+
 else := "JUEX-RT-000240: check failed — every discarding/rejecting firewall filter term must have the syslog action and a syslog file or host must record facility firewall or any at info"
 
 finding_r_juex_rt_000240 := {
@@ -7621,14 +7723,19 @@ finding_r_juex_rt_000240 := {
 
 # JUEX-RT-000250 | V-253997 | CAT II | machine
 # reads: firewall filters (every family), system.syslog
-missing_r_juex_rt_000250 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000250 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000250 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000250 := _hidden_in_groups({"firewall/family", "firewall/filter", "system/syslog/file", "system/syslog/host"})
+
 r_juex_rt_000250 if {
 	count(missing_r_juex_rt_000250) == 0
+	_full
 	_ex_drops_syslog
 	_some_dest_logs("firewall")
+	count(groups_r_juex_rt_000250) == 0
 }
 
 status_r_juex_rt_000250 := "Open" if not _config_readable
@@ -7646,6 +7753,8 @@ else := "JUEX-RT-000250: Not_a_Finding" if r_juex_rt_000250
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000250", concat(", ", missing_r_juex_rt_000250)]) if count(missing_r_juex_rt_000250) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000250", concat(", ", sort([g | some g in groups_r_juex_rt_000250]))]) if count(groups_r_juex_rt_000250) > 0
+
 else := "JUEX-RT-000250: check failed — every discarding/rejecting firewall filter term must have the syslog action and a syslog file or host must record facility firewall or any at info"
 
 finding_r_juex_rt_000250 := {
@@ -7660,13 +7769,18 @@ finding_r_juex_rt_000250 := {
 
 # JUEX-RT-000260 | V-253998 | CAT III | machine
 # reads: firewall filters (every family)
-missing_r_juex_rt_000260 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000260 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000260 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000260 := _hidden_in_groups({"firewall/family", "firewall/filter"})
+
 r_juex_rt_000260 if {
 	count(missing_r_juex_rt_000260) == 0
+	_full
 	_ex_drops_syslog
+	count(groups_r_juex_rt_000260) == 0
 }
 
 status_r_juex_rt_000260 := "Open" if not _config_readable
@@ -7683,6 +7797,8 @@ detail_r_juex_rt_000260 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000260: Not_a_Finding" if r_juex_rt_000260
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000260", concat(", ", missing_r_juex_rt_000260)]) if count(missing_r_juex_rt_000260) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000260", concat(", ", sort([g | some g in groups_r_juex_rt_000260]))]) if count(groups_r_juex_rt_000260) > 0
 
 else := "JUEX-RT-000260: check failed — every discarding/rejecting firewall filter term must have the syslog action"
 
@@ -7702,6 +7818,9 @@ missing_r_juex_rt_000270 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000270 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000270 := _hidden_in_groups({"system/services/finger", "system/services/ftp", "system/services/rlogin", "system/services/telnet", "system/services/tftp-server", "system/services/web-management"})
+
 r_juex_rt_000270 if {
 	count(missing_r_juex_rt_000270) == 0
 	_full
@@ -7712,6 +7831,7 @@ r_juex_rt_000270 if {
 	not _set(["system", "services", "tftp-server"])
 	not _set(["system", "services", "web-management"])
 	input.attest.no_unnecessary_services == true
+	count(groups_r_juex_rt_000270) == 0
 }
 
 status_r_juex_rt_000270 := "Open" if not _config_readable
@@ -7729,7 +7849,7 @@ else := "JUEX-RT-000270: Not_a_Finding" if r_juex_rt_000270
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000270", concat(", ", missing_r_juex_rt_000270)]) if count(missing_r_juex_rt_000270) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); system services finger, ftp, rlogin, telnet, tftp-server and web-management must not be configured (active); and input.attest.no_unnecessary_services must be true (no other service or function not required for operation (DNS, mail, FTP or web server) is enabled)", ["JUEX-RT-000270", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000270", concat(", ", sort([g | some g in groups_r_juex_rt_000270]))]) if count(groups_r_juex_rt_000270) > 0
 
 else := "JUEX-RT-000270: check failed — system services finger, ftp, rlogin, telnet, tftp-server and web-management must not be configured (active); and input.attest.no_unnecessary_services must be true (no other service or function not required for operation (DNS, mail, FTP or web server) is enabled)"
 
@@ -7749,10 +7869,14 @@ missing_r_juex_rt_000280 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000280 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000280 := _hidden_in_groups({"system/phone-home"})
+
 r_juex_rt_000280 if {
 	count(missing_r_juex_rt_000280) == 0
 	_full
 	not _set(["system", "phone-home"])
+	count(groups_r_juex_rt_000280) == 0
 }
 
 status_r_juex_rt_000280 := "Open" if not _config_readable
@@ -7770,7 +7894,7 @@ else := "JUEX-RT-000280: Not_a_Finding" if r_juex_rt_000280
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000280", concat(", ", missing_r_juex_rt_000280)]) if count(missing_r_juex_rt_000280) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); system phone-home must not be configured", ["JUEX-RT-000280", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000280", concat(", ", sort([g | some g in groups_r_juex_rt_000280]))]) if count(groups_r_juex_rt_000280) > 0
 
 else := "JUEX-RT-000280: check failed — system phone-home must not be configured"
 
@@ -7790,6 +7914,9 @@ missing_r_juex_rt_000290 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000290 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000290 := _hidden_in_groups({"", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000290 if {
 	count(missing_r_juex_rt_000290) == 0
 	_full
@@ -7797,6 +7924,7 @@ r_juex_rt_000290 if {
 	_rt_no_clear_auth
 	_ex_keys_encrypted
 	_rt_routing_used
+	count(groups_r_juex_rt_000290) == 0
 }
 
 default fna_r_juex_rt_000290 := false
@@ -7806,6 +7934,7 @@ fna_r_juex_rt_000290 if {
 	_rt_roots_ok
 	_rt_routing_typed
 	not _rt_routing_used
+	count(groups_r_juex_rt_000290) == 0
 }
 
 status_r_juex_rt_000290 := "Open" if not _config_readable
@@ -7827,7 +7956,7 @@ else := "JUEX-RT-000290: Not_a_Finding" if r_juex_rt_000290
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000290", concat(", ", missing_r_juex_rt_000290)]) if count(missing_r_juex_rt_000290) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every routing protocol in use must authenticate (BGP key/key chain/IPsec SA, OSPF md5/IPsec SA, OSPFv3 IPsec SA, IS-IS, LDP, RIP) without simple passwords, and every stored key must be in encrypted ($9$/$8$) form", ["JUEX-RT-000290", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000290", concat(", ", sort([g | some g in groups_r_juex_rt_000290]))]) if count(groups_r_juex_rt_000290) > 0
 
 else := "JUEX-RT-000290: check failed — every routing protocol in use must authenticate (BGP key/key chain/IPsec SA, OSPF md5/IPsec SA, OSPFv3 IPsec SA, IS-IS, LDP, RIP) without simple passwords, and every stored key must be in encrypted ($9$/$8$) form"
 
@@ -7847,11 +7976,15 @@ missing_r_juex_rt_000300 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000300 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000300 := _hidden_in_groups({"protocols", "routing-instances/instance", "security/authentication-key-chains/key-chain", "security/ipsec/security-association"})
+
 r_juex_rt_000300 if {
 	count(missing_r_juex_rt_000300) == 0
 	_full
 	_ex_mac_fips
 	_rt_routing_used
+	count(groups_r_juex_rt_000300) == 0
 }
 
 default fna_r_juex_rt_000300 := false
@@ -7861,6 +7994,7 @@ fna_r_juex_rt_000300 if {
 	_rt_roots_ok
 	_rt_routing_typed
 	not _rt_routing_used
+	count(groups_r_juex_rt_000300) == 0
 }
 
 status_r_juex_rt_000300 := "Open" if not _config_readable
@@ -7882,7 +8016,7 @@ else := "JUEX-RT-000300: Not_a_Finding" if r_juex_rt_000300
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000300", concat(", ", missing_r_juex_rt_000300)]) if count(missing_r_juex_rt_000300) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); BGP/LDP must use a key chain with hmac-sha-1-96 or aes-128-cmac-96 (or BGP an hmac-sha IPsec SA), OSPF/OSPFv3 an hmac-sha IPsec SA or key chain, IS-IS hmac-sha key chains; RIP must not run", ["JUEX-RT-000300", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000300", concat(", ", sort([g | some g in groups_r_juex_rt_000300]))]) if count(groups_r_juex_rt_000300) > 0
 
 else := "JUEX-RT-000300: check failed — BGP/LDP must use a key chain with hmac-sha-1-96 or aes-128-cmac-96 (or BGP an hmac-sha IPsec SA), OSPF/OSPFv3 an hmac-sha IPsec SA or key chain, IS-IS hmac-sha key chains; RIP must not run"
 
@@ -7902,6 +8036,9 @@ missing_r_juex_rt_000310 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000310 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000310 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000310 if {
 	count(missing_r_juex_rt_000310) == 0
 	_full
@@ -7909,6 +8046,7 @@ r_juex_rt_000310 if {
 		_ex_mac_ok(ri)
 	}
 	count(_ex_vpls_ris) > 0
+	count(groups_r_juex_rt_000310) == 0
 }
 
 default fna_r_juex_rt_000310 := false
@@ -7917,6 +8055,7 @@ fna_r_juex_rt_000310 if {
 	_na_evidence
 	_rt_roots_ok
 	count(_ex_vpls_ris) == 0
+	count(groups_r_juex_rt_000310) == 0
 }
 
 status_r_juex_rt_000310 := "Open" if not _config_readable
@@ -7938,7 +8077,7 @@ else := "JUEX-RT-000310: Not_a_Finding" if r_juex_rt_000310
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000310", concat(", ", missing_r_juex_rt_000310)]) if count(missing_r_juex_rt_000310) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance must set protocols vpls interface-mac-limit (> 0), globally or on every interface of the instance", ["JUEX-RT-000310", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000310", concat(", ", sort([g | some g in groups_r_juex_rt_000310]))]) if count(groups_r_juex_rt_000310) > 0
 
 else := "JUEX-RT-000310: check failed — every VPLS instance must set protocols vpls interface-mac-limit (> 0), globally or on every interface of the instance"
 
@@ -7954,15 +8093,20 @@ finding_r_juex_rt_000310 := {
 
 # JUEX-RT-000320 | V-254004 | CAT III | machine
 # reads: protocols.rsvp.interface[], version
-missing_r_juex_rt_000320 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000320 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000320 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000320 := _hidden_in_groups({"protocols", "routing-instances/instance", "version"})
+
 r_juex_rt_000320 if {
 	count(missing_r_juex_rt_000320) == 0
+	_full
 	_rt_uses("rsvp")
 	_ex_rsvp_ok
 	_rt_uses("rsvp")
+	count(groups_r_juex_rt_000320) == 0
 }
 
 default fna_r_juex_rt_000320 := false
@@ -7972,6 +8116,7 @@ fna_r_juex_rt_000320 if {
 	_rt_roots_ok
 	_rt_proto_typed("rsvp")
 	not _rt_uses("rsvp")
+	count(groups_r_juex_rt_000320) == 0
 }
 
 status_r_juex_rt_000320 := "Open" if not _config_readable
@@ -7993,7 +8138,7 @@ else := "JUEX-RT-000320: Not_a_Finding" if r_juex_rt_000320
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000320", concat(", ", missing_r_juex_rt_000320)]) if count(missing_r_juex_rt_000320) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); with RSVP: Junos before 15.2 needs aggregate on every RSVP interface; 15.2 and later must not set no-aggregate, and no-reliable only where attested not required; the release (config.version) must parse", ["JUEX-RT-000320", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000320", concat(", ", sort([g | some g in groups_r_juex_rt_000320]))]) if count(groups_r_juex_rt_000320) > 0
 
 else := "JUEX-RT-000320: check failed — with RSVP: Junos before 15.2 needs aggregate on every RSVP interface; 15.2 and later must not set no-aggregate, and no-reliable only where attested not required; the release (config.version) must parse"
 
@@ -8013,6 +8158,9 @@ missing_r_juex_rt_000330 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000330 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000330 := _hidden_in_groups({"firewall/family/vpls/filter", "firewall/policer", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000330 if {
 	count(missing_r_juex_rt_000330) == 0
 	_full
@@ -8020,6 +8168,7 @@ r_juex_rt_000330 if {
 		_ex_storm(ri)
 	}
 	count(_ex_vpls_ris) > 0
+	count(groups_r_juex_rt_000330) == 0
 }
 
 default fna_r_juex_rt_000330 := false
@@ -8028,6 +8177,7 @@ fna_r_juex_rt_000330 if {
 	_na_evidence
 	_rt_roots_ok
 	count(_ex_vpls_ris) == 0
+	count(groups_r_juex_rt_000330) == 0
 }
 
 status_r_juex_rt_000330 := "Open" if not _config_readable
@@ -8049,7 +8199,7 @@ else := "JUEX-RT-000330: Not_a_Finding" if r_juex_rt_000330
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000330", concat(", ", missing_r_juex_rt_000330)]) if count(missing_r_juex_rt_000330) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance must have a family vpls flood input filter whose broadcast term uses a configured policer", ["JUEX-RT-000330", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000330", concat(", ", sort([g | some g in groups_r_juex_rt_000330]))]) if count(groups_r_juex_rt_000330) > 0
 
 else := "JUEX-RT-000330: check failed — every VPLS instance must have a family vpls flood input filter whose broadcast term uses a configured policer"
 
@@ -8065,12 +8215,16 @@ finding_r_juex_rt_000330 := {
 
 # JUEX-RT-000340 | V-254006 | CAT II | machine+attestation
 # reads: class-of-service
-missing_r_juex_rt_000340 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juex_rt_000340 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000340 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000340 := _hidden_in_groups({"class-of-service/classifiers/dscp", "class-of-service/classifiers/dscp-ipv6", "class-of-service/classifiers/exp", "class-of-service/classifiers/ieee-802.1", "class-of-service/forwarding-classes/class", "class-of-service/forwarding-classes/queue", "class-of-service/interfaces", "class-of-service/scheduler-maps", "class-of-service/schedulers", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000340 if {
 	count(missing_r_juex_rt_000340) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_fc_defined
@@ -8080,6 +8234,7 @@ r_juex_rt_000340 if {
 	_ex_sched_any
 	input.attest.qos_capacity_mission_critical == true
 	_ex_pe
+	count(groups_r_juex_rt_000340) == 0
 }
 
 default fna_r_juex_rt_000340 := false
@@ -8090,6 +8245,7 @@ fna_r_juex_rt_000340 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000340) == 0
 }
 
 status_r_juex_rt_000340 := "Open" if not _config_readable
@@ -8111,7 +8267,7 @@ else := "JUEX-RT-000340: Not_a_Finding" if r_juex_rt_000340
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000340", concat(", ", missing_r_juex_rt_000340)]) if count(missing_r_juex_rt_000340) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); a PE must define forwarding classes, a classifier and a scheduler map, and apply classifiers and scheduling to interfaces; and input.attest.qos_capacity_mission_critical must be true (the scheme reserves capacity for mission-critical traffic per the priorities set (interview))", ["JUEX-RT-000340", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000340", concat(", ", sort([g | some g in groups_r_juex_rt_000340]))]) if count(groups_r_juex_rt_000340) > 0
 
 else := "JUEX-RT-000340: check failed — a PE must define forwarding classes, a classifier and a scheduler map, and apply classifiers and scheduling to interfaces; and input.attest.qos_capacity_mission_critical must be true (the scheme reserves capacity for mission-critical traffic per the priorities set (interview))"
 
@@ -8127,12 +8283,16 @@ finding_r_juex_rt_000340 := {
 
 # JUEX-RT-000350 | V-254007 | CAT III | machine+attestation
 # reads: class-of-service
-missing_r_juex_rt_000350 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juex_rt_000350 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000350 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000350 := _hidden_in_groups({"class-of-service/classifiers/dscp", "class-of-service/classifiers/dscp-ipv6", "class-of-service/classifiers/exp", "class-of-service/classifiers/ieee-802.1", "class-of-service/interfaces", "class-of-service/rewrite-rules/dscp", "class-of-service/rewrite-rules/dscp-ipv6", "class-of-service/rewrite-rules/exp", "class-of-service/rewrite-rules/ieee-802.1", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000350 if {
 	count(missing_r_juex_rt_000350) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_cls_defined
@@ -8140,6 +8300,7 @@ r_juex_rt_000350 if {
 	_ex_sched_all
 	input.attest.qos_per_gtp_0009 == true
 	_ex_pe
+	count(groups_r_juex_rt_000350) == 0
 }
 
 default fna_r_juex_rt_000350 := false
@@ -8150,6 +8311,7 @@ fna_r_juex_rt_000350 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000350) == 0
 }
 
 status_r_juex_rt_000350 := "Open" if not _config_readable
@@ -8171,7 +8333,7 @@ else := "JUEX-RT-000350: Not_a_Finding" if r_juex_rt_000350
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000350", concat(", ", missing_r_juex_rt_000350)]) if count(missing_r_juex_rt_000350) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); a PE must define a DSCP (or EXP / 802.1) classifier and rewrite rule and apply a scheduler map or forwarding-class-set to every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))", ["JUEX-RT-000350", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000350", concat(", ", sort([g | some g in groups_r_juex_rt_000350]))]) if count(groups_r_juex_rt_000350) > 0
 
 else := "JUEX-RT-000350: check failed — a PE must define a DSCP (or EXP / 802.1) classifier and rewrite rule and apply a scheduler map or forwarding-class-set to every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))"
 
@@ -8187,18 +8349,23 @@ finding_r_juex_rt_000350 := {
 
 # JUEX-RT-000360 | V-254008 | CAT III | machine+attestation
 # reads: class-of-service
-missing_r_juex_rt_000360 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juex_rt_000360 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000360 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000360 := _hidden_in_groups({"class-of-service/classifiers/dscp", "class-of-service/classifiers/dscp-ipv6", "class-of-service/classifiers/exp", "class-of-service/classifiers/ieee-802.1", "class-of-service/interfaces", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000360 if {
 	count(missing_r_juex_rt_000360) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_cls_defined
 	_ex_cls_all
 	input.attest.qos_per_gtp_0009 == true
 	_ex_pe
+	count(groups_r_juex_rt_000360) == 0
 }
 
 default fna_r_juex_rt_000360 := false
@@ -8209,6 +8376,7 @@ fna_r_juex_rt_000360 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000360) == 0
 }
 
 status_r_juex_rt_000360 := "Open" if not _config_readable
@@ -8230,7 +8398,7 @@ else := "JUEX-RT-000360: Not_a_Finding" if r_juex_rt_000360
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000360", concat(", ", missing_r_juex_rt_000360)]) if count(missing_r_juex_rt_000360) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); a PE must define a classifier and apply one (interface or unit level) to every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))", ["JUEX-RT-000360", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000360", concat(", ", sort([g | some g in groups_r_juex_rt_000360]))]) if count(groups_r_juex_rt_000360) > 0
 
 else := "JUEX-RT-000360: check failed — a PE must define a classifier and apply one (interface or unit level) to every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))"
 
@@ -8246,17 +8414,22 @@ finding_r_juex_rt_000360 := {
 
 # JUEX-RT-000370 | V-254009 | CAT I | machine
 # reads: external interfaces' inbound filters
-missing_r_juex_rt_000370 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000370 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000370 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000370 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000370 if {
 	count(missing_r_juex_rt_000370) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_dd_all(n, "input")
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000370) == 0
 }
 
 default na_r_juex_rt_000370 := false
@@ -8286,6 +8459,8 @@ else := "JUEX-RT-000370: Not_a_Finding" if r_juex_rt_000370
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000370", concat(", ", missing_r_juex_rt_000370)]) if count(missing_r_juex_rt_000370) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000370", concat(", ", sort([g | some g in groups_r_juex_rt_000370]))]) if count(groups_r_juex_rt_000370) > 0
+
 else := "JUEX-RT-000370: check failed — every declared external interface must have an inbound filter on each configured family whose reachable permits are all specific (Junos ends every filter with an implicit discard); a filter list must end in a deny-all filter"
 
 finding_r_juex_rt_000370 := {
@@ -8300,23 +8475,30 @@ finding_r_juex_rt_000370 := {
 
 # JUEX-RT-000380 | V-254010 | CAT I | machine
 # reads: lo0 unit 0 family inet/inet6 filter, firewall filters
-missing_r_juex_rt_000380 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000380 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000380 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000380 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000380 if {
 	count(missing_r_juex_rt_000380) == 0
+	_full
 	_ex_lo_dd
 	_ex_lo_src
+	count(groups_r_juex_rt_000380) == 0
 }
 
 r_juex_rt_000380 if {
 	count(missing_r_juex_rt_000380) == 0
+	_full
 	_ex_rp_unsupported
 	count(_ex_l3) > 0
 	every n in _ex_l3 {
 		_ex_dd_all(n, "input")
 	}
+	count(groups_r_juex_rt_000380) == 0
 }
 
 status_r_juex_rt_000380 := "Open" if not _config_readable
@@ -8334,6 +8516,8 @@ else := "JUEX-RT-000380: Not_a_Finding" if r_juex_rt_000380
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000380", concat(", ", missing_r_juex_rt_000380)]) if count(missing_r_juex_rt_000380) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000380", concat(", ", sort([g | some g in groups_r_juex_rt_000380]))]) if count(groups_r_juex_rt_000380) > 0
+
 else := "JUEX-RT-000380: check failed — lo0 must have an inbound filter on each configured family whose permits all name specific sources, denying all else (or, declared receive_path_filter_unsupported, every layer 3 interface an inbound deny-by-default filter)"
 
 finding_r_juex_rt_000380 := {
@@ -8348,22 +8532,29 @@ finding_r_juex_rt_000380 := {
 
 # JUEX-RT-000390 | V-254011 | CAT II | machine
 # reads: lo0 inbound filter terms
-missing_r_juex_rt_000390 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000390 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000390 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000390 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000390 if {
 	count(missing_r_juex_rt_000390) == 0
+	_full
 	_ex_frag_icmp(_rt_chain(_ex_lo, "inet", "input"))
+	count(groups_r_juex_rt_000390) == 0
 }
 
 r_juex_rt_000390 if {
 	count(missing_r_juex_rt_000390) == 0
+	_full
 	_ex_rp_unsupported
 	count(_ex_l3) > 0
 	every n in _ex_l3 {
 		_ex_frag_icmp(_rt_chain(n, "inet", "input"))
 	}
+	count(groups_r_juex_rt_000390) == 0
 }
 
 status_r_juex_rt_000390 := "Open" if not _config_readable
@@ -8381,6 +8572,8 @@ else := "JUEX-RT-000390: Not_a_Finding" if r_juex_rt_000390
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000390", concat(", ", missing_r_juex_rt_000390)]) if count(missing_r_juex_rt_000390) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000390", concat(", ", sort([g | some g in groups_r_juex_rt_000390]))]) if count(groups_r_juex_rt_000390) > 0
+
 else := "JUEX-RT-000390: check failed — the lo0 inbound inet filter (or, declared receive_path_filter_unsupported, every layer 3 interface's) must discard is-fragment ICMP before any term that may permit ICMP"
 
 finding_r_juex_rt_000390 := {
@@ -8395,18 +8588,23 @@ finding_r_juex_rt_000390 := {
 
 # JUEX-RT-000400 | V-254012 | CAT II | machine+attestation
 # reads: external interfaces' inbound filters
-missing_r_juex_rt_000400 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000400 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000400 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000400 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000400 if {
 	count(missing_r_juex_rt_000400) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_dd_all(n, "input")
 	}
 	input.attest.dod_8551_ppsm_filtering == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000400) == 0
 }
 
 default na_r_juex_rt_000400 := false
@@ -8436,6 +8634,8 @@ else := "JUEX-RT-000400: Not_a_Finding" if r_juex_rt_000400
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000400", concat(", ", missing_r_juex_rt_000400)]) if count(missing_r_juex_rt_000400) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000400", concat(", ", sort([g | some g in groups_r_juex_rt_000400]))]) if count(groups_r_juex_rt_000400) > 0
+
 else := "JUEX-RT-000400: check failed — every declared external interface must have an inbound deny-by-default filter of specific permits on each family; and input.attest.dod_8551_ppsm_filtering must be true (the permitted ports, protocols and services follow DoDI 8551.01 (PPSM CAL))"
 
 finding_r_juex_rt_000400 := {
@@ -8450,17 +8650,22 @@ finding_r_juex_rt_000400 := {
 
 # JUEX-RT-000410 | V-254013 | CAT II | machine
 # reads: external interfaces' filter input / input-list
-missing_r_juex_rt_000410 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000410 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000410 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000410 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000410 if {
 	count(missing_r_juex_rt_000410) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_filtered(n, "input")
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000410) == 0
 }
 
 default na_r_juex_rt_000410 := false
@@ -8490,6 +8695,8 @@ else := "JUEX-RT-000410: Not_a_Finding" if r_juex_rt_000410
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000410", concat(", ", missing_r_juex_rt_000410)]) if count(missing_r_juex_rt_000410) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000410", concat(", ", sort([g | some g in groups_r_juex_rt_000410]))]) if count(groups_r_juex_rt_000410) > 0
+
 else := "JUEX-RT-000410: check failed — every declared external interface must have an inbound filter on each configured family (inet, inet6), every named filter configured; a filter list must end in a deny-all filter"
 
 finding_r_juex_rt_000410 := {
@@ -8504,17 +8711,22 @@ finding_r_juex_rt_000410 := {
 
 # JUEX-RT-000420 | V-254014 | CAT II | machine
 # reads: internal interfaces' filter input / input-list
-missing_r_juex_rt_000420 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000420 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000420 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000420 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000420 if {
 	count(missing_r_juex_rt_000420) == 0
+	_full
 	count(_rt_decl_list("internal_interfaces")) > 0
 	every n in _rt_decl_list("internal_interfaces") {
 		_ex_filtered(n, "input")
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000420) == 0
 }
 
 default na_r_juex_rt_000420 := false
@@ -8544,6 +8756,8 @@ else := "JUEX-RT-000420: Not_a_Finding" if r_juex_rt_000420
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000420", concat(", ", missing_r_juex_rt_000420)]) if count(missing_r_juex_rt_000420) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000420", concat(", ", sort([g | some g in groups_r_juex_rt_000420]))]) if count(groups_r_juex_rt_000420) > 0
+
 else := "JUEX-RT-000420: check failed — every declared internal interface must have an inbound filter on each configured family (inet, inet6), every named filter configured; a filter list must end in a deny-all filter"
 
 finding_r_juex_rt_000420 := {
@@ -8562,6 +8776,9 @@ missing_r_juex_rt_000430 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000430 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000430 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/prefix-list", "policy-options/route-filter-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000430 if {
 	count(missing_r_juex_rt_000430) == 0
 	_full
@@ -8569,6 +8786,7 @@ r_juex_rt_000430 if {
 	every x in _rt_ebgp_nbrs {
 		_ex_rejects_first(_rt_pols(x, "export"), {p | some p in _rt_decl_list("core_prefixes")}, "any")
 	}
+	count(groups_r_juex_rt_000430) == 0
 }
 
 status_r_juex_rt_000430 := "Open" if not _config_readable
@@ -8586,7 +8804,7 @@ else := "JUEX-RT-000430: Not_a_Finding" if r_juex_rt_000430
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000430", concat(", ", missing_r_juex_rt_000430)]) if count(missing_r_juex_rt_000430) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's effective export chain must reject every declared IP-core prefix (prefix-list, route-filter or route-filter-list) in a route-only term ahead of any accepting term", ["JUEX-RT-000430", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000430", concat(", ", sort([g | some g in groups_r_juex_rt_000430]))]) if count(groups_r_juex_rt_000430) > 0
 
 else := "JUEX-RT-000430: check failed — every eBGP neighbor's effective export chain must reject every declared IP-core prefix (prefix-list, route-filter or route-filter-list) in a route-only term ahead of any accepting term"
 
@@ -8602,12 +8820,16 @@ finding_r_juex_rt_000430 := {
 
 # JUEX-RT-000440 | V-254016 | CAT I | machine
 # reads: CE-facing inbound filters, declared.core_prefixes
-missing_r_juex_rt_000440 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["declared", "core_prefixes"]]; not _collected(p)]
+missing_r_juex_rt_000440 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["declared", "core_prefixes"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000440 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000440 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000440 if {
 	count(missing_r_juex_rt_000440) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
@@ -8615,6 +8837,7 @@ r_juex_rt_000440 if {
 		_ex_core_blocked(n)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000440) == 0
 }
 
 default fna_r_juex_rt_000440 := false
@@ -8625,6 +8848,7 @@ fna_r_juex_rt_000440 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000440) == 0
 }
 
 status_r_juex_rt_000440 := "Open" if not _config_readable
@@ -8646,7 +8870,7 @@ else := "JUEX-RT-000440: Not_a_Finding" if r_juex_rt_000440
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000440", concat(", ", missing_r_juex_rt_000440)]) if count(missing_r_juex_rt_000440) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE-facing interface's inbound filter (inet6 for IPv6 core prefixes) must discard/reject and log traffic to every declared core prefix before any permit other than ICMP", ["JUEX-RT-000440", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000440", concat(", ", sort([g | some g in groups_r_juex_rt_000440]))]) if count(groups_r_juex_rt_000440) > 0
 
 else := "JUEX-RT-000440: check failed — every declared CE-facing interface's inbound filter (inet6 for IPv6 core prefixes) must discard/reject and log traffic to every declared core prefix before any permit other than ICMP"
 
@@ -8662,12 +8886,16 @@ finding_r_juex_rt_000440 := {
 
 # JUEX-RT-000450 | V-254017 | CAT II | machine
 # reads: CE-facing rpf-check and inbound filters
-missing_r_juex_rt_000450 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000450 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000450 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000450 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000450 if {
 	count(missing_r_juex_rt_000450) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
@@ -8675,6 +8903,7 @@ r_juex_rt_000450 if {
 		_ex_urpf_or_src(n)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000450) == 0
 }
 
 default fna_r_juex_rt_000450 := false
@@ -8685,6 +8914,7 @@ fna_r_juex_rt_000450 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000450) == 0
 }
 
 status_r_juex_rt_000450 := "Open" if not _config_readable
@@ -8706,7 +8936,7 @@ else := "JUEX-RT-000450: Not_a_Finding" if r_juex_rt_000450
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000450", concat(", ", missing_r_juex_rt_000450)]) if count(missing_r_juex_rt_000450) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE-facing interface must have rpf-check, or an inbound deny-by-default filter whose permits all name sources, on each configured family", ["JUEX-RT-000450", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000450", concat(", ", sort([g | some g in groups_r_juex_rt_000450]))]) if count(groups_r_juex_rt_000450) > 0
 
 else := "JUEX-RT-000450: check failed — every declared CE-facing interface must have rpf-check, or an inbound deny-by-default filter whose permits all name sources, on each configured family"
 
@@ -8726,14 +8956,19 @@ missing_r_juex_rt_000460 := [concat(".", p) | some p in [["config"], ["declared"
 
 default r_juex_rt_000460 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000460 := _hidden_in_groups({"firewall/family", "firewall/filter", "routing-options/rib", "routing-options/static/route", "security/ipsec/security-association"})
+
 r_juex_rt_000460 if {
 	count(missing_r_juex_rt_000460) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	input.declared.oobm_transport == "ipsec"
 	_ex_ipsec_transport
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000460) == 0
 }
 
 r_juex_rt_000460 if {
@@ -8785,7 +9020,7 @@ else := "JUEX-RT-000460: Not_a_Finding" if r_juex_rt_000460
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000460", concat(", ", missing_r_juex_rt_000460)]) if count(missing_r_juex_rt_000460) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an OOBM gateway must carry management traffic to the NOC over IPsec (a filter term into a tunnel-mode SA, or a route over a tunnel interface), or a declared dedicated circuit / MPLS VPN that is attested", ["JUEX-RT-000460", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000460", concat(", ", sort([g | some g in groups_r_juex_rt_000460]))]) if count(groups_r_juex_rt_000460) > 0
 
 else := "JUEX-RT-000460: check failed — an OOBM gateway must carry management traffic to the NOC over IPsec (a filter term into a tunnel-mode SA, or a route over a tunnel interface), or a declared dedicated circuit / MPLS VPN that is attested"
 
@@ -8801,12 +9036,16 @@ finding_r_juex_rt_000460 := {
 
 # JUEX-RT-000470 | V-254019 | CAT II | machine+attestation
 # reads: OOBM interfaces' outbound filters
-missing_r_juex_rt_000470 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000470 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "oobm_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000470 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000470 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000470 if {
 	count(missing_r_juex_rt_000470) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	count(_rt_decl_list("oobm_interfaces")) > 0
@@ -8817,6 +9056,7 @@ r_juex_rt_000470 if {
 	input.attest.oobm_forwards_only_management == true
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000470) == 0
 }
 
 default na_r_juex_rt_000470 := false
@@ -8858,7 +9098,7 @@ else := "JUEX-RT-000470: Not_a_Finding" if r_juex_rt_000470
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000470", concat(", ", missing_r_juex_rt_000470)]) if count(missing_r_juex_rt_000470) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared OOBM interface must have an outbound deny-by-default filter on each family whose permits all name destinations; and input.attest.oobm_forwards_only_management must be true (the permitted traffic is only authorized management traffic to the NOC)", ["JUEX-RT-000470", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000470", concat(", ", sort([g | some g in groups_r_juex_rt_000470]))]) if count(groups_r_juex_rt_000470) > 0
 
 else := "JUEX-RT-000470: check failed — every declared OOBM interface must have an outbound deny-by-default filter on each family whose permits all name destinations; and input.attest.oobm_forwards_only_management must be true (the permitted traffic is only authorized management traffic to the NOC)"
 
@@ -8874,12 +9114,16 @@ finding_r_juex_rt_000470 := {
 
 # JUEX-RT-000480 | V-254020 | CAT II | machine+attestation
 # reads: lo0 inbound filters
-missing_r_juex_rt_000480 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000480 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000480 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000480 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000480 if {
 	count(missing_r_juex_rt_000480) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	_ex_lo_dd
@@ -8887,10 +9131,12 @@ r_juex_rt_000480 if {
 	input.attest.lo0_sources_oobm_or_noc == true
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000480) == 0
 }
 
 r_juex_rt_000480 if {
 	count(missing_r_juex_rt_000480) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("oobm_gateway")
 	_ex_rp_unsupported
@@ -8902,6 +9148,7 @@ r_juex_rt_000480 if {
 	input.attest.lo0_sources_oobm_or_noc == true
 	_rt_role("oobm_gateway")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000480) == 0
 }
 
 default na_r_juex_rt_000480 := false
@@ -8943,7 +9190,7 @@ else := "JUEX-RT-000480: Not_a_Finding" if r_juex_rt_000480
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000480", concat(", ", missing_r_juex_rt_000480)]) if count(missing_r_juex_rt_000480) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); lo0 must have an inbound deny-by-default filter on each family whose permits all name sources (or, declared receive_path_filter_unsupported, every non-OOBM layer 3 interface); and input.attest.lo0_sources_oobm_or_noc must be true (the admitted sources are the OOBM network and the NOC)", ["JUEX-RT-000480", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000480", concat(", ", sort([g | some g in groups_r_juex_rt_000480]))]) if count(groups_r_juex_rt_000480) > 0
 
 else := "JUEX-RT-000480: check failed — lo0 must have an inbound deny-by-default filter on each family whose permits all name sources (or, declared receive_path_filter_unsupported, every non-OOBM layer 3 interface); and input.attest.lo0_sources_oobm_or_noc must be true (the admitted sources are the OOBM network and the NOC)"
 
@@ -8959,18 +9206,23 @@ finding_r_juex_rt_000480 := {
 
 # JUEX-RT-000490 | V-254021 | CAT II | machine
 # reads: management interfaces' inbound/outbound filters
-missing_r_juex_rt_000490 := [concat(".", p) | some p in [["config"], ["declared", "oobm_interfaces"], ["declared", "true_oobm"]]; not _collected(p)]
+missing_r_juex_rt_000490 := [concat(".", p) | some p in [["config"], ["declared", "oobm_interfaces"], ["declared", "true_oobm"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000490 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000490 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000490 if {
 	count(missing_r_juex_rt_000490) == 0
+	_full
 	count(_rt_decl_list("oobm_interfaces")) > 0
 	every n in _rt_decl_list("oobm_interfaces") {
 		_ex_mgmt_in(n)
 		_ex_dd_all(n, "output")
 	}
 	is_boolean(input.declared.true_oobm)
+	count(groups_r_juex_rt_000490) == 0
 }
 
 default na_r_juex_rt_000490 := false
@@ -9000,6 +9252,8 @@ else := "JUEX-RT-000490: Not_a_Finding" if r_juex_rt_000490
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000490", concat(", ", missing_r_juex_rt_000490)]) if count(missing_r_juex_rt_000490) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000490", concat(", ", sort([g | some g in groups_r_juex_rt_000490]))]) if count(groups_r_juex_rt_000490) > 0
+
 else := "JUEX-RT-000490: check failed — every declared management interface must have an inbound deny-by-default filter permitting only ICMP, IGP or management ports, and an outbound deny-by-default filter, on each family"
 
 finding_r_juex_rt_000490 := {
@@ -9014,17 +9268,22 @@ finding_r_juex_rt_000490 := {
 
 # JUEX-RT-000500 | V-254022 | CAT I | machine
 # reads: internal interfaces' rpf-check and inbound filters
-missing_r_juex_rt_000500 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000500 := [concat(".", p) | some p in [["config"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000500 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000500 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000500 if {
 	count(missing_r_juex_rt_000500) == 0
+	_full
 	count(_rt_decl_list("internal_interfaces")) > 0
 	every n in _rt_decl_list("internal_interfaces") {
 		_ex_urpf_or_src(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000500) == 0
 }
 
 default na_r_juex_rt_000500 := false
@@ -9054,6 +9313,8 @@ else := "JUEX-RT-000500: Not_a_Finding" if r_juex_rt_000500
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000500", concat(", ", missing_r_juex_rt_000500)]) if count(missing_r_juex_rt_000500) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000500", concat(", ", sort([g | some g in groups_r_juex_rt_000500]))]) if count(groups_r_juex_rt_000500) > 0
+
 else := "JUEX-RT-000500: check failed — every declared internal interface must have rpf-check, or an inbound deny-by-default filter whose permits all name sources, on each configured family"
 
 finding_r_juex_rt_000500 := {
@@ -9068,17 +9329,22 @@ finding_r_juex_rt_000500 := {
 
 # JUEX-RT-000510 | V-254023 | CAT II | machine
 # reads: external inbound filters (ip-options)
-missing_r_juex_rt_000510 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000510 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000510 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000510 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000510 if {
 	count(missing_r_juex_rt_000510) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_ipopt(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000510) == 0
 }
 
 default na_r_juex_rt_000510 := false
@@ -9108,6 +9374,8 @@ else := "JUEX-RT-000510: Not_a_Finding" if r_juex_rt_000510
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000510", concat(", ", missing_r_juex_rt_000510)]) if count(missing_r_juex_rt_000510) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000510", concat(", ", sort([g | some g in groups_r_juex_rt_000510]))]) if count(groups_r_juex_rt_000510) > 0
+
 else := "JUEX-RT-000510: check failed — every declared external interface's inbound inet filter must discard ip-options any (no other match) before any permit"
 
 finding_r_juex_rt_000510 := {
@@ -9122,12 +9390,16 @@ finding_r_juex_rt_000510 := {
 
 # JUEX-RT-000520 | V-254024 | CAT II | machine
 # reads: CE-facing inbound filters
-missing_r_juex_rt_000520 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000520 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "ce_facing_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000520 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000520 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000520 if {
 	count(missing_r_juex_rt_000520) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	count(_rt_decl_list("ce_facing_interfaces")) > 0
@@ -9135,6 +9407,7 @@ r_juex_rt_000520 if {
 		_ex_ipopt(n)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000520) == 0
 }
 
 default fna_r_juex_rt_000520 := false
@@ -9145,6 +9418,7 @@ fna_r_juex_rt_000520 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000520) == 0
 }
 
 status_r_juex_rt_000520 := "Open" if not _config_readable
@@ -9166,7 +9440,7 @@ else := "JUEX-RT-000520: Not_a_Finding" if r_juex_rt_000520
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000520", concat(", ", missing_r_juex_rt_000520)]) if count(missing_r_juex_rt_000520) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every declared CE-facing interface's inbound inet filter must discard ip-options any (no other match) before any permit", ["JUEX-RT-000520", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000520", concat(", ", sort([g | some g in groups_r_juex_rt_000520]))]) if count(groups_r_juex_rt_000520) > 0
 
 else := "JUEX-RT-000520: check failed — every declared CE-facing interface's inbound inet filter must discard ip-options any (no other match) before any permit"
 
@@ -9186,11 +9460,15 @@ missing_r_juex_rt_000530 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000530 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000530 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000530 if {
 	count(missing_r_juex_rt_000530) == 0
 	_full
 	_ex_cp_auth
 	_rt_routing_used
+	count(groups_r_juex_rt_000530) == 0
 }
 
 default fna_r_juex_rt_000530 := false
@@ -9200,6 +9478,7 @@ fna_r_juex_rt_000530 if {
 	_rt_roots_ok
 	_rt_routing_typed
 	not _rt_routing_used
+	count(groups_r_juex_rt_000530) == 0
 }
 
 status_r_juex_rt_000530 := "Open" if not _config_readable
@@ -9221,7 +9500,7 @@ else := "JUEX-RT-000530: Not_a_Finding" if r_juex_rt_000530
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000530", concat(", ", missing_r_juex_rt_000530)]) if count(missing_r_juex_rt_000530) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every routing protocol in use must authenticate: BGP neighbors (key, key chain or IPsec SA), OSPF interfaces (md5, key chain or IPsec SA), OSPFv3 interfaces (IPsec SA), IS-IS levels, LDP sessions, RIP", ["JUEX-RT-000530", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000530", concat(", ", sort([g | some g in groups_r_juex_rt_000530]))]) if count(groups_r_juex_rt_000530) > 0
 
 else := "JUEX-RT-000530: check failed — every routing protocol in use must authenticate: BGP neighbors (key, key chain or IPsec SA), OSPF interfaces (md5, key chain or IPsec SA), OSPFv3 interfaces (IPsec SA), IS-IS levels, LDP sessions, RIP"
 
@@ -9278,12 +9557,16 @@ missing_r_juex_rt_000550 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000550 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000550 := _hidden_in_groups({"protocols", "routing-instances/instance", "security/authentication-key-chains/key-chain"})
+
 r_juex_rt_000550 if {
 	count(missing_r_juex_rt_000550) == 0
 	_full
 	_ex_key_lifetimes
 	input.attest.routing_keys_replaced_within_180_days == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000550) == 0
 }
 
 default na_r_juex_rt_000550 := false
@@ -9313,7 +9596,7 @@ else := "JUEX-RT-000550: Not_a_Finding" if r_juex_rt_000550
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000550", concat(", ", missing_r_juex_rt_000550)]) if count(missing_r_juex_rt_000550) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every key chain's (and every multi-key OSPF md5 set's) start-times must parse and lie at most 180 days apart; and input.attest.routing_keys_replaced_within_180_days must be true (the newest key of each set and every single static key is replaced within 180 days)", ["JUEX-RT-000550", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000550", concat(", ", sort([g | some g in groups_r_juex_rt_000550]))]) if count(groups_r_juex_rt_000550) > 0
 
 else := "JUEX-RT-000550: check failed — every key chain's (and every multi-key OSPF md5 set's) start-times must parse and lie at most 180 days apart; and input.attest.routing_keys_replaced_within_180_days must be true (the newest key of each set and every single static key is replaced within 180 days)"
 
@@ -9333,11 +9616,15 @@ missing_r_juex_rt_000560 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000560 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000560 := _hidden_in_groups({"protocols", "routing-instances/instance", "security/authentication-key-chains/key-chain"})
+
 r_juex_rt_000560 if {
 	count(missing_r_juex_rt_000560) == 0
 	_full
 	_ex_tldp_auth
 	count(_ex_tldp_peers) > 0
+	count(groups_r_juex_rt_000560) == 0
 }
 
 default fna_r_juex_rt_000560 := false
@@ -9347,6 +9634,7 @@ fna_r_juex_rt_000560 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	count(_ex_tldp_peers) == 0
+	count(groups_r_juex_rt_000560) == 0
 }
 
 status_r_juex_rt_000560 := "Open" if not _config_readable
@@ -9368,7 +9656,7 @@ else := "JUEX-RT-000560: Not_a_Finding" if r_juex_rt_000560
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000560", concat(", ", missing_r_juex_rt_000560)]) if count(missing_r_juex_rt_000560) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every targeted LDP peer (l2circuit neighbor, VPLS neighbor) must have an LDP session with a key chain and authentication-algorithm aes-128-cmac-96 or hmac-sha-1-96", ["JUEX-RT-000560", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000560", concat(", ", sort([g | some g in groups_r_juex_rt_000560]))]) if count(groups_r_juex_rt_000560) > 0
 
 else := "JUEX-RT-000560: check failed — every targeted LDP peer (l2circuit neighbor, VPLS neighbor) must have an LDP session with a key chain and authentication-algorithm aes-128-cmac-96 or hmac-sha-1-96"
 
@@ -9388,6 +9676,9 @@ missing_r_juex_rt_000570 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000570 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000570 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000570 if {
 	count(missing_r_juex_rt_000570) == 0
 	_full
@@ -9395,6 +9686,7 @@ r_juex_rt_000570 if {
 		_rt_eff(x, "authentication-key")
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juex_rt_000570) == 0
 }
 
 default fna_r_juex_rt_000570 := false
@@ -9404,6 +9696,7 @@ fna_r_juex_rt_000570 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juex_rt_000570) == 0
 }
 
 status_r_juex_rt_000570 := "Open" if not _config_readable
@@ -9425,7 +9718,7 @@ else := "JUEX-RT-000570: Not_a_Finding" if r_juex_rt_000570
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000570", concat(", ", missing_r_juex_rt_000570)]) if count(missing_r_juex_rt_000570) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer must have an authentication-key (peer, group or msdp level)", ["JUEX-RT-000570", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000570", concat(", ", sort([g | some g in groups_r_juex_rt_000570]))]) if count(groups_r_juex_rt_000570) > 0
 
 else := "JUEX-RT-000570: check failed — every MSDP peer must have an authentication-key (peer, group or msdp level)"
 
@@ -9445,6 +9738,9 @@ missing_r_juex_rt_000580 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000580 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000580 := _hidden_in_groups({"chassis/auto-image-upgrade", "system/auto-configuration", "system/phone-home", "system/root-authentication/encrypted-password"})
+
 r_juex_rt_000580 if {
 	count(missing_r_juex_rt_000580) == 0
 	_full
@@ -9453,6 +9749,7 @@ r_juex_rt_000580 if {
 	not _set(["chassis", "auto-image-upgrade"])
 	not _ex_factory
 	is_boolean(input.declared.sdn_provisioned)
+	count(groups_r_juex_rt_000580) == 0
 }
 
 default na_r_juex_rt_000580 := false
@@ -9482,7 +9779,7 @@ else := "JUEX-RT-000580: Not_a_Finding" if r_juex_rt_000580
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000580", concat(", ", missing_r_juex_rt_000580)]) if count(missing_r_juex_rt_000580) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); system auto-configuration, system phone-home and chassis auto-image-upgrade must be absent and a root password set (not the factory-default configuration that ZTP needs)", ["JUEX-RT-000580", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000580", concat(", ", sort([g | some g in groups_r_juex_rt_000580]))]) if count(groups_r_juex_rt_000580) > 0
 
 else := "JUEX-RT-000580: check failed — system auto-configuration, system phone-home and chassis auto-image-upgrade must be absent and a root password set (not the factory-default configuration that ZTP needs)"
 
@@ -9498,13 +9795,18 @@ finding_r_juex_rt_000580 := {
 
 # JUEX-RT-000590 | V-254031 | CAT II | machine
 # reads: lo0 inbound filters, firewall policers
-missing_r_juex_rt_000590 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000590 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000590 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000590 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "firewall/policer", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000590 if {
 	count(missing_r_juex_rt_000590) == 0
+	_full
 	_ex_copp
+	count(groups_r_juex_rt_000590) == 0
 }
 
 status_r_juex_rt_000590 := "Open" if not _config_readable
@@ -9522,6 +9824,8 @@ else := "JUEX-RT-000590: Not_a_Finding" if r_juex_rt_000590
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000590", concat(", ", missing_r_juex_rt_000590)]) if count(missing_r_juex_rt_000590) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000590", concat(", ", sort([g | some g in groups_r_juex_rt_000590]))]) if count(groups_r_juex_rt_000590) > 0
+
 else := "JUEX-RT-000590: check failed — every lo0 family's inbound filter must be deny by default and police every permitting term with a configured policer (if-exceeding bandwidth-limit), using at least two policers"
 
 finding_r_juex_rt_000590 := {
@@ -9536,16 +9840,21 @@ finding_r_juex_rt_000590 := {
 
 # JUEX-RT-000600 | V-254032 | CAT II | machine
 # reads: interfaces.interface[] no-gratuitous-arp-request / -reply
-missing_r_juex_rt_000600 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000600 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000600 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000600 := _hidden_in_groups({"interfaces/interface"})
+
 r_juex_rt_000600 if {
 	count(missing_r_juex_rt_000600) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_garp_off(n)
 	}
+	count(groups_r_juex_rt_000600) == 0
 }
 
 status_r_juex_rt_000600 := "Open" if not _config_readable
@@ -9562,6 +9871,8 @@ detail_r_juex_rt_000600 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000600: Not_a_Finding" if r_juex_rt_000600
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000600", concat(", ", missing_r_juex_rt_000600)]) if count(missing_r_juex_rt_000600) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000600", concat(", ", sort([g | some g in groups_r_juex_rt_000600]))]) if count(groups_r_juex_rt_000600) > 0
 
 else := "JUEX-RT-000600: check failed — every declared external interface must have no-gratuitous-arp-request and no gratuitous-arp-reply"
 
@@ -9581,10 +9892,14 @@ missing_r_juex_rt_000610 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000610 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000610 := _hidden_in_groups({"interfaces/interface"})
+
 r_juex_rt_000610 if {
 	count(missing_r_juex_rt_000610) == 0
 	_full
 	_ex_no_tbcast
+	count(groups_r_juex_rt_000610) == 0
 }
 
 status_r_juex_rt_000610 := "Open" if not _config_readable
@@ -9602,7 +9917,7 @@ else := "JUEX-RT-000610: Not_a_Finding" if r_juex_rt_000610
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000610", concat(", ", missing_r_juex_rt_000610)]) if count(missing_r_juex_rt_000610) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no interface unit (irb included) may have family inet targeted-broadcast", ["JUEX-RT-000610", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000610", concat(", ", sort([g | some g in groups_r_juex_rt_000610]))]) if count(groups_r_juex_rt_000610) > 0
 
 else := "JUEX-RT-000610: check failed — no interface unit (irb included) may have family inet targeted-broadcast"
 
@@ -9618,16 +9933,21 @@ finding_r_juex_rt_000610 := {
 
 # JUEX-RT-000620 | V-254034 | CAT II | machine
 # reads: external interfaces' inet output filters
-missing_r_juex_rt_000620 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000620 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000620 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000620 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000620 if {
 	count(missing_r_juex_rt_000620) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_icmp_out_dropped(n, {"unreachable", "3"})
 	}
+	count(groups_r_juex_rt_000620) == 0
 }
 
 status_r_juex_rt_000620 := "Open" if not _config_readable
@@ -9645,6 +9965,8 @@ else := "JUEX-RT-000620: Not_a_Finding" if r_juex_rt_000620
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000620", concat(", ", missing_r_juex_rt_000620)]) if count(missing_r_juex_rt_000620) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000620", concat(", ", sort([g | some g in groups_r_juex_rt_000620]))]) if count(groups_r_juex_rt_000620) > 0
+
 else := "JUEX-RT-000620: check failed — every declared external interface's outbound inet filter must discard ICMP unreachable before any term that may permit ICMP"
 
 finding_r_juex_rt_000620 := {
@@ -9659,16 +9981,21 @@ finding_r_juex_rt_000620 := {
 
 # JUEX-RT-000630 | V-254035 | CAT II | machine
 # reads: external interfaces' inet output filters
-missing_r_juex_rt_000630 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juex_rt_000630 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000630 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000630 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000630 if {
 	count(missing_r_juex_rt_000630) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_icmp_out_dropped(n, {"mask-reply", "18"})
 	}
+	count(groups_r_juex_rt_000630) == 0
 }
 
 status_r_juex_rt_000630 := "Open" if not _config_readable
@@ -9685,6 +10012,8 @@ detail_r_juex_rt_000630 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-RT-000630: Not_a_Finding" if r_juex_rt_000630
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000630", concat(", ", missing_r_juex_rt_000630)]) if count(missing_r_juex_rt_000630) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000630", concat(", ", sort([g | some g in groups_r_juex_rt_000630]))]) if count(groups_r_juex_rt_000630) > 0
 
 else := "JUEX-RT-000630: check failed — every declared external interface's outbound inet filter must discard ICMP mask-reply before any term that may permit ICMP"
 
@@ -9745,6 +10074,9 @@ missing_r_juex_rt_000650 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000650 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000650 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000650 if {
 	count(missing_r_juex_rt_000650) == 0
 	_full
@@ -9752,6 +10084,7 @@ r_juex_rt_000650 if {
 		_rt_plim_ok(x)
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juex_rt_000650) == 0
 }
 
 default fna_r_juex_rt_000650 := false
@@ -9762,6 +10095,7 @@ fna_r_juex_rt_000650 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000650) == 0
 }
 
 status_r_juex_rt_000650 := "Open" if not _config_readable
@@ -9783,7 +10117,7 @@ else := "JUEX-RT-000650: Not_a_Finding" if r_juex_rt_000650
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000650", concat(", ", missing_r_juex_rt_000650)]) if count(missing_r_juex_rt_000650) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor must have prefix-limit (or accepted-prefix-limit) maximum on each unicast family it runs", ["JUEX-RT-000650", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000650", concat(", ", sort([g | some g in groups_r_juex_rt_000650]))]) if count(groups_r_juex_rt_000650) > 0
 
 else := "JUEX-RT-000650: check failed — every eBGP neighbor must have prefix-limit (or accepted-prefix-limit) maximum on each unicast family it runs"
 
@@ -9803,6 +10137,9 @@ missing_r_juex_rt_000660 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000660 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000660 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/route-filter-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000660 if {
 	count(missing_r_juex_rt_000660) == 0
 	_full
@@ -9811,6 +10148,7 @@ r_juex_rt_000660 if {
 	}
 	count(_rt_ebgp_nbrs) > 0
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000660) == 0
 }
 
 default na_r_juex_rt_000660 := false
@@ -9829,6 +10167,7 @@ fna_r_juex_rt_000660 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000660) == 0
 }
 
 status_r_juex_rt_000660 := "Open" if not _config_readable
@@ -9854,7 +10193,7 @@ else := "JUEX-RT-000660: Not_a_Finding" if r_juex_rt_000660
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000660", concat(", ", missing_r_juex_rt_000660)]) if count(missing_r_juex_rt_000660) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's effective import chain must reject route-filter 0.0.0.0/0 prefix-length-range /N-/32 (N <= 25) ahead of any accept, or (a declared CE) accept only an exact prefix-list of the customer's prefixes", ["JUEX-RT-000660", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000660", concat(", ", sort([g | some g in groups_r_juex_rt_000660]))]) if count(groups_r_juex_rt_000660) > 0
 
 else := "JUEX-RT-000660: check failed — every eBGP neighbor's effective import chain must reject route-filter 0.0.0.0/0 prefix-length-range /N-/32 (N <= 25) ahead of any accept, or (a declared CE) accept only an exact prefix-list of the customer's prefixes"
 
@@ -9874,6 +10213,9 @@ missing_r_juex_rt_000670 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000670 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000670 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000670 if {
 	count(missing_r_juex_rt_000670) == 0
 	_full
@@ -9881,6 +10223,7 @@ r_juex_rt_000670 if {
 		_ex_snoop(ri)
 	}
 	count(_ex_vpls_ris) > 0
+	count(groups_r_juex_rt_000670) == 0
 }
 
 default fna_r_juex_rt_000670 := false
@@ -9889,6 +10232,7 @@ fna_r_juex_rt_000670 if {
 	_na_evidence
 	_rt_roots_ok
 	count(_ex_vpls_ris) == 0
+	count(groups_r_juex_rt_000670) == 0
 }
 
 status_r_juex_rt_000670 := "Open" if not _config_readable
@@ -9910,7 +10254,7 @@ else := "JUEX-RT-000670: Not_a_Finding" if r_juex_rt_000670
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000670", concat(", ", missing_r_juex_rt_000670)]) if count(missing_r_juex_rt_000670) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance must configure protocols igmp-snooping or mld-snooping", ["JUEX-RT-000670", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000670", concat(", ", sort([g | some g in groups_r_juex_rt_000670]))]) if count(groups_r_juex_rt_000670) > 0
 
 else := "JUEX-RT-000670: check failed — every VPLS instance must configure protocols igmp-snooping or mld-snooping"
 
@@ -9926,15 +10270,20 @@ finding_r_juex_rt_000670 := {
 
 # JUEX-RT-000680 | V-254040 | CAT III | machine
 # reads: protocols.pim.rp.local, routing-options.multicast.forwarding-cache
-missing_r_juex_rt_000680 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000680 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000680 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000680 := _hidden_in_groups({"protocols", "routing-instances/instance", "routing-options/multicast/forwarding-cache/threshold/reuse", "routing-options/multicast/forwarding-cache/threshold/suppress"})
+
 r_juex_rt_000680 if {
 	count(missing_r_juex_rt_000680) == 0
+	_full
 	_rt_rp
 	_ex_fc_ok
 	_rt_rp
+	count(groups_r_juex_rt_000680) == 0
 }
 
 default fna_r_juex_rt_000680 := false
@@ -9944,6 +10293,7 @@ fna_r_juex_rt_000680 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juex_rt_000680) == 0
 }
 
 status_r_juex_rt_000680 := "Open" if not _config_readable
@@ -9965,7 +10315,7 @@ else := "JUEX-RT-000680: Not_a_Finding" if r_juex_rt_000680
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000680", concat(", ", missing_r_juex_rt_000680)]) if count(missing_r_juex_rt_000680) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP (pim rp local) must set routing-options multicast forwarding-cache threshold suppress 1..200000 (reuse, if set, 1..200000)", ["JUEX-RT-000680", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000680", concat(", ", sort([g | some g in groups_r_juex_rt_000680]))]) if count(groups_r_juex_rt_000680) > 0
 
 else := "JUEX-RT-000680: check failed — an RP (pim rp local) must set routing-options multicast forwarding-cache threshold suppress 1..200000 (reuse, if set, 1..200000)"
 
@@ -9985,6 +10335,9 @@ missing_r_juex_rt_000690 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000690 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000690 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000690 if {
 	count(missing_r_juex_rt_000690) == 0
 	_full
@@ -9992,6 +10345,7 @@ r_juex_rt_000690 if {
 		_ex_reg_limit(p)
 	}
 	_rt_rp
+	count(groups_r_juex_rt_000690) == 0
 }
 
 default fna_r_juex_rt_000690 := false
@@ -10001,6 +10355,7 @@ fna_r_juex_rt_000690 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	not _rt_rp
+	count(groups_r_juex_rt_000690) == 0
 }
 
 status_r_juex_rt_000690 := "Open" if not _config_readable
@@ -10022,7 +10377,7 @@ else := "JUEX-RT-000690: Not_a_Finding" if r_juex_rt_000690
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000690", concat(", ", missing_r_juex_rt_000690)]) if count(missing_r_juex_rt_000690) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); an RP must set pim rp register-limit maximum 1..65535", ["JUEX-RT-000690", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000690", concat(", ", sort([g | some g in groups_r_juex_rt_000690]))]) if count(groups_r_juex_rt_000690) > 0
 
 else := "JUEX-RT-000690: check failed — an RP must set pim rp register-limit maximum 1..65535"
 
@@ -10042,6 +10397,9 @@ missing_r_juex_rt_000700 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000700 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000700 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000700 if {
 	count(missing_r_juex_rt_000700) == 0
 	_full
@@ -10049,6 +10407,7 @@ r_juex_rt_000700 if {
 		_ex_between(_get(e, ["group-limit"]), 1, 32767)
 	}
 	count(_rt_igmp_ifs) > 0
+	count(groups_r_juex_rt_000700) == 0
 }
 
 default fna_r_juex_rt_000700 := false
@@ -10060,6 +10419,7 @@ fna_r_juex_rt_000700 if {
 	_rt_proto_typed("pim")
 	count(_rt_igmp_ifs) == 0
 	not _rt_uses("pim")
+	count(groups_r_juex_rt_000700) == 0
 }
 
 status_r_juex_rt_000700 := "Open" if not _config_readable
@@ -10081,7 +10441,7 @@ else := "JUEX-RT-000700: Not_a_Finding" if r_juex_rt_000700
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000700", concat(", ", missing_r_juex_rt_000700)]) if count(missing_r_juex_rt_000700) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every IGMP/MLD interface must set group-limit 1..32767", ["JUEX-RT-000700", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000700", concat(", ", sort([g | some g in groups_r_juex_rt_000700]))]) if count(groups_r_juex_rt_000700) > 0
 
 else := "JUEX-RT-000700: check failed — every IGMP/MLD interface must set group-limit 1..32767"
 
@@ -10101,6 +10461,9 @@ missing_r_juex_rt_000710 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000710 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000710 := _hidden_in_groups({"policy-options/policy-statement", "policy-options/route-filter-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000710 if {
 	count(missing_r_juex_rt_000710) == 0
 	_full
@@ -10108,6 +10471,7 @@ r_juex_rt_000710 if {
 		_ex_spt_inf(p)
 	}
 	count(_ex_pim_on) > 0
+	count(groups_r_juex_rt_000710) == 0
 }
 
 default fna_r_juex_rt_000710 := false
@@ -10117,6 +10481,7 @@ fna_r_juex_rt_000710 if {
 	_rt_roots_ok
 	_rt_proto_typed("pim")
 	count(_ex_pim_on) == 0
+	count(groups_r_juex_rt_000710) == 0
 }
 
 status_r_juex_rt_000710 := "Open" if not _config_readable
@@ -10138,7 +10503,7 @@ else := "JUEX-RT-000710: Not_a_Finding" if r_juex_rt_000710
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000710", concat(", ", missing_r_juex_rt_000710)]) if count(missing_r_juex_rt_000710) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every enabled PIM stanza must set spt-threshold infinity to a configured policy accepting groups (route-filter)", ["JUEX-RT-000710", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000710", concat(", ", sort([g | some g in groups_r_juex_rt_000710]))]) if count(groups_r_juex_rt_000710) > 0
 
 else := "JUEX-RT-000710: check failed — every enabled PIM stanza must set spt-threshold infinity to a configured policy accepting groups (route-filter)"
 
@@ -10158,6 +10523,9 @@ missing_r_juex_rt_000720 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000720 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000720 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000720 if {
 	count(missing_r_juex_rt_000720) == 0
 	_full
@@ -10165,6 +10533,7 @@ r_juex_rt_000720 if {
 		_ex_gtsm_nbr(x)
 	}
 	count(_rt_ebgp_nbrs) > 0
+	count(groups_r_juex_rt_000720) == 0
 }
 
 default fna_r_juex_rt_000720 := false
@@ -10175,6 +10544,7 @@ fna_r_juex_rt_000720 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ebgp_nbrs) == 0
+	count(groups_r_juex_rt_000720) == 0
 }
 
 status_r_juex_rt_000720 := "Open" if not _config_readable
@@ -10196,7 +10566,7 @@ else := "JUEX-RT-000720: Not_a_Finding" if r_juex_rt_000720
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000720", concat(", ", missing_r_juex_rt_000720)]) if count(missing_r_juex_rt_000720) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every eBGP neighbor's connecting interface must drop BGP not at TTL 255 (ttl-except 255, or a ttl 255 permit followed by a BGP drop) before any other permit that may carry BGP", ["JUEX-RT-000720", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000720", concat(", ", sort([g | some g in groups_r_juex_rt_000720]))]) if count(groups_r_juex_rt_000720) > 0
 
 else := "JUEX-RT-000720: check failed — every eBGP neighbor's connecting interface must drop BGP not at TTL 255 (ttl-except 255, or a ttl 255 permit followed by a BGP drop) before any other permit that may carry BGP"
 
@@ -10212,12 +10582,16 @@ finding_r_juex_rt_000720 := {
 
 # JUEX-RT-000730 | V-254045 | CAT II | machine+attestation
 # reads: external and internal interfaces' inbound filters
-missing_r_juex_rt_000730 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000730 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "internal_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000730 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000730 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000730 if {
 	count(missing_r_juex_rt_000730) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_dd_all(n, "input")
@@ -10230,6 +10604,7 @@ r_juex_rt_000730 if {
 	}
 	input.attest.inbound_sources_destinations_authorized == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000730) == 0
 }
 
 default na_r_juex_rt_000730 := false
@@ -10259,6 +10634,8 @@ else := "JUEX-RT-000730: Not_a_Finding" if r_juex_rt_000730
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000730", concat(", ", missing_r_juex_rt_000730)]) if count(missing_r_juex_rt_000730) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000730", concat(", ", sort([g | some g in groups_r_juex_rt_000730]))]) if count(groups_r_juex_rt_000730) > 0
+
 else := "JUEX-RT-000730: check failed — every declared external interface's inbound filters must permit only named destinations and every internal interface's only named sources, deny by default, on each family; and input.attest.inbound_sources_destinations_authorized must be true (the named sources and destinations are the authorized ones)"
 
 finding_r_juex_rt_000730 := {
@@ -10273,18 +10650,23 @@ finding_r_juex_rt_000730 := {
 
 # JUEX-RT-000740 | V-254046 | CAT II | machine+attestation
 # reads: external inbound filters, policy-options.prefix-list[]
-missing_r_juex_rt_000740 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000740 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000740 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000740 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list"})
+
 r_juex_rt_000740 if {
 	count(missing_r_juex_rt_000740) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_bogon_block(n)
 	}
 	input.attest.isp_full_bogons_current == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000740) == 0
 }
 
 default na_r_juex_rt_000740 := false
@@ -10314,6 +10696,8 @@ else := "JUEX-RT-000740: Not_a_Finding" if r_juex_rt_000740
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000740", concat(", ", missing_r_juex_rt_000740)]) if count(missing_r_juex_rt_000740) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000740", concat(", ", sort([g | some g in groups_r_juex_rt_000740]))]) if count(groups_r_juex_rt_000740) > 0
+
 else := "JUEX-RT-000740: check failed — every declared external interface's inbound filter must discard every minimum bogon source (15 IPv4; 17 IPv6 on inet6) in a source-only term before any permit; and input.attest.isp_full_bogons_current must be true (interfaces to a commercial ISP or non-DoD network also block the current full bogon list)"
 
 finding_r_juex_rt_000740 := {
@@ -10332,6 +10716,9 @@ missing_r_juex_rt_000750 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000750 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000750 := _hidden_in_groups({"protocols/lldp", "protocols/lldp-med"})
+
 r_juex_rt_000750 if {
 	count(missing_r_juex_rt_000750) == 0
 	_full
@@ -10339,6 +10726,7 @@ r_juex_rt_000750 if {
 	_ex_lldp_ok("lldp")
 	_ex_lldp_ok("lldp-med")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000750) == 0
 }
 
 default na_r_juex_rt_000750 := false
@@ -10368,7 +10756,7 @@ else := "JUEX-RT-000750: Not_a_Finding" if r_juex_rt_000750
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000750", concat(", ", missing_r_juex_rt_000750)]) if count(missing_r_juex_rt_000750) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); LLDP and LLDP-MED must be absent, disabled, or enabled only on non-external interfaces (no enabled interface all)", ["JUEX-RT-000750", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000750", concat(", ", sort([g | some g in groups_r_juex_rt_000750]))]) if count(groups_r_juex_rt_000750) > 0
 
 else := "JUEX-RT-000750: check failed — LLDP and LLDP-MED must be absent, disabled, or enabled only on non-external interfaces (no enabled interface all)"
 
@@ -10388,6 +10776,9 @@ missing_r_juex_rt_000760 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000760 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000760 := _hidden_in_groups({"interfaces/interface"})
+
 r_juex_rt_000760 if {
 	count(missing_r_juex_rt_000760) == 0
 	_full
@@ -10396,6 +10787,7 @@ r_juex_rt_000760 if {
 		_rt_no_proxy_arp(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000760) == 0
 }
 
 default na_r_juex_rt_000760 := false
@@ -10425,7 +10817,7 @@ else := "JUEX-RT-000760: Not_a_Finding" if r_juex_rt_000760
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000760", concat(", ", missing_r_juex_rt_000760)]) if count(missing_r_juex_rt_000760) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no declared external interface unit may have proxy-arp", ["JUEX-RT-000760", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000760", concat(", ", sort([g | some g in groups_r_juex_rt_000760]))]) if count(groups_r_juex_rt_000760) > 0
 
 else := "JUEX-RT-000760: check failed — no declared external interface unit may have proxy-arp"
 
@@ -10441,18 +10833,23 @@ finding_r_juex_rt_000760 := {
 
 # JUEX-RT-000770 | V-254049 | CAT II | machine+attestation
 # reads: external interfaces' outbound filters
-missing_r_juex_rt_000770 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000770 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000770 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000770 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_juex_rt_000770 if {
 	count(missing_r_juex_rt_000770) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_mgmt_blocked(n)
 	}
 	input.attest.all_outbound_management_blocked == true
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000770) == 0
 }
 
 default na_r_juex_rt_000770 := false
@@ -10482,6 +10879,8 @@ else := "JUEX-RT-000770: Not_a_Finding" if r_juex_rt_000770
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000770", concat(", ", missing_r_juex_rt_000770)]) if count(missing_r_juex_rt_000770) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000770", concat(", ", sort([g | some g in groups_r_juex_rt_000770]))]) if count(groups_r_juex_rt_000770) > 0
+
 else := "JUEX-RT-000770: check failed — every declared external interface's outbound filter on each family must discard UDP snmp/snmptrap/2055/9995/9996 and TCP ssh/tacacs, as source and destination port, before any permit; and input.attest.all_outbound_management_blocked must be true (every other management protocol (e.g. syslog) is blocked outbound too)"
 
 finding_r_juex_rt_000770 := {
@@ -10500,12 +10899,16 @@ missing_r_juex_rt_000780 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000780 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000780 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000780 if {
 	count(missing_r_juex_rt_000780) == 0
 	_full
 	_rt_igmp_filters("route-filter")
 	count(_rt_igmp_ifs) > 0
 	is_boolean(input.declared.multicast_asm)
+	count(groups_r_juex_rt_000780) == 0
 }
 
 default na_r_juex_rt_000780 := false
@@ -10524,6 +10927,7 @@ fna_r_juex_rt_000780 if {
 	_rt_proto_typed("pim")
 	count(_rt_igmp_ifs) == 0
 	not _rt_uses("pim")
+	count(groups_r_juex_rt_000780) == 0
 }
 
 status_r_juex_rt_000780 := "Open" if not _config_readable
@@ -10549,7 +10953,7 @@ else := "JUEX-RT-000780: Not_a_Finding" if r_juex_rt_000780
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000780", concat(", ", missing_r_juex_rt_000780)]) if count(missing_r_juex_rt_000780) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every IGMP/MLD interface must have a group-policy rejecting unapproved groups (route-filter) or accepting only approved ones", ["JUEX-RT-000780", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000780", concat(", ", sort([g | some g in groups_r_juex_rt_000780]))]) if count(groups_r_juex_rt_000780) > 0
 
 else := "JUEX-RT-000780: check failed — every IGMP/MLD interface must have a group-policy rejecting unapproved groups (route-filter) or accepting only approved ones"
 
@@ -10569,12 +10973,16 @@ missing_r_juex_rt_000790 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000790 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000790 := _hidden_in_groups({"policy-options/policy-statement", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000790 if {
 	count(missing_r_juex_rt_000790) == 0
 	_full
 	_rt_igmp_filters("source-address-filter")
 	count(_rt_igmp_ifs) > 0
 	is_boolean(input.declared.multicast_asm)
+	count(groups_r_juex_rt_000790) == 0
 }
 
 default na_r_juex_rt_000790 := false
@@ -10593,6 +11001,7 @@ fna_r_juex_rt_000790 if {
 	_rt_proto_typed("pim")
 	count(_rt_igmp_ifs) == 0
 	not _rt_uses("pim")
+	count(groups_r_juex_rt_000790) == 0
 }
 
 status_r_juex_rt_000790 := "Open" if not _config_readable
@@ -10618,7 +11027,7 @@ else := "JUEX-RT-000790: Not_a_Finding" if r_juex_rt_000790
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000790", concat(", ", missing_r_juex_rt_000790)]) if count(missing_r_juex_rt_000790) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every IGMP/MLD interface must have a group-policy rejecting unapproved sources (source-address-filter) or accepting only approved ones", ["JUEX-RT-000790", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000790", concat(", ", sort([g | some g in groups_r_juex_rt_000790]))]) if count(groups_r_juex_rt_000790) > 0
 
 else := "JUEX-RT-000790: check failed — every IGMP/MLD interface must have a group-policy rejecting unapproved sources (source-address-filter) or accepting only approved ones"
 
@@ -10634,25 +11043,32 @@ finding_r_juex_rt_000790 := {
 
 # JUEX-RT-000800 | V-254052 | CAT II | machine
 # reads: protocols.msdp peers, lo0 / external inbound filters
-missing_r_juex_rt_000800 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000800 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000800 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000800 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface", "policy-options/prefix-list", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000800 if {
 	count(missing_r_juex_rt_000800) == 0
+	_full
 	_rt_uses("msdp")
 	_ex_msdp_if(_ex_lo)
 	_rt_uses("msdp")
+	count(groups_r_juex_rt_000800) == 0
 }
 
 r_juex_rt_000800 if {
 	count(missing_r_juex_rt_000800) == 0
+	_full
 	_rt_uses("msdp")
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_msdp_if(n)
 	}
 	_rt_uses("msdp")
+	count(groups_r_juex_rt_000800) == 0
 }
 
 default fna_r_juex_rt_000800 := false
@@ -10663,6 +11079,7 @@ fna_r_juex_rt_000800 if {
 	_rt_proto_typed("msdp")
 	_rt_msdp_typed
 	not _rt_uses("msdp")
+	count(groups_r_juex_rt_000800) == 0
 }
 
 status_r_juex_rt_000800 := "Open" if not _config_readable
@@ -10684,7 +11101,7 @@ else := "JUEX-RT-000800: Not_a_Finding" if r_juex_rt_000800
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000800", concat(", ", missing_r_juex_rt_000800)]) if count(missing_r_juex_rt_000800) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); with MSDP, the lo0 (or every external interface's) inbound filters must be deny by default and every term that may permit TCP 639 must name only MSDP peer sources", ["JUEX-RT-000800", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000800", concat(", ", sort([g | some g in groups_r_juex_rt_000800]))]) if count(groups_r_juex_rt_000800) > 0
 
 else := "JUEX-RT-000800: check failed — with MSDP, the lo0 (or every external interface's) inbound filters must be deny by default and every term that may permit TCP 639 must name only MSDP peer sources"
 
@@ -10700,17 +11117,22 @@ finding_r_juex_rt_000800 := {
 
 # JUEX-RT-000810 | V-254053 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000810 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000810 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000810 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000810 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000810 if {
 	count(missing_r_juex_rt_000810) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["fragment"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000810) == 0
 }
 
 default na_r_juex_rt_000810 := false
@@ -10740,6 +11162,8 @@ else := "JUEX-RT-000810: Not_a_Finding" if r_juex_rt_000810
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000810", concat(", ", missing_r_juex_rt_000810)]) if count(missing_r_juex_rt_000810) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000810", concat(", ", sort([g | some g in groups_r_juex_rt_000810]))]) if count(groups_r_juex_rt_000810) > 0
+
 else := "JUEX-RT-000810: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop fragments (next-header fragment, is-fragment or fragment-flags) in a header-only term before any permit"
 
 finding_r_juex_rt_000810 := {
@@ -10754,17 +11178,22 @@ finding_r_juex_rt_000810 := {
 
 # JUEX-RT-000820 | V-254054 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000820 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000820 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000820 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000820 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000820 if {
 	count(missing_r_juex_rt_000820) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["routing"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000820) == 0
 }
 
 default na_r_juex_rt_000820 := false
@@ -10794,6 +11223,8 @@ else := "JUEX-RT-000820: Not_a_Finding" if r_juex_rt_000820
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000820", concat(", ", missing_r_juex_rt_000820)]) if count(missing_r_juex_rt_000820) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000820", concat(", ", sort([g | some g in groups_r_juex_rt_000820]))]) if count(groups_r_juex_rt_000820) > 0
+
 else := "JUEX-RT-000820: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop next-header routing before any permit"
 
 finding_r_juex_rt_000820 := {
@@ -10808,17 +11239,22 @@ finding_r_juex_rt_000820 := {
 
 # JUEX-RT-000830 | V-254055 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000830 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000830 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000830 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000830 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000830 if {
 	count(missing_r_juex_rt_000830) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["hop-by-hop"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000830) == 0
 }
 
 default na_r_juex_rt_000830 := false
@@ -10848,6 +11284,8 @@ else := "JUEX-RT-000830: Not_a_Finding" if r_juex_rt_000830
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000830", concat(", ", missing_r_juex_rt_000830)]) if count(missing_r_juex_rt_000830) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000830", concat(", ", sort([g | some g in groups_r_juex_rt_000830]))]) if count(groups_r_juex_rt_000830) > 0
+
 else := "JUEX-RT-000830: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop hop-by-hop headers before any permit"
 
 finding_r_juex_rt_000830 := {
@@ -10862,17 +11300,22 @@ finding_r_juex_rt_000830 := {
 
 # JUEX-RT-000840 | V-254056 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000840 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000840 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000840 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000840 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000840 if {
 	count(missing_r_juex_rt_000840) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000840) == 0
 }
 
 default na_r_juex_rt_000840 := false
@@ -10902,6 +11345,8 @@ else := "JUEX-RT-000840: Not_a_Finding" if r_juex_rt_000840
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000840", concat(", ", missing_r_juex_rt_000840)]) if count(missing_r_juex_rt_000840) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000840", concat(", ", sort([g | some g in groups_r_juex_rt_000840]))]) if count(groups_r_juex_rt_000840) > 0
+
 else := "JUEX-RT-000840: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop destination-options headers before any permit"
 
 finding_r_juex_rt_000840 := {
@@ -10916,17 +11361,22 @@ finding_r_juex_rt_000840 := {
 
 # JUEX-RT-000850 | V-254057 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000850 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000850 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000850 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000850 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000850 if {
 	count(missing_r_juex_rt_000850) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["hop-by-hop", "dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000850) == 0
 }
 
 default na_r_juex_rt_000850 := false
@@ -10956,6 +11406,8 @@ else := "JUEX-RT-000850: Not_a_Finding" if r_juex_rt_000850
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000850", concat(", ", missing_r_juex_rt_000850)]) if count(missing_r_juex_rt_000850) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000850", concat(", ", sort([g | some g in groups_r_juex_rt_000850]))]) if count(groups_r_juex_rt_000850) > 0
+
 else := "JUEX-RT-000850: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop hop-by-hop and destination-options headers before any permit"
 
 finding_r_juex_rt_000850 := {
@@ -10970,17 +11422,22 @@ finding_r_juex_rt_000850 := {
 
 # JUEX-RT-000860 | V-254058 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000860 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000860 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000860 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000860 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000860 if {
 	count(missing_r_juex_rt_000860) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000860) == 0
 }
 
 default na_r_juex_rt_000860 := false
@@ -11010,6 +11467,8 @@ else := "JUEX-RT-000860: Not_a_Finding" if r_juex_rt_000860
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000860", concat(", ", missing_r_juex_rt_000860)]) if count(missing_r_juex_rt_000860) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000860", concat(", ", sort([g | some g in groups_r_juex_rt_000860]))]) if count(groups_r_juex_rt_000860) > 0
+
 else := "JUEX-RT-000860: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop destination-options headers before any permit"
 
 finding_r_juex_rt_000860 := {
@@ -11024,17 +11483,22 @@ finding_r_juex_rt_000860 := {
 
 # JUEX-RT-000870 | V-254059 | CAT II | machine
 # reads: external interfaces' family inet6 input filters (next-header / extension-header)
-missing_r_juex_rt_000870 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"]]; not _collected(p)]
+missing_r_juex_rt_000870 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["declared", "dodin_backbone"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000870 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000870 := _hidden_in_groups({"firewall/family/inet6/filter", "interfaces/interface"})
+
 r_juex_rt_000870 if {
 	count(missing_r_juex_rt_000870) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_ex_v6_hdrs(n, ["hop-by-hop", "dstopts"])
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000870) == 0
 }
 
 default na_r_juex_rt_000870 := false
@@ -11064,6 +11528,8 @@ else := "JUEX-RT-000870: Not_a_Finding" if r_juex_rt_000870
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000870", concat(", ", missing_r_juex_rt_000870)]) if count(missing_r_juex_rt_000870) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000870", concat(", ", sort([g | some g in groups_r_juex_rt_000870]))]) if count(groups_r_juex_rt_000870) > 0
+
 else := "JUEX-RT-000870: check failed — every declared external IPv6-enabled interface's inet6 inbound filter must drop hop-by-hop and destination-options headers before any permit"
 
 finding_r_juex_rt_000870 := {
@@ -11082,6 +11548,9 @@ missing_r_juex_rt_000880 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000880 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000880 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000880 if {
 	count(missing_r_juex_rt_000880) == 0
 	_full
@@ -11089,6 +11558,7 @@ r_juex_rt_000880 if {
 		_ex_ibgp_lo(x)
 	}
 	count(_rt_ibgp_nbrs) > 0
+	count(groups_r_juex_rt_000880) == 0
 }
 
 default fna_r_juex_rt_000880 := false
@@ -11099,6 +11569,7 @@ fna_r_juex_rt_000880 if {
 	_rt_bgp_typed
 	_rt_bgp_kinds_known
 	count(_rt_ibgp_nbrs) == 0
+	count(groups_r_juex_rt_000880) == 0
 }
 
 status_r_juex_rt_000880 := "Open" if not _config_readable
@@ -11120,7 +11591,7 @@ else := "JUEX-RT-000880: Not_a_Finding" if r_juex_rt_000880
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000880", concat(", ", missing_r_juex_rt_000880)]) if count(missing_r_juex_rt_000880) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every iBGP neighbor's local-address must be a lo0 address (or local-interface a lo0 unit)", ["JUEX-RT-000880", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000880", concat(", ", sort([g | some g in groups_r_juex_rt_000880]))]) if count(groups_r_juex_rt_000880) > 0
 
 else := "JUEX-RT-000880: check failed — every iBGP neighbor's local-address must be a lo0 address (or local-interface a lo0 unit)"
 
@@ -11136,15 +11607,20 @@ finding_r_juex_rt_000880 := {
 
 # JUEX-RT-000890 | V-254061 | CAT III | machine
 # reads: protocols.ldp, routing-options.router-id, lo0 addresses
-missing_r_juex_rt_000890 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000890 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000890 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000890 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance", "routing-options/router-id"})
+
 r_juex_rt_000890 if {
 	count(missing_r_juex_rt_000890) == 0
+	_full
 	_rt_uses("ldp")
 	_rt_ldp_lo
 	_rt_uses("ldp")
+	count(groups_r_juex_rt_000890) == 0
 }
 
 default fna_r_juex_rt_000890 := false
@@ -11154,6 +11630,7 @@ fna_r_juex_rt_000890 if {
 	_rt_roots_ok
 	_rt_proto_typed("ldp")
 	not _rt_uses("ldp")
+	count(groups_r_juex_rt_000890) == 0
 }
 
 status_r_juex_rt_000890 := "Open" if not _config_readable
@@ -11175,7 +11652,7 @@ else := "JUEX-RT-000890: Not_a_Finding" if r_juex_rt_000890
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000890", concat(", ", missing_r_juex_rt_000890)]) if count(missing_r_juex_rt_000890) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); with LDP: lo0 must have an inet address, routing-options router-id (if set) must be a lo0 address and LDP transport-address (if set) router-id or a lo0 address", ["JUEX-RT-000890", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000890", concat(", ", sort([g | some g in groups_r_juex_rt_000890]))]) if count(groups_r_juex_rt_000890) > 0
 
 else := "JUEX-RT-000890: check failed — with LDP: lo0 must have an inet address, routing-options router-id (if set) must be a lo0 address and LDP transport-address (if set) router-id or a lo0 address"
 
@@ -11195,6 +11672,9 @@ missing_r_juex_rt_000900 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000900 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000900 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000900 if {
 	count(missing_r_juex_rt_000900) == 0
 	_full
@@ -11202,6 +11682,7 @@ r_juex_rt_000900 if {
 		_ex_sync_if(i)
 	}
 	_rt_uses("ldp")
+	count(groups_r_juex_rt_000900) == 0
 }
 
 default fna_r_juex_rt_000900 := false
@@ -11211,6 +11692,7 @@ fna_r_juex_rt_000900 if {
 	_rt_roots_ok
 	_rt_proto_typed("ldp")
 	not _rt_uses("ldp")
+	count(groups_r_juex_rt_000900) == 0
 }
 
 status_r_juex_rt_000900 := "Open" if not _config_readable
@@ -11232,7 +11714,7 @@ else := "JUEX-RT-000900: Not_a_Finding" if r_juex_rt_000900
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000900", concat(", ", missing_r_juex_rt_000900)]) if count(missing_r_juex_rt_000900) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every OSPF / IS-IS interface that also runs LDP (or every one with LDP interface all) must have ldp-synchronization", ["JUEX-RT-000900", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000900", concat(", ", sort([g | some g in groups_r_juex_rt_000900]))]) if count(groups_r_juex_rt_000900) > 0
 
 else := "JUEX-RT-000900: check failed — every OSPF / IS-IS interface that also runs LDP (or every one with LDP interface all) must have ldp-synchronization"
 
@@ -11252,11 +11734,15 @@ missing_r_juex_rt_000910 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000910 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000910 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000910 if {
 	count(missing_r_juex_rt_000910) == 0
 	_full
 	_rt_mpls_no_ttl
 	_rt_uses("mpls")
+	count(groups_r_juex_rt_000910) == 0
 }
 
 default fna_r_juex_rt_000910 := false
@@ -11266,6 +11752,7 @@ fna_r_juex_rt_000910 if {
 	_rt_roots_ok
 	_rt_proto_typed("mpls")
 	not _rt_uses("mpls")
+	count(groups_r_juex_rt_000910) == 0
 }
 
 status_r_juex_rt_000910 := "Open" if not _config_readable
@@ -11287,7 +11774,7 @@ else := "JUEX-RT-000910: Not_a_Finding" if r_juex_rt_000910
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000910", concat(", ", missing_r_juex_rt_000910)]) if count(missing_r_juex_rt_000910) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MPLS stanza must have no-propagate-ttl", ["JUEX-RT-000910", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000910", concat(", ", sort([g | some g in groups_r_juex_rt_000910]))]) if count(groups_r_juex_rt_000910) > 0
 
 else := "JUEX-RT-000910: check failed — every MPLS stanza must have no-propagate-ttl"
 
@@ -11303,12 +11790,16 @@ finding_r_juex_rt_000910 := {
 
 # JUEX-RT-000920 | V-254064 | CAT I | machine
 # reads: routing-instances.instance[].interface, declared.vrf_plan
-missing_r_juex_rt_000920 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juex_rt_000920 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000920 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000920 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000920 if {
 	count(missing_r_juex_rt_000920) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
@@ -11316,6 +11807,7 @@ r_juex_rt_000920 if {
 		_ex_bound(ri)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000920) == 0
 }
 
 default fna_r_juex_rt_000920 := false
@@ -11326,6 +11818,7 @@ fna_r_juex_rt_000920 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000920) == 0
 }
 
 status_r_juex_rt_000920 := "Open" if not _config_readable
@@ -11347,7 +11840,7 @@ else := "JUEX-RT-000920: Not_a_Finding" if r_juex_rt_000920
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000920", concat(", ", missing_r_juex_rt_000920)]) if count(missing_r_juex_rt_000920) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPN instance (any type but forwarding/no-forwarding; mgmt_junos excepted) must be in declared.vrf_plan, every planned instance configured, and its interfaces equal the plan", ["JUEX-RT-000920", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000920", concat(", ", sort([g | some g in groups_r_juex_rt_000920]))]) if count(groups_r_juex_rt_000920) > 0
 
 else := "JUEX-RT-000920: check failed — every VPN instance (any type but forwarding/no-forwarding; mgmt_junos excepted) must be in declared.vrf_plan, every planned instance configured, and its interfaces equal the plan"
 
@@ -11363,12 +11856,16 @@ finding_r_juex_rt_000920 := {
 
 # JUEX-RT-000930 | V-254065 | CAT I | machine
 # reads: routing-instances.instance[].vrf-target
-missing_r_juex_rt_000930 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juex_rt_000930 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000930 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000930 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000930 if {
 	count(missing_r_juex_rt_000930) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
@@ -11376,6 +11873,7 @@ r_juex_rt_000930 if {
 		_rt_rt_ok(ri)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000930) == 0
 }
 
 default fna_r_juex_rt_000930 := false
@@ -11386,6 +11884,7 @@ fna_r_juex_rt_000930 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000930) == 0
 }
 
 status_r_juex_rt_000930 := "Open" if not _config_readable
@@ -11407,7 +11906,7 @@ else := "JUEX-RT-000930: Not_a_Finding" if r_juex_rt_000930
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000930", concat(", ", missing_r_juex_rt_000930)]) if count(missing_r_juex_rt_000930) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPN instance's vrf-target (community, or import and export) must equal its declared route_target", ["JUEX-RT-000930", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000930", concat(", ", sort([g | some g in groups_r_juex_rt_000930]))]) if count(groups_r_juex_rt_000930) > 0
 
 else := "JUEX-RT-000930: check failed — every VPN instance's vrf-target (community, or import and export) must equal its declared route_target"
 
@@ -11423,12 +11922,16 @@ finding_r_juex_rt_000930 := {
 
 # JUEX-RT-000940 | V-254066 | CAT II | machine
 # reads: routing-instances.instance[].route-distinguisher
-missing_r_juex_rt_000940 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juex_rt_000940 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000940 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000940 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000940 if {
 	count(missing_r_juex_rt_000940) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
@@ -11436,6 +11939,7 @@ r_juex_rt_000940 if {
 		_rt_rd_ok(ri)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000940) == 0
 }
 
 default fna_r_juex_rt_000940 := false
@@ -11446,6 +11950,7 @@ fna_r_juex_rt_000940 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000940) == 0
 }
 
 status_r_juex_rt_000940 := "Open" if not _config_readable
@@ -11467,7 +11972,7 @@ else := "JUEX-RT-000940: Not_a_Finding" if r_juex_rt_000940
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000940", concat(", ", missing_r_juex_rt_000940)]) if count(missing_r_juex_rt_000940) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPN instance's route-distinguisher must equal its declared route_distinguisher", ["JUEX-RT-000940", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000940", concat(", ", sort([g | some g in groups_r_juex_rt_000940]))]) if count(groups_r_juex_rt_000940) > 0
 
 else := "JUEX-RT-000940: check failed — every VPN instance's route-distinguisher must equal its declared route_distinguisher"
 
@@ -11487,6 +11992,9 @@ missing_r_juex_rt_000950 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000950 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000950 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000950 if {
 	count(missing_r_juex_rt_000950) == 0
 	_full
@@ -11496,6 +12004,7 @@ r_juex_rt_000950 if {
 	_rt_vc_ok
 	_ex_vc_unique
 	_ex_pe
+	count(groups_r_juex_rt_000950) == 0
 }
 
 default fna_r_juex_rt_000950 := false
@@ -11506,6 +12015,7 @@ fna_r_juex_rt_000950 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000950) == 0
 }
 
 status_r_juex_rt_000950 := "Open" if not _config_readable
@@ -11527,7 +12037,7 @@ else := "JUEX-RT-000950: Not_a_Finding" if r_juex_rt_000950
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000950", concat(", ", missing_r_juex_rt_000950)]) if count(missing_r_juex_rt_000950) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every l2circuit interface must match declared.l2circuit_plan (neighbor, VC ID), every planned circuit be configured and no VC ID repeat for a neighbor", ["JUEX-RT-000950", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000950", concat(", ", sort([g | some g in groups_r_juex_rt_000950]))]) if count(groups_r_juex_rt_000950) > 0
 
 else := "JUEX-RT-000950: check failed — every l2circuit interface must match declared.l2circuit_plan (neighbor, VC ID), every planned circuit be configured and no VC ID repeat for a neighbor"
 
@@ -11543,12 +12053,16 @@ finding_r_juex_rt_000950 := {
 
 # JUEX-RT-000960 | V-254068 | CAT I | machine
 # reads: routing-instances vpls vpls-id, interface
-missing_r_juex_rt_000960 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"]]; not _collected(p)]
+missing_r_juex_rt_000960 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["declared", "vrf_plan"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000960 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000960 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000960 if {
 	count(missing_r_juex_rt_000960) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_ex_pe
 	_ex_plan_covers
@@ -11556,6 +12070,7 @@ r_juex_rt_000960 if {
 		_ex_vpls_ok(ri)
 	}
 	_ex_pe
+	count(groups_r_juex_rt_000960) == 0
 }
 
 default fna_r_juex_rt_000960 := false
@@ -11566,6 +12081,7 @@ fna_r_juex_rt_000960 if {
 	_rt_roots_ok
 	_rt_l2c_typed
 	not _ex_pe
+	count(groups_r_juex_rt_000960) == 0
 }
 
 status_r_juex_rt_000960 := "Open" if not _config_readable
@@ -11587,7 +12103,7 @@ else := "JUEX-RT-000960: Not_a_Finding" if r_juex_rt_000960
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000960", concat(", ", missing_r_juex_rt_000960)]) if count(missing_r_juex_rt_000960) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every VPLS instance's vpls-id and attachment interfaces must equal the declared plan", ["JUEX-RT-000960", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000960", concat(", ", sort([g | some g in groups_r_juex_rt_000960]))]) if count(groups_r_juex_rt_000960) > 0
 
 else := "JUEX-RT-000960: check failed — every VPLS instance's vpls-id and attachment interfaces must equal the declared plan"
 
@@ -11603,14 +12119,18 @@ finding_r_juex_rt_000960 := {
 
 # JUEX-RT-000970 | V-254069 | CAT III | machine
 # reads: routing-instances protocols vpls mesh-group
-missing_r_juex_rt_000970 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_rt_000970 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_rt_000970 := false
+
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000970 := _hidden_in_groups({"routing-instances/instance"})
 
 r_juex_rt_000970 if {
 	count(missing_r_juex_rt_000970) == 0
 	_full
 	_ex_no_local_switching
+	count(groups_r_juex_rt_000970) == 0
 }
 
 r_juex_rt_000970 if {
@@ -11634,7 +12154,7 @@ else := "JUEX-RT-000970: Not_a_Finding" if r_juex_rt_000970
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000970", concat(", ", missing_r_juex_rt_000970)]) if count(missing_r_juex_rt_000970) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no VPLS mesh-group may set local-switching unless attested required (H-VPLS)", ["JUEX-RT-000970", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000970", concat(", ", sort([g | some g in groups_r_juex_rt_000970]))]) if count(groups_r_juex_rt_000970) > 0
 
 else := "JUEX-RT-000970: check failed — no VPLS mesh-group may set local-switching unless attested required (H-VPLS)"
 
@@ -11654,6 +12174,9 @@ missing_r_juex_rt_000980 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000980 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000980 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_000980 if {
 	count(missing_r_juex_rt_000980) == 0
 	_full
@@ -11661,6 +12184,7 @@ r_juex_rt_000980 if {
 		_rt_str(_rt_eff(x, "local-address")) in _ex_lo_addrs
 	}
 	count(_rt_msdp_peers) > 0
+	count(groups_r_juex_rt_000980) == 0
 }
 
 default fna_r_juex_rt_000980 := false
@@ -11670,6 +12194,7 @@ fna_r_juex_rt_000980 if {
 	_rt_roots_ok
 	_rt_msdp_typed
 	count(_rt_msdp_peers) == 0
+	count(groups_r_juex_rt_000980) == 0
 }
 
 status_r_juex_rt_000980 := "Open" if not _config_readable
@@ -11691,7 +12216,7 @@ else := "JUEX-RT-000980: Not_a_Finding" if r_juex_rt_000980
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000980", concat(", ", missing_r_juex_rt_000980)]) if count(missing_r_juex_rt_000980) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every MSDP peer's effective local-address (peer, group or msdp) must be a lo0 address", ["JUEX-RT-000980", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000980", concat(", ", sort([g | some g in groups_r_juex_rt_000980]))]) if count(groups_r_juex_rt_000980) > 0
 
 else := "JUEX-RT-000980: check failed — every MSDP peer's effective local-address (peer, group or msdp) must be a lo0 address"
 
@@ -11711,6 +12236,9 @@ missing_r_juex_rt_000990 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_000990 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_000990 := _hidden_in_groups({"protocols", "routing-instances/instance"})
+
 r_juex_rt_000990 if {
 	count(missing_r_juex_rt_000990) == 0
 	_full
@@ -11719,6 +12247,7 @@ r_juex_rt_000990 if {
 	}
 	_rt_uses("router-advertisement")
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_000990) == 0
 }
 
 default na_r_juex_rt_000990 := false
@@ -11736,6 +12265,7 @@ fna_r_juex_rt_000990 if {
 	_rt_roots_ok
 	_rt_proto_typed("router-advertisement")
 	not _rt_uses("router-advertisement")
+	count(groups_r_juex_rt_000990) == 0
 }
 
 status_r_juex_rt_000990 := "Open" if not _config_readable
@@ -11761,7 +12291,7 @@ else := "JUEX-RT-000990: Not_a_Finding" if r_juex_rt_000990
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-000990", concat(", ", missing_r_juex_rt_000990)]) if count(missing_r_juex_rt_000990) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every router-advertisement interface's current-hop-limit must be 32..255 (absent means the Junos default 64)", ["JUEX-RT-000990", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-000990", concat(", ", sort([g | some g in groups_r_juex_rt_000990]))]) if count(groups_r_juex_rt_000990) > 0
 
 else := "JUEX-RT-000990: check failed — every router-advertisement interface's current-hop-limit must be 32..255 (absent means the Junos default 64)"
 
@@ -11781,10 +12311,14 @@ missing_r_juex_rt_001000 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_001000 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_001000 := _hidden_in_groups({"interfaces/interface"})
+
 r_juex_rt_001000 if {
 	count(missing_r_juex_rt_001000) == 0
 	_full
 	_rt_no_site_local
+	count(groups_r_juex_rt_001000) == 0
 }
 
 status_r_juex_rt_001000 := "Open" if not _config_readable
@@ -11802,7 +12336,7 @@ else := "JUEX-RT-001000: Not_a_Finding" if r_juex_rt_001000
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-001000", concat(", ", missing_r_juex_rt_001000)]) if count(missing_r_juex_rt_001000) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no interface may have an inet6 address in FEC0::/10", ["JUEX-RT-001000", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-001000", concat(", ", sort([g | some g in groups_r_juex_rt_001000]))]) if count(groups_r_juex_rt_001000) > 0
 
 else := "JUEX-RT-001000: check failed — no interface may have an inet6 address in FEC0::/10"
 
@@ -11822,6 +12356,9 @@ missing_r_juex_rt_001010 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_juex_rt_001010 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_rt_001010 := _hidden_in_groups({"interfaces/interface", "protocols", "routing-instances/instance"})
+
 r_juex_rt_001010 if {
 	count(missing_r_juex_rt_001010) == 0
 	_full
@@ -11831,6 +12368,7 @@ r_juex_rt_001010 if {
 		not _rt_ra_on(n)
 	}
 	is_boolean(input.declared.dodin_backbone)
+	count(groups_r_juex_rt_001010) == 0
 }
 
 default na_r_juex_rt_001010 := false
@@ -11860,7 +12398,7 @@ else := "JUEX-RT-001010: Not_a_Finding" if r_juex_rt_001010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-RT-001010", concat(", ", missing_r_juex_rt_001010)]) if count(missing_r_juex_rt_001010) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no declared external interface may be listed under protocols router-advertisement (and each must be configured)", ["JUEX-RT-001010", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-RT-001010", concat(", ", sort([g | some g in groups_r_juex_rt_001010]))]) if count(groups_r_juex_rt_001010) > 0
 
 else := "JUEX-RT-001010: check failed — no declared external interface may be listed under protocols router-advertisement (and each must be configured)"
 

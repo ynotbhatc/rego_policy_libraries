@@ -26,15 +26,16 @@ package stig.juniper_srx_sg_alg.core
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true. Input contract (gen_juniper.py docstring):
 #   Juniper input contract (one evaluation per device):
-#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
-#                                    `show configuration | display inheritance no-comments | display json`
-#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance puts the statements of applied groups
-#                                    where they take effect. Without it no rule sees them; a rule that passes on
-#                                    the absence of a setting then stays Open and names the group.
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" — with
+#                                    configuration groups resolved: NETCONF <get-configuration inherit="inherit"
+#                                    format="json"> (junipernetworks.junos.junos_rpc), or on the CLI
+#                                    `show configuration | display inheritance no-comments | display json`. The
+#                                    result holds no apply-groups. Where one is still there, a rule that passes
+#                                    when a setting is absent stays Open if an applied group says anything about
+#                                    what it reads, and names the group; the other rules read the tree as it is.
 #                                    NOT readable: the output of `set system export-format json verbose` (every
-#                                    object a list, values under "data"); every rule stays Open. Run the command
-#                                    above with `set system export-format json ietf`, the default from Junos 16.1.
+#                                    object a list, values under "data"); every rule stays Open. Fetch it again
+#                                    with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -345,66 +346,102 @@ _read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _lev
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent; nor is a tree
-# with a group in force that is not merged)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent)
 _full if {
 	input.collection_status.config == "ok"
 	_has_statement(_at(["system"]))
-	count(_groups_not_merged) == 0
 }
 
 # ── configuration groups ─────────────────────────────────────────────────────────────────────────
-# `| display inheritance` puts the statements of every applied group where they take effect. Without it they stand under
-# groups, where no rule looks, so "not configured" would be wrong. A group in force (apply-groups, at any level) is merged
-# when each of its statements, at the places where it applies, is also in the configuration itself; what the statement says
-# there may differ (the configuration wins over the group). Whether apply-groups is still printed does not matter. An
-# applied group whose definition is not in the document cannot be checked and counts as not merged.
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	not startswith(name, "$")
-	not _merged(place, name)
+# With inheritance resolved (<get-configuration inherit="inherit">) Junos puts the statements of applied groups where they take
+# effect, and the output holds no groups, apply-groups or apply-groups-except. A tree that still holds an apply-groups is
+# not resolved: what its groups say stands where no rule looks. Whether a group changes what a rule reads is not worked out
+# here (wildcards, exceptions and order decide that on the device). A rule that absence can help stays Open when an applied
+# group says anything at, above or below a path the rule reads, and names the group; the other rules do not depend on it.
+# Read in favour of the group: it counts wherever it is applied, <...> stands for any entry, and a group without a
+# definition in the tree, or a name that cannot be read, says anything.
+_hidden_in_groups(reads) := {name |
+	some [name, said] in _said_by_groups
+	some read in reads
+	_overlap(said, read)
 }
 
-# "${node}", "${re}": one of the node or routing-engine groups is in force, which one is not in the document
-_groups_not_merged contains name if {
-	some [place, name] in _groups_in_force
-	startswith(name, "$")
-	count([g | some g in _groups_defined; regex.match(`^(node|re|member)[0-9]+$`, g); _merged(place, g)]) == 0
-}
+_overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
-_groups_in_force contains [[], name] if some name in _names_applied(_cfg)
+_overlap(said, read) if startswith(_below_path(read), _below_path(said))
 
-_groups_in_force contains [_segments(_cfg, p), name] if {
-	_cfg.groups
-	walk(_cfg, [p, x])
-	count(p) > 0
-	p[0] != "groups"
+_below_path("") := ""
+
+_below_path(p) := concat("", [p, "/"]) if p != ""
+
+_groups_applied := {name |
+	contains(json.marshal(_cfg), `"apply-groups"`)
+	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(x)
+	some name in _names_applied(_get(x, ["apply-groups"]))
 }
 
-_names_applied(x) := {n |
-	v := _get(x, ["apply-groups"])
-	some n in array.concat([e | some e in v], [v | is_string(v)])
+_names_applied(v) := {v} if is_string(v)
+
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+
+_names_applied(v) := {"(unreadable)"} if {
+	not is_string(v)
+	not is_array(v)
 }
 
-# [group, the place of one of its statements]: keys, and "[name]" for an entry of a list
-_group_statements contains [g.name, _segments(g, p)] if {
-	some g in _get(_cfg, ["groups"])
-	is_object(g)
+_applied_name(e) := e if is_string(e)
+
+_applied_name(e) := "(unreadable)" if not is_string(e)
+
+_group_definitions(name) := [g |
+	some g in _cfg.groups
+	_may_be(name, g)
+]
+
+_may_be(name, g) if g.name == name
+
+_may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
+
+# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+_said_by_groups contains [name, concat("/", _group_steps(p))] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
 	walk(g, [p, v])
-	_statement(p, v)
+	_says_something(p, v)
 	not _switched_off(g, p)
 }
 
-_groups_defined := {g.name | some g in _get(_cfg, ["groups"])}
+_said_by_groups contains [name, ""] if {
+	some name in _groups_applied
+	count(_group_definitions(name)) == 0
+}
 
-_statement(p, v) if {
-	is_string(p[count(p) - 1])
-	not p[count(p) - 1] in {"name", "list_name", "address"}
+_says_something(p, v) if {
+	count(p) > 0
+	p != ["name"]
+	not _is_attribute(p)
 	not is_object(v)
-	count([s | some s in p; is_string(s); startswith(s, "@")]) == 0
-	count([e | is_array(v); some e in v; is_object(e)]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	not _is_attribute(p)
+	is_object(v)
+	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _is_attribute(p)
+	is_object(v)
+}
+
+_is_attribute(p) if {
+	some k in p
+	is_string(k)
+	startswith(k, "@")
 }
 
 _switched_off(o, p) if {
@@ -412,65 +449,11 @@ _switched_off(o, p) if {
 	_inactive_step(o, array.slice(p, 0, i), k)
 }
 
-_segments(o, p) := [s | some i, k in p; s := _segment(o, array.slice(p, 0, i + 1), k)]
+_group_steps(p) := [s | some k in p; s := _group_step(k)]
 
-_segment(_, _, k) := k if is_string(k)
+_group_step(k) := k if is_string(k)
 
-_segment(o, p, k) := sprintf("[%v]", [_row_name(object.get(o, p, null))]) if is_number(k)
-
-_row_name(x) := n if {
-	is_object(x)
-	n := [v | some k in ["name", "list_name", "address"]; v := x[k]][0]
-} else := ""
-
-_places := {_segments(_cfg, p) |
-	count(_groups_in_force) > 0
-	some top, sub in _cfg
-	not top in {"groups", "apply-groups"}
-	walk(sub, [below, _])
-	p := array.concat([top], below)
-}
-
-_merged(place, name) if {
-	name in _groups_defined
-	every s in {s | some [g, s] in _group_statements; g == name} { _statement_merged(place, s) }
-}
-
-# the statement does not apply at this place
-_statement_merged(place, s) if not _starts_at(place, s)
-
-_statement_merged(place, s) if {
-	_starts_at(place, s)
-	target := array.concat(place, array.slice(s, count(place), count(s)))
-	wild := [i | some i, seg in target; startswith(seg, "[<")]
-	_present(target, wild)
-}
-
-_starts_at(place, s) if {
-	count(s) > count(place)
-	every i, seg in place { _segment_matches(s[i], seg) }
-}
-
-_present(target, wild) if {
-	count(wild) == 0
-	target in _places
-}
-
-# a name in "<...>" stands for every entry that matches it: each of them must hold the statement
-_present(target, wild) if {
-	count(wild) > 0
-	n := max(wild) + 1
-	matches := {q | some q in _places; count(q) == n; every i, seg in q { _segment_matches(target[i], seg) }}
-	every q in matches { array.concat(q, array.slice(target, n, count(target))) in _places }
-}
-
-_segment_matches(want, seg) if want == seg
-
-_segment_matches(want, seg) if {
-	startswith(want, "[<")
-	startswith(seg, "[")
-	glob.match(trim_suffix(trim_prefix(want, "[<"), ">]"), [], trim_suffix(trim_prefix(seg, "["), "]"))
-}
+_group_step(k) := "0" if is_number(k)
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
 # tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
@@ -963,12 +946,16 @@ _app_timeout_ok(a) if {
 
 # JUSX-AG-000019 | V-214518 | CAT II | machine
 # reads: security.policies.policy[].policy[].match.source-identity
-missing_r_jusx_ag_000019 := [concat(".", p) | some p in [["config"], ["declared", "user_role_firewall_used"]]; not _collected(p)]
+missing_r_jusx_ag_000019 := [concat(".", p) | some p in [["config"], ["declared", "user_role_firewall_used"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_ag_000019 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ag_000019 := _hidden_in_groups({"security/policies/policy"})
+
 r_jusx_ag_000019 if {
 	count(missing_r_jusx_ag_000019) == 0
+	_full
 	input.declared.user_role_firewall_used == true
 	count(_contexts) > 0
 	every c in _contexts {
@@ -976,6 +963,7 @@ r_jusx_ag_000019 if {
 		_strs_in(p, ["match", "source-identity"])
 	}
 	is_boolean(input.declared.user_role_firewall_used)
+	count(groups_r_jusx_ag_000019) == 0
 }
 
 default na_r_jusx_ag_000019 := false
@@ -1002,6 +990,8 @@ else := "JUSX-AG-000019: Not_Applicable — declared.user_role_firewall_used is 
 else := "JUSX-AG-000019: Not_a_Finding" if r_jusx_ag_000019
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000019", concat(", ", missing_r_jusx_ag_000019)]) if count(missing_r_jusx_ag_000019) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-AG-000019", concat(", ", sort([g | some g in groups_r_jusx_ag_000019]))]) if count(groups_r_jusx_ag_000019) > 0
 
 else := "JUSX-AG-000019: check failed — with a user role firewall, every zone-pair policy context must have a policy matching source-identity"
 
@@ -1128,13 +1118,18 @@ finding_r_jusx_ag_000057 := {
 
 # JUSX-AG-000063 | V-214522 | CAT II | machine
 # reads: system.syslog.file[].match/match-strings/contents, security.log.mode
-missing_r_jusx_ag_000063 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_ag_000063 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_ag_000063 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ag_000063 := _hidden_in_groups({"security/log/mode", "system/syslog/file"})
+
 r_jusx_ag_000063 if {
 	count(missing_r_jusx_ag_000063) == 0
+	_full
 	_rt_flow_file
+	count(groups_r_jusx_ag_000063) == 0
 }
 
 status_r_jusx_ag_000063 := "Open" if not _config_readable
@@ -1151,6 +1146,8 @@ detail_r_jusx_ag_000063 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-AG-000063: Not_a_Finding" if r_jusx_ag_000063
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000063", concat(", ", missing_r_jusx_ag_000063)]) if count(missing_r_jusx_ag_000063) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-AG-000063", concat(", ", sort([g | some g in groups_r_jusx_ag_000063]))]) if count(groups_r_jusx_ag_000063) > 0
 
 else := "JUSX-AG-000063: check failed — a local syslog file must capture RT_FLOW_SESSION events (match/match-strings RT_FLOW_SESSION, or facility any at info with security log mode event)"
 
@@ -1207,11 +1204,15 @@ missing_r_jusx_ag_000084 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_ag_000084 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ag_000084 := _hidden_in_groups({"security/zones/security-zone"})
+
 r_jusx_ag_000084 if {
 	count(missing_r_jusx_ag_000084) == 0
 	_full
 	_zone_holders_typed(_zones)
 	not _zone_offers("ntp")
+	count(groups_r_jusx_ag_000084) == 0
 }
 
 status_r_jusx_ag_000084 := "Open" if not _config_readable
@@ -1229,7 +1230,7 @@ else := "JUSX-AG-000084: Not_a_Finding" if r_jusx_ag_000084
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000084", concat(", ", missing_r_jusx_ag_000084)]) if count(missing_r_jusx_ag_000084) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no security zone or zone interface may list ntp in host-inbound-traffic system-services", ["JUSX-AG-000084", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-AG-000084", concat(", ", sort([g | some g in groups_r_jusx_ag_000084]))]) if count(groups_r_jusx_ag_000084) > 0
 
 else := "JUSX-AG-000084: check failed — no security zone or zone interface may list ntp in host-inbound-traffic system-services"
 
@@ -1249,10 +1250,14 @@ missing_r_jusx_ag_000085 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_ag_000085 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ag_000085 := _hidden_in_groups({"system/services/dns"})
+
 r_jusx_ag_000085 if {
 	count(missing_r_jusx_ag_000085) == 0
 	_full
 	not _set(["system", "services", "dns"])
+	count(groups_r_jusx_ag_000085) == 0
 }
 
 status_r_jusx_ag_000085 := "Open" if not _config_readable
@@ -1270,7 +1275,7 @@ else := "JUSX-AG-000085: Not_a_Finding" if r_jusx_ag_000085
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000085", concat(", ", missing_r_jusx_ag_000085)]) if count(missing_r_jusx_ag_000085) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no system services dns stanza may exist", ["JUSX-AG-000085", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-AG-000085", concat(", ", sort([g | some g in groups_r_jusx_ag_000085]))]) if count(groups_r_jusx_ag_000085) > 0
 
 else := "JUSX-AG-000085: check failed — no system services dns stanza may exist"
 
@@ -1290,11 +1295,15 @@ missing_r_jusx_ag_000086 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_ag_000086 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ag_000086 := _hidden_in_groups({"system/services/dhcp", "system/services/dhcp-local-server"})
+
 r_jusx_ag_000086 if {
 	count(missing_r_jusx_ag_000086) == 0
 	_full
 	not _set(["system", "services", "dhcp"])
 	not _set(["system", "services", "dhcp-local-server"])
+	count(groups_r_jusx_ag_000086) == 0
 }
 
 status_r_jusx_ag_000086 := "Open" if not _config_readable
@@ -1312,7 +1321,7 @@ else := "JUSX-AG-000086: Not_a_Finding" if r_jusx_ag_000086
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000086", concat(", ", missing_r_jusx_ag_000086)]) if count(missing_r_jusx_ag_000086) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); no system services dhcp (or dhcp-local-server) stanza may exist", ["JUSX-AG-000086", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-AG-000086", concat(", ", sort([g | some g in groups_r_jusx_ag_000086]))]) if count(groups_r_jusx_ag_000086) > 0
 
 else := "JUSX-AG-000086: check failed — no system services dhcp (or dhcp-local-server) stanza may exist"
 
@@ -1369,11 +1378,15 @@ missing_r_jusx_ag_000105 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_ag_000105 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ag_000105 := _hidden_in_groups({"applications/application"})
+
 r_jusx_ag_000105 if {
 	count(missing_r_jusx_ag_000105) == 0
 	_full
 	_local_apps_timeout_ok
 	input.attest.predefined_application_timeouts_le_900 == true
+	count(groups_r_jusx_ag_000105) == 0
 }
 
 status_r_jusx_ag_000105 := "Open" if not _config_readable
@@ -1391,7 +1404,7 @@ else := "JUSX-AG-000105: Not_a_Finding" if r_jusx_ag_000105
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000105", concat(", ", missing_r_jusx_ag_000105)]) if count(missing_r_jusx_ag_000105) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); every locally created application (and each of its terms) must set inactivity-timeout 1..900 seconds; and input.attest.predefined_application_timeouts_le_900 must be true (show security policy details shows an inactivity timeout of 900 seconds or less for any / junos- applications in use)", ["JUSX-AG-000105", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-AG-000105", concat(", ", sort([g | some g in groups_r_jusx_ag_000105]))]) if count(groups_r_jusx_ag_000105) > 0
 
 else := "JUSX-AG-000105: check failed — every locally created application (and each of its terms) must set inactivity-timeout 1..900 seconds; and input.attest.predefined_application_timeouts_le_900 must be true (show security policy details shows an inactivity timeout of 900 seconds or less for any / junos- applications in use)"
 
@@ -1407,17 +1420,22 @@ finding_r_jusx_ag_000105 := {
 
 # JUSX-AG-000120 | V-214529 | CAT I | machine
 # reads: security.screen.ids-option[], security.zones.security-zone[].screen
-missing_r_jusx_ag_000120 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_ag_000120 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_ag_000120 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ag_000120 := _hidden_in_groups({"security/screen/ids-option", "security/zones/security-zone"})
+
 r_jusx_ag_000120 if {
 	count(missing_r_jusx_ag_000120) == 0
+	_full
 	count(_screens) > 0
 	count(_zones) > 0
 	every z in _zones {
 		_zone_screened(_name(z))
 	}
+	count(groups_r_jusx_ag_000120) == 0
 }
 
 status_r_jusx_ag_000120 := "Open" if not _config_readable
@@ -1434,6 +1452,8 @@ detail_r_jusx_ag_000120 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-AG-000120: Not_a_Finding" if r_jusx_ag_000120
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000120", concat(", ", missing_r_jusx_ag_000120)]) if count(missing_r_jusx_ag_000120) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-AG-000120", concat(", ", sort([g | some g in groups_r_jusx_ag_000120]))]) if count(groups_r_jusx_ag_000120) > 0
 
 else := "JUSX-AG-000120: check failed — security screen ids-option must be configured and every security zone must bind an existing screen"
 
@@ -1486,17 +1506,22 @@ finding_r_jusx_ag_000121 := {
 
 # JUSX-AG-000122 | V-214531 | CAT I | machine
 # reads: security.screen.ids-option[], security.zones.security-zone[].screen
-missing_r_jusx_ag_000122 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_ag_000122 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_ag_000122 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ag_000122 := _hidden_in_groups({"security/screen/ids-option", "security/zones/security-zone"})
+
 r_jusx_ag_000122 if {
 	count(missing_r_jusx_ag_000122) == 0
+	_full
 	count(_screens) > 0
 	count(_zones) > 0
 	every z in _zones {
 		_zone_screened(_name(z))
 	}
+	count(groups_r_jusx_ag_000122) == 0
 }
 
 status_r_jusx_ag_000122 := "Open" if not _config_readable
@@ -1513,6 +1538,8 @@ detail_r_jusx_ag_000122 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-AG-000122: Not_a_Finding" if r_jusx_ag_000122
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000122", concat(", ", missing_r_jusx_ag_000122)]) if count(missing_r_jusx_ag_000122) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-AG-000122", concat(", ", sort([g | some g in groups_r_jusx_ag_000122]))]) if count(groups_r_jusx_ag_000122) > 0
 
 else := "JUSX-AG-000122: check failed — security screen ids-option must be configured and every security zone must bind an existing screen"
 
@@ -1647,10 +1674,15 @@ missing_r_jusx_ag_000128 := [concat(".", p) | some p in [["config"]]; not _colle
 
 default r_jusx_ag_000128 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ag_000128 := _hidden_in_groups({"security/policies/default-policy", "security/policies/default-policy/default-action", "security/policies/default-policy/deny-all"})
+
 r_jusx_ag_000128 if {
 	count(missing_r_jusx_ag_000128) == 0
+	_full
 	_on(["security", "policies", "default-policy", "deny-all"])
 	not _get(_cfg, ["security", "policies", "default-policy", "default-action"])
+	count(groups_r_jusx_ag_000128) == 0
 }
 
 r_jusx_ag_000128 if {
@@ -1662,6 +1694,7 @@ r_jusx_ag_000128 if {
 	count(missing_r_jusx_ag_000128) == 0
 	_full
 	not _set(["security", "policies", "default-policy"])
+	count(groups_r_jusx_ag_000128) == 0
 }
 
 status_r_jusx_ag_000128 := "Open" if not _config_readable
@@ -1679,7 +1712,7 @@ else := "JUSX-AG-000128: Not_a_Finding" if r_jusx_ag_000128
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000128", concat(", ", missing_r_jusx_ag_000128)]) if count(missing_r_jusx_ag_000128) > 0
 
-else := sprintf("%s: check failed — group(s) %s are applied but not merged (fetch with display inheritance); security policies default-policy must be deny-all (or unchanged from the deny-all default)", ["JUSX-AG-000128", concat(", ", sort([g | some g in _groups_not_merged]))]) if count(_groups_not_merged) > 0
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-AG-000128", concat(", ", sort([g | some g in groups_r_jusx_ag_000128]))]) if count(groups_r_jusx_ag_000128) > 0
 
 else := "JUSX-AG-000128: check failed — security policies default-policy must be deny-all (or unchanged from the deny-all default)"
 
@@ -1814,17 +1847,22 @@ finding_r_jusx_ag_000145 := {
 
 # JUSX-AG-000146 | V-214539 | CAT II | machine+attestation
 # reads: security.policies ... then.log
-missing_r_jusx_ag_000146 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_ag_000146 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_ag_000146 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ag_000146 := _hidden_in_groups({"security/policies/global/policy", "security/policies/policy"})
+
 r_jusx_ag_000146 if {
 	count(missing_r_jusx_ag_000146) == 0
+	_full
 	count(_policies) > 0
 	every x in _policies {
 		_policy_logs(x[2])
 	}
 	input.attest.zone_alerts_forwarded_to_isso_issm == true
+	count(groups_r_jusx_ag_000146) == 0
 }
 
 status_r_jusx_ag_000146 := "Open" if not _config_readable
@@ -1841,6 +1879,8 @@ detail_r_jusx_ag_000146 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-AG-000146: Not_a_Finding" if r_jusx_ag_000146
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000146", concat(", ", missing_r_jusx_ag_000146)]) if count(missing_r_jusx_ag_000146) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-AG-000146", concat(", ", sort([g | some g in groups_r_jusx_ag_000146]))]) if count(groups_r_jusx_ag_000146) > 0
 
 else := "JUSX-AG-000146: check failed — every security policy must set then log; and input.attest.zone_alerts_forwarded_to_isso_issm must be true (the policy logs/traps for each zone are forwarded as alerts to the ISSO and ISSM)"
 
@@ -1893,12 +1933,16 @@ finding_r_jusx_ag_000147 := {
 
 # JUSX-AG-000150 | V-214541 | CAT II | machine+attestation
 # reads: security.screen, zones screen, policies then.log
-missing_r_jusx_ag_000150 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_ag_000150 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_ag_000150 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ag_000150 := _hidden_in_groups({"security/policies/global/policy", "security/policies/policy", "security/screen/ids-option", "security/zones/security-zone"})
+
 r_jusx_ag_000150 if {
 	count(missing_r_jusx_ag_000150) == 0
+	_full
 	count(_screens) > 0
 	some z in _zones
 	_zone_screened(_name(z))
@@ -1907,6 +1951,7 @@ r_jusx_ag_000150 if {
 		_policy_logs(x[2])
 	}
 	input.attest.dos_alerts_forwarded_to_isso_issm == true
+	count(groups_r_jusx_ag_000150) == 0
 }
 
 status_r_jusx_ag_000150 := "Open" if not _config_readable
@@ -1923,6 +1968,8 @@ detail_r_jusx_ag_000150 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-AG-000150: Not_a_Finding" if r_jusx_ag_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000150", concat(", ", missing_r_jusx_ag_000150)]) if count(missing_r_jusx_ag_000150) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-AG-000150", concat(", ", sort([g | some g in groups_r_jusx_ag_000150]))]) if count(groups_r_jusx_ag_000150) > 0
 
 else := "JUSX-AG-000150: check failed — a DoS screen must be bound to a zone and every security policy must set then log; and input.attest.dos_alerts_forwarded_to_isso_issm must be true (DoS screen/policy alerts are forwarded to the ISSO and ISSM)"
 
