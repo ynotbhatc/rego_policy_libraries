@@ -22,7 +22,9 @@ Three sets of entrypoints, one OPA server for all:
                          authorized, valid, decision, *_compliant, a rule whose value is an object with one of those
                          keys as a boolean (aac.aap.policy returns {"allowed": ..., "violations": ...}), else a deny
                          set. corporate.git_approval approved a change it had no facts about and was never evaluated
-                         (2026-12-20). The boolean is the verdict; an undefined boolean gate is a refusal. The name
+                         (2026-12-20). The boolean is the verdict; an undefined boolean gate is a refusal. A
+                         gate that reads the clock is asked at noon UTC of the last Wednesday (working_hour), so the
+                         run does not depend on the day. The name
                          in the lists is `<package>/<rule>`. A gate's evidence is what its own rule reaches: the
                          other gates of its package are judged on their own. Up to GATE_FIXTURE_CAP fixtures, one per
                          kind of request, also for the gates of enforcement/ that have a compliance_report.
@@ -96,8 +98,12 @@ Per entrypoint:
     list:<path>      an object wrapped in a one-element list
     object:<path>    a list as an object: its only row itself, else {"0": row, "1": row}
     bare:<path>      a list of one scalar as that scalar
-    empty:<path>     one row replaced by {}           blank:<path>   a text in a list replaced by ""
+    empty:<path>     an object, or one row, replaced by {}           blank:<path>   a text in a list replaced by ""
     addnull: / addtext: / addempty:<path>             a null, a text or {} put into an empty list
+    unknown:<path>   a text the code compares the fact with, or a rating (low, moderate, high ...), replaced by
+                     "banana" (a text no enumeration holds)
+    For a gate, an allowed update is also tried as a delete and a replace when the module's tests know those words
+    (`<fixture>~delete`); where the gate allows it, it is one more fixture.
     One place is damaged once: paths that differ only in list indexes are one place, and the case id names the
     first index. Rows that hold different keys are each damaged, and a boolean or number is tried once per value
     it has at a place. There is no cap and no sampling. Three things are not run one by one, and are counted:
@@ -135,16 +141,15 @@ Per entrypoint:
                 level or profile does not evaluate the control, or an alternative already satisfies an
                 either-or rule). The same mutation is then tried on every other all-pass fixture of the
                 entrypoint that holds the fact. If one of them depends on the fact and fails the mutated
-                document, the case is `scoped`: not a failure; counted and printed. If none does, the case
-                stays a failure and its detail says "inert": nothing shows the fact is ever read. That is a
-                fixture to add (the level that reads it), a field to take out of the fixture, or a line for
-                the accepted list, never something to wave through. That holds for the primary fixture. On a
+                document, the case is `scoped`: not a failure; counted and printed. If none does, it is an
+                unscored fact (below): a fixture to add (the level that reads it), a field to take out of the
+                fixture, or a control that should score it. That holds for the primary fixture. On a
                 secondary the same finding is `unread` and is not a failure: a secondary is extra coverage,
                 often an input written for another purpose (a not-applicable input, another module's green
                 input that this entrypoint also passes), and only what it positively shows counts.
                 So is a container or a text below the top-level fields (`undecided`): there the probes are the best
                 guesses there are, not known bad values, and the booleans and numbers inside it have cases of their
-                own that do fail. Counted, and listed by --verbose and --json.
+                own. Counted, and listed by --verbose and --json.
                 A primary-fixture case is `unread` as well when the parse agrees with the probe: the module's
                 sources (its files and every package they reference, per scripts/input_refs.py) read no input
                 path at, above or under the fact (source_reads). A directory's tests often share one input
@@ -170,7 +175,17 @@ as their own kinds: they are not passes, but the product drops the row, so they 
 
 Kinds: pass, fewer-findings (reference cases), score-rise (fixture cases), undefined, error.
 
-Two lists, and a case is never in both:
+Not a failure, but guarded: UNSCORED FACTS. A passing case whose honestly bad values pass as well is no hole. It says
+that a fact the module reads decides nothing: inert (nothing changes), changes (only other output does), unreached.
+Before it is called that, the values the code itself names beside the fact are tried, and two ways in which a damaged
+fact decides nothing itself and still lets bad evidence through (hides): it selects (a user whose has_password is null
+drops out of the password-age check) and it counts ([null] is one access point); both are failures. What is left is
+counted per package as distinct facts, under a ceiling that may only go down, in
+scripts/bad_input_unscored_ceiling.txt: a new fact nothing scores, or a rule that stops scoring one, fails --check.
+
+The lists, and a case is in one of them at most:
+  scripts/bad_input_pending_decision.txt   fail-open and documented, waiting for the owner's decision. Form and checks
+      of the accepted list, kept apart so that nobody reads it as reviewed and right.
   scripts/bad_input_known_failures.txt           TO FIX, framework entrypoints.
   scripts/bad_input_section_known_failures.txt   TO FIX, section entrypoints (the debt the section scan found
       when it was added; it may only shrink). Both are generated (--write-known), one `<package> <case> <kind>:
@@ -193,6 +208,9 @@ Two lists, and a case is never in both:
                                                              # a bad accepted entry, or (whole run only) fewer
                                                              # entrypoints or cases than MIN_ENTRYPOINTS / MIN_CASES
     python3 scripts/check_bad_input_fails.py --no-sections   # framework entrypoints only
+    python3 scripts/check_bad_input_fails.py --check --base origin/main   # the packages whose policy, test or fixture
+                                                             # files differ, for a quick local run (not what imports them)
+    python3 scripts/check_bad_input_fails.py --only a.main --lower-ceilings   # after a fact became scored or left
     python3 scripts/check_bad_input_fails.py --check --shard 2/6   # one of six parts, as CI runs it: every check
                                                              # for the packages of that part, and its own floor
     python3 scripts/check_bad_input_fails.py --write-known   # rewrite the known-failures list (accepted left out)
@@ -231,6 +249,17 @@ GATE_SETS = ("deny", "violation", "violations")      # the gate is open when the
 GATE_FIXTURE_CAP = 30    # a gate has a fixture per kind of request (create, delete, no-op ...), each small
 INLINE_CAP = 400         # inline test inputs read from one test file
 ACCEPTED = ROOT / "scripts" / "bad_input_accepted.txt"
+# fail-open, documented, and waiting for the owner's decision: the form of the accepted list, kept apart from it
+PENDING = ROOT / "scripts" / "bad_input_pending_decision.txt"
+# facts no verdict depends on, per package: a ceiling that only goes down
+UNSCORED_CEILING = ROOT / "scripts" / "bad_input_unscored_ceiling.txt"
+CEILING_HEADER = """# Facts an all-pass fixture holds, the module's sources read, and no verdict depends on: an honestly bad value passes as
+# well (scripts/check_bad_input_fails.py, verdicts inert, unreached and changes). Not fail-open, so not a failure; but a
+# control that should score the fact does not. <package> <number of facts>. --check fails when a package has more (a new
+# fact nothing scores, a rule that stopped scoring one) and when it has fewer (lower the line in the same change with
+# --lower-ceilings, which never raises one). A higher line takes --raise-ceilings, and the pull request says why.
+# See the facts: python3 scripts/check_bad_input_fails.py --only <package> --verbose
+"""
 TREES = ["benchmarks", "frameworks", "governance", "threat_detection", "crosswalk", "enforcement"]
 TEST_RE = re.compile(r"(^|/)(test_[^/]*|[^/]*_test\.rego)$|/tests/")
 SCORE_KEYS = ("compliance_percentage", "compliance_score", "score")
@@ -581,6 +610,9 @@ class External:
     def query(self, *a, **k):
         return Server.query(self, *a, **k)
 
+    def query_at(self, *a, **k):
+        return Server.query_at(self, *a, **k)
+
     def parse_modules(self, sources):
         return Server.parse_modules(self, sources)
 
@@ -643,6 +675,21 @@ class Server:
                 continue
             return ("ok", res["result"]) if "result" in res else ("undefined", None)
 
+    def query_at(self, path, inp=None, has_input=True, now_ns=0):
+        """query() with the clock of the policy fixed."""
+        ref = "data" + "".join(f"[{json.dumps(p)}]" for p in path.split("/"))
+        body = {"query": f"x = {ref} with time.now_ns as {now_ns}", **({"input": inp} if has_input else {})}
+        req = urllib.request.Request(f"{self.base}/v1/query", data=json.dumps(body).encode(), method="POST",
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                res = json.loads(r.read()).get("result")
+        except urllib.error.HTTPError as e:
+            return "error", e.read().decode(errors="replace").splitlines()[0][:160]
+        except (urllib.error.URLError, ConnectionError, OSError, ValueError) as e:
+            return "error", str(e)[:160]
+        return ("ok", res[0]["x"]) if res else ("undefined", None)
+
     def value(self, text):
         """The value of one Rego expression, or None when it has none."""
         req = urllib.request.Request(f"{self.base}/v1/query", data=json.dumps({"query": "x = " + text}).encode(),
@@ -661,6 +708,14 @@ class Server:
                                      headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=300) as r:
             return json.loads(r.read())["result"][0]["x"]
+
+
+def working_hour(now=None):
+    """Noon UTC of the last Wednesday, in nanoseconds: the clock of the gates that read one. A gate that allows on
+    weekdays only (aac.aap.policy/maintenance_window without `created`) must give the same result every day; the
+    day stays close to today, so a date a test computes from the real clock keeps its meaning."""
+    day = int((time.time() if now is None else now) // 86400)
+    return (day - (day - 6) % 7) * 86400 * 10**9 + 12 * 3600 * 10**9        # day 6 of the epoch was a Wednesday
 
 
 # ---------------------------------------------------------------- verdicts
@@ -820,7 +875,7 @@ def can_name(names, path):
     return name is not None and names.has(name)
 
 
-def case_specs(fx, src, earlier=(), cap=None, deep=True, own=None):
+def case_specs(fx, src, earlier=(), cap=None, deep=True, own=None, enumerated=lambda p, v: False):
     """[(case id, family, path)] for one fixture: which mutation each fixture case applies, and where.
     `earlier` holds the fixtures already given their cases (the primary, for a secondary): a field, container or leaf
     that one of them holds with the same value is not tried again, so a second fixture costs what it adds.
@@ -868,7 +923,7 @@ def case_specs(fx, src, earlier=(), cap=None, deep=True, own=None):
         for family in (("boolstr", "boolopp", "boolno") if own is None or can_name(own, p) else ()) + ("null", "drop"):
             add(family, p)
     if deep:
-        for family, p in shapes.structural_specs(fx, named, META_FIELD.search, fields, old):
+        for family, p in shapes.structural_specs(fx, named, META_FIELD.search, fields, old, enumerated):
             add(family, p)
     return specs
 
@@ -1095,7 +1150,7 @@ def kind_of(detail):
     return detail.split(":", 1)[0]
 
 
-def apply_accepted(entries, failures, cases, scope, excused=None, known=()):
+def apply_accepted(entries, failures, cases, scope, excused=None, known=(), source=None):
     """(accepted {(package, case): reason}, [error]). An accepted failure is not a failure. An entry is an error
     when its case is gone, when its case no longer fails (the list must not outlive what it describes), when it
     names an error or an undefined report (those are never correct), when its kind is pinned and differs, when
@@ -1107,7 +1162,7 @@ def apply_accepted(entries, failures, cases, scope, excused=None, known=()):
     excused = excused or {}
     accepted, errors = {}, []
     for n, pkg, case, kind, reason in entries:
-        where = f"{ACCEPTED.name} line {n}: {pkg} {case}"
+        where = f"{(source or ACCEPTED).name} line {n}: {pkg} {case}"
         if pkg not in scope:
             if scope.all or (scope.library and pkg not in scope.library):
                 errors.append(f"{where}: no entrypoint has this package")
@@ -1140,6 +1195,50 @@ def apply_accepted(entries, failures, cases, scope, excused=None, known=()):
         errors.append(f"{len(both)} accepted cases are still in {KNOWN.name} (first: {both[0][0]} {both[0][1]}); a case "
                       "is to fix or accepted, not both: run --write-known")
     return accepted, errors
+
+
+def unscored_facts(unscored):
+    """{package: {fact}}: the places (list indexes collapsed) of the unscored cases."""
+    out = collections.defaultdict(set)
+    for p, c in unscored:
+        out[p].add(re.sub(r"\[\d+\]", "[]", c.split(":", 1)[-1].split("@")[0]))
+    return out
+
+
+def read_ceilings(path=None):
+    """{package: facts} from UNSCORED_CEILING."""
+    path = UNSCORED_CEILING if path is None else path
+    rows = [x.split() for x in path.read_text().splitlines() if x.strip() and not x.startswith("#")] if path.exists() else []
+    return {p: int(n) for p, n in rows}
+
+
+def check_ceilings(ceilings, facts, scope):
+    """[error]: a package with more unscored facts than its ceiling (a new fact no rule scores, or a rule that stopped
+    scoring one), one with fewer (the ceiling goes down in the same change), and a package that is no entrypoint."""
+    errors = []
+    for p in sorted(set(ceilings) | set(facts)):
+        if p not in scope:
+            if scope.all or (scope.library and p not in scope.library):
+                errors.append(f"{p}: no entrypoint has this package; remove the line")
+            continue
+        n, top = len(facts.get(p, ())), ceilings.get(p, 0)
+        if n > top:
+            errors.append(f"{p}: {n} facts that no verdict depends on, ceiling {top}: score the new fact, take it out of the "
+                          f"fixture, or accept it with a reason ({', '.join(sorted(facts[p])[:4])}{' ...' if n > 4 else ''})")
+        elif n < top:
+            errors.append(f"{p}: {n} facts that no verdict depends on, ceiling {top}: lower it (--lower-ceilings)")
+    return errors
+
+
+def lower_ceilings(ceilings, facts, scope, path=None, up=False):
+    """Rewrite the file with each evaluated package at its count where that is lower. With `up` (--raise-ceilings) at
+    its count whatever the line says."""
+    path = UNSCORED_CEILING if path is None else path
+    out = {p: n for p, n in ceilings.items() if p not in scope}
+    for p in scope:
+        n = len(facts.get(p, ()))
+        out[p] = n if up else min(n, ceilings.get(p, 0))
+    path.write_text(CEILING_HEADER + "".join(f"{p} {n}\n" for p, n in sorted(out.items()) if n))
 
 
 class Scope(set):
@@ -1200,9 +1299,15 @@ def run(args):
     # name with a library package, so the entrypoints evaluate as they do under `opa test`
     ev = External(args.server) if args.server else Server(True)
 
+    clocked, noon = set(), working_hour()          # the gates that read the clock, and the time they are given
+
+    def ask(e, inp):
+        known = inp is not NO_INPUT
+        return ev.query_at(e, inp, known, noon) if e in clocked else ev.query(e, inp, has_input=known)
+
     def raw(jobs):
         with cf.ThreadPoolExecutor(WORKERS) as ex:
-            return list(ex.map(lambda j: ev.query(j[0], j[1], has_input=j[1] is not NO_INPUT), jobs))
+            return list(ex.map(lambda j: ask(*j), jobs))
 
     def evaluate(jobs):
         return [as_verdict(j[0], *a) for j, a in zip(jobs, raw(jobs))]
@@ -1222,6 +1327,7 @@ def run(args):
                 rules[".".join(scan.pkg[f])] |= shapes.names_of(a)[0]
             covered = {package_of(e): e.rsplit("/", 1)[1] for e in frameworks + sections}
             gates = gate_entrypoints(scan, graph, covered, rules, raw)
+        clocked |= {e for e in gates if input_refs.reads_clock(scan, graph, (tuple(e.split("/")[:-1]), e.rsplit("/", 1)[1]))}
         every = sorted(frameworks + sections + gates)
         relay = bridges(frameworks + sections, scan, pf[0])
         shard = getattr(args, "shard", None)
@@ -1249,6 +1355,10 @@ def run(args):
                 if kind == "ok" and passes(r):
                     passing[e].append((c, v, sum(1 for _ in leaves(v)), score(r), r))
 
+        def gate_like(e):        # enforcement/: gates that also expose a compliance_report
+            return not GATE_COMPLIANT.match(e.rsplit("/", 1)[1]) and (
+                e in gates or "enforcement" in layout[e][0].relative_to(ROOT).parts)
+
         try_all((e, c, v) for e in wanted for c, v in objects.get(e, ()))
         bare = [e for e in wanted if e in layout and (e in gates or not passing.get(e))]
         tests.load(t for e in bare for t in layout[e][2])
@@ -1256,10 +1366,9 @@ def run(args):
         try_all((e, c, v) for e in bare for c, v in inline[e])
         for e in bare:
             objects[e] = objects.get(e, []) + inline[e]
-
-        def gate_like(e):        # enforcement/: gates that also expose a compliance_report
-            return not GATE_COMPLIANT.match(e.rsplit("/", 1)[1]) and (
-                e in gates or "enforcement" in layout[e][0].relative_to(ROOT).parts)
+        # an allowed update is not the only request of its kind: the same request as a delete or a replace
+        try_all((e, c, v) for e in wanted if e in layout and gate_like(e)
+                for c, v in shapes.request_variants([(t[0], t[1]) for t in passing.get(e, ())], [v for _, v in objects[e]]))
 
         fixtures = {e: select_fixtures(p, GATE_FIXTURE_CAP if gate_like(e) else SECTION_FIXTURE_CAP if e in own
                                        else FIXTURE_CAP, gate_like(e)) for e, p in passing.items() if p}
@@ -1276,7 +1385,16 @@ def run(args):
                 source[files] = Names("\n".join(f.read_text(errors="ignore") for f in sorted(files)))
             return source[files]
 
-        own_names = {}
+        code, readers, own_names = input_refs.CodeValues(scan, graph), {}, {}
+
+        def beside(e, path, seen={}):  # noqa: B006      the literals the code holds beside a fact, by place
+            key = (e, shapes.collapse(path))
+            if key not in seen:
+                if e not in readers:
+                    readers[e] = code.readers((tuple(e.split("/")[:-1]), e.rsplit("/", 1)[1]))
+                seen[key] = code.beside(readers[e], key[1])
+            return seen[key]
+
         for e in eps:
             text = layout[e][1] if e in layout else ""
             for cid, inp in base_cases(input_keys(text)):
@@ -1290,7 +1408,8 @@ def run(args):
             own_names[e] = Names(text)
             names = None if not mine else own_names[e] if is_bridge else closure_names(e)
             for label, _, fx, _, base, rep in mine:
-                specs = case_specs(fx, names, done, *((BRIDGE_CAP, False) if is_bridge else ()), own=own_names[e])
+                specs = case_specs(fx, names, done, *((BRIDGE_CAP, False) if is_bridge else ()), own=own_names[e],
+                                   enumerated=lambda p, v, e=e: v.lower() in shapes.RATINGS or v in beside(e, p))
                 done.append(fx)
                 out_of_reach = [x for x in specs if not source_reads(evidence.get(e), x[2])]
                 if out_of_reach:
@@ -1327,9 +1446,9 @@ def run(args):
         def judged(j):
             e, cid, inp, base, label, family, path = j
             if family is None:
-                return as_verdict(e, *ev.query(e, inp, has_input=inp is not NO_INPUT)) + (None,)
+                return as_verdict(e, *ask(e, inp)) + (None,)
             fx = by_label[e][label]
-            kind, r = as_verdict(e, *ev.query(e, mutate(fx[2], family, path, get(fx[2], path))))
+            kind, r = as_verdict(e, *ask(e, mutate(fx[2], family, path, get(fx[2], path))))
             if kind != "ok":
                 return kind, r, None
             return kind, {k: r[k] for k in ("compliant", *SCORE_KEYS) if k in r} if isinstance(r, dict) else r, \
@@ -1349,7 +1468,7 @@ def run(args):
             tests.load(t for e in undecided for t in layout[e][2])
             for e in undecided:
                 seen_in_tests[e] = shapes.Contrasts([v for _, v in objects[e]] + [v for _, v in tests.of(layout[e][2])])
-            return excuse(spec, failures, fixtures, passing, evaluate, evidence, reach, seen_in_tests, volatile, refused, own_names)
+            return excuse(spec, failures, fixtures, passing, evaluate, evidence, reach, seen_in_tests, volatile, refused, own_names, beside, {e for e in eps if e in layout and gate_like(e)})
 
         excused = decide(spec, failures)
         # 8. where it does not, on the row that was damaged: the other rows of the same list are tried
@@ -1381,6 +1500,7 @@ def run(args):
         ev.stop()
     for k in excused:
         del failures[k]
+    unscored = {k: failures.pop(k) for k in [k for k, v in failures.items() if is_unscored(v)]}
     cases = {(pkg_of(j[0]), j[1]) for j in jobs if j[1] != CONTROL}
     families = collections.Counter(j[5] or "base and reference" for j in jobs if j[1] != CONTROL)
     seconds = collections.Counter()
@@ -1396,7 +1516,12 @@ def run(args):
              "fixture_seconds": round(t_fix - t_scan, 1), "build_seconds": round(t_specs - t_fix, 1),
              "case_seconds": round(t_cases - t_specs, 1), "probe_seconds": round(time.time() - t_cases, 1)}
     return Run(eps, {e: fixtures[e] for e in eps if fixtures.get(e)}, failures, stats, refs, cases, excused,
-               {pkg_of(e) for e in sections | gates}, {pkg_of(e) for e in every})
+               {pkg_of(e) for e in sections | gates}, {pkg_of(e) for e in every}, unscored)
+
+
+def is_unscored(detail):
+    """A passing case that is no hole: an honestly bad value of the same fact passes as well."""
+    return "(inert" in detail or "(changes" in detail or UNREACHED in detail
 
 
 def verdicts(jobs, out, control):
@@ -1442,8 +1567,8 @@ def changed(a, b, volatile=()):
 
 NO_INPUT = object()
 SHARD_SALT = "s1173:"
-Run = collections.namedtuple("Run", "eps fixtures failures stats refs cases excused section_pkgs all_pkgs",
-                             defaults=(frozenset(),))
+Run = collections.namedtuple("Run", "eps fixtures failures stats refs cases excused section_pkgs all_pkgs "
+                             "unscored", defaults=(frozenset(), {}))
 
 
 # Still a failure, with the cause named: a rule of the module reads the fact, and the entrypoint does not depend
@@ -1515,6 +1640,81 @@ def applies(family, v):
     return True
 
 
+PARTS = 12         # facts beside (or inside) a damaged one that are tried with it
+
+
+def honest_bad(v, literals=()):
+    """A few honestly bad values for one boolean, number or text."""
+    if isinstance(v, bool):
+        return [not v]
+    if is_num(v):
+        return [x for x in (-10**9, 10**9) if x != v] + [x for _, x in shapes.code_values(v, literals, 2)]
+    if isinstance(v, str):
+        return [x for x in (shapes.MARK, "") if x != v] + [x for _, x in shapes.code_values(v, literals, 2)]
+    return []
+
+
+def refused_flags(evaluate, docs):
+    """[whether (entrypoint, document) is refused], in batches."""
+    out = []
+    for a in range(0, len(docs), PROBE_BATCH):
+        out += [kind == "ok" and not passes(r) for kind, r in evaluate(docs[a:a + PROBE_BATCH])]
+    return out
+
+
+def holder(path):
+    """The path of the object a fact sits in; of the object that holds the list, for a row."""
+    while path and isinstance(path[-1], int):
+        path = path[:-1]
+    return path[:-1]
+
+
+def hides(left, spec, by_label, evaluate, beside):
+    """{case: why} for the cases of `left` in which the damaged fact decides nothing itself and still lets bad evidence
+    through, in one of two ways:
+      it selects   a fact beside it (in the same object; for a row, in the object that holds the list) is refused when honestly bad, and no longer is once this one
+                   is damaged: a user whose `has_password` is null drops out of the password-age check
+      it counts    the list is refused when empty and passes when its only row is the damaged one: [null] counts as
+                   one access point"""
+    found, near = {}, {}
+    rows = [k for k in left if isinstance(spec[k][3][-1], int)]
+    docs = []
+    for k in rows:
+        e, label, family, path = spec[k]
+        fx = by_label[e][label][2]
+        bad_row = get(mutate(fx, family, path, get(fx, path)), path)
+        docs += [(e, shapes.put(fx, path[:-1], [])), (e, shapes.put(fx, path[:-1], [bad_row]))]
+    res = refused_flags(evaluate, docs)
+    found.update({k: "an unreadable row counts as a row: the empty list is refused, the list of this row alone is not"
+                  for k, empty, alone in zip(rows, res[::2], res[1::2]) if empty and not alone})
+    for k in left:
+        e, label, _, path = spec[k]
+        parent = (e, label, holder(path))
+        if k not in found and parent not in near:
+            fx = by_label[e][label][2]
+            parts = [(parent[2] + q, w) for q, w in leaves(get(fx, parent[2]))]
+            parts = [(q, w) for q, w in parts if not META_FIELD.search(str(q[-1]))]
+            near[parent] = [(q, x) for q, w in spread(parts, PARTS, lambda t: fmt(t[0])) for x in honest_bad(w, beside(e, q))]
+    flat = [(parent, q, x) for parent, ps in near.items() for q, x in ps]
+    res = refused_flags(evaluate, [(p[0], shapes.put(by_label[p[0]][p[1]][2], q, x)) for p, q, x in flat])
+    refused = collections.defaultdict(list)
+    for (parent, q, x), no in zip(flat, res):
+        if no:
+            refused[parent].append((q, x))
+    pairs = []
+    for k in left:
+        e, label, family, path = spec[k]
+        if k not in found:
+            for q, x in refused.get((e, label, holder(path)), ()):
+                if q[:len(path)] != path:
+                    fx = shapes.put(by_label[e][label][2], q, x)
+                    pairs.append((k, q, x, (e, mutate(fx, family, path, get(fx, path)))))
+    for (k, q, x, _), no in zip(pairs, refused_flags(evaluate, [d for *_, d in pairs])):
+        if not no:
+            found.setdefault(k, f"hides another fact: {fmt(q)} = {json.dumps(x)[:40]} is refused, and passes once this one is damaged")
+    return found
+
+
 def refusals(jobs, out):
     """{(entrypoint, label, path): (family, inner path)}: for every container and row of a fixture, one fact inside it
     whose removal is refused. Only removal counts: a wrong type can be refused in a fact that is not scored."""
@@ -1533,7 +1733,7 @@ def below_fields(fx, path):
 
 
 def excuse(spec, failures, fixtures, passing, evaluate, refs=None, reach=None, contrasts=None, volatile=None,
-           refused=None, own_names=None):
+           refused=None, own_names=None, beside=None, gates=frozenset()):
     """{(package, case): why} for the passing fixture cases that are not passes on bad evidence.
 
     Bad evidence that still passes is a hole only if the fixture depends on the fact. Each such case gets probes
@@ -1543,23 +1743,24 @@ def excuse(spec, failures, fixtures, passing, evaluate, refs=None, reach=None, c
                 exception, for the reshapes (object, bare, list): when the same probe is refused in the wrong
                 container as well, the module still reads what is in it and the case is `readable`, not a pass on
                 evidence nobody saw
-      changes   no probe is refused but the report changes: a failure too (for a boolean or a number this is the
-                evidence a control status depends on; for a container or a text the detail says so)
+      changes   no probe is refused but the report changes: unscored facts, not a failure (is_unscored)
       unscored  excused: the module's own report shows the fact feeds advisory output only
       inert     the fact decides nothing on this fixture. The same mutation is then tried on every other
                 all-pass fixture of the entrypoint that holds the fact; where one of them refuses the mutated
                 document, the case is excused as scoped: the module reads the fact strictly where its level,
-                profile or rule calls for it. If no fixture does, a case of the primary fixture stays a failure
-                and its detail says so: nothing shows the fact is ever read, which is a fixture to add or a line
-                for the accepted list, not something to wave through. Below the top-level fields that holds for a
+                profile or rule calls for it. If no fixture does, a case of the primary fixture is
+                an unscored fact: not a failure, but counted under the ceiling of its package. Below the top-level fields that holds for a
                 boolean or a number, whose honestly bad values are known. For a container or a text down there the
                 probes are the best guesses there are, and its booleans and numbers have cases of their own: it is
-                `undecided`, not a failure; counted, printed, and listed under --json and --verbose. On a secondary fixture the same finding is
-                `unread` and is not a failure: a secondary is extra coverage, often written for another purpose (a
+                `undecided`; counted, and listed by --json and --verbose. On a secondary fixture the same finding is
+                `unread`: a secondary is extra coverage, often written for another purpose (a
                 not-applicable input, another module's green input that this entrypoint also passes), and only what
                 it positively shows counts.
     A container or a row whose probes show nothing also counts as `fails` when removing something inside it is
     refused on the same fixture: the module does look at its content (`refused`, see refusals).
+    Before a case of a primary fixture (or of any fixture of a gate) is called unscored or undecided, three more
+    things are tried: the literals the code holds beside the fact (`beside`), the facts beside it, and the list of
+    this row alone (hides).
     `evaluate` takes [(entrypoint, input)] and returns [(kind, report)]; `contrasts` is {entrypoint: Contrasts}."""
     by_label = {e: {t[0]: t for t in fx} for e, fx in fixtures.items()}
     keys = sorted({(e, label, path) for e, label, _, path in spec.values()}, key=lambda t: (t[0], t[1], fmt(t[2])))
@@ -1607,22 +1808,29 @@ def excuse(spec, failures, fixtures, passing, evaluate, refs=None, reach=None, c
             failures[k] += f" (changes: an honestly bad value is not refused but changes the report: {name})"
         else:
             failures[k] += f" (depends: refused when the fact is honestly bad: {name})"
-            if family in shapes.RESHAPES and value:
-                reread.append((k, value))
+            if family in shapes.RESHAPES and value and get(by_label[e][label][2], path):
+                reread.append(k)
     docs = []
-    for k, value in reread:
+    for k in reread:
         e, label, family, path = spec[k]
         fx = by_label[e][label][2]
-        for right, wrong in shapes.same_shape(family, get(fx, path), value):
-            docs += [(k, e, shapes.put(fx, path, right)), (k, e, shapes.put(fx, path, wrong))]
-    res = [kind == "ok" and not passes(r) for kind, r in evaluate([d[1:] for d in docs])]
+        v = get(fx, path)
+        values = [x for _, _, x in probe_docs(fx, path, (contrasts or {}).get(e), (refs or {}).get(e)) if x]
+        for q, w in spread([(q, w) for q, w in leaves(v)], PARTS, lambda t: fmt(t[0])):     # and each part on its own
+            values += [shapes.put(v, q, x) for x in honest_bad(w, beside(e, path + q) if beside else ())] if q else []
+        for value in values:
+            for right, wrong in shapes.same_shape(family, v, value):
+                docs.append((k, (e, shapes.put(fx, path, right)), (e, shapes.put(fx, path, wrong))))
+    # only what is refused in the right container says something about the wrong one
+    docs = [d for d, no in zip(docs, refused_flags(evaluate, [d[1] for d in docs])) if no]
     seen = collections.defaultdict(list)
-    for (k, *_), right, wrong in zip(docs[::2], res[::2], res[1::2]):
-        if right:                                    # refused in the right container: what about the wrong one?
-            seen[k].append(wrong)
+    for (k, *_), no in zip(docs, refused_flags(evaluate, [d[2] for d in docs])):
+        seen[k].append(no)
     for k, wrong in seen.items():
         if all(wrong):
-            excused[k] = "readable: the wrong container is read all the same: an honestly bad value inside it is refused"
+            excused[k] = "readable: the wrong container is read all the same: every honestly bad value tried inside it is refused"
+    inert_or_changed = {k for k in spec if best[spec[k][0], spec[k][1], spec[k][3]][0] in ("inert", "changes")}
+    settled_late = set()
     # inert here: is the fact read, and the mutation refused, on another all-pass fixture?
     others = {}
     for k in inert:
@@ -1648,8 +1856,40 @@ def excuse(spec, failures, fixtures, passing, evaluate, refs=None, reach=None, c
                     excused[k] = (f"scoped: nothing reads the fact on this fixture; data.{c[0].replace('/', '.')}.{c[1]} "
                                   "depends on it and fails this mutation")
         n += 1
+    # a last look at what would be called unscored or undecided: the values the code itself holds beside the fact (the
+    # status it refuses, the port it looks for), and a damaged fact's container when one inside it is refused
+    if beside is not None:
+        todo = {}
+        for k, (e, label, _, path) in spec.items():
+            key = (e, label, path)
+            if k not in excused and best[key][0] in ("inert", "changes") and (not label or e in gates) and key not in todo:
+                fx = by_label[e][label][2]
+                todo[key] = [(n, shapes.put(fx, path, x)) for n, x in shapes.code_values(get(fx, path), beside(e, path))]
+        flat = [(key, n, d) for key, ds in todo.items() for n, d in ds]
+        for a in range(0, len(flat), PROBE_BATCH):
+            part = flat[a:a + PROBE_BATCH]
+            for (key, n, _), (kind, r) in zip(part, evaluate([(key[0], d) for key, _, d in part])):
+                if kind == "ok" and not passes(r) and best[key][0] != "fails":
+                    best[key] = ("fails", n, None)
+        inside = {}
+        for (e, label, path), (v, _, _) in best.items():
+            if v == "fails":
+                for i in range(1, len(path)):
+                    inside.setdefault((e, label, path[:i]), path)
+        left = []
+        for k in sorted(inert_or_changed - set(excused)):
+            key = (spec[k][0], spec[k][1], spec[k][3])
+            name = best[key][1] if best[key][0] == "fails" else f"in it, {fmt(inside[key])}" if key in inside else None
+            if name:
+                failures[k] = failures[k].split(" (")[0] + f" (depends: refused when the fact is honestly bad: {name})"
+                settled_late.add(k)
+            elif (not key[1] or key[0] in gates) and (reach is None or source_reads(reach.get(key[0]), key[2])):
+                left.append(k)
+        for k, name in hides(left, spec, by_label, evaluate, beside).items():
+            failures[k] = failures[k].split(" (")[0] + f" (depends: {name})"
+            settled_late.add(k)
     for k in inert:
-        if k in excused:
+        if k in excused or k in settled_late:
             continue
         e, label, _, path = spec[k]
         if label:
@@ -1710,6 +1950,48 @@ def write_known(failures, fixtures, eps, stats, accepted=0, section_pkgs=frozens
         path.write_text("\n".join(lines) + "\n")
 
 
+def changed_packages(base):
+    """The entrypoint names to run for what differs from `base`: every package one of whose files changed, and every
+    package a changed test file or fixture document names or belongs to, with the framework report (`*.main`) of the
+    module directory they sit in. A package that only imports a changed one is
+    not in it: the whole run covers that."""
+    def git(*a):
+        r = subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True)
+        if r.returncode:
+            sys.exit(f"git {' '.join(a)}: {r.stderr.strip()}")
+        return [x for x in r.stdout.split("\0") if x]
+
+    start = git("merge-base", base, "HEAD")[0].strip()
+    changed = [f for f in git("diff", "--name-only", "-z", start) + git("ls-files", "--others", "--exclude-standard", "-z")
+               if f.split("/")[0] in TREES]
+    files, _, _ = package_files()
+    where = {f.relative_to(ROOT).as_posix(): p for p, fs in files.items() for f in fs}
+    return sorted(packages_of(changed, where, lambda f: (ROOT / f).read_text(errors="ignore") if (ROOT / f).is_file() else ""))
+
+
+def packages_of(changed, where, read):
+    """{package} for changed files: `where` is {library file: package}, `read(file)` its text."""
+    out, dirs = set(), collections.defaultdict(set)
+    for f, p in where.items():
+        dirs[f.rsplit("/", 1)[0]].add(p)
+    for f in changed:
+        if f in where:
+            out.add(where[f])
+        elif f.endswith(".rego"):                         # a test: the packages it names, and those beside it
+            refs = re.findall(r"\bdata\.(\w+(?:\.\w+)*)", read(f))
+            for r in refs:                                # data.a.b.c: the longest package that fits
+                out |= set(sorted((p for p in set(where.values()) if r == p or r.startswith(p + ".")), key=len)[-1:])
+        if f not in where and "/tests/" in f:
+            out |= dirs.get(f.split("/tests/")[0], set())
+    def module(f):                                        # as in module_layout: main/ and lib/ belong to their parent
+        d = f.rsplit("/", 1)[0]
+        return d.rsplit("/", 1)[0] if d.rsplit("/", 1)[-1] in ("main", "lib") else d
+
+    touched = [module(f) + "/" for f, p in where.items() if p in out]
+    mains = [(module(f) + "/", p) for f, p in where.items() if p.endswith(".main")]
+    return out | {p for d, p in mains if any(t.startswith(d) for t in touched)}
+
+
 def shard_arg(text):
     i, n = (int(x) for x in text.split("/"))
     if not 1 <= i <= n:
@@ -1722,6 +2004,12 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--write-known", action="store_true")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--base", metavar="REF",
+                    help="only the entrypoints whose policy or test files differ from REF (git), uncommitted changes included")
+    ap.add_argument("--lower-ceilings", action="store_true",
+                    help="bring the unscored-fact ceilings of the evaluated packages down to what this run finds")
+    ap.add_argument("--raise-ceilings", action="store_true",
+                    help="set the ceilings of the evaluated packages to what this run finds, up as well; say why in the pull request")
     ap.add_argument("--no-sections", action="store_true",
                     help="framework entrypoints only (<key>/main/compliance_report); the section packages are skipped")
     ap.add_argument("--shard", type=shard_arg, metavar="I/N",
@@ -1746,6 +2034,17 @@ def main():
         print(f"{ACCEPTED}: {len(entries)} entries, {len(form_errors)} errors" + (
             "; fix the form before the cases can be judged" if form_errors and not args.lint_accepted else ""))
         return 1 if form_errors else 0
+    pending, form_errors = load_accepted(PENDING)
+    for msg in form_errors:
+        print(f"  PENDING {PENDING.name} {msg}")
+    if form_errors:
+        return 1
+    if args.base:
+        args.only = (args.only or []) + changed_packages(args.base)
+        if not args.only:
+            print(f"no policy or test file differs from {args.base}: nothing to check")
+            return 0
+        print(f"packages whose files differ from {args.base}: {' '.join(args.only)}")
     r = run(args)
     eps, fixtures, stats, refs = r.eps, r.fixtures, r.stats, r.refs
     scope = Scope(pkg_of(e) for e in eps)
@@ -1753,8 +2052,18 @@ def main():
     if args.shard and not args.only and not args.no_sections:
         scope.library = r.all_pkgs
     known = {} if args.write_known else load_known()
-    accepted, acc_errors = apply_accepted(entries, r.failures, r.cases, scope, r.excused, known)
-    failures = {k: v for k, v in r.failures.items() if k not in accepted}
+    passing = {**r.failures, **r.unscored}
+    accepted, acc_errors = apply_accepted(entries, passing, r.cases, scope, r.excused, known)
+    waiting, errors = apply_accepted(pending, passing, r.cases, scope, r.excused, known, PENDING)
+    acc_errors += errors + [f"{PENDING.name}: {p} {c} is accepted as well; a case is in one list" for p, c in sorted(set(accepted) & set(waiting))]
+    failures = {k: v for k, v in r.failures.items() if k not in accepted and k not in waiting}
+    unscored = {k: v for k, v in r.unscored.items() if k not in accepted and k not in waiting}
+    facts, ceilings = unscored_facts(unscored), read_ceilings()
+    if args.lower_ceilings or args.raise_ceilings:
+        lower_ceilings(ceilings, facts, scope, up=args.raise_ceilings)
+        print(f"wrote {UNSCORED_CEILING.relative_to(ROOT)}: {sum(map(len, facts.values()))} facts in this run")
+        ceilings = read_ceilings()
+    ceiling_errors = check_ceilings(ceilings, facts, scope)
     if args.write_known:
         if args.only or args.no_sections:
             sys.exit("--write-known rewrites both lists and needs the whole run (no --only, no --no-sections)")
@@ -1788,6 +2097,11 @@ def main():
           f"report does not change); inline test inputs: {stats.get('inline_unresolved', 0)} hold a loop variable or a "
           f"comprehension, {stats.get('inline_undefined', 0)} have no value, {stats.get('inline_capped', 0)} are over "
           f"the {INLINE_CAP} of one file; {stats.get('bridges', 0)} bridges sampled, damaged in depth at their target")
+    print(f"  {len(waiting)} fail-open cases wait for the owner's decision ({PENDING.name})")
+    print(f"  {sum(map(len, facts.values()))} facts in {len(facts)} packages that no verdict depends on ({len(unscored)} cases: "
+          "an honestly bad value passes too): not failures, under a ceiling per package")
+    for msg in ceiling_errors:
+        print(f"  CEILING {msg}")
     for (p, c), v in sorted(new.items()):
         print(f"  NEW {p} {c} {v}")
     for msg in acc_errors:
@@ -1803,7 +2117,11 @@ def main():
             if (p, c) in known:
                 print(f"  known {p} {c} {v}")
         for (p, c), v in sorted(accepted.items()):
-            print(f"  accepted {p} {c} {kind_of(r.failures[(p, c)])}: {v}")
+            print(f"  accepted {p} {c} {kind_of(passing[(p, c)])}: {v}")
+        for (p, c), v in sorted(waiting.items()):
+            print(f"  pending {p} {c}: {v}")
+        for p, fs in sorted(facts.items()):
+            print(f"  unscored {p} {len(fs)}: {' '.join(sorted(fs))}")
         for (p, c), v in sorted(r.excused.items()):
             print(f"  excused {p} {c} {v}")
         for e, fxs in sorted(fixtures.items()):
@@ -1825,6 +2143,8 @@ def main():
                "failures": {f"{p} {c}": v for (p, c), v in sorted(failures.items())},
                "accepted": {f"{p} {c}": v for (p, c), v in sorted(accepted.items())},
                "excused": {f"{p} {c}": v for (p, c), v in sorted(r.excused.items())},
+               "unscored": {f"{p} {c}": v for (p, c), v in sorted(unscored.items())},
+               "pending": {f"{p} {c}": v for (p, c), v in sorted(waiting.items())}, "ceiling_errors": ceiling_errors,
                "new": sorted(f"{p} {c}" for p, c in new), "stale": [f"{p} {c}" for p, c in stale],
                "accepted_errors": acc_errors,
                # line numbers of accepted entries that are not needed (fixed, gone, excused, matching nothing)
@@ -1834,7 +2154,7 @@ def main():
     floor_errors = discovery_floor(stats, args.shard) if args.check and (whole or scope.library) else []
     for msg in floor_errors:
         print(f"  FLOOR {msg}")
-    return 1 if args.check and (new or acc_errors or stale or floor_errors) else 0
+    return 1 if args.check and (new or acc_errors or stale or floor_errors or ceiling_errors) else 0
 
 
 # Discovery-collapse tripwire for --check on a whole run or a CI shard (the bad-input twin of MIN_TESTS in
