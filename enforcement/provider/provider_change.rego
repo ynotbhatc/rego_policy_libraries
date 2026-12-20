@@ -29,8 +29,8 @@
 #   prior_state      a non-empty object for delete and replace (since 1.1.0): PC-004 reads the
 #                    `protected` tag of the resource as it exists, and a taggable type must show its
 #                    tags, tags_all or labels there (null when it has none)
-#   unknown_paths,   lists of strings when present (since 1.1.0); absent or null reads as none.
-#   sensitive_paths  A path may be written ingress.0.cidr_blocks or ingress[0].cidr_blocks.
+#   unknown_paths    a list of strings when present (since 1.1.0); absent or null reads as none.
+#                    A path may be written ingress.0.cidr_blocks or ingress[0].cidr_blocks.
 # Every deny rule contributes a human-readable reason that names the
 # rule, the resource and the finding.
 
@@ -256,14 +256,13 @@ _path_list_ok(v) if {
 
 # METADATA
 # scope: rule
-# title: "PC-000: unknown_paths and sensitive_paths are lists of strings"
+# title: "PC-000: unknown_paths is a list of strings"
 # custom:
 #   resource_types: ["*"]
 deny contains reason if {
 	is_object(input)
-	some field in ["unknown_paths", "sensitive_paths"]
-	not _path_list_ok(object.get(input, field, null))
-	reason := sprintf("PC-000: malformed input — %s must be a list of strings; without it unknown and masked attributes cannot be recognised", [field])
+	not _path_list_ok(object.get(input, "unknown_paths", null))
+	reason := "PC-000: malformed input — unknown_paths must be a list of strings; without it unknown attributes cannot be recognised"
 }
 
 # ---------------------------------------------------------------------------

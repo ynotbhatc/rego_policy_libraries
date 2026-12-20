@@ -37,7 +37,7 @@ test fixture. The fields this package reads are marked.
   "config": {...},                                  // read: stands in for planned values that are still unknown
   "changes": [{"path": "acl", "before": "private", "after": "public-read", "unknown": false}],
   "unknown_paths": ["arn"],                         // read: a list of strings; null or absent reads as none
-  "sensitive_paths": ["secret"],                    // read: must be a list of strings; null or absent reads as none
+  "sensitive_paths": ["secret"],                    // not read: a masked value is recognised by its marker
   "tainted": false,
   "options": {"force_replace": false, "prevent_destroy": false, "ignore_changes": [], "create_before_destroy": false},
   "context": {"job_id": "1234", "operator": "tim", "playbook": "provider_apply.yml", "task": "evidence bucket"}
@@ -102,8 +102,8 @@ framework-map validator read this package like any other. `decision` is the cont
   `resource_type` is denied by PC-000 with one reason per missing or wrong field. Empty input
   gives four reasons and `allow: false`.
 - A create, update or replace without a non-empty `planned_state`, and a delete or replace without
-  a non-empty `prior_state`, is denied by PC-000. `unknown_paths` or `sensitive_paths` that is
-  present and is not a list of strings is too.
+  a non-empty `prior_state`, is denied by PC-000. `unknown_paths` that is present and
+  is not a list of strings is too.
 - A governing attribute of a type the rule does not read (`acl: ["public-read"]`), and a missing
   `direction`, `access` or `type` that the provider requires, is denied with `cannot evaluate`.
 - A flag whose safe value is `true` (the four S3 public-access-block protections) is denied when
@@ -129,7 +129,7 @@ single list of rule ids, titles, resource types and actions, and is what `evalua
 
 | Id | Resource types | Actions | Denies when |
 |---|---|---|---|
-| PC-000 | any | any | `kind` is not `provider_change`; `version` is not 1; `action` is not one of create, update, replace, delete, no-op; `resource_type` is missing or empty; `planned_state` is missing or empty on create, update, replace; `prior_state` is missing or empty on delete, replace; `unknown_paths` or `sensitive_paths` is not a list of strings |
+| PC-000 | any | any | `kind` is not `provider_change`; `version` is not 1; `action` is not one of create, update, replace, delete, no-op; `resource_type` is missing or empty; `planned_state` is missing or empty on create, update, replace; `prior_state` is missing or empty on delete, replace; `unknown_paths` is not a list of strings |
 | PC-001 | `aws_s3_bucket`, `aws_s3_bucket_acl` | create, update, replace | `acl` is `public-read`, `public-read-write` or `authenticated-read`; or an `access_control_policy` grant names the AllUsers or AuthenticatedUsers group; or `acl` / `access_control_policy` is unknown at plan time, masked or of the wrong type |
 | PC-002 | `aws_s3_bucket_public_access_block` | create, update, replace | any of `block_public_acls`, `block_public_policy`, `ignore_public_acls`, `restrict_public_buckets` is false, absent or unknown (one reason per flag) |
 | PC-003 | `aws_security_group` and `aws_default_security_group` (inline `ingress`), `aws_security_group_rule` (`type: ingress`), `aws_vpc_security_group_ingress_rule` (`cidr_ipv4` / `cidr_ipv6`), `azurerm_network_security_rule` and the inline `security_rule` blocks of `azurerm_network_security_group` (`direction: Inbound`, `access: Allow`, source `*`, `Internet`, `0.0.0.0/0` or `::/0` in `source_address_prefix` or `source_address_prefixes`), `google_compute_firewall` (not EGRESS, not disabled, `allow` is non-empty, and `source_ranges` holds a world CIDR or none of `source_ranges`, `source_tags`, `source_service_accounts` is set, which GCP treats as `0.0.0.0/0`) | create, update, replace | ingress is open to `0.0.0.0/0` or `::/0` in any spelling (a prefix length of 0); or the governing attribute (`ingress`, `security_rule`, the CIDR fields, direction / access / sources) is unknown at plan time, masked, of the wrong type, or required and missing |

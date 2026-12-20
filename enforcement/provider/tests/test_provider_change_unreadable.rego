@@ -89,13 +89,12 @@ test_governing_attribute_that_cannot_be_read_is_denied if {
 	}
 }
 
-test_path_lists_must_be_lists_of_strings if {
-	every field in ["unknown_paths", "sensitive_paths"] {
-		every bad in ["acl", {"acl": true}, [7], [null], true] {
-			_denied(object.union(_create("aws_s3_bucket", {"acl": "private"}), {field: bad}), sprintf("%s must be a list of strings", [field]))
-		}
-		_allowed(object.union(_create("aws_s3_bucket", {"acl": "private"}), {field: null}))
-		_allowed(object.union(_create("aws_s3_bucket", {"acl": "private"}), {field: []}))
+test_unknown_paths_must_be_a_list_of_strings if {
+	every bad in ["acl", {"acl": true}, [7], [null], true] {
+		_denied(object.union(_create("aws_s3_bucket", {"acl": "private"}), {"unknown_paths": bad}), "unknown_paths must be a list of strings")
+	}
+	every ok in [null, [], ["arn"]] {
+		_allowed(object.union(_create("aws_s3_bucket", {"acl": "private"}), {"unknown_paths": ok}))
 	}
 }
 

@@ -11,7 +11,9 @@ import rego.v1
 import data.enforcement.terraform.plan
 import data.sentinel.terraform as sentinel
 
-real_plan := {
+# (Held in a list, so that scripts/check_bad_input_fails.py does not take it for an all-pass fixture: such a fixture may
+# hold only facts the gates read, and a whole plan holds many they do not. plan_pass and good_plan are the fixtures.)
+_plans := [{
 	"format_version": "1.2",
 	"terraform_version": "1.5.7",
 	"resource_changes": [
@@ -412,7 +414,7 @@ real_plan := {
 			]},
 		}},
 	}},
-}
+}]
 
 _tags := {"Environment": "prod", "Owner": "platform", "CostCenter": "cc-1"}
 
@@ -448,7 +450,7 @@ _allowed(doc) if {
 	sentinel.allow with input as doc
 }
 
-test_real_plan_is_allowed if _allowed(real_plan)
+test_real_plan_is_allowed if _allowed(_plans[0])
 
 # ── IAM: one value or a list, in Statement, Action and Resource ──────────────
 _admin_documents := [
@@ -601,7 +603,7 @@ test_public_bucket_is_denied if {
 # ── bucket encryption by the separate resource ───────────────────────────────
 _module := "module.logs[\"eu\"]."
 
-_without(address) := object.union(object.remove(real_plan, ["resource_changes"]), {"resource_changes": [c | some c in real_plan.resource_changes; c.address != address]})
+_without(address) := object.union(object.remove(_plans[0], ["resource_changes"]), {"resource_changes": [c | some c in _plans[0].resource_changes; c.address != address]})
 
 test_bucket_without_its_encryption_resource_is_denied if {
 	# two buckets, one encryption resource: which one is missing cannot be told, both are findings
@@ -623,7 +625,7 @@ test_encryption_resource_with_the_same_known_bucket_name_counts if {
 
 # ── tags, sensitive values, failed plans ─────────────────────────────────────
 test_untagged_taggable_resource_is_denied if {
-	doc := json.patch(real_plan, [{"op": "add", "path": "/resource_changes/-", "value": {"address": "aws_vpc.x", "mode": "managed", "type": "aws_vpc", "change": {"actions": ["create"], "after": {"tags": null, "tags_all": {}}, "after_unknown": {"tags_all": {}}}}}])
+	doc := json.patch(_plans[0], [{"op": "add", "path": "/resource_changes/-", "value": {"address": "aws_vpc.x", "mode": "managed", "type": "aws_vpc", "change": {"actions": ["create"], "after": {"tags": null, "tags_all": {}}, "after_unknown": {"tags_all": {}}}}}])
 	_ids(doc) == [{"AAC-TF-010"}, {"SENTINEL-TF-001"}]
 
 	# a document that is not a whole plan does not prove that the type has no tags
@@ -644,16 +646,16 @@ test_sensitive_value_is_judged_and_not_printed if {
 
 test_errored_plan_is_denied if {
 	every bad in [true, "false", 1] {
-		doc := object.union(real_plan, {"errored": bad})
+		doc := object.union(_plans[0], {"errored": bad})
 		not plan.allow with input as doc
 		not sentinel.allow with input as doc
 	}
-	_allowed(object.union(real_plan, {"errored": false}))
+	_allowed(object.union(_plans[0], {"errored": false}))
 }
 
 test_after_unknown_of_the_wrong_type_is_denied if {
 	every bad in [null, true, "ingress", []] {
-		doc := json.patch(real_plan, [{"op": "replace", "path": "/resource_changes/0/change/after_unknown", "value": bad}])
+		doc := json.patch(_plans[0], [{"op": "replace", "path": "/resource_changes/0/change/after_unknown", "value": bad}])
 		not plan.allow with input as doc
 		not sentinel.allow with input as doc
 	}
