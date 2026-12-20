@@ -4243,7 +4243,7 @@
      },
      {
       "id": "cra-cra.supply_chain_evidence-1",
-      "title": "CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the list of third-party components (dependencies.packages) was not collected, so due diligence on components and their known vulnerabilities coul",
+      "title": "CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the third-party components (dependencies.packages: name, version and vulnerabilities of each) were not collected, or not completely, so due dilig",
       "props": [
        {
         "name": "label",
@@ -4269,7 +4269,7 @@
        {
         "id": "cra-cra.supply_chain_evidence-1_stmt",
         "name": "statement",
-        "prose": "CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the list of third-party components (dependencies.packages) was not collected, so due diligence on components and their known vulnerabilities could not be judged; send an empty list when there is none"
+        "prose": "CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the third-party components (dependencies.packages: name, version and vulnerabilities of each) were not collected, or not completely, so due diligence on components and their known vulnerabilities could not be judged; send an empty list when there is none"
        }
       ],
       "class": "compliance"

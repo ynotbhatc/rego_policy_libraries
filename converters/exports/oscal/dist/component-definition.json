@@ -327486,7 +327486,7 @@
        {
         "uuid": "6ea26dc6-2000-5bc1-9340-4755832ea639",
         "control-id": "cra-cra.supply_chain_evidence-1",
-        "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the list of third-party components (dependencies.packages) was not collected, so due diligence on components and their known vulnerabilities could not be judged; send an empty list when there is none",
+        "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the third-party components (dependencies.packages: name, version and vulnerabilities of each) were not collected, or not completely, so due diligence on components and their known vulnerabilities could not be judged; send an empty list when there is none",
         "props": [
          {
           "name": "label",
