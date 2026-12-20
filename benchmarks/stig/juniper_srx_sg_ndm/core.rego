@@ -182,8 +182,6 @@ _value_ok(v) if {
 
 _ident_ok(v) if is_number(v)
 
-_ident_ok(v) if is_number(v)
-
 # an object has a leaf that is not null
 _cfg_has_value(v) if {
 	walk(v, [_, y])
