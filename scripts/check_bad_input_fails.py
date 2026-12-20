@@ -1332,6 +1332,8 @@ def run(args):
         relay = bridges(frameworks + sections, scan, pf[0])
         shard = getattr(args, "shard", None)
         eps = [e for e in every if (not args.only or {pkg_of(e), package_of(e)} & set(args.only)) and in_shard(e, shard)]
+        if args.only:                              # a bridge brings the entrypoint it relays, where it is damaged in depth
+            eps = sorted(set(eps) | {relay[e] for e in eps if e in relay})
         own = set(sections + gates)
         layout = module_layout(every, own, pf)
         library_gates = len(gates)
@@ -1395,6 +1397,10 @@ def run(args):
                 seen[key] = code.beside(readers[e], key[1])
             return seen[key]
 
+        def together(e, key):
+            beside(e, ())                # fills readers[e]
+            return code.together(readers[e], key)
+
         for e in eps:
             text = layout[e][1] if e in layout else ""
             for cid, inp in base_cases(input_keys(text)):
@@ -1403,7 +1409,7 @@ def run(args):
                 jobs.append((e, cid, inp, None, None, None, None))
             done, mine = [], fixtures.get(e, [])
             target = {json.dumps(t[2], sort_keys=True) for t in fixtures.get(relay.get(e), [])}
-            is_bridge = bool(mine) and (not args.only or relay.get(e) in eps) and all(json.dumps(t[2], sort_keys=True) in target for t in mine)
+            is_bridge = bool(mine) and all(json.dumps(t[2], sort_keys=True) in target for t in mine)
             relayed += is_bridge
             own_names[e] = Names(text)
             names = None if not mine else own_names[e] if is_bridge else closure_names(e)
@@ -1468,7 +1474,7 @@ def run(args):
             tests.load(t for e in undecided for t in layout[e][2])
             for e in undecided:
                 seen_in_tests[e] = shapes.Contrasts([v for _, v in objects[e]] + [v for _, v in tests.of(layout[e][2])])
-            return excuse(spec, failures, fixtures, passing, evaluate, evidence, reach, seen_in_tests, volatile, refused, own_names, beside, {e for e in eps if e in layout and gate_like(e)})
+            return excuse(spec, failures, fixtures, passing, evaluate, evidence, reach, seen_in_tests, volatile, refused, own_names, beside, {e for e in eps if e in layout and gate_like(e)}, together)
 
         excused = decide(spec, failures)
         # 8. where it does not, on the row that was damaged: the other rows of the same list are tried
@@ -1669,13 +1675,14 @@ def holder(path):
     return path[:-1]
 
 
-def hides(left, spec, by_label, evaluate, beside):
+def hides(left, spec, by_label, evaluate, beside, together=None):
     """{case: why} for the cases of `left` in which the damaged fact decides nothing itself and still lets bad evidence
     through, in one of two ways:
       it selects   a fact beside it (in the same object; for a row, in the object that holds the list) is refused when honestly bad, and no longer is once this one
                    is damaged: a user whose `has_password` is null drops out of the password-age check
       it counts    the list is refused when empty and passes when its only row is the damaged one: [null] counts as
-                   one access point"""
+                   one access point
+    At most PARTS facts beside each damaged one are tried, those first that stand in one rule with it (`together`)."""
     found, near = {}, {}
     rows = [k for k in left if isinstance(spec[k][3][-1], int)]
     docs = []
@@ -1689,23 +1696,31 @@ def hides(left, spec, by_label, evaluate, beside):
                   for k, empty, alone in zip(rows, res[::2], res[1::2]) if empty and not alone})
     for k in left:
         e, label, _, path = spec[k]
-        parent = (e, label, holder(path))
+        key = next(x for x in reversed(path) if isinstance(x, str))
+        parent = (e, label, holder(path), key)
         if k not in found and parent not in near:
             fx = by_label[e][label][2]
             parts = [(parent[2] + q, w) for q, w in leaves(get(fx, parent[2]))]
             parts = [(q, w) for q, w in parts if not META_FIELD.search(str(q[-1]))]
-            near[parent] = [(q, x) for q, w in spread(parts, PARTS, lambda t: fmt(t[0])) for x in honest_bad(w, beside(e, q))]
+            names = together(e, key) if together else ()
+            first = spread([t for t in parts if t[0][-1] in names], PARTS, lambda t: fmt(t[0]))
+            rest = spread([t for t in parts if t[0][-1] not in names], PARTS - len(first), lambda t: fmt(t[0])) if len(first) < PARTS else []
+            near[parent] = [(q, x) for q, w in first + rest for x in honest_bad(w, beside(e, q))]
     flat = [(parent, q, x) for parent, ps in near.items() for q, x in ps]
-    res = refused_flags(evaluate, [(p[0], shapes.put(by_label[p[0]][p[1]][2], q, x)) for p, q, x in flat])
+    alone = {}                                       # one evaluation of each bad sibling, whoever asks
+    for p, q, x in flat:
+        alone.setdefault((p[0], p[1], q, json.dumps(x)), (p[0], shapes.put(by_label[p[0]][p[1]][2], q, x)))
+    flags = dict(zip(alone, refused_flags(evaluate, list(alone.values()))))
     refused = collections.defaultdict(list)
-    for (parent, q, x), no in zip(flat, res):
-        if no:
+    for parent, q, x in flat:
+        if flags[(parent[0], parent[1], q, json.dumps(x))]:
             refused[parent].append((q, x))
     pairs = []
     for k in left:
         e, label, family, path = spec[k]
         if k not in found:
-            for q, x in refused.get((e, label, holder(path)), ()):
+            key = next(x for x in reversed(path) if isinstance(x, str))
+            for q, x in refused.get((e, label, holder(path), key), ()):
                 if q[:len(path)] != path:
                     fx = shapes.put(by_label[e][label][2], q, x)
                     pairs.append((k, q, x, (e, mutate(fx, family, path, get(fx, path)))))
@@ -1733,7 +1748,7 @@ def below_fields(fx, path):
 
 
 def excuse(spec, failures, fixtures, passing, evaluate, refs=None, reach=None, contrasts=None, volatile=None,
-           refused=None, own_names=None, beside=None, gates=frozenset()):
+           refused=None, own_names=None, beside=None, gates=frozenset(), together=None):
     """{(package, case): why} for the passing fixture cases that are not passes on bad evidence.
 
     Bad evidence that still passes is a hole only if the fixture depends on the fact. Each such case gets probes
@@ -1797,11 +1812,11 @@ def excuse(spec, failures, fixtures, passing, evaluate, refs=None, reach=None, c
             family, inner = refused[key]
             fx = by_label[e][label][2]
             best[key] = ("fails", f"{family}:{fmt(inner)}", get(mutate(fx, family, inner, get(fx, inner)), path))
-    excused, inert, reread = {}, [], []
+    excused, inert, reread, advisory = {}, [], [], []
     for k, (e, label, family, path) in sorted(spec.items()):
         v, name, value = best[(e, label, path)]
         if v == "unscored":
-            excused[k] = "unscored: the honestly bad value changes advisory output only"
+            advisory.append(k)                           # excused below, unless it selects a scored fact
         elif v == "inert":
             inert.append(k)
         elif v == "changes":
@@ -1829,7 +1844,7 @@ def excuse(spec, failures, fixtures, passing, evaluate, refs=None, reach=None, c
     for k, wrong in seen.items():
         if all(wrong):
             excused[k] = "readable: the wrong container is read all the same: every honestly bad value tried inside it is refused"
-    inert_or_changed = {k for k in spec if best[spec[k][0], spec[k][1], spec[k][3]][0] in ("inert", "changes")}
+    inert_or_changed = {k for k in spec if best[spec[k][0], spec[k][1], spec[k][3]][0] in ("inert", "changes", "unscored")}
     settled_late = set()
     # inert here: is the fact read, and the mutation refused, on another all-pass fixture?
     others = {}
@@ -1862,7 +1877,7 @@ def excuse(spec, failures, fixtures, passing, evaluate, refs=None, reach=None, c
         todo = {}
         for k, (e, label, _, path) in spec.items():
             key = (e, label, path)
-            if k not in excused and best[key][0] in ("inert", "changes") and (not label or e in gates) and key not in todo:
+            if k not in excused and best[key][0] in ("inert", "changes", "unscored") and (not label or e in gates) and key not in todo:
                 fx = by_label[e][label][2]
                 todo[key] = [(n, shapes.put(fx, path, x)) for n, x in shapes.code_values(get(fx, path), beside(e, path))]
         flat = [(key, n, d) for key, ds in todo.items() for n, d in ds]
@@ -1885,9 +1900,10 @@ def excuse(spec, failures, fixtures, passing, evaluate, refs=None, reach=None, c
                 settled_late.add(k)
             elif (not key[1] or key[0] in gates) and (reach is None or source_reads(reach.get(key[0]), key[2])):
                 left.append(k)
-        for k, name in hides(left, spec, by_label, evaluate, beside).items():
+        for k, name in hides(left, spec, by_label, evaluate, beside, together).items():
             failures[k] = failures[k].split(" (")[0] + f" (depends: {name})"
             settled_late.add(k)
+    excused.update({k: "unscored: the honestly bad value changes advisory output only" for k in advisory if k not in settled_late})
     for k in inert:
         if k in excused or k in settled_late:
             continue
