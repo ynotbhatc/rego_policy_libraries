@@ -155,6 +155,14 @@ _change_problems contains [i, sprintf("has a change.after_unknown that is not an
 	not is_object(u)
 }
 
+# Terraform writes booleans there. A leaf of another type was read as "known", which hid the value.
+_change_problems contains [i, sprintf("has a change.after_unknown that holds a %s where true or false belongs", [type_name(leaf)])] if {
+	some i, c in _resource_changes
+	walk(c.change.after_unknown, [path, leaf])
+	count(path) > 0
+	not type_name(leaf) in {"boolean", "object", "array"}
+}
+
 _after(c) := object.get(c.change, "after", {})
 
 # after_unknown as an object ({} when it is missing; a wrong type is an AAC-TF-000 finding above)
@@ -494,6 +502,7 @@ findings contains f if {
 	some t in required_tags
 	not _tag_present(object.get(_after(c), "tags", {}), t)
 	not _tag_present(object.get(_after(c), "tags_all", {}), t) # provider default_tags arrive here
+	not t in _tag_block_keys(_after(c))
 	f := _finding("AAC-TF-010", "low", c.address, sprintf("Resource %q (%v) is missing required tag %q", [c.address, c.type, t]))
 }
 
@@ -504,7 +513,7 @@ _type_without_tags(c) if {
 	is_string(_input.format_version)
 	is_object(c.change.after)
 	is_object(c.change.after_unknown)
-	count({"tags", "tags_all", "labels"} & (object.keys(c.change.after) | object.keys(c.change.after_unknown))) == 0
+	count({"tags", "tags_all", "labels", "tag"} & (object.keys(c.change.after) | object.keys(c.change.after_unknown))) == 0
 }
 
 # AAC-TF-011 — resources must stay within approved regions.
@@ -717,6 +726,12 @@ _whole_internet(cidr) if regex.match(`/0+$`, trim_space(cidr))
 _tag_present(tags, t) if {
 	is_object(tags)
 	is_string(tags[t])
+}
+
+# the tag { key, value } blocks of an Auto Scaling group
+_tag_block_keys(after) := {item.key |
+	some item in _as_list(object.get(after, "tag", null))
+	is_string(item.value)
 }
 
 # protocol "-1" is all traffic and ignores from/to (which are 0); otherwise the

@@ -113,6 +113,15 @@ _actions_ok(change) if {
 	}
 }
 
+# Terraform writes booleans in after_unknown. A leaf of another type was read as "known", which hid the value.
+violations contains msg if {
+	some i, change in _changes
+	walk(change.change.after_unknown, [path, leaf])
+	count(path) > 0
+	not type_name(leaf) in {"boolean", "object", "array"}
+	msg := sprintf("SENTINEL-TF-000: Malformed plan: resource_changes[%d] has a change.after_unknown that holds a %v where true or false belongs", [i, type_name(leaf)])
+}
+
 # =============================================================================
 # REQUIRED TAGS
 # =============================================================================
@@ -131,6 +140,13 @@ tag_present(change, tag) if {
 	tags[tag] != null
 }
 
+# the tag { key, value } blocks of an Auto Scaling group
+tag_present(change, tag) if {
+	some item in _as_list(object.get(change.change.after, "tag", null))
+	item.key == tag
+	item.value != null
+}
+
 # A data source read during apply creates nothing.
 _data_read(change) if {
 	change.mode == "data"
@@ -143,7 +159,7 @@ _type_without_tags(change) if {
 	is_string(input.format_version)
 	is_object(change.change.after)
 	is_object(change.change.after_unknown)
-	count({"tags", "tags_all", "labels"} & (object.keys(change.change.after) | object.keys(change.change.after_unknown))) == 0
+	count({"tags", "tags_all", "labels", "tag"} & (object.keys(change.change.after) | object.keys(change.change.after_unknown))) == 0
 }
 
 violations contains msg if {

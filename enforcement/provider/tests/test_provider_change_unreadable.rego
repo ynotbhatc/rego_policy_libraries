@@ -45,8 +45,8 @@ test_prior_tags_that_cannot_be_read_are_denied if {
 			_denied(doc, sprintf("prior_state.%s is masked or is not a map", [field]))
 		}
 	}
-	_denied(_doc("aws_instance", "delete", {"planned_state": null, "prior_state": {"id": "i-1"}}), "shows none of its tag arguments (tags, tags_all)")
-	_denied(_doc("google_compute_instance", "delete", {"planned_state": null, "prior_state": {"id": "i-1", "tags": ["web"]}}), "shows none of its tag arguments (labels)")
+	_denied(_doc("aws_instance", "delete", {"planned_state": null, "prior_state": {"id": "i-1"}}), "shows none of its tag arguments")
+	_denied(_doc("google_compute_instance", "delete", {"planned_state": null, "prior_state": {"id": "i-1", "tags": ["web"]}}), "shows none of its tag arguments")
 }
 
 test_ordinary_delete_and_replace_are_allowed if {
@@ -55,6 +55,24 @@ test_ordinary_delete_and_replace_are_allowed if {
 	_allowed(_doc("aws_s3_bucket_versioning", "delete", {"planned_state": null, "prior_state": {"id": "example"}}))
 	_allowed(_doc("aws_instance", "replace", {"planned_state": {"tags": _tags}, "prior_state": {"id": "i-1", "tags": _tags}}))
 	_allowed(_doc("google_compute_instance", "delete", {"planned_state": null, "prior_state": {"id": "i-1", "tags": ["web"], "labels": null}}))
+}
+
+# Types whose tags have another name or shape. `protected` counts in each, and an untagged one can be deleted.
+test_tags_are_read_where_the_type_carries_them if {
+	every c in [
+		["aws_autoscaling_group", {"tag": [{"key": "protected", "value": "true", "propagate_at_launch": true}]}, {"tag": []}],
+		["google_container_cluster", {"resource_labels": {"protected": "true"}}, {"resource_labels": null}],
+		["google_container_node_pool", {"node_config": [{"resource_labels": {"protected": "true"}}]}, {"node_config": [{"resource_labels": null}]}],
+		["google_sql_database_instance", {"settings": [{"user_labels": {"protected": "true"}}]}, {"settings": [{"user_labels": {}}]}],
+		["google_compute_disk", {"labels": null, "effective_labels": {"protected": "true"}}, {"labels": null, "effective_labels": {}}],
+		["aws_instance", {"tags": {"protected": "true"}, "tags_all": {"protected": "false"}}, {"tags": {"protected": "false"}}],
+	] {
+		_denied(_doc(c[0], "delete", {"planned_state": null, "prior_state": object.union({"id": "x"}, c[1])}), "is tagged protected=true")
+		_allowed(_doc(c[0], "delete", {"planned_state": null, "prior_state": object.union({"id": "x"}, c[2])}))
+	}
+	_denied(_doc("aws_autoscaling_group", "delete", {"planned_state": null, "prior_state": {"id": "x", "tag": [{"key": "__SENSITIVE__", "value": "true"}]}}), "prior_state.tag is masked or is not a map")
+	_allowed(_doc("aws_autoscaling_group", "create", {"planned_state": {"tag": [{"key": "owner", "value": "a"}, {"key": "environment", "value": "test"}]}}))
+	_allowed(_doc("google_container_cluster", "create", {"planned_state": {"resource_labels": _tags}}))
 }
 
 # ── M5: masked, mistyped, missing ────────────────────────────────────────────

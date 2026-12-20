@@ -633,6 +633,18 @@ test_untagged_taggable_resource_is_denied if {
 	_ids(partial) == [{"AAC-TF-010"}, {"SENTINEL-TF-001"}]
 }
 
+# an Auto Scaling group has tag blocks and no tags argument
+_group(blocks) := {"format_version": "1.2", "resource_changes": [{
+	"address": "aws_autoscaling_group.x", "type": "aws_autoscaling_group",
+	"change": {"actions": ["create"], "after": {"tag": blocks}, "after_unknown": {"id": true}},
+}]}
+
+test_auto_scaling_group_tags_are_blocks if {
+	_allowed(_group([{"key": k, "value": v, "propagate_at_launch": true} | some k, v in _tags]))
+	_ids(_group([{"key": "Owner", "value": "platform"}])) == [{"AAC-TF-010"}, {"SENTINEL-TF-001"}]
+	_ids(_group([])) == [{"AAC-TF-010"}, {"SENTINEL-TF-001"}]
+}
+
 test_sensitive_value_is_judged_and_not_printed if {
 	masked := json.patch(_with("aws_vpc", {"region": "hidden-region-1"}, {}, ["region"]), [{"op": "add", "path": "/resource_changes/0/change/after_sensitive", "value": {"region": true}}])
 	_ids(masked) == [{"AAC-TF-011"}, {"SENTINEL-TF-003"}]
@@ -651,6 +663,14 @@ test_errored_plan_is_denied if {
 		not sentinel.allow with input as doc
 	}
 	_allowed(object.union(_plans[0], {"errored": false}))
+}
+
+test_after_unknown_leaf_that_is_not_a_boolean_is_denied if {
+	every bad in [null, "true", 1] {
+		_ids(_with("aws_iam_policy", {}, {"policy": bad}, ["policy"]))[1] == {"SENTINEL-TF-000"}
+		found := plan.findings with input as _with("aws_iam_policy", {}, {"policy": bad}, ["policy"])
+		"AAC-TF-000" in {f.control_id | some f in found}
+	}
 }
 
 test_after_unknown_of_the_wrong_type_is_denied if {

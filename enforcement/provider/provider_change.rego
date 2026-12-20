@@ -326,11 +326,47 @@ _obj(v) := v if {
 	is_object(v)
 } else := {}
 
-# tags (AWS, Azure), tags_all (AWS, computed) and labels (GCP) merged into one map.
-_tags_of(state) := object.union(
-	object.union(_obj(object.get(state, "tags", {})), _obj(object.get(state, "tags_all", {}))),
-	_obj(object.get(state, "labels", {})),
+# Where a resource type carries its tags, as {argument name: value}: tags (AWS, Azure), tags_all (AWS, with the
+# provider's default_tags), labels, effective_labels and terraform_labels (Google; the last two include the provider's
+# default_labels), resource_labels (GKE cluster), settings.user_labels (Cloud SQL), node_config.resource_labels (GKE
+# node pool) and the tag blocks of an Auto Scaling group. The `tags` of a Google resource are network tags.
+_tag_values(state) := object.union(
+	{field: value |
+		some field in ["tags", "tags_all", "labels", "effective_labels", "terraform_labels", "resource_labels"]
+		not _network_tags(field)
+		value := state[field]
+	},
+	object.union(
+		{sprintf("%s.%d.%s", [block, i, field]): value |
+			some block, field in {"settings": "user_labels", "node_config": "resource_labels"}
+			some i, item in _blocks(object.get(state, block, []))
+			value := item[field]
+		},
+		{"tag": _tag_block_map(value) |
+			some field in ["tag"]
+			value := state[field]
+		},
+	),
 )
+
+_network_tags("tags") if startswith(_type, "google_")
+
+# tag { key, value } blocks as a map; anything else stays as it is and is then not a map
+_tag_block_map(value) := {item.key: item.value | some item in value} if {
+	_is_kind(value, "blocks")
+	is_array(value)
+	every item in value {
+		is_string(item.key)
+		item.key != sensitive_marker
+	}
+} else := value
+
+# [key, value] of every tag, wherever it is written
+_tags_of(state) := {[key, value] |
+	some tags in _tag_values(state)
+	is_object(tags)
+	some key, value in tags
+}
 
 _visible(v) if v != sensitive_marker
 
@@ -785,16 +821,15 @@ _truthy(v) if {
 }
 
 _protected(tags) if {
-	some key
-	value := tags[key]
+	some [key, value] in tags
 	lower(key) == "protected"
 	_truthy(value)
 }
 
 # A masked protected tag cannot prove the resource is unprotected.
 _protected_masked(tags) if {
-	some key
-	tags[key] == sensitive_marker
+	some [key, value] in tags
+	value == sensitive_marker
 	lower(key) == "protected"
 }
 
@@ -827,26 +862,11 @@ deny contains reason if {
 #   resource_types: ["*"]
 deny contains reason if {
 	"PC-004" in applicable_rules
-	some field in ["tags", "tags_all", "labels"]
-	tags := object.get(_prior, field, null)
+	some field, tags in _tag_values(_prior)
 	tags != null
-	not _tags_readable(tags)
+	not is_object(tags)
 	reason := sprintf("PC-004: %s %s prior_state.%s is masked or is not a map; cannot prove the resource is unprotected", [_type, _address, field])
 }
-
-_tags_readable(tags) if is_object(tags)
-
-# a google network tag list (`tags` of an instance) holds no key and value, so it cannot carry `protected`
-_tags_readable(tags) if {
-	startswith(_type, "google_")
-	_is_kind(tags, "strings")
-	not _masked(tags)
-}
-
-# Google calls them labels (the `tags` of a google_compute_instance are network tags).
-_tag_fields := {"labels"} if {
-	startswith(_type, "google_")
-} else := {"tags", "tags_all"}
 
 # METADATA
 # scope: rule
@@ -857,8 +877,8 @@ deny contains reason if {
 	"PC-004" in applicable_rules
 	_prior_state_ok
 	_in_scope(taggable_resource_types, _type)
-	count(_tag_fields & object.keys(_prior)) == 0
-	reason := sprintf("PC-004: %s %s prior_state shows none of its tag arguments (%s); cannot prove the resource is unprotected", [_type, _address, concat(", ", sort(_tag_fields))])
+	count(_tag_values(_prior)) == 0
+	reason := sprintf("PC-004: %s %s prior_state shows none of its tag arguments; cannot prove the resource is unprotected", [_type, _address])
 }
 
 # ---------------------------------------------------------------------------
@@ -967,8 +987,7 @@ taggable_resource_types := {
 # A tag counts as present when its key matches (case-insensitively) and its value is not empty.
 # A masked value ("__SENSITIVE__") is present: the value exists, it is only not visible here.
 _has_tag(tags, name) if {
-	some key
-	value := tags[key]
+	some [key, value] in tags
 	lower(key) == name
 	_present(value)
 }

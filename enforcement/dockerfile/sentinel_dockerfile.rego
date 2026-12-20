@@ -209,7 +209,13 @@ violation_df_001 contains msg if {
 	approved := object.get(input, "approved_base_images", null)
 	approved != null
 	not _list_of_strings(approved)
-	msg := sprintf("SENTINEL-DF-001: input.approved_base_images must be a list of image names (strings), got %v; no base image is approved until it is.", [type_name(approved)])
+	msg := sprintf("SENTINEL-DF-001: input.approved_base_images must be a list of image names (strings), got %v; no base image is approved until it is.", [_approved_problem(approved)])
+}
+
+_approved_problem(v) := type_name(v) if {
+	not is_array(v)
+} else := sprintf("a list that holds a %v", [type_name(bad[0])]) if {
+	bad := [x | some x in v; not is_string(x)]
 }
 
 _list_of_strings(v) if {
