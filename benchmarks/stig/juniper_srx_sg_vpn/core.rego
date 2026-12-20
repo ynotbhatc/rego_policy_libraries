@@ -26,11 +26,16 @@ package stig.juniper_srx_sg_vpn.core
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true. Input contract (gen_juniper.py docstring):
 #   Juniper input contract (one evaluation per device):
-#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
-#                                    `show configuration | display inheritance no-comments | display json`
-#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance resolves apply-groups, so settings
-#                                    that live in groups are seen; without it they are not (and the rule fails).
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" — with
+#                                    configuration groups resolved: NETCONF <get-configuration inherit="inherit"
+#                                    format="json"> (junipernetworks.junos.junos_rpc), or on the CLI
+#                                    `show configuration | display inheritance no-comments | display json`. The
+#                                    result holds no apply-groups. Where one is still there, a rule that passes
+#                                    when a setting is absent stays Open if an applied group says anything about
+#                                    what it reads, and names the group; the other rules read the tree as it is.
+#                                    NOT readable: the output of `set system export-format json verbose` (every
+#                                    object a list, values under "data"); every rule stays Open. Fetch it again
+#                                    with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -59,9 +64,11 @@ _collected(path) if object.get(input, path, null) != null
 
 # ── readability of input.config: one document-level gate. Every status below depends on it, so an unreadable
 # configuration leaves no rule Not_a_Finding or Not_Applicable, absence rules and Not_Applicable clauses included.
-# Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
-# boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
-# a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
+# _read_shapes states what IS readable: for every path the rules of this module read, the kinds of value their readers
+# handle. Anything else at such a path makes the configuration unreadable; a path no rule reads does not matter. The table
+# is derived from the rules below at generation (tools/stig_generators/gen_juniper_shapes.py), not kept by hand.
+# Both documented forms are readable: `show configuration | display json` ([null] for a statement without a value, "@"
+# attributes) and the simplified object form (true or {} for a statement without a value).
 _config_readable if {
 	is_object(input.config)
 	count(_unreadable_paths) == 0
@@ -75,71 +82,123 @@ _unreadable_paths contains "config" if {
 	not is_object(c)
 }
 
-_unreadable_paths contains _cfg_path(p, k) if {
+_unreadable_paths contains _cfg_path(p) if {
+	some [p, pattern, x] in _read_values
+	not _readable_at(pattern, x)
+}
+
+# Every value at a path the rules read, as [path, pattern, value]: found by going down from the configuration one level at
+# a time (_level_1, _level_2 ...), only where _read_shapes has the next step. A pattern is the steps joined with "/", with
+# 0 for any entry of a list and "*" for any key.
+_level_1 := [[[key], key, v] |
 	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
+	some key, v in input.config
+	_read_shapes[key]
+]
+
+_below(level) := array.concat(
+	array.concat(
+		[[array.concat(p, [key]), pattern, v] |
+			some [p, parent, x] in level
+			is_object(x)
+			some key, v in x
+			pattern := concat("/", [parent, key])
+			_read_shapes[pattern]
+		],
+		[[array.concat(p, [i]), pattern, v] |
+			some [p, parent, x] in level
+			is_array(x)
+			x != [null]
+			pattern := concat("/", [parent, "0"])
+			_read_shapes[pattern]
+			some i, v in x
+		],
+	),
+	[[array.concat(p, [key]), pattern, v] |
+		some [p, parent, x] in level
+		some step, except in _any_key_steps[parent]
+		is_object(x)
+		some key, v in x
+		not startswith(key, "@")
+		not key in except
+		pattern := concat("/", [parent, step])
+	],
+)
+
+# the usual case first: a value of a kind the rules read, with its identifier where they need one
+_readable_at(pattern, x) if {
+	not x in _special_values
+	type_name(x) in _read_shapes[pattern]
+	not _unnamed(pattern, x)
+	not _empty_row(pattern, x)
+}
+
+_readable_at(pattern, x) if _special_kinds[json.marshal(x)] in _read_shapes[pattern]
+
+# Values whose type does not say what they are: [null] is Junos' statement without a value, {} and [] hold nothing, and the
+# simplified form writes a statement without a value as true. Null, false and "" are never readable.
+_special_values := {null, false, true, "", [null], [], {}}
+
+_special_kinds := {"[null]": "flag", "[]": "empty array", "{}": "empty object", "true": "true"}
+
+# an entry the rules find by its identifier (name; list_name or address where the rules read those) must carry one
+_unnamed(pattern, x) if {
+	ids := _entry_identifiers[pattern]
 	is_object(x)
-	some k, v in x
-	not startswith(k, "@")
-	_unreadable_member(k, v)
+	count([k | some k in ids; _ident_ok(object.get(x, k, null))]) == 0
 }
 
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
-	is_array(x)
-	some i, v in x
-	_unreadable_element(x, v)
+# an entry of a list says something besides its "@" attributes
+_empty_row(pattern, x) if {
+	object.keys(x) == {"@"}
+	endswith(pattern, "/0")
 }
 
-# Junos attribute objects: every key that starts with "@" ("@", "@name", "@host-name") and everything under it
-# (protect, comment, active, inactive, "@key": [null, {"inactive": true}] for one value of a list) is not configuration
-_in_attr(p) if {
-	some s in p
-	is_string(s)
-	startswith(s, "@")
+_ident_ok(v) if {
+	is_string(v)
+	v != ""
 }
 
-_unreadable_member(_, v) if v == null
+_ident_ok(v) if is_number(v)
 
-_unreadable_member(k, v) if {
-	is_boolean(v)
-	not k in {"inactive", "active"}
-}
-
-_unreadable_member(k, v) if {
-	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
-	not _ident_ok(v)
-	not _named_list(k, v)
-}
-
-# `name` is also the keyword of a few named lists (routing-options transport-class name): a list of objects, each named
-_named_list("name", v) if {
-	is_array(v)
-	count(v) > 0
-	every e in v { _ident_ok(e.name) }
-}
-
-# What an attribute object says about activation decides whether the statement counts, so it must be readable: `inactive`
-# a boolean, `active` true. The same holds for the per-value form ("@key": [null, {"inactive": true}]); the rules read a
-# list of values whole, so under a key they read one switched-off value leaves the list unreadable for them.
-_unreadable_paths contains _cfg_path(p, k) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
+# Junos attribute objects ("@" inside a container, "@<leaf>" beside a leaf) are not configuration, but what they say about
+# activation decides whether a statement counts, so at a path the rules read it must be readable: `inactive` a boolean,
+# `active` true. A list of values has one entry per value ("@key": [null, {"comment": "..."}]); the
+# rules read such a list whole, so one switched-off value leaves it unreadable for them.
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, pattern, x] in _read_containers
 	is_object(x)
-	not _in_attr(p)
 	some k, v in x
 	startswith(k, "@")
-	not _attribute_ok(k, v)
+	some marked in _marked(pattern, k)
+	not _attribute_ok(marked, k, v)
 }
 
-_attribute_ok(_, v) if _markers_ok(v)
+_read_containers := array.concat([[[], "", input.config]], _read_values)
 
-_attribute_ok(k, v) if {
+# the pattern of the statement an attribute object belongs to
+_marked(pattern, "@") := {pattern} if pattern != ""
+
+_marked("", k) := {key | key := substring(k, 1, -1); _read_shapes[key]} if k != "@"
+
+_marked(pattern, k) := {x |
+	some step in _steps_for(pattern, substring(k, 1, -1))
+	x := concat("/", [pattern, step])
+	_read_shapes[x]
+} if {
+	k != "@"
+	pattern != ""
+}
+
+_steps_for(pattern, key) := {key} | {step | some step, except in _any_key_steps[pattern]; not key in except}
+
+_attribute_ok(_, _, v) if _markers_ok(v)
+
+_attribute_ok(pattern, k, v) if {
+	k != "@"
+	"array" in _read_shapes[pattern]
 	is_array(v)
-	every e in v { _value_marker_ok(k, e) }
+	every e in v { _value_marker_ok(e) }
 }
 
 _markers_ok(v) if {
@@ -164,142 +223,376 @@ _marker_readable(k, w) if {
 	w == false
 }
 
-_value_marker_ok(_, e) if e == null
+_value_marker_ok(e) if e == null
 
-_value_marker_ok(k, e) if {
+_value_marker_ok(e) if {
 	_markers_ok(e)
-	not _switched_off_value(k, e)
+	object.get(e, "inactive", false) == false
 }
 
-_switched_off_value(k, e) if {
-	e.inactive == true
-	substring(k, 1, -1) in _value_list_keys
+_cfg_path(p) := concat(".", [sprintf("%v", [s]) | some s in p])
+
+# derived from the rules of this module: path -> the kinds of value its readers handle
+_read_shapes := {
+	"access": {"empty object", "flag", "object"},
+	"access/profile": {"empty array", "array"},
+	"access/profile/0": {"object"},
+	"access/profile/0/authentication-order": {"empty array", "array", "string"},
+	"access/profile/0/authentication-order/0": {"string"},
+	"access/profile/0/name": {"number", "string"},
+	"security": {"empty object", "flag", "object"},
+	"security/dynamic-vpn": {"empty object", "flag", "object"},
+	"security/dynamic-vpn/clients": {"empty array", "array"},
+	"security/dynamic-vpn/clients/0": {"object"},
+	"security/dynamic-vpn/clients/0/name": {"number", "string"},
+	"security/dynamic-vpn/clients/0/remote-protected-resources": {"empty array", "array"},
+	"security/dynamic-vpn/clients/0/remote-protected-resources/0": {"object"},
+	"security/dynamic-vpn/clients/0/remote-protected-resources/0/name": {"number", "string"},
+	"security/ike": {"empty object", "flag", "object"},
+	"security/ike/gateway": {"empty array", "array"},
+	"security/ike/gateway/0": {"object"},
+	"security/ike/gateway/0/dead-peer-detection/0": {"number", "object", "string"},
+	"security/ike/gateway/0/dead-peer-detection": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/ike/gateway/0/dynamic": {"empty object", "flag", "object"},
+	"security/ike/gateway/0/dynamic/connections-limit": {"number", "string"},
+	"security/ike/gateway/0/external-interface": {"string"},
+	"security/ike/gateway/0/name": {"number", "string"},
+	"security/ike/gateway/0/version": {"string"},
+	"security/ike/policy": {"empty array", "array"},
+	"security/ike/policy/0": {"object"},
+	"security/ike/policy/0/name": {"number", "string"},
+	"security/ike/policy/0/certificate/0": {"number", "object", "string"},
+	"security/ike/policy/0/certificate": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/ike/policy/0/proposal-set": {"number", "string"},
+	"security/ike/policy/0/proposals": {"empty array", "array", "string"},
+	"security/ike/policy/0/proposals/0": {"string"},
+	"security/ike/proposal": {"empty array", "array"},
+	"security/ike/proposal/0": {"object"},
+	"security/ike/proposal/0/name": {"number", "string"},
+	"security/ike/proposal/0/authentication-algorithm": {"string"},
+	"security/ike/proposal/0/authentication-method": {"string"},
+	"security/ike/proposal/0/dh-group": {"string"},
+	"security/ike/proposal/0/encryption-algorithm": {"string"},
+	"security/ike/proposal/0/lifetime-seconds": {"number", "string"},
+	"security/ipsec": {"empty object", "flag", "object"},
+	"security/ipsec/policy": {"empty array", "array"},
+	"security/ipsec/policy/0": {"object"},
+	"security/ipsec/policy/0/name": {"number", "string"},
+	"security/ipsec/policy/0/perfect-forward-secrecy": {"empty object", "flag", "object"},
+	"security/ipsec/policy/0/perfect-forward-secrecy/keys": {"string"},
+	"security/ipsec/policy/0/proposal-set/0": {"number", "object", "string"},
+	"security/ipsec/policy/0/proposal-set": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/ipsec/policy/0/proposals": {"empty array", "array", "string"},
+	"security/ipsec/policy/0/proposals/0": {"string"},
+	"security/ipsec/proposal": {"empty array", "array"},
+	"security/ipsec/proposal/0": {"object"},
+	"security/ipsec/proposal/0/name": {"number", "string"},
+	"security/ipsec/proposal/0/authentication-algorithm": {"string"},
+	"security/ipsec/proposal/0/encryption-algorithm": {"string"},
+	"security/ipsec/proposal/0/lifetime-seconds": {"number", "string"},
+	"security/ipsec/proposal/0/protocol": {"string"},
+	"security/ipsec/vpn": {"empty array", "array"},
+	"security/ipsec/vpn/0": {"object"},
+	"security/ipsec/vpn/0/name": {"number", "string"},
+	"security/ipsec/vpn/0/ike": {"empty object", "flag", "object"},
+	"security/ipsec/vpn/0/ike/gateway": {"string"},
+	"security/ipsec/vpn/0/ike/ipsec-policy": {"string"},
+	"security/ipsec/vpn/0/ike/no-anti-replay/0": {"number", "object", "string"},
+	"security/ipsec/vpn/0/ike/no-anti-replay": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/ipsec/vpn/0/manual/0": {"number", "object", "string"},
+	"security/ipsec/vpn/0/manual": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/ipsec/vpn/0/no-anti-replay/0": {"number", "object", "string"},
+	"security/ipsec/vpn/0/no-anti-replay": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/pki": {"empty object", "flag", "object"},
+	"security/pki/ca-profile": {"empty array", "array"},
+	"security/pki/ca-profile/0": {"object"},
+	"security/pki/ca-profile/0/name": {"number", "string"},
+	"security/pki/ca-profile/0/revocation-check": {"empty object", "flag", "object"},
+	"security/pki/ca-profile/0/revocation-check/crl/0": {"number", "object", "string"},
+	"security/pki/ca-profile/0/revocation-check/crl": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/pki/ca-profile/0/revocation-check/disable/0": {"number", "object", "string"},
+	"security/pki/ca-profile/0/revocation-check/disable": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/pki/ca-profile/0/revocation-check/ocsp/0": {"number", "object", "string"},
+	"security/pki/ca-profile/0/revocation-check/ocsp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/pki/ca-profile/0/revocation-check/use-crl/0": {"number", "object", "string"},
+	"security/pki/ca-profile/0/revocation-check/use-crl": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/pki/ca-profile/0/revocation-check/use-ocsp/0": {"number", "object", "string"},
+	"security/pki/ca-profile/0/revocation-check/use-ocsp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/remote-access/0": {"number", "object", "string"},
+	"security/remote-access": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/zones": {"empty object", "flag", "object"},
+	"security/zones/security-zone": {"empty array", "array"},
+	"security/zones/security-zone/0": {"object"},
+	"security/zones/security-zone/0/name": {"number", "string"},
+	"security/zones/security-zone/0/host-inbound-traffic": {"empty object", "flag", "object"},
+	"security/zones/security-zone/0/host-inbound-traffic/system-services": {"empty array", "array"},
+	"security/zones/security-zone/0/host-inbound-traffic/system-services/0": {"object"},
+	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/except/0": {"number", "object", "string"},
+	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/name": {"number", "string"},
+	"security/zones/security-zone/0/interfaces": {"empty array", "array"},
+	"security/zones/security-zone/0/interfaces/0": {"object"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic": {"empty object", "flag", "object"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services": {"empty array", "array"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0": {"object"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/except/0": {"number", "object", "string"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/name": {"number", "string"},
+	"security/zones/security-zone/0/interfaces/0/name": {"number", "string"},
+	"system": {"empty object", "flag", "object"},
 }
 
-_unreadable_member("key", v) if {
-	not is_array(v)
-	not is_object(v)
-	not _ident_ok(v)
+# entries that the rules find by an identifier: path -> the keys that can carry it
+_entry_identifiers := {
+	"access/profile/0": ["name"],
+	"security/dynamic-vpn/clients/0/remote-protected-resources/0": ["name"],
+	"security/ike/gateway/0": ["name"],
+	"security/ipsec/policy/0": ["name"],
+	"security/zones/security-zone/0/host-inbound-traffic/system-services/0": ["name"],
+	"security/zones/security-zone/0/interfaces/0": ["name"],
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0": ["name"],
 }
 
-_unreadable_member("key", v) if v == {}
+# objects the rules read under every key: pattern -> {step: the keys it leaves out}
+_any_key_steps := {}
 
-_unreadable_member("key", v) if v == []
+_level_2 := _below(_level_1)
 
-_unreadable_element(x, v) if {
-	v == null
-	count(x) != 1
-}
+_level_3 := _below(_level_2)
 
-_unreadable_element(_, v) if is_boolean(v)
+_level_4 := _below(_level_3)
 
-_unreadable_element(_, v) if v == ""
+_level_5 := _below(_level_4)
 
-_unreadable_element(_, v) if {
-	is_object(v)
-	not _cfg_has_value(v)
-}
+_level_6 := _below(_level_5)
 
-_unreadable_element(x, v) if {
-	v != null
-	not is_object(v)
-	some w in x
-	is_object(w)
-}
+_level_7 := _below(_level_6)
 
-_ident_ok(v) if {
-	is_string(v)
-	v != ""
-}
+_level_8 := _below(_level_7)
 
-# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
-# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
-# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
-# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
-_value_list_keys := {"authentication-order", "destination-address", "input-list", "member", "proposals", "protocol-version", "source-address", "trusted-key"}
+_level_9 := _below(_level_8)
 
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	count(p) > 0
-	not _in_attr(p)
-	p[count(p) - 1] in _value_list_keys
-	is_array(x)
-	some i, v in x
-	not _value_ok(v)
-	not _flag_null(p, x, v)
-}
+_level_10 := _below(_level_9)
 
-# [null] as the whole value is Junos' valueless statement. Under a key the rules read as a list of values it is damage,
-# except where the same word is also a statement of its own: `infinity` (spt-threshold infinity), the `interface` of
-# source-nat (`source-nat interface;`) and a protocol under `protocols` (`protocols { rip; }`)
-_flag_null_keys := {"infinity"}
+_level_11 := _below(_level_10)
 
-_flag_null_parents := {"source-nat", "protocols", "family"}
-
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	p[count(p) - 1] in _flag_null_keys
-}
-
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	_parent_key(p) in _flag_null_parents
-}
-
-_parent_key(p) := ks[count(ks) - 1] if {
-	ks := [s | some s in array.slice(p, 0, count(p) - 1); is_string(s)]
-	count(ks) > 0
-}
-
-_value_ok(v) if {
-	is_string(v)
-	v != ""
-}
-
-_value_ok(v) if is_number(v)
-
-_value_ok(v) if {
-	is_object(v)
-	_ident_ok(object.get(v, "name", null))
-}
-
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "list_name", null))
-}
-
-# route-filter and source-address-filter entries carry their prefix as "address"
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "address", null))
-}
-
-_ident_ok(v) if is_number(v)
-
-# an object has a leaf that is not null
-_cfg_has_value(v) if {
-	walk(v, [_, y])
-	not is_object(y)
-	not is_array(y)
-	y != null
-}
-
-_cfg_path(p, k) := concat(".", array.concat([sprintf("%v", [s]) | some s in p], [sprintf("%v", [k])]))
+_read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _level_5, _level_6, _level_7, _level_8, _level_9, _level_10, _level_11]; some x in level]
 
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent)
 _full if {
 	input.collection_status.config == "ok"
-	is_object(_cfg.system)
-	count(object.keys(_cfg.system)) > 0
+	_has_statement(_at(["system"]))
 }
+
+# ── configuration groups ─────────────────────────────────────────────────────────────────────────
+# With inheritance resolved (<get-configuration inherit="inherit">) Junos puts the statements of applied groups where they take
+# effect, and the output holds no groups, apply-groups or apply-groups-except. A tree that still holds an apply-groups is
+# not resolved: what its groups say stands where no rule looks. Whether a group changes what a rule reads is not worked out
+# here (wildcards, exceptions and order decide that on the device). A rule that absence can help stays Open when an applied
+# group says anything at, above or below a path the rule reads, and names the group; the other rules do not depend on it.
+# Read in favour of the group: it counts wherever it is applied, <...> stands for any entry, and a group without a
+# definition in the tree, or a name that cannot be read, says anything.
+_hidden_in_groups(reads) := {name |
+	some [name, said] in _said_by_groups
+	some read in reads
+	_overlap(said, read)
+} | _hidden_by_ranges(reads)
+
+_overlap(said, read) if startswith(_below_path(said), _below_path(read))
+
+_overlap(said, read) if startswith(_below_path(read), _below_path(said))
+
+_below_path("") := ""
+
+_below_path(p) := concat("", [p, "/"]) if p != ""
+
+_groups_applied := {name |
+	contains(json.marshal(_cfg), `"apply-groups"`)
+	walk(_cfg, [_, x])
+	is_object(x)
+	"apply-groups" in object.keys(x)
+	not _inactive_step(x, [], "apply-groups")
+	some name in _names_applied(x["apply-groups"])
+}
+
+_names_applied(v) := {v} if is_string(v)
+
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if {
+	is_array(v)
+	count(v) > 0
+}
+
+_names_applied([]) := {"(unreadable)"}
+
+_names_applied(v) := {"(unreadable)"} if {
+	not is_string(v)
+	not is_array(v)
+}
+
+_applied_name(e) := e if is_string(e)
+
+_applied_name(e) := "(unreadable)" if not is_string(e)
+
+_group_definitions(name) := [g |
+	some g in _cfg.groups
+	_may_be(name, g)
+]
+
+_may_be(name, g) if g.name == name
+
+_may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
+
+# [group, path]: every value, container without an active statement and list entry of an applied group that is not deactivated there
+_said_by_groups contains [name, concat("/", _group_steps(p))] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	walk(g, [p, v])
+	_says_something(p, v)
+	not _switched_off(g, p)
+}
+
+# a range in a group speaks of the interfaces it names
+_said_by_groups contains [name, "interfaces/interface"] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	g.interfaces["interface-range"]
+}
+
+_said_by_groups contains [name, ""] if {
+	some name in _groups_applied
+	count(_group_definitions(name)) == 0
+}
+
+# a definition that cannot be told from another: which groups are applied is then unknown
+_said_by_groups contains ["(unnamed)", ""] if {
+	count(_groups_applied) > 0
+	some key, v in _cfg
+	key == "groups"
+	not _all_named(v)
+}
+
+_all_named(v) if {
+	is_array(v)
+	every g in v { is_string(g.name) }
+}
+
+# An interface-range is the same sign: resolved, its statements stand at its members. Only a rule that expands ranges itself
+# can read one: every range where the module reads member-range, else one that lists its members by name and shares none of them with
+# an interface entry or another range (the statements of all of them belong together).
+_hidden_by_ranges(reads) := {name |
+	_overlap_interfaces(reads)
+	some r in _cfg.interfaces["interface-range"]
+	is_object(r)
+	not _entry_inactive(r)
+	name := sprintf("interface-range %v", [object.get(r, "name", "(unnamed)")])
+	not _expanded(reads, r)
+} | {"interface-range (unreadable)" |
+	_overlap_interfaces(reads)
+	some k, rs in _cfg.interfaces
+	k == "interface-range"
+	not _ranges_readable(rs)
+}
+
+_overlap_interfaces(reads) if {
+	some read in reads
+	_overlap("interfaces/interface", read)
+}
+
+_ranges_readable(rs) if {
+	is_array(rs)
+	every r in rs { is_object(r) }
+}
+
+_expanded(reads, r) if {
+	"interfaces/interface-range/0/member-range" in object.keys(_read_shapes)
+	some p in reads
+	startswith(p, "interfaces/interface-range")
+	spans := object.get(r, "member-range", [])
+	is_array(spans)
+	every s in spans { _span_on_one_card(s) }
+}
+
+_expanded(reads, r) if {
+	some p in reads
+	startswith(p, "interfaces/interface-range")
+	not "member-range" in object.keys(r)
+	members := object.get(r, "member", [])
+	is_array(members)
+	every m in members { _plain_member(m) }
+}
+
+# ge-0/0/5 to ge-0/0/10; a span over more than one card or slot is not expanded by any rule
+_span_on_one_card(s) if {
+	first := regex.find_all_string_submatch_n(`^(.*/)[0-9]+$`, object.get(s, "name", object.get(s, "list_name", null)), 1)
+	last := regex.find_all_string_submatch_n(`^(.*/)[0-9]+$`, object.get(s, "end-range", null), 1)
+	first[0][1] == last[0][1]
+}
+
+_plain_member(m) if {
+	name := object.get(m, "name", null)
+	is_string(name)
+	not regex.match(`[*?\[\]{}<>]`, name)
+	not _interface_named(name)
+	count([1 | some r in _ranges_in_force; some other in r.member; other.name == name]) == 1
+	every r in _ranges_in_force { _lists_members_by_name(r) }
+}
+
+_ranges_in_force := [r | some r in _cfg.interfaces["interface-range"]; not _entry_inactive(r)]
+
+# a range that could cover any interface makes every other one uncertain
+_lists_members_by_name(r) if {
+	not "member-range" in object.keys(r)
+	every m in object.get(r, "member", []) {
+		is_string(m.name)
+		not regex.match(`[*?\[\]{}<>]`, m.name)
+	}
+}
+
+_interface_named(name) if {
+	some e in _cfg.interfaces.interface
+	e.name == name
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	p != ["name"]
+	not _is_attribute(p)
+	not is_object(v)
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	not _is_attribute(p)
+	is_object(v)
+	count(_active_keys(v)) == 0 # a container is there, also when every statement in it is deactivated
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _is_attribute(p)
+	is_object(v)
+}
+
+_is_attribute(p) if {
+	some k in p
+	is_string(k)
+	startswith(k, "@")
+}
+
+_switched_off(o, p) if {
+	some i, k in p
+	_inactive_step(o, array.slice(p, 0, i), k)
+}
+
+_group_steps(p) := [s | some k in p; s := _group_step(k)]
+
+_group_step(k) := k if is_string(k)
+
+_group_step(k) := "0" if is_number(k)
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
 # tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
@@ -308,10 +601,11 @@ _na_evidence if _full
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
 # ("@": {"inactive": true} on a container, "@<leaf>": {"inactive": true} beside a leaf) is not
-# configured, so the value is undefined.
+# configured, so the value is undefined; nor is a list whose entries are all inactive.
 _get(obj, path) := v if {
 	v := object.get(obj, path, null)
 	v != null
+	not _all_inactive(v)
 	every i in numbers.range(0, count(path) - 1) {
 		not _inactive_step(obj, array.slice(path, 0, i), path[i])
 	}
@@ -322,6 +616,32 @@ _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [concat
 _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "@", "inactive"]), false) == true
 
 _at(path) := _get(_cfg, path)
+
+# The statements of an object that are in force: its keys without "@" attributes, without deactivated statements and without
+# lists whose entries are all deactivated. Every rule that asks WHICH keys an object has asks here; the gate then requires
+# each of those values to be readable, so a null or empty value is not taken for a statement.
+_active_keys(o) := {k |
+	some k in object.keys(o)
+	not startswith(k, "@")
+	not startswith(k, "inactive:")
+	not _inactive_step(o, [], k)
+	not _all_inactive(o[k])
+}
+
+_all_inactive(v) if {
+	is_array(v)
+	count(v) > 0
+	every e in v {
+		is_object(e)
+		_entry_inactive(e)
+	}
+}
+
+# the object holds at least one statement with a value
+_has_statement(o) if {
+	some k in _active_keys(o)
+	not o[k] in [null, false, "", []]
+}
 
 # a Junos presence flag: [null] in display json (true / {} also accepted)
 _flagval(v) if v == [null]
@@ -462,7 +782,7 @@ _users := _entries(["system", "login", "user"])
 
 # every account is assigned a login class (a configured class or a Junos predefined class)
 _users_have_class if {
-	is_object(_at(["system", "login"]))
+	_has_statement(_at(["system", "login"]))
 	every u in _users {
 		cl := _str_in(u, ["class"])
 		cl in (_class_names | _builtin_classes)
@@ -577,7 +897,7 @@ _ntp_servers := _entries(["system", "ntp", "server"])
 
 _ntp_keys := _entries(["system", "ntp", "authentication-key"])
 
-_ntp_trusted := {sprintf("%v", [k]) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
+_ntp_trusted := {sprintf("%v", [k]) | some k in _get(_cfg, ["system", "ntp", "trusted-key"])}
 
 # every NTP server is authenticated with a trusted key of an allowed type
 _ntp_authenticated(types) if {
@@ -590,6 +910,13 @@ _ntp_authenticated(types) if {
 		_str_in(key, ["type"]) in types
 	}
 }
+
+# class-of-service interfaces: {"interface": [...]} in display json, or the list itself in the simplified form
+_cos_interfaces := _entries(["class-of-service", "interfaces"]) if is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := _entries(["class-of-service", "interfaces", "interface"]) if not is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := [] if _at(["class-of-service", "interfaces"]) == [null]
 
 # ── interfaces / filters ───────────────────────────────────────────────────────────────────────
 _ifaces := _entries(["interfaces", "interface"])
@@ -811,6 +1138,9 @@ missing_r_jusx_vn_000001 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_vn_000001 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000001 := _hidden_in_groups({"security/ike/gateway"})
+
 r_jusx_vn_000001 if {
 	count(missing_r_jusx_vn_000001) == 0
 	_full
@@ -819,6 +1149,7 @@ r_jusx_vn_000001 if {
 	every g in _ike_gws {
 		_gw_limit_ok(g)
 	}
+	count(groups_r_jusx_vn_000001) == 0
 }
 
 default fna_r_jusx_vn_000001 := false
@@ -827,6 +1158,7 @@ fna_r_jusx_vn_000001 if {
 	_na_evidence
 	is_array(_ike_gws)
 	count([g | some g in _ike_gws; _get(g, ["dynamic"])]) == 0
+	count(groups_r_jusx_vn_000001) == 0
 }
 
 status_r_jusx_vn_000001 := "Open" if not _config_readable
@@ -848,6 +1180,8 @@ else := "JUSX-VN-000001: Not_a_Finding" if r_jusx_vn_000001
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000001", concat(", ", missing_r_jusx_vn_000001)]) if count(missing_r_jusx_vn_000001) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000001", concat(", ", sort([g | some g in groups_r_jusx_vn_000001]))]) if count(groups_r_jusx_vn_000001) > 0
+
 else := "JUSX-VN-000001: check failed — every dynamic (remote access) IKE gateway must set connections-limit 1 (users) or 3 (administrators), or declared.vpn_connections_limit"
 
 finding_r_jusx_vn_000001 := {
@@ -862,12 +1196,16 @@ finding_r_jusx_vn_000001 := {
 
 # JUSX-VN-000002 | V-214669 | CAT II | machine
 # reads: security.ipsec.proposal[].lifetime-seconds
-missing_r_jusx_vn_000002 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000002 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000002 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000002 := _hidden_in_groups({"security/ipsec/policy", "security/ipsec/proposal"})
+
 r_jusx_vn_000002 if {
 	count(missing_r_jusx_vn_000002) == 0
+	_full
 	count(_ipsec_props) > 0
 	every p in _ipsec_props {
 		t := _n_in(p, ["lifetime-seconds"])
@@ -876,6 +1214,7 @@ r_jusx_vn_000002 if {
 		t <= 28800
 	}
 	_explicit_proposals("ipsec")
+	count(groups_r_jusx_vn_000002) == 0
 }
 
 status_r_jusx_vn_000002 := "Open" if not _config_readable
@@ -893,6 +1232,8 @@ else := "JUSX-VN-000002: Not_a_Finding" if r_jusx_vn_000002
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000002", concat(", ", missing_r_jusx_vn_000002)]) if count(missing_r_jusx_vn_000002) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000002", concat(", ", sort([g | some g in groups_r_jusx_vn_000002]))]) if count(groups_r_jusx_vn_000002) > 0
+
 else := "JUSX-VN-000002: check failed — every IPsec proposal must set lifetime-seconds of 28800 (8 hours) or less; every ipsec policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000002 := {
@@ -907,17 +1248,22 @@ finding_r_jusx_vn_000002 := {
 
 # JUSX-VN-000003 | V-214670 | CAT II | machine
 # reads: security.ike.proposal[].lifetime-seconds
-missing_r_jusx_vn_000003 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000003 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000003 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000003 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal"})
+
 r_jusx_vn_000003 if {
 	count(missing_r_jusx_vn_000003) == 0
+	_full
 	count(_ike_props) > 0
 	every p in _ike_props {
 		_ike_life_ok(p)
 	}
 	_explicit_proposals("ike")
+	count(groups_r_jusx_vn_000003) == 0
 }
 
 status_r_jusx_vn_000003 := "Open" if not _config_readable
@@ -934,6 +1280,8 @@ detail_r_jusx_vn_000003 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000003: Not_a_Finding" if r_jusx_vn_000003
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000003", concat(", ", missing_r_jusx_vn_000003)]) if count(missing_r_jusx_vn_000003) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000003", concat(", ", sort([g | some g in groups_r_jusx_vn_000003]))]) if count(groups_r_jusx_vn_000003) > 0
 
 else := "JUSX-VN-000003: check failed — every IKE proposal lifetime-seconds must be 86400 (24 hours) or less (unset = 28800 default, compliant); every ike policy must name explicit proposals (no proposal-set)"
 
@@ -986,14 +1334,19 @@ finding_r_jusx_vn_000004 := {
 
 # JUSX-VN-000005 | V-214672 | CAT I | machine
 # reads: security.ipsec.proposal[].encryption-algorithm
-missing_r_jusx_vn_000005 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000005 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000005 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000005 := _hidden_in_groups({"security/ipsec/policy", "security/ipsec/proposal"})
+
 r_jusx_vn_000005 if {
 	count(missing_r_jusx_vn_000005) == 0
+	_full
 	_all_in(_ipsec_props, "encryption-algorithm", {"aes-256-cbc", "aes-256-gcm"})
 	_explicit_proposals("ipsec")
+	count(groups_r_jusx_vn_000005) == 0
 }
 
 status_r_jusx_vn_000005 := "Open" if not _config_readable
@@ -1011,6 +1364,8 @@ else := "JUSX-VN-000005: Not_a_Finding" if r_jusx_vn_000005
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000005", concat(", ", missing_r_jusx_vn_000005)]) if count(missing_r_jusx_vn_000005) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000005", concat(", ", sort([g | some g in groups_r_jusx_vn_000005]))]) if count(groups_r_jusx_vn_000005) > 0
+
 else := "JUSX-VN-000005: check failed — every IPsec proposal encryption-algorithm must be AES-256 (aes-256-cbc or aes-256-gcm); every ipsec policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000005 := {
@@ -1025,14 +1380,19 @@ finding_r_jusx_vn_000005 := {
 
 # JUSX-VN-000006 | V-214673 | CAT I | machine
 # reads: security.ike.proposal[].encryption-algorithm
-missing_r_jusx_vn_000006 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000006 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000006 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000006 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal"})
+
 r_jusx_vn_000006 if {
 	count(missing_r_jusx_vn_000006) == 0
+	_full
 	_all_in(_ike_props, "encryption-algorithm", {"aes-256-cbc", "aes-256-gcm"})
 	_explicit_proposals("ike")
+	count(groups_r_jusx_vn_000006) == 0
 }
 
 status_r_jusx_vn_000006 := "Open" if not _config_readable
@@ -1050,6 +1410,8 @@ else := "JUSX-VN-000006: Not_a_Finding" if r_jusx_vn_000006
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000006", concat(", ", missing_r_jusx_vn_000006)]) if count(missing_r_jusx_vn_000006) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000006", concat(", ", sort([g | some g in groups_r_jusx_vn_000006]))]) if count(groups_r_jusx_vn_000006) > 0
+
 else := "JUSX-VN-000006: check failed — every IKE proposal encryption-algorithm must be AES-256; every ike policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000006 := {
@@ -1064,14 +1426,19 @@ finding_r_jusx_vn_000006 := {
 
 # JUSX-VN-000007 | V-214674 | CAT I | machine
 # reads: security.ike.proposal[].dh-group
-missing_r_jusx_vn_000007 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000007 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000007 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000007 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal"})
+
 r_jusx_vn_000007 if {
 	count(missing_r_jusx_vn_000007) == 0
+	_full
 	_all_in(_ike_props, "dh-group", {"group15", "group16", "group19", "group20", "group21", "group24"})
 	_explicit_proposals("ike")
+	count(groups_r_jusx_vn_000007) == 0
 }
 
 status_r_jusx_vn_000007 := "Open" if not _config_readable
@@ -1089,6 +1456,8 @@ else := "JUSX-VN-000007: Not_a_Finding" if r_jusx_vn_000007
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000007", concat(", ", missing_r_jusx_vn_000007)]) if count(missing_r_jusx_vn_000007) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000007", concat(", ", sort([g | some g in groups_r_jusx_vn_000007]))]) if count(groups_r_jusx_vn_000007) > 0
+
 else := "JUSX-VN-000007: check failed — every IKE proposal dh-group must be group 15 or higher (group15, 16, 19, 20, 21, 24); every ike policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000007 := {
@@ -1103,17 +1472,22 @@ finding_r_jusx_vn_000007 := {
 
 # JUSX-VN-000008 | V-214675 | CAT II | machine
 # reads: security.ipsec.proposal[].authentication-algorithm
-missing_r_jusx_vn_000008 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000008 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000008 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000008 := _hidden_in_groups({"security/ipsec/policy", "security/ipsec/proposal"})
+
 r_jusx_vn_000008 if {
 	count(missing_r_jusx_vn_000008) == 0
+	_full
 	count(_ipsec_props) > 0
 	every p in _ipsec_props {
 		_ipsec_auth_ok(p)
 	}
 	_explicit_proposals("ipsec")
+	count(groups_r_jusx_vn_000008) == 0
 }
 
 status_r_jusx_vn_000008 := "Open" if not _config_readable
@@ -1131,6 +1505,8 @@ else := "JUSX-VN-000008: Not_a_Finding" if r_jusx_vn_000008
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000008", concat(", ", missing_r_jusx_vn_000008)]) if count(missing_r_jusx_vn_000008) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000008", concat(", ", sort([g | some g in groups_r_jusx_vn_000008]))]) if count(groups_r_jusx_vn_000008) > 0
+
 else := "JUSX-VN-000008: check failed — every IPsec proposal must use hmac-sha-256-128 or stronger (or AES-GCM); every ipsec policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000008 := {
@@ -1145,16 +1521,21 @@ finding_r_jusx_vn_000008 := {
 
 # JUSX-VN-000009 | V-214676 | CAT II | machine
 # reads: security.ipsec.vpn[].ike.ipsec-policy, security.ipsec.policy[]
-missing_r_jusx_vn_000009 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000009 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000009 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000009 := _hidden_in_groups({"security/ipsec/policy", "security/ipsec/vpn"})
+
 r_jusx_vn_000009 if {
 	count(missing_r_jusx_vn_000009) == 0
+	_full
 	count(_ipsec_vpns) > 0
 	every v in _ipsec_vpns {
 		_str_in(v, ["ike", "ipsec-policy"]) in {_name(p) | some p in _ipsec_pols}
 	}
+	count(groups_r_jusx_vn_000009) == 0
 }
 
 status_r_jusx_vn_000009 := "Open" if not _config_readable
@@ -1172,6 +1553,8 @@ else := "JUSX-VN-000009: Not_a_Finding" if r_jusx_vn_000009
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000009", concat(", ", missing_r_jusx_vn_000009)]) if count(missing_r_jusx_vn_000009) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000009", concat(", ", sort([g | some g in groups_r_jusx_vn_000009]))]) if count(groups_r_jusx_vn_000009) > 0
+
 else := "JUSX-VN-000009: check failed — every IPsec VPN must reference a configured IPsec policy"
 
 finding_r_jusx_vn_000009 := {
@@ -1186,17 +1569,22 @@ finding_r_jusx_vn_000009 := {
 
 # JUSX-VN-000010 | V-214677 | CAT I | machine
 # reads: security.ipsec.vpn[].ike.gateway / manual
-missing_r_jusx_vn_000010 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000010 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000010 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000010 := _hidden_in_groups({"security/ike/gateway", "security/ipsec/vpn"})
+
 r_jusx_vn_000010 if {
 	count(missing_r_jusx_vn_000010) == 0
+	_full
 	count(_ipsec_vpns) > 0
 	every v in _ipsec_vpns {
 		_str_in(v, ["ike", "gateway"]) in {_name(g) | some g in _ike_gws}
 		not _get(v, ["manual"])
 	}
+	count(groups_r_jusx_vn_000010) == 0
 }
 
 status_r_jusx_vn_000010 := "Open" if not _config_readable
@@ -1213,6 +1601,8 @@ detail_r_jusx_vn_000010 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000010: Not_a_Finding" if r_jusx_vn_000010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000010", concat(", ", missing_r_jusx_vn_000010)]) if count(missing_r_jusx_vn_000010) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000010", concat(", ", sort([g | some g in groups_r_jusx_vn_000010]))]) if count(groups_r_jusx_vn_000010) > 0
 
 else := "JUSX-VN-000010: check failed — every IPsec VPN must use IKE (ike gateway configured, no manual SA)"
 
@@ -1269,12 +1659,17 @@ missing_r_jusx_vn_000012 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_vn_000012 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000012 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal", "security/pki", "security/pki/ca-profile"})
+
 r_jusx_vn_000012 if {
 	count(missing_r_jusx_vn_000012) == 0
+	_full
 	count(_entries(["security", "pki", "ca-profile"])) > 0
 	every ca in _entries(["security", "pki", "ca-profile"]) {
 		_revocation_on(ca)
 	}
+	count(groups_r_jusx_vn_000012) == 0
 }
 
 default fna_r_jusx_vn_000012 := false
@@ -1288,6 +1683,7 @@ fna_r_jusx_vn_000012 if {
 		not _get(p, ["certificate"])
 		not regex.match("^suiteb", sprintf("%v", [object.get(p, "proposal-set", "")]))
 	}
+	count(groups_r_jusx_vn_000012) == 0
 }
 
 status_r_jusx_vn_000012 := "Open" if not _config_readable
@@ -1309,6 +1705,8 @@ else := "JUSX-VN-000012: Not_a_Finding" if r_jusx_vn_000012
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000012", concat(", ", missing_r_jusx_vn_000012)]) if count(missing_r_jusx_vn_000012) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000012", concat(", ", sort([g | some g in groups_r_jusx_vn_000012]))]) if count(groups_r_jusx_vn_000012) > 0
+
 else := "JUSX-VN-000012: check failed — with PKI authentication, every CA profile must enable revocation-check (crl or ocsp, not disable)"
 
 finding_r_jusx_vn_000012 := {
@@ -1323,16 +1721,21 @@ finding_r_jusx_vn_000012 := {
 
 # JUSX-VN-000013 | V-214680 | CAT II | machine
 # reads: security.ipsec.policy[].perfect-forward-secrecy
-missing_r_jusx_vn_000013 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000013 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000013 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000013 := _hidden_in_groups({"security/ipsec/policy"})
+
 r_jusx_vn_000013 if {
 	count(missing_r_jusx_vn_000013) == 0
+	_full
 	count(_ipsec_pols) > 0
 	every p in _ipsec_pols {
 		_str_in(p, ["perfect-forward-secrecy", "keys"])
 	}
+	count(groups_r_jusx_vn_000013) == 0
 }
 
 status_r_jusx_vn_000013 := "Open" if not _config_readable
@@ -1350,6 +1753,8 @@ else := "JUSX-VN-000013: Not_a_Finding" if r_jusx_vn_000013
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000013", concat(", ", missing_r_jusx_vn_000013)]) if count(missing_r_jusx_vn_000013) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000013", concat(", ", sort([g | some g in groups_r_jusx_vn_000013]))]) if count(groups_r_jusx_vn_000013) > 0
+
 else := "JUSX-VN-000013: check failed — every IPsec policy must set perfect-forward-secrecy keys"
 
 finding_r_jusx_vn_000013 := {
@@ -1364,17 +1769,22 @@ finding_r_jusx_vn_000013 := {
 
 # JUSX-VN-000014 | V-214681 | CAT II | machine
 # reads: security.ipsec.proposal[].protocol, security.ike.gateway[].external-interface, zones host-inbound-traffic
-missing_r_jusx_vn_000014 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000014 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000014 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000014 := _hidden_in_groups({"security/ike/gateway", "security/ipsec/proposal", "security/zones/security-zone"})
+
 r_jusx_vn_000014 if {
 	count(missing_r_jusx_vn_000014) == 0
+	_full
 	_all_in(_ipsec_props, "protocol", {"esp"})
 	count(_ike_gws) > 0
 	every g in _ike_gws {
 		_ike_inbound(g)
 	}
+	count(groups_r_jusx_vn_000014) == 0
 }
 
 status_r_jusx_vn_000014 := "Open" if not _config_readable
@@ -1391,6 +1801,8 @@ detail_r_jusx_vn_000014 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000014: Not_a_Finding" if r_jusx_vn_000014
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000014", concat(", ", missing_r_jusx_vn_000014)]) if count(missing_r_jusx_vn_000014) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000014", concat(", ", sort([g | some g in groups_r_jusx_vn_000014]))]) if count(groups_r_jusx_vn_000014) > 0
 
 else := "JUSX-VN-000014: check failed — every IPsec proposal must use protocol esp, and each IKE gateway's external interface must be in a zone allowing host-inbound-traffic system-services ike"
 
@@ -1443,13 +1855,18 @@ finding_r_jusx_vn_000015 := {
 
 # JUSX-VN-000016 | V-214683 | CAT II | machine
 # reads: security.ike.gateway[].version
-missing_r_jusx_vn_000016 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000016 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000016 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000016 := _hidden_in_groups({"security/ike/gateway"})
+
 r_jusx_vn_000016 if {
 	count(missing_r_jusx_vn_000016) == 0
+	_full
 	_all_in(_ike_gws, "version", {"v2-only"})
+	count(groups_r_jusx_vn_000016) == 0
 }
 
 status_r_jusx_vn_000016 := "Open" if not _config_readable
@@ -1466,6 +1883,8 @@ detail_r_jusx_vn_000016 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000016: Not_a_Finding" if r_jusx_vn_000016
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000016", concat(", ", missing_r_jusx_vn_000016)]) if count(missing_r_jusx_vn_000016) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000016", concat(", ", sort([g | some g in groups_r_jusx_vn_000016]))]) if count(groups_r_jusx_vn_000016) > 0
 
 else := "JUSX-VN-000016: check failed — every IKE gateway must set version v2-only"
 
@@ -1518,14 +1937,19 @@ finding_r_jusx_vn_000017 := {
 
 # JUSX-VN-000018 | V-214685 | CAT II | machine+attestation
 # reads: access.profile[declared].authentication-order
-missing_r_jusx_vn_000018 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"]]; not _collected(p)]
+missing_r_jusx_vn_000018 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000018 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000018 := _hidden_in_groups({"access/profile"})
+
 r_jusx_vn_000018 if {
 	count(missing_r_jusx_vn_000018) == 0
+	_full
 	_vpn_order[0] == "ldap"
 	input.attest.vpn_group_accounts_not_allowed == true
+	count(groups_r_jusx_vn_000018) == 0
 }
 
 status_r_jusx_vn_000018 := "Open" if not _config_readable
@@ -1543,6 +1967,8 @@ else := "JUSX-VN-000018: Not_a_Finding" if r_jusx_vn_000018
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000018", concat(", ", missing_r_jusx_vn_000018)]) if count(missing_r_jusx_vn_000018) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000018", concat(", ", sort([g | some g in groups_r_jusx_vn_000018]))]) if count(groups_r_jusx_vn_000018) > 0
+
 else := "JUSX-VN-000018: check failed — the declared VPN access profile must list ldap first in authentication-order; and input.attest.vpn_group_accounts_not_allowed must be true (group accounts are neither allowed nor configured for VPN logon)"
 
 finding_r_jusx_vn_000018 := {
@@ -1557,15 +1983,20 @@ finding_r_jusx_vn_000018 := {
 
 # JUSX-VN-000019 | V-214686 | CAT I | machine+attestation
 # reads: access.profile[declared].authentication-order
-missing_r_jusx_vn_000019 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"]]; not _collected(p)]
+missing_r_jusx_vn_000019 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000019 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000019 := _hidden_in_groups({"access/profile"})
+
 r_jusx_vn_000019 if {
 	count(missing_r_jusx_vn_000019) == 0
+	_full
 	_vpn_order[0] == "ldap"
 	not "password" in _vpn_order
 	input.attest.vpn_ldap_uses_pki_authentication == true
+	count(groups_r_jusx_vn_000019) == 0
 }
 
 status_r_jusx_vn_000019 := "Open" if not _config_readable
@@ -1583,6 +2014,8 @@ else := "JUSX-VN-000019: Not_a_Finding" if r_jusx_vn_000019
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000019", concat(", ", missing_r_jusx_vn_000019)]) if count(missing_r_jusx_vn_000019) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000019", concat(", ", sort([g | some g in groups_r_jusx_vn_000019]))]) if count(groups_r_jusx_vn_000019) > 0
+
 else := "JUSX-VN-000019: check failed — the declared VPN access profile must list ldap first in authentication-order and must not include password; and input.attest.vpn_ldap_uses_pki_authentication must be true (the LDAP server used by the VPN access profile authenticates users through DoD PKI)"
 
 finding_r_jusx_vn_000019 := {
@@ -1597,13 +2030,18 @@ finding_r_jusx_vn_000019 := {
 
 # JUSX-VN-000021 | V-214688 | CAT II | machine
 # reads: access.profile[declared].authentication-order
-missing_r_jusx_vn_000021 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"]]; not _collected(p)]
+missing_r_jusx_vn_000021 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000021 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000021 := _hidden_in_groups({"access/profile"})
+
 r_jusx_vn_000021 if {
 	count(missing_r_jusx_vn_000021) == 0
+	_full
 	_vpn_order[0] == "ldap"
+	count(groups_r_jusx_vn_000021) == 0
 }
 
 status_r_jusx_vn_000021 := "Open" if not _config_readable
@@ -1621,6 +2059,8 @@ else := "JUSX-VN-000021: Not_a_Finding" if r_jusx_vn_000021
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000021", concat(", ", missing_r_jusx_vn_000021)]) if count(missing_r_jusx_vn_000021) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000021", concat(", ", sort([g | some g in groups_r_jusx_vn_000021]))]) if count(groups_r_jusx_vn_000021) > 0
+
 else := "JUSX-VN-000021: check failed — the declared VPN access profile must list ldap first in authentication-order"
 
 finding_r_jusx_vn_000021 := {
@@ -1635,16 +2075,21 @@ finding_r_jusx_vn_000021 := {
 
 # JUSX-VN-000022 | V-214689 | CAT II | machine
 # reads: security.ike.gateway[].dead-peer-detection
-missing_r_jusx_vn_000022 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000022 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000022 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000022 := _hidden_in_groups({"security/ike/gateway"})
+
 r_jusx_vn_000022 if {
 	count(missing_r_jusx_vn_000022) == 0
+	_full
 	count(_ike_gws) > 0
 	every g in _ike_gws {
 		_get(g, ["dead-peer-detection"])
 	}
+	count(groups_r_jusx_vn_000022) == 0
 }
 
 status_r_jusx_vn_000022 := "Open" if not _config_readable
@@ -1661,6 +2106,8 @@ detail_r_jusx_vn_000022 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000022: Not_a_Finding" if r_jusx_vn_000022
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000022", concat(", ", missing_r_jusx_vn_000022)]) if count(missing_r_jusx_vn_000022) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000022", concat(", ", sort([g | some g in groups_r_jusx_vn_000022]))]) if count(groups_r_jusx_vn_000022) > 0
 
 else := "JUSX-VN-000022: check failed — every IKE gateway must configure dead-peer-detection"
 
@@ -1724,15 +2171,20 @@ finding_r_jusx_vn_000023 := {
 
 # JUSX-VN-000024 | V-214691 | CAT II | machine
 # reads: security.ike.proposal[].encryption-algorithm, authentication-method
-missing_r_jusx_vn_000024 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000024 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000024 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000024 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal"})
+
 r_jusx_vn_000024 if {
 	count(missing_r_jusx_vn_000024) == 0
+	_full
 	_all_in(_ike_props, "encryption-algorithm", {"aes-256-cbc", "aes-256-gcm"})
 	_all_in(_ike_props, "authentication-method", {"rsa-signatures", "ecdsa-signatures-256", "ecdsa-signatures-384"})
 	_explicit_proposals("ike")
+	count(groups_r_jusx_vn_000024) == 0
 }
 
 status_r_jusx_vn_000024 := "Open" if not _config_readable
@@ -1750,6 +2202,8 @@ else := "JUSX-VN-000024: Not_a_Finding" if r_jusx_vn_000024
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000024", concat(", ", missing_r_jusx_vn_000024)]) if count(missing_r_jusx_vn_000024) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000024", concat(", ", sort([g | some g in groups_r_jusx_vn_000024]))]) if count(groups_r_jusx_vn_000024) > 0
+
 else := "JUSX-VN-000024: check failed — every IKE proposal must use AES-256 and a FIPS-validated certificate authentication-method (rsa / ecdsa signatures); every ike policy must name explicit proposals (no proposal-set)"
 
 finding_r_jusx_vn_000024 := {
@@ -1764,17 +2218,22 @@ finding_r_jusx_vn_000024 := {
 
 # JUSX-VN-000025 | V-214692 | CAT I | machine
 # reads: security.ike.proposal[].authentication-algorithm
-missing_r_jusx_vn_000025 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000025 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000025 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000025 := _hidden_in_groups({"security/ike/policy", "security/ike/proposal"})
+
 r_jusx_vn_000025 if {
 	count(missing_r_jusx_vn_000025) == 0
+	_full
 	count(_ike_props) > 0
 	every p in _ike_props {
 		_ike_auth_ok(p)
 	}
 	_explicit_proposals("ike")
+	count(groups_r_jusx_vn_000025) == 0
 }
 
 status_r_jusx_vn_000025 := "Open" if not _config_readable
@@ -1791,6 +2250,8 @@ detail_r_jusx_vn_000025 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000025: Not_a_Finding" if r_jusx_vn_000025
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000025", concat(", ", missing_r_jusx_vn_000025)]) if count(missing_r_jusx_vn_000025) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000025", concat(", ", sort([g | some g in groups_r_jusx_vn_000025]))]) if count(groups_r_jusx_vn_000025) > 0
 
 else := "JUSX-VN-000025: check failed — every IKE proposal authentication-algorithm must be sha1 or stronger (sha-256/384/512); every ike policy must name explicit proposals (no proposal-set)"
 
@@ -1880,17 +2341,22 @@ finding_r_jusx_vn_000027 := {
 
 # JUSX-VN-000028 | V-214695 | CAT II | machine
 # reads: security.dynamic-vpn.clients[].remote-protected-resources[]
-missing_r_jusx_vn_000028 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000028 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000028 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000028 := _hidden_in_groups({"security/dynamic-vpn", "security/dynamic-vpn/clients", "security/remote-access"})
+
 r_jusx_vn_000028 if {
 	count(missing_r_jusx_vn_000028) == 0
+	_full
 	clients := _entries(["security", "dynamic-vpn", "clients"])
 	count(clients) > 0
 	every c in clients {
 		"0.0.0.0/0" in {_name(x) | some x in _entries_in(c, ["remote-protected-resources"])}
 	}
+	count(groups_r_jusx_vn_000028) == 0
 }
 
 default fna_r_jusx_vn_000028 := false
@@ -1899,6 +2365,7 @@ fna_r_jusx_vn_000028 if {
 	_na_evidence
 	not _set(["security", "dynamic-vpn"])
 	not _set(["security", "remote-access"])
+	count(groups_r_jusx_vn_000028) == 0
 }
 
 status_r_jusx_vn_000028 := "Open" if not _config_readable
@@ -1920,6 +2387,8 @@ else := "JUSX-VN-000028: Not_a_Finding" if r_jusx_vn_000028
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000028", concat(", ", missing_r_jusx_vn_000028)]) if count(missing_r_jusx_vn_000028) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000028", concat(", ", sort([g | some g in groups_r_jusx_vn_000028]))]) if count(groups_r_jusx_vn_000028) > 0
+
 else := "JUSX-VN-000028: check failed — every dynamic-vpn client configuration must list remote-protected-resources 0.0.0.0/0 (no split tunnel)"
 
 finding_r_jusx_vn_000028 := {
@@ -1933,17 +2402,23 @@ finding_r_jusx_vn_000028 := {
 }
 
 # JUSX-VN-000031 | V-214696 | CAT II | machine
-# reads: security.ipsec.vpn[].no-anti-replay
-missing_r_jusx_vn_000031 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+# reads: security.ipsec.vpn[].ike.no-anti-replay
+missing_r_jusx_vn_000031 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000031 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000031 := _hidden_in_groups({"security/ipsec/vpn"})
+
 r_jusx_vn_000031 if {
 	count(missing_r_jusx_vn_000031) == 0
+	_full
 	count(_ipsec_vpns) > 0
 	every v in _ipsec_vpns {
 		not _get(v, ["no-anti-replay"])
+		not _get(v, ["ike", "no-anti-replay"])
 	}
+	count(groups_r_jusx_vn_000031) == 0
 }
 
 status_r_jusx_vn_000031 := "Open" if not _config_readable
@@ -1960,6 +2435,8 @@ detail_r_jusx_vn_000031 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000031: Not_a_Finding" if r_jusx_vn_000031
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000031", concat(", ", missing_r_jusx_vn_000031)]) if count(missing_r_jusx_vn_000031) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000031", concat(", ", sort([g | some g in groups_r_jusx_vn_000031]))]) if count(groups_r_jusx_vn_000031) > 0
 
 else := "JUSX-VN-000031: check failed — no IPsec VPN may set no-anti-replay (anti-replay is on by default)"
 

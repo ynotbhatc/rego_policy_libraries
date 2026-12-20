@@ -54,7 +54,7 @@ _ex_holes(t, k, pk) := _rt_excepts(t, k) | {x | some e in _rt_raw(_rt_from(t), [
 
 # the term's only match conditions are among ks
 _ex_pure(t, ks) if {
-	every k, _ in _rt_from(t) {
+	every k in _rt_conditions(t) {
 		k in ks
 	}
 }
@@ -69,9 +69,9 @@ _ex_blanket(t) if {
 
 _ex_blanket(t) if {
 	_rt_permits(t)
-	fr := _rt_from(t)
-	count(fr) > 0
-	every k, _ in fr {
+	ks := _rt_conditions(t)
+	count(ks) > 0
+	every k in ks {
 		k in _ex_addr_keys
 		_ex_any_only(t, k)
 	}

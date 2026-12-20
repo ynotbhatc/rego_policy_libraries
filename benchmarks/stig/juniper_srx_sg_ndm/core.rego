@@ -26,11 +26,16 @@ package stig.juniper_srx_sg_ndm.core
 # "<STIG-ID>: evidence missing — <field> not collected"; attestations are Open until
 # input.attest.<key> is true. Input contract (gen_juniper.py docstring):
 #   Juniper input contract (one evaluation per device):
-#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" from
-#                                    `show configuration | display inheritance no-comments | display json`
-#                                    (junipernetworks.junos.junos_command, or junos_config/junos_facts with
-#                                    config_format=json). display inheritance resolves apply-groups, so settings
-#                                    that live in groups are seen; without it they are not (and the rule fails).
+#     input.config                 : the Junos configuration tree as JSON — the object under "configuration" — with
+#                                    configuration groups resolved: NETCONF <get-configuration inherit="inherit"
+#                                    format="json"> (junipernetworks.junos.junos_rpc), or on the CLI
+#                                    `show configuration | display inheritance no-comments | display json`. The
+#                                    result holds no apply-groups. Where one is still there, a rule that passes
+#                                    when a setting is absent stays Open if an applied group says anything about
+#                                    what it reads, and names the group; the other rules read the tree as it is.
+#                                    NOT readable: the output of `set system export-format json verbose` (every
+#                                    object a list, values under "data"); every rule stays Open. Fetch it again
+#                                    with `set system export-format json ietf`, the default from Junos 16.1.
 #                                    Named lists are arrays of {"name": ...}; presence flags are [null]; integers
 #                                    may be numbers or decimal strings (converted, never defaulted). Elements
 #                                    marked "@": {"inactive": true} (or "@<leaf>": {"inactive": true}) do not count.
@@ -59,9 +64,11 @@ _collected(path) if object.get(input, path, null) != null
 
 # ── readability of input.config: one document-level gate. Every status below depends on it, so an unreadable
 # configuration leaves no rule Not_a_Finding or Not_Applicable, absence rules and Not_Applicable clauses included.
-# Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
-# boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
-# a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
+# _read_shapes states what IS readable: for every path the rules of this module read, the kinds of value their readers
+# handle. Anything else at such a path makes the configuration unreadable; a path no rule reads does not matter. The table
+# is derived from the rules below at generation (tools/stig_generators/gen_juniper_shapes.py), not kept by hand.
+# Both documented forms are readable: `show configuration | display json` ([null] for a statement without a value, "@"
+# attributes) and the simplified object form (true or {} for a statement without a value).
 _config_readable if {
 	is_object(input.config)
 	count(_unreadable_paths) == 0
@@ -75,71 +82,123 @@ _unreadable_paths contains "config" if {
 	not is_object(c)
 }
 
-_unreadable_paths contains _cfg_path(p, k) if {
+_unreadable_paths contains _cfg_path(p) if {
+	some [p, pattern, x] in _read_values
+	not _readable_at(pattern, x)
+}
+
+# Every value at a path the rules read, as [path, pattern, value]: found by going down from the configuration one level at
+# a time (_level_1, _level_2 ...), only where _read_shapes has the next step. A pattern is the steps joined with "/", with
+# 0 for any entry of a list and "*" for any key.
+_level_1 := [[[key], key, v] |
 	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
+	some key, v in input.config
+	_read_shapes[key]
+]
+
+_below(level) := array.concat(
+	array.concat(
+		[[array.concat(p, [key]), pattern, v] |
+			some [p, parent, x] in level
+			is_object(x)
+			some key, v in x
+			pattern := concat("/", [parent, key])
+			_read_shapes[pattern]
+		],
+		[[array.concat(p, [i]), pattern, v] |
+			some [p, parent, x] in level
+			is_array(x)
+			x != [null]
+			pattern := concat("/", [parent, "0"])
+			_read_shapes[pattern]
+			some i, v in x
+		],
+	),
+	[[array.concat(p, [key]), pattern, v] |
+		some [p, parent, x] in level
+		some step, except in _any_key_steps[parent]
+		is_object(x)
+		some key, v in x
+		not startswith(key, "@")
+		not key in except
+		pattern := concat("/", [parent, step])
+	],
+)
+
+# the usual case first: a value of a kind the rules read, with its identifier where they need one
+_readable_at(pattern, x) if {
+	not x in _special_values
+	type_name(x) in _read_shapes[pattern]
+	not _unnamed(pattern, x)
+	not _empty_row(pattern, x)
+}
+
+_readable_at(pattern, x) if _special_kinds[json.marshal(x)] in _read_shapes[pattern]
+
+# Values whose type does not say what they are: [null] is Junos' statement without a value, {} and [] hold nothing, and the
+# simplified form writes a statement without a value as true. Null, false and "" are never readable.
+_special_values := {null, false, true, "", [null], [], {}}
+
+_special_kinds := {"[null]": "flag", "[]": "empty array", "{}": "empty object", "true": "true"}
+
+# an entry the rules find by its identifier (name; list_name or address where the rules read those) must carry one
+_unnamed(pattern, x) if {
+	ids := _entry_identifiers[pattern]
 	is_object(x)
-	some k, v in x
-	not startswith(k, "@")
-	_unreadable_member(k, v)
+	count([k | some k in ids; _ident_ok(object.get(x, k, null))]) == 0
 }
 
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	not _in_attr(p)
-	is_array(x)
-	some i, v in x
-	_unreadable_element(x, v)
+# an entry of a list says something besides its "@" attributes
+_empty_row(pattern, x) if {
+	object.keys(x) == {"@"}
+	endswith(pattern, "/0")
 }
 
-# Junos attribute objects: every key that starts with "@" ("@", "@name", "@host-name") and everything under it
-# (protect, comment, active, inactive, "@key": [null, {"inactive": true}] for one value of a list) is not configuration
-_in_attr(p) if {
-	some s in p
-	is_string(s)
-	startswith(s, "@")
+_ident_ok(v) if {
+	is_string(v)
+	v != ""
 }
 
-_unreadable_member(_, v) if v == null
+_ident_ok(v) if is_number(v)
 
-_unreadable_member(k, v) if {
-	is_boolean(v)
-	not k in {"inactive", "active"}
-}
-
-_unreadable_member(k, v) if {
-	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
-	not _ident_ok(v)
-	not _named_list(k, v)
-}
-
-# `name` is also the keyword of a few named lists (routing-options transport-class name): a list of objects, each named
-_named_list("name", v) if {
-	is_array(v)
-	count(v) > 0
-	every e in v { _ident_ok(e.name) }
-}
-
-# What an attribute object says about activation decides whether the statement counts, so it must be readable: `inactive`
-# a boolean, `active` true. The same holds for the per-value form ("@key": [null, {"inactive": true}]); the rules read a
-# list of values whole, so under a key they read one switched-off value leaves the list unreadable for them.
-_unreadable_paths contains _cfg_path(p, k) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
+# Junos attribute objects ("@" inside a container, "@<leaf>" beside a leaf) are not configuration, but what they say about
+# activation decides whether a statement counts, so at a path the rules read it must be readable: `inactive` a boolean,
+# `active` true. A list of values has one entry per value ("@key": [null, {"comment": "..."}]); the
+# rules read such a list whole, so one switched-off value leaves it unreadable for them.
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, pattern, x] in _read_containers
 	is_object(x)
-	not _in_attr(p)
 	some k, v in x
 	startswith(k, "@")
-	not _attribute_ok(k, v)
+	some marked in _marked(pattern, k)
+	not _attribute_ok(marked, k, v)
 }
 
-_attribute_ok(_, v) if _markers_ok(v)
+_read_containers := array.concat([[[], "", input.config]], _read_values)
 
-_attribute_ok(k, v) if {
+# the pattern of the statement an attribute object belongs to
+_marked(pattern, "@") := {pattern} if pattern != ""
+
+_marked("", k) := {key | key := substring(k, 1, -1); _read_shapes[key]} if k != "@"
+
+_marked(pattern, k) := {x |
+	some step in _steps_for(pattern, substring(k, 1, -1))
+	x := concat("/", [pattern, step])
+	_read_shapes[x]
+} if {
+	k != "@"
+	pattern != ""
+}
+
+_steps_for(pattern, key) := {key} | {step | some step, except in _any_key_steps[pattern]; not key in except}
+
+_attribute_ok(_, _, v) if _markers_ok(v)
+
+_attribute_ok(pattern, k, v) if {
+	k != "@"
+	"array" in _read_shapes[pattern]
 	is_array(v)
-	every e in v { _value_marker_ok(k, e) }
+	every e in v { _value_marker_ok(e) }
 }
 
 _markers_ok(v) if {
@@ -164,142 +223,535 @@ _marker_readable(k, w) if {
 	w == false
 }
 
-_value_marker_ok(_, e) if e == null
+_value_marker_ok(e) if e == null
 
-_value_marker_ok(k, e) if {
+_value_marker_ok(e) if {
 	_markers_ok(e)
-	not _switched_off_value(k, e)
+	object.get(e, "inactive", false) == false
 }
 
-_switched_off_value(k, e) if {
-	e.inactive == true
-	substring(k, 1, -1) in _value_list_keys
+_cfg_path(p) := concat(".", [sprintf("%v", [s]) | some s in p])
+
+# derived from the rules of this module: path -> the kinds of value its readers handle
+_read_shapes := {
+	"chassis": {"empty object", "flag", "object"},
+	"chassis/cluster/0": {"number", "object", "string"},
+	"chassis/cluster": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"firewall": {"empty object", "flag", "object"},
+	"firewall/family": {"empty object", "flag", "object"},
+	"firewall/family/inet": {"empty object", "flag", "object"},
+	"firewall/family/inet/filter": {"empty array", "array"},
+	"firewall/family/inet/filter/0": {"object"},
+	"firewall/family/inet/filter/0/name": {"number", "string"},
+	"firewall/family/inet6": {"empty object", "flag", "object"},
+	"firewall/family/inet6/filter": {"empty array", "array"},
+	"firewall/family/inet6/filter/0": {"object"},
+	"firewall/family/inet6/filter/0/name": {"number", "string"},
+	"firewall/filter": {"empty array", "array"},
+	"firewall/filter/0": {"object"},
+	"firewall/filter/0/name": {"number", "string"},
+	"interfaces": {"empty object", "flag", "object"},
+	"interfaces/interface": {"empty array", "array"},
+	"interfaces/interface/0": {"object"},
+	"interfaces/interface/0/name": {"number", "string"},
+	"interfaces/interface/0/unit": {"empty array", "array"},
+	"interfaces/interface/0/unit/0": {"object"},
+	"interfaces/interface/0/unit/0/name": {"number", "string"},
+	"interfaces/interface/0/unit/0/family": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet/filter": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input": {"empty object", "flag", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input/filter-name": {"string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list": {"empty array", "array", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list/0": {"string"},
+	"interfaces/interface/0/unit/0/family/inet6": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet6/filter": {"empty object", "flag", "object"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input": {"empty object", "flag", "object", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input/filter-name": {"string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list": {"empty array", "array", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/0": {"string"},
+	"security": {"empty object", "flag", "object"},
+	"security/zones": {"empty object", "flag", "object"},
+	"security/zones/functional-zone": {"empty object", "flag", "object"},
+	"security/zones/functional-zone/management": {"empty object", "flag", "object"},
+	"security/zones/functional-zone/management/host-inbound-traffic": {"empty object", "flag", "object"},
+	"security/zones/functional-zone/management/host-inbound-traffic/system-services": {"empty array", "array"},
+	"security/zones/functional-zone/management/host-inbound-traffic/system-services/0": {"object"},
+	"security/zones/functional-zone/management/host-inbound-traffic/system-services/0/name": {"number", "string"},
+	"security/zones/functional-zone/management/interfaces": {"empty array", "array"},
+	"security/zones/functional-zone/management/interfaces/0": {"object"},
+	"security/zones/functional-zone/management/interfaces/0/name": {"number", "string"},
+	"security/zones/functional-zone/management/interfaces/0/host-inbound-traffic": {"empty object", "flag", "object"},
+	"security/zones/functional-zone/management/interfaces/0/host-inbound-traffic/system-services": {"empty array", "array"},
+	"security/zones/functional-zone/management/interfaces/0/host-inbound-traffic/system-services/0": {"object"},
+	"security/zones/functional-zone/management/interfaces/0/host-inbound-traffic/system-services/0/name": {"number", "string"},
+	"security/zones/security-zone": {"empty array", "array"},
+	"security/zones/security-zone/0": {"object"},
+	"security/zones/security-zone/0/name": {"number", "string"},
+	"security/zones/security-zone/0/host-inbound-traffic": {"empty object", "flag", "object"},
+	"security/zones/security-zone/0/host-inbound-traffic/system-services": {"empty array", "array"},
+	"security/zones/security-zone/0/host-inbound-traffic/system-services/0": {"object"},
+	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/name": {"number", "string"},
+	"security/zones/security-zone/0/interfaces": {"empty array", "array"},
+	"security/zones/security-zone/0/interfaces/0": {"object"},
+	"security/zones/security-zone/0/interfaces/0/name": {"number", "string"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic": {"empty object", "flag", "object"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services": {"empty array", "array"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0": {"object"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/name": {"number", "string"},
+	"snmp": {"empty object", "flag", "object"},
+	"snmp/community": {"empty array", "array"},
+	"snmp/community/0": {"object"},
+	"snmp/community/0/name": {"number", "string"},
+	"snmp/trap-group": {"empty array", "array"},
+	"snmp/trap-group/0": {"object"},
+	"snmp/trap-group/0/name": {"number", "string"},
+	"snmp/trap-group/0/categories": {"empty object", "flag", "object"},
+	"snmp/trap-group/0/categories/chassis": {"empty object", "flag", "object", "true"},
+	"snmp/v3": {"empty object", "flag", "object"},
+	"snmp/v3/notify-filter": {"empty array", "array"},
+	"snmp/v3/notify-filter/0": {"object"},
+	"snmp/v3/notify-filter/0/name": {"number", "string"},
+	"snmp/v3/notify-filter/0/oid": {"empty array", "array"},
+	"snmp/v3/notify-filter/0/oid/0": {"object"},
+	"snmp/v3/notify-filter/0/oid/0/include": {"empty object", "flag", "object", "true"},
+	"snmp/v3/notify-filter/0/oid/0/name": {"number", "string"},
+	"snmp/v3/target-parameters": {"empty array", "array"},
+	"snmp/v3/target-parameters/0": {"object"},
+	"snmp/v3/target-parameters/0/name": {"number", "string"},
+	"snmp/v3/target-parameters/0/parameters": {"empty object", "flag", "object"},
+	"snmp/v3/target-parameters/0/parameters/message-processing-model": {"string"},
+	"snmp/v3/target-parameters/0/parameters/security-level": {"string"},
+	"snmp/v3/usm": {"empty object", "flag", "object"},
+	"snmp/v3/usm/local-engine": {"empty object", "flag", "object"},
+	"snmp/v3/usm/local-engine/user": {"empty array", "array"},
+	"snmp/v3/usm/local-engine/user/0": {"object"},
+	"snmp/v3/usm/local-engine/user/0/name": {"number", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-md5/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-md5": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-none/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-none": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha224/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha224": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha256/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha256": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha384/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha384": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha512/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha512": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/privacy-aes128/0": {"number", "object", "string"},
+	"snmp/v3/usm/local-engine/user/0/privacy-aes128": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"snmp/v3/usm/remote-engine/0": {"number", "object", "string"},
+	"snmp/v3/usm/remote-engine": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system": {"empty object", "flag", "object"},
+	"system/authentication-order": {"empty array", "array", "string"},
+	"system/authentication-order/0": {"string"},
+	"system/internet-options": {"empty object", "flag", "object"},
+	"system/internet-options/icmpv4-rate-limit": {"empty object", "flag", "object"},
+	"system/internet-options/icmpv4-rate-limit/packet-rate": {"number", "string"},
+	"system/internet-options/icmpv6-rate-limit": {"empty object", "flag", "object"},
+	"system/internet-options/icmpv6-rate-limit/packet-rate": {"number", "string"},
+	"system/internet-options/no-ipip-path-mtu-discovery": {"empty object", "flag", "object", "true"},
+	"system/internet-options/no-ipv6-path-mtu-discovery": {"empty object", "flag", "object", "true"},
+	"system/internet-options/no-source-quench": {"empty object", "flag", "object", "true"},
+	"system/internet-options/no-tcp-reset": {"empty object", "flag", "object", "string"},
+	"system/internet-options/no-tcp-reset/drop-all-tcp": {"empty object", "flag", "object", "true"},
+	"system/internet-options/tcp-drop-synfin-set": {"empty object", "flag", "object", "true"},
+	"system/login": {"empty object", "flag", "object"},
+	"system/login/class": {"empty array", "array"},
+	"system/login/class/0": {"object"},
+	"system/login/class/0/deny-commands": {"string"},
+	"system/login/class/0/idle-timeout": {"number", "string"},
+	"system/login/class/0/name": {"number", "string"},
+	"system/login/class/0/permissions": {"empty array", "array"},
+	"system/login/class/0/permissions/0": {"string"},
+	"system/login/message": {"string"},
+	"system/login/password": {"empty object", "flag", "object"},
+	"system/login/password/change-type": {"string"},
+	"system/login/password/format": {"string"},
+	"system/login/password/minimum-length": {"number", "string"},
+	"system/login/password/minimum-lower-cases": {"number", "string"},
+	"system/login/password/minimum-numerics": {"number", "string"},
+	"system/login/password/minimum-punctuations": {"number", "string"},
+	"system/login/password/minimum-upper-cases": {"number", "string"},
+	"system/login/retry-options": {"empty object", "flag", "object"},
+	"system/login/retry-options/tries-before-disconnect": {"number", "string"},
+	"system/login/user": {"empty array", "array"},
+	"system/login/user/0": {"object"},
+	"system/login/user/0/authentication/0": {"number", "object", "string"},
+	"system/login/user/0/authentication": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/login/user/0/class": {"string"},
+	"system/login/user/0/name": {"number", "string"},
+	"system/max-configuration-rollbacks": {"number", "string"},
+	"system/no-ping-record-route": {"empty object", "flag", "object", "true"},
+	"system/no-ping-time-stamp": {"empty object", "flag", "object", "true"},
+	"system/no-redirects": {"empty object", "flag", "object", "true"},
+	"system/ntp": {"empty object", "flag", "object"},
+	"system/ntp/server": {"empty array", "array"},
+	"system/ntp/server/0": {"object"},
+	"system/ntp/server/0/name": {"number", "string"},
+	"system/radius-server": {"empty array", "array"},
+	"system/radius-server/0": {"object"},
+	"system/radius-server/0/name": {"number", "string"},
+	"system/services": {"empty object", "flag", "object"},
+	"system/services/ftp/0": {"number", "object", "string"},
+	"system/services/ftp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/ssh": {"empty object", "flag", "object"},
+	"system/services/ssh/ciphers": {"empty array", "array", "string"},
+	"system/services/ssh/ciphers/0": {"string"},
+	"system/services/ssh/client-alive-count-max": {"number", "string"},
+	"system/services/ssh/client-alive-interval": {"number", "string"},
+	"system/services/ssh/connection-limit": {"number", "string"},
+	"system/services/ssh/key-exchange": {"empty array", "array", "string"},
+	"system/services/ssh/key-exchange/0": {"string"},
+	"system/services/ssh/macs": {"empty array", "array", "string"},
+	"system/services/ssh/macs/0": {"string"},
+	"system/services/ssh/no-tcp-forwarding": {"empty object", "flag", "object", "true"},
+	"system/services/ssh/protocol-version": {"empty array", "array", "string"},
+	"system/services/ssh/protocol-version/0": {"string"},
+	"system/services/ssh/root-login": {"string"},
+	"system/services/telnet/0": {"number", "object", "string"},
+	"system/services/telnet": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/services/web-management/0": {"number", "object", "string"},
+	"system/services/web-management": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/syslog": {"empty object", "flag", "object"},
+	"system/syslog/archive": {"empty object", "flag", "object"},
+	"system/syslog/archive/size": {"number", "string"},
+	"system/syslog/console": {"empty array", "empty object", "flag", "array", "object"},
+	"system/syslog/console/0": {"object"},
+	"system/syslog/console/0/alert": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/0/any": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/0/critical": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/0/emergency": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/0/error": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/0/name": {"number", "string"},
+	"system/syslog/console/0/notice": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/0/warning": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/contents": {"empty array", "array"},
+	"system/syslog/console/contents/0": {"object"},
+	"system/syslog/console/contents/0/alert": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/contents/0/any": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/contents/0/critical": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/contents/0/emergency": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/contents/0/error": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/contents/0/name": {"number", "string"},
+	"system/syslog/console/contents/0/notice": {"empty object", "flag", "object", "true"},
+	"system/syslog/console/contents/0/warning": {"empty object", "flag", "object", "true"},
+	"system/syslog/file": {"empty array", "array"},
+	"system/syslog/file/0": {"object"},
+	"system/syslog/file/0/name": {"number", "string"},
+	"system/syslog/file/0/archive": {"empty object", "flag", "object"},
+	"system/syslog/file/0/archive/size": {"number", "string"},
+	"system/syslog/file/0/contents": {"empty array", "array"},
+	"system/syslog/file/0/contents/0": {"object"},
+	"system/syslog/file/0/contents/0/alert": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/any": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/critical": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/emergency": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/error": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/name": {"number", "string"},
+	"system/syslog/file/0/contents/0/notice": {"empty object", "flag", "object", "true"},
+	"system/syslog/file/0/contents/0/warning": {"empty object", "flag", "object", "true"},
+	"system/syslog/host": {"empty array", "array"},
+	"system/syslog/host/0": {"object"},
+	"system/syslog/host/0/contents": {"empty array", "array"},
+	"system/syslog/host/0/contents/0": {"object"},
+	"system/syslog/host/0/contents/0/alert": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/any": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/critical": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/emergency": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/error": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/name": {"number", "string"},
+	"system/syslog/host/0/contents/0/notice": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/contents/0/warning": {"empty object", "flag", "object", "true"},
+	"system/syslog/host/0/name": {"number", "string"},
+	"system/syslog/user": {"empty array", "array"},
+	"system/syslog/user/0": {"object"},
+	"system/syslog/user/0/contents": {"empty array", "array"},
+	"system/syslog/user/0/contents/0": {"object"},
+	"system/syslog/user/0/contents/0/alert": {"empty object", "flag", "object", "true"},
+	"system/syslog/user/0/contents/0/any": {"empty object", "flag", "object", "true"},
+	"system/syslog/user/0/contents/0/critical": {"empty object", "flag", "object", "true"},
+	"system/syslog/user/0/contents/0/emergency": {"empty object", "flag", "object", "true"},
+	"system/syslog/user/0/contents/0/error": {"empty object", "flag", "object", "true"},
+	"system/syslog/user/0/contents/0/info": {"empty object", "flag", "object", "true"},
+	"system/syslog/user/0/contents/0/name": {"number", "string"},
+	"system/syslog/user/0/contents/0/notice": {"empty object", "flag", "object", "true"},
+	"system/syslog/user/0/contents/0/warning": {"empty object", "flag", "object", "true"},
+	"system/syslog/user/0/name": {"number", "string"},
+	"system/tacplus-server": {"empty array", "array"},
+	"system/tacplus-server/0": {"object"},
+	"system/tacplus-server/0/name": {"number", "string"},
+	"system/time-zone": {"string"},
+	"version": {"string"},
 }
 
-_unreadable_member("key", v) if {
-	not is_array(v)
-	not is_object(v)
-	not _ident_ok(v)
+# entries that the rules find by an identifier: path -> the keys that can carry it
+_entry_identifiers := {
+	"firewall/family/inet/filter/0": ["name"],
+	"firewall/family/inet6/filter/0": ["name"],
+	"firewall/filter/0": ["name"],
+	"interfaces/interface/0": ["name"],
+	"security/zones/functional-zone/management/host-inbound-traffic/system-services/0": ["name"],
+	"security/zones/functional-zone/management/interfaces/0/host-inbound-traffic/system-services/0": ["name"],
+	"security/zones/security-zone/0/host-inbound-traffic/system-services/0": ["name"],
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0": ["name"],
+	"snmp/v3/notify-filter/0/oid/0": ["name"],
+	"system/login/class/0": ["name"],
+	"system/login/user/0": ["name"],
+	"system/syslog/console/0": ["name"],
+	"system/syslog/console/contents/0": ["name"],
+	"system/syslog/file/0/contents/0": ["name"],
+	"system/syslog/host/0": ["name"],
+	"system/syslog/host/0/contents/0": ["name"],
+	"system/syslog/user/0": ["name"],
+	"system/syslog/user/0/contents/0": ["name"],
 }
 
-_unreadable_member("key", v) if v == {}
+# objects the rules read under every key: pattern -> {step: the keys it leaves out}
+_any_key_steps := {}
 
-_unreadable_member("key", v) if v == []
+_level_2 := _below(_level_1)
 
-_unreadable_element(x, v) if {
-	v == null
-	count(x) != 1
-}
+_level_3 := _below(_level_2)
 
-_unreadable_element(_, v) if is_boolean(v)
+_level_4 := _below(_level_3)
 
-_unreadable_element(_, v) if v == ""
+_level_5 := _below(_level_4)
 
-_unreadable_element(_, v) if {
-	is_object(v)
-	not _cfg_has_value(v)
-}
+_level_6 := _below(_level_5)
 
-_unreadable_element(x, v) if {
-	v != null
-	not is_object(v)
-	some w in x
-	is_object(w)
-}
+_level_7 := _below(_level_6)
 
-_ident_ok(v) if {
-	is_string(v)
-	v != ""
-}
+_level_8 := _below(_level_7)
 
-# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
-# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
-# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
-# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
-_value_list_keys := {"authentication-order", "ciphers", "destination-address", "input-list", "key-exchange", "macs", "member", "protocol-version", "source-address", "trusted-key"}
+_level_9 := _below(_level_8)
 
-_unreadable_paths contains _cfg_path(p, i) if {
-	is_object(input.config)
-	walk(input.config, [p, x])
-	count(p) > 0
-	not _in_attr(p)
-	p[count(p) - 1] in _value_list_keys
-	is_array(x)
-	some i, v in x
-	not _value_ok(v)
-	not _flag_null(p, x, v)
-}
+_level_10 := _below(_level_9)
 
-# [null] as the whole value is Junos' valueless statement. Under a key the rules read as a list of values it is damage,
-# except where the same word is also a statement of its own: `infinity` (spt-threshold infinity), the `interface` of
-# source-nat (`source-nat interface;`) and a protocol under `protocols` (`protocols { rip; }`)
-_flag_null_keys := {"infinity"}
-
-_flag_null_parents := {"source-nat", "protocols", "family"}
-
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	p[count(p) - 1] in _flag_null_keys
-}
-
-_flag_null(p, x, v) if {
-	v == null
-	count(x) == 1
-	_parent_key(p) in _flag_null_parents
-}
-
-_parent_key(p) := ks[count(ks) - 1] if {
-	ks := [s | some s in array.slice(p, 0, count(p) - 1); is_string(s)]
-	count(ks) > 0
-}
-
-_value_ok(v) if {
-	is_string(v)
-	v != ""
-}
-
-_value_ok(v) if is_number(v)
-
-_value_ok(v) if {
-	is_object(v)
-	_ident_ok(object.get(v, "name", null))
-}
-
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "list_name", null))
-}
-
-# route-filter and source-address-filter entries carry their prefix as "address"
-_value_ok(v) if {
-	is_object(v)
-	not "name" in object.keys(v)
-	_ident_ok(object.get(v, "address", null))
-}
-
-_ident_ok(v) if is_number(v)
-
-# an object has a leaf that is not null
-_cfg_has_value(v) if {
-	walk(v, [_, y])
-	not is_object(y)
-	not is_array(y)
-	y != null
-}
-
-_cfg_path(p, k) := concat(".", array.concat([sprintf("%v", [s]) | some s in p], [sprintf("%v", [k])]))
+_read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _level_5, _level_6, _level_7, _level_8, _level_9, _level_10]; some x in level]
 
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
-# (and a real Junos tree: an empty tree reported as whole is not evidence that anything is absent)
+# (and a real Junos tree: an empty or deactivated system stanza is not evidence that anything is absent)
 _full if {
 	input.collection_status.config == "ok"
-	is_object(_cfg.system)
-	count(object.keys(_cfg.system)) > 0
+	_has_statement(_at(["system"]))
 }
+
+# ── configuration groups ─────────────────────────────────────────────────────────────────────────
+# With inheritance resolved (<get-configuration inherit="inherit">) Junos puts the statements of applied groups where they take
+# effect, and the output holds no groups, apply-groups or apply-groups-except. A tree that still holds an apply-groups is
+# not resolved: what its groups say stands where no rule looks. Whether a group changes what a rule reads is not worked out
+# here (wildcards, exceptions and order decide that on the device). A rule that absence can help stays Open when an applied
+# group says anything at, above or below a path the rule reads, and names the group; the other rules do not depend on it.
+# Read in favour of the group: it counts wherever it is applied, <...> stands for any entry, and a group without a
+# definition in the tree, or a name that cannot be read, says anything.
+_hidden_in_groups(reads) := {name |
+	some [name, said] in _said_by_groups
+	some read in reads
+	_overlap(said, read)
+} | _hidden_by_ranges(reads)
+
+_overlap(said, read) if startswith(_below_path(said), _below_path(read))
+
+_overlap(said, read) if startswith(_below_path(read), _below_path(said))
+
+_below_path("") := ""
+
+_below_path(p) := concat("", [p, "/"]) if p != ""
+
+_groups_applied := {name |
+	contains(json.marshal(_cfg), `"apply-groups"`)
+	walk(_cfg, [_, x])
+	is_object(x)
+	"apply-groups" in object.keys(x)
+	not _inactive_step(x, [], "apply-groups")
+	some name in _names_applied(x["apply-groups"])
+}
+
+_names_applied(v) := {v} if is_string(v)
+
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if {
+	is_array(v)
+	count(v) > 0
+}
+
+_names_applied([]) := {"(unreadable)"}
+
+_names_applied(v) := {"(unreadable)"} if {
+	not is_string(v)
+	not is_array(v)
+}
+
+_applied_name(e) := e if is_string(e)
+
+_applied_name(e) := "(unreadable)" if not is_string(e)
+
+_group_definitions(name) := [g |
+	some g in _cfg.groups
+	_may_be(name, g)
+]
+
+_may_be(name, g) if g.name == name
+
+_may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
+
+# [group, path]: every value, container without an active statement and list entry of an applied group that is not deactivated there
+_said_by_groups contains [name, concat("/", _group_steps(p))] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	walk(g, [p, v])
+	_says_something(p, v)
+	not _switched_off(g, p)
+}
+
+# a range in a group speaks of the interfaces it names
+_said_by_groups contains [name, "interfaces/interface"] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	g.interfaces["interface-range"]
+}
+
+_said_by_groups contains [name, ""] if {
+	some name in _groups_applied
+	count(_group_definitions(name)) == 0
+}
+
+# a definition that cannot be told from another: which groups are applied is then unknown
+_said_by_groups contains ["(unnamed)", ""] if {
+	count(_groups_applied) > 0
+	some key, v in _cfg
+	key == "groups"
+	not _all_named(v)
+}
+
+_all_named(v) if {
+	is_array(v)
+	every g in v { is_string(g.name) }
+}
+
+# An interface-range is the same sign: resolved, its statements stand at its members. Only a rule that expands ranges itself
+# can read one: every range where the module reads member-range, else one that lists its members by name and shares none of them with
+# an interface entry or another range (the statements of all of them belong together).
+_hidden_by_ranges(reads) := {name |
+	_overlap_interfaces(reads)
+	some r in _cfg.interfaces["interface-range"]
+	is_object(r)
+	not _entry_inactive(r)
+	name := sprintf("interface-range %v", [object.get(r, "name", "(unnamed)")])
+	not _expanded(reads, r)
+} | {"interface-range (unreadable)" |
+	_overlap_interfaces(reads)
+	some k, rs in _cfg.interfaces
+	k == "interface-range"
+	not _ranges_readable(rs)
+}
+
+_overlap_interfaces(reads) if {
+	some read in reads
+	_overlap("interfaces/interface", read)
+}
+
+_ranges_readable(rs) if {
+	is_array(rs)
+	every r in rs { is_object(r) }
+}
+
+_expanded(reads, r) if {
+	"interfaces/interface-range/0/member-range" in object.keys(_read_shapes)
+	some p in reads
+	startswith(p, "interfaces/interface-range")
+	spans := object.get(r, "member-range", [])
+	is_array(spans)
+	every s in spans { _span_on_one_card(s) }
+}
+
+_expanded(reads, r) if {
+	some p in reads
+	startswith(p, "interfaces/interface-range")
+	not "member-range" in object.keys(r)
+	members := object.get(r, "member", [])
+	is_array(members)
+	every m in members { _plain_member(m) }
+}
+
+# ge-0/0/5 to ge-0/0/10; a span over more than one card or slot is not expanded by any rule
+_span_on_one_card(s) if {
+	first := regex.find_all_string_submatch_n(`^(.*/)[0-9]+$`, object.get(s, "name", object.get(s, "list_name", null)), 1)
+	last := regex.find_all_string_submatch_n(`^(.*/)[0-9]+$`, object.get(s, "end-range", null), 1)
+	first[0][1] == last[0][1]
+}
+
+_plain_member(m) if {
+	name := object.get(m, "name", null)
+	is_string(name)
+	not regex.match(`[*?\[\]{}<>]`, name)
+	not _interface_named(name)
+	count([1 | some r in _ranges_in_force; some other in r.member; other.name == name]) == 1
+	every r in _ranges_in_force { _lists_members_by_name(r) }
+}
+
+_ranges_in_force := [r | some r in _cfg.interfaces["interface-range"]; not _entry_inactive(r)]
+
+# a range that could cover any interface makes every other one uncertain
+_lists_members_by_name(r) if {
+	not "member-range" in object.keys(r)
+	every m in object.get(r, "member", []) {
+		is_string(m.name)
+		not regex.match(`[*?\[\]{}<>]`, m.name)
+	}
+}
+
+_interface_named(name) if {
+	some e in _cfg.interfaces.interface
+	e.name == name
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	p != ["name"]
+	not _is_attribute(p)
+	not is_object(v)
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	not _is_attribute(p)
+	is_object(v)
+	count(_active_keys(v)) == 0 # a container is there, also when every statement in it is deactivated
+}
+
+_says_something(p, v) if {
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _is_attribute(p)
+	is_object(v)
+}
+
+_is_attribute(p) if {
+	some k in p
+	is_string(k)
+	startswith(k, "@")
+}
+
+_switched_off(o, p) if {
+	some i, k in p
+	_inactive_step(o, array.slice(p, 0, i), k)
+}
+
+_group_steps(p) := [s | some k in p; s := _group_step(k)]
+
+_group_step(k) := k if is_string(k)
+
+_group_step(k) := "0" if is_number(k)
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
 # tree was fetched and is a real Junos tree (an empty or partial tree never makes a rule Not_Applicable)
@@ -308,10 +760,11 @@ _na_evidence if _full
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
 # ("@": {"inactive": true} on a container, "@<leaf>": {"inactive": true} beside a leaf) is not
-# configured, so the value is undefined.
+# configured, so the value is undefined; nor is a list whose entries are all inactive.
 _get(obj, path) := v if {
 	v := object.get(obj, path, null)
 	v != null
+	not _all_inactive(v)
 	every i in numbers.range(0, count(path) - 1) {
 		not _inactive_step(obj, array.slice(path, 0, i), path[i])
 	}
@@ -322,6 +775,32 @@ _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [concat
 _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "@", "inactive"]), false) == true
 
 _at(path) := _get(_cfg, path)
+
+# The statements of an object that are in force: its keys without "@" attributes, without deactivated statements and without
+# lists whose entries are all deactivated. Every rule that asks WHICH keys an object has asks here; the gate then requires
+# each of those values to be readable, so a null or empty value is not taken for a statement.
+_active_keys(o) := {k |
+	some k in object.keys(o)
+	not startswith(k, "@")
+	not startswith(k, "inactive:")
+	not _inactive_step(o, [], k)
+	not _all_inactive(o[k])
+}
+
+_all_inactive(v) if {
+	is_array(v)
+	count(v) > 0
+	every e in v {
+		is_object(e)
+		_entry_inactive(e)
+	}
+}
+
+# the object holds at least one statement with a value
+_has_statement(o) if {
+	some k in _active_keys(o)
+	not o[k] in [null, false, "", []]
+}
 
 # a Junos presence flag: [null] in display json (true / {} also accepted)
 _flagval(v) if v == [null]
@@ -462,7 +941,7 @@ _users := _entries(["system", "login", "user"])
 
 # every account is assigned a login class (a configured class or a Junos predefined class)
 _users_have_class if {
-	is_object(_at(["system", "login"]))
+	_has_statement(_at(["system", "login"]))
 	every u in _users {
 		cl := _str_in(u, ["class"])
 		cl in (_class_names | _builtin_classes)
@@ -577,7 +1056,7 @@ _ntp_servers := _entries(["system", "ntp", "server"])
 
 _ntp_keys := _entries(["system", "ntp", "authentication-key"])
 
-_ntp_trusted := {sprintf("%v", [k]) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
+_ntp_trusted := {sprintf("%v", [k]) | some k in _get(_cfg, ["system", "ntp", "trusted-key"])}
 
 # every NTP server is authenticated with a trusted key of an allowed type
 _ntp_authenticated(types) if {
@@ -590,6 +1069,13 @@ _ntp_authenticated(types) if {
 		_str_in(key, ["type"]) in types
 	}
 }
+
+# class-of-service interfaces: {"interface": [...]} in display json, or the list itself in the simplified form
+_cos_interfaces := _entries(["class-of-service", "interfaces"]) if is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := _entries(["class-of-service", "interfaces", "interface"]) if not is_array(_at(["class-of-service", "interfaces"]))
+
+_cos_interfaces := [] if _at(["class-of-service", "interfaces"]) == [null]
 
 # ── interfaces / filters ───────────────────────────────────────────────────────────────────────
 _ifaces := _entries(["interfaces", "interface"])
@@ -741,11 +1227,12 @@ _health_monitor_ok if {
 }
 
 # chassis disk-partition /var: free-space <n> percent at levels high and full, high >= full.
-# The number is read from the free-space object's one numeric member beside the "percent" flag.
+# free-space is {"thres-free": <n>, "percent": [null]} in display json ("mb" instead of "percent": no share of the
+# partition can be told from it, so it does not satisfy the rule), {"value": <n>, "percent": ...} in the simplified form.
 _free_pct(l) := n if {
 	fs := _get(l, ["free-space"])
 	_on_in(fs, ["percent"])
-	ns := [x | some k in object.keys(fs); k != "percent"; x := _num(fs[k])]
+	ns := [x | some k in ["thres-free", "value"]; x := _n_in(fs, [k])]
 	count(ns) == 1
 	n := ns[0]
 }
@@ -808,7 +1295,7 @@ _console_logs(fac, floor) if {
 }
 
 _users_on_defined_classes if {
-	is_object(_at(["system", "login"]))
+	_has_statement(_at(["system", "login"]))
 	every u in _users {
 		_user_class_ok(u)
 	}
@@ -830,7 +1317,7 @@ _shell_denied if {
 }
 
 _class_no_shell(c) if {
-	perms := object.get(c, "permissions", [])
+	perms := object.get(c, "permissions", []) # a deactivated list still counts: the finding stays
 	not "all" in perms
 	not "shell" in perms
 }
@@ -936,15 +1423,20 @@ _ver_ok if {
 	to_number(_ver_parts[4]) >= 46
 }
 
+# no-tcp-reset is the word drop-all-tcp or drop-tcp-with-syn-only in display json, an object in the simplified form
+_no_tcp_reset_all if _str(["system", "internet-options", "no-tcp-reset"]) == "drop-all-tcp"
+
+_no_tcp_reset_all if _on(["system", "internet-options", "no-tcp-reset", "drop-all-tcp"])
+
 _dos_options if {
 	every p in [
 		["system", "no-redirects"], ["system", "no-ping-record-route"], ["system", "no-ping-time-stamp"],
 		["system", "internet-options", "no-ipip-path-mtu-discovery"], ["system", "internet-options", "no-source-quench"],
 		["system", "internet-options", "tcp-drop-synfin-set"], ["system", "internet-options", "no-ipv6-path-mtu-discovery"],
-		["system", "internet-options", "no-tcp-reset", "drop-all-tcp"],
 	] {
 		_on(p)
 	}
+	_no_tcp_reset_all
 	_n(["system", "internet-options", "icmpv4-rate-limit", "packet-rate"]) > 0
 	_n(["system", "internet-options", "icmpv6-rate-limit", "packet-rate"]) > 0
 }
@@ -1045,13 +1537,18 @@ finding_r_jusx_dm_000007 := {
 
 # JUSX-DM-000015 | V-223181 | CAT II | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000015 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000015 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000015 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000015 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000015 if {
 	count(missing_r_jusx_dm_000015) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000015) == 0
 }
 
 status_r_jusx_dm_000015 := "Open" if not _config_readable
@@ -1069,6 +1566,8 @@ else := "JUSX-DM-000015: Not_a_Finding" if r_jusx_dm_000015
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000015", concat(", ", missing_r_jusx_dm_000015)]) if count(missing_r_jusx_dm_000015) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000015", concat(", ", sort([g | some g in groups_r_jusx_dm_000015]))]) if count(groups_r_jusx_dm_000015) > 0
+
 else := "JUSX-DM-000015: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000015 := {
@@ -1083,13 +1582,18 @@ finding_r_jusx_dm_000015 := {
 
 # JUSX-DM-000016 | V-223182 | CAT II | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000016 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000016 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000016 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000016 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000016 if {
 	count(missing_r_jusx_dm_000016) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000016) == 0
 }
 
 status_r_jusx_dm_000016 := "Open" if not _config_readable
@@ -1107,6 +1611,8 @@ else := "JUSX-DM-000016: Not_a_Finding" if r_jusx_dm_000016
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000016", concat(", ", missing_r_jusx_dm_000016)]) if count(missing_r_jusx_dm_000016) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000016", concat(", ", sort([g | some g in groups_r_jusx_dm_000016]))]) if count(groups_r_jusx_dm_000016) > 0
+
 else := "JUSX-DM-000016: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000016 := {
@@ -1121,13 +1627,18 @@ finding_r_jusx_dm_000016 := {
 
 # JUSX-DM-000017 | V-223183 | CAT II | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000017 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000017 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000017 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000017 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000017 if {
 	count(missing_r_jusx_dm_000017) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000017) == 0
 }
 
 status_r_jusx_dm_000017 := "Open" if not _config_readable
@@ -1145,6 +1656,8 @@ else := "JUSX-DM-000017: Not_a_Finding" if r_jusx_dm_000017
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000017", concat(", ", missing_r_jusx_dm_000017)]) if count(missing_r_jusx_dm_000017) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000017", concat(", ", sort([g | some g in groups_r_jusx_dm_000017]))]) if count(groups_r_jusx_dm_000017) > 0
+
 else := "JUSX-DM-000017: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000017 := {
@@ -1159,13 +1672,18 @@ finding_r_jusx_dm_000017 := {
 
 # JUSX-DM-000018 | V-223184 | CAT II | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000018 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000018 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000018 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000018 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000018 if {
 	count(missing_r_jusx_dm_000018) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000018) == 0
 }
 
 status_r_jusx_dm_000018 := "Open" if not _config_readable
@@ -1183,6 +1701,8 @@ else := "JUSX-DM-000018: Not_a_Finding" if r_jusx_dm_000018
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000018", concat(", ", missing_r_jusx_dm_000018)]) if count(missing_r_jusx_dm_000018) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000018", concat(", ", sort([g | some g in groups_r_jusx_dm_000018]))]) if count(groups_r_jusx_dm_000018) > 0
+
 else := "JUSX-DM-000018: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000018 := {
@@ -1197,15 +1717,20 @@ finding_r_jusx_dm_000018 := {
 
 # JUSX-DM-000019 | V-229015 | CAT II | machine
 # reads: system.syslog.user[*]/console, host[], file[] contents
-missing_r_jusx_dm_000019 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000019 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000019 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000019 := _hidden_in_groups({"system/syslog/console", "system/syslog/file", "system/syslog/host", "system/syslog/user"})
+
 r_jusx_dm_000019 if {
 	count(missing_r_jusx_dm_000019) == 0
+	_full
 	_console_logs("change-log", "info")
 	_host_logs("change-log", "info")
 	_file_logs("change-log", "info")
+	count(groups_r_jusx_dm_000019) == 0
 }
 
 status_r_jusx_dm_000019 := "Open" if not _config_readable
@@ -1223,13 +1748,15 @@ else := "JUSX-DM-000019: Not_a_Finding" if r_jusx_dm_000019
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000019", concat(", ", missing_r_jusx_dm_000019)]) if count(missing_r_jusx_dm_000019) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000019", concat(", ", sort([g | some g in groups_r_jusx_dm_000019]))]) if count(groups_r_jusx_dm_000019) > 0
+
 else := "JUSX-DM-000019: check failed — account creation: change-log (or any) at info must go to the management console (syslog user * or console), an external syslog host and a local file"
 
 finding_r_jusx_dm_000019 := {
 	"vuln_id": "V-229015",
 	"stig_id": "JUSX-DM-000019",
 	"severity": "CAT II",
-	"rule_title": "For local accounts, the Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when lo",
+	"rule_title": "For local accounts, the Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when local accounts are created.",
 	"check_type": "machine",
 	"status": status_r_jusx_dm_000019,
 	"detail": detail_r_jusx_dm_000019,
@@ -1237,15 +1764,20 @@ finding_r_jusx_dm_000019 := {
 
 # JUSX-DM-000020 | V-229016 | CAT II | machine
 # reads: system.syslog.user[*]/console, host[], file[] contents
-missing_r_jusx_dm_000020 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000020 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000020 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000020 := _hidden_in_groups({"system/syslog/console", "system/syslog/file", "system/syslog/host", "system/syslog/user"})
+
 r_jusx_dm_000020 if {
 	count(missing_r_jusx_dm_000020) == 0
+	_full
 	_console_logs("change-log", "info")
 	_host_logs("change-log", "info")
 	_file_logs("change-log", "info")
+	count(groups_r_jusx_dm_000020) == 0
 }
 
 status_r_jusx_dm_000020 := "Open" if not _config_readable
@@ -1263,13 +1795,15 @@ else := "JUSX-DM-000020: Not_a_Finding" if r_jusx_dm_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000020", concat(", ", missing_r_jusx_dm_000020)]) if count(missing_r_jusx_dm_000020) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000020", concat(", ", sort([g | some g in groups_r_jusx_dm_000020]))]) if count(groups_r_jusx_dm_000020) > 0
+
 else := "JUSX-DM-000020: check failed — account modification: change-log (or any) at info must go to the management console (syslog user * or console), an external syslog host and a local file"
 
 finding_r_jusx_dm_000020 := {
 	"vuln_id": "V-229016",
 	"stig_id": "JUSX-DM-000020",
 	"severity": "CAT II",
-	"rule_title": "The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.",
+	"rule_title": "The Juniper SRX Services Gateway must generate an alert message to the management console and generate a log event record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account of last resort or root account) are modified.",
 	"check_type": "machine",
 	"status": status_r_jusx_dm_000020,
 	"detail": detail_r_jusx_dm_000020,
@@ -1277,15 +1811,20 @@ finding_r_jusx_dm_000020 := {
 
 # JUSX-DM-000021 | V-229017 | CAT II | machine
 # reads: system.syslog.user[*]/console, host[], file[] contents
-missing_r_jusx_dm_000021 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000021 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000021 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000021 := _hidden_in_groups({"system/syslog/console", "system/syslog/file", "system/syslog/host", "system/syslog/user"})
+
 r_jusx_dm_000021 if {
 	count(missing_r_jusx_dm_000021) == 0
+	_full
 	_console_logs("change-log", "info")
 	_host_logs("change-log", "info")
 	_file_logs("change-log", "info")
+	count(groups_r_jusx_dm_000021) == 0
 }
 
 status_r_jusx_dm_000021 := "Open" if not _config_readable
@@ -1303,6 +1842,8 @@ else := "JUSX-DM-000021: Not_a_Finding" if r_jusx_dm_000021
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000021", concat(", ", missing_r_jusx_dm_000021)]) if count(missing_r_jusx_dm_000021) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000021", concat(", ", sort([g | some g in groups_r_jusx_dm_000021]))]) if count(groups_r_jusx_dm_000021) > 0
+
 else := "JUSX-DM-000021: check failed — account disabling: change-log (or any) at info must go to the management console (syslog user * or console), an external syslog host and a local file"
 
 finding_r_jusx_dm_000021 := {
@@ -1317,15 +1858,20 @@ finding_r_jusx_dm_000021 := {
 
 # JUSX-DM-000022 | V-229018 | CAT II | machine
 # reads: system.syslog.user[*]/console, host[], file[] contents
-missing_r_jusx_dm_000022 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000022 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000022 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000022 := _hidden_in_groups({"system/syslog/console", "system/syslog/file", "system/syslog/host", "system/syslog/user"})
+
 r_jusx_dm_000022 if {
 	count(missing_r_jusx_dm_000022) == 0
+	_full
 	_console_logs("change-log", "info")
 	_host_logs("change-log", "info")
 	_file_logs("change-log", "info")
+	count(groups_r_jusx_dm_000022) == 0
 }
 
 status_r_jusx_dm_000022 := "Open" if not _config_readable
@@ -1343,13 +1889,15 @@ else := "JUSX-DM-000022: Not_a_Finding" if r_jusx_dm_000022
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000022", concat(", ", missing_r_jusx_dm_000022)]) if count(missing_r_jusx_dm_000022) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000022", concat(", ", sort([g | some g in groups_r_jusx_dm_000022]))]) if count(groups_r_jusx_dm_000022) > 0
+
 else := "JUSX-DM-000022: check failed — account deletion: change-log (or any) at info must go to the management console (syslog user * or console), an external syslog host and a local file"
 
 finding_r_jusx_dm_000022 := {
 	"vuln_id": "V-229018",
 	"stig_id": "JUSX-DM-000022",
 	"severity": "CAT II",
-	"rule_title": "The Juniper SRX Services Gateway must generate alerts to the management console and generate a log record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account ",
+	"rule_title": "The Juniper SRX Services Gateway must generate alerts to the management console and generate a log record that can be forwarded to the ISSO and designated system administrators when the local accounts (i.e., the account of last resort or root account) are deleted.",
 	"check_type": "machine",
 	"status": status_r_jusx_dm_000022,
 	"detail": detail_r_jusx_dm_000022,
@@ -1357,13 +1905,18 @@ finding_r_jusx_dm_000022 := {
 
 # JUSX-DM-000023 | V-223185 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_jusx_dm_000023 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000023 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000023 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000023 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_jusx_dm_000023 if {
 	count(missing_r_jusx_dm_000023) == 0
+	_full
 	_some_dest_logs("change-log")
+	count(groups_r_jusx_dm_000023) == 0
 }
 
 status_r_jusx_dm_000023 := "Open" if not _config_readable
@@ -1380,6 +1933,8 @@ detail_r_jusx_dm_000023 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000023: Not_a_Finding" if r_jusx_dm_000023
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000023", concat(", ", missing_r_jusx_dm_000023)]) if count(missing_r_jusx_dm_000023) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000023", concat(", ", sort([g | some g in groups_r_jusx_dm_000023]))]) if count(groups_r_jusx_dm_000023) > 0
 
 else := "JUSX-DM-000023: check failed — a syslog destination must record facility change-log (or any) at info"
 
@@ -1433,14 +1988,19 @@ finding_r_jusx_dm_000024 := {
 
 # JUSX-DM-000025 | V-223186 | CAT II | machine+attestation
 # reads: system.login.user[].class, system.login.class[]
-missing_r_jusx_dm_000025 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000025 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000025 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000025 := _hidden_in_groups({"system/login"})
+
 r_jusx_dm_000025 if {
 	count(missing_r_jusx_dm_000025) == 0
+	_full
 	_users_on_defined_classes
 	input.attest.login_classes_appropriate_and_local_accounts_documented == true
+	count(groups_r_jusx_dm_000025) == 0
 }
 
 status_r_jusx_dm_000025 := "Open" if not _config_readable
@@ -1458,6 +2018,8 @@ else := "JUSX-DM-000025: Not_a_Finding" if r_jusx_dm_000025
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000025", concat(", ", missing_r_jusx_dm_000025)]) if count(missing_r_jusx_dm_000025) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000025", concat(", ", sort([g | some g in groups_r_jusx_dm_000025]))]) if count(groups_r_jusx_dm_000025) > 0
+
 else := "JUSX-DM-000025: check failed — every account must use a user-defined login class (user remote may use unauthorized); and input.attest.login_classes_appropriate_and_local_accounts_documented must be true (login class permissions are appropriate and any local account beyond the last-resort account is documented)"
 
 finding_r_jusx_dm_000025 := {
@@ -1472,16 +2034,21 @@ finding_r_jusx_dm_000025 := {
 
 # JUSX-DM-000029 | V-223187 | CAT III | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_jusx_dm_000029 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000029 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000029 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000029 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_jusx_dm_000029 if {
 	count(missing_r_jusx_dm_000029) == 0
+	_full
 	some h in _syslog_hosts
 	_logs_any_any(h)
 	some f in _syslog_files
 	_logs_any_any(f)
+	count(groups_r_jusx_dm_000029) == 0
 }
 
 status_r_jusx_dm_000029 := "Open" if not _config_readable
@@ -1498,6 +2065,8 @@ detail_r_jusx_dm_000029 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000029: Not_a_Finding" if r_jusx_dm_000029
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000029", concat(", ", missing_r_jusx_dm_000029)]) if count(missing_r_jusx_dm_000029) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000029", concat(", ", sort([g | some g in groups_r_jusx_dm_000029]))]) if count(groups_r_jusx_dm_000029) > 0
 
 else := "JUSX-DM-000029: check failed — a syslog host and a syslog file must each capture facility \"any\" severity \"any\""
 
@@ -1618,7 +2187,7 @@ finding_r_jusx_dm_000039 := {
 	"vuln_id": "V-229021",
 	"stig_id": "JUSX-DM-000039",
 	"severity": "CAT III",
-	"rule_title": "The Juniper SRX Services Gateway must allow only the information system security manager (ISSM) (or administrators/roles appointed by the ISSM) to select which auditable events are to be generated and forwarded to the sy",
+	"rule_title": "The Juniper SRX Services Gateway must allow only the information system security manager (ISSM) (or administrators/roles appointed by the ISSM) to select which auditable events are to be generated and forwarded to the syslog and/or local logs.",
 	"check_type": "attestation",
 	"status": status_r_jusx_dm_000039,
 	"detail": detail_r_jusx_dm_000039,
@@ -1626,16 +2195,21 @@ finding_r_jusx_dm_000039 := {
 
 # JUSX-DM-000040 | V-223191 | CAT III | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_jusx_dm_000040 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000040 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000040 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000040 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_jusx_dm_000040 if {
 	count(missing_r_jusx_dm_000040) == 0
+	_full
 	some h in _syslog_hosts
 	_logs_any_any(h)
 	some f in _syslog_files
 	_logs_any_any(f)
+	count(groups_r_jusx_dm_000040) == 0
 }
 
 status_r_jusx_dm_000040 := "Open" if not _config_readable
@@ -1653,6 +2227,8 @@ else := "JUSX-DM-000040: Not_a_Finding" if r_jusx_dm_000040
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000040", concat(", ", missing_r_jusx_dm_000040)]) if count(missing_r_jusx_dm_000040) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000040", concat(", ", sort([g | some g in groups_r_jusx_dm_000040]))]) if count(groups_r_jusx_dm_000040) > 0
+
 else := "JUSX-DM-000040: check failed — a syslog host and a syslog file must each capture facility \"any\" severity \"any\""
 
 finding_r_jusx_dm_000040 := {
@@ -1667,13 +2243,18 @@ finding_r_jusx_dm_000040 := {
 
 # JUSX-DM-000041 | V-223192 | CAT III | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000041 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000041 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000041 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000041 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000041 if {
 	count(missing_r_jusx_dm_000041) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000041) == 0
 }
 
 status_r_jusx_dm_000041 := "Open" if not _config_readable
@@ -1691,6 +2272,8 @@ else := "JUSX-DM-000041: Not_a_Finding" if r_jusx_dm_000041
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000041", concat(", ", missing_r_jusx_dm_000041)]) if count(missing_r_jusx_dm_000041) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000041", concat(", ", sort([g | some g in groups_r_jusx_dm_000041]))]) if count(groups_r_jusx_dm_000041) > 0
+
 else := "JUSX-DM-000041: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000041 := {
@@ -1705,13 +2288,18 @@ finding_r_jusx_dm_000041 := {
 
 # JUSX-DM-000042 | V-223193 | CAT III | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000042 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000042 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000042 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000042 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000042 if {
 	count(missing_r_jusx_dm_000042) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000042) == 0
 }
 
 status_r_jusx_dm_000042 := "Open" if not _config_readable
@@ -1729,6 +2317,8 @@ else := "JUSX-DM-000042: Not_a_Finding" if r_jusx_dm_000042
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000042", concat(", ", missing_r_jusx_dm_000042)]) if count(missing_r_jusx_dm_000042) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000042", concat(", ", sort([g | some g in groups_r_jusx_dm_000042]))]) if count(groups_r_jusx_dm_000042) > 0
+
 else := "JUSX-DM-000042: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000042 := {
@@ -1743,13 +2333,18 @@ finding_r_jusx_dm_000042 := {
 
 # JUSX-DM-000043 | V-223194 | CAT III | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000043 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000043 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000043 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000043 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000043 if {
 	count(missing_r_jusx_dm_000043) == 0
+	_full
 	_host_logs("any", "info")
+	count(groups_r_jusx_dm_000043) == 0
 }
 
 status_r_jusx_dm_000043 := "Open" if not _config_readable
@@ -1767,6 +2362,8 @@ else := "JUSX-DM-000043: Not_a_Finding" if r_jusx_dm_000043
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000043", concat(", ", missing_r_jusx_dm_000043)]) if count(missing_r_jusx_dm_000043) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000043", concat(", ", sort([g | some g in groups_r_jusx_dm_000043]))]) if count(groups_r_jusx_dm_000043) > 0
+
 else := "JUSX-DM-000043: check failed — an external syslog host must log facility any at severity info or any"
 
 finding_r_jusx_dm_000043 := {
@@ -1781,14 +2378,19 @@ finding_r_jusx_dm_000043 := {
 
 # JUSX-DM-000044 | V-223195 | CAT III | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000044 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000044 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000044 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000044 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000044 if {
 	count(missing_r_jusx_dm_000044) == 0
+	_full
 	some h in _syslog_hosts
 	_logs_any_any(h)
+	count(groups_r_jusx_dm_000044) == 0
 }
 
 status_r_jusx_dm_000044 := "Open" if not _config_readable
@@ -1806,6 +2408,8 @@ else := "JUSX-DM-000044: Not_a_Finding" if r_jusx_dm_000044
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000044", concat(", ", missing_r_jusx_dm_000044)]) if count(missing_r_jusx_dm_000044) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000044", concat(", ", sort([g | some g in groups_r_jusx_dm_000044]))]) if count(groups_r_jusx_dm_000044) > 0
+
 else := "JUSX-DM-000044: check failed — an external syslog host must log facility any severity any"
 
 finding_r_jusx_dm_000044 := {
@@ -1820,14 +2424,19 @@ finding_r_jusx_dm_000044 := {
 
 # JUSX-DM-000046 | V-223196 | CAT III | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000046 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000046 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000046 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000046 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000046 if {
 	count(missing_r_jusx_dm_000046) == 0
+	_full
 	some h in _syslog_hosts
 	_logs_any_any(h)
+	count(groups_r_jusx_dm_000046) == 0
 }
 
 status_r_jusx_dm_000046 := "Open" if not _config_readable
@@ -1845,6 +2454,8 @@ else := "JUSX-DM-000046: Not_a_Finding" if r_jusx_dm_000046
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000046", concat(", ", missing_r_jusx_dm_000046)]) if count(missing_r_jusx_dm_000046) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000046", concat(", ", sort([g | some g in groups_r_jusx_dm_000046]))]) if count(groups_r_jusx_dm_000046) > 0
+
 else := "JUSX-DM-000046: check failed — an external syslog host must log facility any severity any"
 
 finding_r_jusx_dm_000046 := {
@@ -1859,16 +2470,21 @@ finding_r_jusx_dm_000046 := {
 
 # JUSX-DM-000055 | V-223197 | CAT III | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_jusx_dm_000055 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000055 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000055 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000055 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_jusx_dm_000055 if {
 	count(missing_r_jusx_dm_000055) == 0
+	_full
 	some h in _syslog_hosts
 	_logs_any_any(h)
 	some f in _syslog_files
 	_logs_any_any(f)
+	count(groups_r_jusx_dm_000055) == 0
 }
 
 status_r_jusx_dm_000055 := "Open" if not _config_readable
@@ -1886,6 +2502,8 @@ else := "JUSX-DM-000055: Not_a_Finding" if r_jusx_dm_000055
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000055", concat(", ", missing_r_jusx_dm_000055)]) if count(missing_r_jusx_dm_000055) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000055", concat(", ", sort([g | some g in groups_r_jusx_dm_000055]))]) if count(groups_r_jusx_dm_000055) > 0
+
 else := "JUSX-DM-000055: check failed — a syslog host and a syslog file must each capture facility \"any\" severity \"any\""
 
 finding_r_jusx_dm_000055 := {
@@ -1900,14 +2518,19 @@ finding_r_jusx_dm_000055 := {
 
 # JUSX-DM-000056 | V-223198 | CAT II | machine+attestation
 # reads: system.syslog.file[].archive.size, system.syslog.archive.size
-missing_r_jusx_dm_000056 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000056 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000056 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000056 := _hidden_in_groups({"system/syslog/archive/size", "system/syslog/file"})
+
 r_jusx_dm_000056 if {
 	count(missing_r_jusx_dm_000056) == 0
+	_full
 	_every_file_sized
 	input.attest.local_log_size_meets_org_requirement == true
+	count(groups_r_jusx_dm_000056) == 0
 }
 
 status_r_jusx_dm_000056 := "Open" if not _config_readable
@@ -1925,13 +2548,15 @@ else := "JUSX-DM-000056: Not_a_Finding" if r_jusx_dm_000056
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000056", concat(", ", missing_r_jusx_dm_000056)]) if count(missing_r_jusx_dm_000056) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000056", concat(", ", sort([g | some g in groups_r_jusx_dm_000056]))]) if count(groups_r_jusx_dm_000056) > 0
+
 else := "JUSX-DM-000056: check failed — every local syslog file must have an archive size (per file or global archive); and input.attest.local_log_size_meets_org_requirement must be true (the archive size is the organization-defined value)"
 
 finding_r_jusx_dm_000056 := {
 	"vuln_id": "V-223198",
 	"stig_id": "JUSX-DM-000056",
 	"severity": "CAT II",
-	"rule_title": "For local log files, the Juniper SRX Services Gateway must allocate log storage capacity in accordance with organization-defined log record storage requirements so that the log files do not grow to a size that causes ope",
+	"rule_title": "For local log files, the Juniper SRX Services Gateway must allocate log storage capacity in accordance with organization-defined log record storage requirements so that the log files do not grow to a size that causes operational issues.",
 	"check_type": "machine+attestation",
 	"status": status_r_jusx_dm_000056,
 	"detail": detail_r_jusx_dm_000056,
@@ -2128,20 +2753,27 @@ finding_r_jusx_dm_000077 := {
 
 # JUSX-DM-000084 | V-223203 | CAT II | machine
 # reads: interfaces.interface[lo0].unit[].family.inet/inet6.filter.input, firewall filters
-missing_r_jusx_dm_000084 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000084 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000084 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000084 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/family/inet6/filter", "firewall/filter", "interfaces/interface"})
+
 r_jusx_dm_000084 if {
 	count(missing_r_jusx_dm_000084) == 0
+	_full
 	_lo0_dual_filtered
+	count(groups_r_jusx_dm_000084) == 0
 }
 
 default na_r_jusx_dm_000084 := false
 
 na_r_jusx_dm_000084 if {
+	_full
 	count(missing_r_jusx_dm_000084) == 0
 	_lo0_absent
+	count(groups_r_jusx_dm_000084) == 0
 }
 
 status_r_jusx_dm_000084 := "Open" if not _config_readable
@@ -2162,6 +2794,8 @@ else := "JUSX-DM-000084: Not_Applicable — the loopback interface is not config
 else := "JUSX-DM-000084: Not_a_Finding" if r_jusx_dm_000084
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000084", concat(", ", missing_r_jusx_dm_000084)]) if count(missing_r_jusx_dm_000084) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000084", concat(", ", sort([g | some g in groups_r_jusx_dm_000084]))]) if count(groups_r_jusx_dm_000084) > 0
 
 else := "JUSX-DM-000084: check failed — every lo0 unit must carry existing inet and inet6 input firewall filters"
 
@@ -2367,14 +3001,19 @@ finding_r_jusx_dm_000097 := {
 
 # JUSX-DM-000098 | V-229026 | CAT III | machine
 # reads: system.authentication-order
-missing_r_jusx_dm_000098 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000098 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000098 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000098 := _hidden_in_groups({"system/authentication-order", "system/radius-server", "system/tacplus-server"})
+
 r_jusx_dm_000098 if {
 	count(missing_r_jusx_dm_000098) == 0
+	_full
 	_aaa_first
 	not "password" in _strs(["system", "authentication-order"])
+	count(groups_r_jusx_dm_000098) == 0
 }
 
 status_r_jusx_dm_000098 := "Open" if not _config_readable
@@ -2391,6 +3030,8 @@ detail_r_jusx_dm_000098 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000098: Not_a_Finding" if r_jusx_dm_000098
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000098", concat(", ", missing_r_jusx_dm_000098)]) if count(missing_r_jusx_dm_000098) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000098", concat(", ", sort([g | some g in groups_r_jusx_dm_000098]))]) if count(groups_r_jusx_dm_000098) > 0
 
 else := "JUSX-DM-000098: check failed — authentication-order must list radius/tacplus (configured) and must not include password"
 
@@ -2565,6 +3206,9 @@ missing_r_jusx_dm_000109 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_dm_000109 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000109 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "system/services/ftp", "system/services/ssh/protocol-version", "system/services/telnet"})
+
 r_jusx_dm_000109 if {
 	count(missing_r_jusx_dm_000109) == 0
 	_full
@@ -2572,6 +3216,7 @@ r_jusx_dm_000109 if {
 	not _set(["system", "services", "ftp"])
 	_snmp_no_v1v2
 	_ssh_v2_only_or_default
+	count(groups_r_jusx_dm_000109) == 0
 }
 
 status_r_jusx_dm_000109 := "Open" if not _config_readable
@@ -2588,6 +3233,8 @@ detail_r_jusx_dm_000109 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000109: Not_a_Finding" if r_jusx_dm_000109
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000109", concat(", ", missing_r_jusx_dm_000109)]) if count(missing_r_jusx_dm_000109) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000109", concat(", ", sort([g | some g in groups_r_jusx_dm_000109]))]) if count(groups_r_jusx_dm_000109) > 0
 
 else := "JUSX-DM-000109: check failed — telnet, ftp, SNMPv1/v2c communities and SSHv1 must not be enabled"
 
@@ -2607,15 +3254,21 @@ missing_r_jusx_dm_000111 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_dm_000111 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000111 := _hidden_in_groups({"snmp", "snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user"})
+
 r_jusx_dm_000111 if {
 	count(missing_r_jusx_dm_000111) == 0
 	_full
 	not _set(["snmp"])
+	count(groups_r_jusx_dm_000111) == 0
 }
 
 r_jusx_dm_000111 if {
 	count(missing_r_jusx_dm_000111) == 0
+	_full
 	_snmp_v3_sha
+	count(groups_r_jusx_dm_000111) == 0
 }
 
 status_r_jusx_dm_000111 := "Open" if not _config_readable
@@ -2632,6 +3285,8 @@ detail_r_jusx_dm_000111 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000111: Not_a_Finding" if r_jusx_dm_000111
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000111", concat(", ", missing_r_jusx_dm_000111)]) if count(missing_r_jusx_dm_000111) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000111", concat(", ", sort([g | some g in groups_r_jusx_dm_000111]))]) if count(groups_r_jusx_dm_000111) > 0
 
 else := "JUSX-DM-000111: check failed — with an snmp stanza: SNMPv3 only (no community) with SHA-authenticated USM users"
 
@@ -2685,13 +3340,18 @@ finding_r_jusx_dm_000112 := {
 
 # JUSX-DM-000113 | V-223213 | CAT II | machine
 # reads: system.login.class[].permissions, deny-commands
-missing_r_jusx_dm_000113 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000113 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000113 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000113 := _hidden_in_groups({"system/login/class"})
+
 r_jusx_dm_000113 if {
 	count(missing_r_jusx_dm_000113) == 0
+	_full
 	_shell_denied
+	count(groups_r_jusx_dm_000113) == 0
 }
 
 status_r_jusx_dm_000113 := "Open" if not _config_readable
@@ -2708,6 +3368,8 @@ detail_r_jusx_dm_000113 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000113: Not_a_Finding" if r_jusx_dm_000113
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000113", concat(", ", missing_r_jusx_dm_000113)]) if count(missing_r_jusx_dm_000113) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000113", concat(", ", sort([g | some g in groups_r_jusx_dm_000113]))]) if count(groups_r_jusx_dm_000113) > 0
 
 else := "JUSX-DM-000113: check failed — every login class with all/shell permission must deny-commands matching \"start shell\""
 
@@ -2765,9 +3427,14 @@ missing_r_jusx_dm_000115 := [concat(".", p) | some p in [["config"]]; not _colle
 
 default r_jusx_dm_000115 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000115 := _hidden_in_groups({"system/login/user"})
+
 r_jusx_dm_000115 if {
 	count(missing_r_jusx_dm_000115) == 0
+	_full
 	count(_local_users) == 1
+	count(groups_r_jusx_dm_000115) == 0
 }
 
 r_jusx_dm_000115 if {
@@ -2789,6 +3456,8 @@ detail_r_jusx_dm_000115 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000115: Not_a_Finding" if r_jusx_dm_000115
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000115", concat(", ", missing_r_jusx_dm_000115)]) if count(missing_r_jusx_dm_000115) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000115", concat(", ", sort([g | some g in groups_r_jusx_dm_000115]))]) if count(groups_r_jusx_dm_000115) > 0
 
 else := "JUSX-DM-000115: check failed — exactly one account with an authentication stanza, or the additional local accounts documented (attested)"
 
@@ -2910,7 +3579,7 @@ finding_r_jusx_dm_000129 := {
 	"vuln_id": "V-223218",
 	"stig_id": "JUSX-DM-000129",
 	"severity": "CAT II",
-	"rule_title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by setting the password change type to character",
+	"rule_title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by setting the password change type to character sets.",
 	"check_type": "machine",
 	"status": status_r_jusx_dm_000129,
 	"detail": detail_r_jusx_dm_000129,
@@ -2948,7 +3617,7 @@ finding_r_jusx_dm_000130 := {
 	"vuln_id": "V-223219",
 	"stig_id": "JUSX-DM-000130",
 	"severity": "CAT II",
-	"rule_title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one uppercase character be",
+	"rule_title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one uppercase character be used.",
 	"check_type": "machine",
 	"status": status_r_jusx_dm_000130,
 	"detail": detail_r_jusx_dm_000130,
@@ -2986,7 +3655,7 @@ finding_r_jusx_dm_000131 := {
 	"vuln_id": "V-223220",
 	"stig_id": "JUSX-DM-000131",
 	"severity": "CAT II",
-	"rule_title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one lowercase character be",
+	"rule_title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one lowercase character be used.",
 	"check_type": "machine",
 	"status": status_r_jusx_dm_000131,
 	"detail": detail_r_jusx_dm_000131,
@@ -3024,7 +3693,7 @@ finding_r_jusx_dm_000132 := {
 	"vuln_id": "V-223221",
 	"stig_id": "JUSX-DM-000132",
 	"severity": "CAT II",
-	"rule_title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one numeric character be u",
+	"rule_title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one numeric character be used.",
 	"check_type": "machine",
 	"status": status_r_jusx_dm_000132,
 	"detail": detail_r_jusx_dm_000132,
@@ -3062,7 +3731,7 @@ finding_r_jusx_dm_000133 := {
 	"vuln_id": "V-223222",
 	"stig_id": "JUSX-DM-000133",
 	"severity": "CAT II",
-	"rule_title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one special character be u",
+	"rule_title": "For local accounts using password authentication (i.e., the root account and the account of last resort), the Juniper SRX Services Gateway must enforce password complexity by requiring at least one special character be used.",
 	"check_type": "machine",
 	"status": status_r_jusx_dm_000133,
 	"detail": detail_r_jusx_dm_000133,
@@ -3112,10 +3781,14 @@ missing_r_jusx_dm_000146 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_dm_000146 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000146 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user", "snmp/v3/usm/remote-engine"})
+
 r_jusx_dm_000146 if {
 	count(missing_r_jusx_dm_000146) == 0
 	_full
 	_snmp_v3_sha256
+	count(groups_r_jusx_dm_000146) == 0
 }
 
 default fna_r_jusx_dm_000146 := false
@@ -3123,6 +3796,7 @@ default fna_r_jusx_dm_000146 := false
 fna_r_jusx_dm_000146 if {
 	_na_evidence
 	not _snmp_used
+	count(groups_r_jusx_dm_000146) == 0
 }
 
 status_r_jusx_dm_000146 := "Open" if not _config_readable
@@ -3144,6 +3818,8 @@ else := "JUSX-DM-000146: Not_a_Finding" if r_jusx_dm_000146
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000146", concat(", ", missing_r_jusx_dm_000146)]) if count(missing_r_jusx_dm_000146) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000146", concat(", ", sort([g | some g in groups_r_jusx_dm_000146]))]) if count(groups_r_jusx_dm_000146) > 0
+
 else := "JUSX-DM-000146: check failed — SNMP must be SNMPv3 with every USM user on authentication-sha256/384/512"
 
 finding_r_jusx_dm_000146 := {
@@ -3157,14 +3833,19 @@ finding_r_jusx_dm_000146 := {
 }
 
 # JUSX-DM-000147 | V-223225 | CAT I | machine
-missing_r_jusx_dm_000147 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000147 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000147 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000147 := _hidden_in_groups({"system/services/ssh/macs", "system/services/ssh/protocol-version"})
+
 r_jusx_dm_000147 if {
 	count(missing_r_jusx_dm_000147) == 0
+	_full
 	_ssh_v2_only
 	_subset_of(["system", "services", "ssh", "macs"], {"hmac-sha2-512", "hmac-sha2-256"})
+	count(groups_r_jusx_dm_000147) == 0
 }
 
 status_r_jusx_dm_000147 := "Open" if not _config_readable
@@ -3182,13 +3863,15 @@ else := "JUSX-DM-000147: Not_a_Finding" if r_jusx_dm_000147
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000147", concat(", ", missing_r_jusx_dm_000147)]) if count(missing_r_jusx_dm_000147) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000147", concat(", ", sort([g | some g in groups_r_jusx_dm_000147]))]) if count(groups_r_jusx_dm_000147) > 0
+
 else := "JUSX-DM-000147: check failed — system services ssh protocol-version must be [v2] only; ssh macs must be only hmac-sha2-512, hmac-sha2-256"
 
 finding_r_jusx_dm_000147 := {
 	"vuln_id": "V-223225",
 	"stig_id": "JUSX-DM-000147",
 	"severity": "CAT I",
-	"rule_title": "The Juniper SRX Services Gateway must securely configure SSHv2 FIPS 140-2/140-3 validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of maintenance and diagnostic communications for nonlocal m",
+	"rule_title": "The Juniper SRX Services Gateway must securely configure SSHv2 FIPS 140-2/140-3 validated Keyed-Hash Message Authentication Code (HMAC) to protect the integrity of maintenance and diagnostic communications for nonlocal maintenance sessions.",
 	"check_type": "machine",
 	"status": status_r_jusx_dm_000147,
 	"detail": detail_r_jusx_dm_000147,
@@ -3200,10 +3883,14 @@ missing_r_jusx_dm_000149 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_dm_000149 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000149 := _hidden_in_groups({"snmp/community", "snmp/trap-group", "snmp/v3/target-parameters", "snmp/v3/usm/local-engine/user", "snmp/v3/usm/remote-engine"})
+
 r_jusx_dm_000149 if {
 	count(missing_r_jusx_dm_000149) == 0
 	_full
 	_snmp_v3_aes
+	count(groups_r_jusx_dm_000149) == 0
 }
 
 default fna_r_jusx_dm_000149 := false
@@ -3211,6 +3898,7 @@ default fna_r_jusx_dm_000149 := false
 fna_r_jusx_dm_000149 if {
 	_na_evidence
 	not _snmp_used
+	count(groups_r_jusx_dm_000149) == 0
 }
 
 status_r_jusx_dm_000149 := "Open" if not _config_readable
@@ -3232,6 +3920,8 @@ else := "JUSX-DM-000149: Not_a_Finding" if r_jusx_dm_000149
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000149", concat(", ", missing_r_jusx_dm_000149)]) if count(missing_r_jusx_dm_000149) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000149", concat(", ", sort([g | some g in groups_r_jusx_dm_000149]))]) if count(groups_r_jusx_dm_000149) > 0
+
 else := "JUSX-DM-000149: check failed — SNMP must be SNMPv3 with every USM user on privacy-aes128"
 
 finding_r_jusx_dm_000149 := {
@@ -3245,15 +3935,20 @@ finding_r_jusx_dm_000149 := {
 }
 
 # JUSX-DM-000150 | V-223227 | CAT I | machine
-missing_r_jusx_dm_000150 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000150 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000150 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000150 := _hidden_in_groups({"system/services/ssh/ciphers", "system/services/ssh/key-exchange", "system/services/ssh/protocol-version"})
+
 r_jusx_dm_000150 if {
 	count(missing_r_jusx_dm_000150) == 0
+	_full
 	_ssh_v2_only
 	_subset_of(["system", "services", "ssh", "ciphers"], {"aes128-ctr", "aes192-ctr", "aes256-ctr", "aes128-cbc", "aes192-cbc", "aes256-cbc", "aes128-gcm@openssh.com", "aes256-gcm@openssh.com"})
 	_subset_of(["system", "services", "ssh", "key-exchange"], {"ecdh-sha2-nistp521", "ecdh-sha2-nistp384", "ecdh-sha2-nistp256"})
+	count(groups_r_jusx_dm_000150) == 0
 }
 
 status_r_jusx_dm_000150 := "Open" if not _config_readable
@@ -3270,6 +3965,8 @@ detail_r_jusx_dm_000150 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000150: Not_a_Finding" if r_jusx_dm_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000150", concat(", ", missing_r_jusx_dm_000150)]) if count(missing_r_jusx_dm_000150) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000150", concat(", ", sort([g | some g in groups_r_jusx_dm_000150]))]) if count(groups_r_jusx_dm_000150) > 0
 
 else := "JUSX-DM-000150: check failed — system services ssh protocol-version must be [v2] only; ssh ciphers must be AES only; ssh key-exchange must be set to ecdh-sha2-nistp521, ecdh-sha2-nistp384, ecdh-sha2-nistp256 only"
 
@@ -3289,11 +3986,15 @@ missing_r_jusx_dm_000152 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_dm_000152 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000152 := _hidden_in_groups({"security/zones/functional-zone/management", "security/zones/security-zone"})
+
 r_jusx_dm_000152 if {
 	count(missing_r_jusx_dm_000152) == 0
 	_full
 	_zone_services_ssh_only
 	input.attest.system_services_only_in_management_zones == true
+	count(groups_r_jusx_dm_000152) == 0
 }
 
 status_r_jusx_dm_000152 := "Open" if not _config_readable
@@ -3311,6 +4012,8 @@ else := "JUSX-DM-000152: Not_a_Finding" if r_jusx_dm_000152
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000152", concat(", ", missing_r_jusx_dm_000152)]) if count(missing_r_jusx_dm_000152) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000152", concat(", ", sort([g | some g in groups_r_jusx_dm_000152]))]) if count(groups_r_jusx_dm_000152) > 0
+
 else := "JUSX-DM-000152: check failed — host-inbound-traffic system-services in every zone (and zone interface) must be ssh only; and input.attest.system_services_only_in_management_zones must be true (only zones where management is authorized carry host-inbound-traffic system-services)"
 
 finding_r_jusx_dm_000152 := {
@@ -3325,13 +4028,18 @@ finding_r_jusx_dm_000152 := {
 
 # JUSX-DM-000156 | V-223231 | CAT II | machine
 # reads: system.login.class[].idle-timeout, system.login.user[].class
-missing_r_jusx_dm_000156 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000156 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000156 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000156 := _hidden_in_groups({"system/login/class", "system/login/user"})
+
 r_jusx_dm_000156 if {
 	count(missing_r_jusx_dm_000156) == 0
+	_full
 	_idle_timeout_le(10)
+	count(groups_r_jusx_dm_000156) == 0
 }
 
 status_r_jusx_dm_000156 := "Open" if not _config_readable
@@ -3348,6 +4056,8 @@ detail_r_jusx_dm_000156 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000156: Not_a_Finding" if r_jusx_dm_000156
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000156", concat(", ", missing_r_jusx_dm_000156)]) if count(missing_r_jusx_dm_000156) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000156", concat(", ", sort([g | some g in groups_r_jusx_dm_000156]))]) if count(groups_r_jusx_dm_000156) > 0
 
 else := "JUSX-DM-000156: check failed — every login class must set idle-timeout 1..10 minutes and every account must use a configured class"
 
@@ -3433,7 +4143,7 @@ finding_r_jusx_dm_000162 := {
 	"vuln_id": "V-223233",
 	"stig_id": "JUSX-DM-000162",
 	"severity": "CAT II",
-	"rule_title": "The Juniper SRX Services Gateway must configure the control plane to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself by configuring applicable system options a",
+	"rule_title": "The Juniper SRX Services Gateway must configure the control plane to protect against or limit the effects of common types of Denial of Service (DoS) attacks on the device itself by configuring applicable system options and internet-options.",
 	"check_type": "machine",
 	"status": status_r_jusx_dm_000162,
 	"detail": detail_r_jusx_dm_000162,
@@ -3560,13 +4270,18 @@ finding_r_jusx_dm_000165 := {
 
 # JUSX-DM-000166 | V-223236 | CAT II | machine
 # reads: version
-missing_r_jusx_dm_000166 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000166 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000166 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000166 := _hidden_in_groups({"version"})
+
 r_jusx_dm_000166 if {
 	count(missing_r_jusx_dm_000166) == 0
+	_full
 	_ver_ok
+	count(groups_r_jusx_dm_000166) == 0
 }
 
 status_r_jusx_dm_000166 := "Open" if not _config_readable
@@ -3583,6 +4298,8 @@ detail_r_jusx_dm_000166 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000166: Not_a_Finding" if r_jusx_dm_000166
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000166", concat(", ", missing_r_jusx_dm_000166)]) if count(missing_r_jusx_dm_000166) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000166", concat(", ", sort([g | some g in groups_r_jusx_dm_000166]))]) if count(groups_r_jusx_dm_000166) > 0
 
 else := "JUSX-DM-000166: check failed — the Junos release (configuration version) must be 12.1X46 or later"
 
@@ -3602,10 +4319,14 @@ missing_r_jusx_dm_000167 := [concat(".", p) | some p in [["config"], ["collectio
 
 default r_jusx_dm_000167 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000167 := _hidden_in_groups({"system/services/web-management"})
+
 r_jusx_dm_000167 if {
 	count(missing_r_jusx_dm_000167) == 0
 	_full
 	not _set(["system", "services", "web-management"])
+	count(groups_r_jusx_dm_000167) == 0
 }
 
 status_r_jusx_dm_000167 := "Open" if not _config_readable
@@ -3622,6 +4343,8 @@ detail_r_jusx_dm_000167 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000167: Not_a_Finding" if r_jusx_dm_000167
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000167", concat(", ", missing_r_jusx_dm_000167)]) if count(missing_r_jusx_dm_000167) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000167", concat(", ", sort([g | some g in groups_r_jusx_dm_000167]))]) if count(groups_r_jusx_dm_000167) > 0
 
 else := "JUSX-DM-000167: check failed — no system services web-management stanza may exist"
 

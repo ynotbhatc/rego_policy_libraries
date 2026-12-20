@@ -1668,7 +1668,7 @@
   "stig.juniper_ex_switches_l2s": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.juniper_ex_switches_l2s/schema.json",
-   "known_paths": 128,
+   "known_paths": 129,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_ex_switches_l2s/"
@@ -1686,7 +1686,7 @@
   "stig.juniper_ex_switches_rtr": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.juniper_ex_switches_rtr/schema.json",
-   "known_paths": 444,
+   "known_paths": 443,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_ex_switches_rtr/"
@@ -1695,7 +1695,7 @@
   "stig.juniper_router_ndm": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.juniper_router_ndm/schema.json",
-   "known_paths": 176,
+   "known_paths": 169,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_router_ndm/"
@@ -1704,7 +1704,7 @@
   "stig.juniper_router_rtr": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.juniper_router_rtr/schema.json",
-   "known_paths": 408,
+   "known_paths": 409,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_router_rtr/"
@@ -1713,7 +1713,7 @@
   "stig.juniper_srx_sg_alg": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.juniper_srx_sg_alg/schema.json",
-   "known_paths": 81,
+   "known_paths": 84,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_srx_sg_alg/"
@@ -1731,7 +1731,7 @@
   "stig.juniper_srx_sg_ndm": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.juniper_srx_sg_ndm/schema.json",
-   "known_paths": 222,
+   "known_paths": 210,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_srx_sg_ndm/"
@@ -2212,7 +2212,7 @@
   "stig_juniper_ex_switches_l2s": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_juniper_ex_switches_l2s/schema.json",
-   "known_paths": 128,
+   "known_paths": 129,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_ex_switches_l2s/"
@@ -2230,7 +2230,7 @@
   "stig_juniper_ex_switches_rtr": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_juniper_ex_switches_rtr/schema.json",
-   "known_paths": 444,
+   "known_paths": 443,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_ex_switches_rtr/"
@@ -2239,7 +2239,7 @@
   "stig_juniper_router_ndm": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_juniper_router_ndm/schema.json",
-   "known_paths": 176,
+   "known_paths": 169,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_router_ndm/"
@@ -2248,7 +2248,7 @@
   "stig_juniper_router_rtr": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_juniper_router_rtr/schema.json",
-   "known_paths": 408,
+   "known_paths": 409,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_router_rtr/"
@@ -2257,7 +2257,7 @@
   "stig_juniper_srx_sg_alg": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_juniper_srx_sg_alg/schema.json",
-   "known_paths": 81,
+   "known_paths": 84,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_srx_sg_alg/"
@@ -2275,7 +2275,7 @@
   "stig_juniper_srx_sg_ndm": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_juniper_srx_sg_ndm/schema.json",
-   "known_paths": 222,
+   "known_paths": 210,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/juniper_srx_sg_ndm/"
