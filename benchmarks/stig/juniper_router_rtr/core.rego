@@ -2129,7 +2129,7 @@ _hidden_in_groups(reads) := {name |
 	some [name, said] in _said_by_groups
 	some read in reads
 	_overlap(said, read)
-}
+} | _hidden_by_ranges(reads)
 
 _overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
@@ -2143,12 +2143,19 @@ _groups_applied := {name |
 	contains(json.marshal(_cfg), `"apply-groups"`)
 	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(_get(x, ["apply-groups"]))
+	"apply-groups" in object.keys(x)
+	not _inactive_step(x, [], "apply-groups")
+	some name in _names_applied(x["apply-groups"])
 }
 
 _names_applied(v) := {v} if is_string(v)
 
-_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if {
+	is_array(v)
+	count(v) > 0
+}
+
+_names_applied([]) := {"(unreadable)"}
 
 _names_applied(v) := {"(unreadable)"} if {
 	not is_string(v)
@@ -2168,7 +2175,7 @@ _may_be(name, g) if g.name == name
 
 _may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
 
-# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+# [group, path]: every value, container without an active statement and list entry of an applied group that is not deactivated there
 _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	some name in _groups_applied
 	some g in _group_definitions(name)
@@ -2177,9 +2184,39 @@ _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	not _switched_off(g, p)
 }
 
+# a range in a group speaks of the interfaces it names
+_said_by_groups contains [name, "interfaces/interface"] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	g.interfaces["interface-range"]
+}
+
 _said_by_groups contains [name, ""] if {
 	some name in _groups_applied
 	count(_group_definitions(name)) == 0
+}
+
+# a definition that cannot be told from another: which groups are applied is then unknown
+_said_by_groups contains ["(unnamed)", ""] if {
+	count(_groups_applied) > 0
+	some key, v in _cfg
+	key == "groups"
+	not _all_named(v)
+}
+
+_all_named(v) if {
+	is_array(v)
+	every g in v { is_string(g.name) }
+}
+
+# An interface-range is the same sign: resolved, its statements stand at its members. A rule that reads ranges expands them
+_hidden_by_ranges(reads) := {name |
+	some r in _cfg.interfaces["interface-range"]
+	not _entry_inactive(r)
+	name := sprintf("interface-range %v", [object.get(r, "name", "(unnamed)")])
+	count([p | some p in reads; startswith(p, "interfaces/interface-range")]) == 0
+	some read in reads
+	_overlap("interfaces/interface", read)
 }
 
 _says_something(p, v) if {
@@ -2193,7 +2230,7 @@ _says_something(p, v) if {
 	count(p) > 0
 	not _is_attribute(p)
 	is_object(v)
-	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+	count(_active_keys(v)) == 0 # a container is there, also when every statement in it is deactivated
 }
 
 _says_something(p, v) if {
@@ -4539,17 +4576,22 @@ finding_r_juni_rt_000050 := {
 
 # JUNI-RT-000060 | V-217016 | CAT III | machine
 # reads: interfaces.interface[].disable
-missing_r_juni_rt_000060 := [concat(".", p) | some p in [["config"], ["declared", "unused_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000060 := [concat(".", p) | some p in [["config"], ["declared", "unused_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000060 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000060 := _hidden_in_groups({"interfaces/interface"})
+
 r_juni_rt_000060 if {
 	count(missing_r_juni_rt_000060) == 0
+	_full
 	is_array(input.declared.unused_interfaces)
 	every n in _rt_decl_list("unused_interfaces") {
 		_rt_unused_off(n)
 	}
 	count(_rt_decl_list("unused_interfaces")) > 0
+	count(groups_r_juni_rt_000060) == 0
 }
 
 default fna_r_juni_rt_000060 := false
@@ -4578,6 +4620,8 @@ else := "JUNI-RT-000060: Not_Applicable — unused interface (declared.unused_in
 else := "JUNI-RT-000060: Not_a_Finding" if r_juni_rt_000060
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000060", concat(", ", missing_r_juni_rt_000060)]) if count(missing_r_juni_rt_000060) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000060", concat(", ", sort([g | some g in groups_r_juni_rt_000060]))]) if count(groups_r_juni_rt_000060) > 0
 
 else := "JUNI-RT-000060: check failed — every declared unused interface must be configured with disable"
 
@@ -4921,16 +4965,21 @@ finding_r_juni_rt_000180 := {
 
 # JUNI-RT-000190 | V-217024 | CAT II | machine
 # reads: interfaces ... family inet no-redirects, system.no-redirects
-missing_r_juni_rt_000190 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"]]; not _collected(p)]
+missing_r_juni_rt_000190 := [concat(".", p) | some p in [["config"], ["declared", "external_interfaces"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000190 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000190 := _hidden_in_groups({"interfaces/interface", "system/no-redirects"})
+
 r_juni_rt_000190 if {
 	count(missing_r_juni_rt_000190) == 0
+	_full
 	count(_rt_decl_list("external_interfaces")) > 0
 	every n in _rt_decl_list("external_interfaces") {
 		_rt_no_redirects(n)
 	}
+	count(groups_r_juni_rt_000190) == 0
 }
 
 status_r_juni_rt_000190 := "Open" if not _config_readable
@@ -4947,6 +4996,8 @@ detail_r_juni_rt_000190 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-RT-000190: Not_a_Finding" if r_juni_rt_000190
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000190", concat(", ", missing_r_juni_rt_000190)]) if count(missing_r_juni_rt_000190) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000190", concat(", ", sort([g | some g in groups_r_juni_rt_000190]))]) if count(groups_r_juni_rt_000190) > 0
 
 else := "JUNI-RT-000190: check failed — every declared external interface must have family inet no-redirects (or system no-redirects)"
 
@@ -5007,13 +5058,18 @@ finding_r_juni_rt_000200 := {
 
 # JUNI-RT-000210 | V-217026 | CAT II | machine
 # reads: system.syslog.file[] / host[] contents
-missing_r_juni_rt_000210 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_rt_000210 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000210 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000210 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_rt_000210 if {
 	count(missing_r_juni_rt_000210) == 0
+	_full
 	_logging_enabled
+	count(groups_r_juni_rt_000210) == 0
 }
 
 status_r_juni_rt_000210 := "Open" if not _config_readable
@@ -5031,6 +5087,8 @@ else := "JUNI-RT-000210: Not_a_Finding" if r_juni_rt_000210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000210", concat(", ", missing_r_juni_rt_000210)]) if count(missing_r_juni_rt_000210) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000210", concat(", ", sort([g | some g in groups_r_juni_rt_000210]))]) if count(groups_r_juni_rt_000210) > 0
+
 else := "JUNI-RT-000210: check failed — a syslog file or host must record facility any (any any / info)"
 
 finding_r_juni_rt_000210 := {
@@ -5045,13 +5103,18 @@ finding_r_juni_rt_000210 := {
 
 # JUNI-RT-000220 | V-217027 | CAT II | machine
 # reads: system.syslog.file[] / host[] contents
-missing_r_juni_rt_000220 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_rt_000220 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000220 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000220 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_rt_000220 if {
 	count(missing_r_juni_rt_000220) == 0
+	_full
 	_logging_enabled
+	count(groups_r_juni_rt_000220) == 0
 }
 
 status_r_juni_rt_000220 := "Open" if not _config_readable
@@ -5068,6 +5131,8 @@ detail_r_juni_rt_000220 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-RT-000220: Not_a_Finding" if r_juni_rt_000220
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000220", concat(", ", missing_r_juni_rt_000220)]) if count(missing_r_juni_rt_000220) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000220", concat(", ", sort([g | some g in groups_r_juni_rt_000220]))]) if count(groups_r_juni_rt_000220) > 0
 
 else := "JUNI-RT-000220: check failed — a syslog file or host must record facility any (any any / info)"
 
@@ -8846,17 +8911,22 @@ finding_r_juni_rt_000740 := {
 
 # JUNI-RT-000750 | V-217080 | CAT III | machine+attestation
 # reads: class-of-service.interfaces
-missing_r_juni_rt_000750 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"]]; not _collected(p)]
+missing_r_juni_rt_000750 := [concat(".", p) | some p in [["config"], ["declared", "router_roles"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_rt_000750 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_rt_000750 := _hidden_in_groups({"class-of-service/interfaces", "interfaces/interface"})
+
 r_juni_rt_000750 if {
 	count(missing_r_juni_rt_000750) == 0
+	_full
 	is_array(input.declared.router_roles)
 	_rt_role("p")
 	_rt_ba_all
 	input.attest.qos_per_gtp_0009 == true
 	_rt_role("p")
+	count(groups_r_juni_rt_000750) == 0
 }
 
 default fna_r_juni_rt_000750 := false
@@ -8885,6 +8955,8 @@ else := "JUNI-RT-000750: Not_Applicable — P role (declared) not configured: re
 else := "JUNI-RT-000750: Not_a_Finding" if r_juni_rt_000750
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-RT-000750", concat(", ", missing_r_juni_rt_000750)]) if count(missing_r_juni_rt_000750) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-RT-000750", concat(", ", sort([g | some g in groups_r_juni_rt_000750]))]) if count(groups_r_juni_rt_000750) > 0
 
 else := "JUNI-RT-000750: check failed — a P router must have a BA classifier on every interface; and input.attest.qos_per_gtp_0009 must be true (the QoS policy follows the QoS GIG Technical Profile (GTP-0009))"
 

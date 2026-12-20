@@ -23,6 +23,7 @@ number; true. Null, false, "" and a list inside a list are never readable at a p
 Path patterns: object keys, ROW (0) for any element of a list and "*" for any key of an object. A reader that walks the tree
 (a leading "**", "at any depth") has no path to list: it must itself give a result for every kind, which is checked here.
 """
+import hashlib
 import itertools
 import json
 import os
@@ -90,16 +91,27 @@ GATE = {"_config_readable", "_unreadable_paths", "_hidden_in_groups"}   # they j
 
 WHOLE_TREE = {"_full", "_na_evidence"}                  # the tree is whole: no reads of the rule that asks
 
-LIST_READERS = {"_raw_list", "_entries_in", "_entries", "_strs_in", "_strs"}
+# Readers whose own negations and defaults do not count against a rule: an absent list is [] and grows with the configuration, a
+# statement without a value stays one. Trusted as they are written: a change of their text stops generation.
+TRUSTED = {"_raw_list": "eee2dfc8aa519c19", "_entries_in": "5e6de07ec7b4960b", "_entries": "9f010f415cdf9182", "_strs_in": "9b218b0473d947ea", "_strs": "f3dfd36b50d9138b",
+           "_flagval": "940843835c1c2905"}
 
 
-def counts(t):
-    """the term holds a count(...)"""
-    if isinstance(t, dict):
-        if t.get("type") == "call" and t["value"][0]["value"][0]["value"] == "count":
-            return True
-        return any(counts(x) for x in t.values())
-    return isinstance(t, list) and any(counts(x) for x in t)
+def definition(text, name):
+    """digest of every clause of a helper, without layout"""
+    parts = re.findall(rf"^{name}\(.*?(?=\n\n|\Z)", text, re.M | re.S)
+    return hashlib.sha256(re.sub(r"\s+", " ", " ".join(parts)).encode()).hexdigest()[:16]
+
+
+def outside(av):
+    """nothing in av comes from the configuration"""
+    return all(a[0] == "L" or a == OUTSIDE or (a[0] == "S" and outside(a[1])) or (a[0] == "A" and all(outside(x) for x in a[1]))
+               or (a[0] == "O" and all(outside(x) for _, x in a[1])) for a in av)
+
+
+def single(av):
+    """every value of av is one value, not a collection or a count"""
+    return all(a[0] in "LKC" or (a[0] == "T" and a != COUNT) or (a[0] == "A" and all(single(x) for x in a[1])) for a in av)
 
 
 class Unclassified(SystemExit):
@@ -108,6 +120,8 @@ class Unclassified(SystemExit):
 
 T = ("T",)                                       # a value that is not configuration (text built from it, a declaration)
 KEY = ("K", ())                                  # any key of a configuration object, ("K", ("percent",)): but those
+OUTSIDE = ("T", "outside")                       # a value of the input outside the configuration
+COUNT = ("T", "count")                           # a count(...)
 TOP = frozenset({T})
 
 
@@ -141,10 +155,13 @@ class Analysis:
                 continue
             if squeeze(want) not in squeeze(text) or len(re.findall(rf"^{name}\(", text, re.M)) != len(re.findall(rf"^{name}\(", want, re.M)):
                 raise Unclassified(f"gen_juniper_shapes: the primitive reader {name} changed; classify it again")
+        for name, want in TRUSTED.items():
+            if re.search(rf"\b{name}\(", text) and definition(text, name) != want:
+                raise Unclassified(f"gen_juniper_shapes: the reader {name} changed ({definition(text, name)}); judge it again")
         for r in parse(text)["rules"]:
             self.rules.setdefault(r["head"]["name"], []).append(r)
         self.memo, self.stack, self.narrow, self.settled, self.keys = {}, [], {}, {}, {}   
-        # stack: (rule name, {path: kinds needed so far in this clause}, paths read, paths whose absence helps the rule)
+        # stack: (rule name, {path: kinds needed so far in this clause}, paths read, why it is not proven monotone)
 
     # ── uses ─────────────────────────────────────────────────────────────────────────────────────
     def fail(self, what):
@@ -176,16 +193,28 @@ class Analysis:
             have = clause.get(path)
             clause[path] = have if k is None else (k if have is None else have & k)
 
-    def absent(self, look):
-        """look() reads something whose absence helps the rule: a negated condition, the range of an `every`, a count that
-        must be zero or small. What it reads is noted, except the identifier of an entry that is there"""
+    def doubt(self, why):
+        """the rule may turn false when the configuration gains a statement: it is not proven monotone"""
+        self.stack[-1][3].add(why)
+
+    def unless_outside(self, why, look, operands=()):
+        """look() is something more configuration can turn false, unless nothing in it comes from the configuration"""
         self.stack.append((self.stack[-1][0], {}, set(), set()))
         value = look()
-        _, needs, reads, absences = self.stack.pop()
+        _, needs, reads, doubts = self.stack.pop()
         self.need(needs)
         self.stack[-1][2].update(reads)
-        self.stack[-1][3].update(absences, {p for p in reads if not (len(p) > 1 and p[-1] in ROW_KEYS and p[-2] == ROW)})
+        if reads or doubts or not all(outside(av) for av in operands):
+            self.doubt(why)
         return value
+
+    def operands(self, t, env):
+        """the values bound to the variables of a term"""
+        if isinstance(t, dict):
+            if t.get("type") == "var":
+                return [env[t["value"]]] if t["value"] in env else []
+            return [x for v in t.values() for x in self.operands(v, env)]
+        return [x for v in t for x in self.operands(v, env)] if isinstance(t, list) else []
 
     def rebase(self, av):
         """drop the values that the type tests made so far rule out"""
@@ -208,9 +237,10 @@ class Analysis:
         for a in av:
             if a[0] == "C":
                 if isinstance(key, int):
+                    self.doubt("a position in a list")
                     self.use([a], LST, step=True)
                     out.add(C(a[1] + (ROW,)))
-                elif key == T:
+                elif key[0] == "T":
                     self.fail(f"a computed key under {show(a[1])}")
                 elif "object" in a[2]:
                     self.use([a], CONTAINER, step=True)
@@ -227,9 +257,11 @@ class Analysis:
                     for v in a[1]:
                         out |= v
             elif a[0] == "S":
+                if isinstance(key, int):
+                    self.doubt("a position in a list")
                 out |= a[1]
             elif a[0] in "TKL":
-                out.add(T)
+                out.add(a if a == OUTSIDE else T)
         return frozenset(out)
 
     def follow(self, av, path):
@@ -284,8 +316,8 @@ class Analysis:
                     ks.add(T if k is None else ("L", k, "string"))
                     vs |= v
             elif a[0] in "TK":
-                ks.add(T)
-                vs.add(T)
+                ks.add(a if a == OUTSIDE else T)
+                vs.add(a if a == OUTSIDE else T)
         return frozenset(ks), frozenset(vs)
 
     def compare(self, x, y):
@@ -354,8 +386,8 @@ class Analysis:
             else:
                 for p in parts[1:]:
                     if p["type"] != "string":
-                        self.bind_index(p, TOP, env)
-                return TOP
+                        self.bind_index(p, frozenset({OUTSIDE}), env)
+                return frozenset({OUTSIDE})
         elif head["type"] == "var" and head["value"] == "data":
             self.fail("a data reference")
         else:
@@ -401,6 +433,8 @@ class Analysis:
         if name in TYPE_TESTS:
             self.use(avs[0], TYPE_TESTS[name])
         elif name == "object.get":
+            if not outside(avs[0]) and any(a != ("O", ()) and a != ("A", ()) for a in avs[2]):
+                self.doubt("a default")
             return self.follow(avs[0], avs[1]) | avs[2]
         elif name == "object.keys":
             return frozenset({("S", self.elements(self.narrowed(avs[0], OBJ))[0])})
@@ -408,21 +442,35 @@ class Analysis:
             for x in avs[1]:
                 for y in (x[1] if x[0] == "A" else self.fail("sprintf without a literal list of values")):
                     self.use(y, SCALAR)
+                    if not single(y) and not outside(y):
+                        self.doubt("the text of a collection")
         elif name in ("equal", "neq"):
             self.compare(*avs)
+            if not all(single(a) or outside(a) for a in avs):
+                self.doubt("a collection or a count compared")
         elif name == "internal.member_2":
+            if not single(avs[0]) and not outside(avs[0]):
+                self.doubt("a collection looked up")
             self.compare(avs[0], self.elements(avs[1])[1])
         elif name in NUMERIC:
             for a in avs:
                 self.use(a, NUM)
+            if any(COUNT in a for a in avs):
+                if name == "plus":
+                    return frozenset({COUNT})
+                if not (name in ("gt", "gte") and outside(avs[1])):
+                    self.doubt("a count that may be too high")
         elif name == "to_number":
             self.use(avs[0], SCALAR)
         elif name == "count":
             for a in avs[0]:
                 if a[0] == "C":
                     self.use([a], CONTAINER if a[2] <= CONTAINER else LST)
+            return frozenset({COUNT})
         elif name in ("min", "sort"):
             vs = self.elements(avs[0])[1]
+            if not outside(avs[0]):
+                self.doubt("an extreme or an order")
             return vs if name == "min" else frozenset({("S", vs)})
         elif name == "array.concat":
             if all(len(a) == 1 and next(iter(a))[0] == "A" for a in avs):
@@ -431,6 +479,8 @@ class Analysis:
         elif name == "or":
             return frozenset({("S", self.elements(avs[0])[1] | self.elements(avs[1])[1])})
         elif name == "minus":
+            if not outside(avs[1]):
+                self.doubt("a difference")
             if any(a[0] in "SA" for a in avs[0]):
                 return frozenset({("S", self.elements(avs[0])[1])})
             for a in avs:
@@ -440,6 +490,8 @@ class Analysis:
             return frozenset(("L", sep[1].join(x[1] for x in parts), "string")
                              for sep in avs[0] for a in avs[1] for parts in itertools.product(*a[1]))
         elif name in TEXT:
+            if not all(single(a) or outside(a) for a in avs):
+                self.doubt("the text of a collection")
             for a in avs:
                 for x in a:
                     self.use([x] if x[0] == "C" else (self.elements([x])[1] if x[0] in "SA" else []), STR)
@@ -481,25 +533,25 @@ class Analysis:
             self.fail(f"the rule {name}")
         if (name, args) not in self.memo:
             self.memo[name, args] = self.evaluate(name, args)
-        value, needs, reads, absences = self.memo[name, args]
+        value, needs, reads, doubts = self.memo[name, args]
         if self.stack:
             self.need(needs)
             if name not in WHOLE_TREE:
                 self.stack[-1][2].update(reads)
-                if name not in LIST_READERS:             # an absent list is []: what is made of [] decides, not the reader
-                    self.stack[-1][3].update(absences)
+                if name not in TRUSTED:
+                    self.stack[-1][3].update(doubts)
         return value
 
     def evaluate(self, name, args):
         """(the value of the rule, {path: the kinds the rule reads there}); the clauses are alternatives"""
         out, partial, needs, outer, outer_keys, self.keys = set(), False, {}, self.narrow, self.keys, {}
-        settled, reads, absences = self.settled, set(), set()
+        settled, reads, doubts = self.settled, set(), set()
         for r in self.rules[name]:
             self.settled = settled
             while r:
                 h, env, given = r["head"], {}, set()
                 self.narrow = self.guards(r["body"])
-                self.stack.append((name, {}, reads, absences))
+                self.stack.append((name, {}, reads, doubts))
                 if args is None or all([self.param(p, a, env) for p, a in zip(h["args"], args)]):
                     env = self.body(r["body"], env)
                     if "key" in h:
@@ -521,7 +573,10 @@ class Analysis:
         needs = {p: None if k == HANDED_ON else k and k - HANDED_ON | (ALL if k >= HANDED_ON else frozenset())
                  for p, k in needs.items()}
         res = self.rebase(out)
-        return (frozenset({("S", res)}) if partial else res), needs, reads, absences
+        if (reads or not all(outside(a) for a in args or ())) and any(
+                "else" in r or (r.get("default") and r["head"]["value"].get("value") is not False) for r in self.rules[name]):
+            doubts.add("an else or a default")
+        return (frozenset({("S", res)}) if partial else res), needs, reads, doubts
 
     def settle(self, body, env):
         """a body that is only `v := <read>` and one type test on v: its `else` meets the other kinds only"""
@@ -608,11 +663,13 @@ class Analysis:
                 if name == "assign":
                     self.bind(t[1], self.term(t[2], env), env)
                 elif name in TYPE_TESTS:
+                    if e.get("negated"):
+                        self.unless_outside("a negation", lambda: None, self.operands(t[1], env))
                     av = env.get((t[1]["value"], "untested")) if t[1]["type"] == "var" else None
                     self.use(self.term(t[1], env) if av is None else av,
                              ALL - NARROWS[name] if e.get("negated") else TYPE_TESTS[name])
-                elif e.get("negated") or (name in ("equal", "neq", "lt", "lte") and any(counts(x) for x in t[1:])):
-                    self.absent(lambda: self.use(self.call(t[0], t[1:], env), None))
+                elif e.get("negated"):
+                    self.unless_outside("a negation", lambda: self.use(self.call(t[0], t[1:], env), None), self.operands(t[1:], env))
                 else:
                     self.use(self.call(t[0], t[1:], env), None)
             elif "symbols" in t:
@@ -627,10 +684,12 @@ class Analysis:
                         self.bind(a[0], ks, env)
                     self.bind(a[-2], vs, env)
             elif "domain" in t:
-                coll = self.absent(lambda: self.term(t["domain"], env))
+                coll = self.unless_outside("every", lambda: self.term(t["domain"], env))
+                if not outside(coll):
+                    self.doubt("every")
                 if t["key"] and not t["key"]["value"].startswith("$"):
                     self.keyed(coll)
-                ks, vs = self.absent(lambda: self.elements(coll))
+                ks, vs = self.elements(coll)
                 inner = dict(env)
                 for p, v in ((t["key"], ks), (t["value"], vs)):
                     if p:
@@ -638,7 +697,7 @@ class Analysis:
                         inner[p["value"]] = v
                 self.body(t["body"], inner)
             elif e.get("negated"):
-                self.absent(lambda: self.use(self.term(t, env), None))
+                self.unless_outside("a negation", lambda: self.use(self.term(t, env), None), self.operands(t, env))
             else:
                 self.use(self.term(t, env), None)
         self.narrow, self.keys = outer, outer_keys
@@ -699,13 +758,15 @@ def show(path):
 
 
 def rule_reads(core_text, names):
-    """{rule: (paths it reads, whether the absence of something helps it)} for rules of a module. Absence helps a rule when it
-    negates a read, ranges over a list with `every`, or wants a count to be zero or small: it then passes when the
-    statement is missing from the tree for any reason"""
+    """{rule: (paths it reads, why it is not proven monotone)} for rules of a module. A monotone rule cannot turn false when
+    the configuration gains a statement, so what is missing from the tree cannot help it. Proven: only positive reads,
+    through every helper, parameter and comprehension; no negation, `every`, else or default, no count that may be too
+    high, no comparison, difference, order or text of a collection, no position in a list. A value that is there keeps
+    (the configuration wins over a group). Whatever is not recognised as harmless is a reason"""
     a, out = Analysis(core_text), {}
     for name in names:
         a.rule(name)
-        _, _, reads, absences = a.memo[name, None]
+        _, _, reads, doubts = a.memo[name, None]
         paths = set()
         for p in reads:
             steps = []
@@ -717,7 +778,7 @@ def rule_reads(core_text, names):
                 steps.pop()
             paths.add("/".join(steps))
         # a path covers the ones below it
-        out[name] = (sorted(p for p in paths if not any(p != q and (q == "" or p.startswith(q + "/")) for q in paths)), bool(absences))
+        out[name] = (sorted(p for p in paths if not any(p != q and (q == "" or p.startswith(q + "/")) for q in paths)), sorted(doubts))
     return out
 
 

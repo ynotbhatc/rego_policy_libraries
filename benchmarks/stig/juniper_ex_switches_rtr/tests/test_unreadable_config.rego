@@ -244,7 +244,8 @@ _group_cases := [
 	["also in the tree, even deactivated", object.union(_group, {"system": {"services": {"telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}), {"system/services/telnet"}, {"G"}],
 	["not applied", {"groups": _group.groups}, {"system"}, set()],
 	["apply-groups deactivated", object.union(_group, {"@apply-groups": {"inactive": true}}), {"system"}, set()],
-	["the statement deactivated in the group", {"apply-groups": ["G"], "groups": [{"name": "G", "system": {"services": {"telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}]}, {"system/services/telnet"}, set()],
+	["the statement deactivated in the group", {"apply-groups": ["G"], "groups": [{"name": "G", "system": {"services": {"ftp": {}, "telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}]}, {"system/services/telnet"}, set()],
+	["a container whose statements are all deactivated", {"apply-groups": ["G"], "groups": [{"name": "G", "system": {"ports": {"auxiliary": {"disable": [null], "@disable": {"inactive": true}}}}}]}, {"system/ports/auxiliary"}, {"G"}],
 	["one name as text", {"groups": _group.groups, "apply-groups": "G"}, {"system/services"}, {"G"}],
 	["no definition in the tree", {"apply-groups": ["G"]}, {"snmp"}, {"G"}],
 	["no definition, applied below the top", {"protocols": {"bgp": {"apply-groups": ["G"]}}}, {"snmp"}, {"G"}],
@@ -252,6 +253,14 @@ _group_cases := [
 	["applied by another group", {"groups": array.concat(_group.groups, [{"name": "H", "system": {"apply-groups": ["G"]}}]), "apply-groups": ["H"]}, {"system/services/telnet"}, {"G"}],
 	["a name that cannot be read", {"groups": _group.groups, "apply-groups": [7]}, {"snmp"}, {"(unreadable)"}],
 	["the node group", {"groups": [{"name": "node0", "system": {"host-name": "a"}}], "apply-groups": ["${node}"]}, {"system/host-name"}, {"${node}"}],
+	["apply-groups null", {"groups": _group.groups, "apply-groups": null}, {"snmp"}, {"(unreadable)"}],
+	["apply-groups empty", {"groups": _group.groups, "apply-groups": []}, {"snmp"}, {"(unreadable)"}],
+	["a group without a name", {"groups": [{"system": {"services": {"telnet": [null]}}}, {"name": "H"}], "apply-groups": ["H"]}, {"system/services/telnet"}, {"(unnamed)"}],
+	["groups that are not a list", {"groups": null, "apply-groups": ["H"]}, {"system/services/telnet"}, {"H", "(unnamed)"}],
+	["an interface range", {"interfaces": {"interface-range": [{"name": "R", "member": [{"name": "ge-0/0/1"}], "unit": [{"name": 0}]}]}}, {"interfaces/interface/0/unit"}, {"interface-range R"}],
+	["an interface range in a group", {"groups": [{"name": "G", "interfaces": {"interface-range": [{"name": "R"}]}}], "apply-groups": ["G"]}, {"interfaces/interface/0/unit"}, {"G"}],
+	["an interface range, for a rule that expands it", {"interfaces": {"interface-range": [{"name": "R"}]}}, {"interfaces/interface/0/unit", "interfaces/interface-range/0/unit"}, set()],
+	["an interface range, another path", {"interfaces": {"interface-range": [{"name": "R"}]}}, {"system"}, set()],
 	["resolved: no groups", {"system": {"services": {"telnet": {"connection-limit": 5}}}}, {"system"}, set()],
 ]
 
@@ -264,11 +273,11 @@ test_applied_groups_are_named_for_what_they_say if {
 	wrong == []
 }
 
-# a group without a definition can say anything: every rule that absence can help is Open and names it, the others pass
+# a group without a definition can say anything: every rule not proven monotone is Open and names it, the others pass
 test_rules_that_absence_helps_wait_for_resolved_groups if {
 	fs := data.stig.juniper_ex_switches_rtr.core.findings with input as object.union(green_fixture, {"config": {"apply-groups": ["G"]}})
 	open := {f.stig_id | some f in fs; f.status != "Not_a_Finding"}
-	count({"JUEX-RT-000010", "JUEX-RT-000020", "JUEX-RT-000030", "JUEX-RT-000040", "JUEX-RT-000050", "JUEX-RT-000060", "JUEX-RT-000070", "JUEX-RT-000080", "JUEX-RT-000090", "JUEX-RT-000100", "JUEX-RT-000120", "JUEX-RT-000130", "JUEX-RT-000140", "JUEX-RT-000150", "JUEX-RT-000160", "JUEX-RT-000170", "JUEX-RT-000180", "JUEX-RT-000190", "JUEX-RT-000200", "JUEX-RT-000210", "JUEX-RT-000220", "JUEX-RT-000240", "JUEX-RT-000250", "JUEX-RT-000260", "JUEX-RT-000270", "JUEX-RT-000280", "JUEX-RT-000290", "JUEX-RT-000300", "JUEX-RT-000310", "JUEX-RT-000320", "JUEX-RT-000330", "JUEX-RT-000340", "JUEX-RT-000350", "JUEX-RT-000360", "JUEX-RT-000370", "JUEX-RT-000380", "JUEX-RT-000390", "JUEX-RT-000400", "JUEX-RT-000410", "JUEX-RT-000420", "JUEX-RT-000430", "JUEX-RT-000440", "JUEX-RT-000450", "JUEX-RT-000470", "JUEX-RT-000480", "JUEX-RT-000490", "JUEX-RT-000500", "JUEX-RT-000510", "JUEX-RT-000520", "JUEX-RT-000530", "JUEX-RT-000550", "JUEX-RT-000560", "JUEX-RT-000570", "JUEX-RT-000580", "JUEX-RT-000590", "JUEX-RT-000600", "JUEX-RT-000610", "JUEX-RT-000620", "JUEX-RT-000630", "JUEX-RT-000650", "JUEX-RT-000660", "JUEX-RT-000670", "JUEX-RT-000680", "JUEX-RT-000690", "JUEX-RT-000700", "JUEX-RT-000710", "JUEX-RT-000720", "JUEX-RT-000730", "JUEX-RT-000740", "JUEX-RT-000750", "JUEX-RT-000760", "JUEX-RT-000770", "JUEX-RT-000780", "JUEX-RT-000790", "JUEX-RT-000800", "JUEX-RT-000810", "JUEX-RT-000820", "JUEX-RT-000830", "JUEX-RT-000840", "JUEX-RT-000850", "JUEX-RT-000860", "JUEX-RT-000870", "JUEX-RT-000880", "JUEX-RT-000890", "JUEX-RT-000900", "JUEX-RT-000910", "JUEX-RT-000920", "JUEX-RT-000930", "JUEX-RT-000940", "JUEX-RT-000950", "JUEX-RT-000960", "JUEX-RT-000980", "JUEX-RT-000990", "JUEX-RT-001000", "JUEX-RT-001010"} - open) == 0
+	count({"JUEX-RT-000010", "JUEX-RT-000020", "JUEX-RT-000030", "JUEX-RT-000040", "JUEX-RT-000050", "JUEX-RT-000060", "JUEX-RT-000070", "JUEX-RT-000080", "JUEX-RT-000090", "JUEX-RT-000100", "JUEX-RT-000120", "JUEX-RT-000130", "JUEX-RT-000140", "JUEX-RT-000150", "JUEX-RT-000160", "JUEX-RT-000170", "JUEX-RT-000180", "JUEX-RT-000190", "JUEX-RT-000200", "JUEX-RT-000210", "JUEX-RT-000220", "JUEX-RT-000240", "JUEX-RT-000250", "JUEX-RT-000260", "JUEX-RT-000270", "JUEX-RT-000280", "JUEX-RT-000290", "JUEX-RT-000300", "JUEX-RT-000310", "JUEX-RT-000320", "JUEX-RT-000330", "JUEX-RT-000340", "JUEX-RT-000350", "JUEX-RT-000360", "JUEX-RT-000370", "JUEX-RT-000380", "JUEX-RT-000390", "JUEX-RT-000400", "JUEX-RT-000410", "JUEX-RT-000420", "JUEX-RT-000430", "JUEX-RT-000440", "JUEX-RT-000450", "JUEX-RT-000470", "JUEX-RT-000480", "JUEX-RT-000490", "JUEX-RT-000500", "JUEX-RT-000510", "JUEX-RT-000520", "JUEX-RT-000530", "JUEX-RT-000550", "JUEX-RT-000560", "JUEX-RT-000570", "JUEX-RT-000580", "JUEX-RT-000590", "JUEX-RT-000600", "JUEX-RT-000610", "JUEX-RT-000620", "JUEX-RT-000630", "JUEX-RT-000640", "JUEX-RT-000650", "JUEX-RT-000660", "JUEX-RT-000670", "JUEX-RT-000680", "JUEX-RT-000690", "JUEX-RT-000700", "JUEX-RT-000710", "JUEX-RT-000720", "JUEX-RT-000730", "JUEX-RT-000740", "JUEX-RT-000750", "JUEX-RT-000760", "JUEX-RT-000770", "JUEX-RT-000780", "JUEX-RT-000790", "JUEX-RT-000800", "JUEX-RT-000810", "JUEX-RT-000820", "JUEX-RT-000830", "JUEX-RT-000840", "JUEX-RT-000850", "JUEX-RT-000860", "JUEX-RT-000870", "JUEX-RT-000880", "JUEX-RT-000890", "JUEX-RT-000900", "JUEX-RT-000910", "JUEX-RT-000920", "JUEX-RT-000930", "JUEX-RT-000940", "JUEX-RT-000950", "JUEX-RT-000960", "JUEX-RT-000980", "JUEX-RT-000990", "JUEX-RT-001000", "JUEX-RT-001010"} - open) == 0
 	every f in fs { _waits(f) }
 }
 

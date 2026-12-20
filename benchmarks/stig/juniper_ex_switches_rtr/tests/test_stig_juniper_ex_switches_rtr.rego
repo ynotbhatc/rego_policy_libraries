@@ -7096,6 +7096,12 @@ test_r_juex_rt_000640_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juex_rt_000640_evidence_missing_3 if {
+	f := juniper_ex_switches_rtr.core.finding_r_juex_rt_000640 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_rt_000640_pass_2 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000640 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"no-redirects": [null]}, "interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}], "rpf-check": [null]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}, "output": {"filter-name": "EXT_OUT6"}}, "address": [{"name": "2001:db8:1::2/64"}], "rpf-check": [null]}}}], "no-gratuitous-arp-request": [null], "no-gratuitous-arp-reply": [null]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": {"loose": [null]}}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "EX_PROTECT_RE"}}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}}) with juniper_ex_switches_rtr.core._config_readable as true
 }

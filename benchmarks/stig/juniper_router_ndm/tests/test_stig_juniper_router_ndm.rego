@@ -456,6 +456,12 @@ test_r_juni_nd_000090_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_nd_000090_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_000090 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_nd_000100_pass if {
 	juniper_router_ndm.core.status_r_juni_nd_000100 == "Not_a_Finding" with input as green_fixture with juniper_router_ndm.core._config_readable as true
 }
@@ -476,6 +482,12 @@ test_r_juni_nd_000100_evidence_missing_1 if {
 	f := juniper_router_ndm.core.finding_r_juni_nd_000100 with input as json.remove(green_fixture, ["config"]) with juniper_router_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_nd_000100_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_000100 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_nd_000110_pass if {
@@ -500,6 +512,12 @@ test_r_juni_nd_000110_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_nd_000110_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_000110 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_nd_000120_pass if {
 	juniper_router_ndm.core.status_r_juni_nd_000120 == "Not_a_Finding" with input as green_fixture with juniper_router_ndm.core._config_readable as true
 }
@@ -520,6 +538,12 @@ test_r_juni_nd_000120_evidence_missing_1 if {
 	f := juniper_router_ndm.core.finding_r_juni_nd_000120 with input as json.remove(green_fixture, ["config"]) with juniper_router_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_nd_000120_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_000120 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_nd_000140_pass if {
@@ -548,6 +572,12 @@ test_r_juni_nd_000140_evidence_missing_1 if {
 	f := juniper_router_ndm.core.finding_r_juni_nd_000140 with input as json.remove(green_fixture, ["config"]) with juniper_router_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_nd_000140_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_000140 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_nd_000150_pass if {
@@ -640,6 +670,12 @@ test_r_juni_nd_000210_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_nd_000210_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_000210 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_nd_000250_pass if {
 	juniper_router_ndm.core.status_r_juni_nd_000250 == "Not_a_Finding" with input as green_fixture with juniper_router_ndm.core._config_readable as true
 }
@@ -662,6 +698,12 @@ test_r_juni_nd_000250_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_nd_000250_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_000250 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_nd_000330_pass if {
 	juniper_router_ndm.core.status_r_juni_nd_000330 == "Not_a_Finding" with input as green_fixture with juniper_router_ndm.core._config_readable as true
 }
@@ -682,6 +724,12 @@ test_r_juni_nd_000330_evidence_missing_1 if {
 	f := juniper_router_ndm.core.finding_r_juni_nd_000330 with input as json.remove(green_fixture, ["config"]) with juniper_router_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_nd_000330_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_000330 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_nd_000380_pass if {
@@ -1066,6 +1114,12 @@ test_r_juni_nd_000870_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_nd_000870_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_000870 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_nd_000930_pass if {
 	juniper_router_ndm.core.status_r_juni_nd_000930 == "Not_a_Finding" with input as green_fixture with juniper_router_ndm.core._config_readable as true
 }
@@ -1086,6 +1140,12 @@ test_r_juni_nd_000930_evidence_missing_1 if {
 	f := juniper_router_ndm.core.finding_r_juni_nd_000930 with input as json.remove(green_fixture, ["config"]) with juniper_router_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_nd_000930_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_000930 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_nd_000930_pass_2 if {
@@ -1140,6 +1200,12 @@ test_r_juni_nd_000990_evidence_missing_1 if {
 	f := juniper_router_ndm.core.finding_r_juni_nd_000990 with input as json.remove(green_fixture, ["config"]) with juniper_router_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_nd_000990_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_000990 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_nd_001020_pass if {
@@ -1494,6 +1560,12 @@ test_r_juni_nd_001210_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_nd_001210_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001210 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_nd_001230_pass if {
 	juniper_router_ndm.core.status_r_juni_nd_001230 == "Not_a_Finding" with input as green_fixture with juniper_router_ndm.core._config_readable as true
 }
@@ -1514,6 +1586,12 @@ test_r_juni_nd_001230_evidence_missing_1 if {
 	f := juniper_router_ndm.core.finding_r_juni_nd_001230 with input as json.remove(green_fixture, ["config"]) with juniper_router_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_nd_001230_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001230 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_nd_001240_pass if {
@@ -1538,6 +1616,12 @@ test_r_juni_nd_001240_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_nd_001240_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001240 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_nd_001250_pass if {
 	juniper_router_ndm.core.status_r_juni_nd_001250 == "Not_a_Finding" with input as green_fixture with juniper_router_ndm.core._config_readable as true
 }
@@ -1560,6 +1644,12 @@ test_r_juni_nd_001250_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_nd_001250_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001250 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_nd_001260_pass if {
 	juniper_router_ndm.core.status_r_juni_nd_001260 == "Not_a_Finding" with input as green_fixture with juniper_router_ndm.core._config_readable as true
 }
@@ -1580,6 +1670,12 @@ test_r_juni_nd_001260_evidence_missing_1 if {
 	f := juniper_router_ndm.core.finding_r_juni_nd_001260 with input as json.remove(green_fixture, ["config"]) with juniper_router_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_nd_001260_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001260 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_nd_001260_pass_2 if {
@@ -1606,6 +1702,12 @@ test_r_juni_nd_001280_evidence_missing_1 if {
 	f := juniper_router_ndm.core.finding_r_juni_nd_001280 with input as json.remove(green_fixture, ["config"]) with juniper_router_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_nd_001280_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001280 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_nd_001300_pass if {
@@ -1636,6 +1738,12 @@ test_r_juni_nd_001300_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_nd_001300_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001300 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_nd_001340_pass if {
 	juniper_router_ndm.core.status_r_juni_nd_001340 == "Not_a_Finding" with input as green_fixture with juniper_router_ndm.core._config_readable as true
 }
@@ -1664,6 +1772,12 @@ test_r_juni_nd_001340_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_nd_001340_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001340 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_nd_001360_pass if {
 	juniper_router_ndm.core.status_r_juni_nd_001360 == "Not_a_Finding" with input as green_fixture with juniper_router_ndm.core._config_readable as true
 }
@@ -1684,6 +1798,12 @@ test_r_juni_nd_001360_evidence_missing_1 if {
 	f := juniper_router_ndm.core.finding_r_juni_nd_001360 with input as json.remove(green_fixture, ["config"]) with juniper_router_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_nd_001360_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001360 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_nd_001400_pass if {
@@ -1756,6 +1876,12 @@ test_r_juni_nd_001440_evidence_missing_1 if {
 	f := juniper_router_ndm.core.finding_r_juni_nd_001440 with input as json.remove(green_fixture, ["config"]) with juniper_router_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_nd_001440_evidence_missing_2 if {
+	f := juniper_router_ndm.core.finding_r_juni_nd_001440 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_nd_001460_pass if {

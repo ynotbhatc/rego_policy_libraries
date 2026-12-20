@@ -502,7 +502,7 @@ _hidden_in_groups(reads) := {name |
 	some [name, said] in _said_by_groups
 	some read in reads
 	_overlap(said, read)
-}
+} | _hidden_by_ranges(reads)
 
 _overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
@@ -516,12 +516,19 @@ _groups_applied := {name |
 	contains(json.marshal(_cfg), `"apply-groups"`)
 	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(_get(x, ["apply-groups"]))
+	"apply-groups" in object.keys(x)
+	not _inactive_step(x, [], "apply-groups")
+	some name in _names_applied(x["apply-groups"])
 }
 
 _names_applied(v) := {v} if is_string(v)
 
-_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if {
+	is_array(v)
+	count(v) > 0
+}
+
+_names_applied([]) := {"(unreadable)"}
 
 _names_applied(v) := {"(unreadable)"} if {
 	not is_string(v)
@@ -541,7 +548,7 @@ _may_be(name, g) if g.name == name
 
 _may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
 
-# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+# [group, path]: every value, container without an active statement and list entry of an applied group that is not deactivated there
 _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	some name in _groups_applied
 	some g in _group_definitions(name)
@@ -550,9 +557,39 @@ _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	not _switched_off(g, p)
 }
 
+# a range in a group speaks of the interfaces it names
+_said_by_groups contains [name, "interfaces/interface"] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	g.interfaces["interface-range"]
+}
+
 _said_by_groups contains [name, ""] if {
 	some name in _groups_applied
 	count(_group_definitions(name)) == 0
+}
+
+# a definition that cannot be told from another: which groups are applied is then unknown
+_said_by_groups contains ["(unnamed)", ""] if {
+	count(_groups_applied) > 0
+	some key, v in _cfg
+	key == "groups"
+	not _all_named(v)
+}
+
+_all_named(v) if {
+	is_array(v)
+	every g in v { is_string(g.name) }
+}
+
+# An interface-range is the same sign: resolved, its statements stand at its members. A rule that reads ranges expands them
+_hidden_by_ranges(reads) := {name |
+	some r in _cfg.interfaces["interface-range"]
+	not _entry_inactive(r)
+	name := sprintf("interface-range %v", [object.get(r, "name", "(unnamed)")])
+	count([p | some p in reads; startswith(p, "interfaces/interface-range")]) == 0
+	some read in reads
+	_overlap("interfaces/interface", read)
 }
 
 _says_something(p, v) if {
@@ -566,7 +603,7 @@ _says_something(p, v) if {
 	count(p) > 0
 	not _is_attribute(p)
 	is_object(v)
-	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+	count(_active_keys(v)) == 0 # a container is there, also when every statement in it is deactivated
 }
 
 _says_something(p, v) if {
@@ -1136,19 +1173,26 @@ finding_r_juex_nm_000010 := {
 
 # JUEX-NM-000020 | V-253879 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juex_nm_000020 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000020 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000020 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000020 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juex_nm_000020 if {
 	count(missing_r_juex_nm_000020) == 0
+	_full
 	_some_dest_logs("any")
+	count(groups_r_juex_nm_000020) == 0
 }
 
 r_juex_nm_000020 if {
 	count(missing_r_juex_nm_000020) == 0
+	_full
 	_some_dest_logs("change-log")
 	_some_dest_logs("interactive-commands")
+	count(groups_r_juex_nm_000020) == 0
 }
 
 status_r_juex_nm_000020 := "Open" if not _config_readable
@@ -1165,6 +1209,8 @@ detail_r_juex_nm_000020 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000020: Not_a_Finding" if r_juex_nm_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000020", concat(", ", missing_r_juex_nm_000020)]) if count(missing_r_juex_nm_000020) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000020", concat(", ", sort([g | some g in groups_r_juex_nm_000020]))]) if count(groups_r_juex_nm_000020) > 0
 
 else := "JUEX-NM-000020: check failed — syslog must record facility any, or change-log and interactive-commands, at info"
 
@@ -1362,13 +1408,18 @@ finding_r_juex_nm_000090 := {
 
 # JUEX-NM-000120 | V-253889 | CAT II | machine
 # reads: system.syslog
-missing_r_juex_nm_000120 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000120 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000120 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000120 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juex_nm_000120 if {
 	count(missing_r_juex_nm_000120) == 0
+	_full
 	_logging_enabled
+	count(groups_r_juex_nm_000120) == 0
 }
 
 status_r_juex_nm_000120 := "Open" if not _config_readable
@@ -1386,6 +1437,8 @@ else := "JUEX-NM-000120: Not_a_Finding" if r_juex_nm_000120
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000120", concat(", ", missing_r_juex_nm_000120)]) if count(missing_r_juex_nm_000120) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000120", concat(", ", sort([g | some g in groups_r_juex_nm_000120]))]) if count(groups_r_juex_nm_000120) > 0
+
 else := "JUEX-NM-000120: check failed — a syslog destination must record facility any at severity info (logging enabled)"
 
 finding_r_juex_nm_000120 := {
@@ -1400,14 +1453,19 @@ finding_r_juex_nm_000120 := {
 
 # JUEX-NM-000130 | V-253890 | CAT II | machine
 # reads: system.syslog.time-format, system.syslog.host[].structured-data
-missing_r_juex_nm_000130 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000130 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000130 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000130 := _hidden_in_groups({"system/syslog/file", "system/syslog/host", "system/syslog/time-format/year"})
+
 r_juex_nm_000130 if {
 	count(missing_r_juex_nm_000130) == 0
+	_full
 	_logging_enabled
 	_syslog_has_year
+	count(groups_r_juex_nm_000130) == 0
 }
 
 status_r_juex_nm_000130 := "Open" if not _config_readable
@@ -1425,6 +1483,8 @@ else := "JUEX-NM-000130: Not_a_Finding" if r_juex_nm_000130
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000130", concat(", ", missing_r_juex_nm_000130)]) if count(missing_r_juex_nm_000130) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000130", concat(", ", sort([g | some g in groups_r_juex_nm_000130]))]) if count(groups_r_juex_nm_000130) > 0
+
 else := "JUEX-NM-000130: check failed — a syslog destination must record facility any at severity info (logging enabled); and time-format year (or structured-data on a destination)"
 
 finding_r_juex_nm_000130 := {
@@ -1439,13 +1499,18 @@ finding_r_juex_nm_000130 := {
 
 # JUEX-NM-000140 | V-253891 | CAT II | machine
 # reads: system.syslog
-missing_r_juex_nm_000140 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000140 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000140 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000140 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juex_nm_000140 if {
 	count(missing_r_juex_nm_000140) == 0
+	_full
 	_logging_enabled
+	count(groups_r_juex_nm_000140) == 0
 }
 
 status_r_juex_nm_000140 := "Open" if not _config_readable
@@ -1463,6 +1528,8 @@ else := "JUEX-NM-000140: Not_a_Finding" if r_juex_nm_000140
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000140", concat(", ", missing_r_juex_nm_000140)]) if count(missing_r_juex_nm_000140) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000140", concat(", ", sort([g | some g in groups_r_juex_nm_000140]))]) if count(groups_r_juex_nm_000140) > 0
+
 else := "JUEX-NM-000140: check failed — a syslog destination must record facility any at severity info (logging enabled)"
 
 finding_r_juex_nm_000140 := {
@@ -1477,13 +1544,18 @@ finding_r_juex_nm_000140 := {
 
 # JUEX-NM-000150 | V-253892 | CAT II | machine
 # reads: system.syslog
-missing_r_juex_nm_000150 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000150 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000150 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000150 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juex_nm_000150 if {
 	count(missing_r_juex_nm_000150) == 0
+	_full
 	_logging_enabled
+	count(groups_r_juex_nm_000150) == 0
 }
 
 status_r_juex_nm_000150 := "Open" if not _config_readable
@@ -1501,6 +1573,8 @@ else := "JUEX-NM-000150: Not_a_Finding" if r_juex_nm_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000150", concat(", ", missing_r_juex_nm_000150)]) if count(missing_r_juex_nm_000150) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000150", concat(", ", sort([g | some g in groups_r_juex_nm_000150]))]) if count(groups_r_juex_nm_000150) > 0
+
 else := "JUEX-NM-000150: check failed — a syslog destination must record facility any at severity info (logging enabled)"
 
 finding_r_juex_nm_000150 := {
@@ -1515,13 +1589,18 @@ finding_r_juex_nm_000150 := {
 
 # JUEX-NM-000160 | V-253893 | CAT II | machine
 # reads: system.syslog
-missing_r_juex_nm_000160 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000160 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000160 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000160 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juex_nm_000160 if {
 	count(missing_r_juex_nm_000160) == 0
+	_full
 	_logging_enabled
+	count(groups_r_juex_nm_000160) == 0
 }
 
 status_r_juex_nm_000160 := "Open" if not _config_readable
@@ -1539,6 +1618,8 @@ else := "JUEX-NM-000160: Not_a_Finding" if r_juex_nm_000160
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000160", concat(", ", missing_r_juex_nm_000160)]) if count(missing_r_juex_nm_000160) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000160", concat(", ", sort([g | some g in groups_r_juex_nm_000160]))]) if count(groups_r_juex_nm_000160) > 0
+
 else := "JUEX-NM-000160: check failed — a syslog destination must record facility any at severity info (logging enabled)"
 
 finding_r_juex_nm_000160 := {
@@ -1553,13 +1634,18 @@ finding_r_juex_nm_000160 := {
 
 # JUEX-NM-000170 | V-253894 | CAT II | machine
 # reads: system.syslog
-missing_r_juex_nm_000170 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000170 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000170 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000170 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juex_nm_000170 if {
 	count(missing_r_juex_nm_000170) == 0
+	_full
 	_logging_enabled
+	count(groups_r_juex_nm_000170) == 0
 }
 
 status_r_juex_nm_000170 := "Open" if not _config_readable
@@ -1576,6 +1662,8 @@ detail_r_juex_nm_000170 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000170: Not_a_Finding" if r_juex_nm_000170
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000170", concat(", ", missing_r_juex_nm_000170)]) if count(missing_r_juex_nm_000170) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000170", concat(", ", sort([g | some g in groups_r_juex_nm_000170]))]) if count(groups_r_juex_nm_000170) > 0
 
 else := "JUEX-NM-000170: check failed — a syslog destination must record facility any at severity info (logging enabled)"
 
@@ -2383,13 +2471,18 @@ finding_r_juex_nm_000390 := {
 
 # JUEX-NM-000410 | V-253918 | CAT II | machine
 # reads: system.syslog.host[] (other-routing-engine / scc-master excluded)
-missing_r_juex_nm_000410 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000410 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000410 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000410 := _hidden_in_groups({"system/syslog/host"})
+
 r_juex_nm_000410 if {
 	count(missing_r_juex_nm_000410) == 0
+	_full
 	count({_name(h) | some h in _audit_hosts}) >= 1
+	count(groups_r_juex_nm_000410) == 0
 }
 
 status_r_juex_nm_000410 := "Open" if not _config_readable
@@ -2406,6 +2499,8 @@ detail_r_juex_nm_000410 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000410: Not_a_Finding" if r_juex_nm_000410
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000410", concat(", ", missing_r_juex_nm_000410)]) if count(missing_r_juex_nm_000410) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000410", concat(", ", sort([g | some g in groups_r_juex_nm_000410]))]) if count(groups_r_juex_nm_000410) > 0
 
 else := "JUEX-NM-000410: check failed — at least one external syslog host must receive the audit facilities at info"
 
@@ -2425,6 +2520,9 @@ missing_r_juex_nm_000420 := [concat(".", p) | some p in [["config"]]; not _colle
 
 default r_juex_nm_000420 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000420 := _hidden_in_groups({"chassis/disk-partition"})
+
 r_juex_nm_000420 if {
 	count(missing_r_juex_nm_000420) == 0
 	_health_monitor_ok
@@ -2433,8 +2531,10 @@ r_juex_nm_000420 if {
 
 r_juex_nm_000420 if {
 	count(missing_r_juex_nm_000420) == 0
+	_full
 	_var_partition_ok
 	input.attest.audit_storage_alert_thresholds_appropriate == true
+	count(groups_r_juex_nm_000420) == 0
 }
 
 status_r_juex_nm_000420 := "Open" if not _config_readable
@@ -2451,6 +2551,8 @@ detail_r_juex_nm_000420 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000420: Not_a_Finding" if r_juex_nm_000420
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000420", concat(", ", missing_r_juex_nm_000420)]) if count(missing_r_juex_nm_000420) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000420", concat(", ", sort([g | some g in groups_r_juex_nm_000420]))]) if count(groups_r_juex_nm_000420) > 0
 
 else := "JUEX-NM-000420: check failed — snmp health-monitor with falling-threshold below rising-threshold, or chassis disk-partition /var levels high and full with high free-space >= full free-space (percent); and input.attest.audit_storage_alert_thresholds_appropriate must be true (the alert thresholds suit the environment and alerts reach the administrators)"
 
@@ -2892,13 +2994,18 @@ finding_r_juex_nm_000530 := {
 
 # JUEX-NM-000560 | V-253933 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juex_nm_000560 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000560 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000560 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000560 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juex_nm_000560 if {
 	count(missing_r_juex_nm_000560) == 0
+	_full
 	_some_dest_logs("authorization")
+	count(groups_r_juex_nm_000560) == 0
 }
 
 status_r_juex_nm_000560 := "Open" if not _config_readable
@@ -2916,6 +3023,8 @@ else := "JUEX-NM-000560: Not_a_Finding" if r_juex_nm_000560
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000560", concat(", ", missing_r_juex_nm_000560)]) if count(missing_r_juex_nm_000560) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000560", concat(", ", sort([g | some g in groups_r_juex_nm_000560]))]) if count(groups_r_juex_nm_000560) > 0
+
 else := "JUEX-NM-000560: check failed — a syslog destination must record facility authorization (or any) at info"
 
 finding_r_juex_nm_000560 := {
@@ -2930,15 +3039,20 @@ finding_r_juex_nm_000560 := {
 
 # JUEX-NM-000570 | V-253934 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juex_nm_000570 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000570 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000570 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000570 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juex_nm_000570 if {
 	count(missing_r_juex_nm_000570) == 0
+	_full
 	_some_dest_logs("authorization")
 	_some_dest_logs("change-log")
 	_some_dest_logs("interactive-commands")
+	count(groups_r_juex_nm_000570) == 0
 }
 
 status_r_juex_nm_000570 := "Open" if not _config_readable
@@ -2956,6 +3070,8 @@ else := "JUEX-NM-000570: Not_a_Finding" if r_juex_nm_000570
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000570", concat(", ", missing_r_juex_nm_000570)]) if count(missing_r_juex_nm_000570) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000570", concat(", ", sort([g | some g in groups_r_juex_nm_000570]))]) if count(groups_r_juex_nm_000570) > 0
+
 else := "JUEX-NM-000570: check failed — syslog must record authorization, change-log and interactive-commands (or any) at info"
 
 finding_r_juex_nm_000570 := {
@@ -2970,13 +3086,18 @@ finding_r_juex_nm_000570 := {
 
 # JUEX-NM-000580 | V-253935 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juex_nm_000580 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000580 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000580 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000580 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juex_nm_000580 if {
 	count(missing_r_juex_nm_000580) == 0
+	_full
 	_some_dest_logs("authorization")
+	count(groups_r_juex_nm_000580) == 0
 }
 
 status_r_juex_nm_000580 := "Open" if not _config_readable
@@ -2994,6 +3115,8 @@ else := "JUEX-NM-000580: Not_a_Finding" if r_juex_nm_000580
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000580", concat(", ", missing_r_juex_nm_000580)]) if count(missing_r_juex_nm_000580) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000580", concat(", ", sort([g | some g in groups_r_juex_nm_000580]))]) if count(groups_r_juex_nm_000580) > 0
+
 else := "JUEX-NM-000580: check failed — a syslog destination must record facility authorization (or any) at info"
 
 finding_r_juex_nm_000580 := {
@@ -3008,13 +3131,18 @@ finding_r_juex_nm_000580 := {
 
 # JUEX-NM-000590 | V-253936 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juex_nm_000590 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000590 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000590 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000590 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juex_nm_000590 if {
 	count(missing_r_juex_nm_000590) == 0
+	_full
 	_some_dest_logs("authorization")
+	count(groups_r_juex_nm_000590) == 0
 }
 
 status_r_juex_nm_000590 := "Open" if not _config_readable
@@ -3032,6 +3160,8 @@ else := "JUEX-NM-000590: Not_a_Finding" if r_juex_nm_000590
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000590", concat(", ", missing_r_juex_nm_000590)]) if count(missing_r_juex_nm_000590) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000590", concat(", ", sort([g | some g in groups_r_juex_nm_000590]))]) if count(groups_r_juex_nm_000590) > 0
+
 else := "JUEX-NM-000590: check failed — a syslog destination must record facility authorization (or any) at info"
 
 finding_r_juex_nm_000590 := {
@@ -3046,13 +3176,18 @@ finding_r_juex_nm_000590 := {
 
 # JUEX-NM-000600 | V-253937 | CAT II | machine
 # reads: system.syslog.host[] (other-routing-engine / scc-master excluded)
-missing_r_juex_nm_000600 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000600 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000600 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000600 := _hidden_in_groups({"system/syslog/host"})
+
 r_juex_nm_000600 if {
 	count(missing_r_juex_nm_000600) == 0
+	_full
 	count({_name(h) | some h in _audit_hosts}) >= 1
+	count(groups_r_juex_nm_000600) == 0
 }
 
 status_r_juex_nm_000600 := "Open" if not _config_readable
@@ -3070,6 +3205,8 @@ else := "JUEX-NM-000600: Not_a_Finding" if r_juex_nm_000600
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000600", concat(", ", missing_r_juex_nm_000600)]) if count(missing_r_juex_nm_000600) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000600", concat(", ", sort([g | some g in groups_r_juex_nm_000600]))]) if count(groups_r_juex_nm_000600) > 0
+
 else := "JUEX-NM-000600: check failed — an external syslog host must receive the audit facilities at info"
 
 finding_r_juex_nm_000600 := {
@@ -3084,14 +3221,19 @@ finding_r_juex_nm_000600 := {
 
 # JUEX-NM-000620 | V-253939 | CAT II | machine+attestation
 # reads: system.syslog
-missing_r_juex_nm_000620 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000620 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000620 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000620 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juex_nm_000620 if {
 	count(missing_r_juex_nm_000620) == 0
+	_full
 	_logging_enabled
 	input.attest.audit_events_cover_local_list == true
+	count(groups_r_juex_nm_000620) == 0
 }
 
 status_r_juex_nm_000620 := "Open" if not _config_readable
@@ -3108,6 +3250,8 @@ detail_r_juex_nm_000620 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000620: Not_a_Finding" if r_juex_nm_000620
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000620", concat(", ", missing_r_juex_nm_000620)]) if count(missing_r_juex_nm_000620) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000620", concat(", ", sort([g | some g in groups_r_juex_nm_000620]))]) if count(groups_r_juex_nm_000620) > 0
 
 else := "JUEX-NM-000620: check failed — a syslog destination must record facility any at severity info (logging enabled); and input.attest.audit_events_cover_local_list must be true (the logged facilities/match conditions capture the locally developed list of auditable events)"
 
@@ -3170,13 +3314,18 @@ finding_r_juex_nm_000630 := {
 
 # JUEX-NM-000640 | V-253941 | CAT I | machine
 # reads: system.authentication-order, system.radius-server[], system.tacplus-server[]
-missing_r_juex_nm_000640 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000640 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000640 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000640 := _hidden_in_groups({"system/authentication-order", "system/radius-server", "system/tacplus-server"})
+
 r_juex_nm_000640 if {
 	count(missing_r_juex_nm_000640) == 0
+	_full
 	_aaa_first
+	count(groups_r_juex_nm_000640) == 0
 }
 
 status_r_juex_nm_000640 := "Open" if not _config_readable
@@ -3193,6 +3342,8 @@ detail_r_juex_nm_000640 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000640: Not_a_Finding" if r_juex_nm_000640
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000640", concat(", ", missing_r_juex_nm_000640)]) if count(missing_r_juex_nm_000640) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000640", concat(", ", sort([g | some g in groups_r_juex_nm_000640]))]) if count(groups_r_juex_nm_000640) > 0
 
 else := "JUEX-NM-000640: check failed — a RADIUS or TACACS+ server must be configured and first in system authentication-order"
 
@@ -3291,13 +3442,18 @@ finding_r_juex_nm_000660 := {
 
 # JUEX-NM-000670 | V-253944 | CAT I | machine
 # reads: system.syslog.host[] (other-routing-engine / scc-master excluded)
-missing_r_juex_nm_000670 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juex_nm_000670 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juex_nm_000670 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juex_nm_000670 := _hidden_in_groups({"system/syslog/host"})
+
 r_juex_nm_000670 if {
 	count(missing_r_juex_nm_000670) == 0
+	_full
 	count({_name(h) | some h in _audit_hosts}) >= 2
+	count(groups_r_juex_nm_000670) == 0
 }
 
 status_r_juex_nm_000670 := "Open" if not _config_readable
@@ -3314,6 +3470,8 @@ detail_r_juex_nm_000670 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUEX-NM-000670: Not_a_Finding" if r_juex_nm_000670
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUEX-NM-000670", concat(", ", missing_r_juex_nm_000670)]) if count(missing_r_juex_nm_000670) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUEX-NM-000670", concat(", ", sort([g | some g in groups_r_juex_nm_000670]))]) if count(groups_r_juex_nm_000670) > 0
 
 else := "JUEX-NM-000670: check failed — at least two external syslog hosts must receive the audit facilities at info"
 

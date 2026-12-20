@@ -467,7 +467,7 @@ _hidden_in_groups(reads) := {name |
 	some [name, said] in _said_by_groups
 	some read in reads
 	_overlap(said, read)
-}
+} | _hidden_by_ranges(reads)
 
 _overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
@@ -481,12 +481,19 @@ _groups_applied := {name |
 	contains(json.marshal(_cfg), `"apply-groups"`)
 	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(_get(x, ["apply-groups"]))
+	"apply-groups" in object.keys(x)
+	not _inactive_step(x, [], "apply-groups")
+	some name in _names_applied(x["apply-groups"])
 }
 
 _names_applied(v) := {v} if is_string(v)
 
-_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if {
+	is_array(v)
+	count(v) > 0
+}
+
+_names_applied([]) := {"(unreadable)"}
 
 _names_applied(v) := {"(unreadable)"} if {
 	not is_string(v)
@@ -506,7 +513,7 @@ _may_be(name, g) if g.name == name
 
 _may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
 
-# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+# [group, path]: every value, container without an active statement and list entry of an applied group that is not deactivated there
 _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	some name in _groups_applied
 	some g in _group_definitions(name)
@@ -515,9 +522,39 @@ _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	not _switched_off(g, p)
 }
 
+# a range in a group speaks of the interfaces it names
+_said_by_groups contains [name, "interfaces/interface"] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	g.interfaces["interface-range"]
+}
+
 _said_by_groups contains [name, ""] if {
 	some name in _groups_applied
 	count(_group_definitions(name)) == 0
+}
+
+# a definition that cannot be told from another: which groups are applied is then unknown
+_said_by_groups contains ["(unnamed)", ""] if {
+	count(_groups_applied) > 0
+	some key, v in _cfg
+	key == "groups"
+	not _all_named(v)
+}
+
+_all_named(v) if {
+	is_array(v)
+	every g in v { is_string(g.name) }
+}
+
+# An interface-range is the same sign: resolved, its statements stand at its members. A rule that reads ranges expands them
+_hidden_by_ranges(reads) := {name |
+	some r in _cfg.interfaces["interface-range"]
+	not _entry_inactive(r)
+	name := sprintf("interface-range %v", [object.get(r, "name", "(unnamed)")])
+	count([p | some p in reads; startswith(p, "interfaces/interface-range")]) == 0
+	some read in reads
+	_overlap("interfaces/interface", read)
 }
 
 _says_something(p, v) if {
@@ -531,7 +568,7 @@ _says_something(p, v) if {
 	count(p) > 0
 	not _is_attribute(p)
 	is_object(v)
-	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+	count(_active_keys(v)) == 0 # a container is there, also when every statement in it is deactivated
 }
 
 _says_something(p, v) if {
@@ -1173,13 +1210,18 @@ finding_r_juni_nd_000010 := {
 
 # JUNI-ND-000090 | V-217306 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_000090 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000090 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000090 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000090 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_000090 if {
 	count(missing_r_juni_nd_000090) == 0
+	_full
 	_some_dest_logs("change-log")
+	count(groups_r_juni_nd_000090) == 0
 }
 
 status_r_juni_nd_000090 := "Open" if not _config_readable
@@ -1197,6 +1239,8 @@ else := "JUNI-ND-000090: Not_a_Finding" if r_juni_nd_000090
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000090", concat(", ", missing_r_juni_nd_000090)]) if count(missing_r_juni_nd_000090) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000090", concat(", ", sort([g | some g in groups_r_juni_nd_000090]))]) if count(groups_r_juni_nd_000090) > 0
+
 else := "JUNI-ND-000090: check failed — a syslog destination must record facility change-log (or any) at info"
 
 finding_r_juni_nd_000090 := {
@@ -1211,13 +1255,18 @@ finding_r_juni_nd_000090 := {
 
 # JUNI-ND-000100 | V-217307 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_000100 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000100 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000100 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000100 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_000100 if {
 	count(missing_r_juni_nd_000100) == 0
+	_full
 	_some_dest_logs("change-log")
+	count(groups_r_juni_nd_000100) == 0
 }
 
 status_r_juni_nd_000100 := "Open" if not _config_readable
@@ -1235,6 +1284,8 @@ else := "JUNI-ND-000100: Not_a_Finding" if r_juni_nd_000100
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000100", concat(", ", missing_r_juni_nd_000100)]) if count(missing_r_juni_nd_000100) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000100", concat(", ", sort([g | some g in groups_r_juni_nd_000100]))]) if count(groups_r_juni_nd_000100) > 0
+
 else := "JUNI-ND-000100: check failed — a syslog destination must record facility change-log (or any) at info"
 
 finding_r_juni_nd_000100 := {
@@ -1249,13 +1300,18 @@ finding_r_juni_nd_000100 := {
 
 # JUNI-ND-000110 | V-217308 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_000110 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000110 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000110 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000110 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_000110 if {
 	count(missing_r_juni_nd_000110) == 0
+	_full
 	_some_dest_logs("change-log")
+	count(groups_r_juni_nd_000110) == 0
 }
 
 status_r_juni_nd_000110 := "Open" if not _config_readable
@@ -1273,6 +1329,8 @@ else := "JUNI-ND-000110: Not_a_Finding" if r_juni_nd_000110
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000110", concat(", ", missing_r_juni_nd_000110)]) if count(missing_r_juni_nd_000110) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000110", concat(", ", sort([g | some g in groups_r_juni_nd_000110]))]) if count(groups_r_juni_nd_000110) > 0
+
 else := "JUNI-ND-000110: check failed — a syslog destination must record facility change-log (or any) at info"
 
 finding_r_juni_nd_000110 := {
@@ -1287,13 +1345,18 @@ finding_r_juni_nd_000110 := {
 
 # JUNI-ND-000120 | V-217309 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_000120 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000120 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000120 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000120 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_000120 if {
 	count(missing_r_juni_nd_000120) == 0
+	_full
 	_some_dest_logs("change-log")
+	count(groups_r_juni_nd_000120) == 0
 }
 
 status_r_juni_nd_000120 := "Open" if not _config_readable
@@ -1311,6 +1374,8 @@ else := "JUNI-ND-000120: Not_a_Finding" if r_juni_nd_000120
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000120", concat(", ", missing_r_juni_nd_000120)]) if count(missing_r_juni_nd_000120) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000120", concat(", ", sort([g | some g in groups_r_juni_nd_000120]))]) if count(groups_r_juni_nd_000120) > 0
+
 else := "JUNI-ND-000120: check failed — a syslog destination must record facility change-log (or any) at info"
 
 finding_r_juni_nd_000120 := {
@@ -1325,14 +1390,19 @@ finding_r_juni_nd_000120 := {
 
 # JUNI-ND-000140 | V-217310 | CAT II | machine+attestation
 # reads: interfaces.interface[lo0].unit[].family.inet.filter.input, firewall filters
-missing_r_juni_nd_000140 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000140 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000140 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000140 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "interfaces/interface"})
+
 r_juni_nd_000140 if {
 	count(missing_r_juni_nd_000140) == 0
+	_full
 	_lo0_filtered
 	input.attest.lo0_filter_restricts_management_access == true
+	count(groups_r_juni_nd_000140) == 0
 }
 
 status_r_juni_nd_000140 := "Open" if not _config_readable
@@ -1349,6 +1419,8 @@ detail_r_juni_nd_000140 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-ND-000140: Not_a_Finding" if r_juni_nd_000140
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000140", concat(", ", missing_r_juni_nd_000140)]) if count(missing_r_juni_nd_000140) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000140", concat(", ", sort([g | some g in groups_r_juni_nd_000140]))]) if count(groups_r_juni_nd_000140) > 0
 
 else := "JUNI-ND-000140: check failed — an existing input filter must be applied to lo0 (family inet); and input.attest.lo0_filter_restricts_management_access must be true (the lo0 filter admits management protocols only from authorized addresses and discards the rest)"
 
@@ -1442,13 +1514,18 @@ finding_r_juni_nd_000160 := {
 
 # JUNI-ND-000210 | V-217313 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_000210 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000210 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000210 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000210 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_000210 if {
 	count(missing_r_juni_nd_000210) == 0
+	_full
 	_some_dest_logs("change-log")
+	count(groups_r_juni_nd_000210) == 0
 }
 
 status_r_juni_nd_000210 := "Open" if not _config_readable
@@ -1466,6 +1543,8 @@ else := "JUNI-ND-000210: Not_a_Finding" if r_juni_nd_000210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000210", concat(", ", missing_r_juni_nd_000210)]) if count(missing_r_juni_nd_000210) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000210", concat(", ", sort([g | some g in groups_r_juni_nd_000210]))]) if count(groups_r_juni_nd_000210) > 0
+
 else := "JUNI-ND-000210: check failed — a syslog destination must record facility change-log (or any) at info"
 
 finding_r_juni_nd_000210 := {
@@ -1480,13 +1559,18 @@ finding_r_juni_nd_000210 := {
 
 # JUNI-ND-000250 | V-217315 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_000250 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000250 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000250 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000250 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_000250 if {
 	count(missing_r_juni_nd_000250) == 0
+	_full
 	_some_dest_logs("authorization")
+	count(groups_r_juni_nd_000250) == 0
 }
 
 status_r_juni_nd_000250 := "Open" if not _config_readable
@@ -1504,6 +1588,8 @@ else := "JUNI-ND-000250: Not_a_Finding" if r_juni_nd_000250
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000250", concat(", ", missing_r_juni_nd_000250)]) if count(missing_r_juni_nd_000250) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000250", concat(", ", sort([g | some g in groups_r_juni_nd_000250]))]) if count(groups_r_juni_nd_000250) > 0
+
 else := "JUNI-ND-000250: check failed — a syslog destination must record facility authorization (or any) at info"
 
 finding_r_juni_nd_000250 := {
@@ -1518,13 +1604,18 @@ finding_r_juni_nd_000250 := {
 
 # JUNI-ND-000330 | V-217316 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_000330 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000330 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000330 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000330 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_000330 if {
 	count(missing_r_juni_nd_000330) == 0
+	_full
 	_some_dest_logs("change-log")
+	count(groups_r_juni_nd_000330) == 0
 }
 
 status_r_juni_nd_000330 := "Open" if not _config_readable
@@ -1541,6 +1632,8 @@ detail_r_juni_nd_000330 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-ND-000330: Not_a_Finding" if r_juni_nd_000330
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000330", concat(", ", missing_r_juni_nd_000330)]) if count(missing_r_juni_nd_000330) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000330", concat(", ", sort([g | some g in groups_r_juni_nd_000330]))]) if count(groups_r_juni_nd_000330) > 0
 
 else := "JUNI-ND-000330: check failed — a syslog destination must record facility change-log (or any) at info"
 
@@ -2041,13 +2134,18 @@ finding_r_juni_nd_000710 := {
 
 # JUNI-ND-000870 | V-217329 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_000870 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000870 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000870 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000870 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_000870 if {
 	count(missing_r_juni_nd_000870) == 0
+	_full
 	_some_dest_logs("change-log")
+	count(groups_r_juni_nd_000870) == 0
 }
 
 status_r_juni_nd_000870 := "Open" if not _config_readable
@@ -2065,6 +2163,8 @@ else := "JUNI-ND-000870: Not_a_Finding" if r_juni_nd_000870
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000870", concat(", ", missing_r_juni_nd_000870)]) if count(missing_r_juni_nd_000870) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000870", concat(", ", sort([g | some g in groups_r_juni_nd_000870]))]) if count(groups_r_juni_nd_000870) > 0
+
 else := "JUNI-ND-000870: check failed — a syslog destination must record facility change-log (or any) at info"
 
 finding_r_juni_nd_000870 := {
@@ -2079,14 +2179,19 @@ finding_r_juni_nd_000870 := {
 
 # JUNI-ND-000930 | V-217330 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_000930 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000930 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000930 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000930 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_000930 if {
 	count(missing_r_juni_nd_000930) == 0
+	_full
 	_some_dest_logs("interactive-commands")
 	_some_dest_logs("change-log")
+	count(groups_r_juni_nd_000930) == 0
 }
 
 status_r_juni_nd_000930 := "Open" if not _config_readable
@@ -2103,6 +2208,8 @@ detail_r_juni_nd_000930 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-ND-000930: Not_a_Finding" if r_juni_nd_000930
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000930", concat(", ", missing_r_juni_nd_000930)]) if count(missing_r_juni_nd_000930) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000930", concat(", ", sort([g | some g in groups_r_juni_nd_000930]))]) if count(groups_r_juni_nd_000930) > 0
 
 else := "JUNI-ND-000930: check failed — syslog must record interactive-commands and change-log (or any) at info"
 
@@ -2157,13 +2264,18 @@ finding_r_juni_nd_000970 := {
 
 # JUNI-ND-000990 | V-217333 | CAT II | machine
 # reads: system.syslog.host[].contents
-missing_r_juni_nd_000990 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_000990 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_000990 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_000990 := _hidden_in_groups({"system/syslog/host"})
+
 r_juni_nd_000990 if {
 	count(missing_r_juni_nd_000990) == 0
+	_full
 	_host_logs_any_at("critical")
+	count(groups_r_juni_nd_000990) == 0
 }
 
 status_r_juni_nd_000990 := "Open" if not _config_readable
@@ -2180,6 +2292,8 @@ detail_r_juni_nd_000990 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-ND-000990: Not_a_Finding" if r_juni_nd_000990
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000990", concat(", ", missing_r_juni_nd_000990)]) if count(missing_r_juni_nd_000990) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-000990", concat(", ", sort([g | some g in groups_r_juni_nd_000990]))]) if count(groups_r_juni_nd_000990) > 0
 
 else := "JUNI-ND-000990: check failed — a syslog host must receive facility any at severity critical or lower (error, warning, notice, info)"
 
@@ -2572,14 +2686,19 @@ finding_r_juni_nd_001200 := {
 
 # JUNI-ND-001210 | V-217342 | CAT II | machine+attestation
 # reads: lo0 input filter terms, firewall.policer[]
-missing_r_juni_nd_001210 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001210 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001210 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001210 := _hidden_in_groups({"firewall/family/inet/filter", "firewall/filter", "firewall/policer", "interfaces/interface"})
+
 r_juni_nd_001210 if {
 	count(missing_r_juni_nd_001210) == 0
+	_full
 	_lo0_policed
 	input.attest.copp_policers_appropriate == true
+	count(groups_r_juni_nd_001210) == 0
 }
 
 status_r_juni_nd_001210 := "Open" if not _config_readable
@@ -2597,6 +2716,8 @@ else := "JUNI-ND-001210: Not_a_Finding" if r_juni_nd_001210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001210", concat(", ", missing_r_juni_nd_001210)]) if count(missing_r_juni_nd_001210) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001210", concat(", ", sort([g | some g in groups_r_juni_nd_001210]))]) if count(groups_r_juni_nd_001210) > 0
+
 else := "JUNI-ND-001210: check failed — a lo0 input filter must police traffic with a configured policer; and input.attest.copp_policers_appropriate must be true (the control-plane filter and policers protect against known DoS attacks per organization-defined safeguards)"
 
 finding_r_juni_nd_001210 := {
@@ -2611,13 +2732,18 @@ finding_r_juni_nd_001210 := {
 
 # JUNI-ND-001230 | V-217343 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_001230 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001230 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001230 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001230 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_001230 if {
 	count(missing_r_juni_nd_001230) == 0
+	_full
 	_some_dest_logs("change-log")
+	count(groups_r_juni_nd_001230) == 0
 }
 
 status_r_juni_nd_001230 := "Open" if not _config_readable
@@ -2635,6 +2761,8 @@ else := "JUNI-ND-001230: Not_a_Finding" if r_juni_nd_001230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001230", concat(", ", missing_r_juni_nd_001230)]) if count(missing_r_juni_nd_001230) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001230", concat(", ", sort([g | some g in groups_r_juni_nd_001230]))]) if count(groups_r_juni_nd_001230) > 0
+
 else := "JUNI-ND-001230: check failed — a syslog destination must record facility change-log (or any) at info"
 
 finding_r_juni_nd_001230 := {
@@ -2649,13 +2777,18 @@ finding_r_juni_nd_001230 := {
 
 # JUNI-ND-001240 | V-217344 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_001240 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001240 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001240 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001240 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_001240 if {
 	count(missing_r_juni_nd_001240) == 0
+	_full
 	_some_dest_logs("change-log")
+	count(groups_r_juni_nd_001240) == 0
 }
 
 status_r_juni_nd_001240 := "Open" if not _config_readable
@@ -2673,6 +2806,8 @@ else := "JUNI-ND-001240: Not_a_Finding" if r_juni_nd_001240
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001240", concat(", ", missing_r_juni_nd_001240)]) if count(missing_r_juni_nd_001240) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001240", concat(", ", sort([g | some g in groups_r_juni_nd_001240]))]) if count(groups_r_juni_nd_001240) > 0
+
 else := "JUNI-ND-001240: check failed — a syslog destination must record facility change-log (or any) at info"
 
 finding_r_juni_nd_001240 := {
@@ -2687,13 +2822,18 @@ finding_r_juni_nd_001240 := {
 
 # JUNI-ND-001250 | V-217345 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_001250 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001250 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001250 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001250 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_001250 if {
 	count(missing_r_juni_nd_001250) == 0
+	_full
 	_some_dest_logs("authorization")
+	count(groups_r_juni_nd_001250) == 0
 }
 
 status_r_juni_nd_001250 := "Open" if not _config_readable
@@ -2711,6 +2851,8 @@ else := "JUNI-ND-001250: Not_a_Finding" if r_juni_nd_001250
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001250", concat(", ", missing_r_juni_nd_001250)]) if count(missing_r_juni_nd_001250) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001250", concat(", ", sort([g | some g in groups_r_juni_nd_001250]))]) if count(groups_r_juni_nd_001250) > 0
+
 else := "JUNI-ND-001250: check failed — a syslog destination must record facility authorization (or any) at info"
 
 finding_r_juni_nd_001250 := {
@@ -2725,14 +2867,19 @@ finding_r_juni_nd_001250 := {
 
 # JUNI-ND-001260 | V-217346 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_001260 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001260 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001260 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001260 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_001260 if {
 	count(missing_r_juni_nd_001260) == 0
+	_full
 	_some_dest_logs("change-log")
 	_some_dest_logs("interactive-commands")
+	count(groups_r_juni_nd_001260) == 0
 }
 
 status_r_juni_nd_001260 := "Open" if not _config_readable
@@ -2750,6 +2897,8 @@ else := "JUNI-ND-001260: Not_a_Finding" if r_juni_nd_001260
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001260", concat(", ", missing_r_juni_nd_001260)]) if count(missing_r_juni_nd_001260) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001260", concat(", ", sort([g | some g in groups_r_juni_nd_001260]))]) if count(groups_r_juni_nd_001260) > 0
+
 else := "JUNI-ND-001260: check failed — syslog must record change-log and interactive-commands (or any) at info"
 
 finding_r_juni_nd_001260 := {
@@ -2764,13 +2913,18 @@ finding_r_juni_nd_001260 := {
 
 # JUNI-ND-001280 | V-217347 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_juni_nd_001280 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001280 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001280 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001280 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_001280 if {
 	count(missing_r_juni_nd_001280) == 0
+	_full
 	_some_dest_logs("authorization")
+	count(groups_r_juni_nd_001280) == 0
 }
 
 status_r_juni_nd_001280 := "Open" if not _config_readable
@@ -2788,6 +2942,8 @@ else := "JUNI-ND-001280: Not_a_Finding" if r_juni_nd_001280
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001280", concat(", ", missing_r_juni_nd_001280)]) if count(missing_r_juni_nd_001280) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001280", concat(", ", sort([g | some g in groups_r_juni_nd_001280]))]) if count(groups_r_juni_nd_001280) > 0
+
 else := "JUNI-ND-001280: check failed — a syslog destination must record facility authorization (or any) at info"
 
 finding_r_juni_nd_001280 := {
@@ -2802,13 +2958,18 @@ finding_r_juni_nd_001280 := {
 
 # JUNI-ND-001300 | V-217348 | CAT II | machine
 # reads: system.syslog.host[] (other-routing-engine / scc-master excluded)
-missing_r_juni_nd_001300 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001300 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001300 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001300 := _hidden_in_groups({"system/syslog/host"})
+
 r_juni_nd_001300 if {
 	count(missing_r_juni_nd_001300) == 0
+	_full
 	count({_name(h) | some h in _audit_hosts}) >= 1
+	count(groups_r_juni_nd_001300) == 0
 }
 
 status_r_juni_nd_001300 := "Open" if not _config_readable
@@ -2826,6 +2987,8 @@ else := "JUNI-ND-001300: Not_a_Finding" if r_juni_nd_001300
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001300", concat(", ", missing_r_juni_nd_001300)]) if count(missing_r_juni_nd_001300) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001300", concat(", ", sort([g | some g in groups_r_juni_nd_001300]))]) if count(groups_r_juni_nd_001300) > 0
+
 else := "JUNI-ND-001300: check failed — an external syslog host must receive the audit facilities at info"
 
 finding_r_juni_nd_001300 := {
@@ -2840,14 +3003,19 @@ finding_r_juni_nd_001300 := {
 
 # JUNI-ND-001340 | V-217349 | CAT II | machine+attestation
 # reads: system.syslog
-missing_r_juni_nd_001340 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001340 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001340 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001340 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_juni_nd_001340 if {
 	count(missing_r_juni_nd_001340) == 0
+	_full
 	_logging_enabled
 	input.attest.audit_events_cover_local_list == true
+	count(groups_r_juni_nd_001340) == 0
 }
 
 status_r_juni_nd_001340 := "Open" if not _config_readable
@@ -2865,6 +3033,8 @@ else := "JUNI-ND-001340: Not_a_Finding" if r_juni_nd_001340
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001340", concat(", ", missing_r_juni_nd_001340)]) if count(missing_r_juni_nd_001340) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001340", concat(", ", sort([g | some g in groups_r_juni_nd_001340]))]) if count(groups_r_juni_nd_001340) > 0
+
 else := "JUNI-ND-001340: check failed — a syslog destination must record facility any at info; and input.attest.audit_events_cover_local_list must be true (the logged facilities capture the locally developed list of auditable events)"
 
 finding_r_juni_nd_001340 := {
@@ -2879,13 +3049,18 @@ finding_r_juni_nd_001340 := {
 
 # JUNI-ND-001360 | V-217350 | CAT I | machine
 # reads: system.authentication-order, system.radius-server[], system.tacplus-server[]
-missing_r_juni_nd_001360 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001360 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001360 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001360 := _hidden_in_groups({"system/authentication-order", "system/radius-server", "system/tacplus-server"})
+
 r_juni_nd_001360 if {
 	count(missing_r_juni_nd_001360) == 0
+	_full
 	_aaa_first_n(2)
+	count(groups_r_juni_nd_001360) == 0
 }
 
 status_r_juni_nd_001360 := "Open" if not _config_readable
@@ -2902,6 +3077,8 @@ detail_r_juni_nd_001360 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-ND-001360: Not_a_Finding" if r_juni_nd_001360
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001360", concat(", ", missing_r_juni_nd_001360)]) if count(missing_r_juni_nd_001360) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001360", concat(", ", sort([g | some g in groups_r_juni_nd_001360]))]) if count(groups_r_juni_nd_001360) > 0
 
 else := "JUNI-ND-001360: check failed — the first authentication-order method must be radius or tacplus with at least two servers configured"
 
@@ -2995,13 +3172,18 @@ finding_r_juni_nd_001430 := {
 
 # JUNI-ND-001440 | V-220141 | CAT I | machine
 # reads: system.syslog.host[] (other-routing-engine / scc-master excluded)
-missing_r_juni_nd_001440 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_juni_nd_001440 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_juni_nd_001440 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_juni_nd_001440 := _hidden_in_groups({"system/syslog/host"})
+
 r_juni_nd_001440 if {
 	count(missing_r_juni_nd_001440) == 0
+	_full
 	count({_name(h) | some h in _audit_hosts}) >= 2
+	count(groups_r_juni_nd_001440) == 0
 }
 
 status_r_juni_nd_001440 := "Open" if not _config_readable
@@ -3018,6 +3200,8 @@ detail_r_juni_nd_001440 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUNI-ND-001440: Not_a_Finding" if r_juni_nd_001440
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001440", concat(", ", missing_r_juni_nd_001440)]) if count(missing_r_juni_nd_001440) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUNI-ND-001440", concat(", ", sort([g | some g in groups_r_juni_nd_001440]))]) if count(groups_r_juni_nd_001440) > 0
 
 else := "JUNI-ND-001440: check failed — at least two syslog hosts must receive the audit facilities at info"
 

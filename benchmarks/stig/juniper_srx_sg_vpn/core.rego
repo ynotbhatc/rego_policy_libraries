@@ -399,7 +399,7 @@ _hidden_in_groups(reads) := {name |
 	some [name, said] in _said_by_groups
 	some read in reads
 	_overlap(said, read)
-}
+} | _hidden_by_ranges(reads)
 
 _overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
@@ -413,12 +413,19 @@ _groups_applied := {name |
 	contains(json.marshal(_cfg), `"apply-groups"`)
 	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(_get(x, ["apply-groups"]))
+	"apply-groups" in object.keys(x)
+	not _inactive_step(x, [], "apply-groups")
+	some name in _names_applied(x["apply-groups"])
 }
 
 _names_applied(v) := {v} if is_string(v)
 
-_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if {
+	is_array(v)
+	count(v) > 0
+}
+
+_names_applied([]) := {"(unreadable)"}
 
 _names_applied(v) := {"(unreadable)"} if {
 	not is_string(v)
@@ -438,7 +445,7 @@ _may_be(name, g) if g.name == name
 
 _may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
 
-# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+# [group, path]: every value, container without an active statement and list entry of an applied group that is not deactivated there
 _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	some name in _groups_applied
 	some g in _group_definitions(name)
@@ -447,9 +454,39 @@ _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	not _switched_off(g, p)
 }
 
+# a range in a group speaks of the interfaces it names
+_said_by_groups contains [name, "interfaces/interface"] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	g.interfaces["interface-range"]
+}
+
 _said_by_groups contains [name, ""] if {
 	some name in _groups_applied
 	count(_group_definitions(name)) == 0
+}
+
+# a definition that cannot be told from another: which groups are applied is then unknown
+_said_by_groups contains ["(unnamed)", ""] if {
+	count(_groups_applied) > 0
+	some key, v in _cfg
+	key == "groups"
+	not _all_named(v)
+}
+
+_all_named(v) if {
+	is_array(v)
+	every g in v { is_string(g.name) }
+}
+
+# An interface-range is the same sign: resolved, its statements stand at its members. A rule that reads ranges expands them
+_hidden_by_ranges(reads) := {name |
+	some r in _cfg.interfaces["interface-range"]
+	not _entry_inactive(r)
+	name := sprintf("interface-range %v", [object.get(r, "name", "(unnamed)")])
+	count([p | some p in reads; startswith(p, "interfaces/interface-range")]) == 0
+	some read in reads
+	_overlap("interfaces/interface", read)
 }
 
 _says_something(p, v) if {
@@ -463,7 +500,7 @@ _says_something(p, v) if {
 	count(p) > 0
 	not _is_attribute(p)
 	is_object(v)
-	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+	count(_active_keys(v)) == 0 # a container is there, also when every statement in it is deactivated
 }
 
 _says_something(p, v) if {
@@ -1751,13 +1788,18 @@ finding_r_jusx_vn_000015 := {
 
 # JUSX-VN-000016 | V-214683 | CAT II | machine
 # reads: security.ike.gateway[].version
-missing_r_jusx_vn_000016 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000016 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000016 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000016 := _hidden_in_groups({"security/ike/gateway"})
+
 r_jusx_vn_000016 if {
 	count(missing_r_jusx_vn_000016) == 0
+	_full
 	_all_in(_ike_gws, "version", {"v2-only"})
+	count(groups_r_jusx_vn_000016) == 0
 }
 
 status_r_jusx_vn_000016 := "Open" if not _config_readable
@@ -1774,6 +1816,8 @@ detail_r_jusx_vn_000016 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000016: Not_a_Finding" if r_jusx_vn_000016
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000016", concat(", ", missing_r_jusx_vn_000016)]) if count(missing_r_jusx_vn_000016) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000016", concat(", ", sort([g | some g in groups_r_jusx_vn_000016]))]) if count(groups_r_jusx_vn_000016) > 0
 
 else := "JUSX-VN-000016: check failed — every IKE gateway must set version v2-only"
 
@@ -1826,14 +1870,19 @@ finding_r_jusx_vn_000017 := {
 
 # JUSX-VN-000018 | V-214685 | CAT II | machine+attestation
 # reads: access.profile[declared].authentication-order
-missing_r_jusx_vn_000018 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"]]; not _collected(p)]
+missing_r_jusx_vn_000018 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000018 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000018 := _hidden_in_groups({"access/profile"})
+
 r_jusx_vn_000018 if {
 	count(missing_r_jusx_vn_000018) == 0
+	_full
 	_vpn_order[0] == "ldap"
 	input.attest.vpn_group_accounts_not_allowed == true
+	count(groups_r_jusx_vn_000018) == 0
 }
 
 status_r_jusx_vn_000018 := "Open" if not _config_readable
@@ -1850,6 +1899,8 @@ detail_r_jusx_vn_000018 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000018: Not_a_Finding" if r_jusx_vn_000018
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000018", concat(", ", missing_r_jusx_vn_000018)]) if count(missing_r_jusx_vn_000018) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000018", concat(", ", sort([g | some g in groups_r_jusx_vn_000018]))]) if count(groups_r_jusx_vn_000018) > 0
 
 else := "JUSX-VN-000018: check failed — the declared VPN access profile must list ldap first in authentication-order; and input.attest.vpn_group_accounts_not_allowed must be true (group accounts are neither allowed nor configured for VPN logon)"
 
@@ -1912,13 +1963,18 @@ finding_r_jusx_vn_000019 := {
 
 # JUSX-VN-000021 | V-214688 | CAT II | machine
 # reads: access.profile[declared].authentication-order
-missing_r_jusx_vn_000021 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"]]; not _collected(p)]
+missing_r_jusx_vn_000021 := [concat(".", p) | some p in [["config"], ["declared", "vpn_access_profile"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000021 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_vn_000021 := _hidden_in_groups({"access/profile"})
+
 r_jusx_vn_000021 if {
 	count(missing_r_jusx_vn_000021) == 0
+	_full
 	_vpn_order[0] == "ldap"
+	count(groups_r_jusx_vn_000021) == 0
 }
 
 status_r_jusx_vn_000021 := "Open" if not _config_readable
@@ -1935,6 +1991,8 @@ detail_r_jusx_vn_000021 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-VN-000021: Not_a_Finding" if r_jusx_vn_000021
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-VN-000021", concat(", ", missing_r_jusx_vn_000021)]) if count(missing_r_jusx_vn_000021) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-VN-000021", concat(", ", sort([g | some g in groups_r_jusx_vn_000021]))]) if count(groups_r_jusx_vn_000021) > 0
 
 else := "JUSX-VN-000021: check failed — the declared VPN access profile must list ldap first in authentication-order"
 
@@ -2216,20 +2274,22 @@ finding_r_jusx_vn_000027 := {
 
 # JUSX-VN-000028 | V-214695 | CAT II | machine
 # reads: security.dynamic-vpn.clients[].remote-protected-resources[]
-missing_r_jusx_vn_000028 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_vn_000028 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_vn_000028 := false
 
 # what an applied configuration group must not say anything about for this rule to pass or not apply
-groups_r_jusx_vn_000028 := _hidden_in_groups({"security/dynamic-vpn", "security/remote-access"})
+groups_r_jusx_vn_000028 := _hidden_in_groups({"security/dynamic-vpn", "security/dynamic-vpn/clients", "security/remote-access"})
 
 r_jusx_vn_000028 if {
 	count(missing_r_jusx_vn_000028) == 0
+	_full
 	clients := _entries(["security", "dynamic-vpn", "clients"])
 	count(clients) > 0
 	every c in clients {
 		"0.0.0.0/0" in {_name(x) | some x in _entries_in(c, ["remote-protected-resources"])}
 	}
+	count(groups_r_jusx_vn_000028) == 0
 }
 
 default fna_r_jusx_vn_000028 := false

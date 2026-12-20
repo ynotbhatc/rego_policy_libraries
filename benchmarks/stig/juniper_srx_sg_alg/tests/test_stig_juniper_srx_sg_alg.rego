@@ -617,6 +617,18 @@ test_r_jusx_ag_000128_fail_2 if {
 }
 
 test_r_jusx_ag_000128_fail_3 if {
+	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000128 with input as object.union(json.remove(green_fixture, ["config/security/policies/default-policy/default-action"]), {"config": {"security": {"policies": {"default-policy": {"deny-all": [null], "permit-all": [null]}}}}}) with juniper_srx_sg_alg.core._config_readable as true
+	f.status == "Open"
+	regex.match("check failed|evidence invalid", f.detail)
+}
+
+test_r_jusx_ag_000128_fail_4 if {
+	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000128 with input as object.union(green_fixture, {"config": {"security": {"policies": {"default-policy": {"permit-all": [null]}}}}}) with juniper_srx_sg_alg.core._config_readable as true
+	f.status == "Open"
+	regex.match("check failed|evidence invalid", f.detail)
+}
+
+test_r_jusx_ag_000128_fail_5 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000128 with input as object.union(json.remove(green_fixture, ["config/security/policies/default-policy"]), {"collection_status": {"config": "partial"}}) with juniper_srx_sg_alg.core._config_readable as true
 	f.status == "Open"
 	regex.match("check failed|evidence invalid", f.detail)
@@ -626,6 +638,12 @@ test_r_jusx_ag_000128_evidence_missing_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000128 with input as json.remove(green_fixture, ["config"]) with juniper_srx_sg_alg.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_jusx_ag_000128_evidence_missing_2 if {
+	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000128 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_alg.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_jusx_ag_000128_pass_2 if {

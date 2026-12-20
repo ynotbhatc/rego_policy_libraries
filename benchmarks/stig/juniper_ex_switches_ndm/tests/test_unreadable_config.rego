@@ -244,7 +244,8 @@ _group_cases := [
 	["also in the tree, even deactivated", object.union(_group, {"system": {"services": {"telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}), {"system/services/telnet"}, {"G"}],
 	["not applied", {"groups": _group.groups}, {"system"}, set()],
 	["apply-groups deactivated", object.union(_group, {"@apply-groups": {"inactive": true}}), {"system"}, set()],
-	["the statement deactivated in the group", {"apply-groups": ["G"], "groups": [{"name": "G", "system": {"services": {"telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}]}, {"system/services/telnet"}, set()],
+	["the statement deactivated in the group", {"apply-groups": ["G"], "groups": [{"name": "G", "system": {"services": {"ftp": {}, "telnet": {"@": {"inactive": true}, "connection-limit": 5}}}}]}, {"system/services/telnet"}, set()],
+	["a container whose statements are all deactivated", {"apply-groups": ["G"], "groups": [{"name": "G", "system": {"ports": {"auxiliary": {"disable": [null], "@disable": {"inactive": true}}}}}]}, {"system/ports/auxiliary"}, {"G"}],
 	["one name as text", {"groups": _group.groups, "apply-groups": "G"}, {"system/services"}, {"G"}],
 	["no definition in the tree", {"apply-groups": ["G"]}, {"snmp"}, {"G"}],
 	["no definition, applied below the top", {"protocols": {"bgp": {"apply-groups": ["G"]}}}, {"snmp"}, {"G"}],
@@ -252,6 +253,14 @@ _group_cases := [
 	["applied by another group", {"groups": array.concat(_group.groups, [{"name": "H", "system": {"apply-groups": ["G"]}}]), "apply-groups": ["H"]}, {"system/services/telnet"}, {"G"}],
 	["a name that cannot be read", {"groups": _group.groups, "apply-groups": [7]}, {"snmp"}, {"(unreadable)"}],
 	["the node group", {"groups": [{"name": "node0", "system": {"host-name": "a"}}], "apply-groups": ["${node}"]}, {"system/host-name"}, {"${node}"}],
+	["apply-groups null", {"groups": _group.groups, "apply-groups": null}, {"snmp"}, {"(unreadable)"}],
+	["apply-groups empty", {"groups": _group.groups, "apply-groups": []}, {"snmp"}, {"(unreadable)"}],
+	["a group without a name", {"groups": [{"system": {"services": {"telnet": [null]}}}, {"name": "H"}], "apply-groups": ["H"]}, {"system/services/telnet"}, {"(unnamed)"}],
+	["groups that are not a list", {"groups": null, "apply-groups": ["H"]}, {"system/services/telnet"}, {"H", "(unnamed)"}],
+	["an interface range", {"interfaces": {"interface-range": [{"name": "R", "member": [{"name": "ge-0/0/1"}], "unit": [{"name": 0}]}]}}, {"interfaces/interface/0/unit"}, {"interface-range R"}],
+	["an interface range in a group", {"groups": [{"name": "G", "interfaces": {"interface-range": [{"name": "R"}]}}], "apply-groups": ["G"]}, {"interfaces/interface/0/unit"}, {"G"}],
+	["an interface range, for a rule that expands it", {"interfaces": {"interface-range": [{"name": "R"}]}}, {"interfaces/interface/0/unit", "interfaces/interface-range/0/unit"}, set()],
+	["an interface range, another path", {"interfaces": {"interface-range": [{"name": "R"}]}}, {"system"}, set()],
 	["resolved: no groups", {"system": {"services": {"telnet": {"connection-limit": 5}}}}, {"system"}, set()],
 ]
 
@@ -264,11 +273,11 @@ test_applied_groups_are_named_for_what_they_say if {
 	wrong == []
 }
 
-# a group without a definition can say anything: every rule that absence can help is Open and names it, the others pass
+# a group without a definition can say anything: every rule not proven monotone is Open and names it, the others pass
 test_rules_that_absence_helps_wait_for_resolved_groups if {
 	fs := data.stig.juniper_ex_switches_ndm.core.findings with input as object.union(green_fixture, {"config": {"apply-groups": ["G"]}})
 	open := {f.stig_id | some f in fs; f.status != "Not_a_Finding"}
-	count({"JUEX-NM-000010", "JUEX-NM-000060", "JUEX-NM-000070", "JUEX-NM-000190", "JUEX-NM-000200", "JUEX-NM-000210", "JUEX-NM-000220", "JUEX-NM-000230", "JUEX-NM-000240", "JUEX-NM-000260", "JUEX-NM-000330", "JUEX-NM-000340", "JUEX-NM-000360", "JUEX-NM-000370", "JUEX-NM-000390", "JUEX-NM-000450", "JUEX-NM-000460", "JUEX-NM-000480", "JUEX-NM-000490", "JUEX-NM-000510", "JUEX-NM-000520", "JUEX-NM-000530", "JUEX-NM-000630", "JUEX-NM-000930"} - open) == 0
+	count({"JUEX-NM-000010", "JUEX-NM-000020", "JUEX-NM-000060", "JUEX-NM-000070", "JUEX-NM-000120", "JUEX-NM-000130", "JUEX-NM-000140", "JUEX-NM-000150", "JUEX-NM-000160", "JUEX-NM-000170", "JUEX-NM-000190", "JUEX-NM-000200", "JUEX-NM-000210", "JUEX-NM-000220", "JUEX-NM-000230", "JUEX-NM-000240", "JUEX-NM-000260", "JUEX-NM-000330", "JUEX-NM-000340", "JUEX-NM-000360", "JUEX-NM-000370", "JUEX-NM-000390", "JUEX-NM-000410", "JUEX-NM-000450", "JUEX-NM-000460", "JUEX-NM-000480", "JUEX-NM-000490", "JUEX-NM-000510", "JUEX-NM-000520", "JUEX-NM-000530", "JUEX-NM-000560", "JUEX-NM-000570", "JUEX-NM-000580", "JUEX-NM-000590", "JUEX-NM-000600", "JUEX-NM-000620", "JUEX-NM-000630", "JUEX-NM-000640", "JUEX-NM-000670", "JUEX-NM-000930"} - open) == 0
 	every f in fs { _waits(f) }
 }
 

@@ -362,7 +362,7 @@ _hidden_in_groups(reads) := {name |
 	some [name, said] in _said_by_groups
 	some read in reads
 	_overlap(said, read)
-}
+} | _hidden_by_ranges(reads)
 
 _overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
@@ -376,12 +376,19 @@ _groups_applied := {name |
 	contains(json.marshal(_cfg), `"apply-groups"`)
 	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(_get(x, ["apply-groups"]))
+	"apply-groups" in object.keys(x)
+	not _inactive_step(x, [], "apply-groups")
+	some name in _names_applied(x["apply-groups"])
 }
 
 _names_applied(v) := {v} if is_string(v)
 
-_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if {
+	is_array(v)
+	count(v) > 0
+}
+
+_names_applied([]) := {"(unreadable)"}
 
 _names_applied(v) := {"(unreadable)"} if {
 	not is_string(v)
@@ -401,7 +408,7 @@ _may_be(name, g) if g.name == name
 
 _may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
 
-# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+# [group, path]: every value, container without an active statement and list entry of an applied group that is not deactivated there
 _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	some name in _groups_applied
 	some g in _group_definitions(name)
@@ -410,9 +417,39 @@ _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	not _switched_off(g, p)
 }
 
+# a range in a group speaks of the interfaces it names
+_said_by_groups contains [name, "interfaces/interface"] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	g.interfaces["interface-range"]
+}
+
 _said_by_groups contains [name, ""] if {
 	some name in _groups_applied
 	count(_group_definitions(name)) == 0
+}
+
+# a definition that cannot be told from another: which groups are applied is then unknown
+_said_by_groups contains ["(unnamed)", ""] if {
+	count(_groups_applied) > 0
+	some key, v in _cfg
+	key == "groups"
+	not _all_named(v)
+}
+
+_all_named(v) if {
+	is_array(v)
+	every g in v { is_string(g.name) }
+}
+
+# An interface-range is the same sign: resolved, its statements stand at its members. A rule that reads ranges expands them
+_hidden_by_ranges(reads) := {name |
+	some r in _cfg.interfaces["interface-range"]
+	not _entry_inactive(r)
+	name := sprintf("interface-range %v", [object.get(r, "name", "(unnamed)")])
+	count([p | some p in reads; startswith(p, "interfaces/interface-range")]) == 0
+	some read in reads
+	_overlap("interfaces/interface", read)
 }
 
 _says_something(p, v) if {
@@ -426,7 +463,7 @@ _says_something(p, v) if {
 	count(p) > 0
 	not _is_attribute(p)
 	is_object(v)
-	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+	count(_active_keys(v)) == 0 # a container is there, also when every statement in it is deactivated
 }
 
 _says_something(p, v) if {
@@ -1964,16 +2001,21 @@ finding_r_jusx_ip_000027 := {
 
 # JUSX-IP-000028 | V-214634 | CAT II | machine+attestation
 # reads: security.idp, security policies application-services
-missing_r_jusx_ip_000028 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_ip_000028 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_ip_000028 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_ip_000028 := _hidden_in_groups({"security/idp/active-policy", "security/idp/default-policy", "security/idp/idp-policy", "security/policies/global/policy", "security/policies/policy"})
+
 r_jusx_ip_000028 if {
 	count(missing_r_jusx_ip_000028) == 0
+	_full
 	_idp_in_force
 	some r in _idp_rules
 	_action(r) in _blocking
 	input.attest.malicious_code_rules_drop_or_terminate == true
+	count(groups_r_jusx_ip_000028) == 0
 }
 
 status_r_jusx_ip_000028 := "Open" if not _config_readable
@@ -1990,6 +2032,8 @@ detail_r_jusx_ip_000028 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-IP-000028: Not_a_Finding" if r_jusx_ip_000028
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-IP-000028", concat(", ", missing_r_jusx_ip_000028)]) if count(missing_r_jusx_ip_000028) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-IP-000028", concat(", ", sort([g | some g in groups_r_jusx_ip_000028]))]) if count(groups_r_jusx_ip_000028) > 0
 
 else := "JUSX-IP-000028: check failed — an active IDP rule must drop the packet/connection or close the session; and input.attest.malicious_code_rules_drop_or_terminate must be true (every rule detecting malicious code uses drop-packet, drop-connection or session termination)"
 

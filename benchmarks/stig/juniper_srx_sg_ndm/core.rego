@@ -558,7 +558,7 @@ _hidden_in_groups(reads) := {name |
 	some [name, said] in _said_by_groups
 	some read in reads
 	_overlap(said, read)
-}
+} | _hidden_by_ranges(reads)
 
 _overlap(said, read) if startswith(_below_path(said), _below_path(read))
 
@@ -572,12 +572,19 @@ _groups_applied := {name |
 	contains(json.marshal(_cfg), `"apply-groups"`)
 	walk(_cfg, [_, x])
 	is_object(x)
-	some name in _names_applied(_get(x, ["apply-groups"]))
+	"apply-groups" in object.keys(x)
+	not _inactive_step(x, [], "apply-groups")
+	some name in _names_applied(x["apply-groups"])
 }
 
 _names_applied(v) := {v} if is_string(v)
 
-_names_applied(v) := {n | some e in v; n := _applied_name(e)} if is_array(v)
+_names_applied(v) := {n | some e in v; n := _applied_name(e)} if {
+	is_array(v)
+	count(v) > 0
+}
+
+_names_applied([]) := {"(unreadable)"}
 
 _names_applied(v) := {"(unreadable)"} if {
 	not is_string(v)
@@ -597,7 +604,7 @@ _may_be(name, g) if g.name == name
 
 _may_be(name, _) if startswith(name, "$") # ${node}, ${re}: which group it is, only the device knows
 
-# [group, path]: every value, empty statement and list entry of an applied group that is not deactivated there
+# [group, path]: every value, container without an active statement and list entry of an applied group that is not deactivated there
 _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	some name in _groups_applied
 	some g in _group_definitions(name)
@@ -606,9 +613,39 @@ _said_by_groups contains [name, concat("/", _group_steps(p))] if {
 	not _switched_off(g, p)
 }
 
+# a range in a group speaks of the interfaces it names
+_said_by_groups contains [name, "interfaces/interface"] if {
+	some name in _groups_applied
+	some g in _group_definitions(name)
+	g.interfaces["interface-range"]
+}
+
 _said_by_groups contains [name, ""] if {
 	some name in _groups_applied
 	count(_group_definitions(name)) == 0
+}
+
+# a definition that cannot be told from another: which groups are applied is then unknown
+_said_by_groups contains ["(unnamed)", ""] if {
+	count(_groups_applied) > 0
+	some key, v in _cfg
+	key == "groups"
+	not _all_named(v)
+}
+
+_all_named(v) if {
+	is_array(v)
+	every g in v { is_string(g.name) }
+}
+
+# An interface-range is the same sign: resolved, its statements stand at its members. A rule that reads ranges expands them
+_hidden_by_ranges(reads) := {name |
+	some r in _cfg.interfaces["interface-range"]
+	not _entry_inactive(r)
+	name := sprintf("interface-range %v", [object.get(r, "name", "(unnamed)")])
+	count([p | some p in reads; startswith(p, "interfaces/interface-range")]) == 0
+	some read in reads
+	_overlap("interfaces/interface", read)
 }
 
 _says_something(p, v) if {
@@ -622,7 +659,7 @@ _says_something(p, v) if {
 	count(p) > 0
 	not _is_attribute(p)
 	is_object(v)
-	count([k | some k, _ in v; not startswith(k, "@")]) == 0
+	count(_active_keys(v)) == 0 # a container is there, also when every statement in it is deactivated
 }
 
 _says_something(p, v) if {
@@ -1433,13 +1470,18 @@ finding_r_jusx_dm_000007 := {
 
 # JUSX-DM-000015 | V-223181 | CAT II | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000015 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000015 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000015 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000015 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000015 if {
 	count(missing_r_jusx_dm_000015) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000015) == 0
 }
 
 status_r_jusx_dm_000015 := "Open" if not _config_readable
@@ -1457,6 +1499,8 @@ else := "JUSX-DM-000015: Not_a_Finding" if r_jusx_dm_000015
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000015", concat(", ", missing_r_jusx_dm_000015)]) if count(missing_r_jusx_dm_000015) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000015", concat(", ", sort([g | some g in groups_r_jusx_dm_000015]))]) if count(groups_r_jusx_dm_000015) > 0
+
 else := "JUSX-DM-000015: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000015 := {
@@ -1471,13 +1515,18 @@ finding_r_jusx_dm_000015 := {
 
 # JUSX-DM-000016 | V-223182 | CAT II | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000016 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000016 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000016 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000016 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000016 if {
 	count(missing_r_jusx_dm_000016) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000016) == 0
 }
 
 status_r_jusx_dm_000016 := "Open" if not _config_readable
@@ -1495,6 +1544,8 @@ else := "JUSX-DM-000016: Not_a_Finding" if r_jusx_dm_000016
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000016", concat(", ", missing_r_jusx_dm_000016)]) if count(missing_r_jusx_dm_000016) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000016", concat(", ", sort([g | some g in groups_r_jusx_dm_000016]))]) if count(groups_r_jusx_dm_000016) > 0
+
 else := "JUSX-DM-000016: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000016 := {
@@ -1509,13 +1560,18 @@ finding_r_jusx_dm_000016 := {
 
 # JUSX-DM-000017 | V-223183 | CAT II | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000017 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000017 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000017 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000017 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000017 if {
 	count(missing_r_jusx_dm_000017) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000017) == 0
 }
 
 status_r_jusx_dm_000017 := "Open" if not _config_readable
@@ -1533,6 +1589,8 @@ else := "JUSX-DM-000017: Not_a_Finding" if r_jusx_dm_000017
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000017", concat(", ", missing_r_jusx_dm_000017)]) if count(missing_r_jusx_dm_000017) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000017", concat(", ", sort([g | some g in groups_r_jusx_dm_000017]))]) if count(groups_r_jusx_dm_000017) > 0
+
 else := "JUSX-DM-000017: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000017 := {
@@ -1547,13 +1605,18 @@ finding_r_jusx_dm_000017 := {
 
 # JUSX-DM-000018 | V-223184 | CAT II | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000018 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000018 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000018 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000018 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000018 if {
 	count(missing_r_jusx_dm_000018) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000018) == 0
 }
 
 status_r_jusx_dm_000018 := "Open" if not _config_readable
@@ -1571,6 +1634,8 @@ else := "JUSX-DM-000018: Not_a_Finding" if r_jusx_dm_000018
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000018", concat(", ", missing_r_jusx_dm_000018)]) if count(missing_r_jusx_dm_000018) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000018", concat(", ", sort([g | some g in groups_r_jusx_dm_000018]))]) if count(groups_r_jusx_dm_000018) > 0
+
 else := "JUSX-DM-000018: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000018 := {
@@ -1585,15 +1650,20 @@ finding_r_jusx_dm_000018 := {
 
 # JUSX-DM-000019 | V-229015 | CAT II | machine
 # reads: system.syslog.user[*]/console, host[], file[] contents
-missing_r_jusx_dm_000019 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000019 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000019 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000019 := _hidden_in_groups({"system/syslog/console", "system/syslog/file", "system/syslog/host", "system/syslog/user"})
+
 r_jusx_dm_000019 if {
 	count(missing_r_jusx_dm_000019) == 0
+	_full
 	_console_logs("change-log", "info")
 	_host_logs("change-log", "info")
 	_file_logs("change-log", "info")
+	count(groups_r_jusx_dm_000019) == 0
 }
 
 status_r_jusx_dm_000019 := "Open" if not _config_readable
@@ -1611,6 +1681,8 @@ else := "JUSX-DM-000019: Not_a_Finding" if r_jusx_dm_000019
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000019", concat(", ", missing_r_jusx_dm_000019)]) if count(missing_r_jusx_dm_000019) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000019", concat(", ", sort([g | some g in groups_r_jusx_dm_000019]))]) if count(groups_r_jusx_dm_000019) > 0
+
 else := "JUSX-DM-000019: check failed — account creation: change-log (or any) at info must go to the management console (syslog user * or console), an external syslog host and a local file"
 
 finding_r_jusx_dm_000019 := {
@@ -1625,15 +1697,20 @@ finding_r_jusx_dm_000019 := {
 
 # JUSX-DM-000020 | V-229016 | CAT II | machine
 # reads: system.syslog.user[*]/console, host[], file[] contents
-missing_r_jusx_dm_000020 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000020 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000020 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000020 := _hidden_in_groups({"system/syslog/console", "system/syslog/file", "system/syslog/host", "system/syslog/user"})
+
 r_jusx_dm_000020 if {
 	count(missing_r_jusx_dm_000020) == 0
+	_full
 	_console_logs("change-log", "info")
 	_host_logs("change-log", "info")
 	_file_logs("change-log", "info")
+	count(groups_r_jusx_dm_000020) == 0
 }
 
 status_r_jusx_dm_000020 := "Open" if not _config_readable
@@ -1651,6 +1728,8 @@ else := "JUSX-DM-000020: Not_a_Finding" if r_jusx_dm_000020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000020", concat(", ", missing_r_jusx_dm_000020)]) if count(missing_r_jusx_dm_000020) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000020", concat(", ", sort([g | some g in groups_r_jusx_dm_000020]))]) if count(groups_r_jusx_dm_000020) > 0
+
 else := "JUSX-DM-000020: check failed — account modification: change-log (or any) at info must go to the management console (syslog user * or console), an external syslog host and a local file"
 
 finding_r_jusx_dm_000020 := {
@@ -1665,15 +1744,20 @@ finding_r_jusx_dm_000020 := {
 
 # JUSX-DM-000021 | V-229017 | CAT II | machine
 # reads: system.syslog.user[*]/console, host[], file[] contents
-missing_r_jusx_dm_000021 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000021 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000021 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000021 := _hidden_in_groups({"system/syslog/console", "system/syslog/file", "system/syslog/host", "system/syslog/user"})
+
 r_jusx_dm_000021 if {
 	count(missing_r_jusx_dm_000021) == 0
+	_full
 	_console_logs("change-log", "info")
 	_host_logs("change-log", "info")
 	_file_logs("change-log", "info")
+	count(groups_r_jusx_dm_000021) == 0
 }
 
 status_r_jusx_dm_000021 := "Open" if not _config_readable
@@ -1691,6 +1775,8 @@ else := "JUSX-DM-000021: Not_a_Finding" if r_jusx_dm_000021
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000021", concat(", ", missing_r_jusx_dm_000021)]) if count(missing_r_jusx_dm_000021) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000021", concat(", ", sort([g | some g in groups_r_jusx_dm_000021]))]) if count(groups_r_jusx_dm_000021) > 0
+
 else := "JUSX-DM-000021: check failed — account disabling: change-log (or any) at info must go to the management console (syslog user * or console), an external syslog host and a local file"
 
 finding_r_jusx_dm_000021 := {
@@ -1705,15 +1791,20 @@ finding_r_jusx_dm_000021 := {
 
 # JUSX-DM-000022 | V-229018 | CAT II | machine
 # reads: system.syslog.user[*]/console, host[], file[] contents
-missing_r_jusx_dm_000022 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000022 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000022 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000022 := _hidden_in_groups({"system/syslog/console", "system/syslog/file", "system/syslog/host", "system/syslog/user"})
+
 r_jusx_dm_000022 if {
 	count(missing_r_jusx_dm_000022) == 0
+	_full
 	_console_logs("change-log", "info")
 	_host_logs("change-log", "info")
 	_file_logs("change-log", "info")
+	count(groups_r_jusx_dm_000022) == 0
 }
 
 status_r_jusx_dm_000022 := "Open" if not _config_readable
@@ -1731,6 +1822,8 @@ else := "JUSX-DM-000022: Not_a_Finding" if r_jusx_dm_000022
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000022", concat(", ", missing_r_jusx_dm_000022)]) if count(missing_r_jusx_dm_000022) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000022", concat(", ", sort([g | some g in groups_r_jusx_dm_000022]))]) if count(groups_r_jusx_dm_000022) > 0
+
 else := "JUSX-DM-000022: check failed — account deletion: change-log (or any) at info must go to the management console (syslog user * or console), an external syslog host and a local file"
 
 finding_r_jusx_dm_000022 := {
@@ -1745,13 +1838,18 @@ finding_r_jusx_dm_000022 := {
 
 # JUSX-DM-000023 | V-223185 | CAT II | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_jusx_dm_000023 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000023 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000023 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000023 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_jusx_dm_000023 if {
 	count(missing_r_jusx_dm_000023) == 0
+	_full
 	_some_dest_logs("change-log")
+	count(groups_r_jusx_dm_000023) == 0
 }
 
 status_r_jusx_dm_000023 := "Open" if not _config_readable
@@ -1768,6 +1866,8 @@ detail_r_jusx_dm_000023 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000023: Not_a_Finding" if r_jusx_dm_000023
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000023", concat(", ", missing_r_jusx_dm_000023)]) if count(missing_r_jusx_dm_000023) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000023", concat(", ", sort([g | some g in groups_r_jusx_dm_000023]))]) if count(groups_r_jusx_dm_000023) > 0
 
 else := "JUSX-DM-000023: check failed — a syslog destination must record facility change-log (or any) at info"
 
@@ -1867,16 +1967,21 @@ finding_r_jusx_dm_000025 := {
 
 # JUSX-DM-000029 | V-223187 | CAT III | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_jusx_dm_000029 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000029 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000029 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000029 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_jusx_dm_000029 if {
 	count(missing_r_jusx_dm_000029) == 0
+	_full
 	some h in _syslog_hosts
 	_logs_any_any(h)
 	some f in _syslog_files
 	_logs_any_any(f)
+	count(groups_r_jusx_dm_000029) == 0
 }
 
 status_r_jusx_dm_000029 := "Open" if not _config_readable
@@ -1893,6 +1998,8 @@ detail_r_jusx_dm_000029 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000029: Not_a_Finding" if r_jusx_dm_000029
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000029", concat(", ", missing_r_jusx_dm_000029)]) if count(missing_r_jusx_dm_000029) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000029", concat(", ", sort([g | some g in groups_r_jusx_dm_000029]))]) if count(groups_r_jusx_dm_000029) > 0
 
 else := "JUSX-DM-000029: check failed — a syslog host and a syslog file must each capture facility \"any\" severity \"any\""
 
@@ -2021,16 +2128,21 @@ finding_r_jusx_dm_000039 := {
 
 # JUSX-DM-000040 | V-223191 | CAT III | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_jusx_dm_000040 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000040 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000040 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000040 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_jusx_dm_000040 if {
 	count(missing_r_jusx_dm_000040) == 0
+	_full
 	some h in _syslog_hosts
 	_logs_any_any(h)
 	some f in _syslog_files
 	_logs_any_any(f)
+	count(groups_r_jusx_dm_000040) == 0
 }
 
 status_r_jusx_dm_000040 := "Open" if not _config_readable
@@ -2048,6 +2160,8 @@ else := "JUSX-DM-000040: Not_a_Finding" if r_jusx_dm_000040
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000040", concat(", ", missing_r_jusx_dm_000040)]) if count(missing_r_jusx_dm_000040) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000040", concat(", ", sort([g | some g in groups_r_jusx_dm_000040]))]) if count(groups_r_jusx_dm_000040) > 0
+
 else := "JUSX-DM-000040: check failed — a syslog host and a syslog file must each capture facility \"any\" severity \"any\""
 
 finding_r_jusx_dm_000040 := {
@@ -2062,13 +2176,18 @@ finding_r_jusx_dm_000040 := {
 
 # JUSX-DM-000041 | V-223192 | CAT III | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000041 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000041 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000041 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000041 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000041 if {
 	count(missing_r_jusx_dm_000041) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000041) == 0
 }
 
 status_r_jusx_dm_000041 := "Open" if not _config_readable
@@ -2086,6 +2205,8 @@ else := "JUSX-DM-000041: Not_a_Finding" if r_jusx_dm_000041
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000041", concat(", ", missing_r_jusx_dm_000041)]) if count(missing_r_jusx_dm_000041) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000041", concat(", ", sort([g | some g in groups_r_jusx_dm_000041]))]) if count(groups_r_jusx_dm_000041) > 0
+
 else := "JUSX-DM-000041: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000041 := {
@@ -2100,13 +2221,18 @@ finding_r_jusx_dm_000041 := {
 
 # JUSX-DM-000042 | V-223193 | CAT III | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000042 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000042 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000042 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000042 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000042 if {
 	count(missing_r_jusx_dm_000042) == 0
+	_full
 	_host_logs("change-log", "info")
+	count(groups_r_jusx_dm_000042) == 0
 }
 
 status_r_jusx_dm_000042 := "Open" if not _config_readable
@@ -2124,6 +2250,8 @@ else := "JUSX-DM-000042: Not_a_Finding" if r_jusx_dm_000042
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000042", concat(", ", missing_r_jusx_dm_000042)]) if count(missing_r_jusx_dm_000042) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000042", concat(", ", sort([g | some g in groups_r_jusx_dm_000042]))]) if count(groups_r_jusx_dm_000042) > 0
+
 else := "JUSX-DM-000042: check failed — an external syslog host must log facility change-log (or any) at severity info or any"
 
 finding_r_jusx_dm_000042 := {
@@ -2138,13 +2266,18 @@ finding_r_jusx_dm_000042 := {
 
 # JUSX-DM-000043 | V-223194 | CAT III | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000043 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000043 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000043 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000043 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000043 if {
 	count(missing_r_jusx_dm_000043) == 0
+	_full
 	_host_logs("any", "info")
+	count(groups_r_jusx_dm_000043) == 0
 }
 
 status_r_jusx_dm_000043 := "Open" if not _config_readable
@@ -2162,6 +2295,8 @@ else := "JUSX-DM-000043: Not_a_Finding" if r_jusx_dm_000043
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000043", concat(", ", missing_r_jusx_dm_000043)]) if count(missing_r_jusx_dm_000043) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000043", concat(", ", sort([g | some g in groups_r_jusx_dm_000043]))]) if count(groups_r_jusx_dm_000043) > 0
+
 else := "JUSX-DM-000043: check failed — an external syslog host must log facility any at severity info or any"
 
 finding_r_jusx_dm_000043 := {
@@ -2176,14 +2311,19 @@ finding_r_jusx_dm_000043 := {
 
 # JUSX-DM-000044 | V-223195 | CAT III | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000044 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000044 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000044 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000044 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000044 if {
 	count(missing_r_jusx_dm_000044) == 0
+	_full
 	some h in _syslog_hosts
 	_logs_any_any(h)
+	count(groups_r_jusx_dm_000044) == 0
 }
 
 status_r_jusx_dm_000044 := "Open" if not _config_readable
@@ -2201,6 +2341,8 @@ else := "JUSX-DM-000044: Not_a_Finding" if r_jusx_dm_000044
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000044", concat(", ", missing_r_jusx_dm_000044)]) if count(missing_r_jusx_dm_000044) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000044", concat(", ", sort([g | some g in groups_r_jusx_dm_000044]))]) if count(groups_r_jusx_dm_000044) > 0
+
 else := "JUSX-DM-000044: check failed — an external syslog host must log facility any severity any"
 
 finding_r_jusx_dm_000044 := {
@@ -2215,14 +2357,19 @@ finding_r_jusx_dm_000044 := {
 
 # JUSX-DM-000046 | V-223196 | CAT III | machine
 # reads: system.syslog.host[].contents
-missing_r_jusx_dm_000046 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000046 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000046 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000046 := _hidden_in_groups({"system/syslog/host"})
+
 r_jusx_dm_000046 if {
 	count(missing_r_jusx_dm_000046) == 0
+	_full
 	some h in _syslog_hosts
 	_logs_any_any(h)
+	count(groups_r_jusx_dm_000046) == 0
 }
 
 status_r_jusx_dm_000046 := "Open" if not _config_readable
@@ -2240,6 +2387,8 @@ else := "JUSX-DM-000046: Not_a_Finding" if r_jusx_dm_000046
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000046", concat(", ", missing_r_jusx_dm_000046)]) if count(missing_r_jusx_dm_000046) > 0
 
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000046", concat(", ", sort([g | some g in groups_r_jusx_dm_000046]))]) if count(groups_r_jusx_dm_000046) > 0
+
 else := "JUSX-DM-000046: check failed — an external syslog host must log facility any severity any"
 
 finding_r_jusx_dm_000046 := {
@@ -2254,16 +2403,21 @@ finding_r_jusx_dm_000046 := {
 
 # JUSX-DM-000055 | V-223197 | CAT III | machine
 # reads: system.syslog.host[]/file[].contents
-missing_r_jusx_dm_000055 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000055 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000055 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000055 := _hidden_in_groups({"system/syslog/file", "system/syslog/host"})
+
 r_jusx_dm_000055 if {
 	count(missing_r_jusx_dm_000055) == 0
+	_full
 	some h in _syslog_hosts
 	_logs_any_any(h)
 	some f in _syslog_files
 	_logs_any_any(f)
+	count(groups_r_jusx_dm_000055) == 0
 }
 
 status_r_jusx_dm_000055 := "Open" if not _config_readable
@@ -2280,6 +2434,8 @@ detail_r_jusx_dm_000055 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000055: Not_a_Finding" if r_jusx_dm_000055
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000055", concat(", ", missing_r_jusx_dm_000055)]) if count(missing_r_jusx_dm_000055) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000055", concat(", ", sort([g | some g in groups_r_jusx_dm_000055]))]) if count(groups_r_jusx_dm_000055) > 0
 
 else := "JUSX-DM-000055: check failed — a syslog host and a syslog file must each capture facility \"any\" severity \"any\""
 
@@ -4047,13 +4203,18 @@ finding_r_jusx_dm_000165 := {
 
 # JUSX-DM-000166 | V-223236 | CAT II | machine
 # reads: version
-missing_r_jusx_dm_000166 := [concat(".", p) | some p in [["config"]]; not _collected(p)]
+missing_r_jusx_dm_000166 := [concat(".", p) | some p in [["config"], ["collection_status", "config"]]; not _collected(p)]
 
 default r_jusx_dm_000166 := false
 
+# what an applied configuration group must not say anything about for this rule to pass or not apply
+groups_r_jusx_dm_000166 := _hidden_in_groups({"version"})
+
 r_jusx_dm_000166 if {
 	count(missing_r_jusx_dm_000166) == 0
+	_full
 	_ver_ok
+	count(groups_r_jusx_dm_000166) == 0
 }
 
 status_r_jusx_dm_000166 := "Open" if not _config_readable
@@ -4070,6 +4231,8 @@ detail_r_jusx_dm_000166 := sprintf("%s: evidence invalid — %s in input.config 
 else := "JUSX-DM-000166: Not_a_Finding" if r_jusx_dm_000166
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-DM-000166", concat(", ", missing_r_jusx_dm_000166)]) if count(missing_r_jusx_dm_000166) > 0
+
+else := sprintf("%s: evidence incomplete — applied configuration group(s) %s not resolved (fetch the configuration with inheritance)", ["JUSX-DM-000166", concat(", ", sort([g | some g in groups_r_jusx_dm_000166]))]) if count(groups_r_jusx_dm_000166) > 0
 
 else := "JUSX-DM-000166: check failed — the Junos release (configuration version) must be 12.1X46 or later"
 

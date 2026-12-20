@@ -2634,6 +2634,12 @@ test_r_juni_rt_000060_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.unused_interfaces")
 }
 
+test_r_juni_rt_000060_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000060 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000060_feature_absent_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000060 with input as object.union(green_fixture, {"declared": {"unused_interfaces": []}}) with juniper_router_rtr.core._config_readable as true
 	f.status == "Not_Applicable"
@@ -2980,6 +2986,12 @@ test_r_juni_rt_000190_evidence_missing_2 if {
 	contains(f.detail, "evidence missing — declared.external_interfaces")
 }
 
+test_r_juni_rt_000190_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000190 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000190_pass_2 if {
 	juniper_router_rtr.core.status_r_juni_rt_000190 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"system": {"no-redirects": [null]}, "interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": {"loose": [null]}}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}}) with juniper_router_rtr.core._config_readable as true
 }
@@ -3040,6 +3052,12 @@ test_r_juni_rt_000210_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juni_rt_000210_evidence_missing_2 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000210 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juni_rt_000220_pass if {
 	juniper_router_rtr.core.status_r_juni_rt_000220 == "Not_a_Finding" with input as green_fixture with juniper_router_rtr.core._config_readable as true
 }
@@ -3060,6 +3078,12 @@ test_r_juni_rt_000220_evidence_missing_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000220 with input as json.remove(green_fixture, ["config"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juni_rt_000220_evidence_missing_2 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000220 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000230_pass if {
@@ -6726,6 +6750,12 @@ test_r_juni_rt_000750_evidence_missing_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000750 with input as json.remove(green_fixture, ["declared/router_roles"]) with juniper_router_rtr.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — declared.router_roles")
+}
+
+test_r_juni_rt_000750_evidence_missing_3 if {
+	f := juniper_router_rtr.core.finding_r_juni_rt_000750 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_router_rtr.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juni_rt_000750_feature_absent_1 if {

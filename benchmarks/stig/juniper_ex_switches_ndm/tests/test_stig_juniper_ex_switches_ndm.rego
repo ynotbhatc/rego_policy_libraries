@@ -468,6 +468,12 @@ test_r_juex_nm_000020_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_nm_000020_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000020 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_nm_000060_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000060 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_ndm.core._config_readable as true
 }
@@ -654,6 +660,12 @@ test_r_juex_nm_000120_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_nm_000120_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000120 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_nm_000130_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000130 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_ndm.core._config_readable as true
 }
@@ -682,6 +694,12 @@ test_r_juex_nm_000130_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_nm_000130_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000130 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_nm_000140_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000140 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_ndm.core._config_readable as true
 }
@@ -702,6 +720,12 @@ test_r_juex_nm_000140_evidence_missing_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000140 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_nm_000140_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000140 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_nm_000150_pass if {
@@ -726,6 +750,12 @@ test_r_juex_nm_000150_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_nm_000150_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000150 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_nm_000160_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000160 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_ndm.core._config_readable as true
 }
@@ -748,6 +778,12 @@ test_r_juex_nm_000160_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_nm_000160_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000160 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_nm_000170_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000170 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_ndm.core._config_readable as true
 }
@@ -768,6 +804,12 @@ test_r_juex_nm_000170_evidence_missing_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000170 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_nm_000170_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000170 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_nm_000190_pass if {
@@ -1508,6 +1550,12 @@ test_r_juex_nm_000410_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_nm_000410_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000410 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_nm_000420_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000420 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_ndm.core._config_readable as true
 }
@@ -2047,6 +2095,12 @@ test_r_juex_nm_000560_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_nm_000560_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000560 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_nm_000570_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000570 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_ndm.core._config_readable as true
 }
@@ -2067,6 +2121,12 @@ test_r_juex_nm_000570_evidence_missing_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000570 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_nm_000570_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000570 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_nm_000570_pass_2 if {
@@ -2095,6 +2155,12 @@ test_r_juex_nm_000580_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_nm_000580_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000580 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_nm_000590_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000590 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_ndm.core._config_readable as true
 }
@@ -2115,6 +2181,12 @@ test_r_juex_nm_000590_evidence_missing_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000590 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_nm_000590_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000590 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_nm_000600_pass if {
@@ -2145,6 +2217,12 @@ test_r_juex_nm_000600_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_nm_000600_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000600 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_nm_000620_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000620 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_ndm.core._config_readable as true
 }
@@ -2171,6 +2249,12 @@ test_r_juex_nm_000620_evidence_missing_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000620 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_nm_000620_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000620 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_nm_000630_pass if {
@@ -2241,6 +2325,12 @@ test_r_juex_nm_000640_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_juex_nm_000640_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000640 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_juex_nm_000650_pass if {
 	juniper_ex_switches_ndm.core.status_r_juex_nm_000650 == "Not_a_Finding" with input as green_fixture with juniper_ex_switches_ndm.core._config_readable as true
 }
@@ -2303,6 +2393,12 @@ test_r_juex_nm_000670_evidence_missing_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000670 with input as json.remove(green_fixture, ["config"]) with juniper_ex_switches_ndm.core._config_readable as true
 	f.status == "Open"
 	contains(f.detail, "evidence missing — config")
+}
+
+test_r_juex_nm_000670_evidence_missing_2 if {
+	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000670 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_ex_switches_ndm.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
 }
 
 test_r_juex_nm_000680_pass if {

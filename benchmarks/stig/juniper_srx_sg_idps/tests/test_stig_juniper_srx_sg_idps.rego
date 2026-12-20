@@ -963,6 +963,12 @@ test_r_jusx_ip_000028_evidence_missing_1 if {
 	contains(f.detail, "evidence missing — config")
 }
 
+test_r_jusx_ip_000028_evidence_missing_2 if {
+	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000028 with input as json.remove(green_fixture, ["collection_status/config"]) with juniper_srx_sg_idps.core._config_readable as true
+	f.status == "Open"
+	contains(f.detail, "evidence missing — collection_status.config")
+}
+
 test_r_jusx_ip_000029_pass if {
 	juniper_srx_sg_idps.core.status_r_jusx_ip_000029 == "Not_a_Finding" with input as green_fixture with juniper_srx_sg_idps.core._config_readable as true
 }

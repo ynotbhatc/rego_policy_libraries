@@ -157,7 +157,6 @@ NOT_IN_MODEL = [
     (r"^protocols/bgp/((group/0/neighbor/0/)?type)$", "type is a group statement; the reader falls back from neighbor to group to global"),
     (r"^protocols/msdp/(group/0/)?(active-source-limit|authentication-key)(/|$)", "the reader falls back from peer to group to global"),
     (r"^protocols/ospf3?/area/0/interface/0/authentication/keychain$", "OSPF keychain authentication came after Junos 23.1"),
-    (r"^protocols/ospf3/area/0/interface/0/authentication(/|$)", "OSPFv3 has no authentication stanza; the OSPF reader serves both"),
     (r"^protocols/rip/(export(/|$)|group/0/authentication-(key|type)$|interface(/|$))", "the reader accepts the setting at any level of rip"),
     (r"^routing-instances/instance/0/protocols/(igmp|mld|l2circuit|router-advertisement)(/|$)", "not supported in an instance; one reader for the global and the instance protocols"),
     (r"^protocols/lldp-med/disable$", "lldp-med is disabled per interface; the general reader asks for both"),
@@ -245,7 +244,65 @@ better contains [row[0], p, w, worse] if {
 	worse := {id | some id in open; after[id] != "Open"}
 	count(worse) > 0
 }
+
+# ── a statement moved into an applied group hides no finding ──
+moved := sum([count(row[2]) | some row in input.moves])
+
+hidden contains [row[0], path, worse] if {
+	some row in input.moves
+	inp := json.patch(green_fixture, row[1])
+	core._config_readable with input as inp
+	open := {id | some id, s in t._statuses(inp); s == "Open"}
+	some [path, move] in row[2]
+	doc := json.patch(inp, move)
+	core._config_readable with input as doc
+	after := t._statuses(doc)
+	worse := {id | some id in open; after[id] != "Open"}
+	count(worse) > 0
+}
 """
+
+
+def group_moves(config, patch):
+    """[path, JSON patch] for every part of a configuration around the places a patch changed: the part is taken out of the
+    tree and put into an applied group. Resolved, both configurations are the same"""
+    ptr = lambda p: "/config" + "".join("/" + str(k).replace("~", "~0").replace("/", "~1") for k in p)
+    touched = [o["path"] for o in patch if o["path"].startswith("/config/")]
+    out, seen = [], set()
+
+    def body(node, path, value):
+        if not path:
+            return value
+        inner = body(node[path[0]], path[1:], value)
+        if isinstance(node, dict):
+            return {path[0]: inner}
+        row = node[path[0]]
+        if len(path) > 1:
+            inner = {**{k: row[k] for k in ("name", "list_name", "address", "from-zone-name", "to-zone-name") if k in row and k != path[1]}, **inner}
+        return [inner]
+
+    def walk(node, path, above):
+        here = ptr(path)
+        near = any(t == here or t.startswith(here + "/") or here.startswith(t + "/") for t in touched)
+        if path and near and path[-1] not in ("name", "list_name", "address", "from-zone-name", "to-zone-name"):
+            shape = tuple("0" if isinstance(k, int) else k for k in path)
+            if shape not in seen:
+                seen.add(shape)
+                cut = path                               # without leaving an empty container behind
+                while len(cut) > 1 and len(above[len(cut) - 1]) == 1:
+                    cut = cut[:-1]
+                group = {"name": "G", **body(config, path, node)}
+                out.append([here, [{"op": "remove", "path": ptr(cut)}, {"op": "add", "path": "/config/groups", "value": [group]},
+                                   {"op": "add", "path": "/config/apply-groups", "value": ["G"]}]])
+        if path and not near:
+            return
+        items = node.items() if isinstance(node, dict) else enumerate(node) if isinstance(node, list) else ()
+        for k, v in items:
+            if v is not None and not str(k).startswith("@"):
+                walk(v, path + [k], above + [node])
+
+    walk(config, [], [])
+    return out
 
 
 @unittest.skipUnless(shutil.which(OPA), "opa not found")
@@ -286,6 +343,28 @@ class JuniperSweeps(unittest.TestCase):
                 with self.subTest(key):
                     self.assertGreater(sum(n for n, _ in got), 5 * len(rows))
                     self.assertEqual([b for _, better in got for b in better], [])
+
+    def test_a_statement_moved_into_an_applied_group_hides_no_finding(self):
+        """the whole-tree and group conditions stand wherever a rule is not monotone: no rule gets better, whatever is moved"""
+        with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
+            for key, cfg in self.platforms.items():
+                green, rows = self.query(key, f"data.stig.{key}_test.green_fixture"), []
+                for sid in sorted(cfg["rules"]):
+                    for bad in cfg["rules"][sid]["bads"]:
+                        if isinstance(bad, dict):
+                            continue
+                        new = bad(json.loads(json.dumps(green)))
+                        changes = self.gen._changes(green, new)
+                        ptr = lambda p: "".join("/" + str(k).replace("~", "~0").replace("/", "~1") for k in p)
+                        patch = [{"op": o, "path": ptr(p), **({} if o == "remove" else {"value": v})} for o, p, v in changes]
+                        if isinstance(new.get("config"), dict):
+                            rows.append([sid, patch, group_moves(new["config"], patch)])
+                rows = [x for x in rows if x[2]]
+                parts = [rows[i::24] for i in range(24)]
+                got = list(pool.map(lambda part: self.query(key, "[data.sweep.moved, data.sweep.hidden]", {"moves": part}), parts))
+                with self.subTest(key):
+                    self.assertGreater(sum(n for n, _ in got), len(rows))
+                    self.assertEqual([h for _, hidden in got for h in hidden], [])
 
     def test_rule_tests_pass_with_the_gate_in_force(self):
         """the generated rule tests answer the gate (`with ..._config_readable as true`); here they run without that"""
