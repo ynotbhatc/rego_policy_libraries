@@ -1,0 +1,104 @@
+# METADATA
+# title: "Test - CIS GCP: rows and nested lists that cannot be read are findings"
+# custom:
+#   class: test
+package cis_gcp.unreadable_rows_test
+
+import rego.v1
+
+_green := data.cis_gcp_foundations_test.good
+
+_report := data.cis_gcp.main.compliance_report
+
+_cites(r, id) if {
+	some v in r.violations
+	startswith(v, sprintf("CIS GCP %s: evidence ", [id]))
+}
+
+_replace(path, value) := json.patch(_green, [{"op": "replace", "path": path, "value": value}])
+
+# [path, values that cannot be read there, a recommendation that reads it]
+_cases := [
+	["iam_policy/bindings/0/role", [null, ""], "1.6"],
+	["iam_policy/bindings/1/members", [null, "user:a@example.com", [null], [""]], "1.9"],
+	["iam_policy/bindings/0", [null, "x", {}], "1.12"],
+	["firewall_rules/0/allowed", [null, "tcp", {}, [null], ["tcp"], [{}]], "3.6"],
+	["firewall_rules/0/allowed/0/ports", [null, "22", {"from": 22}, [null], ["ssh"]], "3.7"],
+	["dns_managed_zones/0/dnssecConfig", [null, "on", [{"state": "off"}]], "3.3"],
+	["dns_managed_zones/0/dnssecConfig/state", [null, ""], "3.3"],
+	["compute_instances/0/networkInterfaces", [null, "nic0", {}, [null]], "4.9"],
+	["sql_instances/0/databaseVersion", [null, "", "unreadable"], "6.1.2"],
+]
+
+test_unreadable_fields_are_findings if {
+	every c in _cases {
+		every bad in c[1] {
+			r := _report with input as _replace(c[0], bad)
+			not r.compliant
+			_cites(r, c[2])
+		}
+	}
+}
+
+# every inventory but enabled_services lists resource objects: a text has no field to judge
+test_text_row_is_a_finding if {
+	lists := {
+		"service_accounts": "1.5", "kms_keys": "1.10", "vpc_networks": "3.1", "backend_services": "2.17",
+		"dns_managed_zones": "3.4", "firewall_rules": "3.6", "subnetworks": "3.10", "compute_instances": "4.1",
+		"compute_disks": "4.7", "sql_instances": "6.5", "bigquery_datasets": "7.1", "bigquery_tables": "7.2",
+		"dataproc_clusters": "8.1",
+	}
+	every list, id in lists {
+		r := _report with input as _replace(sprintf("%s/0", [list]), "unreadable")
+		_cites(r, id)
+	}
+	r := _report with input as object.union(_green, {"api_keys": ["unreadable"]})
+	_cites(r, "1.13")
+}
+
+test_fields_the_api_always_returns_are_required if {
+	fields := {
+		"iam_policy/bindings/0/role": "1.6", "iam_policy/bindings/1/members": "1.7", "firewall_rules/0/allowed": "3.6",
+		"compute_instances/0/networkInterfaces": "4.9", "sql_instances/0/databaseVersion": "6.3.1",
+	}
+	every path, id in fields {
+		r := _report with input as json.patch(_green, [{"op": "remove", "path": path}])
+		_cites(r, id)
+	}
+}
+
+_rule(allowed) := object.union(_green, {"firewall_rules": [{"name": "r", "direction": "INGRESS", "sourceRanges": ["0.0.0.0/0"], "allowed": allowed}]})
+
+_open(r) if {
+	some v in r.violations
+	startswith(v, "CIS GCP 3.6: firewall rule r allows SSH")
+}
+
+# the API sends a protocol by name or by number, and leaves ports out for every port
+test_firewall_protocol_number_and_absent_ports if {
+	every entry in [{"IPProtocol": "6", "ports": ["22"]}, {"IPProtocol": "tcp"}, {"IPProtocol": "all"}] {
+		r := _report with input as _rule([entry])
+		_open(r)
+	}
+	closed := _report with input as _rule([{"IPProtocol": "17"}, {"IPProtocol": "tcp", "ports": ["443", "8000-9000"]}])
+	closed.compliant
+}
+
+# valid shapes the API documents: a deny rule has no allowed list, a sink without a filter exports every entry
+test_documented_absent_fields_still_pass if {
+	every doc in [
+		object.union(_green, {"firewall_rules": [{"name": "d", "denied": [{"IPProtocol": "all"}]}]}),
+		json.patch(_green, [{"op": "remove", "path": "log_sinks/0/filter"}]),
+		object.union(_green, {"kms_keys": [object.union(_green.kms_keys[0], {"iam_policy": {"etag": "ACAB"}})]}),
+	] {
+		r := _report with input as doc
+		r.compliant
+	}
+}
+
+test_flag_sent_without_a_value_is_not_an_unset_flag if {
+	instance := {"name": "pg", "databaseVersion": "POSTGRES_16", "settings": {"databaseFlags": [{"name": "log_error_verbosity"}]}}
+	r := _report with input as object.union(_green, {"sql_instances": [instance]})
+	some v in r.violations
+	startswith(v, "CIS GCP 6.2.1: instance pg: flag")
+}

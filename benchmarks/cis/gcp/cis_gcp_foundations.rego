@@ -39,7 +39,7 @@ package cis_gcp_foundations
 #   kms_keys[]             : {name, purpose, rotationPeriod, nextRotationTime, iam_policy{bindings[]}}
 #   api_keys[]             : gcloud services api-keys list --format=json -> {name, createTime, restrictions{apiTargets[{service}]}}
 #   essential_contacts[]   : organization contacts -> {email, notificationCategorySubscriptions[]}
-#   log_sinks[]            : {name, destination, filter}
+#   log_sinks[]            : {name, destination, filter} (the API leaves filter out for a sink that exports every entry)
 #   log_metrics[]          : {name, filter}
 #   alert_policies[]       : {enabled, conditions[{conditionThreshold{filter}}]}
 #   enabled_services[]     : enabled API names ("cloudasset.googleapis.com") or {name}/{config{name}} objects
@@ -47,7 +47,7 @@ package cis_gcp_foundations
 #   vpc_networks[]         : {name, selfLink, x_gcloud_subnet_mode | IPv4Range}
 #   dns_policies[]         : {name, enableLogging, networks[{networkUrl}]}
 #   dns_managed_zones[]    : {name, visibility, dnssecConfig{state, defaultKeySpecs[{keyType, algorithm}]}}
-#   firewall_rules[]       : {name, direction, disabled, sourceRanges[], allowed[{IPProtocol, ports[]}]}
+#   firewall_rules[]       : {name, direction, disabled, sourceRanges[], allowed[{IPProtocol, ports[]}] | denied[]}; no ports = every port
 #   subnetworks[]          : {name, purpose, enableFlowLogs, logConfig{enable, aggregationInterval, flowSampling, metadata, filterExpr}}
 #   compute_project        : gcloud compute project-info describe -> {commonInstanceMetadata{items[{key, value}]}}
 #   compute_instances[]    : gcloud compute instances list --format=json
@@ -293,9 +293,17 @@ present(k) if {
 	not k in _object_keys
 	is_array(input[k])
 	every row in input[k] {
-		_has_value(row)
+		_resource(k, row)
 	}
 }
+
+# Every row is the resource object the rules read fields from; only enabled_services may list plain API names.
+_resource(_, row) if {
+	is_object(row)
+	_has_value(row)
+}
+
+_resource("enabled_services", row) if nonempty_string(row)
 
 missing_evidence contains [id, k] if {
 	some id, keys in evidence
@@ -304,6 +312,194 @@ missing_evidence contains [id, k] if {
 }
 
 _incomplete contains id if some [id, _] in missing_evidence
+
+# ── Evidence: the fields inside a row ─────────────────────────────────────────────────
+# A field the rules judge must be readable: one that is null or of another type is "evidence invalid", and one the
+# API always returns is "evidence missing" when it is absent. A field the API documents as optional (it is left out
+# when empty or at its default) may be absent, and the rule that reads it applies the documented default.
+
+# [inventory, recommendations, path in the row, type, always returned]
+_row_fields := [
+	["iam_policy", ["1.6", "1.7", "1.9", "1.12"], ["bindings"], "objects", true],
+	["iam_policy", ["2.1"], ["auditConfigs"], "objects", false],
+	["service_accounts", ["1.5", "1.8"], ["email"], "text", true],
+	["service_accounts", ["1.5", "1.8"], ["keys"], "objects", true],
+	["kms_keys", ["1.10"], ["iam_policy", "bindings"], "objects", false],
+	["kms_keys", ["1.11"], ["purpose"], "text", false],
+	["api_keys", ["1.15"], ["restrictions"], "object", false],
+	["api_keys", ["1.15"], ["restrictions", "apiTargets"], "objects", false],
+	["log_sinks", ["2.4"], ["destination"], "text", true],
+	["backend_services", ["2.17"], ["protocol"], "text", true],
+	["vpc_networks", ["2.13", "3.1", "3.2"], ["name"], "text", true],
+	["vpc_networks", ["3.2"], ["x_gcloud_subnet_mode"], "text", false],
+	["vpc_networks", ["3.2"], ["IPv4Range"], "text", false],
+	["dns_managed_zones", ["3.3"], ["visibility"], "visibility", false],
+	["dns_managed_zones", ["3.3", "3.4", "3.5"], ["dnssecConfig"], "object", false],
+	["dns_managed_zones", ["3.3"], ["dnssecConfig", "state"], "text", false],
+	["dns_managed_zones", ["3.4", "3.5"], ["dnssecConfig", "defaultKeySpecs"], "objects", false],
+	["firewall_rules", ["3.6", "3.7"], ["direction"], "direction", false],
+	["firewall_rules", ["3.6", "3.7"], ["sourceRanges"], "cidrs", false],
+	["firewall_rules", ["3.6", "3.7"], ["allowed"], "objects", false],
+	["subnetworks", ["3.10"], ["purpose"], "text", false],
+	["compute_instances", ["4.6"], ["name"], "text", true],
+	["compute_instances", ["4.1", "4.2"], ["serviceAccounts"], "objects", false],
+	["compute_instances", ["4.3", "4.4", "4.5"], ["metadata"], "object", false],
+	["compute_instances", ["4.3", "4.4", "4.5"], ["metadata", "items"], "objects", false],
+	["compute_instances", ["4.9"], ["networkInterfaces"], "objects", true],
+	["compute_instances", ["4.11"], ["machineType"], "text", true],
+	["storage_buckets", ["5.1"], ["iam_policy", "bindings"], "objects", false],
+	["sql_instances", _sql_flag_ids, ["databaseVersion"], "database", true],
+	["sql_instances", _sql_flag_ids, ["settings", "databaseFlags"], "objects", false],
+	["sql_instances", ["6.5"], ["settings", "ipConfiguration", "authorizedNetworks"], "objects", false],
+	["sql_instances", ["6.7"], ["ipAddresses"], "objects", false],
+	["bigquery_datasets", ["7.1"], ["access"], "objects", true],
+]
+
+# [inventory, recommendations, list in the row, field of its entries, type, always returned]
+_entry_fields := [
+	["iam_policy", ["1.6", "1.7", "1.9", "1.12"], ["bindings"], "role", "text", true],
+	["iam_policy", ["1.6", "1.7", "1.9", "1.12"], ["bindings"], "members", "texts", true],
+	["iam_policy", ["2.1"], ["auditConfigs"], "auditLogConfigs", "objects", true],
+	["service_accounts", ["1.5", "1.8"], ["keys"], "keyType", "text", true],
+	["kms_keys", ["1.10"], ["iam_policy", "bindings"], "members", "texts", true],
+	["storage_buckets", ["5.1"], ["iam_policy", "bindings"], "members", "texts", true],
+	["api_keys", ["1.15"], ["restrictions", "apiTargets"], "service", "text", true],
+	["dns_managed_zones", ["3.4", "3.5"], ["dnssecConfig", "defaultKeySpecs"], "keyType", "text", true],
+	["dns_managed_zones", ["3.4", "3.5"], ["dnssecConfig", "defaultKeySpecs"], "algorithm", "text", true],
+	["firewall_rules", ["3.6", "3.7"], ["allowed"], "IPProtocol", "protocol", true],
+	["firewall_rules", ["3.6", "3.7"], ["allowed"], "ports", "ports", false],
+	["compute_instances", ["4.1", "4.2"], ["serviceAccounts"], "email", "text", true],
+	["compute_instances", ["4.2"], ["serviceAccounts"], "scopes", "texts", false],
+	["compute_instances", ["4.3", "4.4", "4.5"], ["metadata", "items"], "key", "text", true],
+	["compute_instances", ["4.9"], ["networkInterfaces"], "accessConfigs", "list", false],
+	["sql_instances", _sql_flag_ids, ["settings", "databaseFlags"], "name", "text", true],
+	["sql_instances", ["6.5"], ["settings", "ipConfiguration", "authorizedNetworks"], "value", "cidr", true],
+	["sql_instances", ["6.7"], ["ipAddresses"], "type", "text", true],
+	["bigquery_datasets", ["7.1"], ["access"], "specialGroup", "text", false],
+	["bigquery_datasets", ["7.1"], ["access"], "iamMember", "text", false],
+]
+
+_sql_flag_ids := [id | some id, _ in sql_flag_checks]
+
+_absent := "\u0000absent"
+
+_inventory_rows(k) := input[k] if is_array(input[k])
+
+_inventory_rows("iam_policy") := {"": input.iam_policy} if is_object(input.iam_policy)
+
+# iam_policy is one object, so its label carries no index
+_label(inventory, _) := inventory if inventory in _object_keys
+
+_label(inventory, i) := sprintf("%s[%d]", [inventory, i]) if not inventory in _object_keys
+
+# [recommendations, label, value, type, always returned]
+_judged contains [ids, sprintf("%s.%s", [_label(inventory, i), concat(".", path)]), object.get(row, path, _absent), type, required] if {
+	some [inventory, ids, path, type, required] in _row_fields
+	some i, row in _inventory_rows(inventory)
+}
+
+_judged contains [ids, sprintf("%s.%s[%d].%s", [_label(inventory, i), concat(".", list), j, field]), object.get(entry, field, _absent), type, required] if {
+	some [inventory, ids, list, field, type, required] in _entry_fields
+	some i, row in _inventory_rows(inventory)
+	some j, entry in object.get(row, list, [])
+	is_object(entry)
+}
+
+_unread contains [id, sprintf("evidence missing — %s not collected", [label])] if {
+	some [ids, label, value, _, true] in _judged
+	value == _absent
+	some id in ids
+}
+
+_unread contains [id, sprintf("evidence invalid — %s is not readable as %s (got %s)", [label, _type_text[type], type_name(value)])] if {
+	some [ids, label, value, type, _] in _judged
+	value != _absent
+	not _readable(type, value)
+	some id in ids
+}
+
+# a firewall rule carries either allowed or denied entries: with neither list, what it allows is not known
+_unread contains [id, sprintf("evidence missing — firewall_rules[%d].allowed (or denied) not collected", [i])] if {
+	some i, rule in input.firewall_rules
+	not _filled_objects(object.get(rule, "allowed", null))
+	not _filled_objects(object.get(rule, "denied", null))
+	some id in ["3.6", "3.7"]
+}
+
+_type_text := {
+	"text": "a text", "texts": "a list of texts", "object": "an object", "objects": "a list of objects", "list": "a list",
+	"cidr": "an address range", "cidrs": "a list of address ranges", "ports": "a list of ports or port ranges",
+	"protocol": "a protocol name or number", "visibility": "public or private", "direction": "INGRESS or EGRESS",
+	"database": "a MYSQL, POSTGRES or SQLSERVER version",
+}
+
+_readable("text", v) if nonempty_string(v)
+
+_readable("object", v) if is_object(v)
+
+_readable("list", v) if is_array(v)
+
+_readable("texts", v) if {
+	is_array(v)
+	every x in v {
+		nonempty_string(x)
+	}
+}
+
+_readable("objects", v) if {
+	is_array(v)
+	every x in v {
+		is_object(x)
+		count(x) > 0
+	}
+}
+
+_readable("cidr", v) if _address_range(v)
+
+_readable("cidrs", v) if {
+	is_array(v)
+	every x in v {
+		_address_range(x)
+	}
+}
+
+_readable("ports", v) if {
+	is_array(v)
+	every x in v {
+		regex.match(`^[0-9]+(-[0-9]+)?$`, _port_text(x))
+	}
+}
+
+_readable("protocol", v) if nonempty_string(v)
+
+_readable("protocol", v) if is_number(v)
+
+_readable("visibility", v) if lower(v) in {"public", "private"}
+
+_readable("direction", v) if upper(v) in {"INGRESS", "EGRESS"}
+
+_readable("database", v) if regex.match(`^(MYSQL|POSTGRES|SQLSERVER)_`, upper(v))
+
+_port_text(x) := x if is_string(x)
+
+_port_text(x) := format_int(x, 10) if is_number(x)
+
+# "0.0.0.0/0", or one address without a prefix length (Cloud SQL accepts both)
+_address_range(v) if {
+	is_string(v)
+	net.cidr_is_valid(v)
+}
+
+_address_range(v) if {
+	is_string(v)
+	some suffix in ["/32", "/128"]
+	net.cidr_is_valid(concat("", [v, suffix]))
+}
+
+_filled_objects(v) if {
+	_readable("objects", v)
+	count(v) > 0
+}
 
 # ── helpers ───────────────────────────────────────────────────────────────────────────
 
@@ -370,7 +566,7 @@ metric_alerted(tokens) if {
 	contains(norm_filter(object.get(object.get(c, "conditionThreshold", {}), "filter", "")), want)
 }
 
-# A firewall "allowed" entry covers a port when its protocol is tcp or all, and it lists no
+# A firewall "allowed" entry covers a port when its protocol is tcp (also as the number 6) or all, and it lists no
 # ports (every port), the port itself, or a range containing it.
 port_covers(a, _) if count(object.get(a, "ports", [])) == 0
 
@@ -392,12 +588,13 @@ open_to_internet(rule, port) if {
 	some src in object.get(rule, "sourceRanges", [])
 	src in {"0.0.0.0/0", "::/0"}
 	some a in object.get(rule, "allowed", [])
-	lower(sprintf("%v", [a.IPProtocol])) in {"tcp", "all"}
+	lower(sprintf("%v", [a.IPProtocol])) in {"tcp", "all", "6"}
 	port_covers(a, port)
 }
 
 # Cloud SQL database flags (gcloud omits databaseFlags when none are set).
-flag_vals(i, name) := {lower(trim_space(sprintf("%v", [f.value]))) |
+# A flag sent without a value is set to something nobody collected: it is not an unset flag.
+flag_vals(i, name) := {lower(trim_space(sprintf("%v", [object.get(f, "value", "")]))) |
 	some f in object.get(object.get(i, "settings", {}), "databaseFlags", [])
 	f.name == name
 }
@@ -675,8 +872,10 @@ findings contains ["3.2", sprintf("network %s is a legacy network", [nm(n, "name
 findings contains ["3.3", sprintf("public zone %s does not have DNSSEC on", [nm(z, "name")])] if {
 	some z in input.dns_managed_zones
 	lower(object.get(z, "visibility", "public")) == "public"
-	not lower(object.get(object.get(z, "dnssecConfig", {}), "state", "")) == "on"
+	not _dnssec_on(z)
 }
+
+_dnssec_on(z) if lower(z.dnssecConfig.state) == "on"
 
 _zone_key_algos(z, key_type) := {lower(s.algorithm) |
 	some s in object.get(object.get(z, "dnssecConfig", {}), "defaultKeySpecs", [])
@@ -914,6 +1113,11 @@ _messages contains sprintf("%s: evidence missing — %s not collected", [id, k])
 
 _messages contains sprintf("%s: %s", [id, detail]) if {
 	some [id, detail] in findings
+	not id in _incomplete
+}
+
+_messages contains sprintf("%s: %s", [id, problem]) if {
+	some [id, problem] in _unread
 	not id in _incomplete
 }
 
