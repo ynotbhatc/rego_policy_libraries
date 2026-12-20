@@ -310,11 +310,12 @@ ssh("OL08-00-010200", "ClientAliveCountMax", "ssh_client_alive_count_ok", 'v == 
 
 # the SSH banner: Banner names one file (no conflicting lines) whose text is the DoW banner
 T.R("configuration_management", "OL08-00-010040", "ssh_banner_set", [("sshd_config_lines", "Banner"), ("ssh_banner_file", "text")],
-    ['vals := [trim_space(v) | some v in input.sshd_config_lines.Banner; is_string(v)]'.split("\n") +
+    ["is_array(input.sshd_config_lines.Banner)\nevery v in input.sshd_config_lines.Banner { is_string(v) }\n"
+     'vals := [trim_space(v) | some v in input.sshd_config_lines.Banner; is_string(v)]'.split("\n") +
      ["count(vals) > 0", "count({v | some v in vals}) == 1", 'not lower(vals[0]) == "none"',
       's := _str(["ssh_banner_file", "text"])', "_squash(s) == dod_banner"]],
     {"sshd_config_lines": {"Banner": ["/etc/issue"]}, "ssh_banner_file": {"text": rhel9_rules.RULES["RHEL-09-211020"]["green"]["login_banner"]["issue"]}},
-    [{"sshd_config_lines": {"Banner": []}}, {"sshd_config_lines": {"Banner": ["/etc/issue", "/etc/issue.net"]}},
+    [{"sshd_config_lines": {"Banner": []}}, {"sshd_config_lines": {"Banner": {"0": "/etc/issue"}}}, {"sshd_config_lines": {"Banner": ["/etc/issue", "/etc/issue.net"]}},
      {"ssh_banner_file": {"text": "Authorized users only."}}],
     "sshd must name one banner file (Banner, no conflicting lines) whose text is the Standard Mandatory DoW Notice and Consent Banner",
     "Set Banner /etc/issue in /etc/ssh/sshd_config and put the DoW banner text in that file",
@@ -325,6 +326,7 @@ T.helpers("configuration_management", r'''
 _fstab_entry(mp) := e if {
 	entries := input.fstab
 	is_array(entries)
+	every x in entries { trim_space(x.mount_point) != "" } # an entry that cannot be read may be the one that counts
 	some e in entries
 	e.mount_point == mp
 }
@@ -341,7 +343,7 @@ FSTAB = [{"mount_point": "/", "fs_type": "xfs", "options": "defaults"},
          {"mount_point": "/home", "fs_type": "ext4", "options": "rw,relatime,discard,data=ordered,nosuid,nodev,noexec"}]
 for sid, mp, name in [("OL08-00-010543", "/tmp", "tmp_separate_partition"), ("OL08-00-010541", "/var/log", "var_log_separate")]:
     T.R("configuration_management", sid, name, [("fstab",)], [[f'_fstab_entry("{mp}")']],
-        {"fstab": FSTAB}, [{"fstab": [e for e in FSTAB if e["mount_point"] != mp]}],
+        {"fstab": FSTAB}, [{"fstab": [e for e in FSTAB if e["mount_point"] != mp]}, {"fstab": FSTAB + [{"fs_type": "xfs"}]}],
         f"/etc/fstab must have a separate entry for {mp}", f"Create a separate file system for {mp} and add it to /etc/fstab",
         comment=f"an uncommented /etc/fstab entry mounting {mp} (grep {mp} /etc/fstab)")
 T.R("configuration_management", "OL08-00-010542", "var_log_audit_separate", [("fstab",), ("auditd_config", "log_file")],

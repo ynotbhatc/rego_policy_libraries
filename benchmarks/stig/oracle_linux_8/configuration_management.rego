@@ -179,6 +179,7 @@ ol8_fips_policy_hashes := {"SHA2-256", "SHA2-384", "SHA2-512", "SHA2-224", "SHA3
 _fstab_entry(mp) := e if {
 	entries := input.fstab
 	is_array(entries)
+	every x in entries { trim_space(x.mount_point) != "" } # an entry that cannot be read may be the one that counts
 	some e in entries
 	e.mount_point == mp
 }
@@ -761,6 +762,8 @@ default ssh_banner_set := false
 
 ssh_banner_set if {
 	count(missing_ol08_00_010040) == 0
+	is_array(input.sshd_config_lines.Banner)
+	every v in input.sshd_config_lines.Banner { is_string(v) }
 	vals := [trim_space(v) | some v in input.sshd_config_lines.Banner; is_string(v)]
 	count(vals) > 0
 	count({v | some v in vals}) == 1

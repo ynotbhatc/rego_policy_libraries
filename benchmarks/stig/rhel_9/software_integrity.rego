@@ -552,6 +552,7 @@ no_epel_repository if {
 	count(missing_rhel_09_215035) == 0
 	repos := input.dnf_repolist
 	is_array(repos)
+	every r in repos { trim_space(r.id) != "" }
 	count([r | some r in repos; contains(lower(sprintf("%v %v", [object.get(r, "id", ""), object.get(r, "name", "")])), "epel")]) == 0
 }
 

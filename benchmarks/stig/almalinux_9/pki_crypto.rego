@@ -388,6 +388,7 @@ alma_tuxcare_fips_packages if {
 	pkgs := input.rpm_qa
 	is_array(pkgs)
 	count(pkgs) > 0
+	every p in pkgs { trim_space(p) != "" }
 	count([p | some p in pkgs; _alma_non_tuxcare_fips(p)]) == 0
 }
 

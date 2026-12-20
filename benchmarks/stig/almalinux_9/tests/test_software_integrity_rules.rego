@@ -680,6 +680,18 @@ test_alma_09_030820_fail_2 if {
 	contains(f.detail, "ALMA-09-030820: check failed")
 }
 
+test_alma_09_030820_fail_3 if {
+	f := data.stig.almalinux_9.software_integrity.finding_alma_09_030820 with input as object.union(green_fixture, {"dnf_repolist": ["unreadable"]})
+	f.status == "Open"
+	contains(f.detail, "ALMA-09-030820: check failed")
+}
+
+test_alma_09_030820_fail_4 if {
+	f := data.stig.almalinux_9.software_integrity.finding_alma_09_030820 with input as object.union(green_fixture, {"dnf_repolist": [{"id": ""}]})
+	f.status == "Open"
+	contains(f.detail, "ALMA-09-030820: check failed")
+}
+
 test_alma_09_030820_evidence_missing_1 if {
 	f := data.stig.almalinux_9.software_integrity.finding_alma_09_030820 with input as json.remove(green_fixture, [["dnf_repolist"]])
 	f.status == "Open"
