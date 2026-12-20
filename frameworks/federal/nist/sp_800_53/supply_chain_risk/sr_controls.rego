@@ -330,6 +330,7 @@ _quantity(p, x) if {
 
 _quantity(_, x) if {
 	_measured(x)
+	is_number(x)
 	x > 0
 }
 

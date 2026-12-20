@@ -493,14 +493,19 @@ temporary_access_managed if {
 	# All temporary access has expiration and justification
 	violations := [access |
 		user := input.users[_]
-		env := ["development", "qa", "production"][_]
-		access := user.environment_access[env]
-		"access_type" in object.keys(access)
-		not _word(access.access_type) in {"permanent", "standing", "regular"} # another word may mean temporary
+		some env, access in user.environment_access
+		env in ["development", "qa", "production"]
+		"access_type" in object.keys(access) # left out: a standing access
+		_maybe_temporary(_word(access.access_type)) == "temporary"
 		not temporary_access_valid(access)
 	]
 	count(violations) == 0
 }
+
+# "temporary", or a word that is not known to mean a standing access
+_maybe_temporary(kind) := "standing" if {
+	kind in {"permanent", "standing", "regular"}
+} else := "temporary"
 
 temporary_access_valid(access) if {
 	expiration_ns := time.parse_rfc3339_ns(access.expiration_date)

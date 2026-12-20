@@ -58,6 +58,7 @@ _bound(p, x) if {
 
 _bound(_, x) if {
 	_num(x)
+	is_number(x)
 	x > 0
 }
 

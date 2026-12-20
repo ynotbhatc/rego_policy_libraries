@@ -162,7 +162,9 @@ _provider_words := {
 
 # An age in hours: a number, null or left out when it was never measured. The collector subtracts clocks, so a few minutes below
 # zero are a clock difference; more than that is no age. (An age of -1 read as "just evaluated".)
-_age_readable(h, key) if object.get(h, key, null) == null
+_age_readable(h, key) if not key in object.keys(h)
+
+_age_readable(h, key) if h[key] == null
 
 _age_readable(h, key) if {
 	is_number(h[key])
@@ -412,8 +414,8 @@ violation contains msg if {
 # A limit that is sent but is no positive number may be stricter than the default that is used instead (null is "not
 # set").
 violation contains msg if {
-	some key in ["freshness_hours", "stale_after_hours"]
-	v := supplied_config[key]
+	some key, v in supplied_config
+	key in ["freshness_hours", "stale_after_hours"]
 	v != null
 	not positive_number(v)
 	msg := sprintf("AAC estate continuity: config.%s must be a positive number, got %v — the estate's own limit cannot be applied", [key, json.marshal(v)])

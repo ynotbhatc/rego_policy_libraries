@@ -776,6 +776,7 @@ _quantity(p, x) if {
 
 _quantity(_, x) if {
 	_nonneg(x)
+	is_number(x)
 	x > 0
 }
 

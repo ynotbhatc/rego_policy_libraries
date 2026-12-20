@@ -207,7 +207,7 @@ framework_access_allowed if {
 _framework_readable if {
 	is_string(input.resource.framework)
 	regex.match(`^[A-Za-z0-9][A-Za-z0-9 _./:()-]*$`, input.resource.framework)
-	not _compact(input.resource.framework) in {"all", "any"}
+	count({_compact(input.resource.framework)} & {"all", "any"}) == 0
 }
 
 _compact(name) := regex.replace(lower(name), `[^a-z0-9]`, "")
