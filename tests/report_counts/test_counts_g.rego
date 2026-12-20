@@ -68,8 +68,10 @@ test_eu_pass_minimal if {
 test_eu_empty if {
 	r := data.eu_ai_act.main.compliance_report with input as {}
 	r.passed_controls == 0
-	r.failed_controls == 1
-	r.not_applicable_controls == 4
+
+	# no tier stated: nothing is shown to be out of scope
+	r.failed_controls == 5
+	r.not_applicable_controls == 0
 	(r.passed_controls + r.failed_controls) + r.not_applicable_controls == r.total_controls
 	r.compliant == false
 }
