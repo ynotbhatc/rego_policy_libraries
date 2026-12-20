@@ -45,6 +45,7 @@ context_valid if {
 	within_time_window
 	scope_valid
 	rate_limit_ok
+	not operation_blocked
 }
 
 # Environment checks
@@ -88,7 +89,7 @@ within_time_window if {
 default scope_valid := false
 
 scope_valid if {
-	not input.context.scope_limit
+	_no_limit("scope_limit")
 }
 
 scope_valid if {
@@ -98,6 +99,12 @@ scope_valid if {
 	count(input.context.target_hosts) <= input.context.scope_limit
 }
 
+# The limit is opt-in: no limit was set only when the key is absent. false, null or a text is a limit that cannot be read.
+_no_limit(key) if {
+	is_object(input.context)
+	not key in object.keys(input.context)
+}
+
 # Rate limiting
 # Fail closed: if a rate_limit is declared but actions_in_window meets or exceeds
 # it (or actions_in_window is absent), neither clause fires and the rule is false.
@@ -105,7 +112,7 @@ scope_valid if {
 default rate_limit_ok := false
 
 rate_limit_ok if {
-	not input.context.rate_limit
+	_no_limit("rate_limit")
 }
 
 rate_limit_ok if {
@@ -119,10 +126,26 @@ rate_limit_ok if {
 # Blocked operations check
 default operation_blocked := false
 
+# The names are compared without letter case, blanks and hyphens. A list that is not a list, or an entry that is not a
+# text, may hold the action: the operation is blocked.
 operation_blocked if {
-	input.context.blocked_operations
-	input.action in input.context.blocked_operations
+	some blocked in input.context.blocked_operations
+	_name(blocked) == _name(input.action)
 }
+
+operation_blocked if {
+	"blocked_operations" in object.keys(input.context)
+	not _blocked_readable
+}
+
+_blocked_readable if {
+	is_array(input.context.blocked_operations)
+	every blocked in input.context.blocked_operations {
+		_name(blocked) != ""
+	}
+}
+
+_name(v) := replace(replace(lower(trim_space(v)), " ", "_"), "-", "_") if is_string(v)
 
 # Context validation report
 context_report := {

@@ -3,9 +3,9 @@
 #
 # Notes on dependencies:
 #   - authorization imports data.ai_governance.classification. Its
-#     action_risk_level DEFAULTS to "high" when input.action is unset/unknown,
-#     so approval_requirements defaults to approval_config["high"]
-#     (2 approvers, 4h timeout, justification_required=true).
+#     action_risk_level DEFAULTS to "critical" when input.action is unset/unknown,
+#     so approval_requirements defaults to approval_config["critical"]
+#     (3 approvers, 1h timeout, justification_required=true).
 #   - Time-window rules (emergency_access_valid, approval_valid) call
 #     time.now_ns(). To fire them deterministically regardless of wall-clock,
 #     the "granted/approved" timestamp is set far in the future so that

@@ -48,6 +48,8 @@ default authorized := false
 
 # Check if AI system is authorized for the action
 authorized if {
+	# an action without a readable name cannot be authorized, whatever the role
+	classification.action_stated
 	ai_role := input.ai_system.role
 	action_risk := classification.action_risk_level
 	ai_role_permissions[ai_role]

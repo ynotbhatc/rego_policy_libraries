@@ -174,22 +174,41 @@ allow if {
 
 # ── Framework-level restrictions ──────────────────────────────────────────────
 # Certain frameworks require elevated roles regardless of resource type.
-# OT/critical infrastructure frameworks (NERC-CIP, AMI) require auditor+.
+# OT and critical infrastructure frameworks (the packages of class `ot` in this library) require auditor+.
 
-ot_frameworks := {"nerc_cip", "iec_62443", "ami_nist_ir7628", "nist_800_82"}
-
-# The resource names no framework, or one that is not on the list. The name is compared without case, spaces and
-# punctuation: "NERC_CIP" or "nerc-cip" let a viewer read what "nerc_cip" refuses.
-framework_access_allowed if not "framework" in object.keys(input.resource)
-
-framework_access_allowed if {
-	is_string(input.resource.framework)
-	_compact(input.resource.framework) != ""
-	not _compact(input.resource.framework) in {_compact(f) | some f in ot_frameworks}
+ot_frameworks := {
+	"nerc_cip", "iec_62443", "ami_nist_ir7628", "ami_headend", "ami_device", "nist_800_82", "tsa_pipeline",
+	"nrc_73_54", "maritime_33cfr101f",
 }
 
-# An auditor may read every framework, so also one whose name cannot be read (a list, null).
+# What every spelling and variant of those names holds once case, blanks and punctuation are gone: nerc_cip_ocp,
+# "NERC CIP-007", "ISA/IEC 62443-3-3", "NIST SP 800-82", nist_800_82_r3, ami.
+_ot_fragments := {"nerc", "62443", "7628", "80082", "tsapipeline", "7354", "33cfr101"}
+
+_ot_prefixes := {"ami", "cip0"}
+
+# An auditor may read every framework, also a record whose framework is not stated or cannot be read.
 framework_access_allowed if count(user_roles & auditor_roles) > 0
+
+# Everybody else reads a record that names its framework, when the name is readable and is not an OT one. A resource
+# without `framework` (or with it under another key) is refused: nobody could tell that it is not an OT record.
+framework_access_allowed if {
+	_framework_readable
+	name := _compact(input.resource.framework)
+	every fragment in _ot_fragments {
+		not contains(name, fragment)
+	}
+	every prefix in _ot_prefixes {
+		not startswith(name, prefix)
+	}
+}
+
+# One name in plain ASCII: a wildcard, a list, or a letter of another alphabet that looks like one of these is not read.
+_framework_readable if {
+	is_string(input.resource.framework)
+	regex.match(`^[A-Za-z0-9][A-Za-z0-9 _./:()-]*$`, input.resource.framework)
+	not _compact(input.resource.framework) in {"all", "any"}
+}
 
 _compact(name) := regex.replace(lower(name), `[^a-z0-9]`, "")
 
@@ -223,7 +242,7 @@ deny_reasons contains msg if {
 	not framework_access_allowed
 	msg := sprintf(
 		"Framework '%v' requires auditor role. User roles: %v",
-		[input.resource.framework, user_roles],
+		[object.get(input.resource, "framework", "<not stated>"), user_roles],
 	)
 }
 

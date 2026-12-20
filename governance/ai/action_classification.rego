@@ -36,30 +36,40 @@ _input := input if is_object(input)
 # Risk levels for AI actions
 risk_levels := ["read_only", "low", "medium", "high", "critical"]
 
-# Default risk level if action not classified
-default action_risk_level := "high"
+# The action, compared without letter case, blanks and hyphens: "Disable_Control" is disable_control. An action that is
+# absent, null or not a text has no name, and authorization denies it.
+_action := replace(replace(lower(trim_space(input.action)), " ", "_"), "-", "_") if {
+	is_string(input.action)
+	trim_space(input.action) != ""
+}
+
+default action_stated := false
+
+action_stated if _action
+
+# An action nobody classified is judged as critical, the strictest level. Until 2026-12-20 it was "high", so a name this
+# policy does not know (or no name at all) was allowed where the critical action it stood for was denied.
+default action_risk_level := "critical"
 
 # Action classification rules
 action_risk_level := "read_only" if {
-	input.action in read_only_actions
+	_action in read_only_actions
 }
 
 action_risk_level := "low" if {
-	input.action in low_risk_actions
+	_action in low_risk_actions
 }
 
 action_risk_level := "medium" if {
-	input.action in medium_risk_actions
+	_action in medium_risk_actions
 }
 
-# No explicit "high" rule: high_risk_actions (and any unclassified action)
-# resolve through `default action_risk_level := "high"` — assigning the
-# default explicitly is redundant (regal bugs/rule-assigns-default). The
-# high_risk_actions set remains the documented catalog of known-high actions.
-
-action_risk_level := "critical" if {
-	input.action in critical_actions
+action_risk_level := "high" if {
+	_action in high_risk_actions
 }
+
+# No explicit "critical" rule: critical_actions, the jewel actions below and any unclassified action resolve through
+# `default action_risk_level := "critical"`. The sets remain the documented catalog of known critical actions.
 
 # Read-only actions (always allowed, no approval needed)
 read_only_actions := {
@@ -148,31 +158,23 @@ data_jewel_actions := {
 	"restore_data_from_backup",
 }
 
-action_risk_level := "critical" if {
-	input.action in business_rules_jewel_actions
-}
-
-action_risk_level := "critical" if {
-	input.action in data_jewel_actions
-}
-
 # jewel_class also covers the legacy critical actions that are jewels by nature
 default jewel_class := "none"
 
 jewel_class := "business_rules" if {
-	input.action in business_rules_jewel_actions
+	_action in business_rules_jewel_actions
 }
 
 jewel_class := "business_rules" if {
-	input.action in {"modify_security_policy", "disable_control", "modify_authentication"}
+	_action in {"modify_security_policy", "disable_control", "modify_authentication"}
 }
 
 jewel_class := "data" if {
-	input.action in data_jewel_actions
+	_action in data_jewel_actions
 }
 
 jewel_class := "data" if {
-	input.action == "delete_audit_data"
+	_action == "delete_audit_data"
 }
 
 default is_jewel_action := false
@@ -207,6 +209,7 @@ requires_multi_approval if {
 # Classification report
 classification_report := {
 	"action": object.get(_input, ["action"], ""),
+	"action_stated": action_stated,
 	"risk_level": action_risk_level,
 	"jewel_class": jewel_class,
 	"is_jewel_action": is_jewel_action,
