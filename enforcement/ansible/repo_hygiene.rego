@@ -43,14 +43,14 @@
 #   source: aac
 #   domains: [ansible]
 #   coverage:
-#     checks: 12
+#     checks: 14
 #     cited: 5
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package aac.repo.hygiene
 
 import rego.v1

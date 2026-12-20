@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [kubernetes]
 #   coverage:
-#     checks: 30
-#     cited: 0
+#     checks: 56
+#     cited: 26
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package kubernetes.admission
 
 # Kubernetes Admission Control — Security and Operations Policy

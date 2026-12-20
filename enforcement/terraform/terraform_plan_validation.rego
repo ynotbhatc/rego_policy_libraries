@@ -47,14 +47,14 @@
 #   source: aac
 #   domains: [iac, terraform]
 #   coverage:
-#     checks: 18
+#     checks: 29
 #     cited: 0
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package enforcement.terraform.plan
 
 import rego.v1

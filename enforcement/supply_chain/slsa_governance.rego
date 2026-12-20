@@ -19,14 +19,14 @@
 #   source: aac
 #   domains: [supply-chain]
 #   coverage:
-#     checks: 48
+#     checks: 53
 #     cited: 4
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package supply_chain.slsa_governance
 
 # Software Supply Chain Security — SLSA Framework Governance

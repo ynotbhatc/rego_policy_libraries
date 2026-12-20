@@ -10,11 +10,49 @@
   "enforcement/terraform/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.enforcement.terraform.plan_bad_input_test.plan_pass",
+ "x-fixture": "data.sentinel.terraform_malformed_test.good_plan",
  "type": "object",
  "properties": {
+  "configuration": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "root_module": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "resources": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+       },
+       "examples": [
+        []
+       ]
+      }
+     }
+    }
+   }
+  },
   "format_version": {
-   "description": "Read in sentinel_terraform.rego."
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "1.2"
+   ]
+  },
+  "planned_values": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "object",
+   "properties": {
+    "root_module": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object"
+    }
+   }
   },
   "resource_changes": {
    "description": "Read in sentinel_terraform.rego, terraform_plan_validation.rego.",
@@ -29,7 +67,7 @@
       "type": "string",
       "x-type-source": "fixture",
       "examples": [
-       "aws_s3_bucket.logs"
+       "aws_instance.web"
       ]
      },
      "change": {
@@ -77,12 +115,46 @@
            false
           ]
          },
+         "cidr_blocks": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "array",
+          "x-type-source": "fixture",
+          "items": {
+           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+           "type": "string",
+           "x-type-source": "fixture",
+           "examples": [
+            "0.0.0.0/0"
+           ]
+          },
+          "examples": [
+           [
+            "0.0.0.0/0"
+           ]
+          ]
+         },
+         "cidr_ipv6": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "::/0"
+          ]
+         },
          "encrypted": {
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
           "type": "boolean",
           "x-type-source": "fixture",
           "examples": [
            true
+          ]
+         },
+         "from_port": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "number",
+          "x-type-source": "fixture",
+          "examples": [
+           443
           ]
          },
          "ingress": {
@@ -102,12 +174,12 @@
               "type": "string",
               "x-type-source": "fixture",
               "examples": [
-               "0.0.0.0/0"
+               "10.0.0.0/8"
               ]
              },
              "examples": [
               [
-               "0.0.0.0/0"
+               "10.0.0.0/8"
               ]
              ]
             },
@@ -116,7 +188,7 @@
              "type": "number",
              "x-type-source": "fixture",
              "examples": [
-              443
+              22
              ]
             },
             "protocol": {
@@ -132,11 +204,19 @@
              "type": "number",
              "x-type-source": "fixture",
              "examples": [
-              443
+              22
              ]
             }
            }
           }
+         },
+         "ip_protocol": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "tcp"
+          ]
          },
          "metadata_options": {
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -156,6 +236,14 @@
             }
            }
           }
+         },
+         "protocol": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "tcp"
+          ]
          },
          "publicly_accessible": {
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
@@ -247,10 +335,26 @@
             "type": "string",
             "x-type-source": "fixture",
             "examples": [
-             "team"
+             "platform"
             ]
            }
           }
+         },
+         "to_port": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "number",
+          "x-type-source": "fixture",
+          "examples": [
+           443
+          ]
+         },
+         "type": {
+          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+          "type": "string",
+          "x-type-source": "fixture",
+          "examples": [
+           "ingress"
+          ]
          }
         }
        }
@@ -261,16 +365,32 @@
       "type": "string",
       "x-type-source": "fixture",
       "examples": [
-       "aws_s3_bucket"
+       "aws_instance"
       ]
      }
     }
-   }
+   },
+   "examples": [
+    []
+   ]
+  },
+  "terraform_version": {
+   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "type": "string",
+   "x-type-source": "fixture",
+   "examples": [
+    "1.5.7"
+   ]
   }
  },
  "additionalProperties": true,
  "x-known-paths": [
+  "configuration",
+  "configuration.root_module",
+  "configuration.root_module.resources",
   "format_version",
+  "planned_values",
+  "planned_values.root_module",
   "resource_changes",
   "resource_changes[].address",
   "resource_changes[].change",
@@ -278,14 +398,19 @@
   "resource_changes[].change.after",
   "resource_changes[].change.after.acl",
   "resource_changes[].change.after.associate_public_ip_address",
+  "resource_changes[].change.after.cidr_blocks",
+  "resource_changes[].change.after.cidr_ipv6",
   "resource_changes[].change.after.encrypted",
+  "resource_changes[].change.after.from_port",
   "resource_changes[].change.after.ingress",
   "resource_changes[].change.after.ingress[].cidr_blocks",
   "resource_changes[].change.after.ingress[].from_port",
   "resource_changes[].change.after.ingress[].protocol",
   "resource_changes[].change.after.ingress[].to_port",
+  "resource_changes[].change.after.ip_protocol",
   "resource_changes[].change.after.metadata_options",
   "resource_changes[].change.after.metadata_options[].http_tokens",
+  "resource_changes[].change.after.protocol",
   "resource_changes[].change.after.publicly_accessible",
   "resource_changes[].change.after.region",
   "resource_changes[].change.after.server_side_encryption_configuration",
@@ -297,6 +422,9 @@
   "resource_changes[].change.after.tags.CostCenter",
   "resource_changes[].change.after.tags.Environment",
   "resource_changes[].change.after.tags.Owner",
-  "resource_changes[].type"
+  "resource_changes[].change.after.to_port",
+  "resource_changes[].change.after.type",
+  "resource_changes[].type",
+  "terraform_version"
  ]
 }

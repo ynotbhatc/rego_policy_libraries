@@ -184,6 +184,16 @@
        {
         "id": "enforcement_ansible-AAC-ANS-000_obj.3",
         "name": "assessment-objective",
+        "prose": "%s: play %d holds an empty task — it was not evaluated"
+       },
+       {
+        "id": "enforcement_ansible-AAC-ANS-000_obj.4",
+        "name": "assessment-objective",
+        "prose": "%s: play %d: %s of task '%s' %s — its tasks were not evaluated"
+       },
+       {
+        "id": "enforcement_ansible-AAC-ANS-000_obj.5",
+        "name": "assessment-objective",
         "prose": "%s: no plays evaluated — input.plays is missing, not an array, or empty"
        }
       ],
@@ -328,6 +338,44 @@
       "class": "enforcement"
      },
      {
+      "id": "enforcement_ansible-SENTINEL-ANS-004",
+      "title": "%v has the tag %v: YAML reads on, off, yes, no, true and false without quotes as a boolean — write the tag in quotes",
+      "props": [
+       {
+        "name": "label",
+        "value": "SENTINEL-ANS-004"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SENTINEL-ANS-004"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "sentinel.ansible"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ef2f57f6-dfda-551c-802b-83902d830570",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_ansible-SENTINEL-ANS-004_stmt",
+        "name": "statement",
+        "prose": "%v has the tag %v: YAML reads on, off, yes, no, true and false without quotes as a boolean — write the tag in quotes"
+       },
+       {
+        "id": "enforcement_ansible-SENTINEL-ANS-004_obj.1",
+        "name": "assessment-objective",
+        "prose": "Task '%v' in play '%v' has no tags — tags required for selective execution and audit"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
       "id": "enforcement_ansible-SENTINEL-ANS-001",
       "title": "Play [%v] has no 'name' field — all plays must be named for auditability",
       "props": [
@@ -427,39 +475,6 @@
         "id": "enforcement_ansible-SENTINEL-ANS-003_stmt",
         "name": "statement",
         "prose": "Play '%v' has potential hardcoded secret in var '%v' — use Ansible Vault"
-       }
-      ],
-      "class": "enforcement"
-     },
-     {
-      "id": "enforcement_ansible-SENTINEL-ANS-004",
-      "title": "Task '%v' in play '%v' has no tags — tags required for selective execution and audit",
-      "props": [
-       {
-        "name": "label",
-        "value": "SENTINEL-ANS-004"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "SENTINEL-ANS-004"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "sentinel.ansible"
-       }
-      ],
-      "links": [
-       {
-        "href": "#ef2f57f6-dfda-551c-802b-83902d830570",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "enforcement_ansible-SENTINEL-ANS-004_stmt",
-        "name": "statement",
-        "prose": "Task '%v' in play '%v' has no tags — tags required for selective execution and audit"
        }
       ],
       "class": "enforcement"

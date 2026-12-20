@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [iac, terraform]
 #   coverage:
-#     checks: 9
-#     cited: 4
+#     checks: 18
+#     cited: 6
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package sentinel.terraform
 
 import rego.v1

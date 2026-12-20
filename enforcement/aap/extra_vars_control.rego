@@ -18,14 +18,14 @@
 #   source: aac
 #   domains: [ansible, aap]
 #   coverage:
-#     checks: 8
+#     checks: 10
 #     cited: 0
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package aac.aap.policy
 
 import rego.v1
