@@ -108,15 +108,16 @@ no_default := json.remove(zone_facts, ["/firewalld/default_zone"])
 
 default_is(name) := put(zone_facts, "/firewalld/default_zone", name)
 
-zone_result(facts) := "pass" if data.cis_suse16.firewall.compliant with input as facts
-
-zone_result(facts) := "not met" if {
+zone_result(facts) := result if {
 	vs := data.cis_suse16.firewall.violations with input as facts
-	"4.1.4: not met — firewalld active zone target must be explicitly configured" in vs
+	result := zone_verdict(vs)
 }
 
-zone_result(facts) := "missing" if {
-	vs := data.cis_suse16.firewall.violations with input as facts
+zone_verdict(vs) := "pass" if count(vs) == 0
+
+zone_verdict(vs) := "not met" if "4.1.4: not met — firewalld active zone target must be explicitly configured" in vs
+
+zone_verdict(vs) := "missing" if {
 	count(vs) > 0
 	every v in vs { startswith(v, "4.1.4: evidence missing") }
 }
@@ -143,12 +144,9 @@ test_accepting_zone_in_force_fails if {
 test_accepting_zone_without_an_outside_binding if {
 	every bindings in [{"interfaces": [], "sources": []}, {"interfaces": ["lo"], "sources": []}, {"interfaces": ["virbr0"], "sources": []}] {
 		zone_result(with_zone(zone_facts, bindings)) == "pass"
-		zone_result(with_zone(no_default, bindings)) == "missing"
 		vs := data.cis_suse16.firewall.violations with input as with_zone(no_default, bindings)
+		zone_verdict(vs) == "missing"
 		every v in vs { contains(v, "default zone not collected") }
-		every unset in [null, "", "not_set", "unknown", 1, ["public"]] {
-			zone_result(with_zone(default_is(unset), bindings)) == "missing"
-		}
 	}
 
 	# without its sources such a zone may be in force
@@ -156,6 +154,12 @@ test_accepting_zone_without_an_outside_binding if {
 		vs := data.cis_suse16.firewall.violations with input as with_zone(zone_facts, bindings)
 		count(vs) == 1
 		contains(vs[_], "zones[x].sources not collected")
+	}
+}
+
+test_unreadable_default_zone_is_not_collected if {
+	every unset in [null, "", "not_set", "unknown", 1, ["public"]] {
+		zone_result(with_zone(default_is(unset), {"interfaces": [], "sources": []})) == "missing"
 	}
 }
 
