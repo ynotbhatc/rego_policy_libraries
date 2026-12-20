@@ -62,7 +62,7 @@ _bool_unmet(sec, reqs) := {d | some k, d in reqs; _val(array.concat(sec, [k])) =
 # Organization-defined frequency: observed <sec>.days_since_last against <sec>.odp.frequency_days.
 _freq_keys := [["days_since_last"], ["odp", "frequency_days"]]
 
-_freq_missing(sec) := {_p(array.concat(sec, k)) | some k in _freq_keys; not is_number(_val(array.concat(sec, k)))}
+_freq_missing(sec) := {_p(array.concat(sec, k)) | some k in _freq_keys; not _measured(_val(array.concat(sec, k)))}
 
 _freq_unmet(sec, what) := {d |
 	obs := _val(array.concat(sec, ["days_since_last"]))
@@ -261,7 +261,7 @@ violation contains msg if {
 
 # An observed value against an organization-defined limit: <sec>.<obs> must not exceed <sec>.odp.<lim>. Either
 # value not a number is missing evidence.
-_limit_missing(sec, obs, lim) := {_p(array.concat(sec, k)) | some k in [[obs], ["odp", lim]]; not is_number(_val(array.concat(sec, k)))}
+_limit_missing(sec, obs, lim) := {_p(array.concat(sec, k)) | some k in [[obs], ["odp", lim]]; not _measured(_val(array.concat(sec, k)))}
 
 _limit_unmet(sec, obs, lim, what) := {d |
 	o := _val(array.concat(sec, [obs]))
@@ -652,6 +652,11 @@ _si_list_missing(sec, odp_key, obs_key) := {_p(array.concat(sec, ["odp", odp_key
 _si_nonempty_list(x) if {
 	is_array(x)
 	count(x) > 0
+
+	# an entry that is null, blank or empty names nothing: [null] is not a list of one
+	every entry in x {
+		not entry in [null, "", [], {}]
+	}
 }
 
 # Every item of the organization-defined list must be observed.
@@ -770,4 +775,10 @@ compliance_report := {
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,
+}
+
+# A measurement: a number, and not a negative one (-1 day since the last review is under every limit).
+_measured(x) if {
+	is_number(x)
+	x >= 0
 }

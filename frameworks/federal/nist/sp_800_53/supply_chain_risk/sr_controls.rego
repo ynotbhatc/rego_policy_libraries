@@ -53,7 +53,7 @@ _bool_unmet(sec, reqs) := {d | some k, d in reqs; _val(array.concat(sec, [k])) =
 # Organization-defined frequency: observed <sec>.days_since_last against <sec>.odp.frequency_days.
 _freq_keys := [["days_since_last"], ["odp", "frequency_days"]]
 
-_freq_missing(sec) := {_p(array.concat(sec, k)) | some k in _freq_keys; not is_number(_val(array.concat(sec, k)))}
+_freq_missing(sec) := {_p(array.concat(sec, k)) | some k in _freq_keys; not _measured(_val(array.concat(sec, k)))}
 
 _freq_unmet(sec, what) := {d |
 	obs := _val(array.concat(sec, ["days_since_last"]))
@@ -313,4 +313,10 @@ compliance_report := {
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,
+}
+
+# A measurement: a number, and not a negative one (-1 day since the last review is under every limit).
+_measured(x) if {
+	is_number(x)
+	x >= 0
 }

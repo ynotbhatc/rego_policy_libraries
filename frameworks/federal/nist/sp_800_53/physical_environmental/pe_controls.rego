@@ -57,7 +57,7 @@ _bool_false(paths) := {sprintf("%s is false", [_path(p)]) |
 # Organization-defined frequency (IR-2/IR-3 shape): <base>.days_since_last against <base>.odp.frequency_days.
 _freq_missing(base) := {_path(concat(".", [base, k])) |
 	some k in ["days_since_last", "odp.frequency_days"]
-	not is_number(_get(concat(".", [base, k])))
+	not _measured(_get(concat(".", [base, k])))
 }
 
 _overdue(base, what) := msg if {
@@ -235,7 +235,7 @@ _pe8_kept := _get("visitor_access_records.retention_days")
 
 _pe8_odp := _get("visitor_access_records.odp.retention_days")
 
-_pe8_missing := (({_path("visitor_access_records.retention_days") | not is_number(_pe8_kept)} | {_path("visitor_access_records.odp.retention_days") | not is_number(_pe8_odp)}) | _freq_missing("visitor_access_records.review")) | _bool_missing(["visitor_access_records.anomalies_reported"])
+_pe8_missing := (({_path("visitor_access_records.retention_days") | not _measured(_pe8_kept)} | {_path("visitor_access_records.odp.retention_days") | not _measured(_pe8_odp)}) | _freq_missing("visitor_access_records.review")) | _bool_missing(["visitor_access_records.anomalies_reported"])
 
 violation contains msg if {
 	count(_pe8_missing) > 0
@@ -739,4 +739,10 @@ compliance_report := {
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,
+}
+
+# A measurement: a number, and not a negative one (-1 day since the last review is under every limit).
+_measured(x) if {
+	is_number(x)
+	x >= 0
 }

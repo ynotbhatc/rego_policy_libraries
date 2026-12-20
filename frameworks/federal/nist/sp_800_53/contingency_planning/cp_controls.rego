@@ -56,7 +56,7 @@ _bool_failed(path, checks) := {sprintf("%s (%s.%s is not true)", [c[1], _path_st
 _num_missing(path, obs, odp) := {concat(".", [_path_str(path), pair[0]]) |
 	o := _obj(path)
 	some pair in [[obs, object.get(o, obs, null)], [concat(".", ["odp", odp]), object.get(o, ["odp", odp], null)]]
-	not is_number(pair[1])
+	not _measured(pair[1])
 }
 
 # The observed value may not exceed the organization-defined value (ages, recovery times). `fmt` takes the
@@ -354,9 +354,13 @@ violation contains msg if {
 # object, and has its own single finding.
 # ---------------------------------------------------------------------------------------------------------------
 
+# An entry that is null, blank or empty names nothing: [null] is not a list of one.
 _nonempty_array(x) if {
 	is_array(x)
 	count(x) > 0
+	every entry in x {
+		not entry in [null, "", [], {}]
+	}
 }
 
 # Coordination registers (CP-2(1), CP-4(1)): <path>.related_plans lists every related plan as
@@ -963,4 +967,10 @@ compliance_report := {
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,
+}
+
+# A measurement: a number, and not a negative one (-1 day since the last review is under every limit).
+_measured(x) if {
+	is_number(x)
+	x >= 0
 }

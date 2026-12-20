@@ -99,11 +99,17 @@ violation contains msg if {
 # with it. Either value missing is reported as missing evidence. (The old *_within_year booleans are not read.)
 _freq_missing(path, obs, odp) := {m |
 	some pair in [[obs, "days_since_last"], [odp, "odp.frequency_days (organization-defined frequency)"]]
-	not is_number(pair[0])
+	not _measured(pair[0])
 	m := concat("", ["input.ir_controls.", path, ".", pair[1]])
 }
 
-_ir2 := object.get(_input, ["ir_controls", "training"], {})
+# The section as an object; null, a text or a list holds no evidence (object.get on it is an error, which silenced every
+# check of the control).
+_section(name) := object.get(_input, ["ir_controls", name], {}) if {
+	is_object(object.get(_input, ["ir_controls", name], {}))
+} else := {}
+
+_ir2 := _section("training")
 
 _ir2_missing := _freq_missing("training", object.get(_ir2, "days_since_last", null), object.get(_ir2, ["odp", "frequency_days"], null))
 
@@ -118,7 +124,7 @@ violation contains msg if {
 	msg := sprintf("NIST IR-2: Incident response training last provided %v days ago; the organization-defined frequency is %v days", [_ir2.days_since_last, _ir2.odp.frequency_days])
 }
 
-_ir3 := object.get(_input, ["ir_controls", "testing"], {})
+_ir3 := _section("testing")
 
 _ir3_missing := _freq_missing("testing", object.get(_ir3, "days_since_last", null), object.get(_ir3, ["odp", "frequency_days"], null))
 
@@ -279,7 +285,7 @@ violation contains msg if {
 # a number is missing evidence. `fmt` takes the observed value and the organization-defined value.
 _max_missing(path, obs, odp) := {_path(concat(".", [path, k[0]])) |
 	some k in [[obs, _get(concat(".", [path, obs]))], [concat(".", ["odp", odp]), _get(concat(".", [path, "odp", odp]))]]
-	not is_number(k[1])
+	not _measured(k[1])
 }
 
 _max_over(path, obs, odp, fmt) := {sprintf(fmt, [n, m]) |
@@ -293,9 +299,13 @@ _max_over(path, obs, odp, fmt) := {sprintf(fmt, [n, m]) |
 # Organization-defined lists: <path>.odp.<odp> is the non-empty list the organisation requires and <path>.<obs> the
 # list observed. Either not a list (or the ODP list empty) is missing evidence; each required item not observed is
 # a finding.
+# An entry that is null, blank or empty names nothing: [null] is not a list of one.
 _nonempty_array(x) if {
 	is_array(x)
 	count(x) > 0
+	every entry in x {
+		not entry in [null, "", [], {}]
+	}
 }
 
 _list_missing(path, obs, odp) := {_path(concat(".", [path, obs])) |
@@ -532,4 +542,10 @@ compliance_report := {
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,
+}
+
+# A measurement: a number, and not a negative one (-1 day since the last review is under every limit).
+_measured(x) if {
+	is_number(x)
+	x >= 0
 }

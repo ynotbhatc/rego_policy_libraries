@@ -76,7 +76,7 @@ _bool_unmet(sec, reqs) := {d | some k, d in reqs; _val(array.concat(sec, [k])) =
 # Organization-defined frequency: observed <sec>.days_since_last against <sec>.odp.frequency_days.
 _freq_keys := [["days_since_last"], ["odp", "frequency_days"]]
 
-_freq_missing(sec) := {_p(array.concat(sec, k)) | some k in _freq_keys; not is_number(_val(array.concat(sec, k)))}
+_freq_missing(sec) := {_p(array.concat(sec, k)) | some k in _freq_keys; not _measured(_val(array.concat(sec, k)))}
 
 _freq_unmet(sec, what) := {d |
 	obs := _val(array.concat(sec, ["days_since_last"]))
@@ -259,9 +259,13 @@ _sc13_missing contains "input.sc_controls.cryptographic_protection.standards_imp
 	not is_array(object.get(_sc13, "standards_implemented", null))
 }
 
+# An entry that is null, blank or empty names nothing: [null] is not a list of one.
 _nonempty_array(x) if {
 	is_array(x)
 	count(x) > 0
+	every entry in x {
+		not entry in [null, "", [], {}]
+	}
 }
 
 sc13_unmet contains s if {
@@ -375,7 +379,7 @@ violation contains msg if {
 # organization-approved limit.
 _sc7_3 := ["boundary_protection", "access_points"]
 
-_sc7_3_missing := {_p(array.concat(_sc7_3, k)) | some k in [["external_connections"], ["odp", "max_external_connections"]]; not is_number(_val(array.concat(_sc7_3, k)))}
+_sc7_3_missing := {_p(array.concat(_sc7_3, k)) | some k in [["external_connections"], ["odp", "max_external_connections"]]; not _measured(_val(array.concat(_sc7_3, k)))}
 
 _sc7_3_unmet := {d |
 	n := _val(array.concat(_sc7_3, ["external_connections"]))
@@ -946,4 +950,10 @@ compliance_report := {
 	"violations": violation,
 	"violation_count": count(violation),
 	"compliant": compliant,
+}
+
+# A measurement: a number, and not a negative one (-1 day since the last review is under every limit).
+_measured(x) if {
+	is_number(x)
+	x >= 0
 }

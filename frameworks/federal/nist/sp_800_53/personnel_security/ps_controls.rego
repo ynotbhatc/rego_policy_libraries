@@ -72,6 +72,11 @@ _missing(spec) := (((b | s) | n) | z) | l if {
 _list(x) if {
 	is_array(x)
 	count(x) > 0
+
+	# an entry that is null, blank or empty names nothing: [null] is not a list of one
+	every entry in x {
+		not entry in [null, "", [], {}]
+	}
 }
 
 _gaps(spec) := (b | n) | z if {
