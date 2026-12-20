@@ -7,7 +7,7 @@ import rego.v1
 good := {
 	"rsyslog": {"installed": true, "service_active": true, "service_enabled": true, "file_create_mode": "0640", "logging_rules_count": 5},
 	"journald": {"forward_to_syslog": "yes", "compress_enabled": "yes", "storage_mode": "persistent", "service_active": true},
-	"log_file_permissions": {"analysis": []},
+	"log_file_permissions": {"analysis": [{"file": "/var/log/syslog", "exists": true, "fully_compliant": true}]},
 	"logrotate": {"installed": true},
 	"require_remote_logging": false,
 }

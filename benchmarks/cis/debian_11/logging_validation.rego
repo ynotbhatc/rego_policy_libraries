@@ -311,7 +311,7 @@ _unusable(v) if {
 # section answers without it; checked when it is there)].
 # ---------------------------------------------------------------------------
 list_facts := [
-	["CIS 4.2.3", ["log_file_permissions", "analysis"], {"object"}, "sent"],
+	["CIS 4.2.3", ["log_file_permissions", "analysis"], {"object"}, "entries"],
 	["CIS 4.2.3", ["excessive_permissions", "files"], {"object"}, "optional"],
 ]
 

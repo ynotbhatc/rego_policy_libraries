@@ -569,6 +569,7 @@ default system_files_collected := false
 
 system_files_collected if {
 	is_array(input.ansible_facts.system_files)
+	count(input.ansible_facts.system_files) > 0
 	every file in input.ansible_facts.system_files {
 		_has_value(file)
 	}
@@ -639,7 +640,11 @@ container_network_policies_configured if {
 # Section 8: Systemd Security (New for RHEL 10)
 default systemd_services_collected := false
 
-systemd_services_collected if is_array(input.ansible_facts.systemd_services)
+# every systemd host has units, so an empty list is no evidence
+systemd_services_collected if {
+	is_array(input.ansible_facts.systemd_services)
+	count(input.ansible_facts.systemd_services) > 0
+}
 
 # Evidence of the unit list is required; `custom` and `user_directive` are booleans (true when the unit sets User=):
 # a value of another type is reported, never read as true or false.

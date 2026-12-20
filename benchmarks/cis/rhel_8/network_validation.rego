@@ -246,22 +246,41 @@ sysctl_rows_readable if {
 
 virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
 
-# The interfaces decide whether a zone is in scope, so every zone must report them as a list of names; an empty list
-# is an answer (an active zone can be bound to sources only).
-zone_interfaces_reported(z) if {
+# What is bound to a zone decides whether it is in scope, so every zone reports its interfaces as a list of names, and
+# its sources, when they are sent, as a list of addresses.
+zone_bindings_reported(z) if {
 	is_array(z.interfaces)
 	every i in z.interfaces { text_collected(i) }
+	zone_sources_reported(z)
 }
 
-# a zone serving only loopback/virtual interfaces is out of scope
-loopback_zone(z) if every i in z.interfaces { virtual_iface(i) }
+zone_sources_reported(z) if not "sources" in object.keys(z)
 
-zone_target_ok(z) if loopback_zone(z)
+zone_sources_reported(z) if {
+	is_array(z.sources)
+	every s in z.sources { text_collected(s) }
+}
+
+# a zone serving only loopback/virtual interfaces is out of scope; one that also serves source addresses is not
+zone_out_of_scope(z) if {
+	count(z.interfaces) > 0
+	every i in z.interfaces { virtual_iface(i) }
+	not count(object.get(z, "sources", [])) > 0
+}
+
+# So is a zone nothing is bound to (firewalld calls it inactive). That takes both lists, empty: a collector that sends
+# the active zones without their sources sends no interface for a zone that is bound to sources only.
+zone_out_of_scope(z) if {
+	z.interfaces == []
+	z.sources == []
+}
+
+zone_target_ok(z) if zone_out_of_scope(z)
 
 # a target is one of firewalld's own (default, ACCEPT, DROP, %%REJECT%%, which firewall-cmd also prints as
 # REJECT); ACCEPT is the one the recommendation rules out, and any other word is not a target
 zone_target_ok(z) if {
-	not loopback_zone(z)
+	not zone_out_of_scope(z)
 	is_string(z.target)
 	lower(z.target) in {"default", "drop", "%%reject%%", "reject"}
 	lower(z.target) == lower(z.permanent_target)
@@ -1302,13 +1321,13 @@ default e_4_1_4 := false
 e_4_1_4 if {
 	is_array(input.firewall.zones)
 	count(input.firewall.zones) > 0
-	every z in input.firewall.zones { zone_interfaces_reported(z) }
+	every z in input.firewall.zones { zone_bindings_reported(z) }
 }
 
 default p_4_1_4 := false
 
 p_4_1_4 if {
-	count([z | some z in input.firewall.zones; not loopback_zone(z)]) > 0
+	count([z | some z in input.firewall.zones; not zone_out_of_scope(z)]) > 0
 	every z in input.firewall.zones { zone_target_ok(z) }
 }
 

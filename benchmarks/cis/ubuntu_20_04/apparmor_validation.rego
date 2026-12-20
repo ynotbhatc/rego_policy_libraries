@@ -67,7 +67,7 @@ service_violations contains msg if {
 # CIS 1.6.1.3: all AppArmor Profiles must be in enforce or complain mode
 profile_violations contains "CIS 1.6.1.3: evidence missing - apparmor.unloaded_profiles (or apparmor.profiles) not collected" if {
 	object.get(input_doc, ["apparmor", "unloaded_profiles"], null) == null
-	not is_array(object.get(input_doc, ["apparmor", "profiles"], null))
+	not count(object.get(input_doc, ["apparmor", "profiles"], [])) > 0
 }
 
 profile_violations contains msg if {
@@ -90,7 +90,7 @@ profile_violations contains msg if {
 # CIS 1.6.1.4: all AppArmor Profiles must be enforcing
 profile_violations contains "CIS 1.6.1.4: evidence missing - apparmor.complain_profiles (or apparmor.profiles) not collected" if {
 	object.get(input_doc, ["apparmor", "complain_profiles"], null) == null
-	not is_array(object.get(input_doc, ["apparmor", "profiles"], null))
+	not count(object.get(input_doc, ["apparmor", "profiles"], [])) > 0
 }
 
 profile_violations contains msg if {

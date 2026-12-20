@@ -74,7 +74,36 @@ test_firewalld_zone_interfaces if {
 		vs := data.cis_rhel8.network.violations with input as put(zone_facts, "/firewall/zones/-", row)
 		failed(vs, "4.1.4")
 	}
+	every bad in [null, "192.0.2.0/24", {"0": "192.0.2.0/24"}, [null], [""], [24]] {
+		vs := data.cis_rhel8.network.violations with input as put(zone_facts, "/firewall/zones/-", object.union(zone, {"interfaces": [], "sources": bad}))
+		some v in vs
+		startswith(v, "4.1.4: evidence missing")
+	}
+}
 
-	# a zone bound to sources only has no interface
-	data.cis_rhel8.network.compliant with input as put(zone_facts, "/firewall/zones/-", object.union(zone, {"interfaces": []}))
+accepting(bindings) := object.union({"name": "x", "target": "ACCEPT", "permanent_target": "ACCEPT", "icmp_block_inversion": false, "icmp_blocks": []}, bindings)
+
+# `every` over an empty interface list is true: a zone bound to sources only was exempt, whatever its target
+test_firewalld_zone_scope if {
+	# in scope: the target is checked. Without a sources field the zone is an active one without an interface.
+	every bindings in [
+		{"interfaces": [], "sources": ["192.0.2.0/24"]},
+		{"interfaces": []},
+		{"interfaces": ["lo"], "sources": ["192.0.2.0/24"]},
+		{"interfaces": ["lo", "eth1"], "sources": []},
+	] {
+		vs := data.cis_rhel8.network.violations with input as put(zone_facts, "/firewall/zones/-", accepting(bindings))
+		some v in vs
+		startswith(v, "4.1.4: not met")
+		data.cis_rhel8.network.compliant with input as put(zone_facts, "/firewall/zones/-", object.union(zone_facts.firewall.zones[0], bindings))
+	}
+
+	# out of scope: loopback only, and a zone nothing is bound to
+	every bindings in [{"interfaces": ["lo"]}, {"interfaces": ["lo", "virbr0"], "sources": []}, {"interfaces": [], "sources": []}] {
+		data.cis_rhel8.network.compliant with input as put(zone_facts, "/firewall/zones/-", accepting(bindings))
+
+		# such zones alone do not show a protected one
+		only := json.patch(zone_facts, [{"op": "replace", "path": "/firewall/zones", "value": [accepting(bindings)]}])
+		not data.cis_rhel8.network.compliant with input as only
+	}
 }

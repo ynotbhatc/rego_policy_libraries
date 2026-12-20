@@ -83,5 +83,6 @@ test_unreadable_service_rows_are_missing_evidence if {
 		has(violations({"systemd_services": [bad]}, []), "8.1.1: evidence missing — ansible_facts.systemd_services[0] is not an object")
 	}
 	has(violations({"systemd_services": [{}]}, []), ids["811"])
-	violations({"systemd_services": []}, []) == []
+	has(violations({"systemd_services": []}, []), "8.1.1: evidence missing")
+	has(violations({"system_files": []}, []), "6.1.1: evidence missing")
 }

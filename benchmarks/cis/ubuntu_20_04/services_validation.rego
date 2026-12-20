@@ -364,6 +364,8 @@ control_facts_violations contains "CIS 2.3.2: evidence missing — client_packag
 # the same for a list of rows: anything that is not a list of objects
 _unusable_rows(v) if _unusable(v)
 
+_unusable_rows([])
+
 _unusable_rows(v) if {
 	not is_null(v)
 	not is_array(v)
@@ -391,10 +393,10 @@ _unusable(v) if {
 # section answers without it; checked when it is there)].
 # ---------------------------------------------------------------------------
 list_facts := [
-	["CIS 2.2.x", ["unnecessary_services", "analysis"], {"object"}, "sent"],
+	["CIS 2.2.x", ["unnecessary_services", "analysis"], {"object"}, "entries"],
 	["CIS 2.2.x", ["unnecessary_services", "non_compliant"], {"object"}, "sent"],
 	["CIS 2.2.12", ["webserver", "packages"], {"object"}, "optional"],
-	["CIS 2.3.x", ["client_packages", "analysis"], {"object"}, "sent"],
+	["CIS 2.3.x", ["client_packages", "analysis"], {"object"}, "entries"],
 	["CIS 2.3.x", ["client_packages", "installed_packages"], {"object"}, "optional"],
 	["CIS 2.2.1", ["x11", "packages"], {"object"}, "optional"],
 ]

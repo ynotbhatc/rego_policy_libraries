@@ -79,18 +79,21 @@ _unusable(v) if {
 # CIS 6.2.1: password hashes must be stored outside /etc/passwd
 violations contains msg if {
 	some user in input.user_group.users_without_shadow
+	is_string(user)
 	msg := sprintf("CIS 6.2.1: User %s in /etc/passwd does not use shadowed passwords", [user])
 }
 
 # CIS 6.2.2: password fields in /etc/shadow must be populated
 violations contains msg if {
 	some user in input.user_group.users_with_empty_password
+	is_string(user)
 	msg := sprintf("CIS 6.2.2: User %s has an empty password field in /etc/shadow", [user])
 }
 
 # CIS 6.2.3: every group named in /etc/passwd must also exist in /etc/group
 violations contains msg if {
 	some entry in input.user_group.passwd_groups_not_in_group_file
+	is_string(entry)
 	msg := sprintf("CIS 6.2.3: Group %s from /etc/passwd does not exist in /etc/group", [entry])
 }
 
@@ -160,12 +163,14 @@ violations contains msg if {
 
 violations contains msg if {
 	some dir in input.user_group.root_path_writable_dirs
+	is_string(dir)
 	msg := sprintf("CIS 6.2.8: Root PATH contains world-writable directory: %s", [dir])
 }
 
 # CIS 6.2.9: uid 0 must belong only to root
 violations contains msg if {
 	some user in input.user_group.uid_zero_accounts
+	is_string(user)
 	user != "root"
 	msg := sprintf("CIS 6.2.9: Account %s has UID 0 - only root should have UID 0", [user])
 }
@@ -173,6 +178,7 @@ violations contains msg if {
 # CIS 6.2.10: checked condition — local interactive user home directories exist
 violations contains msg if {
 	some user in input.user_group.users_without_home_directory
+	is_string(user)
 	msg := sprintf("CIS 6.2.10: User %s home directory does not exist", [user])
 }
 
@@ -276,7 +282,7 @@ list_facts := [
 	["CIS 6.2.1", ["user_group", "users_without_shadow"], {"string"}, "sent"],
 	["CIS 6.2.2", ["user_group", "users_with_empty_password"], {"string"}, "sent"],
 	["CIS 6.2.3", ["user_group", "passwd_groups_not_in_group_file"], {"string"}, "sent"],
-	["CIS 6.2.8", ["user_group", "root_path_dirs"], {"string"}, "sent"],
+	["CIS 6.2.8", ["user_group", "root_path_dirs"], {"string"}, "entries"],
 	["CIS 6.2.8", ["user_group", "root_path_writable_dirs"], {"string"}, "sent"],
 	["CIS 6.2.10", ["user_group", "users_without_home_directory"], {"string"}, "sent"],
 	["CIS 6.2.9", ["user_group", "uid_zero_accounts"], {"string"}, "entries"],

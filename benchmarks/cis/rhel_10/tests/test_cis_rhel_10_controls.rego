@@ -27,7 +27,7 @@ test_running_enabled_crond_ok if not has("5.1.1: cron daemon must be turned on a
 
 test_missing_system_files_flagged if has("6.1.0: evidence missing — ansible_facts.system_files not collected", {"ansible_facts": {}})
 
-test_system_files_present_clears_evidence_violation if not has("6.1.0: evidence missing — ansible_facts.system_files not collected", {"ansible_facts": {"system_files": []}})
+test_system_files_present_clears_evidence_violation if not has("6.1.0: evidence missing — ansible_facts.system_files not collected", {"ansible_facts": {"system_files": [{"path": "/etc/passwd", "permissions_correct": true}]}})
 
 test_unwired_grub_check_evaluated if has("UNMAPPED-RHEL10-1.2: grub config must be secure (root:root, mode 0600 or stricter)", {"ansible_facts": {}})
 

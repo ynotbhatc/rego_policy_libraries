@@ -94,6 +94,7 @@ violations contains msg if {
 # CIS 5.3.4: checked condition — users must provide password for privilege escalation
 violations contains msg if {
 	some line in input.sudo.nopasswd_entries
+	is_string(line)
 	not startswith(trim_space(line), "#")
 	msg := sprintf("CIS 5.3.4: NOPASSWD found in sudoers: %s", [line])
 }
@@ -101,6 +102,7 @@ violations contains msg if {
 # CIS 5.3.5: re-authentication for privilege escalation must stay in effect globally
 violations contains msg if {
 	some line in input.sudo.noauthenticate_entries
+	is_string(line)
 	not startswith(trim_space(line), "#")
 	msg := sprintf("CIS 5.3.5: !authenticate found in sudoers: %s", [line])
 }

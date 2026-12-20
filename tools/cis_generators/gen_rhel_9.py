@@ -1144,8 +1144,8 @@ _z = [{"name": "public", "interfaces": ["eth0"], "target": "default", "permanent
       {"name": "trusted", "interfaces": ["lo"], "target": "ACCEPT", "permanent_target": "ACCEPT",
        "icmp_block_inversion": False, "icmp_blocks": []}]
 put("4.1.4", "active zone target", custom(
-    [f'is_array({FW}zones)', f'count({FW}zones) > 0', f'every z in {FW}zones {{ zone_interfaces_reported(z) }}'],
-    [[f'count([z | some z in {FW}zones; not loopback_zone(z)]) > 0', f'every z in {FW}zones {{ zone_target_ok(z) }}']],
+    [f'is_array({FW}zones)', f'count({FW}zones) > 0', f'every z in {FW}zones {{ zone_bindings_reported(z) }}'],
+    [[f'count([z | some z in {FW}zones; not zone_out_of_scope(z)]) > 0', f'every z in {FW}zones {{ zone_target_ok(z) }}']],
     "firewall.zones", {"firewall": {"zones": _z}},
     {"firewall": {"zones": [dict(_z[0], target="ACCEPT", permanent_target="ACCEPT")]}}, reads=[["firewall", "zones"]]))
 put("4.1.5", "loopback traffic", attest("firewalld_loopback_traffic_configured"))
@@ -1962,22 +1962,41 @@ mta_interfaces_open if {
     "network": r'''
 virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
 
-# The interfaces decide whether a zone is in scope, so every zone must report them as a list of names; an empty list
-# is an answer (an active zone can be bound to sources only).
-zone_interfaces_reported(z) if {
+# What is bound to a zone decides whether it is in scope, so every zone reports its interfaces as a list of names, and
+# its sources, when they are sent, as a list of addresses.
+zone_bindings_reported(z) if {
 	is_array(z.interfaces)
 	every i in z.interfaces { text_collected(i) }
+	zone_sources_reported(z)
 }
 
-# a zone serving only loopback/virtual interfaces is out of scope
-loopback_zone(z) if every i in z.interfaces { virtual_iface(i) }
+zone_sources_reported(z) if not "sources" in object.keys(z)
 
-zone_target_ok(z) if loopback_zone(z)
+zone_sources_reported(z) if {
+	is_array(z.sources)
+	every s in z.sources { text_collected(s) }
+}
+
+# a zone serving only loopback/virtual interfaces is out of scope; one that also serves source addresses is not
+zone_out_of_scope(z) if {
+	count(z.interfaces) > 0
+	every i in z.interfaces { virtual_iface(i) }
+	not count(object.get(z, "sources", [])) > 0
+}
+
+# So is a zone nothing is bound to (firewalld calls it inactive). That takes both lists, empty: a collector that sends
+# the active zones without their sources sends no interface for a zone that is bound to sources only.
+zone_out_of_scope(z) if {
+	z.interfaces == []
+	z.sources == []
+}
+
+zone_target_ok(z) if zone_out_of_scope(z)
 
 # a target is one of firewalld's own (default, ACCEPT, DROP, %%REJECT%%, which firewall-cmd also prints as
 # REJECT); ACCEPT is the one the recommendation rules out, and any other word is not a target
 zone_target_ok(z) if {
-	not loopback_zone(z)
+	not zone_out_of_scope(z)
 	is_string(z.target)
 	lower(z.target) in {"default", "drop", "%%reject%%", "reject"}
 	lower(z.target) == lower(z.permanent_target)

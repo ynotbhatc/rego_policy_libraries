@@ -31,7 +31,7 @@ MySQL server, Kubernetes master node) carry the same rule by hand.
 
 Unreadable rows in the Linux generators (2026-12-20). A row a check cannot read is missing evidence, never a row to
 leave out: `crit()` (critical_files.analysis) needs a file name in every row, the firewalld checks need the interface
-list of every zone, and 22.04's 1.6.1 the path of every motd file. An either-or pair falls back to its second source
+list of every zone (empty exempts it only beside an empty source list: `zone_out_of_scope`), and 22.04's 1.6.1 the path of every motd file. An either-or pair falls back to its second source
 only when the first was not sent at all (`kernel_args_absent`); a unit entry needs `status` and `state`
 (`unit_reported`); and 7.2.2 of the Debian, Ubuntu and SUSE modules reads `password_empty` or the has_password / locked
 pair (`password_set`). The same run brought the generators back in step with guards that had been added to their

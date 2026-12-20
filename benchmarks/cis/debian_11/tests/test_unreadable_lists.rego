@@ -208,3 +208,33 @@ test_sudo_lists_and_su_group if {
 	}
 	data.cis_debian_11.sudo.compliant with input as json.remove(section_facts.sudo, ["/sudo/su_allowed_group"])
 }
+
+# ── empty lists where every host has entries ──
+test_empty_lists_are_no_evidence if {
+	every path, id in {
+		"/unnecessary_services/analysis": "CIS 2.2.x",
+		"/client_packages/analysis": "CIS 2.3.x",
+	} {
+		has(data.cis_debian_11.services.violations, sprintf("%s: evidence missing", [id])) with input as put(section_facts.services, path, [])
+	}
+	has(data.cis_debian_11.network.violations, "CIS 3.2.8: evidence missing") with input as put(section_facts.network, "/sysctl_parameters/analysis", [])
+	has(data.cis_debian_11.logging.violations, "CIS 4.2.3: evidence missing") with input as put(section_facts.logging, "/log_file_permissions/analysis", [])
+	has(data.cis_debian_11.user_group.violations, "CIS 6.2.8: evidence missing") with input as put(section_facts.user_group, "/user_group/root_path_dirs", [])
+	untallied := json.remove(put(section_facts.apparmor, "/apparmor/profiles", []), ["/apparmor/unloaded_profiles", "/apparmor/complain_profiles"])
+	has(data.cis_debian_11.apparmor.violations, "CIS 1.6.1.3: evidence missing") with input as untallied
+	has(data.cis_debian_11.apparmor.violations, "CIS 1.6.1.4: evidence missing") with input as untallied
+	keys := {"ssh": {"private_key_files": [], "public_key_files": []}}
+	has(data.cis_debian_11.ssh.violations, "CIS 5.2.2: evidence missing") with input as keys
+	has(data.cis_debian_11.ssh.violations, "CIS 5.2.3: evidence missing") with input as keys
+}
+
+test_each_sysctl_control_needs_its_parameter if {
+	rows := section_facts.network.sysctl_parameters.analysis
+	every i, row in rows {
+		vs := data.cis_debian_11.network.violations with input as json.remove(section_facts.network, [sprintf("/sysctl_parameters/analysis/%d", [i])])
+		count(vs) == 1
+		contains(vs[0], sprintf("evidence missing — sysctl_parameters.analysis has no entry for %s", [row.parameter]))
+	}
+	with_ipv6 := json.patch(section_facts.network, [{"op": "replace", "path": "/ipv6/disabled", "value": false}])
+	has(data.cis_debian_11.network.violations, "CIS 3.2.9: evidence missing") with input as with_ipv6
+}

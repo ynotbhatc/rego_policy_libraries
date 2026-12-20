@@ -364,6 +364,31 @@ network_interface_violations contains msg if {
 	msg := sprintf("CIS 3.5.1.1: evidence missing — firewall.default_incoming %s", [text_problem(input.firewall, "default_incoming")])
 }
 
+# A control reads the row of its own parameter: a list without that row says nothing about it. The IPv4 parameters
+# exist on every Linux kernel; accept_ra only where IPv6 is on.
+required_parameters := {
+	"net.ipv4.conf.all.send_redirects": "3.1.2", "net.ipv4.conf.default.send_redirects": "3.1.2",
+	"net.ipv4.conf.all.accept_source_route": "3.2.1", "net.ipv4.conf.all.accept_redirects": "3.2.2",
+	"net.ipv4.conf.all.secure_redirects": "3.2.3", "net.ipv4.conf.all.log_martians": "3.2.4",
+	"net.ipv4.icmp_echo_ignore_broadcasts": "3.2.5", "net.ipv4.conf.all.rp_filter": "3.2.7",
+	"net.ipv4.tcp_syncookies": "3.2.8",
+}
+
+collected_parameters := {row.parameter | some row in input.sysctl_parameters.analysis}
+
+sysctl_violations contains msg if {
+	count(input.sysctl_parameters.analysis) > 0
+	some parameter, ctl in required_parameters
+	not parameter in collected_parameters
+	msg := sprintf("CIS %s: evidence missing — sysctl_parameters.analysis has no entry for %s", [ctl, parameter])
+}
+
+ipv6_violations contains "CIS 3.2.9: evidence missing — sysctl_parameters.analysis has no entry for net.ipv6.conf.all.accept_ra" if {
+	count(input.sysctl_parameters.analysis) > 0
+	input.ipv6.disabled == false
+	not "net.ipv6.conf.all.accept_ra" in collected_parameters
+}
+
 # Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
 # value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
 # (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
@@ -410,6 +435,8 @@ control_facts_violations contains "CIS 3.5.1.1: evidence missing — firewall.ty
 # the same for a list of rows: anything that is not a list of objects
 _unusable_rows(v) if _unusable(v)
 
+_unusable_rows([])
+
 _unusable_rows(v) if {
 	not is_null(v)
 	not is_array(v)
@@ -437,7 +464,7 @@ _unusable(v) if {
 # section answers without it; checked when it is there)].
 # ---------------------------------------------------------------------------
 list_facts := [
-	["CIS 3.x", ["sysctl_parameters", "analysis"], {"object"}, "sent"],
+	["CIS 3.x", ["sysctl_parameters", "analysis"], {"object"}, "entries"],
 	["CIS 3.x", ["sysctl_parameters", "non_compliant_params"], {"object"}, "optional"],
 	["CIS 3.3.2", ["wireless_interfaces", "interfaces"], {"string"}, "optional"],
 ]

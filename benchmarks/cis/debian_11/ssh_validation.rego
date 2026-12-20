@@ -166,9 +166,15 @@ permission_violations contains msg if {
 	msg := sprintf("CIS 5.2.1: /etc/ssh/sshd_config group is %s, should be root", [input.ssh.sshd_config_group])
 }
 
+# sshd does not start without a host key, so an empty list is no evidence
+host_keys_collected(key) if {
+	is_array(input.ssh[key])
+	count(input.ssh[key]) > 0
+}
+
 # CIS 5.2.2: checked condition — permissions on SSH private host key files
 permission_violations contains msg if {
-	not is_array(object.get(input_doc, ["ssh", "private_key_files"], null))
+	not host_keys_collected("private_key_files")
 	msg := "CIS 5.2.2: evidence missing — ssh.private_key_files not collected"
 }
 
@@ -189,7 +195,7 @@ permission_violations contains msg if {
 
 # CIS 5.2.3: checked condition — permissions on SSH public host key files
 permission_violations contains msg if {
-	not is_array(object.get(input_doc, ["ssh", "public_key_files"], null))
+	not host_keys_collected("public_key_files")
 	msg := "CIS 5.2.3: evidence missing — ssh.public_key_files not collected"
 }
 
