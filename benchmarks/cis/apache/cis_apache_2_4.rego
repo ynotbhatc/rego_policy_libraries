@@ -667,24 +667,44 @@ _fs_component(p) if regex.match(`^(ecdhe|dhe|eecdh|edh)[-+]`, p)
 # ── misc directives ──────────────────────────────────────────────────────────
 _etag_ok(v) if every t in _tokens(lower(v)) { not t in {"all", "inode", "+inode"} }
 
-# the maximum of each header= / body= RequestReadTimeout setting ("20-40" -> 40, "40" -> 40)
+# RequestReadTimeout settings: <stage>=<seconds>[-<max seconds>][,MinRate=<bytes per second>]; nothing else can be read
+_rrt_form := `^(handshake|header|body)=([0-9]+)(?:-([0-9]+))?(?:,minrate=([0-9]+))?$`
+
 _rrt_readable if {
 	every v in _dv("RequestReadTimeout") {
 		count(_tokens(v)) > 0
-		every t in _tokens(v) { regex.match(`^(handshake|header|body)=[0-9]+(-[0-9]+)?(,minrate=[0-9]+)?$`, lower(t)) }
+		every t in _tokens(v) { regex.match(_rrt_form, lower(t)) }
 	}
 }
 
-_rrt_max(kind) := {m |
+# every setting of one stage, as [whole, stage, seconds, max seconds or "", rate or ""]
+_rrt_settings(stage) := [m |
 	some v in _dv("RequestReadTimeout")
 	some t in _tokens(v)
-	lt := lower(t)
-	pre := concat("", [kind, "="])
-	startswith(lt, pre)
-	spec := split(trim_prefix(lt, pre), ",")[0]
-	parts := split(spec, "-")
-	m := to_number(parts[count(parts) - 1])
+	m := regex.find_all_string_submatch_n(_rrt_form, lower(t), 1)[0]
+	m[1] == stage
+]
+
+# 0 means no limit (mod_reqtimeout), so it never passes. With MinRate and no maximum the timeout grows with the data
+# received and has no upper bound: the header setting must state the maximum. For the body the benchmark's own
+# recommended and default value is body=20,MinRate=500, so there the stated seconds are what is compared.
+_rrt_within(m, limit) if {
+	to_number(m[2]) > 0
+	m[3] != ""
+	to_number(m[3]) > 0
+	to_number(m[3]) <= limit
 }
+
+_rrt_within(m, limit) if {
+	to_number(m[2]) > 0
+	m[3] == ""
+	_rrt_bounded(m)
+	to_number(m[2]) <= limit
+}
+
+_rrt_bounded(m) if m[4] == ""
+
+_rrt_bounded(m) if m[1] == "body"
 
 _approved_booleans := {b | some b in input.apache.selinux.approved_httpd_booleans}
 
@@ -2575,7 +2595,7 @@ default r_9_5 := false
 r_9_5 if {
 	_mod("reqtimeout")
 	_rrt_readable
-	every m in _rrt_max("header") { m <= 40 }
+	every m in _rrt_settings("header") { _rrt_within(m, 40) }
 }
 
 default e_9_5 := false
@@ -2602,7 +2622,7 @@ default r_9_6 := false
 r_9_6 if {
 	_mod("reqtimeout")
 	_rrt_readable
-	every m in _rrt_max("body") { m <= 20 }
+	every m in _rrt_settings("body") { _rrt_within(m, 20) }
 }
 
 default e_9_6 := false

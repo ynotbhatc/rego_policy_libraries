@@ -95,6 +95,40 @@ evidence_violations contains violation if {
 	violation := sprintf("CIS %s: evidence invalid — %s[%d] is not an object (got %s)", [id, key, i, type_name(row)])
 }
 
+# What a row of each collection must state for its recommendation to be judged. A row without it was read as an
+# account that is not open, has no password or holds no role.
+_row_fields := {
+	"default_accounts": ["account_name", "status"],
+	"all_accounts": ["account_name", "status"],
+	"privileged_accounts": ["account_name", "account_status", "authentication_type"],
+	"dba_users": ["account_name", "granted_role"],
+	"locked_accounts": ["account_name", "lock_reason"],
+	"inactive_accounts": ["account_name", "status"],
+}
+
+evidence_violations contains violation if {
+	some [key, id] in _collections
+	some i, row in object.get(_doc, key, null)
+	is_object(row)
+	some field in object.get(_row_fields, key, [])
+	not _field_text(row, field)
+	violation := sprintf("CIS %s: evidence missing — %s[%d].%s not collected", [id, key, i, field])
+}
+
+_field_text(row, field) if {
+	is_string(row[field])
+	trim_space(row[field]) != ""
+}
+
+# With one of the two reuse limits at UNLIMITED the other decides whether passwords may be reused.
+evidence_violations contains violation if {
+	some profile in _list("password_profiles")
+	some [limit, other] in [["PASSWORD_REUSE_TIME", "PASSWORD_REUSE_MAX"], ["PASSWORD_REUSE_MAX", "PASSWORD_REUSE_TIME"]]
+	object.get(profile, other, null) == "UNLIMITED"
+	object.get(profile, limit, null) == null
+	violation := sprintf("CIS 3.2: evidence missing — %s of profile '%s' not collected", [limit, object.get(profile, "profile_name", "not collected")])
+}
+
 # Every collection is required: a section whose rows were not collected cannot pass. An empty list is a
 # collected answer (no locked accounts), except for password_profiles: a database always has DEFAULT.
 evidence_violations contains violation if {
@@ -364,7 +398,7 @@ account_lockout_violations contains violation if {
 account_lockout_violations contains violation if {
 	some account in _list("locked_accounts")
 	account.lock_reason == "FAILED_LOGIN_ATTEMPTS"
-	not is_number(object.get(account, "locked_days", 0))
+	not is_number(object.get(account, "locked_days", null))
 	violation := sprintf("CIS 3.4: evidence missing — locked_days for account '%s' is not a number", [object.get(account, "account_name", "not collected")])
 }
 
@@ -382,7 +416,7 @@ account_lockout_violations contains violation if {
 account_lockout_violations contains violation if {
 	some account in _list("inactive_accounts")
 	account.status == "OPEN"
-	not is_number(object.get(account, "last_login_days", 0))
+	not is_number(object.get(account, "last_login_days", null))
 	violation := sprintf("CIS 3.4: evidence missing — last_login_days for account '%s' is not a number", [object.get(account, "account_name", "not collected")])
 }
 

@@ -246,6 +246,11 @@ fail contains ["5.2.1", "evidence missing — configured minimum listChanged int
 	not is_number(v)
 }
 
+fail contains ["5.2.1", sprintf("listChanged notification %d does not name its type", [i])] if {
+	some i, n in _lc.notifications
+	not _nonempty_str(_get(n, "type"))
+}
+
 fail contains ["5.2.1", sprintf("listChanged notification %d has no numeric ts", [i])] if {
 	some i, n in _lc.notifications
 	not is_number(_get(n, "ts"))

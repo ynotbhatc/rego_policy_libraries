@@ -195,6 +195,15 @@ syslog_mvc_collected if nonempty_object(input.OPNsense.Syslog)
 
 ifsettings_mvc_collected if nonempty_object(input.OPNsense.Interfaces.settings)
 
+# Interfaces.settings sent in any form is a 26.1 or later configuration; one that is empty, null or no object holds no
+# disableipv6 value to read, and must not be taken for an earlier release that has no such section
+ifsettings_mvc_sent if "settings" in object.keys(input.OPNsense.Interfaces)
+
+ifsettings_mvc_sent if {
+	"Interfaces" in object.keys(input.OPNsense)
+	not is_object(input.OPNsense.Interfaces)
+}
+
 # ── Firewall rules: legacy filter.rule[] and MVC Firewall.Filter.rules.rule[], one shape ──
 
 legacy_side_any(r, side) if not r[side]
@@ -244,6 +253,60 @@ b_mvc_floating(r, ifs) if mvc_floating(r, ifs)
 else := false
 
 not_true(x) := x == false
+
+# ── rules that cannot be read ──
+# Each is a finding of every rule control: the row may be the one they look for. An empty element of config.xml
+# ("" or null) on the way to the MVC rules says that there are none; text, a number or a list there says nothing.
+mvc_path := ["Firewall", "Filter", "rules", "rule"]
+
+unreadable_rules contains "input.filter.rule" if {
+	"rule" in object.keys(input.filter)
+	not type_name(input.filter.rule) in {"object", "array"}
+}
+
+unreadable_rules contains sprintf("input.filter.rule[%d]", [i]) if {
+	some i, r in as_list(input.filter.rule)
+	not legacy_rule_readable(r)
+}
+
+legacy_rule_readable(r) if {
+	is_object(r)
+	count(r) > 0
+	every side in ["source", "destination"] {
+		side_readable(r, side)
+	}
+}
+
+side_readable(r, side) if not side in object.keys(r)
+
+side_readable(r, side) if is_object(r[side])
+
+unreadable_rules contains sprintf("input.OPNsense.%s", [concat(".", at)]) if {
+	some n in numbers.range(1, count(mvc_path))
+	at := array.slice(mvc_path, 0, n)
+	v := object.get(input.OPNsense, at, null)
+	not empty_element(v)
+	not mvc_container(v, n)
+}
+
+empty_element(null)
+
+empty_element(v) if {
+	is_string(v)
+	trim_space(v) == ""
+}
+
+mvc_container(v, _) if is_object(v)
+
+mvc_container(v, n) if {
+	n == count(mvc_path)
+	is_array(v)
+}
+
+unreadable_rules contains sprintf("input.OPNsense.Firewall.Filter.rules.rule[%d]", [i]) if {
+	some i, r in as_list(input.OPNsense.Firewall.Filter.rules.rule)
+	not nonempty_object(r)
+}
 
 legacy_rules := [n |
 	some i, r in as_list(input.filter.rule)
@@ -416,7 +479,7 @@ ipv6_collected if ifsettings_mvc_collected
 ipv6_collected if legacy_ipv6_config
 
 legacy_ipv6_config if {
-	not ifsettings_mvc_collected
+	not ifsettings_mvc_sent
 	nonempty_object(input.OPNsense)
 	system_collected
 }
@@ -582,6 +645,11 @@ section_4_violations contains sprintf("%s: evidence missing — %s", [id, rules_
 	some id in ["4.1.2", "4.1.3", "4.1.4", "4.1.8"]
 }
 
+section_4_violations contains sprintf("%s: evidence invalid — %s cannot be read as a firewall rule", [id, at]) if {
+	some at in unreadable_rules
+	some id in ["4.1.2", "4.1.3", "4.1.4", "4.1.8"]
+}
+
 section_4_violations contains sprintf("%s: evidence missing — rule %s: action (type) not collected", [id, r.id]) if {
 	some r in unjudged_rules
 	some id in ["4.1.2", "4.1.3"]
@@ -669,6 +737,11 @@ section_5_violations contains "5.2.1: DNSSEC support is not enabled on Unbound D
 # SSH / web GUI ports.
 section_6_violations contains sprintf("%s: evidence missing — %s", [id, rules_missing]) if {
 	not rules_collected
+	some id in ["6.1", "6.2"]
+}
+
+section_6_violations contains sprintf("%s: evidence invalid — %s cannot be read as a firewall rule", [id, at]) if {
+	some at in unreadable_rules
 	some id in ["6.1", "6.2"]
 }
 

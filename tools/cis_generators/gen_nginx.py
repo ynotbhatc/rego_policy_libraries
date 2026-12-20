@@ -141,7 +141,7 @@ C = [
         ok2=[f"{N}.request_method_filter == true"]),
     cfg("5.2.1", ['_some_secs_within("client_header_timeout", 20)', '_some_secs_within("client_body_timeout", 20)'],
         d("client_body_timeout", ["60"])),
-    cfg("5.2.2", ['_set_matching("client_max_body_size", `^[0-9]+[kKmMgG]?$`)'], rm("/nginx/directives/client_max_body_size")),
+    cfg("5.2.2", ['_set_matching("client_max_body_size", `^0*[1-9][0-9]*[kKmMgG]?$`)'], rm("/nginx/directives/client_max_body_size")),
     cfg("5.2.3", ['every v in _dv("large_client_header_buffers") { _tokens(v) == ["4", "8k"] }'],
         d("large_client_header_buffers", ["2 1k"]),
         ok2=[f"{N}.attest.large_client_header_buffers_documented == true"]),
@@ -412,21 +412,23 @@ _tls13_only(name) if {
 	}
 }
 
-# a proxy that sets proxy_ssl_protocols must also use TLS 1.3 only
+# Upstream connections use TLS 1.3 only. proxy_pass is governed by proxy_ssl_protocols and grpc_pass by
+# grpc_ssl_protocols. The NGINX defaults admit TLS 1.2, so a directive that is not set is enough only where every
+# upstream is plainly unencrypted: each value, quotes stripped, starts with the literal http:// (grpc://). A variable or
+# any other form may be a TLS upstream.
 default _proxy_protocols_ok := false
 
-# (no proxy_ssl_protocols is nothing to judge only where no upstream connection uses TLS: the NGINX default admits TLS 1.2)
 _proxy_protocols_ok if {
-	count(_dv("proxy_ssl_protocols")) == 0
-	not _proxies_tls
+	_upstream_protocols_ok("proxy_pass", "proxy_ssl_protocols", "http://")
+	_upstream_protocols_ok("grpc_pass", "grpc_ssl_protocols", "grpc://")
 }
 
-_proxies_tls if {
-	some v in array.concat(_dv("proxy_pass"), _dv("grpc_pass"))
-	regex.match(`^(https|grpcs)://`, lower(v))
-}
+_upstream_protocols_ok(_, protocols, _) if _tls13_only(protocols)
 
-_proxy_protocols_ok if _tls13_only("proxy_ssl_protocols")
+_upstream_protocols_ok(pass, protocols, plain) if {
+	count(_dv(protocols)) == 0
+	every v in _dv(pass) { startswith(lower(trim(v, `"'`)), plain) }
+}
 
 _nologin_shells := {"/sbin/nologin", "/usr/sbin/nologin", "/bin/nologin", "/bin/false", "/usr/bin/false"}
 

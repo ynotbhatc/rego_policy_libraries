@@ -294,6 +294,11 @@ fail contains ["7.2.2", sprintf("notification %d carries no server identity", [i
 	not _nonempty_str(_get(n, "server"))
 }
 
+fail contains ["7.2.2", sprintf("notification %d does not name its method", [i])] if {
+	some i, n in _nm.notifications
+	not _nonempty_str(_get(n, "method"))
+}
+
 fail contains ["7.2.2", sprintf("cancellation notification %d does not map to an originating request", [i])] if {
 	some i, n in _nm.notifications
 	n.method == "notifications/cancelled"

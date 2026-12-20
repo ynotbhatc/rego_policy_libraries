@@ -442,12 +442,12 @@ _app_entry_action(e) := a if {
 	is_string(a)
 }
 
-# A policy the checks can judge: its action, and its interfaces where they are set. A policy whose outgoing interface
-# cannot be read would otherwise drop out of the policies that face a WAN interface.
+# A policy the checks can judge: its action, and at least one incoming and one outgoing interface (FortiOS requires
+# both). A policy whose outgoing interface cannot be read would otherwise drop out of the policies that face the WAN.
 _policy_readable(p) if {
 	_policy_action(p)
-	_names(object.get(p, "srcintf", ""))
-	_names(object.get(p, "dstintf", ""))
+	count(_names(p.srcintf)) > 0
+	count(_names(p.dstintf)) > 0
 }
 
 # Every accept policy names its services, or the Internet Service Database object that stands in for them. A service
@@ -465,10 +465,10 @@ _services_not_all(p) if {
 
 _accept_policies := [p | some p in input.fortigate_config.firewall.policy; lower(_policy_action(p)) == "accept"]
 
-# accept policies whose destination includes a WAN-role interface (traffic outbound to the Internet)
+# accept policies whose destination includes a WAN-role interface, or "any" (traffic outbound to the Internet)
 _wan_accept_policies := [p |
 	some p in _accept_policies
-	count(_names(object.get(p, "dstintf", [])) & _wan_names) > 0
+	count(_names(p.dstintf) & (_wan_names | {"any"})) > 0
 ]
 
 # a reserved management interface: its name, or the CLI object that holds it

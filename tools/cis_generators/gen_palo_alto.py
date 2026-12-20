@@ -718,12 +718,29 @@ _unreadable_member(x) if {
 _type_ok("object", v) if is_object(v)
 
 # a security rule states its action; a row that is no rule would otherwise count as neither an allow nor a deny rule
-# (an action of the wrong type is reported by _bad)
-_rule_readable(r) if "action" in object.keys(r)
+# (a disabled rule is not evaluated by the firewall; a fact of the wrong type is left to _bad, which names it)
+_rule_readable(r) if {
+	is_object(r)
+	_yes(r, "disabled")
+}
+
+_rule_readable(r) if {
+	_action_known(r)
+	_zones_named(r, "from")
+	_zones_named(r, "to")
+}
+
+_action_known(r) if lower(r.action) in {"allow", "deny", "drop", "reset-client", "reset-server", "reset-both"}
+
+_action_known(r) if not type_name(r.action) in {"string", "null"}
+
+_zones_named(r, side) if count(r[side]) > 0
+
+_zones_named(r, side) if not type_name(r[side]) in {"array", "null"}
 
 _type_ok("string", v) if is_string(v)
 
-_type_want := {"yes/no": "\"yes\" or \"no\"", "number": "a number", "list": "a list of readable entries", "string": "a string", "object": "an object"}
+_type_want := {"yes/no": "\"yes\" or \"no\"", "number": "a number", "list": "a list", "string": "a string", "object": "an object"}
 
 # wrong-typed facts under input.panos_config.<root>. keys maps a key name to the type its value must have ("*": every
 # key directly under the root); via, when not empty, names path segments one of which the fact must sit under.

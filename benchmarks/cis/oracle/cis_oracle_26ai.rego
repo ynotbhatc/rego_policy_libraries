@@ -51,19 +51,56 @@ compliant if {
 }
 
 # ── helpers ──────────────────────────────────────────────────────────────────
+# a profile or parameter number: a JSON number or its decimal text, never negative; null, a boolean and other text are no
+# number (to_number(null) is 0, to_number(true) is 1)
+_num(v) := v if {
+	is_number(v)
+	v >= 0
+}
+
+_num(v) := to_number(trim_space(v)) if {
+	is_string(v)
+	regex.match(`^\s*([0-9]+(\.[0-9]*)?|\.[0-9]+)\s*$`, v)
+}
+
+# a sqlnet.ora / listener.ora switch that must not be on: not set, or one of the words Oracle reads as false
+_switch_off(section, name) if not name in object.keys(section)
+
+_switch_off(section, name) if upper(trim_space(section[name])) in {"FALSE", "OFF", "NO", "0"}
+
+# ALLOWED_WEAK_CERT_ALGORITHMS lists algorithms (MD5, SHA1): only not set, or NONE, allows none
+_no_weak_algorithms(section) if not "ALLOWED_WEAK_CERT_ALGORITHMS" in object.keys(section)
+
+_no_weak_algorithms(section) if trim(upper(section.ALLOWED_WEAK_CERT_ALGORITHMS), "() ") == "NONE"
+
+# a collected list of grants: each row names what is granted. A row without it would drop out of every check
+_grants_readable(kind) if {
+	is_array(input.oracle.grants[kind])
+	every g in input.oracle.grants[kind] {
+		every k in _grant_fields[kind] { _text(g[k]) }
+	}
+}
+
+_grant_fields := {"sys_privs": ["privilege"], "role_privs": ["granted_role"], "tab_privs": ["owner", "table_name", "privilege"]}
+
+_text(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
 # Profiles: every profile the collector reports must satisfy the limit (DEFAULT resolved by the collector
 # to the DEFAULT profile's value, as the benchmark's own DECODE does; UNLIMITED fails numeric comparisons).
 profiles_every_le(resource, max) if {
 	count(input.oracle.profiles) > 0
 	every _, p in input.oracle.profiles {
-		to_number(p[resource]) <= max
+		_num(p[resource]) <= max
 	}
 }
 
 profiles_every_ge(resource, min) if {
 	count(input.oracle.profiles) > 0
 	every _, p in input.oracle.profiles {
-		to_number(p[resource]) >= min
+		_num(p[resource]) >= min
 	}
 }
 
@@ -85,7 +122,7 @@ profiles_every_set(resource) if {
 # A missing or non-numeric limit is undefined, so the profile fails.
 _limit_days(v) := 9999 if upper(sprintf("%v", [v])) == "UNLIMITED"
 
-_limit_days(v) := to_number(v) if upper(sprintf("%v", [v])) != "UNLIMITED"
+_limit_days(v) := _num(v) if upper(sprintf("%v", [v])) != "UNLIMITED"
 
 profiles_every_life_plus_grace_le(max) if {
 	count(input.oracle.profiles) > 0
@@ -124,17 +161,17 @@ _admin_option(g) if {
 }
 
 no_unauthorized_sys_priv(priv) if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 	count([g | some g in input.oracle.grants.sys_privs; g.privilege == priv; _unauthorized(g)]) == 0
 }
 
 no_unauthorized_sys_priv_like(frag) if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 	count([g | some g in input.oracle.grants.sys_privs; contains(g.privilege, frag); _unauthorized(g)]) == 0
 }
 
 no_unauthorized_role(r) if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 	count([g | some g in input.oracle.grants.role_privs; g.granted_role == r; _unauthorized(g)]) == 0
 }
 
@@ -186,7 +223,7 @@ violations contains "2.1.1: 'listener.ora' must not contain 'extproc'" if {
 default r_2_1_2 := false
 
 r_2_1_2 if {
-	upper(object.get(input.oracle.listener_ora, "ACCEPT_MD5_CERTS", "FALSE")) != "TRUE"
+	_switch_off(input.oracle.listener_ora, "ACCEPT_MD5_CERTS")
 }
 
 default e_2_1_2 := false
@@ -209,7 +246,7 @@ violations contains "2.1.2: 'ACCEPT_MD5_CERTS' must match the approved configura
 default r_2_1_3 := false
 
 r_2_1_3 if {
-	upper(object.get(input.oracle.listener_ora, "ACCEPT_SHA1_CERTS", "FALSE")) != "TRUE"
+	_switch_off(input.oracle.listener_ora, "ACCEPT_SHA1_CERTS")
 }
 
 default e_2_1_3 := false
@@ -232,7 +269,7 @@ violations contains "2.1.3: 'ACCEPT_SHA1_CERTS' must match the approved configur
 default r_2_1_4 := false
 
 r_2_1_4 if {
-	upper(object.get(input.oracle.listener_ora, "ALLOWED_WEAK_CERT_ALGORITHMS", "FALSE")) != "TRUE"
+	_no_weak_algorithms(input.oracle.listener_ora)
 }
 
 default e_2_1_4 := false
@@ -255,7 +292,7 @@ violations contains "2.1.4: 'ALLOWED_WEAK_CERT_ALGORITHMS' must be unset" if {
 default r_2_2_1 := false
 
 r_2_2_1 if {
-	upper(object.get(input.oracle.sqlnet, "ACCEPT_MD5_CERTS", "FALSE")) != "TRUE"
+	_switch_off(input.oracle.sqlnet, "ACCEPT_MD5_CERTS")
 }
 
 default e_2_2_1 := false
@@ -278,7 +315,7 @@ violations contains "2.2.1: 'ACCEPT_MD5_CERTS' must be unset" if {
 default r_2_2_2 := false
 
 r_2_2_2 if {
-	upper(object.get(input.oracle.sqlnet, "ACCEPT_SHA1_CERTS", "FALSE")) != "TRUE"
+	_switch_off(input.oracle.sqlnet, "ACCEPT_SHA1_CERTS")
 }
 
 default e_2_2_2 := false
@@ -301,7 +338,7 @@ violations contains "2.2.2: 'ACCEPT_SHA1_CERTS' must be unset" if {
 default r_2_2_3 := false
 
 r_2_2_3 if {
-	upper(object.get(input.oracle.sqlnet, "ALLOWED_WEAK_CERT_ALGORITHMS", "FALSE")) != "TRUE"
+	_no_weak_algorithms(input.oracle.sqlnet)
 }
 
 default e_2_2_3 := false
@@ -531,7 +568,7 @@ violations contains "2.2.12: required value of 'SSL_CERT_REVOCATION' is 'REQUIRE
 default r_2_3_1 := false
 
 r_2_3_1 if {
-	upper(object.get(input.oracle.parameters, "background_core_dump", "")) != "FULL"
+	upper(input.oracle.parameters.background_core_dump) in {"PARTIAL", "NONE"}
 }
 
 default e_2_3_1 := false
@@ -554,7 +591,7 @@ violations contains "2.3.1: 'BACKGROUND_CORE_DUMP' must not be 'Full'" if {
 default r_2_3_2 := false
 
 r_2_3_2 if {
-	upper(object.get(input.oracle.parameters, "shadow_core_dump", "")) != "FULL"
+	upper(input.oracle.parameters.shadow_core_dump) in {"PARTIAL", "NONE"}
 }
 
 default e_2_3_2 := false
@@ -677,7 +714,7 @@ default r_2_3_8 := false
 
 # 0 and negative values do not limit attempts and are not accepted (threshold review 2026-12-07).
 r_2_3_8 if {
-	n := to_number(input.oracle.parameters.sec_max_failed_login_attempts)
+	n := _num(input.oracle.parameters.sec_max_failed_login_attempts)
 	n >= 1
 	n <= 3
 }
@@ -789,7 +826,7 @@ violations contains "2.3.12: required value of 'REMOTE_LOGIN_PASSWORDFILE' is 'N
 default r_2_3_13 := false
 
 r_2_3_13 if {
-	object.get(input.oracle.parameters, "remote_listener", "") == ""
+	input.oracle.parameters.remote_listener == ""
 }
 
 default e_2_3_13 := false
@@ -867,7 +904,7 @@ r_3_2 if {
 
 _lock_time_ok(v) if upper(sprintf("%v", [v])) == "UNLIMITED"
 
-_lock_time_ok(v) if to_number(v) >= 1
+_lock_time_ok(v) if _num(v) >= 1
 
 default e_3_2 := false
 
@@ -1296,7 +1333,7 @@ r_6_1_1 if {
 default e_6_1_1 := false
 
 e_6_1_1 if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 }
 
 violations contains "6.1.1: evidence missing — oracle.grants.sys_privs not collected" if {
@@ -1319,7 +1356,7 @@ r_6_1_2 if {
 default e_6_1_2 := false
 
 e_6_1_2 if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 }
 
 violations contains "6.1.2: evidence missing — oracle.grants.sys_privs not collected" if {
@@ -1342,7 +1379,7 @@ r_6_1_3 if {
 default e_6_1_3 := false
 
 e_6_1_3 if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 }
 
 violations contains "6.1.3: evidence missing — oracle.grants.sys_privs not collected" if {
@@ -1364,7 +1401,7 @@ r_6_1_4 if {
 default e_6_1_4 := false
 
 e_6_1_4 if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 }
 
 violations contains "6.1.4: evidence missing — oracle.grants.sys_privs not collected" if {
@@ -1386,7 +1423,7 @@ r_6_1_5 if {
 default e_6_1_5 := false
 
 e_6_1_5 if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 }
 
 violations contains "6.1.5: evidence missing — oracle.grants.sys_privs not collected" if {
@@ -1408,7 +1445,7 @@ r_6_1_6 if {
 default e_6_1_6 := false
 
 e_6_1_6 if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 }
 
 violations contains "6.1.6: evidence missing — oracle.grants.sys_privs not collected" if {
@@ -1432,7 +1469,7 @@ r_6_1_7 if {
 default e_6_1_7 := false
 
 e_6_1_7 if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 }
 
 violations contains "6.1.7: evidence missing — oracle.grants.sys_privs not collected" if {
@@ -1454,7 +1491,7 @@ r_6_1_8 if {
 default e_6_1_8 := false
 
 e_6_1_8 if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 }
 
 violations contains "6.1.8: evidence missing — oracle.grants.sys_privs not collected" if {
@@ -1476,7 +1513,7 @@ r_6_1_9 if {
 default e_6_1_9 := false
 
 e_6_1_9 if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 }
 
 violations contains "6.1.9: evidence missing — oracle.grants.sys_privs not collected" if {
@@ -1498,7 +1535,7 @@ r_6_1_10 if {
 default e_6_1_10 := false
 
 e_6_1_10 if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 }
 
 violations contains "6.1.10: evidence missing — oracle.grants.sys_privs not collected" if {
@@ -1520,7 +1557,7 @@ r_6_1_11 if {
 default e_6_1_11 := false
 
 e_6_1_11 if {
-	is_array(input.oracle.grants.sys_privs)
+	_grants_readable("sys_privs")
 }
 
 violations contains "6.1.11: evidence missing — oracle.grants.sys_privs not collected" if {
@@ -1542,7 +1579,7 @@ r_6_2_1 if {
 default e_6_2_1 := false
 
 e_6_2_1 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.1: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1564,7 +1601,7 @@ r_6_2_2 if {
 default e_6_2_2 := false
 
 e_6_2_2 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.2: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1586,7 +1623,7 @@ r_6_2_3 if {
 default e_6_2_3 := false
 
 e_6_2_3 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.3: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1608,7 +1645,7 @@ r_6_2_4 if {
 default e_6_2_4 := false
 
 e_6_2_4 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.4: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1630,7 +1667,7 @@ r_6_2_5 if {
 default e_6_2_5 := false
 
 e_6_2_5 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.5: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1652,7 +1689,7 @@ r_6_2_6 if {
 default e_6_2_6 := false
 
 e_6_2_6 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.6: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1674,7 +1711,7 @@ r_6_2_7 if {
 default e_6_2_7 := false
 
 e_6_2_7 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.7: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1696,7 +1733,7 @@ r_6_2_8 if {
 default e_6_2_8 := false
 
 e_6_2_8 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.8: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1718,7 +1755,7 @@ r_6_2_9 if {
 default e_6_2_9 := false
 
 e_6_2_9 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.9: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1740,7 +1777,7 @@ r_6_2_10 if {
 default e_6_2_10 := false
 
 e_6_2_10 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.10: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1762,7 +1799,7 @@ r_6_2_11 if {
 default e_6_2_11 := false
 
 e_6_2_11 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.11: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1784,7 +1821,7 @@ r_6_2_12 if {
 default e_6_2_12 := false
 
 e_6_2_12 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.12: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1806,7 +1843,7 @@ r_6_2_13 if {
 default e_6_2_13 := false
 
 e_6_2_13 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.13: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1828,7 +1865,7 @@ r_6_2_14 if {
 default e_6_2_14 := false
 
 e_6_2_14 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.14: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1850,7 +1887,7 @@ r_6_2_15 if {
 default e_6_2_15 := false
 
 e_6_2_15 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.15: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1872,7 +1909,7 @@ r_6_2_16 if {
 default e_6_2_16 := false
 
 e_6_2_16 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.16: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1894,7 +1931,7 @@ r_6_2_17 if {
 default e_6_2_17 := false
 
 e_6_2_17 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.17: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1916,7 +1953,7 @@ r_6_2_18 if {
 default e_6_2_18 := false
 
 e_6_2_18 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.18: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1938,7 +1975,7 @@ r_6_2_19 if {
 default e_6_2_19 := false
 
 e_6_2_19 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.19: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1960,7 +1997,7 @@ r_6_2_20 if {
 default e_6_2_20 := false
 
 e_6_2_20 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.20: evidence missing — oracle.grants.role_privs not collected" if {
@@ -1982,7 +2019,7 @@ r_6_2_21 if {
 default e_6_2_21 := false
 
 e_6_2_21 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.21: evidence missing — oracle.grants.role_privs not collected" if {
@@ -2004,7 +2041,7 @@ r_6_2_22 if {
 default e_6_2_22 := false
 
 e_6_2_22 if {
-	is_array(input.oracle.grants.role_privs)
+	_grants_readable("role_privs")
 }
 
 violations contains "6.2.22: evidence missing — oracle.grants.role_privs not collected" if {
@@ -2037,7 +2074,7 @@ r_6_4_1 if {
 default e_6_4_1 := false
 
 e_6_4_1 if {
-	is_array(input.oracle.grants.tab_privs)
+	_grants_readable("tab_privs")
 }
 
 violations contains "6.4.1: evidence missing — oracle.grants.tab_privs not collected" if {
