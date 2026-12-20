@@ -139,11 +139,21 @@ _not_this_part(i, part, [row, p]) if {
 	inp := json.patch(green_fixture, row[1])
 	before := data.stig.juniper_ex_switches_l2s.core[row[0]] with input as inp
 	before.status == "Open"
+	open := {id | some id, s in _statuses(inp); s == "Open"}
 	v := object.get(inp, p, _missing)
 	every w in [w | some w in _wrong(v); not _another_form(p, v, w)] {
-		after := data.stig.juniper_ex_switches_l2s.core[row[0]] with input as _put(inp, p, w)
-		after.status == "Open"
+		_still_open(_put(inp, p, w), open)
 	}
+}
+
+# no rule of the module gets a better result: the document is unreadable (every rule is Open, tested above), or each rule
+# that was Open still is
+_still_open(doc, _) if not data.stig.juniper_ex_switches_l2s.core._config_readable with input as doc
+
+_still_open(doc, open) if {
+	data.stig.juniper_ex_switches_l2s.core._config_readable with input as doc
+	after := _statuses(doc)
+	every id in open { after[id] == "Open" }
 }
 
 # ── every read path of the green fixture, every kind of value its readers do not handle ──────────
