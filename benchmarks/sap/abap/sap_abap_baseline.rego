@@ -310,7 +310,10 @@ projections := {
 # ---------------------------------------------------------------------------------------------------------
 # Control counts of the report contract (docs: README, One report shape). A row is open when it is not met; a report
 # that is not compliant has at least one failed control, also when only an input-contract finding is open.
-_rows := count({id | some id in _evaluated_ids; results[id] != "not_applicable"})
+# Every check of the profile is in the total: passed + failed + not applicable.
+_rows := count(_evaluated_ids)
+
+_set_aside := count({id | some id, "not_applicable" in results})
 
 _open := count({id | some id, "violation" in results})
 
@@ -320,9 +323,9 @@ _at_least := 0 if {
 
 total_controls := _rows
 
-failed_controls := min([_rows, max([_open, _at_least])])
+failed_controls := min([_rows - _set_aside, max([_open, _at_least])])
 
-passed_controls := total_controls - failed_controls
+passed_controls := (total_controls - failed_controls) - _set_aside
 
 compliance_report := {
 	"benchmark": registry.benchmark,
@@ -330,7 +333,7 @@ compliance_report := {
 	"source": sprintf("SAP-samples/frun-csa-policies-best-practices @ %s (Apache-2.0)", [registry.source_commit]),
 	"profile": profile,
 	"controls_evaluated": count(_evaluated_ids),
-	"not_applicable_controls": count({id | some id, "not_applicable" in results}),
+	"not_applicable_controls": _set_aside,
 	"registry_total": count(registry.checks),
 	"assessable_total": count(_assessable_ids),
 	"not_assessable_count": count(not_assessable),

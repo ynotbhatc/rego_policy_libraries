@@ -19,12 +19,42 @@ _acl(file) := input.sap.abap.gateway[file]
 # the file key is absent, because Rego hoists the call out of the negation.
 _acl_present(file) if input.sap.abap.gateway[file].present == true
 
-_permit_lines(file) := [l | some l in _acl(file).lines; regex.match(`^\s*P(\s|$)`, l)]
+_permit_lines(file) := [l | some l in _acl(file).lines; regex.match(`^\s*P([\s,]|$)`, l)]
 
-# A selector is generic when it is absent from the line or set to a bare `*`.
-_selector_generic(line, key) if not regex.match(sprintf(`(^|\s)%s=`, [key]), line)
+# A selector is generic when it is absent from the line or its value list holds a bare `*`.
+_selector_generic(line, key) if not regex.match(sprintf(`(^|[\s,])%s=`, [key]), line)
 
-_selector_generic(line, key) if regex.match(sprintf(`(^|\s)%s=\*(\s|$)`, [key]), line)
+_selector_generic(line, key) if regex.match(sprintf(`(^|[\s,])%s=([^\s=]*,)?\*([\s,]|$)`, [key]), line)
+
+# The lines these files can hold: a blank line, a comment (#VERSION=2 included), or an entry that starts with P (permit)
+# or D (deny). Any other line, and the older format without P and D, in which every line permits, cannot be judged here.
+_gateway_line_ok(l) if {
+	is_string(l)
+	regex.match(`^\s*(#.*|[PD]([\s,].*)?)?$`, l)
+}
+
+_gateway_unreadable(file) if not is_array(_lines_of(file))
+
+_gateway_unreadable(file) if {
+	some l in _lines_of(file)
+	not _gateway_line_ok(l)
+}
+
+_lines_of(file) := object.get(input.sap.abap.gateway[file], "lines", null)
+
+_gateway_checks := {
+	"secinfo": {"level": "critical", "id": "RFCGW-A_a secinfo.2"},
+	"reginfo": {"level": "critical", "id": "RFCGW-A_a reginfo.2"},
+	"prxyinfo": {"level": "extended", "id": "RFCGW-A_h prxinfo.2"},
+}
+
+violations contains msg if {
+	some file, c in _gateway_checks
+	level_in_profile(c.level)
+	_acl_present(file)
+	_gateway_unreadable(file)
+	msg := sprintf("%s: RFC gateway ACL: %s file entries not judged (evidence invalid: lines is not a list of comment, P and D lines)", [c.id, file])
+}
 
 _fully_generic(line, keys) if every k in keys {
 	_selector_generic(line, k)
@@ -108,8 +138,31 @@ _ms_acl_present if input.sap.abap.message_server.acl.present == true
 
 _ms_generic_hosts := [l |
 	some l in _ms_acl.lines
-	regex.match(`HOST=[ \t]*\*([ \t]|$)`, l)
+	regex.match(`HOST=[ \t]*([^ \t]*,[ \t]*)?\*([ \t,]|$)`, l)
 ]
+
+# a line of the message server ACL: blank, a comment, or a HOST= entry
+_ms_line_ok(l) if {
+	is_string(l)
+	regex.match(`^\s*(#.*|HOST=\s*\S.*)?$`, l)
+}
+
+_ms_unreadable if not is_array(_ms_acl_lines)
+
+_ms_unreadable if {
+	some l in _ms_acl_lines
+	not _ms_line_ok(l)
+}
+
+_ms_acl_lines := object.get(input.sap.abap.message_server.acl, "lines", null)
+
+violations contains msg if {
+	some id, level in {"MSGSRV-A_e.1": "critical", "MSGSRV-A_e.3": "extended"}
+	level_in_profile(level)
+	_ms_acl_present
+	_ms_unreadable
+	msg := sprintf("%s: Message Server ACL entries not judged (evidence invalid: lines is not a list of comment and HOST= lines)", [id])
+}
 
 # MANUAL-CHECK: MSGSRV-A_e.1
 violations contains msg if {
