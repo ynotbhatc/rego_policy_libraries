@@ -33,6 +33,13 @@ package cicd.pipeline
 #
 # OPA endpoint: POST http://localhost:8181/v1/data/cicd/pipeline
 # Input: parsed pipeline configuration (GitHub Actions workflow JSON or equivalent)
+#
+# Read as GitHub reads a workflow (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax):
+#   uses        of a step (an action) and of a job (a reusable workflow). owner/repo[/path]@ref needs a full commit
+#               SHA. ./path and $/path are files of the same repository and take no ref. docker://image is an image
+#               and follows the image rules, where a digest or a version tag is accepted.
+#   container   an image name, or a mapping with `image`
+#   env         of a step, of a job and of the workflow
 
 import rego.v1
 
@@ -143,12 +150,37 @@ _runs_on_valid(job) if {
 # Actions must be pinned to a full 40-character commit SHA, not a branch or
 # mutable tag. A compromised action tag can inject malicious code.
 
-violations contains sprintf("Pinning: Action '%s' in job '%s' uses mutable ref '%s' — pin to full SHA (e.g. uses: %s@<sha>)", [step.uses, job_name, ref, split(step.uses, "@")[0]]) if {
-	some job_name, job in input.jobs
+# Every `uses` that names something outside this repository: [job name, kind, reference].
+_external_uses contains [job_name, "Action", step.uses] if {
+	some job_name, job in _jobs
 	some step in job.steps
-	step.uses
-	ref := split(step.uses, "@")[1]
+	is_string(step.uses)
+	not _same_repository(step.uses)
+	not startswith(step.uses, "docker://")
+}
+
+_external_uses contains [job_name, "Reusable workflow", job.uses] if {
+	some job_name, job in _jobs
+	is_string(job.uses)
+	not _same_repository(job.uses)
+}
+
+_same_repository(uses) if startswith(uses, "./")
+
+_same_repository(uses) if startswith(uses, "$/")
+
+violations contains sprintf("Pinning: %s '%s' in job '%s' uses mutable ref '%s' — pin to full SHA (e.g. uses: %s@<sha>)", [kind, uses, job_name, ref, name]) if {
+	some [job_name, kind, uses] in _external_uses
+	at := indexof(uses, "@")
+	at >= 0
+	name := substring(uses, 0, at)
+	ref := substring(uses, at + 1, -1)
 	not is_full_sha(ref)
+}
+
+violations contains sprintf("Pinning: %s '%s' in job '%s' has no ref — pin to full SHA (uses: %s@<sha>)", [kind, uses, job_name, uses]) if {
+	some [job_name, kind, uses] in _external_uses
+	not contains(uses, "@")
 }
 
 is_full_sha(ref) if {
@@ -167,6 +199,11 @@ violations contains "Permissions: Workflow uses 'permissions: write-all' — min
 	input.permissions == "write-all"
 }
 
+violations contains sprintf("Permissions: Job '%s' uses 'permissions: write-all' — minimize to least privilege", [job_name]) if {
+	some job_name, job in _jobs
+	job.permissions == "write-all"
+}
+
 violations contains "Permissions: Workflow grants 'contents: write' at workflow level — restrict to job level" if {
 	input.permissions.contents == "write"
 }
@@ -179,7 +216,7 @@ violations contains "Permissions: Workflow grants 'packages: write' without atte
 violations contains sprintf("Permissions: Job '%s' does not define explicit permissions (inherits workflow-level — should be explicit)", [job_name]) if {
 	input.permissions
 	some job_name, job in input.jobs
-	not job.permissions
+	object.get(job, "permissions", null) == null
 	not input._metadata.permissions_set_at_workflow_level_intentionally == true
 }
 
@@ -197,14 +234,37 @@ secret_patterns := [
 	`[0-9a-f]{32}:[0-9a-f]{32}`,
 ]
 
+# A commit id or a checksum under a name that says so (GITLEAKS_SHA256) is published information.
+_digest(name, value) if {
+	regex.match(`(?i)(^|_)(sha|sha1|sha256|digest|checksum|commit)$`, name)
+	regex.match(`^(sha256:)?([0-9a-f]{40}|[0-9a-f]{64})$`, value)
+}
+
 violations contains sprintf("Secrets: Potential hardcoded secret found in job '%s' step '%s' env var '%s'", [job_name, step_name, env_key]) if {
 	some job_name, job in input.jobs
 	some step in job.steps
 	step_name := object.get(step, "name", "unnamed")
 	some env_key, env_val in object.get(step, "env", {})
 	not startswith(env_val, "${{")
+	not _digest(env_key, env_val)
 	some pattern in secret_patterns
 	regex.match(pattern, env_val)
+}
+
+violations contains sprintf("Secrets: Potential hardcoded secret found in %s env var '%s'", [place, env_key]) if {
+	some [place, env] in _shared_env
+	some env_key, env_val in env
+	not startswith(env_val, "${{")
+	not _digest(env_key, env_val)
+	some pattern in secret_patterns
+	regex.match(pattern, env_val)
+}
+
+_shared_env contains ["the workflow's", input.env] if is_object(input.env)
+
+_shared_env contains [sprintf("job '%s'", [job_name]), job.env] if {
+	some job_name, job in _jobs
+	is_object(job.env)
 }
 
 violations contains sprintf("Secrets: Job '%s' passes secret '%s' as a positional argument — use env var instead", [job_name, secret_ref]) if {
@@ -250,17 +310,35 @@ violations contains sprintf("Injection: Job '%s' step '%s' uses curl|bash/wget|s
 	dangerous_pipe_pattern(step.run)
 }
 
-dangerous_pipe_pattern(script) if regex.match(`curl\s+.*\|\s*(ba)?sh`, script)
-dangerous_pipe_pattern(script) if regex.match(`wget\s+.*\|\s*(ba)?sh`, script)
-dangerous_pipe_pattern(script) if regex.match(`curl\s+.*\|\s*python`, script)
-dangerous_pipe_pattern(script) if regex.match(`curl\s+.*\|\s*ruby`, script)
+# An interpreter that executes what it reads, optionally through sudo, env or a path.
+_interpreter := `(?:(?:sudo|env|exec)\s+(?:-\S+\s+)*)*(?:\S*/)?(?:(?:ba|z|k|da|a|fi)?sh|python[0-9.]*|perl|ruby|node)\b`
+
+# curl ... | bash, also through a filter in between (curl | tee x | sh); "||" is not a pipe
+dangerous_pipe_pattern(script) if {
+	joined := regex.replace(script, `\\[ \t]*\r?\n`, " ")
+	regex.match(sprintf(`\b(?:curl|wget)\b[^|;\n]*(?:\|&?[^|;\n]+)*\|&?\s*%s`, [_interpreter]), joined)
+}
+
+# bash <(curl ...), sh -c "$(wget ...)", eval `curl ...`
+dangerous_pipe_pattern(script) if {
+	joined := regex.replace(script, `\\[ \t]*\r?\n`, " ")
+	regex.match("\\b(?:(?:ba|z|k|da|a|fi)?sh|eval|source)\\b[^|;\n]*(?:<\\(|\\$\\(|`)\\s*(?:curl|wget)\\b", joined)
+}
 
 violations contains sprintf("Injection: Job '%s' step '%s' interpolates GitHub context expression into shell run — use env var to avoid script injection", [job_name, step_name]) if {
 	some job_name, job in input.jobs
 	some step in job.steps
 	step_name := object.get(step, "name", "unnamed")
-	step.run
-	regex.match(`\$\{\{\s*(github\.(event|head_ref|base_ref)|inputs\.)`, step.run)
+	some script in _scripts(step)
+
+	# anywhere in the expression, in dot or index form; github.event_name is set by GitHub and is no free text
+	regex.match(`\$\{\{(?:(?:[^}]|\}[^}])*?[^.\w])?(github\s*\.\s*(event|head_ref|base_ref)\b|github\s*\[|inputs\s*[.\[])`, script)
+}
+
+# the text a step executes: `run`, and the `script` input of actions/github-script
+_scripts(step) := {script |
+	some script in [object.get(step, "run", null), object.get(step, ["with", "script"], null)]
+	is_string(script)
 }
 
 # =============================================================================
@@ -271,7 +349,7 @@ violations contains sprintf("Credentials: Job '%s' uses long-lived AWS access ke
 	some job_name, job in input.jobs
 	some step in job.steps
 	step.uses
-	startswith(step.uses, "aws-actions/configure-aws-credentials")
+	startswith(lower(step.uses), "aws-actions/configure-aws-credentials")
 	step["with"]["aws-access-key-id"]
 }
 
@@ -279,7 +357,7 @@ violations contains sprintf("Credentials: Job '%s' uses long-lived GCP service a
 	some job_name, job in input.jobs
 	some step in job.steps
 	step.uses
-	startswith(step.uses, "google-github-actions/auth")
+	startswith(lower(step.uses), "google-github-actions/auth")
 	step["with"].credentials_json
 }
 
@@ -287,8 +365,9 @@ violations contains sprintf("Credentials: Job '%s' uses long-lived Azure service
 	some job_name, job in input.jobs
 	some step in job.steps
 	step.uses
-	startswith(step.uses, "azure/login")
-	step["with"]["client-secret"]
+	startswith(lower(step.uses), "azure/login")
+	some key in ["client-secret", "creds"] # creds is the JSON that holds the client secret
+	step["with"][key]
 }
 
 # =============================================================================
@@ -353,7 +432,16 @@ runs_on_labels(job) := [job["runs-on"]] if is_string(job["runs-on"])
 
 runs_on_labels(job) := job["runs-on"] if is_array(job["runs-on"])
 
-runs_on_labels(job) := object.get(job["runs-on"], "labels", []) if is_object(job["runs-on"])
+runs_on_labels(job) := labels if {
+	is_object(job["runs-on"])
+	labels := object.get(job["runs-on"], "labels", [])
+	is_array(labels)
+}
+
+runs_on_labels(job) := [job["runs-on"].labels] if {
+	is_object(job["runs-on"])
+	is_string(job["runs-on"].labels)
+}
 
 uses_self_hosted(job) if {
 	some label in runs_on_labels(job)
@@ -374,7 +462,7 @@ violations contains sprintf("Runners: Job '%s' uses self-hosted runner without r
 violations contains sprintf("Runners: Job '%s' uses self-hosted runner for PR from fork — potential privilege escalation (restrict to github-hosted or require approval)", [job_name]) if {
 	some job_name, job in input.jobs
 	uses_self_hosted(job)
-	input._metadata.trigger == "pull_request"
+	input._metadata.trigger in {"pull_request", "pull_request_target"}
 	input._metadata.is_fork_pr
 }
 
@@ -382,12 +470,42 @@ violations contains sprintf("Runners: Job '%s' uses self-hosted runner for PR fr
 # CONTAINER IMAGE PINNING
 # =============================================================================
 
-violations contains sprintf("Images: Job '%s' container '%s' uses 'latest' tag — pin to digest for reproducibility", [job_name, container_name]) if {
-	some job_name, job in input.jobs
-	container_name := object.get(job, ["container", "image"], "")
-	container_name != ""
-	is_latest_image(container_name)
+# The images a job runs its steps in: [job name, label, image]. `container: node:20` is short for {image: node:20}.
+_job_images contains [job_name, "container", job.container] if {
+	some job_name, job in _jobs
+	is_string(job.container)
+	job.container != ""
 }
+
+_job_images contains [job_name, "container", job.container.image] if {
+	some job_name, job in _jobs
+	is_string(job.container.image)
+	job.container.image != ""
+}
+
+_job_images contains [job_name, "action", substring(step.uses, count("docker://"), -1)] if {
+	some job_name, job in _jobs
+	some step in job.steps
+	is_string(step.uses)
+	startswith(step.uses, "docker://")
+}
+
+violations contains sprintf("Images: Job '%s' %s '%s' uses 'latest' tag — pin to digest for reproducibility", [job_name, label, image]) if {
+	some [job_name, label, image] in _job_images
+	is_latest_image(image)
+}
+
+violations contains sprintf("Evidence: job '%s' has a container that names no image (a string, or a mapping with image) — its image was not evaluated", [job_name]) if {
+	some job_name, job in _jobs
+	is_object(job)
+	container := object.get(job, "container", null)
+	container != null
+	not _names_image(container)
+}
+
+_names_image(container) if is_string(container)
+
+_names_image(container) if is_string(container.image)
 
 # `:latest`, or no tag and no digest at all (which resolves to latest).
 is_latest_image(image) if endswith(image, ":latest")
@@ -405,11 +523,9 @@ violations contains sprintf("Images: Job '%s' service '%s' uses 'latest' tag —
 	object.get(svc, "image", "") != ""
 }
 
-violations contains sprintf("Images: Job '%s' container image '%s' is from unapproved registry", [job_name, image]) if {
+violations contains sprintf("Images: Job '%s' %s image '%s' is from unapproved registry", [job_name, label, image]) if {
 	input._metadata.environment == "production"
-	some job_name, job in input.jobs
-	image := object.get(job, ["container", "image"], "")
-	image != ""
+	some [job_name, label, image] in _job_images
 	not approved_registry(image)
 }
 
@@ -432,21 +548,21 @@ has_dependency_review_step if {
 	some _job_name, job in input.jobs
 	some step in job.steps
 	step.uses
-	startswith(step.uses, "actions/dependency-review-action")
+	startswith(lower(step.uses), "actions/dependency-review-action")
 }
 
 has_dependency_review_step if {
 	some _job_name, job in input.jobs
 	some step in job.steps
 	step.uses
-	startswith(step.uses, "anchore/sbom-action")
+	startswith(lower(step.uses), "anchore/sbom-action")
 }
 
 has_dependency_review_step if {
 	some _job_name, job in input.jobs
 	some step in job.steps
 	step.uses
-	startswith(step.uses, "CycloneDX/gh-cyclonedx-action")
+	startswith(lower(step.uses), "cyclonedx/gh-cyclonedx-action")
 }
 
 # =============================================================================
