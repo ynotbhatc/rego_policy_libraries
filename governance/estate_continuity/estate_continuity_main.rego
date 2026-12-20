@@ -417,20 +417,26 @@ state_counts := {s: n |
 
 # One control per host record. Failed: a finding state, or a name that appears more than once.
 # Passed: evaluated within stale_after_hours (active or late) and not a duplicate. Not applicable:
-# retired and stopped_out_of_scope. Pending (advisory, nothing yet to judge): new, stopped,
-# retirement_incomplete. passed + failed + not applicable + pending = total.
+# retired and stopped_out_of_scope, and the hosts with nothing yet to judge (new, stopped,
+# retirement_incomplete), which pending_controls counts on their own as well.
+# passed + failed + not applicable = total.
 _failed_row(r) if r.finding
 
 _failed_row(r) if r.name in duplicate_names
 
 # A finding that belongs to no host row (no hosts supplied, hosts not an array) still fails one control.
-failed_controls := max([count([1 | some r in host_results; _failed_row(r)]), min([1, count(violation)])])
+failed_controls := max([_failed_hosts, min([1, count(violation)])])
 
-total_controls := max([count(hosts), failed_controls])
+_failed_hosts := count([1 | some r in host_results; _failed_row(r)])
 
-passed_controls := count([1 | some r in host_results; not _failed_row(r); r.state in {"active", "late"}])
+total_controls := (passed_controls + failed_controls) + not_applicable_controls
 
-not_applicable_controls := count([1 | some r in host_results; not _failed_row(r); r.state in {"retired", "stopped_out_of_scope"}])
+_judged_hosts := count([1 | some r in host_results; not _failed_row(r); r.state in {"active", "late"}])
+
+# The control failed for a finding that belongs to no host row is taken from the hosts that passed.
+passed_controls := max([0, _judged_hosts - (failed_controls - _failed_hosts)])
+
+not_applicable_controls := count([1 | some r in host_results; not _failed_row(r); r.state in {"retired", "stopped_out_of_scope"}]) + pending_controls
 
 pending_controls := count([1 | some r in host_results; not _failed_row(r); r.state in {"new", "stopped", "retirement_incomplete"}])
 

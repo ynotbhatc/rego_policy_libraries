@@ -21,3 +21,15 @@ test_unreadable_attempt_state_and_config if {
 		not _compliant("replace", "config", bad)
 	}
 }
+
+# passed + failed + not applicable = total (regrade L2: the pending hosts were in no bucket)
+test_counts_add_up if {
+	every doc in [_fx, {}, {"hosts": []}, object.union(_fx, {"config": "defaults"}), {"hosts": [{"name": "n", "in_inventory": true, "hours_since_first_seen": 1}]}, {"hosts": [null]}] {
+		r := data.estate_continuity.main.compliance_report with input as doc
+		(r.passed_controls + r.failed_controls) + r.not_applicable_controls == r.total_controls
+		r.compliant == (r.failed_controls == 0)
+	}
+	fx := data.estate_continuity.main.compliance_report with input as _fx
+	fx.total_controls == count(_fx.hosts)
+	fx.pending_controls > 0
+}
