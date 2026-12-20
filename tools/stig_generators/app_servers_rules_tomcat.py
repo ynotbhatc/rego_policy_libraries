@@ -4,7 +4,7 @@ Read by gen_app_servers.py. Every entry was written against the rule's own check
 catalogs/apache_tomcat_application_server_9.json. XML files are taken as parsed element trees (comments
 dropped, so a commented-out element is absent), never as raw text.
 """
-from gen_app_servers import R, allof, anyof, attest, fact, na, exempt, ran, U, RM
+from gen_app_servers import R, allof, anyof, attest, fact, na, exempt, ran, U, RM, P
 
 TC_CONTRACT = """
 One evaluation per Tomcat instance (CATALINA_HOME / CATALINA_BASE). XML trees are the files parsed by the
@@ -807,8 +807,67 @@ TC_PROBES = [
     ("TCAT-AS-001680", U({"tomcat": {"unit_jvm_options": JVM + ["-Dorg.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH=true"]}}), "Open"),
 ]
 
+TC_UNREADABLE = r'''
+# the parsed XML files: {path of the tree: tree}
+_xml_trees := object.union_n([
+	{["tomcat", k]: t |
+		some k in ["server_xml", "web_xml", "context_xml", "manager_context_xml", "manager_web_xml"]
+		t := input.tomcat[k]
+		t != null
+	},
+	{["tomcat", k, app]: t |
+		some k in ["app_context_xmls", "app_web_xmls"]
+		some app, t in input.tomcat[k]
+		t != null
+	},
+])
+
+# an element of a parsed tree: its tag, its attributes (an object) and its children (a list), as the contract says
+_xml_node_ok(n) if {
+	is_object(n)
+	_nonempty(n.tag)
+	is_object(n.attrs)
+	is_array(n.children)
+}
+
+_bad_xml(t) if not _xml_node_ok(t)
+
+_bad_xml(t) if {
+	walk(t, [at, children])
+	at[count(at) - 1] == "children"
+	is_array(children)
+	some c in children
+	not _xml_node_ok(c)
+}
+
+_unreadable contains path if {
+	some path, t in _xml_trees
+	_bad_xml(t)
+}
+
+_unreadable contains path if {
+	some path in [["tomcat", "webapps"], ["tomcat", "process_args"], ["tomcat", "unit_jvm_options"]]
+	_bad_name_list(path)
+}
+'''
+
+_X = ("tomcat", "server_xml", "children")
+_M = ("tomcat", "manager_web_xml", "children")
+TC_PROBES += [
+    # evidence that cannot be read: each place, as a text, without its tag and without its children
+    ("TCAT-AS-000240", P(_X + (0,), "unreadable"), "Open"),
+    ("TCAT-AS-000240", P(_X + (1, "children", 0, "children"), None), "Open"),
+    ("TCAT-AS-000240", P(_X + (1, "children", 0, "children"), "unreadable"), "Open"),
+    ("TCAT-AS-000240", P(_X + (1, "children", 0, "children", 0), "unreadable"), "Open"),
+    ("TCAT-AS-000240", P(_X + (1, "children", 0, "children", 0, "tag"), None), "Open"),
+    ("TCAT-AS-001320", P(_M + (0, "children"), None), "Open"),
+    ("TCAT-AS-001320", P(_M + (0, "children", 0, "tag"), None), "Open"),
+    ("TCAT-AS-001320", P(_M + (0,), "unreadable"), "Open"),
+]
+
 PLATFORMS = {
     "apache_tomcat_application_server_9": {
         "dir": "apache_tomcat_9", "platform": "Apache Tomcat Application Server 9", "domains": "[web-server, linux]",
-        "rules": TC_RULES, "contract": TC_CONTRACT, "helpers": TC_HELPERS, "probes": TC_PROBES, "green_base": GREEN_BASE},
+        "rules": TC_RULES, "contract": TC_CONTRACT, "helpers": TC_HELPERS, "probes": TC_PROBES, "green_base": GREEN_BASE,
+        "unreadable": TC_UNREADABLE},
 }

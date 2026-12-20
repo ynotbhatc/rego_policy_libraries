@@ -99,6 +99,7 @@ _collected(path) if {
 	v != null
 	_entries_filled(v)
 	_not_hollow(v)
+	not _holds_unreadable(path)
 }
 
 # a non-empty object holds at least one value that is not null
@@ -254,6 +255,32 @@ compliant := _compliant
 violations := _violations
 """
 
+# Added for a platform that declares the shape of its evidence (cfg["unreadable"]): an entry that cannot be read is
+# never dropped by the rule that looks through the list, the whole fact counts as not collected.
+UNREADABLE = r'''
+# evidence that was collected and cannot be read (a text where the contract has an entry, an entry without its
+# name, text where it has a list) counts as not collected: every rule that lists the fact, or a part of it, is Open
+_holds_unreadable(path) if {
+	some u in _unreadable
+	n := min([count(path), count(u)])
+	array.slice(path, 0, n) == array.slice(u, 0, n)
+}
+
+_not_a_list(path) if {
+	v := object.get(input, path, null)
+	v != null
+	not is_array(v)
+}
+
+# lists of names: a list, and every member a text that is not blank
+_bad_name_list(path) if _not_a_list(path)
+
+_bad_name_list(path) if {
+	some n in object.get(input, path, [])
+	not _nonempty(n)
+}
+'''
+
 
 def evlist(ev):
     return "[" + ", ".join(json.dumps(list(e)) for e in ev) + "]"
@@ -291,7 +318,10 @@ def emit(key, cfg):
                     "# input.attest.<key> is true; Not_Applicable only on the NA clause's own explicit evidence.",
                     "#", "# Input contract:"]
     lines += ["#   " + l.rstrip() if l.strip() else "#" for l in cfg["contract"].strip("\n").split("\n")]
-    lines += ["", "import rego.v1", HELPERS.rstrip(), ""]
+    shared = HELPERS if cfg.get("unreadable") else HELPERS.replace("\tnot _holds_unreadable(path)\n", "")
+    lines += ["", "import rego.v1", shared.rstrip(), ""]
+    if cfg.get("unreadable"):
+        lines += [UNREADABLE.strip("\n"), "", cfg["unreadable"].strip("\n"), ""]
     if cfg.get("helpers"):
         lines += [cfg["helpers"].strip("\n"), ""]
     finds, green, tests = [], json.loads(json.dumps(cfg.get("green_base", {}))), []
@@ -427,6 +457,12 @@ def U(patch):
     return f"object.union(green_fixture, {json.dumps(patch)})"
 
 
+def P(path, value):
+    """The green fixture with the value at <path> (a tuple) replaced."""
+    ptr = "/" + "/".join(str(x).replace("~", "~0").replace("/", "~1") for x in path)
+    return f'json.patch(green_fixture, [{json.dumps({"op": "replace", "path": ptr, "value": value})}])'
+
+
 def RM(paths, patch=None):
     base = f"json.remove(green_fixture, {json.dumps([list(p) for p in paths])})"
     return base if patch is None else f"object.union({base}, {json.dumps(patch)})"
@@ -444,8 +480,8 @@ def platforms():
 
 
 if __name__ == "__main__":
-    P = platforms()
-    for key in (sys.argv[1:] or list(P)):
-        if key not in P:
-            raise SystemExit(f"unknown platform {key}; known: {', '.join(P)}")
-        emit(key, P[key])
+    known = platforms()
+    for key in (sys.argv[1:] or list(known)):
+        if key not in known:
+            raise SystemExit(f"unknown platform {key}; known: {', '.join(known)}")
+        emit(key, known[key])

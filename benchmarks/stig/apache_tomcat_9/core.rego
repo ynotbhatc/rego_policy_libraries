@@ -83,6 +83,7 @@ _collected(path) if {
 	v != null
 	_entries_filled(v)
 	_not_hollow(v)
+	not _holds_unreadable(path)
 }
 
 # a non-empty object holds at least one value that is not null
@@ -169,6 +170,70 @@ _nologin_shell(s) if s in {"/sbin/nologin", "/usr/sbin/nologin", "/bin/false", "
 _as_list(x) := x if is_array(x)
 
 _as_list(x) := [x] if not is_array(x)
+
+# evidence that was collected and cannot be read (a text where the contract has an entry, an entry without its
+# name, text where it has a list) counts as not collected: every rule that lists the fact, or a part of it, is Open
+_holds_unreadable(path) if {
+	some u in _unreadable
+	n := min([count(path), count(u)])
+	array.slice(path, 0, n) == array.slice(u, 0, n)
+}
+
+_not_a_list(path) if {
+	v := object.get(input, path, null)
+	v != null
+	not is_array(v)
+}
+
+# lists of names: a list, and every member a text that is not blank
+_bad_name_list(path) if _not_a_list(path)
+
+_bad_name_list(path) if {
+	some n in object.get(input, path, [])
+	not _nonempty(n)
+}
+
+# the parsed XML files: {path of the tree: tree}
+_xml_trees := object.union_n([
+	{["tomcat", k]: t |
+		some k in ["server_xml", "web_xml", "context_xml", "manager_context_xml", "manager_web_xml"]
+		t := input.tomcat[k]
+		t != null
+	},
+	{["tomcat", k, app]: t |
+		some k in ["app_context_xmls", "app_web_xmls"]
+		some app, t in input.tomcat[k]
+		t != null
+	},
+])
+
+# an element of a parsed tree: its tag, its attributes (an object) and its children (a list), as the contract says
+_xml_node_ok(n) if {
+	is_object(n)
+	_nonempty(n.tag)
+	is_object(n.attrs)
+	is_array(n.children)
+}
+
+_bad_xml(t) if not _xml_node_ok(t)
+
+_bad_xml(t) if {
+	walk(t, [at, children])
+	at[count(at) - 1] == "children"
+	is_array(children)
+	some c in children
+	not _xml_node_ok(c)
+}
+
+_unreadable contains path if {
+	some path, t in _xml_trees
+	_bad_xml(t)
+}
+
+_unreadable contains path if {
+	some path in [["tomcat", "webapps"], ["tomcat", "process_args"], ["tomcat", "unit_jvm_options"]]
+	_bad_name_list(path)
+}
 
 # ── Tomcat helpers ──────────────────────────────────────────────────────────────────────────────
 # every element with <tag> anywhere in a parsed XML tree

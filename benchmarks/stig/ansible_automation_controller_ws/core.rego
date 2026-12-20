@@ -88,6 +88,7 @@ _collected(path) if {
 	v != null
 	_entries_filled(v)
 	_not_hollow(v)
+	not _holds_unreadable(path)
 }
 
 # a non-empty object holds at least one value that is not null
@@ -174,6 +175,89 @@ _nologin_shell(s) if s in {"/sbin/nologin", "/usr/sbin/nologin", "/bin/false", "
 _as_list(x) := x if is_array(x)
 
 _as_list(x) := [x] if not is_array(x)
+
+# evidence that was collected and cannot be read (a text where the contract has an entry, an entry without its
+# name, text where it has a list) counts as not collected: every rule that lists the fact, or a part of it, is Open
+_holds_unreadable(path) if {
+	some u in _unreadable
+	n := min([count(path), count(u)])
+	array.slice(path, 0, n) == array.slice(u, 0, n)
+}
+
+_not_a_list(path) if {
+	v := object.get(input, path, null)
+	v != null
+	not is_array(v)
+}
+
+# lists of names: a list, and every member a text that is not blank
+_bad_name_list(path) if _not_a_list(path)
+
+_bad_name_list(path) if {
+	some n in object.get(input, path, [])
+	not _nonempty(n)
+}
+
+_unreadable contains path if {
+	some path in [["nginx", "directives"], ["nginx", "servers"], ["nginx", "mime_types"], ["host", "fstab"]]
+	_not_a_list(path)
+}
+
+_unreadable contains ["nginx", "directives", i] if {
+	some i, d in input.nginx.directives
+	not _directive_ok(d)
+}
+
+_directive_ok(d) if {
+	is_object(d)
+	_nonempty(d.directive)
+	is_array(d.args)
+}
+
+# a server block: its listen directives are lists of arguments ([["192.0.2.10:443", "ssl"]])
+_unreadable contains ["nginx", "servers", i] if {
+	some i, s in input.nginx.servers
+	not _server_ok(s)
+}
+
+_server_ok(s) if {
+	is_object(s)
+	is_array(s.listen)
+	every l in s.listen {
+		is_array(l)
+		every a in l {
+			is_string(a)
+		}
+	}
+}
+
+_unreadable contains ["nginx", "mime_types", i] if {
+	some i, m in input.nginx.mime_types
+	not _mime_ok(m)
+}
+
+_mime_ok(m) if {
+	_nonempty(m.type)
+	is_array(m.extensions)
+	every e in m.extensions {
+		_nonempty(e)
+	}
+}
+
+_unreadable contains ["host", "fstab", i] if {
+	some i, e in input.host.fstab
+	not _fstab_ok(e)
+}
+
+_fstab_ok(e) if {
+	_nonempty(e.src)
+	_nonempty(e.mountpoint)
+}
+
+_unreadable contains ["controller", "databases", alias] if {
+	some alias, c in input.controller.databases
+	not is_object(c)
+}
 
 # ── Automation Controller helpers ──────────────────────────────────────────────────────────────
 _ws(s) := trim_space(regex.replace(s, `\s+`, " "))

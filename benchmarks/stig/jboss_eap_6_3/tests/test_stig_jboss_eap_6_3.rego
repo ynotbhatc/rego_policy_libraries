@@ -1614,3 +1614,28 @@ test_differential_46_r_jbos_as_000735 if {
 	f := data.stig.jboss_eap_6_3.core.finding_r_jbos_as_000735 with input as object.union(green_fixture, {"jboss": {"profiles": {"standalone": {"web_connectors": {"https": {"scheme": "https", "ssl": {"protocol": "TLSv1.2", "cipher_suite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_RSA_WITH_AES_256_CBC_SHA256"}}}, "jmx_remoting_connector": false, "root_logger_level": "INFO", "syslog_handlers": [], "periodic_rotating_file_handlers": ["FILE"]}}}, "attest": {"jboss_rotated_logs_transferred_weekly": false}})
 	f.status == "Open"
 }
+
+test_differential_47_r_jbos_as_000505 if {
+	f := data.stig.jboss_eap_6_3.core.finding_r_jbos_as_000505 with input as json.patch(green_fixture, [{"op": "replace", "path": "/jboss/profiles/standalone/syslog_handlers", "value": "unreadable"}])
+	f.status == "Open"
+}
+
+test_differential_48_r_jbos_as_000505 if {
+	f := data.stig.jboss_eap_6_3.core.finding_r_jbos_as_000505 with input as json.patch(green_fixture, [{"op": "replace", "path": "/jboss/profiles/standalone/syslog_handlers", "value": {"0": "SYSLOG"}}])
+	f.status == "Open"
+}
+
+test_differential_49_r_jbos_as_000235 if {
+	f := data.stig.jboss_eap_6_3.core.finding_r_jbos_as_000235 with input as json.patch(green_fixture, [{"op": "replace", "path": "/jboss/home_entries/0", "value": ""}])
+	f.status == "Open"
+}
+
+test_differential_50_r_jbos_as_000285 if {
+	f := data.stig.jboss_eap_6_3.core.finding_r_jbos_as_000285 with input as json.patch(green_fixture, [{"op": "replace", "path": "/jboss/process_args/0", "value": ""}])
+	f.status == "Open"
+}
+
+test_differential_51_r_jbos_as_000230 if {
+	f := data.stig.jboss_eap_6_3.core.finding_r_jbos_as_000230 with input as json.patch(green_fixture, [{"op": "replace", "path": "/host/sudo_privileged_users/0", "value": ""}])
+	f.status == "Open"
+}

@@ -1310,3 +1310,48 @@ test_differential_43_r_apws_at_000950 if {
 	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000950 with input as object.union(green_fixture, {"host": {"getent_passwd": {"root": ["x", "0", "0", "root", "/root", "/bin/bash"], "nginx": ["x", "990", "988", "", "/var/lib/nginx", "/usr/sbin/nologin"], "awx": ["x", "991", "989", "", "/var/lib/awx", "/bin/bash"]}}})
 	f.status == "Not_a_Finding"
 }
+
+test_differential_44_r_apws_at_000850 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000850 with input as json.patch(green_fixture, [{"op": "replace", "path": "/nginx/servers/0/listen", "value": "unreadable"}])
+	f.status == "Open"
+}
+
+test_differential_45_r_apws_at_000850 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000850 with input as json.patch(green_fixture, [{"op": "replace", "path": "/nginx/servers/1/listen/0", "value": "192.0.2.10:443 ssl"}])
+	f.status == "Open"
+}
+
+test_differential_46_r_apws_at_000310 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000310 with input as json.patch(green_fixture, [{"op": "replace", "path": "/nginx/mime_types/1/extensions/0", "value": ""}])
+	f.status == "Open"
+}
+
+test_differential_47_r_apws_at_000590 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000590 with input as json.patch(green_fixture, [{"op": "replace", "path": "/host/fstab/0/mountpoint", "value": null}])
+	f.status == "Open"
+}
+
+test_differential_48_r_apws_at_000590 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000590 with input as json.patch(green_fixture, [{"op": "replace", "path": "/host/fstab/0", "value": "unreadable"}])
+	f.status == "Open"
+}
+
+test_differential_49_r_apws_at_000030 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000030 with input as json.patch(green_fixture, [{"op": "replace", "path": "/nginx/directives/0/directive", "value": null}])
+	f.status == "Open"
+}
+
+test_differential_50_r_apws_at_000030 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000030 with input as json.patch(green_fixture, [{"op": "replace", "path": "/nginx/directives/0", "value": "unreadable"}])
+	f.status == "Open"
+}
+
+test_differential_51_r_apws_at_000030 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000030 with input as json.patch(green_fixture, [{"op": "replace", "path": "/controller/databases/default", "value": "unreadable"}])
+	f.status == "Open"
+}
+
+test_differential_52_r_apws_at_000030 if {
+	f := data.stig.ansible_automation_controller_ws.core.finding_r_apws_at_000030 with input as json.patch(green_fixture, [{"op": "replace", "path": "/controller/databases/default", "value": [{"HOST": "db.example.com"}]}])
+	f.status == "Open"
+}

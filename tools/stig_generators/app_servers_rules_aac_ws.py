@@ -4,7 +4,7 @@ Read by gen_app_servers.py. Every entry was written against the rule's own check
 catalogs/rh_ansible_automation_controller_ws.json. Controller settings and host facts share the shapes of the
 Application Server STIG (app_servers_rules_aac.py); the NGINX facts are a parsed `nginx -T` / `nginx -V`.
 """
-from gen_app_servers import R, allof, anyof, attest, fact, ran, U, RM
+from gen_app_servers import R, allof, anyof, attest, fact, ran, U, RM, P
 from app_servers_rules_aac import AS_HELPERS
 
 WS_CONTRACT = """
@@ -456,9 +456,85 @@ WS_PROBES = [
     ("APWS-AT-000950", U({"host": {"getent_passwd": {**GETENT, "nginx": ["x", "990", "988", "", "/var/lib/nginx", "/usr/sbin/nologin"]}}}), "Not_a_Finding"),
 ]
 
+WS_UNREADABLE = r'''
+_unreadable contains path if {
+	some path in [["nginx", "directives"], ["nginx", "servers"], ["nginx", "mime_types"], ["host", "fstab"]]
+	_not_a_list(path)
+}
+
+_unreadable contains ["nginx", "directives", i] if {
+	some i, d in input.nginx.directives
+	not _directive_ok(d)
+}
+
+_directive_ok(d) if {
+	is_object(d)
+	_nonempty(d.directive)
+	is_array(d.args)
+}
+
+# a server block: its listen directives are lists of arguments ([["192.0.2.10:443", "ssl"]])
+_unreadable contains ["nginx", "servers", i] if {
+	some i, s in input.nginx.servers
+	not _server_ok(s)
+}
+
+_server_ok(s) if {
+	is_object(s)
+	is_array(s.listen)
+	every l in s.listen {
+		is_array(l)
+		every a in l {
+			is_string(a)
+		}
+	}
+}
+
+_unreadable contains ["nginx", "mime_types", i] if {
+	some i, m in input.nginx.mime_types
+	not _mime_ok(m)
+}
+
+_mime_ok(m) if {
+	_nonempty(m.type)
+	is_array(m.extensions)
+	every e in m.extensions {
+		_nonempty(e)
+	}
+}
+
+_unreadable contains ["host", "fstab", i] if {
+	some i, e in input.host.fstab
+	not _fstab_ok(e)
+}
+
+_fstab_ok(e) if {
+	_nonempty(e.src)
+	_nonempty(e.mountpoint)
+}
+
+_unreadable contains ["controller", "databases", alias] if {
+	some alias, c in input.controller.databases
+	not is_object(c)
+}
+'''
+
+WS_PROBES += [
+    # evidence that cannot be read
+    ("APWS-AT-000850", P(("nginx", "servers", 0, "listen"), "unreadable"), "Open"),
+    ("APWS-AT-000850", P(("nginx", "servers", 1, "listen", 0), "192.0.2.10:443 ssl"), "Open"),
+    ("APWS-AT-000310", P(("nginx", "mime_types", 1, "extensions", 0), ""), "Open"),
+    ("APWS-AT-000590", P(("host", "fstab", 0, "mountpoint"), None), "Open"),
+    ("APWS-AT-000590", P(("host", "fstab", 0), "unreadable"), "Open"),
+    ("APWS-AT-000030", P(("nginx", "directives", 0, "directive"), None), "Open"),
+    ("APWS-AT-000030", P(("nginx", "directives", 0), "unreadable"), "Open"),
+    ("APWS-AT-000030", P(("controller", "databases", "default"), "unreadable"), "Open"),
+    ("APWS-AT-000030", P(("controller", "databases", "default"), [{"HOST": "db.example.com"}]), "Open"),
+]
+
 PLATFORMS = {
     "rh_ansible_automation_controller_ws": {
         "dir": "ansible_automation_controller_ws", "platform": "Red Hat Ansible Automation Controller (NGINX Web Server)",
         "domains": "[aap, ansible, web-server]", "rules": WS_RULES, "contract": WS_CONTRACT, "helpers": WS_HELPERS,
-        "probes": WS_PROBES},
+        "probes": WS_PROBES, "unreadable": WS_UNREADABLE},
 }

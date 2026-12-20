@@ -2365,3 +2365,43 @@ test_differential_59_r_tcat_as_001680 if {
 	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001680 with input as object.union(green_fixture, {"tomcat": {"unit_jvm_options": ["-Dorg.apache.catalina.connector.RECYCLE_FACADES=true", "-Dorg.apache.catalina.STRICT_SERVLET_COMPLIANCE=true", "-Dorg.apache.catalina.connector.Response.ENFORCE_ENCODING_IN_GET_WRITER=true", "-Dcom.sun.management.jmxremote", "-Dcom.sun.management.jmxremote.authenticate=true", "-Dcom.sun.management.jmxremote.ssl=true", "-Dcom.sun.management.jmxremote.host=192.0.2.30", "-Djavax.net.ssl.trustStore=/opt/tomcat/conf/truststore.jks", "-Dorg.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH=true"]}})
 	f.status == "Open"
 }
+
+test_differential_60_r_tcat_as_000240 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000240 with input as json.patch(green_fixture, [{"op": "replace", "path": "/tomcat/server_xml/children/0", "value": "unreadable"}])
+	f.status == "Open"
+}
+
+test_differential_61_r_tcat_as_000240 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000240 with input as json.patch(green_fixture, [{"op": "replace", "path": "/tomcat/server_xml/children/1/children/0/children", "value": null}])
+	f.status == "Open"
+}
+
+test_differential_62_r_tcat_as_000240 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000240 with input as json.patch(green_fixture, [{"op": "replace", "path": "/tomcat/server_xml/children/1/children/0/children", "value": "unreadable"}])
+	f.status == "Open"
+}
+
+test_differential_63_r_tcat_as_000240 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000240 with input as json.patch(green_fixture, [{"op": "replace", "path": "/tomcat/server_xml/children/1/children/0/children/0", "value": "unreadable"}])
+	f.status == "Open"
+}
+
+test_differential_64_r_tcat_as_000240 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_000240 with input as json.patch(green_fixture, [{"op": "replace", "path": "/tomcat/server_xml/children/1/children/0/children/0/tag", "value": null}])
+	f.status == "Open"
+}
+
+test_differential_65_r_tcat_as_001320 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001320 with input as json.patch(green_fixture, [{"op": "replace", "path": "/tomcat/manager_web_xml/children/0/children", "value": null}])
+	f.status == "Open"
+}
+
+test_differential_66_r_tcat_as_001320 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001320 with input as json.patch(green_fixture, [{"op": "replace", "path": "/tomcat/manager_web_xml/children/0/children/0/tag", "value": null}])
+	f.status == "Open"
+}
+
+test_differential_67_r_tcat_as_001320 if {
+	f := data.stig.apache_tomcat_9.core.finding_r_tcat_as_001320 with input as json.patch(green_fixture, [{"op": "replace", "path": "/tomcat/manager_web_xml/children/0", "value": "unreadable"}])
+	f.status == "Open"
+}

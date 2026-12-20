@@ -5,7 +5,7 @@ catalogs/jboss_eap_6_3.json. Most checks run jboss-cli `ls` / `:read-resource` q
 query results, normalised by the collector across standalone (/core-service=management, /subsystem=...) and
 managed-domain (/host=master/core-service=management, /profile=<p>/subsystem=...) addressing.
 """
-from gen_app_servers import R, allof, anyof, attest, fact, na, exempt, ran, U, RM
+from gen_app_servers import R, allof, anyof, attest, fact, na, exempt, ran, U, RM, P
 
 JB_CONTRACT = """
 One evaluation per JBoss EAP 6.3 server (standalone) or host controller (managed domain). Query results come
@@ -536,10 +536,34 @@ JB_PROBES = [
     ("JBOS-AS-000735", U({"jboss": {"profiles": {"standalone": {**PROFILE, "syslog_handlers": []}}}, "attest": {"jboss_rotated_logs_transferred_weekly": False}}), "Open"),
 ]
 
+JB_UNREADABLE = r'''
+_unreadable contains path if {
+	some path in [["jboss", "process_args"], ["jboss", "home_entries"], ["host", "sudo_privileged_users"]]
+	_bad_name_list(path)
+}
+
+_unreadable contains path if {
+	some profile, _ in input.jboss.profiles
+	some k in ["syslog_handlers", "periodic_rotating_file_handlers"]
+	path := ["jboss", "profiles", profile, k]
+	_bad_name_list(path)
+}
+'''
+
+JB_PROBES += [
+    # evidence that cannot be read
+    ("JBOS-AS-000505", P(("jboss", "profiles", "standalone", "syslog_handlers"), "unreadable"), "Open"),
+    ("JBOS-AS-000505", P(("jboss", "profiles", "standalone", "syslog_handlers"), {"0": "SYSLOG"}), "Open"),
+    ("JBOS-AS-000235", P(("jboss", "home_entries", 0), ""), "Open"),
+    ("JBOS-AS-000285", P(("jboss", "process_args", 0), ""), "Open"),
+    ("JBOS-AS-000230", P(("host", "sudo_privileged_users", 0), ""), "Open"),
+]
+
 PLATFORMS = {
     "jboss_eap_6_3": {
         "dir": "jboss_eap_6_3", "platform": "JBoss Enterprise Application Platform 6.3", "domains": "[web-server, linux]",
-        "rules": JB_RULES, "contract": JB_CONTRACT, "helpers": JB_HELPERS, "probes": JB_PROBES, "green_base": GREEN_BASE},
+        "rules": JB_RULES, "contract": JB_CONTRACT, "helpers": JB_HELPERS, "probes": JB_PROBES, "green_base": GREEN_BASE,
+        "unreadable": JB_UNREADABLE},
 }
 
 JB_RULES["JBOS-AS-000015"]["bad_expr"] = RM([("jboss", "profiles", "standalone", "web_connectors", "https")])
