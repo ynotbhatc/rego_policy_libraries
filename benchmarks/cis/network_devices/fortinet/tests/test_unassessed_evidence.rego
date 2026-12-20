@@ -35,3 +35,27 @@ test_all_null_facts_report_counts_no_unassessed_control_as_passed if {
 	r.failed_controls >= 1
 	r.passed_controls == 0
 }
+
+# FortiOS leaves default values out of `show`: a policy without action is a deny policy, and a local-in policy id sent
+# as text is still a policy; neither is evidence that was not collected
+test_policy_without_action_and_text_policy_id_are_readable if {
+	pols := [object.remove(p, ["action"]) | some p in fixture.fortigate_config.firewall.policy]
+	lip := [object.union(p, {"policyid": "7"}) | some p in fixture.fortigate_config.firewall.local_in_policy]
+	inp := json.patch(fixture, [
+		{"op": "replace", "path": "/fortigate_config/firewall/policy", "value": pols},
+		{"op": "replace", "path": "/fortigate_config/firewall/local_in_policy", "value": lip},
+	])
+	r := data.cis_fortinet_fortigate.compliance_report with input as inp
+	every v in r.violations {
+		not contains(v, "firewall.policy not collected")
+		not contains(v, "local_in_policy not collected")
+	}
+}
+
+test_policy_with_a_null_action_is_not_readable if {
+	pols := [object.union(p, {"action": null}) | some p in fixture.fortigate_config.firewall.policy]
+	inp := json.patch(fixture, [{"op": "replace", "path": "/fortigate_config/firewall/policy", "value": pols}])
+	r := data.cis_fortinet_fortigate.compliance_report with input as inp
+	some v in r.violations
+	contains(v, "firewall.policy not collected")
+}

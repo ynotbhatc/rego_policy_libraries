@@ -275,7 +275,18 @@ _collected(path) if object.get(input, path, null) != null
 # Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
 # boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
 # a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
-_config_readable if count(_unreadable_paths) == 0
+_config_readable if {
+	is_object(input.config)
+	count(_unreadable_paths) == 0
+}
+
+# a config that is present but is not an object (a string, a list) is itself unreadable; an absent or null config is
+# "evidence missing" in every rule
+_unreadable_paths contains "config" if {
+	c := object.get(input, "config", null)
+	c != null
+	not is_object(c)
+}
 
 _unreadable_paths contains _cfg_path(p, k) if {
 	is_object(input.config)
@@ -339,6 +350,47 @@ _unreadable_element(x, v) if {
 _ident_ok(v) if {
 	is_string(v)
 	v != ""
+}
+
+# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
+# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
+# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
+# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
+_value_list_keys := {__VALUE_LIST_KEYS__}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	count(p) > 0
+	p[count(p) - 1] in _value_list_keys
+	is_array(x)
+	some i, v in x
+	not _value_ok(v)
+}
+
+_value_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+_value_ok(v) if is_number(v)
+
+_value_ok(v) if {
+	is_object(v)
+	_ident_ok(object.get(v, "name", null))
+}
+
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "list_name", null))
+}
+
+# route-filter and source-address-filter entries carry their prefix as "address"
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "address", null))
 }
 
 _ident_ok(v) if is_number(v)

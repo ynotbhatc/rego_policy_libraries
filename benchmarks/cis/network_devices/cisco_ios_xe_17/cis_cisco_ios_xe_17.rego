@@ -1829,6 +1829,7 @@ default e_2_4_1 := false
 e_2_4_1 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 	is_array(input.ios_xe_config.sections)
 }
 
@@ -1860,6 +1861,7 @@ default e_2_4_2 := false
 e_2_4_2 if {
 	is_array(input.ios_xe_config.lines)
 	count(input.ios_xe_config.lines) > 0
+	every l in input.ios_xe_config.lines { is_string(l) }
 	is_array(input.ios_xe_config.sections)
 }
 

@@ -54,7 +54,18 @@ _collected(path) if object.get(input, path, null) != null
 # Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
 # boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
 # a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
-_config_readable if count(_unreadable_paths) == 0
+_config_readable if {
+	is_object(input.config)
+	count(_unreadable_paths) == 0
+}
+
+# a config that is present but is not an object (a string, a list) is itself unreadable; an absent or null config is
+# "evidence missing" in every rule
+_unreadable_paths contains "config" if {
+	c := object.get(input, "config", null)
+	c != null
+	not is_object(c)
+}
 
 _unreadable_paths contains _cfg_path(p, k) if {
 	is_object(input.config)
@@ -119,6 +130,49 @@ _ident_ok(v) if {
 	is_string(v)
 	v != ""
 }
+
+# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
+# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
+# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
+# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
+_value_list_keys := {"attacks", "authentication-order", "custom-attacks", "destination-address", "match", "member", "predefined-attack-groups", "source-address", "trusted-key"}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	count(p) > 0
+	p[count(p) - 1] in _value_list_keys
+	is_array(x)
+	some i, v in x
+	not _value_ok(v)
+}
+
+_value_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+_value_ok(v) if is_number(v)
+
+_value_ok(v) if {
+	is_object(v)
+	_ident_ok(object.get(v, "name", null))
+}
+
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "list_name", null))
+}
+
+# route-filter and source-address-filter entries carry their prefix as "address"
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "address", null))
+}
+
+_ident_ok(v) if is_number(v)
 
 _ident_ok(v) if is_number(v)
 
@@ -625,7 +679,10 @@ else := "Not_a_Finding" if r_jusx_ip_000001
 
 else := "Open"
 
-detail_r_jusx_ip_000001 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000001", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000001 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000001", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000001: Not_a_Finding" if r_jusx_ip_000001
 
@@ -659,7 +716,10 @@ else := "Not_a_Finding" if r_jusx_ip_000002
 
 else := "Open"
 
-detail_r_jusx_ip_000002 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000002", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000002 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000002", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000002: Not_a_Finding" if r_jusx_ip_000002
 
@@ -697,7 +757,10 @@ else := "Not_a_Finding" if r_jusx_ip_000003
 
 else := "Open"
 
-detail_r_jusx_ip_000003 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000003", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000003 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000003", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000003: Not_a_Finding" if r_jusx_ip_000003
 
@@ -735,7 +798,10 @@ else := "Not_a_Finding" if r_jusx_ip_000004
 
 else := "Open"
 
-detail_r_jusx_ip_000004 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000004", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000004 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000004", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000004: Not_a_Finding" if r_jusx_ip_000004
 
@@ -773,7 +839,10 @@ else := "Not_a_Finding" if r_jusx_ip_000005
 
 else := "Open"
 
-detail_r_jusx_ip_000005 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000005", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000005 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000005", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000005: Not_a_Finding" if r_jusx_ip_000005
 
@@ -810,7 +879,10 @@ else := "Not_a_Finding" if r_jusx_ip_000006
 
 else := "Open"
 
-detail_r_jusx_ip_000006 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000006", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000006 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000006", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000006: Not_a_Finding" if r_jusx_ip_000006
 
@@ -847,7 +919,10 @@ else := "Not_a_Finding" if r_jusx_ip_000007
 
 else := "Open"
 
-detail_r_jusx_ip_000007 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000007", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000007 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000007", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000007: Not_a_Finding" if r_jusx_ip_000007
 
@@ -884,7 +959,10 @@ else := "Not_a_Finding" if r_jusx_ip_000008
 
 else := "Open"
 
-detail_r_jusx_ip_000008 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000008", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000008 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000008", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000008: Not_a_Finding" if r_jusx_ip_000008
 
@@ -927,7 +1005,10 @@ else := "Not_a_Finding" if r_jusx_ip_000009
 
 else := "Open"
 
-detail_r_jusx_ip_000009 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000009", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000009 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000009", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000009: Not_a_Finding" if r_jusx_ip_000009
 
@@ -961,7 +1042,10 @@ else := "Not_a_Finding" if r_jusx_ip_000010
 
 else := "Open"
 
-detail_r_jusx_ip_000010 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000010", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000010 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000010", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000010: Not_a_Finding" if r_jusx_ip_000010
 
@@ -1000,7 +1084,10 @@ else := "Not_a_Finding" if r_jusx_ip_000011
 
 else := "Open"
 
-detail_r_jusx_ip_000011 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000011", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000011 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000011", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000011: Not_a_Finding" if r_jusx_ip_000011
 
@@ -1039,7 +1126,10 @@ else := "Not_a_Finding" if r_jusx_ip_000012
 
 else := "Open"
 
-detail_r_jusx_ip_000012 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000012", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000012 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000012", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000012: Not_a_Finding" if r_jusx_ip_000012
 
@@ -1078,7 +1168,10 @@ else := "Not_a_Finding" if r_jusx_ip_000013
 
 else := "Open"
 
-detail_r_jusx_ip_000013 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000013", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000013 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000013", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000013: Not_a_Finding" if r_jusx_ip_000013
 
@@ -1116,7 +1209,10 @@ else := "Not_a_Finding" if r_jusx_ip_000014
 
 else := "Open"
 
-detail_r_jusx_ip_000014 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000014", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000014 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000014", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000014: Not_a_Finding" if r_jusx_ip_000014
 
@@ -1154,7 +1250,10 @@ else := "Not_a_Finding" if r_jusx_ip_000015
 
 else := "Open"
 
-detail_r_jusx_ip_000015 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000015", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000015 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000015", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000015: Not_a_Finding" if r_jusx_ip_000015
 
@@ -1192,7 +1291,10 @@ else := "Not_a_Finding" if r_jusx_ip_000016
 
 else := "Open"
 
-detail_r_jusx_ip_000016 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000016", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000016 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000016", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000016: Not_a_Finding" if r_jusx_ip_000016
 
@@ -1229,7 +1331,10 @@ else := "Not_a_Finding" if r_jusx_ip_000017
 
 else := "Open"
 
-detail_r_jusx_ip_000017 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000017", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000017 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000017", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000017: Not_a_Finding" if r_jusx_ip_000017
 
@@ -1266,7 +1371,10 @@ else := "Not_a_Finding" if r_jusx_ip_000018
 
 else := "Open"
 
-detail_r_jusx_ip_000018 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000018", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000018 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000018", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000018: Not_a_Finding" if r_jusx_ip_000018
 
@@ -1304,7 +1412,10 @@ else := "Not_a_Finding" if r_jusx_ip_000019
 
 else := "Open"
 
-detail_r_jusx_ip_000019 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000019", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000019 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000019", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000019: Not_a_Finding" if r_jusx_ip_000019
 
@@ -1343,7 +1454,10 @@ else := "Not_a_Finding" if r_jusx_ip_000023
 
 else := "Open"
 
-detail_r_jusx_ip_000023 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000023", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000023 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000023", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000023: Not_a_Finding" if r_jusx_ip_000023
 
@@ -1382,7 +1496,10 @@ else := "Not_a_Finding" if r_jusx_ip_000024
 
 else := "Open"
 
-detail_r_jusx_ip_000024 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000024", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000024 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000024", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000024: Not_a_Finding" if r_jusx_ip_000024
 
@@ -1418,7 +1535,10 @@ else := "Not_a_Finding" if r_jusx_ip_000025
 
 else := "Open"
 
-detail_r_jusx_ip_000025 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000025", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000025 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000025", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000025: Not_a_Finding" if r_jusx_ip_000025
 
@@ -1453,7 +1573,10 @@ else := "Not_a_Finding" if r_jusx_ip_000026
 
 else := "Open"
 
-detail_r_jusx_ip_000026 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000026", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000026 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000026", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000026: Not_a_Finding" if r_jusx_ip_000026
 
@@ -1489,7 +1612,10 @@ else := "Not_a_Finding" if r_jusx_ip_000027
 
 else := "Open"
 
-detail_r_jusx_ip_000027 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000027", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000027 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000027", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000027: Not_a_Finding" if r_jusx_ip_000027
 
@@ -1527,7 +1653,10 @@ else := "Not_a_Finding" if r_jusx_ip_000028
 
 else := "Open"
 
-detail_r_jusx_ip_000028 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000028", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000028 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000028", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000028: Not_a_Finding" if r_jusx_ip_000028
 
@@ -1565,7 +1694,10 @@ else := "Not_a_Finding" if r_jusx_ip_000029
 
 else := "Open"
 
-detail_r_jusx_ip_000029 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000029", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000029 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000029", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000029: Not_a_Finding" if r_jusx_ip_000029
 
@@ -1599,7 +1731,10 @@ else := "Not_a_Finding" if r_jusx_ip_000030
 
 else := "Open"
 
-detail_r_jusx_ip_000030 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000030", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000030 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000030", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000030: Not_a_Finding" if r_jusx_ip_000030
 
@@ -1640,7 +1775,10 @@ else := "Not_a_Finding" if r_jusx_ip_000031
 
 else := "Open"
 
-detail_r_jusx_ip_000031 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000031", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_jusx_ip_000031 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-IP-000031", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUSX-IP-000031: Not_a_Finding" if r_jusx_ip_000031
 

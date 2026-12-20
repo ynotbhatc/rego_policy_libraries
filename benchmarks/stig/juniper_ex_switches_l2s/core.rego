@@ -75,7 +75,18 @@ _collected(path) if object.get(input, path, null) != null
 # Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
 # boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
 # a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
-_config_readable if count(_unreadable_paths) == 0
+_config_readable if {
+	is_object(input.config)
+	count(_unreadable_paths) == 0
+}
+
+# a config that is present but is not an object (a string, a list) is itself unreadable; an absent or null config is
+# "evidence missing" in every rule
+_unreadable_paths contains "config" if {
+	c := object.get(input, "config", null)
+	c != null
+	not is_object(c)
+}
 
 _unreadable_paths contains _cfg_path(p, k) if {
 	is_object(input.config)
@@ -140,6 +151,49 @@ _ident_ok(v) if {
 	is_string(v)
 	v != ""
 }
+
+# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
+# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
+# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
+# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
+_value_list_keys := {"authentication-order", "destination-address", "member", "source-address", "trusted-key"}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	count(p) > 0
+	p[count(p) - 1] in _value_list_keys
+	is_array(x)
+	some i, v in x
+	not _value_ok(v)
+}
+
+_value_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+_value_ok(v) if is_number(v)
+
+_value_ok(v) if {
+	is_object(v)
+	_ident_ok(object.get(v, "name", null))
+}
+
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "list_name", null))
+}
+
+# route-filter and source-address-filter entries carry their prefix as "address"
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "address", null))
+}
+
+_ident_ok(v) if is_number(v)
 
 _ident_ok(v) if is_number(v)
 
@@ -808,7 +862,10 @@ else := "Not_a_Finding" if r_juex_l2_000010
 
 else := "Open"
 
-detail_r_juex_l2_000010 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000010", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000010 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000010", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000010: Not_a_Finding" if r_juex_l2_000010
 
@@ -856,7 +913,10 @@ else := "Not_a_Finding" if r_juex_l2_000020
 
 else := "Open"
 
-detail_r_juex_l2_000020 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000020", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000020 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000020", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000020: Not_Applicable — user-facing access interface (declared.user_facing_interfaces empty) not configured: requirement not applicable" if fna_r_juex_l2_000020
 
@@ -894,7 +954,10 @@ else := "Not_a_Finding" if r_juex_l2_000030
 
 else := "Open"
 
-detail_r_juex_l2_000030 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000030", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000030 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000030", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000030: Not_a_Finding" if r_juex_l2_000030
 
@@ -933,7 +996,10 @@ else := "Not_a_Finding" if r_juex_l2_000040
 
 else := "Open"
 
-detail_r_juex_l2_000040 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000040", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000040 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000040", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000040: Not_a_Finding" if r_juex_l2_000040
 
@@ -974,7 +1040,10 @@ else := "Not_a_Finding" if r_juex_l2_000050
 
 else := "Open"
 
-detail_r_juex_l2_000050 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000050", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000050 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000050", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000050: Not_a_Finding" if r_juex_l2_000050
 
@@ -1015,7 +1084,10 @@ else := "Not_a_Finding" if r_juex_l2_000060
 
 else := "Open"
 
-detail_r_juex_l2_000060 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000060", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000060 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000060", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000060: Not_a_Finding" if r_juex_l2_000060
 
@@ -1063,7 +1135,10 @@ else := "Not_a_Finding" if r_juex_l2_000070
 
 else := "Open"
 
-detail_r_juex_l2_000070 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000070", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000070 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000070", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000070: Not_Applicable — user-facing access interface (declared.user_facing_interfaces empty) not configured: requirement not applicable" if fna_r_juex_l2_000070
 
@@ -1113,7 +1188,10 @@ else := "Not_a_Finding" if r_juex_l2_000080
 
 else := "Open"
 
-detail_r_juex_l2_000080 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000080", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000080 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000080", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000080: Not_Applicable — STP port to an access-layer switch (declared.access_switch_stp_ports empty) not configured: requirement not applicable" if fna_r_juex_l2_000080
 
@@ -1154,7 +1232,10 @@ else := "Not_a_Finding" if r_juex_l2_000090
 
 else := "Open"
 
-detail_r_juex_l2_000090 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000090", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000090 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000090", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000090: Not_a_Finding" if r_juex_l2_000090
 
@@ -1202,7 +1283,10 @@ else := "Not_a_Finding" if r_juex_l2_000100
 
 else := "Open"
 
-detail_r_juex_l2_000100 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000100", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000100 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000100", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000100: Not_Applicable — non-designated STP port (declared.non_designated_stp_ports empty) not configured: requirement not applicable" if fna_r_juex_l2_000100
 
@@ -1250,7 +1334,10 @@ else := "Not_a_Finding" if r_juex_l2_000120
 
 else := "Open"
 
-detail_r_juex_l2_000120 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000120", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000120 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000120", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000120: Not_Applicable — declared.user_vlans is empty: no user-facing VLAN has active access interfaces" if na_r_juex_l2_000120
 
@@ -1298,7 +1385,10 @@ else := "Not_a_Finding" if r_juex_l2_000130
 
 else := "Open"
 
-detail_r_juex_l2_000130 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000130", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000130 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000130", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000130: Not_Applicable — declared.user_vlans is empty: user-facing VLANs only ride trunks, no active access interfaces" if na_r_juex_l2_000130
 
@@ -1346,7 +1436,10 @@ else := "Not_a_Finding" if r_juex_l2_000140
 
 else := "Open"
 
-detail_r_juex_l2_000140 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000140", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000140 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000140", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000140: Not_Applicable — declared.user_vlans is empty: user-facing VLANs only ride trunks, no active access interfaces" if na_r_juex_l2_000140
 
@@ -1397,7 +1490,10 @@ else := "Not_a_Finding" if r_juex_l2_000150
 
 else := "Open"
 
-detail_r_juex_l2_000150 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000150", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000150 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000150", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000150: Not_Applicable — user-facing access interface (declared.user_facing_interfaces empty) not configured: requirement not applicable" if fna_r_juex_l2_000150
 
@@ -1438,7 +1534,10 @@ else := "Not_a_Finding" if r_juex_l2_000160
 
 else := "Open"
 
-detail_r_juex_l2_000160 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000160", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000160 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000160", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000160: Not_a_Finding" if r_juex_l2_000160
 
@@ -1484,7 +1583,10 @@ else := "Not_a_Finding" if r_juex_l2_000170
 
 else := "Open"
 
-detail_r_juex_l2_000170 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000170", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000170 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000170", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000170: Not_Applicable — STP (declared.stp_required false) not configured: requirement not applicable" if fna_r_juex_l2_000170
 
@@ -1534,7 +1636,10 @@ else := "Not_a_Finding" if r_juex_l2_000180
 
 else := "Open"
 
-detail_r_juex_l2_000180 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000180", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000180 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000180", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000180: Not_Applicable — fiber interswitch link (declared.fiber_interswitch_interfaces empty) not configured: requirement not applicable" if fna_r_juex_l2_000180
 
@@ -1572,7 +1677,10 @@ else := "Not_a_Finding" if r_juex_l2_000190
 
 else := "Open"
 
-detail_r_juex_l2_000190 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000190", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000190 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000190", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000190: Not_a_Finding" if r_juex_l2_000190
 
@@ -1623,7 +1731,10 @@ else := "Not_a_Finding" if r_juex_l2_000200
 
 else := "Open"
 
-detail_r_juex_l2_000200 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000200", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000200 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000200", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000200: Not_Applicable — L2 control-traffic VLAN (declared.l2_control_vlans empty) not configured: requirement not applicable" if fna_r_juex_l2_000200
 
@@ -1677,7 +1788,10 @@ else := "Not_a_Finding" if r_juex_l2_000210
 
 else := "Open"
 
-detail_r_juex_l2_000210 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000210", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000210 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000210", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000210: Not_Applicable — trunk interface not configured: requirement not applicable" if fna_r_juex_l2_000210
 
@@ -1717,7 +1831,10 @@ else := "Not_a_Finding" if r_juex_l2_000220
 
 else := "Open"
 
-detail_r_juex_l2_000220 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000220", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000220 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000220", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000220: Not_a_Finding" if r_juex_l2_000220
 
@@ -1765,7 +1882,10 @@ else := "Not_a_Finding" if r_juex_l2_000230
 
 else := "Open"
 
-detail_r_juex_l2_000230 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000230", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000230 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000230", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000230: Not_Applicable — user-facing access interface (declared.user_facing_interfaces empty) not configured: requirement not applicable" if fna_r_juex_l2_000230
 
@@ -1814,7 +1934,10 @@ else := "Not_a_Finding" if r_juex_l2_000240
 
 else := "Open"
 
-detail_r_juex_l2_000240 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000240", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000240 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000240", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000240: Not_a_Finding" if r_juex_l2_000240
 
@@ -1854,7 +1977,10 @@ else := "Not_a_Finding" if r_juex_l2_000250
 
 else := "Open"
 
-detail_r_juex_l2_000250 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000250", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juex_l2_000250 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUEX-L2-000250", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUEX-L2-000250: Not_a_Finding" if r_juex_l2_000250
 

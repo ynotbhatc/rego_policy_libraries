@@ -252,9 +252,17 @@ _native_vlan := object.get(input.esxi, "native_vlan_id", 1)
 _vm_adv_ev if {
 	is_array(input.esxi.vms)
 	every vm in input.esxi.vms {
-		is_string(vm.name)
 		is_object(vm.advanced_settings)
+		_settings_filled(vm.advanced_settings)
 	}
+}
+
+# a VM that has settings has at least one that is not null; the empty object is a VM with none
+_settings_filled(s) if count(s) == 0
+
+_settings_filled(s) if {
+	some v in s
+	v != null
 }
 
 _vhas(vm, k) if vm.advanced_settings[k] != null
@@ -2602,7 +2610,6 @@ default e_7_10 := false
 e_7_10 if {
 	is_array(input.esxi.vms)
 	every vm in input.esxi.vms {
-		is_string(vm.name)
 		is_array(vm.device_types)
 		every t in vm.device_types { is_string(t) }
 	}
@@ -2715,7 +2722,6 @@ default e_7_15 := false
 e_7_15 if {
 	is_array(input.esxi.vms)
 	every vm in input.esxi.vms {
-		is_string(vm.name)
 		is_array(vm.device_types)
 		every t in vm.device_types { is_string(t) }
 	}

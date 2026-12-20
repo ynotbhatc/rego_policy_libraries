@@ -33,13 +33,13 @@ def att(cid, key):
     return {"id": cid, "kind": "attest", "attest": key, "attest_root": F}
 
 
-POL = [f"is_array({F}.firewall.policy)", f"count({F}.firewall.policy) > 0", f"every p in {F}.firewall.policy {{ is_string(p.action) }}"]
+POL = [f"is_array({F}.firewall.policy)", f"count({F}.firewall.policy) > 0", f"every p in {F}.firewall.policy {{ is_string(object.get(p, \"action\", \"deny\")) }}"]
 POL_IF = POL + [f"is_array({F}.system.interface)", "count(_wan_interfaces) > 0"]
 AVP = [f"is_array({F}.antivirus.profile)", f"count({F}.antivirus.profile) > 0"]
 DNSP = [f"is_array({F}.dnsfilter.profile)", f"count({F}.dnsfilter.profile) > 0"]
 APPL = [f"is_array({F}.application.list)", f"count({F}.application.list) > 0",
         f"every l in {F}.application.list {{ is_string(l.name) }}",
-        f"every l in {F}.application.list {{ every e in object.get(l, \"entries\", []) {{ is_string(e.action) }} }}"]
+        f"every l in {F}.application.list {{ every e in object.get(l, \"entries\", []) {{ is_string(object.get(e, \"action\", \"pass\")) }} }}"]
 IFACE = [f"is_array({F}.system.interface)", f"count({F}.system.interface) > 0", f"every i in {F}.system.interface {{ is_string(i.name) }}"]
 ADM = [f"is_array({F}.system.admin)", f"count({F}.system.admin) > 0", f"every a in {F}.system.admin {{ is_string(a.name) }}"]
 SNMPU = [f"is_array({F}.system.snmp.user)", f"count({F}.system.snmp.user) > 0", f"every u in {F}.system.snmp.user {{ is_string(u.name) }}"]
@@ -101,11 +101,11 @@ C = [
     fact("2.4.5", IFACE, "system.interface",
          [f'every i in {F}.system.interface {{ count(_access(i) & {{"http", "telnet"}}) == 0 }}'],
          add("/system/interface/1/allowaccess", "https ssh http"), rm("/system/interface")),
-    fact("2.4.6", [f"is_array({F}.firewall.local_in_policy)", f"every p in {F}.firewall.local_in_policy {{ is_number(p.policyid) }}"], "firewall.local_in_policy",
+    fact("2.4.6", [f"is_array({F}.firewall.local_in_policy)", f"every p in {F}.firewall.local_in_policy {{ some v in p; v != null }}"], "firewall.local_in_policy",
          [f"count({F}.firewall.local_in_policy) > 0"], add("/firewall/local_in_policy", []), rm("/firewall/local_in_policy")),
     glob("2.4.7", [f'is_number(object.get({G}, "admin_port", 80))', f'object.get({G}, "admin_port", 80) != 80', f'is_number(object.get({G}, "admin_sport", 443))', f'object.get({G}, "admin_sport", 443) != 443',
                    f'object.get({G}, "admin_https_redirect", "enable") == "disable"'], ("admin_sport", 443)),
-    fact("2.4.8", [f"is_array({F}.firewall.local_in_policy)", f"every p in {F}.firewall.local_in_policy {{ is_number(p.policyid) }}"], "firewall.local_in_policy",
+    fact("2.4.8", [f"is_array({F}.firewall.local_in_policy)", f"every p in {F}.firewall.local_in_policy {{ some v in p; v != null }}"], "firewall.local_in_policy",
          [f'every p in {F}.firewall.local_in_policy {{ _local_in_patched(p) }}'],
          add("/firewall/local_in_policy/0/virtual_patch", "disable"), rm("/firewall/local_in_policy")),
     fact("2.5.1", HA, "system.ha",

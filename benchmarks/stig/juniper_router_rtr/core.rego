@@ -89,7 +89,18 @@ _collected(path) if object.get(input, path, null) != null
 # Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
 # boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
 # a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
-_config_readable if count(_unreadable_paths) == 0
+_config_readable if {
+	is_object(input.config)
+	count(_unreadable_paths) == 0
+}
+
+# a config that is present but is not an object (a string, a list) is itself unreadable; an absent or null config is
+# "evidence missing" in every rule
+_unreadable_paths contains "config" if {
+	c := object.get(input, "config", null)
+	c != null
+	not is_object(c)
+}
 
 _unreadable_paths contains _cfg_path(p, k) if {
 	is_object(input.config)
@@ -154,6 +165,49 @@ _ident_ok(v) if {
 	is_string(v)
 	v != ""
 }
+
+# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
+# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
+# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
+# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
+_value_list_keys := {"address", "authentication-order", "bgp", "classifiers", "code-point", "code-points", "destination-address", "destination-prefix-list", "dscp", "export", "family", "group-policy", "icmp-type", "import", "import-rib", "inet", "inet6", "infinity", "interface", "isis", "list", "member", "neighbor", "neighbor-policy", "next-hop", "ospf", "ospf3", "prefix", "prefix-list", "prefix-list-filter", "prefix-list-item", "protocol", "protocols", "rewrite-rules", "rip", "route-filter", "rp", "rp-register-policy", "source-address", "source-address-filter", "source-prefix-list", "spt-threshold", "traffic-type", "trusted-key", "ttl-except", "vpls"}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	count(p) > 0
+	p[count(p) - 1] in _value_list_keys
+	is_array(x)
+	some i, v in x
+	not _value_ok(v)
+}
+
+_value_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+_value_ok(v) if is_number(v)
+
+_value_ok(v) if {
+	is_object(v)
+	_ident_ok(object.get(v, "name", null))
+}
+
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "list_name", null))
+}
+
+# route-filter and source-address-filter entries carry their prefix as "address"
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "address", null))
+}
+
+_ident_ok(v) if is_number(v)
 
 _ident_ok(v) if is_number(v)
 
@@ -2169,7 +2223,10 @@ else := "Not_a_Finding" if r_juni_rt_000010
 
 else := "Open"
 
-detail_r_juni_rt_000010 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000010", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000010 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000010", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000010: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000010
 
@@ -2219,7 +2276,10 @@ else := "Not_a_Finding" if r_juni_rt_000020
 
 else := "Open"
 
-detail_r_juni_rt_000020 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000020", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000020 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000020", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000020: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP) not configured: requirement not applicable" if fna_r_juni_rt_000020
 
@@ -2266,7 +2326,10 @@ else := "Not_a_Finding" if r_juni_rt_000030
 
 else := "Open"
 
-detail_r_juni_rt_000030 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000030", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000030 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000030", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000030: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000030
 
@@ -2317,7 +2380,10 @@ else := "Not_a_Finding" if r_juni_rt_000040
 
 else := "Open"
 
-detail_r_juni_rt_000040 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000040", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000040 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000040", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000040: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP) not configured: requirement not applicable" if fna_r_juni_rt_000040
 
@@ -2367,7 +2433,10 @@ else := "Not_a_Finding" if r_juni_rt_000050
 
 else := "Open"
 
-detail_r_juni_rt_000050 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000050", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000050 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000050", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000050: Not_Applicable — routing protocol (BGP, OSPF, OSPFv3, IS-IS, LDP, RIP) not configured: requirement not applicable" if fna_r_juni_rt_000050
 
@@ -2418,7 +2487,10 @@ else := "Not_a_Finding" if r_juni_rt_000060
 
 else := "Open"
 
-detail_r_juni_rt_000060 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000060", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000060 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000060", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000060: Not_Applicable — unused interface (declared.unused_interfaces empty) not configured: requirement not applicable" if fna_r_juni_rt_000060
 
@@ -2463,7 +2535,10 @@ else := "Not_a_Finding" if r_juni_rt_000070
 
 else := "Open"
 
-detail_r_juni_rt_000070 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000070", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000070 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000070", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000070: Not_a_Finding" if r_juni_rt_000070
 
@@ -2498,7 +2573,10 @@ else := "Not_a_Finding" if r_juni_rt_000120
 
 else := "Open"
 
-detail_r_juni_rt_000120 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000120", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000120 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000120", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000120: Not_a_Finding" if r_juni_rt_000120
 
@@ -2533,7 +2611,10 @@ else := "Not_a_Finding" if r_juni_rt_000130
 
 else := "Open"
 
-detail_r_juni_rt_000130 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000130", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000130 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000130", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000130: Not_a_Finding" if r_juni_rt_000130
 
@@ -2568,7 +2649,10 @@ else := "Not_a_Finding" if r_juni_rt_000140
 
 else := "Open"
 
-detail_r_juni_rt_000140 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000140", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000140 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000140", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000140: Not_a_Finding" if r_juni_rt_000140
 
@@ -2607,7 +2691,10 @@ else := "Not_a_Finding" if r_juni_rt_000150
 
 else := "Open"
 
-detail_r_juni_rt_000150 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000150", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000150 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000150", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000150: Not_a_Finding" if r_juni_rt_000150
 
@@ -2645,7 +2732,10 @@ else := "Not_a_Finding" if r_juni_rt_000170
 
 else := "Open"
 
-detail_r_juni_rt_000170 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000170", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000170 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000170", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000170: Not_a_Finding" if r_juni_rt_000170
 
@@ -2680,7 +2770,10 @@ else := "Not_a_Finding" if r_juni_rt_000180
 
 else := "Open"
 
-detail_r_juni_rt_000180 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000180", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000180 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000180", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000180: Not_a_Finding" if r_juni_rt_000180
 
@@ -2718,7 +2811,10 @@ else := "Not_a_Finding" if r_juni_rt_000190
 
 else := "Open"
 
-detail_r_juni_rt_000190 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000190", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000190 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000190", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000190: Not_a_Finding" if r_juni_rt_000190
 
@@ -2753,7 +2849,10 @@ else := "Not_a_Finding" if r_juni_rt_000200
 
 else := "Open"
 
-detail_r_juni_rt_000200 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000200", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000200 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000200", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000200: Not_a_Finding" if r_juni_rt_000200
 
@@ -2788,7 +2887,10 @@ else := "Not_a_Finding" if r_juni_rt_000210
 
 else := "Open"
 
-detail_r_juni_rt_000210 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000210", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000210 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000210", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000210: Not_a_Finding" if r_juni_rt_000210
 
@@ -2823,7 +2925,10 @@ else := "Not_a_Finding" if r_juni_rt_000220
 
 else := "Open"
 
-detail_r_juni_rt_000220 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000220", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000220 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000220", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000220: Not_a_Finding" if r_juni_rt_000220
 
@@ -2875,7 +2980,10 @@ else := "Not_a_Finding" if r_juni_rt_000230
 
 else := "Open"
 
-detail_r_juni_rt_000230 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000230", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000230 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000230", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000230: Not_Applicable — the auxiliary port has never been configured (no system ports auxiliary in the full configuration)" if na_r_juni_rt_000230
 
@@ -2913,7 +3021,10 @@ else := "Not_a_Finding" if r_juni_rt_000235
 
 else := "Open"
 
-detail_r_juni_rt_000235 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000235", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000235 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000235", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000235: Not_a_Finding" if r_juni_rt_000235
 
@@ -2960,7 +3071,10 @@ else := "Not_a_Finding" if r_juni_rt_000240
 
 else := "Open"
 
-detail_r_juni_rt_000240 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000240", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000240 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000240", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000240: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000240
 
@@ -3010,7 +3124,10 @@ else := "Not_a_Finding" if r_juni_rt_000250
 
 else := "Open"
 
-detail_r_juni_rt_000250 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000250", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000250 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000250", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000250: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000250
 
@@ -3060,7 +3177,10 @@ else := "Not_a_Finding" if r_juni_rt_000260
 
 else := "Open"
 
-detail_r_juni_rt_000260 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000260", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000260 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000260", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000260: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000260
 
@@ -3110,7 +3230,10 @@ else := "Not_a_Finding" if r_juni_rt_000270
 
 else := "Open"
 
-detail_r_juni_rt_000270 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000270", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000270 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000270", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000270: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000270
 
@@ -3160,7 +3283,10 @@ else := "Not_a_Finding" if r_juni_rt_000280
 
 else := "Open"
 
-detail_r_juni_rt_000280 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000280", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000280 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000280", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000280: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000280
 
@@ -3210,7 +3336,10 @@ else := "Not_a_Finding" if r_juni_rt_000290
 
 else := "Open"
 
-detail_r_juni_rt_000290 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000290", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000290 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000290", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000290: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000290
 
@@ -3257,7 +3386,10 @@ else := "Not_a_Finding" if r_juni_rt_000300
 
 else := "Open"
 
-detail_r_juni_rt_000300 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000300", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000300 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000300", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000300: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000300
 
@@ -3306,7 +3438,10 @@ else := "Not_a_Finding" if r_juni_rt_000310
 
 else := "Open"
 
-detail_r_juni_rt_000310 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000310", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000310 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000310", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000310: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000310
 
@@ -3356,7 +3491,10 @@ else := "Not_a_Finding" if r_juni_rt_000320
 
 else := "Open"
 
-detail_r_juni_rt_000320 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000320", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000320 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000320", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000320: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000320
 
@@ -3405,7 +3543,10 @@ else := "Not_a_Finding" if r_juni_rt_000330
 
 else := "Open"
 
-detail_r_juni_rt_000330 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000330", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000330 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000330", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000330: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000330
 
@@ -3454,7 +3595,10 @@ else := "Not_a_Finding" if r_juni_rt_000340
 
 else := "Open"
 
-detail_r_juni_rt_000340 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000340", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000340 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000340", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000340: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000340
 
@@ -3503,7 +3647,10 @@ else := "Not_a_Finding" if r_juni_rt_000350
 
 else := "Open"
 
-detail_r_juni_rt_000350 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000350", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000350 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000350", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000350: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000350
 
@@ -3550,7 +3697,10 @@ else := "Not_a_Finding" if r_juni_rt_000360
 
 else := "Open"
 
-detail_r_juni_rt_000360 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000360", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000360 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000360", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000360: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000360
 
@@ -3591,7 +3741,10 @@ else := "Not_a_Finding" if r_juni_rt_000370
 
 else := "Open"
 
-detail_r_juni_rt_000370 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000370", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000370 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000370", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000370: Not_a_Finding" if r_juni_rt_000370
 
@@ -3639,7 +3792,10 @@ else := "Not_a_Finding" if r_juni_rt_000380
 
 else := "Open"
 
-detail_r_juni_rt_000380 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000380", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000380 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000380", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000380: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000380
 
@@ -3689,7 +3845,10 @@ else := "Not_a_Finding" if r_juni_rt_000381
 
 else := "Open"
 
-detail_r_juni_rt_000381 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000381", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000381 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000381", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000381: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000381
 
@@ -3739,7 +3898,10 @@ else := "Not_a_Finding" if r_juni_rt_000382
 
 else := "Open"
 
-detail_r_juni_rt_000382 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000382", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000382 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000382", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000382: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000382
 
@@ -3789,7 +3951,10 @@ else := "Not_a_Finding" if r_juni_rt_000383
 
 else := "Open"
 
-detail_r_juni_rt_000383 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000383", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000383 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000383", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000383: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000383
 
@@ -3839,7 +4004,10 @@ else := "Not_a_Finding" if r_juni_rt_000384
 
 else := "Open"
 
-detail_r_juni_rt_000384 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000384", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000384 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000384", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000384: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000384
 
@@ -3889,7 +4057,10 @@ else := "Not_a_Finding" if r_juni_rt_000385
 
 else := "Open"
 
-detail_r_juni_rt_000385 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000385", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000385 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000385", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000385: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000385
 
@@ -3939,7 +4110,10 @@ else := "Not_a_Finding" if r_juni_rt_000386
 
 else := "Open"
 
-detail_r_juni_rt_000386 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000386", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000386 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000386", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000386: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000386
 
@@ -3989,7 +4163,10 @@ else := "Not_a_Finding" if r_juni_rt_000387
 
 else := "Open"
 
-detail_r_juni_rt_000387 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000387", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000387 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000387", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000387: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000387
 
@@ -4059,7 +4236,10 @@ else := "Not_a_Finding" if r_juni_rt_000390
 
 else := "Open"
 
-detail_r_juni_rt_000390 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000390", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000390 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000390", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000390: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000390
 
@@ -4124,7 +4304,10 @@ else := "Not_a_Finding" if r_juni_rt_000400
 
 else := "Open"
 
-detail_r_juni_rt_000400 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000400", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000400 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000400", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000400: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000400
 
@@ -4188,7 +4371,10 @@ else := "Not_a_Finding" if r_juni_rt_000410
 
 else := "Open"
 
-detail_r_juni_rt_000410 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000410", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000410 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000410", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000410: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000410
 
@@ -4250,7 +4436,10 @@ else := "Not_a_Finding" if r_juni_rt_000420
 
 else := "Open"
 
-detail_r_juni_rt_000420 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000420", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000420 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000420", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000420: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000420
 
@@ -4312,7 +4501,10 @@ else := "Not_a_Finding" if r_juni_rt_000430
 
 else := "Open"
 
-detail_r_juni_rt_000430 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000430", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000430 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000430", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000430: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000430
 
@@ -4363,7 +4555,10 @@ else := "Not_a_Finding" if r_juni_rt_000440
 
 else := "Open"
 
-detail_r_juni_rt_000440 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000440", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000440 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000440", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000440: Not_Applicable — declared.true_oobm is true and every management interface is a dedicated management port (fxp0/em0/me0)" if na_r_juni_rt_000440
 
@@ -4423,7 +4618,10 @@ else := "Not_a_Finding" if r_juni_rt_000450
 
 else := "Open"
 
-detail_r_juni_rt_000450 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000450", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000450 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000450", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000450: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000450
 
@@ -4478,7 +4676,10 @@ else := "Not_a_Finding" if r_juni_rt_000460
 
 else := "Open"
 
-detail_r_juni_rt_000460 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000460", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000460 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000460", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000460: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000460
 
@@ -4533,7 +4734,10 @@ else := "Not_a_Finding" if r_juni_rt_000470
 
 else := "Open"
 
-detail_r_juni_rt_000470 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000470", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000470 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000470", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000470: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000470
 
@@ -4586,7 +4790,10 @@ else := "Not_a_Finding" if r_juni_rt_000480
 
 else := "Open"
 
-detail_r_juni_rt_000480 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000480", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000480 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000480", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000480: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000480
 
@@ -4639,7 +4846,10 @@ else := "Not_a_Finding" if r_juni_rt_000490
 
 else := "Open"
 
-detail_r_juni_rt_000490 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000490", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000490 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000490", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000490: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000490
 
@@ -4691,7 +4901,10 @@ else := "Not_a_Finding" if r_juni_rt_000500
 
 else := "Open"
 
-detail_r_juni_rt_000500 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000500", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000500 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000500", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000500: Not_Applicable — CE BGP neighbor (declared.ce_bgp_neighbors empty) not configured: requirement not applicable" if fna_r_juni_rt_000500
 
@@ -4754,7 +4967,10 @@ else := "Not_a_Finding" if r_juni_rt_000510
 
 else := "Open"
 
-detail_r_juni_rt_000510 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000510", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000510 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000510", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000510: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000510
 
@@ -4809,7 +5025,10 @@ else := "Not_a_Finding" if r_juni_rt_000520
 
 else := "Open"
 
-detail_r_juni_rt_000520 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000520", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000520 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000520", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000520: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000520
 
@@ -4862,7 +5081,10 @@ else := "Not_a_Finding" if r_juni_rt_000530
 
 else := "Open"
 
-detail_r_juni_rt_000530 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000530", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000530 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000530", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000530: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000530
 
@@ -4923,7 +5145,10 @@ else := "Not_a_Finding" if r_juni_rt_000535
 
 else := "Open"
 
-detail_r_juni_rt_000535 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000535", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000535 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000535", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000535: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000535
 
@@ -4978,7 +5203,10 @@ else := "Not_a_Finding" if r_juni_rt_000540
 
 else := "Open"
 
-detail_r_juni_rt_000540 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000540", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000540 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000540", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000540: Not_Applicable — eBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000540
 
@@ -5040,7 +5268,10 @@ else := "Not_a_Finding" if r_juni_rt_000550
 
 else := "Open"
 
-detail_r_juni_rt_000550 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000550", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000550 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000550", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000550: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000550
 
@@ -5095,7 +5326,10 @@ else := "Not_a_Finding" if r_juni_rt_000560
 
 else := "Open"
 
-detail_r_juni_rt_000560 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000560", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000560 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000560", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000560: Not_Applicable — iBGP neighbor not configured: requirement not applicable" if fna_r_juni_rt_000560
 
@@ -5145,7 +5379,10 @@ else := "Not_a_Finding" if r_juni_rt_000570
 
 else := "Open"
 
-detail_r_juni_rt_000570 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000570", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000570 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000570", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000570: Not_Applicable — LDP not configured: requirement not applicable" if fna_r_juni_rt_000570
 
@@ -5195,7 +5432,10 @@ else := "Not_a_Finding" if r_juni_rt_000580
 
 else := "Open"
 
-detail_r_juni_rt_000580 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000580", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000580 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000580", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000580: Not_Applicable — LDP not configured: requirement not applicable" if fna_r_juni_rt_000580
 
@@ -5245,7 +5485,10 @@ else := "Not_a_Finding" if r_juni_rt_000590
 
 else := "Open"
 
-detail_r_juni_rt_000590 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000590", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000590 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000590", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000590: Not_Applicable — RSVP not configured: requirement not applicable" if fna_r_juni_rt_000590
 
@@ -5295,7 +5538,10 @@ else := "Not_a_Finding" if r_juni_rt_000600
 
 else := "Open"
 
-detail_r_juni_rt_000600 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000600", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000600 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000600", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000600: Not_Applicable — MPLS not configured: requirement not applicable" if fna_r_juni_rt_000600
 
@@ -5347,7 +5593,10 @@ else := "Not_a_Finding" if r_juni_rt_000610
 
 else := "Open"
 
-detail_r_juni_rt_000610 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000610", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000610 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000610", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000610: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000610
 
@@ -5402,7 +5651,10 @@ else := "Not_a_Finding" if r_juni_rt_000620
 
 else := "Open"
 
-detail_r_juni_rt_000620 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000620", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000620 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000620", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000620: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000620
 
@@ -5457,7 +5709,10 @@ else := "Not_a_Finding" if r_juni_rt_000630
 
 else := "Open"
 
-detail_r_juni_rt_000630 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000630", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000630 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000630", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000630: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000630
 
@@ -5507,7 +5762,10 @@ else := "Not_a_Finding" if r_juni_rt_000640
 
 else := "Open"
 
-detail_r_juni_rt_000640 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000640", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000640 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000640", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000640: Not_Applicable — targeted LDP peer (l2circuit / LDP VPLS) not configured: requirement not applicable" if fna_r_juni_rt_000640
 
@@ -5561,7 +5819,10 @@ else := "Not_a_Finding" if r_juni_rt_000650
 
 else := "Open"
 
-detail_r_juni_rt_000650 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000650", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000650 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000650", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000650: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000650
 
@@ -5617,7 +5878,10 @@ else := "Not_a_Finding" if r_juni_rt_000660
 
 else := "Open"
 
-detail_r_juni_rt_000660 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000660", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000660 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000660", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000660: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000660
 
@@ -5668,7 +5932,10 @@ else := "Not_a_Finding" if r_juni_rt_000680
 
 else := "Open"
 
-detail_r_juni_rt_000680 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000680", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000680 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000680", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000680: Not_Applicable — VPLS instance not configured: requirement not applicable" if fna_r_juni_rt_000680
 
@@ -5719,7 +5986,10 @@ else := "Not_a_Finding" if r_juni_rt_000690
 
 else := "Open"
 
-detail_r_juni_rt_000690 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000690", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000690 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000690", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000690: Not_Applicable — VPLS instance not configured: requirement not applicable" if fna_r_juni_rt_000690
 
@@ -5770,7 +6040,10 @@ else := "Not_a_Finding" if r_juni_rt_000700
 
 else := "Open"
 
-detail_r_juni_rt_000700 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000700", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000700 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000700", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000700: Not_Applicable — VPLS instance not configured: requirement not applicable" if fna_r_juni_rt_000700
 
@@ -5825,7 +6098,10 @@ else := "Not_a_Finding" if r_juni_rt_000710
 
 else := "Open"
 
-detail_r_juni_rt_000710 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000710", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000710 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000710", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000710: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000710
 
@@ -5880,7 +6156,10 @@ else := "Not_a_Finding" if r_juni_rt_000720
 
 else := "Open"
 
-detail_r_juni_rt_000720 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000720", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000720 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000720", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000720: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000720
 
@@ -5935,7 +6214,10 @@ else := "Not_a_Finding" if r_juni_rt_000730
 
 else := "Open"
 
-detail_r_juni_rt_000730 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000730", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000730 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000730", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000730: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000730
 
@@ -5988,7 +6270,10 @@ else := "Not_a_Finding" if r_juni_rt_000740
 
 else := "Open"
 
-detail_r_juni_rt_000740 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000740", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000740 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000740", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000740: Not_Applicable — PE role (declared pe, VPN instances or l2circuit) not configured: requirement not applicable" if fna_r_juni_rt_000740
 
@@ -6039,7 +6324,10 @@ else := "Not_a_Finding" if r_juni_rt_000750
 
 else := "Open"
 
-detail_r_juni_rt_000750 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000750", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000750 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000750", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000750: Not_Applicable — P role (declared) not configured: requirement not applicable" if fna_r_juni_rt_000750
 
@@ -6100,7 +6388,10 @@ else := "Not_a_Finding" if r_juni_rt_000770
 
 else := "Open"
 
-detail_r_juni_rt_000770 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000770", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000770 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000770", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000770: Not_Applicable — PE or P role not configured: requirement not applicable" if fna_r_juni_rt_000770
 
@@ -6140,7 +6431,10 @@ else := "Not_a_Finding" if r_juni_rt_000780
 
 else := "Open"
 
-detail_r_juni_rt_000780 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000780", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000780 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000780", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000780: Not_a_Finding" if r_juni_rt_000780
 
@@ -6199,7 +6493,10 @@ else := "Not_a_Finding" if r_juni_rt_000790
 
 else := "Open"
 
-detail_r_juni_rt_000790 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000790", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000790 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000790", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000790: Not_Applicable — declared.dodin_backbone is true (DISA: not applicable for the DoDIN Backbone)" if na_r_juni_rt_000790
 
@@ -6251,7 +6548,10 @@ else := "Not_a_Finding" if r_juni_rt_000800
 
 else := "Open"
 
-detail_r_juni_rt_000800 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000800", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000800 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000800", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000800: Not_Applicable — multicast domain edge role (declared) not configured: requirement not applicable" if fna_r_juni_rt_000800
 
@@ -6302,7 +6602,10 @@ else := "Not_a_Finding" if r_juni_rt_000810
 
 else := "Open"
 
-detail_r_juni_rt_000810 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000810", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000810 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000810", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000810: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juni_rt_000810
 
@@ -6352,7 +6655,10 @@ else := "Not_a_Finding" if r_juni_rt_000820
 
 else := "Open"
 
-detail_r_juni_rt_000820 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000820", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000820 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000820", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000820: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juni_rt_000820
 
@@ -6404,7 +6710,10 @@ else := "Not_a_Finding" if r_juni_rt_000830
 
 else := "Open"
 
-detail_r_juni_rt_000830 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000830", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000830 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000830", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000830: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juni_rt_000830
 
@@ -6456,7 +6765,10 @@ else := "Not_a_Finding" if r_juni_rt_000840
 
 else := "Open"
 
-detail_r_juni_rt_000840 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000840", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000840 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000840", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000840: Not_Applicable — PIM rendezvous point (pim rp local) not configured: requirement not applicable" if fna_r_juni_rt_000840
 
@@ -6518,7 +6830,10 @@ else := "Not_a_Finding" if r_juni_rt_000850
 
 else := "Open"
 
-detail_r_juni_rt_000850 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000850", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000850 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000850", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000850: Not_Applicable — declared.multicast_asm is true and an RP is configured: Any Source Multicast, filtering is done by the RP" if na_r_juni_rt_000850
 
@@ -6582,7 +6897,10 @@ else := "Not_a_Finding" if r_juni_rt_000860
 
 else := "Open"
 
-detail_r_juni_rt_000860 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000860", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000860 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000860", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000860: Not_Applicable — declared.multicast_asm is true and an RP is configured: Any Source Multicast, filtering is done by the RP" if na_r_juni_rt_000860
 
@@ -6638,7 +6956,10 @@ else := "Not_a_Finding" if r_juni_rt_000870
 
 else := "Open"
 
-detail_r_juni_rt_000870 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000870", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000870 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000870", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000870: Not_Applicable — IGMP/MLD interface (and PIM) not configured: requirement not applicable" if fna_r_juni_rt_000870
 
@@ -6690,7 +7011,10 @@ else := "Not_a_Finding" if r_juni_rt_000880
 
 else := "Open"
 
-detail_r_juni_rt_000880 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000880", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000880 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000880", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000880: Not_Applicable — PIM not configured: requirement not applicable" if fna_r_juni_rt_000880
 
@@ -6742,7 +7066,10 @@ else := "Not_a_Finding" if r_juni_rt_000890
 
 else := "Open"
 
-detail_r_juni_rt_000890 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000890", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000890 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000890", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000890: Not_Applicable — MSDP not configured: requirement not applicable" if fna_r_juni_rt_000890
 
@@ -6794,7 +7121,10 @@ else := "Not_a_Finding" if r_juni_rt_000900
 
 else := "Open"
 
-detail_r_juni_rt_000900 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000900", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000900 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000900", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000900: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juni_rt_000900
 
@@ -6846,7 +7176,10 @@ else := "Not_a_Finding" if r_juni_rt_000910
 
 else := "Open"
 
-detail_r_juni_rt_000910 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000910", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000910 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000910", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000910: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juni_rt_000910
 
@@ -6898,7 +7231,10 @@ else := "Not_a_Finding" if r_juni_rt_000920
 
 else := "Open"
 
-detail_r_juni_rt_000920 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000920", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000920 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000920", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000920: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juni_rt_000920
 
@@ -6950,7 +7286,10 @@ else := "Not_a_Finding" if r_juni_rt_000930
 
 else := "Open"
 
-detail_r_juni_rt_000930 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000930", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000930 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000930", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000930: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juni_rt_000930
 
@@ -7002,7 +7341,10 @@ else := "Not_a_Finding" if r_juni_rt_000940
 
 else := "Open"
 
-detail_r_juni_rt_000940 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000940", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_rt_000940 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-RT-000940", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-RT-000940: Not_Applicable — MSDP peer not configured: requirement not applicable" if fna_r_juni_rt_000940
 

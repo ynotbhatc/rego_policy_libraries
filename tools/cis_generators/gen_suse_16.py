@@ -477,11 +477,33 @@ kmod_unavailable(e) if {
 }
 
 # ── mounts ──
+# the mount table was collected: a non-empty list of rows, each with a mount point (an absolute path) and its options.
+# Ansible leaves out mounts whose device is not a path, so the root row is not required.
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
-	some m in input.ansible_facts.ansible_mounts
-	m.mount == "/"
+	count(input.ansible_facts.ansible_mounts) > 0
+	every m in input.ansible_facts.ansible_mounts { _mount_row_ok(m) }
 }
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_string(m.options)
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_array(m.options)
+}
+
+# the last password change of an account is a number; the collector sends null for an account with no password aging
+# (a locked account, or one without a password: shadow(5) leaves the field empty)
+_shadow_last_change_ok(u) if is_number(u.last_change)
+
+_shadow_last_change_ok(u) if u.locked == true
+
+_shadow_last_change_ok(u) if u.has_password == false
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
 
@@ -1090,8 +1112,8 @@ L["5.4.1.4"] = custom(['is_string(input.pam.encrypt_method)'], [['upper(input.pa
 L["5.4.1.5"] = shadow_rule(["pam", "inactive_days"], ['v >= 0', 'v <= 45'], 'u.inactive >= 0; u.inactive <= 45',
                            45, -1, {"inactive": 30}, "inactive")
 L["5.4.1.6"] = custom(
-    [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ is_number(u.last_change) }}'],
-    [[f'every u in {ref(SH)} {{ u.last_change <= today_days }}']], "user_group.shadow_entries",
+    [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ _shadow_last_change_ok(u) }}'],
+    [[f'every u in [u | some u in {ref(SH)}; is_number(u.last_change)] {{ u.last_change <= today_days }}']], "user_group.shadow_entries",
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 19000}]),
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 9999999}]), reads=[SH])
 PW = ["user_group", "passwd_content"]

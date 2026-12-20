@@ -61,7 +61,18 @@ _collected(path) if object.get(input, path, null) != null
 # Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
 # boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
 # a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
-_config_readable if count(_unreadable_paths) == 0
+_config_readable if {
+	is_object(input.config)
+	count(_unreadable_paths) == 0
+}
+
+# a config that is present but is not an object (a string, a list) is itself unreadable; an absent or null config is
+# "evidence missing" in every rule
+_unreadable_paths contains "config" if {
+	c := object.get(input, "config", null)
+	c != null
+	not is_object(c)
+}
 
 _unreadable_paths contains _cfg_path(p, k) if {
 	is_object(input.config)
@@ -126,6 +137,49 @@ _ident_ok(v) if {
 	is_string(v)
 	v != ""
 }
+
+# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
+# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
+# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
+# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
+_value_list_keys := {"authentication-order", "destination-address", "member", "source-address", "trusted-key"}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	count(p) > 0
+	p[count(p) - 1] in _value_list_keys
+	is_array(x)
+	some i, v in x
+	not _value_ok(v)
+}
+
+_value_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+_value_ok(v) if is_number(v)
+
+_value_ok(v) if {
+	is_object(v)
+	_ident_ok(object.get(v, "name", null))
+}
+
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "list_name", null))
+}
+
+# route-filter and source-address-filter entries carry their prefix as "address"
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "address", null))
+}
+
+_ident_ok(v) if is_number(v)
 
 _ident_ok(v) if is_number(v)
 
@@ -706,7 +760,10 @@ else := "Not_a_Finding" if r_juni_nd_000010
 
 else := "Open"
 
-detail_r_juni_nd_000010 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000010", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000010 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000010", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000010: Not_a_Finding" if r_juni_nd_000010
 
@@ -741,7 +798,10 @@ else := "Not_a_Finding" if r_juni_nd_000090
 
 else := "Open"
 
-detail_r_juni_nd_000090 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000090", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000090 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000090", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000090: Not_a_Finding" if r_juni_nd_000090
 
@@ -776,7 +836,10 @@ else := "Not_a_Finding" if r_juni_nd_000100
 
 else := "Open"
 
-detail_r_juni_nd_000100 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000100", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000100 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000100", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000100: Not_a_Finding" if r_juni_nd_000100
 
@@ -811,7 +874,10 @@ else := "Not_a_Finding" if r_juni_nd_000110
 
 else := "Open"
 
-detail_r_juni_nd_000110 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000110", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000110 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000110", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000110: Not_a_Finding" if r_juni_nd_000110
 
@@ -846,7 +912,10 @@ else := "Not_a_Finding" if r_juni_nd_000120
 
 else := "Open"
 
-detail_r_juni_nd_000120 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000120", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000120 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000120", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000120: Not_a_Finding" if r_juni_nd_000120
 
@@ -882,7 +951,10 @@ else := "Not_a_Finding" if r_juni_nd_000140
 
 else := "Open"
 
-detail_r_juni_nd_000140 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000140", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000140 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000140", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000140: Not_a_Finding" if r_juni_nd_000140
 
@@ -919,7 +991,10 @@ else := "Not_a_Finding" if r_juni_nd_000150
 
 else := "Open"
 
-detail_r_juni_nd_000150 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000150", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000150 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000150", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000150: Not_a_Finding" if r_juni_nd_000150
 
@@ -954,7 +1029,10 @@ else := "Not_a_Finding" if r_juni_nd_000160
 
 else := "Open"
 
-detail_r_juni_nd_000160 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000160", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000160 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000160", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000160: Not_a_Finding" if r_juni_nd_000160
 
@@ -989,7 +1067,10 @@ else := "Not_a_Finding" if r_juni_nd_000210
 
 else := "Open"
 
-detail_r_juni_nd_000210 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000210", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000210 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000210", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000210: Not_a_Finding" if r_juni_nd_000210
 
@@ -1024,7 +1105,10 @@ else := "Not_a_Finding" if r_juni_nd_000250
 
 else := "Open"
 
-detail_r_juni_nd_000250 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000250", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000250 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000250", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000250: Not_a_Finding" if r_juni_nd_000250
 
@@ -1059,7 +1143,10 @@ else := "Not_a_Finding" if r_juni_nd_000330
 
 else := "Open"
 
-detail_r_juni_nd_000330 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000330", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000330 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000330", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000330: Not_a_Finding" if r_juni_nd_000330
 
@@ -1093,7 +1180,10 @@ else := "Not_a_Finding" if r_juni_nd_000380
 
 else := "Open"
 
-detail_r_juni_nd_000380 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000380", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000380 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000380", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000380: Not_a_Finding" if r_juni_nd_000380
 
@@ -1127,7 +1217,10 @@ else := "Not_a_Finding" if r_juni_nd_000390
 
 else := "Open"
 
-detail_r_juni_nd_000390 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000390", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000390 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000390", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000390: Not_a_Finding" if r_juni_nd_000390
 
@@ -1161,7 +1254,10 @@ else := "Not_a_Finding" if r_juni_nd_000460
 
 else := "Open"
 
-detail_r_juni_nd_000460 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000460", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000460 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000460", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000460: Not_a_Finding" if r_juni_nd_000460
 
@@ -1200,7 +1296,10 @@ else := "Not_a_Finding" if r_juni_nd_000470
 
 else := "Open"
 
-detail_r_juni_nd_000470 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000470", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000470 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000470", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000470: Not_a_Finding" if r_juni_nd_000470
 
@@ -1236,7 +1335,10 @@ else := "Not_a_Finding" if r_juni_nd_000490
 
 else := "Open"
 
-detail_r_juni_nd_000490 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000490", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000490 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000490", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000490: Not_a_Finding" if r_juni_nd_000490
 
@@ -1271,7 +1373,10 @@ else := "Not_a_Finding" if r_juni_nd_000530
 
 else := "Open"
 
-detail_r_juni_nd_000530 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000530", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000530 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000530", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000530: Not_a_Finding" if r_juni_nd_000530
 
@@ -1306,7 +1411,10 @@ else := "Not_a_Finding" if r_juni_nd_000550
 
 else := "Open"
 
-detail_r_juni_nd_000550 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000550", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000550 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000550", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000550: Not_a_Finding" if r_juni_nd_000550
 
@@ -1341,7 +1449,10 @@ else := "Not_a_Finding" if r_juni_nd_000570
 
 else := "Open"
 
-detail_r_juni_nd_000570 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000570", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000570 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000570", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000570: Not_a_Finding" if r_juni_nd_000570
 
@@ -1376,7 +1487,10 @@ else := "Not_a_Finding" if r_juni_nd_000580
 
 else := "Open"
 
-detail_r_juni_nd_000580 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000580", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000580 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000580", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000580: Not_a_Finding" if r_juni_nd_000580
 
@@ -1411,7 +1525,10 @@ else := "Not_a_Finding" if r_juni_nd_000590
 
 else := "Open"
 
-detail_r_juni_nd_000590 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000590", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000590 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000590", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000590: Not_a_Finding" if r_juni_nd_000590
 
@@ -1446,7 +1563,10 @@ else := "Not_a_Finding" if r_juni_nd_000600
 
 else := "Open"
 
-detail_r_juni_nd_000600 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000600", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000600 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000600", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000600: Not_a_Finding" if r_juni_nd_000600
 
@@ -1481,7 +1601,10 @@ else := "Not_a_Finding" if r_juni_nd_000710
 
 else := "Open"
 
-detail_r_juni_nd_000710 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000710", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000710 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000710", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000710: Not_a_Finding" if r_juni_nd_000710
 
@@ -1516,7 +1639,10 @@ else := "Not_a_Finding" if r_juni_nd_000870
 
 else := "Open"
 
-detail_r_juni_nd_000870 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000870", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000870 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000870", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000870: Not_a_Finding" if r_juni_nd_000870
 
@@ -1552,7 +1678,10 @@ else := "Not_a_Finding" if r_juni_nd_000930
 
 else := "Open"
 
-detail_r_juni_nd_000930 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000930", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000930 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000930", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000930: Not_a_Finding" if r_juni_nd_000930
 
@@ -1588,7 +1717,10 @@ else := "Not_a_Finding" if r_juni_nd_000970
 
 else := "Open"
 
-detail_r_juni_nd_000970 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000970", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000970 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000970", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000970: Not_a_Finding" if r_juni_nd_000970
 
@@ -1623,7 +1755,10 @@ else := "Not_a_Finding" if r_juni_nd_000990
 
 else := "Open"
 
-detail_r_juni_nd_000990 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000990", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_000990 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000990", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-000990: Not_a_Finding" if r_juni_nd_000990
 
@@ -1658,7 +1793,10 @@ else := "Not_a_Finding" if r_juni_nd_001020
 
 else := "Open"
 
-detail_r_juni_nd_001020 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001020", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001020 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001020", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001020: Not_a_Finding" if r_juni_nd_001020
 
@@ -1693,7 +1831,10 @@ else := "Not_a_Finding" if r_juni_nd_001030
 
 else := "Open"
 
-detail_r_juni_nd_001030 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001030", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001030 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001030", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001030: Not_a_Finding" if r_juni_nd_001030
 
@@ -1727,7 +1868,10 @@ else := "Not_a_Finding" if r_juni_nd_001060
 
 else := "Open"
 
-detail_r_juni_nd_001060 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001060", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001060 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001060", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001060: Not_a_Finding" if r_juni_nd_001060
 
@@ -1772,7 +1916,10 @@ else := "Not_a_Finding" if r_juni_nd_001120
 
 else := "Open"
 
-detail_r_juni_nd_001120 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001120", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001120 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001120", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001120: Not_Applicable — SNMP not configured: requirement not applicable" if fna_r_juni_nd_001120
 
@@ -1819,7 +1966,10 @@ else := "Not_a_Finding" if r_juni_nd_001130
 
 else := "Open"
 
-detail_r_juni_nd_001130 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001130", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001130 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001130", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001130: Not_Applicable — SNMP not configured: requirement not applicable" if fna_r_juni_nd_001130
 
@@ -1862,7 +2012,10 @@ else := "Not_a_Finding" if r_juni_nd_001140
 
 else := "Open"
 
-detail_r_juni_nd_001140 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001140", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001140 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001140", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001140: Not_a_Finding" if r_juni_nd_001140
 
@@ -1897,7 +2050,10 @@ else := "Not_a_Finding" if r_juni_nd_001190
 
 else := "Open"
 
-detail_r_juni_nd_001190 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001190", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001190 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001190", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001190: Not_a_Finding" if r_juni_nd_001190
 
@@ -1932,7 +2088,10 @@ else := "Not_a_Finding" if r_juni_nd_001200
 
 else := "Open"
 
-detail_r_juni_nd_001200 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001200", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001200 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001200", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001200: Not_a_Finding" if r_juni_nd_001200
 
@@ -1968,7 +2127,10 @@ else := "Not_a_Finding" if r_juni_nd_001210
 
 else := "Open"
 
-detail_r_juni_nd_001210 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001210", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001210 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001210", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001210: Not_a_Finding" if r_juni_nd_001210
 
@@ -2003,7 +2165,10 @@ else := "Not_a_Finding" if r_juni_nd_001230
 
 else := "Open"
 
-detail_r_juni_nd_001230 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001230", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001230 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001230", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001230: Not_a_Finding" if r_juni_nd_001230
 
@@ -2038,7 +2203,10 @@ else := "Not_a_Finding" if r_juni_nd_001240
 
 else := "Open"
 
-detail_r_juni_nd_001240 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001240", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001240 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001240", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001240: Not_a_Finding" if r_juni_nd_001240
 
@@ -2073,7 +2241,10 @@ else := "Not_a_Finding" if r_juni_nd_001250
 
 else := "Open"
 
-detail_r_juni_nd_001250 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001250", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001250 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001250", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001250: Not_a_Finding" if r_juni_nd_001250
 
@@ -2109,7 +2280,10 @@ else := "Not_a_Finding" if r_juni_nd_001260
 
 else := "Open"
 
-detail_r_juni_nd_001260 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001260", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001260 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001260", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001260: Not_a_Finding" if r_juni_nd_001260
 
@@ -2144,7 +2318,10 @@ else := "Not_a_Finding" if r_juni_nd_001280
 
 else := "Open"
 
-detail_r_juni_nd_001280 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001280", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001280 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001280", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001280: Not_a_Finding" if r_juni_nd_001280
 
@@ -2179,7 +2356,10 @@ else := "Not_a_Finding" if r_juni_nd_001300
 
 else := "Open"
 
-detail_r_juni_nd_001300 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001300", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001300 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001300", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001300: Not_a_Finding" if r_juni_nd_001300
 
@@ -2215,7 +2395,10 @@ else := "Not_a_Finding" if r_juni_nd_001340
 
 else := "Open"
 
-detail_r_juni_nd_001340 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001340", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001340 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001340", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001340: Not_a_Finding" if r_juni_nd_001340
 
@@ -2250,7 +2433,10 @@ else := "Not_a_Finding" if r_juni_nd_001360
 
 else := "Open"
 
-detail_r_juni_nd_001360 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001360", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001360 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001360", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001360: Not_a_Finding" if r_juni_nd_001360
 
@@ -2286,7 +2472,10 @@ else := "Not_a_Finding" if r_juni_nd_001400
 
 else := "Open"
 
-detail_r_juni_nd_001400 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001400", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001400 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001400", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001400: Not_a_Finding" if r_juni_nd_001400
 
@@ -2322,7 +2511,10 @@ else := "Not_a_Finding" if r_juni_nd_001430
 
 else := "Open"
 
-detail_r_juni_nd_001430 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001430", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001430 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001430", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001430: Not_a_Finding" if r_juni_nd_001430
 
@@ -2357,7 +2549,10 @@ else := "Not_a_Finding" if r_juni_nd_001440
 
 else := "Open"
 
-detail_r_juni_nd_001440 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001440", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001440 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001440", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001440: Not_a_Finding" if r_juni_nd_001440
 
@@ -2392,7 +2587,10 @@ else := "Not_a_Finding" if r_juni_nd_001460
 
 else := "Open"
 
-detail_r_juni_nd_001460 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001460", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001460 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001460", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001460: Not_a_Finding" if r_juni_nd_001460
 
@@ -2426,7 +2624,10 @@ else := "Not_a_Finding" if r_juni_nd_001470
 
 else := "Open"
 
-detail_r_juni_nd_001470 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001470", concat(", ", sort([x | some x in _unreadable_paths]))]) if not _config_readable
+detail_r_juni_nd_001470 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001470", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
 
 else := "JUNI-ND-001470: Not_a_Finding" if r_juni_nd_001470
 
