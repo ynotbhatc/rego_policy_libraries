@@ -56,8 +56,29 @@ _core_cases := [
 	{"at": "site.authoritative_listeners[]", "damage": "in a list", "rule": "F5BI-DN-300011", "patch": [{"op": "replace", "path": "/site/authoritative_listeners/0", "value": ["/Common/dns_listener"]}]},
 ]
 
-test_core_unreadable_evidence_is_open if {
-	every c in _core_cases {
+test_core_unreadable_evidence_is_open_1 if {
+	every c in array.slice(_core_cases, 0, 15) {
+		fs := data.stig.f5_big_ip_tmos_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_2 if {
+	every c in array.slice(_core_cases, 15, 30) {
+		fs := data.stig.f5_big_ip_tmos_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_3 if {
+	every c in array.slice(_core_cases, 30, 45) {
+		fs := data.stig.f5_big_ip_tmos_dns.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_4 if {
+	every c in array.slice(_core_cases, 45, 60) {
 		fs := data.stig.f5_big_ip_tmos_dns.core.findings with input as json.patch(_core_base, c.patch)
 		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
 	}

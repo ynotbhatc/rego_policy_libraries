@@ -24,8 +24,8 @@ _core_cases := [
 	{"at": "facts.aaa_servers_online[]", "damage": "object", "rule": "CISC-ND-000090", "patch": [{"op": "add", "path": "/facts/aaa_servers_online/-", "value": {"name": "zz_unreadable"}}]},
 ]
 
-test_core_unreadable_evidence_is_open if {
-	every c in _core_cases {
+test_core_unreadable_evidence_is_open_1 if {
+	every c in array.slice(_core_cases, 0, 15) {
 		fs := data.stig.cisco_nx_os_switch_ndm.core.findings with input as json.patch(_core_base, c.patch)
 		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
 	}

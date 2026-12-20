@@ -98,8 +98,43 @@ _core_cases := [
 	{"at": "nginx.upstreams.uwsgi", "damage": "as an object", "rule": "APWS-AT-000270", "patch": [{"op": "replace", "path": "/nginx/upstreams/uwsgi", "value": {"0": ["unix:/var/run/tower/uwsgi.sock"]}}]},
 ]
 
-test_core_unreadable_evidence_is_open if {
-	every c in _core_cases {
+test_core_unreadable_evidence_is_open_1 if {
+	every c in array.slice(_core_cases, 0, 15) {
+		fs := data.stig.ansible_automation_controller_ws.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_2 if {
+	every c in array.slice(_core_cases, 15, 30) {
+		fs := data.stig.ansible_automation_controller_ws.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_3 if {
+	every c in array.slice(_core_cases, 30, 45) {
+		fs := data.stig.ansible_automation_controller_ws.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_4 if {
+	every c in array.slice(_core_cases, 45, 60) {
+		fs := data.stig.ansible_automation_controller_ws.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_5 if {
+	every c in array.slice(_core_cases, 60, 75) {
+		fs := data.stig.ansible_automation_controller_ws.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_6 if {
+	every c in array.slice(_core_cases, 75, 90) {
 		fs := data.stig.ansible_automation_controller_ws.core.findings with input as json.patch(_core_base, c.patch)
 		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
 	}

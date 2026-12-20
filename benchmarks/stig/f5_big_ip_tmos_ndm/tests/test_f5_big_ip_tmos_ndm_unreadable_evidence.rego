@@ -51,8 +51,22 @@ _core_cases := [
 	{"at": "site.supported_tmos_versions[]", "damage": "object", "rule": "F5BI-DM-300041", "patch": [{"op": "add", "path": "/site/supported_tmos_versions/-", "value": {"name": "zz_unreadable"}}]},
 ]
 
-test_core_unreadable_evidence_is_open if {
-	every c in _core_cases {
+test_core_unreadable_evidence_is_open_1 if {
+	every c in array.slice(_core_cases, 0, 15) {
+		fs := data.stig.f5_big_ip_tmos_ndm.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_2 if {
+	every c in array.slice(_core_cases, 15, 30) {
+		fs := data.stig.f5_big_ip_tmos_ndm.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_3 if {
+	every c in array.slice(_core_cases, 30, 45) {
 		fs := data.stig.f5_big_ip_tmos_ndm.core.findings with input as json.patch(_core_base, c.patch)
 		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
 	}

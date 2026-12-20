@@ -186,8 +186,85 @@ _core_cases := [
 	{"at": "scheduler.flags[]", "damage": "object", "rule": "CNTR-K8-000160", "patch": [{"op": "add", "path": "/api_server", "value": {"audit_policy": {"apiVersion": "audit.k8s.io/v1", "kind": "Policy", "rules": [{"level": "RequestResponse"}]}, "encryption_config": {"resources": [{"providers": ["aescbc", "identity"], "resources": ["secrets"]}]}, "flags": {"admission-control-config-file": "/etc/kubernetes/psa/admission.yaml", "anonymous-auth": "false", "audit-log-maxage": "30", "audit-log-maxbackup": "10", "audit-log-maxsize": "100", "audit-log-path": "/var/log/kubernetes/audit/audit.log", "audit-policy-file": "/etc/kubernetes/audit-policy.yaml", "authorization-mode": "Node,RBAC", "client-ca-file": "/etc/kubernetes/pki/ca.crt", "enable-admission-plugins": "NodeRestriction,ValidatingAdmissionWebhook,PodSecurity", "encryption-provider-config": "/etc/kubernetes/enc/encryption-config.yaml", "etcd-cafile": "/etc/kubernetes/pki/etcd/ca.crt", "etcd-certfile": "/etc/kubernetes/pki/apiserver-etcd-client.crt", "etcd-keyfile": "/etc/kubernetes/pki/apiserver-etcd-client.key", "kubelet-client-certificate": "/etc/kubernetes/pki/apiserver-kubelet-client.crt", "kubelet-client-key": "/etc/kubernetes/pki/apiserver-kubelet-client.key", "request-timeout": "60s", "secure-port": "6443", "tls-cert-file": "/etc/kubernetes/pki/apiserver.crt", "tls-cipher-suites": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384", "tls-min-version": "VersionTLS12", "tls-private-key-file": "/etc/kubernetes/pki/apiserver.key"}}}, {"op": "add", "path": "/attest", "value": {"api_server_pps_ppsm_cal_compliant": true, "controller_manager_pps_ppsm_cal_compliant": true, "etcd_pps_ppsm_cal_compliant": true, "no_user_pods_in_system_namespaces": true, "pod_security_admission_least_privilege": true, "scheduler_pps_ppsm_cal_compliant": true, "secret_access_need_to_know": true, "sensitive_data_only_in_secrets": true}}, {"op": "add", "path": "/cluster", "value": {"dashboard_pods": [], "images": ["registry.k8s.io/kube-apiserver:v1.30.2", "registry.k8s.io/etcd:3.5.12-0"], "namespace_resources": {"default": ["service/kubernetes"], "kube-node-lease": [], "kube-public": []}, "version": "v1.30.2"}}, {"op": "add", "path": "/collection_status", "value": {"dashboard_pods": "ok", "images": "ok", "kubectl_client_versions": "ok", "namespace_resources": "ok", "secret_env_scan": "ok", "user_pod_host_ports": "ok", "worker_nodes": "ok"}}, {"op": "remove", "path": "/compliance_percentage"}, {"op": "remove", "path": "/compliant"}, {"op": "add", "path": "/controller_manager", "value": {"flags": {"bind-address": "127.0.0.1", "profiling": "false", "root-ca-file": "/etc/kubernetes/pki/ca.crt", "tls-min-version": "VersionTLS12", "use-service-account-credentials": "true"}}}, {"op": "add", "path": "/etcd", "value": {"flags": {"auto-tls": "false", "cert-file": "/etc/kubernetes/pki/etcd/server.crt", "client-cert-auth": "true", "key-file": "/etc/kubernetes/pki/etcd/server.key", "peer-auto-tls": "false", "peer-cert-file": "/etc/kubernetes/pki/etcd/peer.crt", "peer-client-cert-auth": "true", "peer-key-file": "/etc/kubernetes/pki/etcd/peer.key"}}}, {"op": "remove", "path": "/facts_supplied"}, {"op": "remove", "path": "/failed_controls"}, {"op": "add", "path": "/files", "value": {"control_plane_confs": [{"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/admin.conf"}, {"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/admin.conf"}, {"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/scheduler.conf"}, {"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/controller-manager.conf"}], "etcd_data": [{"group": "etcd", "mode": "0600", "owner": "etcd", "path": "/var/lib/etcd/member"}], "kube_proxy_kubeconfig": [{"group": "root", "mode": "0600", "owner": "root", "path": "/var/lib/kube-proxy/kubeconfig.conf"}], "kubeadm_conf": [{"group": "root", "mode": "0600", "owner": "root", "path": "/etc/systemd/system/kubelet.service.d/10-kubeadm.conf"}], "kubelet_client_ca": [{"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/pki/ca.crt"}], "kubelet_config_file": [{"group": "root", "mode": "0600", "owner": "root", "path": "/var/lib/kubelet/config.yaml"}], "kubelet_config_yaml": [{"group": "root", "mode": "0600", "owner": "root", "path": "/var/lib/kubelet/config.yaml"}, {"group": "root", "mode": "0600", "owner": "root", "path": "/var/lib/kubelet/config.yaml"}], "kubelet_kubeconfig": [{"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/kubelet.conf"}, {"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/kubelet.conf"}], "manifests": [{"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/manifests/kube-apiserver.yaml"}, {"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/manifests/kube-apiserver.yaml"}, {"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/manifests/kube-controller-manager.yaml"}, {"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/manifests/kube-scheduler.yaml"}], "pki": [{"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/pki/ca.crt"}, {"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/pki/ca.key"}, {"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/pki/apiserver.crt"}, {"group": "root", "mode": "0600", "owner": "root", "path": "/etc/kubernetes/pki/apiserver.key"}]}}, {"op": "remove", "path": "/framework_key"}, {"op": "add", "path": "/kube_proxy", "value": {"running": true}}, {"op": "add", "path": "/kubectl", "value": {"client_versions": ["v1.30.2"]}}, {"op": "add", "path": "/kubelet", "value": {"config": {"authentication": {"anonymous": {"enabled": false}, "x509": {"clientCAFile": "/etc/kubernetes/pki/ca.crt"}}, "authorization": {"mode": "Webhook"}, "protectKernelDefaults": true, "readOnlyPort": 0, "streamingConnectionIdleTimeout": "5m0s", "tlsCertFile": "/var/lib/kubelet/pki/kubelet.crt", "tlsPrivateKeyFile": "/var/lib/kubelet/pki/kubelet.key"}, "flags": {"config": "/var/lib/kubelet/config.yaml"}}}, {"op": "remove", "path": "/open_findings"}, {"op": "remove", "path": "/passed_controls"}, {"op": "remove", "path": "/rule_results"}, {"op": "add", "path": "/scheduler", "value": {"flags": {"bind-address": "127.0.0.1", "tls-min-version": "VersionTLS12", "zz_unreadable": {"name": "zz_unreadable"}}}}, {"op": "add", "path": "/secrets", "value": {"env_var_usage_count": 0}}, {"op": "remove", "path": "/total_controls"}, {"op": "remove", "path": "/violation_count"}, {"op": "remove", "path": "/violations"}, {"op": "add", "path": "/worker_nodes", "value": [{"name": "worker-1", "sshd_active": false, "sshd_enabled": false}]}, {"op": "add", "path": "/workloads", "value": {"user_pod_host_ports": [30080]}}]},
 ]
 
-test_core_unreadable_evidence_is_open if {
-	every c in _core_cases {
+test_core_unreadable_evidence_is_open_1 if {
+	every c in array.slice(_core_cases, 0, 15) {
+		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_2 if {
+	every c in array.slice(_core_cases, 15, 30) {
+		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_3 if {
+	every c in array.slice(_core_cases, 30, 45) {
+		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_4 if {
+	every c in array.slice(_core_cases, 45, 60) {
+		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_5 if {
+	every c in array.slice(_core_cases, 60, 75) {
+		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_6 if {
+	every c in array.slice(_core_cases, 75, 90) {
+		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_7 if {
+	every c in array.slice(_core_cases, 90, 105) {
+		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_8 if {
+	every c in array.slice(_core_cases, 105, 120) {
+		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_9 if {
+	every c in array.slice(_core_cases, 120, 135) {
+		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_10 if {
+	every c in array.slice(_core_cases, 135, 150) {
+		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_11 if {
+	every c in array.slice(_core_cases, 150, 165) {
+		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_12 if {
+	every c in array.slice(_core_cases, 165, 180) {
 		fs := data.stig.kubernetes.core.findings with input as json.patch(_core_base, c.patch)
 		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
 	}

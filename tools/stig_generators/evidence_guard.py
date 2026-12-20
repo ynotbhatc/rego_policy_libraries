@@ -46,6 +46,7 @@ TREE = "**"                                          # any element of a recursiv
 PASSING = {"Not_a_Finding", "Not_Applicable"}
 SKIP = {"_collected", "_unreadable", "_readers", "_judged"}      # they look at a fact to judge it, not to decide a rule
 MARK = "zz_unreadable"
+SLICE = 15                                           # cases per generated test
 BEGIN = "# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──"
 END = "# ── end of the evidence guard ──"
 KIND = {dict: "object", list: "array", str: "string", bool: "boolean", int: "number", float: "number", type(None): "null"}
@@ -574,9 +575,11 @@ def test_text(m, found, docs):
         out += ["", f"_{sect}_base := {json.dumps(docs[green])}", "", f"_{sect}_cases := ["]
         for pat, damage, sid, n, doc in rows:
             out.append("\t" + json.dumps({"at": pat, "damage": damage, "rule": sid, "patch": diff(docs[green], doc)}) + ",")
-        out += ["]", "", f"test_{sect}_unreadable_evidence_is_open if {{", f"\tevery c in _{sect}_cases {{",
-                f"\t\tfs := data.{m.pkg[f]}.findings with input as json.patch(_{sect}_base, c.patch)",
-                '\t\t{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}', "\t}", "}"]
+        out.append("]")
+        for k in range(0, len(rows), SLICE):           # every case evaluates the whole module: short tests, not one long one
+            out += ["", f"test_{sect}_unreadable_evidence_is_open_{k // SLICE + 1} if {{", f"\tevery c in array.slice(_{sect}_cases, {k}, {k + SLICE}) {{",
+                    f"\t\tfs := data.{m.pkg[f]}.findings with input as json.patch(_{sect}_base, c.patch)",
+                    '\t\t{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}', "\t}", "}"]
     return "\n".join(out) + "\n"
 
 

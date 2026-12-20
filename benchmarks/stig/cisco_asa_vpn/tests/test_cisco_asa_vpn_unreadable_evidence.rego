@@ -16,8 +16,8 @@ _core_cases := [
 	{"at": "declared.authorized_split_exclude_domains[]", "damage": "blank", "rule": "CASA-VN-000700", "patch": [{"op": "add", "path": "/declared/authorized_split_exclude_domains/-", "value": ""}]},
 ]
 
-test_core_unreadable_evidence_is_open if {
-	every c in _core_cases {
+test_core_unreadable_evidence_is_open_1 if {
+	every c in array.slice(_core_cases, 0, 15) {
 		fs := data.stig.cisco_asa_vpn.core.findings with input as json.patch(_core_base, c.patch)
 		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
 	}
