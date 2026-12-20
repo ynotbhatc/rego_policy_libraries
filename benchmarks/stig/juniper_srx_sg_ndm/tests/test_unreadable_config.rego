@@ -230,6 +230,11 @@ test_empty_containers_are_readable if {
 # ── configuration groups ─────────────────────────────────────────────────────────────────────────
 _group := {"groups": [{"name": "G", "system": {"services": {"telnet": {"connection-limit": 5}}}}], "apply-groups": ["G"]}
 
+# a module that reads member-range expands every range itself
+_unless_spans_are_read := set() if {
+	"interfaces/interface-range/0/member-range" in object.keys(data.stig.juniper_srx_sg_ndm.core._read_shapes)
+} else := {"interface-range R"}
+
 _group_cases := [
 	# [case, configuration, what a rule reads, the groups named]
 	["a statement at the path", _group, {"system/services/telnet"}, {"G"}],
@@ -259,6 +264,13 @@ _group_cases := [
 	["an interface range", {"interfaces": {"interface-range": [{"name": "R", "member": [{"name": "ge-0/0/1"}], "unit": [{"name": 0}]}]}}, {"interfaces/interface/0/unit"}, {"interface-range R"}],
 	["an interface range in a group", {"groups": [{"name": "G", "interfaces": {"interface-range": [{"name": "R"}]}}], "apply-groups": ["G"]}, {"interfaces/interface/0/unit"}, {"G"}],
 	["an interface range, for a rule that expands it", {"interfaces": {"interface-range": [{"name": "R"}]}}, {"interfaces/interface/0/unit", "interfaces/interface-range/0/unit"}, set()],
+	["a range with a span of members, for a rule that reads listed members only", {"interfaces": {"interface-range": [{"name": "R", "member-range": [{"name": "ge-0/0/1", "end-range": "ge-0/0/5"}]}]}}, {"interfaces/interface/0/unit", "interfaces/interface-range/0/unit"}, _unless_spans_are_read],
+	["a range with a wildcard member", {"interfaces": {"interface-range": [{"name": "R", "member": [{"name": "ge-0/0/*"}]}]}}, {"interfaces/interface/0/unit", "interfaces/interface-range/0/unit"}, _unless_spans_are_read],
+	["a range and an interface entry for one port", {"interfaces": {"interface": [{"name": "ge-0/0/1"}], "interface-range": [{"name": "R", "member": [{"name": "ge-0/0/1"}]}]}}, {"interfaces/interface/0/unit", "interfaces/interface-range/0/unit"}, _unless_spans_are_read],
+	["a range of listed members, for a rule that reads them", {"interfaces": {"interface": [{"name": "ge-0/0/2"}], "interface-range": [{"name": "R", "member": [{"name": "ge-0/0/1"}]}]}}, {"interfaces/interface/0/unit", "interfaces/interface-range/0/unit"}, set()],
+	["ranges as an object", {"interfaces": {"interface-range": {"name": "R"}}}, {"interfaces/interface/0/unit"}, {"interface-range (unreadable)"}],
+	["ranges null", {"interfaces": {"interface-range": null}}, {"interfaces/interface/0/unit"}, {"interface-range (unreadable)"}],
+	["a range that is a text", {"interfaces": {"interface-range": ["R"]}}, {"interfaces/interface/0/unit"}, {"interface-range (unreadable)"}],
 	["an interface range, another path", {"interfaces": {"interface-range": [{"name": "R"}]}}, {"system"}, set()],
 	["resolved: no groups", {"system": {"services": {"telnet": {"connection-limit": 5}}}}, {"system"}, set()],
 ]

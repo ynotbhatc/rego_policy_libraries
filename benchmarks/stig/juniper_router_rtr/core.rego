@@ -2209,14 +2209,58 @@ _all_named(v) if {
 	every g in v { is_string(g.name) }
 }
 
-# An interface-range is the same sign: resolved, its statements stand at its members. A rule that reads ranges expands them
+# An interface-range is the same sign: resolved, its statements stand at its members. Only a rule that expands ranges itself
+# can read one: every range where the module reads member-range, else one that lists its members by name and shares none of them with
+# an interface entry (the statements of both belong together).
 _hidden_by_ranges(reads) := {name |
+	_overlap_interfaces(reads)
 	some r in _cfg.interfaces["interface-range"]
+	is_object(r)
 	not _entry_inactive(r)
 	name := sprintf("interface-range %v", [object.get(r, "name", "(unnamed)")])
-	count([p | some p in reads; startswith(p, "interfaces/interface-range")]) == 0
+	not _expanded(reads, r)
+} | {"interface-range (unreadable)" |
+	_overlap_interfaces(reads)
+	some k, rs in _cfg.interfaces
+	k == "interface-range"
+	not _ranges_readable(rs)
+}
+
+_overlap_interfaces(reads) if {
 	some read in reads
 	_overlap("interfaces/interface", read)
+}
+
+_ranges_readable(rs) if {
+	is_array(rs)
+	every r in rs { is_object(r) }
+}
+
+_expanded(reads, _) if {
+	"interfaces/interface-range/0/member-range" in object.keys(_read_shapes)
+	some p in reads
+	startswith(p, "interfaces/interface-range")
+}
+
+_expanded(reads, r) if {
+	some p in reads
+	startswith(p, "interfaces/interface-range")
+	not "member-range" in object.keys(r)
+	members := object.get(r, "member", [])
+	is_array(members)
+	every m in members { _plain_member(m) }
+}
+
+_plain_member(m) if {
+	name := object.get(m, "name", null)
+	is_string(name)
+	not regex.match(`[*?\[\]{}<>]`, name)
+	not _interface_named(name)
+}
+
+_interface_named(name) if {
+	some e in _cfg.interfaces.interface
+	e.name == name
 }
 
 _says_something(p, v) if {
