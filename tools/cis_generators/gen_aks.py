@@ -249,7 +249,7 @@ C += [
     cluster("endpoint", "control plane endpoint", "the API server must be private, or public with a non-wildcard authorized IP range list", API_EV, API_LABEL,
             [['_api_profile.enablePrivateCluster == true'],
              ['object.get(_api_profile, "enablePrivateCluster", false) != true', "count(_authorized_ranges) > 0",
-              'not "0.0.0.0/0" in _authorized_ranges']],
+              'every r in _authorized_ranges { not endswith(r, "/0") }']],
             add("/aks/cluster/apiServerAccessProfile", {"enablePrivateCluster": False, "authorizedIpRanges": []}),
             rm("/aks/cluster/apiServerAccessProfile")),
     cluster("private_cluster", "private aks clusters", "the API server must be a private cluster with the public FQDN disabled", API_EV, API_LABEL,
@@ -257,7 +257,7 @@ C += [
             add("/aks/cluster/apiServerAccessProfile/enablePublicFqdn", True), rm("/aks/cluster/apiServerAccessProfile")),
     cluster("private_nodes", "private nodes", "node pools must not give their nodes public IP addresses",
             ["is_array(_cluster.agentPoolProfiles)", "count(_cluster.agentPoolProfiles) > 0"], "aks.cluster.agentPoolProfiles",
-            [['every p in _cluster.agentPoolProfiles { is_object(p); object.get(p, "enableNodePublicIP", null) in {false, null} }']],
+            [['every p in _cluster.agentPoolProfiles { is_string(p.name); object.get(p, "enableNodePublicIP", null) in {false, null} }']],
             add("/aks/cluster/agentPoolProfiles/0/enableNodePublicIP", True), rm("/aks/cluster/agentPoolProfiles")),
 ]
 if NODES:
@@ -510,7 +510,20 @@ _api_profile := {} if {
 
 default _authorized_ranges := set()
 
-_authorized_ranges := {trim_space(r) | some r in _api_profile.authorizedIpRanges; is_string(r)} if is_array(_api_profile.authorizedIpRanges)
+# every entry is an address or an address range: a list with one that is neither restricts nothing that can be shown
+_authorized_ranges := {trim_space(r) | some r in _api_profile.authorizedIpRanges} if {
+	is_array(_api_profile.authorizedIpRanges)
+	every r in _api_profile.authorizedIpRanges {
+		_address_range(r)
+	}
+}
+
+_address_range(r) if net.cidr_is_valid(trim_space(r))
+
+_address_range(r) if {
+	some suffix in ["/32", "/128"]
+	net.cidr_is_valid(concat("", [trim_space(r), suffix]))
+}
 
 _same_tenant if {
 	a := _cv(["aadProfile", "tenantId"])

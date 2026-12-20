@@ -144,7 +144,20 @@ _api_profile := {} if {
 
 default _authorized_ranges := set()
 
-_authorized_ranges := {trim_space(r) | some r in _api_profile.authorizedIpRanges; is_string(r)} if is_array(_api_profile.authorizedIpRanges)
+# every entry is an address or an address range: a list with one that is neither restricts nothing that can be shown
+_authorized_ranges := {trim_space(r) | some r in _api_profile.authorizedIpRanges} if {
+	is_array(_api_profile.authorizedIpRanges)
+	every r in _api_profile.authorizedIpRanges {
+		_address_range(r)
+	}
+}
+
+_address_range(r) if net.cidr_is_valid(trim_space(r))
+
+_address_range(r) if {
+	some suffix in ["/32", "/128"]
+	net.cidr_is_valid(concat("", [trim_space(r), suffix]))
+}
 
 _same_tenant if {
 	a := _cv(["aadProfile", "tenantId"])
@@ -1176,7 +1189,7 @@ r_5_4_1 if {
 r_5_4_1 if {
 	object.get(_api_profile, "enablePrivateCluster", false) != true
 	count(_authorized_ranges) > 0
-	not "0.0.0.0/0" in _authorized_ranges
+	every r in _authorized_ranges { not endswith(r, "/0") }
 }
 
 default e_5_4_1 := false
@@ -1225,7 +1238,7 @@ _v_managed_service contains "5.4.2: the API server must be a private cluster wit
 default r_5_4_3 := false
 
 r_5_4_3 if {
-	every p in _cluster.agentPoolProfiles { is_object(p); object.get(p, "enableNodePublicIP", null) in {false, null}}
+	every p in _cluster.agentPoolProfiles { is_string(p.name); object.get(p, "enableNodePublicIP", null) in {false, null}}
 }
 
 default e_5_4_3 := false
