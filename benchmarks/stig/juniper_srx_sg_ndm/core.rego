@@ -574,10 +574,11 @@ _na_evidence if _full
 # ── Junos JSON configuration tree ───────────────────────────────────────────────────────────────
 # _get(obj, path): the ACTIVE value at path (object steps). A step marked inactive in Junos JSON
 # ("@": {"inactive": true} on a container, "@<leaf>": {"inactive": true} beside a leaf) is not
-# configured, so the value is undefined.
+# configured, so the value is undefined; nor is a list whose entries are all inactive.
 _get(obj, path) := v if {
 	v := object.get(obj, path, null)
 	v != null
+	not _all_inactive(v)
 	every i in numbers.range(0, count(path) - 1) {
 		not _inactive_step(obj, array.slice(path, 0, i), path[i])
 	}

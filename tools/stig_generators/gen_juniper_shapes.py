@@ -51,6 +51,7 @@ PRIMITIVES = {
     "_get": '''_get(obj, path) := v if {
 	v := object.get(obj, path, null)
 	v != null
+	not _all_inactive(v)
 	every i in numbers.range(0, count(path) - 1) {
 		not _inactive_step(obj, array.slice(path, 0, i), path[i])
 	}

@@ -9244,98 +9244,102 @@ test_differential_26_r_juex_rt_000640 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000640 == "Open" with input as object.union(green_fixture, {"declared": {"external_interfaces": ["ge-0/0/0.0", "ge-5/5/5.0"]}})
 }
 
-test_differential_27_r_juex_rt_000780 if {
+test_differential_27_r_juex_rt_000670 if {
+	juniper_ex_switches_rtr.core.status_r_juex_rt_000670 == "Open" with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": [{"@": {"inactive": true}, "vlan": [{"name": "all"}]}]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
+}
+
+test_differential_28_r_juex_rt_000780 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000780 == "Not_a_Finding" with input as object.union(json.remove(green_fixture, ["config/protocols/pim/rp"]), {"declared": {"multicast_asm": true}})
 }
 
-test_differential_28_r_juex_rt_000740 if {
+test_differential_29_r_juex_rt_000740 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000740 == "Open" with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ICMP6", "from": {"next-header": ["58"]}, "then": {"accept": [null]}}, {"name": "BLOCK_BOGONS6", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "EX_BOGONS6"}]}}, {"name": "BLOCK_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["fragment"]}}, {"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null], "destination-address": [{"name": "2001:db8:1::/64"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT6", "term": [{"name": "BLOCK_UDP_MGT6", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["udp"], "port": ["snmp", "snmptrap", "2055", "9995", "9996"]}}, {"name": "BLOCK_TCP_MGT6", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["tcp"], "port": ["ssh", "tacacs"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}]}}}}})
 }
 
-test_differential_29_r_juex_rt_000820 if {
+test_differential_30_r_juex_rt_000820 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000820 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "BLOCK_BOGONS6", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "EX_BOGONS6"}]}}, {"name": "BLOCK_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["fragment"]}}, {"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"extension-header": ["43"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null], "destination-address": [{"name": "2001:db8:1::/64"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT6", "term": [{"name": "BLOCK_UDP_MGT6", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["udp"], "port": ["snmp", "snmptrap", "2055", "9995", "9996"]}}, {"name": "BLOCK_TCP_MGT6", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["tcp"], "port": ["ssh", "tacacs"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}]}}}}})
 }
 
-test_differential_30_r_juex_rt_000810 if {
+test_differential_31_r_juex_rt_000810 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000810 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "BLOCK_BOGONS6", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "EX_BOGONS6"}]}}, {"name": "BLOCK_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null]}}, {"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null], "destination-address": [{"name": "2001:db8:1::/64"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT6", "term": [{"name": "BLOCK_UDP_MGT6", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["udp"], "port": ["snmp", "snmptrap", "2055", "9995", "9996"]}}, {"name": "BLOCK_TCP_MGT6", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["tcp"], "port": ["ssh", "tacacs"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}]}}}}})
 }
 
-test_differential_31_r_juex_rt_000150 if {
+test_differential_32_r_juex_rt_000150 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Open" with input as object.union(green_fixture, {"declared": {"router_roles": "perimeter"}})
 }
 
-test_differential_32_r_juex_rt_000920 if {
+test_differential_33_r_juex_rt_000920 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Open" with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit"]), {"declared": {"router_roles": "perimeter"}})
 }
 
-test_differential_33_r_juex_rt_000930 if {
+test_differential_34_r_juex_rt_000930 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000930 == "Open" with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "interface-mac-limit": {"limit": 1000}}, "pim-snooping": [null], "igmp-snooping": {"vlan": [{"name": "all"}]}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}, {"name": "EVPN1", "instance-type": "mac-vrf", "interface": [{"name": "ge-0/8/0.0"}]}]}}})
 }
 
-test_differential_34_r_juex_rt_000990 if {
+test_differential_35_r_juex_rt_000990 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": "true"}})
 }
 
-test_differential_35_r_juex_rt_000990 if {
+test_differential_36_r_juex_rt_000990 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000990 == "Open" with input as object.union(green_fixture, {"declared": {"dodin_backbone": null}})
 }
 
-test_differential_36_r_juex_rt_000580 if {
+test_differential_37_r_juex_rt_000580 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000580 == "Open" with input as object.union(green_fixture, {"collection_status": {"config": "partial"}, "declared": {"sdn_provisioned": true}})
 }
 
-test_differential_37_r_juex_rt_000490 if {
+test_differential_38_r_juex_rt_000490 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000490 == "Open" with input as object.union(green_fixture, {"collection_status": {"config": "partial"}, "declared": {"oobm_interfaces": ["me0.0"], "true_oobm": true}})
 }
 
-test_differential_38_r_juex_rt_000370 if {
+test_differential_39_r_juex_rt_000370 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000370 == "Open" with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "ANYPL", "from": {"source-prefix-list": [{"name": "ANYPL"}]}, "then": {"accept": [null]}}, {"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "EX_BOGONS4"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"], "destination-address": [{"name": "198.51.100.2/32"}]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_UNREACH", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["unreachable"]}}, {"name": "BLOCK_MASK_REPLY", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-reply"]}}, {"name": "BLOCK_UDP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap", "2055", "9995", "9996"]}}, {"name": "BLOCK_TCP_MGT", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh", "tacacs"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"], "destination-prefix-list": [{"name": "NOC"}]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EX_PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "MSDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.251/32"}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "BGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}, {"name": "192.0.2.66/32"}, {"name": "192.0.2.252/32"}], "protocol": ["tcp"], "port": ["bgp"]}}, {"name": "IGP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}], "protocol": ["ospf", "pim"]}}, {"name": "LDP", "then": {"policer": "CRIT_POL", "accept": [null]}, "from": {"source-address": [{"name": "192.0.2.252/32"}], "protocol": ["tcp", "udp"], "port": ["ldp"]}}, {"name": "SSH", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ICMP", "then": {"policer": "OTHER_POL", "accept": [null]}, "from": {"source-prefix-list": [{"name": "OOBM"}], "protocol": ["icmp"]}}, {"name": "DEFAULT", "then": {"syslog": [null], "discard": [null]}}]}]}}}, "policy-options": {"prefix-list": [{"name": "BOGONS", "prefix-list-item": [{"name": "0.0.0.0/8"}, {"name": "10.0.0.0/8"}, {"name": "100.64.0.0/10"}, {"name": "127.0.0.0/8"}, {"name": "169.254.0.0/16"}, {"name": "172.16.0.0/12"}, {"name": "192.0.0.0/24"}, {"name": "192.0.2.0/24"}, {"name": "192.168.0.0/16"}, {"name": "198.18.0.0/15"}, {"name": "198.51.100.0/24"}, {"name": "203.0.113.0/24"}, {"name": "224.0.0.0/4"}, {"name": "240.0.0.0/4"}]}, {"name": "OUR_PREFIXES", "prefix-list-item": [{"name": "203.0.113.0/25"}]}, {"name": "CUST1_PREFIXES", "prefix-list-item": [{"name": "192.0.2.64/27"}]}, {"name": "CORE_PREFIXES", "prefix-list-item": [{"name": "192.0.2.192/27"}]}, {"name": "PIM_NBRS", "prefix-list-item": [{"name": "192.0.2.2/32"}]}, {"name": "EX_BOGONS4", "prefix-list-item": [{"name": "0.0.0.0/8"}, {"name": "10.0.0.0/8"}, {"name": "100.64.0.0/10"}, {"name": "127.0.0.0/8"}, {"name": "169.254.0.0/16"}, {"name": "172.16.0.0/12"}, {"name": "192.0.0.0/24"}, {"name": "192.0.2.0/24"}, {"name": "192.88.99.0/24"}, {"name": "192.168.0.0/16"}, {"name": "198.18.0.0/15"}, {"name": "198.51.100.0/24"}, {"name": "203.0.113.0/24"}, {"name": "224.0.0.0/4"}, {"name": "240.0.0.0/4"}]}, {"name": "EX_BOGONS6", "prefix-list-item": [{"name": "::/128"}, {"name": "::1/128"}, {"name": "::/96"}, {"name": "::ffff:0:0/96"}, {"name": "3ffe::/16"}, {"name": "64:ff9b::/96"}, {"name": "100::/64"}, {"name": "2001:10::/28"}, {"name": "2001:db8::/32"}, {"name": "2001:2::/48"}, {"name": "2001::/32"}, {"name": "2001::/23"}, {"name": "2002::/16"}, {"name": "fc00::/7"}, {"name": "fe80::/10"}, {"name": "fec0::/10"}, {"name": "ff00::/8"}]}, {"name": "OOBM", "prefix-list-item": [{"name": "192.0.2.128/26"}]}, {"name": "NOC", "prefix-list-item": [{"name": "198.51.100.128/25"}]}, {"name": "ANYPL", "prefix-list-item": [{"name": "0.0.0.0/0"}]}]}}})
 }
 
-test_differential_39_r_juex_rt_000920 if {
+test_differential_40_r_juex_rt_000920 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000920 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"router_roles": ["perimeter"]}})
 }
 
-test_differential_40_r_juex_rt_000340 if {
+test_differential_41_r_juex_rt_000340 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000340 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"router_roles": ["perimeter"]}})
 }
 
-test_differential_41_r_juex_rt_000150 if {
+test_differential_42_r_juex_rt_000150 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000150 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"router_roles": ["perimeter"]}})
 }
 
-test_differential_42_r_juex_rt_000460 if {
+test_differential_43_r_juex_rt_000460 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000460 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"router_roles": ["perimeter"]}})
 }
 
-test_differential_43_r_juex_rt_000160 if {
+test_differential_44_r_juex_rt_000160 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000160 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"unused_interfaces": []}})
 }
 
-test_differential_44_r_juex_rt_000170 if {
+test_differential_45_r_juex_rt_000170 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000170 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"gateway_interfaces": []}})
 }
 
-test_differential_45_r_juex_rt_000370 if {
+test_differential_46_r_juex_rt_000370 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000370 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"dodin_backbone": true}})
 }
 
-test_differential_46_r_juex_rt_000010 if {
+test_differential_47_r_juex_rt_000010 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000010 == "Open" with input as object.union(json.remove(green_fixture, ["config/system", "config/interfaces", "config/firewall", "config/policy-options", "config/protocols", "config/routing-instances", "config/routing-options", "config/security", "config/class-of-service"]), {"collection_status": {"config": "partial"}, "declared": {"dodin_backbone": true}})
 }
 
-test_differential_47_r_juex_rt_000750 if {
+test_differential_48_r_juex_rt_000750 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000750 == "Open" with input as object.union(green_fixture, {"config": {"protocols": {"lldp": {"interface": [{"name": "ge-0/0/0"}]}}}, "declared": {"external_interfaces": "ge-0/0/0.0"}})
 }
 
-test_differential_48_r_juex_rt_000700 if {
+test_differential_49_r_juex_rt_000700 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000700 == "Open" with input as object.union(json.remove(green_fixture, ["config/protocols/pim", "config/protocols/igmp/interface"]), {"config": {"protocols": {"igmp": {"interface": {"name": "ge-0/1/0.0"}}}}})
 }
 
-test_differential_49_r_juex_rt_000570 if {
+test_differential_50_r_juex_rt_000570 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000570 == "Open" with input as object.union(json.remove(green_fixture, ["config/protocols/msdp/group"]), {"config": {"protocols": {"msdp": {"group": {"name": "x"}}}}})
 }
 
-test_differential_50_r_juex_rt_000560 if {
+test_differential_51_r_juex_rt_000560 if {
 	juniper_ex_switches_rtr.core.status_r_juex_rt_000560 == "Open" with input as object.union(json.remove(green_fixture, ["config/protocols/l2circuit/neighbor"]), {"config": {"protocols": {"l2circuit": {"neighbor": {"name": "192.0.2.252"}}}, "routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}], "export": ["EX_MGMT_EXPORT"]}}}]}}})
 }

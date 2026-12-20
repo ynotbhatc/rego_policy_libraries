@@ -198,6 +198,8 @@ RULES = {
 }
 
 PROBES = [
+    # a list whose entries are all deactivated configures nothing
+    ("JUEX-RT-000670", S(f"{VP}.protocols.igmp-snooping", [{"@": {"inactive": True}, "vlan": [{"name": "all"}]}]), "Open"),
     ("JUEX-RT-000780", seq(decl(multicast_asm=True), Fx(lambda c: c["protocols"]["pim"].pop("rp"))), "Not_a_Finding"),   # no RP: checked, passes
     ("JUEX-RT-000740", Fx(lambda c: [f for f in c["firewall"]["family"]["inet6"]["filter"] if f["name"] == "EXT_IN6"][0]["term"].insert(
         0, {"name": "ICMP6", "from": {"next-header": ["58"]}, "then": {"accept": N}})), "Open"),

@@ -19,7 +19,7 @@ class JuniperShapes(unittest.TestCase):
         cls.gen, cls.shapes = gen_juniper, gen_juniper_shapes
 
     def derive(self, rules):
-        get = self.shapes.PRIMITIVES["_get"] + "\n\n" + self.shapes.PRIMITIVES["_inactive_step"]
+        get = "\n\n".join(self.shapes.PRIMITIVES[n] for n in ("_get", "_inactive_step", "_all_inactive", "_entry_inactive"))
         return self.shapes.derive(f"package p\n\nimport rego.v1\n\n_cfg := input.config if is_object(input.config)\n\n{get}\n\n{rules}\n")
 
     def test_committed_modules_match_the_generator(self):
@@ -64,7 +64,7 @@ _list(v) := [v] if is_string(v)
         self.assertEqual(got[("k",)][0], ["string"])
 
     def test_keys_that_count_as_statements_have_their_values_checked(self):
-        keys = "\n\n".join(self.shapes.PRIMITIVES[n] for n in ("_active_keys", "_all_inactive", "_entry_inactive"))
+        keys = "\n\n".join(self.shapes.PRIMITIVES[n] for n in ("_active_keys",))
         got = self.derive(keys + """
 
 _from(t) := v if {
