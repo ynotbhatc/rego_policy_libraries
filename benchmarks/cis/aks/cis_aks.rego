@@ -144,14 +144,14 @@ _api_profile := {} if {
 
 # off under every spelling that was sent, and sent at least once
 _public_fqdn_off if {
-	vs := _spelled(_api_profile, {"enablepublicfqdn", "enableprivateclusterpublicfqdn"})
+	vs := _spelled(_api_profile, ["enablePublicFqdn", "enablePrivateClusterPublicFqdn", "enablePrivateClusterPublicFQDN"])
 	count(vs) > 0
 	every v in vs { v == false }
 }
 
 # unset is off (the REST default is false); true under any spelling is on
 _no_public_ip(pool) if {
-	every v in _spelled(pool, {"enablenodepublicip"}) { v in {false, null} }
+	every v in _spelled(pool, ["enableNodePublicIP", "enableNodePublicIp", "enable_node_public_ip"]) { v in {false, null} }
 }
 
 default _authorized_ranges := set()
@@ -167,12 +167,12 @@ _authorized_ranges := {r | some rs in _range_lists; some r in rs} if {
 	}
 }
 
-_range_lists := _spelled(_api_profile, {"authorizedipranges"})
+_range_lists := _spelled(_api_profile, ["authorizedIpRanges", "authorizedIPRanges", "authorized_ip_ranges"])
 
 # The values of a property under every spelling in use: the REST API writes enableNodePublicIP, authorizedIPRanges and
 # enablePrivateClusterPublicFQDN, the Azure CLI enableNodePublicIp, authorizedIpRanges and
 # enablePrivateClusterPublicFqdn, and the Ansible modules snake case.
-_spelled(o, names) := [v | some k, v in o; replace(lower(k), "_", "") in names]
+_spelled(o, names) := [o[k] | some k in names]
 
 # The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
 # the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
