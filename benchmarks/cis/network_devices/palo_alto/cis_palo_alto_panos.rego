@@ -222,17 +222,16 @@ _rule_readable(r) if {
 
 _rule_readable(r) if {
 	_action_known(r)
-	_zones_named(r, "from")
-	_zones_named(r, "to")
+	every k in ["from", "to"] { _members_named(r, k) }
 }
 
 _action_known(r) if lower(r.action) in {"allow", "deny", "drop", "reset-client", "reset-server", "reset-both"}
 
 _action_known(r) if not type_name(r.action) in {"string", "null"}
 
-_zones_named(r, side) if count(r[side]) > 0
+_members_named(r, side) if count(r[side]) > 0
 
-_zones_named(r, side) if not type_name(r[side]) in {"array", "null"}
+_members_named(r, side) if not type_name(r[side]) in {"array", "null"}
 
 _type_ok("string", v) if is_string(v)
 

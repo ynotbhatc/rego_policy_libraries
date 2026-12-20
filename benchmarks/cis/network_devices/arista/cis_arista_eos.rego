@@ -209,7 +209,7 @@ veto contains {"id": id, "why": sprintf("evidence invalid — eos_config.%s must
 # a syslog host that cannot be read is not a configured host
 veto contains {"id": "1.1.7", "why": sprintf("evidence invalid — eos_config.logging.hosts[%d] is null or empty", [i])} if {
 	some i, h in input.eos_config.logging.hosts
-	h in {null, ""}
+	h in {null, "", {}, []}
 }
 
 timeout_ok(t) if {

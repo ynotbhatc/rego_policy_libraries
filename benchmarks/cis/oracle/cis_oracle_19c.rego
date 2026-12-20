@@ -250,7 +250,7 @@ software_not_on_system_partitions if {
 
 oracle_not_root if {
 	processes := input.oracle.processes
-	_rows_readable(processes)
+	_all_rows_given(processes)
 	root_processes := [p | p := processes[_]; p.user == "root"]
 	count(root_processes) == 0
 }
@@ -292,14 +292,14 @@ listener_ora_secured if {
 
 default_accounts_secured if {
 	default_accounts := input.oracle.default_accounts
-	_rows_readable(default_accounts)
+	_all_rows_given(default_accounts)
 	unlocked_defaults := [acc | acc := default_accounts[_]; acc.status == "OPEN"]
 	count(unlocked_defaults) == 0
 }
 
 sample_schemas_removed if {
 	schemas := input.oracle.schemas
-	_rows_readable(schemas)
+	_all_rows_given(schemas)
 	sample_schemas := ["HR", "OE", "PM", "IX", "SH", "BI", "SCOTT"]
 	existing_samples := [s | s := schemas[_]; s.name in sample_schemas]
 	count(existing_samples) == 0
@@ -307,7 +307,7 @@ sample_schemas_removed if {
 
 database_links_secured if {
 	db_links := input.oracle.database_links
-	_rows_readable(db_links)
+	_all_rows_given(db_links)
 	public_links := [link | link := db_links[_]; link.owner == "PUBLIC"]
 	insecure_links := [link |
 		link := db_links[_]
@@ -674,9 +674,9 @@ privilege_changes_auditing_enabled if {
 
 sensitive_data_access_auditing if {
 	fga_policies := input.oracle.fga_policies
-	_rows_readable(fga_policies)
+	_all_rows_given(fga_policies)
 	sensitive_tables := input.oracle.sensitive_tables
-	_rows_readable(sensitive_tables)
+	_all_rows_given(sensitive_tables)
 	audited_tables := [policy.table_name | policy := fga_policies[_]]
 	unaudited_sensitive := [table | table := sensitive_tables[_]; not table in audited_tables]
 
@@ -834,7 +834,7 @@ user_accounts_violations := [v |
 
 default_passwords_changed if {
 	default_accounts := input.oracle.default_accounts
-	_rows_readable(default_accounts)
+	_all_rows_given(default_accounts)
 	accounts_with_default_passwords := [acc |
 		acc := default_accounts[_]
 		acc.password_changed == false
@@ -844,7 +844,7 @@ default_passwords_changed if {
 
 sample_data_users_removed if {
 	users := input.oracle.users
-	_rows_readable(users)
+	_all_rows_given(users)
 	sample_users := ["HR", "OE", "PM", "IX", "SH", "BI", "SCOTT", "DEMO"]
 	existing_sample_users := [user | user := users[_]; user.username in sample_users]
 	count(existing_sample_users) == 0
@@ -919,7 +919,7 @@ password_grace_period_limited if _life_plus_grace_within_a_year(input.oracle.pas
 
 strong_authentication_used if {
 	auth_methods := input.oracle.authentication_methods
-	_rows_readable(auth_methods)
+	_all_rows_given(auth_methods)
 	strong_methods := ["KERBEROS", "PKI", "RADIUS", "LDAP"]
 	strong_auth_enabled := [method | method := auth_methods[_]; method in strong_methods]
 	count(strong_auth_enabled) > 0
@@ -1081,7 +1081,7 @@ privileges_roles_violations := [v |
 
 unnecessary_roles_dropped if {
 	roles := input.oracle.roles
-	_rows_readable(roles)
+	_all_rows_given(roles)
 	unnecessary_roles := ["CONNECT", "RESOURCE"]
 	existing_unnecessary := [role | role := roles[_]; role.role_name in unnecessary_roles]
 	count(existing_unnecessary) == 0
@@ -1089,7 +1089,7 @@ unnecessary_roles_dropped if {
 
 no_users_have_dba_role if {
 	user_roles := input.oracle.user_roles
-	_rows_readable(user_roles)
+	_all_rows_given(user_roles)
 	users_with_dba := [ur | ur := user_roles[_]; ur.role_name == "DBA"]
 	count(users_with_dba) == 0
 }
@@ -1111,7 +1111,7 @@ custom_dba_roles_least_privilege if {
 
 all_roles_password_protected if {
 	roles := input.oracle.roles
-	_rows_readable(roles)
+	_all_rows_given(roles)
 	non_system_roles := [role | role := roles[_]; not role.system_role]
 	password_protected_roles := [role |
 		role := non_system_roles[_]
@@ -1122,7 +1122,7 @@ all_roles_password_protected if {
 
 no_roles_granted_to_public if {
 	public_grants := input.oracle.public_grants
-	_rows_readable(public_grants)
+	_all_rows_given(public_grants)
 	role_grants_to_public := [grant | grant := public_grants[_]; grant.grant_type == "ROLE"]
 	count(role_grants_to_public) == 0
 }
@@ -1385,7 +1385,7 @@ views_restrict_data_access if {
 
 synonyms_used_appropriately if {
 	synonyms := input.oracle.synonyms
-	_rows_readable(synonyms)
+	_all_rows_given(synonyms)
 	public_synonyms := [syn | syn := synonyms[_]; syn.type == "PUBLIC"]
 
 	# a public synonym is appropriate only when it is reported as reviewed; a row without the flag used to pass
@@ -1913,7 +1913,7 @@ oracle_evidence_violations contains sprintf("%s: evidence invalid — oracle.%s[
 
 # the rows a check looks through: a list (or a map) in which no entry is null, blank or empty. Anything else would
 # read as "no row of the kind that is a finding".
-_rows_readable(v) if {
+_all_rows_given(v) if {
 	type_name(v) in {"array", "object"}
 	every x in v { not x in {null, "", {}, []} }
 }

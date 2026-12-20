@@ -120,11 +120,11 @@ _field_text(row, field) if {
 	trim_space(row[field]) != ""
 }
 
-# With one of the two reuse limits at UNLIMITED the other decides whether passwords may be reused.
+# The two reuse limits decide together whether passwords may be reused, so one without the other cannot be judged.
 evidence_violations contains violation if {
 	some profile in _list("password_profiles")
 	some [limit, other] in [["PASSWORD_REUSE_TIME", "PASSWORD_REUSE_MAX"], ["PASSWORD_REUSE_MAX", "PASSWORD_REUSE_TIME"]]
-	object.get(profile, other, null) == "UNLIMITED"
+	object.get(profile, other, null) != null
 	object.get(profile, limit, null) == null
 	violation := sprintf("CIS 3.2: evidence missing — %s of profile '%s' not collected", [limit, object.get(profile, "profile_name", "not collected")])
 }
