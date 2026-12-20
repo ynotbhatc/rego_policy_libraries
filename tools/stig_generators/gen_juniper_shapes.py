@@ -59,6 +59,25 @@ PRIMITIVES = {
 
 _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "@", "inactive"]), false) == true''',
     "_entry_inactive": '''_entry_inactive(e) if object.get(e, ["@", "inactive"], false) == true''',
+    "_active_keys": '''_active_keys(o) := {k |
+	some k in object.keys(o)
+	not startswith(k, "@")
+	not startswith(k, "inactive:")
+	not _inactive_step(o, [], k)
+	not _all_inactive(o[k])
+}''',
+    "_all_inactive": '''_all_inactive(v) if {
+	is_array(v)
+	count(v) > 0
+	every e in v {
+		is_object(e)
+		_entry_inactive(e)
+	}
+}''',
+    "_has_statement": '''_has_statement(o) if {
+	some k in _active_keys(o)
+	not o[k] in [null, false, "", []]
+}''',
     "_rt_inactive_item": '''_rt_inactive_item(x) if {
 	is_object(x)
 	_entry_inactive(x)
@@ -216,9 +235,8 @@ class Analysis:
         for a in av:
             if a[0] == "C":
                 if a[2] <= CONTAINER and "object" in a[2]:
-                    self.use([a], CONTAINER)
-                    ks.add(KEY)
-                    vs.add(C(a[1] + (ANYKEY,)))
+                    self.fail(f"the keys of {show(a[1])} taken one by one: use _active_keys, which leaves out attributes and "
+                              "deactivated statements and has their values checked")
                 else:
                     self.use([a], LST)
                     if "list" in a[2]:
@@ -355,7 +373,6 @@ class Analysis:
         elif name == "object.get":
             return self.follow(avs[0], avs[1]) | avs[2]
         elif name == "object.keys":
-            self.use(avs[0], CONTAINER)
             return frozenset({("S", self.elements(self.narrowed(avs[0], OBJ))[0])})
         elif name == "sprintf":
             for x in avs[1]:
@@ -408,6 +425,20 @@ class Analysis:
     def user(self, name, avs):
         if name == "_get":
             return self.follow(avs[0], avs[1])
+        if name in ("_active_keys", "_has_statement"):
+            self.use(avs[0], CONTAINER)
+            if name == "_has_statement":
+                return TOP
+            keys = set()
+            for a in avs[0]:
+                if a[0] == "C":                          # each key counts as a statement, so each value must be there
+                    self.need({a[1] + (ANYKEY,): None})
+                    keys.add(KEY)
+                elif a[0] == "O":
+                    keys |= self.elements([a])[0]
+                else:
+                    keys.add(T)
+            return frozenset({("S", frozenset(keys))})
         if name in PRIMITIVES or name in GATE:
             return TOP
         return self.rule(name, tuple(self.rebase(a) for a in avs))
@@ -639,10 +670,9 @@ def emit(shapes):
     out += [f"\t{text(p)}: {json.dumps(rows)}," for p, (_, rows) in shapes.items() if rows]
     parents = set()
     for p in shapes:
-        at = [i for i, s in enumerate(p) if wild(s)]
-        if len(at) > 1:
-            raise Unclassified(f"gen_juniper_shapes: two wildcard steps in {show(p)}")
-        parents |= {p[:i + 1] for i in at}
+        parents |= {p[:i + 1] for i, s in enumerate(p) if wild(s)}
+    if any(wild(p[-2]) for p in parents):                # the gate looks up the last step of a parent literally
+        raise Unclassified("gen_juniper_shapes: every key of every key of one object")
     depths = sorted({p[1] for p in shapes if p[0] == DEEP})
     out += ["}", "", "# objects the rules read under every key, and the keys they read at any depth",
             "_any_key_parents := [" + ", ".join(

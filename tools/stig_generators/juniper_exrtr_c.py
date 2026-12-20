@@ -54,8 +54,13 @@ _ex_md5_key_vals := [v |
 	walk(_cfg, [_, o])
 	is_object(o)
 	some e in _ex_md5_entries(object.get(o, ["md5"], []))
-	some v in _ex_key_text(object.get(e, ["key"], []))
+	some v in _ex_md5_key(_ex_key_text(object.get(e, ["key"], [])))
 ]
+
+# an md5 entry without a key to judge (also one object with an entry per key id) counts as a key that is not encrypted
+_ex_md5_key(texts) := texts if count(texts) > 0
+
+_ex_md5_key(texts) := [""] if count(texts) == 0
 
 # a key is text; authentication-key is also the keyword of a named list (system ntp), whose entries are other statements
 _ex_key_text(v) := [v] if is_string(v)
@@ -386,13 +391,26 @@ RULES = {
                         pass_cases=[S(f"{PRE}.BLOCK_ICMP_FRAG.from", {"fragment-flags": ["is-fragment"], "protocol": ["icmp"]})]),
 }
 
+MD5 = "protocols.ospf.area.0.0.0.0.interface.ge-0/1/0.0.authentication"
 PROBES = [
     ("JUEX-RT-000360", cos_display_json(), "Not_a_Finding"),
     # a deactivated match condition does not limit the term, and an attribute is not a condition
     ("JUEX-RT-000370", blanket_term("EXT_IN", {"protocol": ["tcp"], "@protocol": {"inactive": True}}), "Open"),
+    # nor does a condition without a value, under its marker in any form, or with every entry of its list deactivated
+    ("JUEX-RT-000370", blanket_term("EXT_IN", {"packet-length": None}), "Open"),
+    ("JUEX-RT-000370", blanket_term("EXT_IN", {"packet-length": False}), "Open"),
+    ("JUEX-RT-000370", blanket_term("EXT_IN", {"packet-length": ""}), "Open"),
+    ("JUEX-RT-000370", blanket_term("EXT_IN", {"packet-length": []}), "Open"),
+    ("JUEX-RT-000370", blanket_term("EXT_IN", {"packet-length": ["64"], "@packet-length": {"junos-configuration-metadata:inactive": True}}), "Open"),
+    ("JUEX-RT-000370", blanket_term("EXT_IN", {"inactive:packet-length": ["64"]}), "Open"),
+    ("JUEX-RT-000370", blanket_term("EXT_IN", {"destination-prefix-list": [{"name": "OOBM", "@": {"inactive": True}}]}), "Open"),
     ("JUEX-RT-000370", blanket_term("EXT_IN", {"@": {"comment": "/* all */"}}), "Open"),
     # a clear-text key is found at any depth, also when it stands in a list
     ("JUEX-RT-000290", S("security.authentication-key-chains.key-chain.BGP_KEY.key.1.secret", ["plaintext"]), "Open"),
+    ("JUEX-RT-000290", S(MD5, {"md5": {"1": {"key": "plaintext"}}}), "Open"),
+    ("JUEX-RT-000290", S(MD5, {"md5": [{"name": 1}]}), "Open"),
+    ("JUEX-RT-000290", S(MD5, {"md5": [{"name": 1, "key": "plaintext"}]}), "Open"),
+    ("JUEX-RT-000290", S(MD5, {"md5": [{"name": 1, "key": "$9$x"}]}), "Not_a_Finding"),
     ("JUEX-RT-000290", S("system.ntp", {"authentication-key": [{"name": 1, "type": "sha256", "value": "$9$x"}]}), "Not_a_Finding"),
     ("JUEX-RT-000380", _ins_re({"name": "ANY4", "from": {"source-address": [{"name": "0.0.0.0/0"}]}, "then": {"accept": N}}), "Open"),
     ("JUEX-RT-000370", Fx(lambda c: c["firewall"]["family"]["inet6"]["filter"][0]["term"].insert(

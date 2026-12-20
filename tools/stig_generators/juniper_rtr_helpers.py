@@ -38,14 +38,14 @@ _rt_unit(n) := u if {
 }
 
 # ── RTR: values as strings (named-list entries by name; one value as a list of one) ─────────────
-_rt_raw(obj, path) := v if {
+_rt_raw(obj, path) := [x | some x in v; not _rt_inactive_item(x)] if {
 	v := _get(obj, path)
 	is_array(v)
 } else := [v] if {
 	v := _get(obj, path)
 } else := []
 
-_rt_items(obj, path) := [_rt_str(x) | some x in _rt_raw(obj, path); not _rt_inactive_item(x)]
+_rt_items(obj, path) := [_rt_str(x) | some x in _rt_raw(obj, path)]
 
 _rt_inactive_item(x) if {
 	is_object(x)
@@ -134,11 +134,7 @@ _rt_permits(t) if {
 }
 
 # the match conditions of a term: the keys of its `from`, without "@" attributes and deactivated statements
-_rt_conditions(t) := {k |
-	some k, _ in _rt_from(t)
-	not startswith(k, "@")
-	not _inactive_step(_rt_from(t), [], k)
-}
+_rt_conditions(t) := _active_keys(_rt_from(t))
 
 _rt_nofrom(t) if count(_rt_conditions(t)) == 0
 

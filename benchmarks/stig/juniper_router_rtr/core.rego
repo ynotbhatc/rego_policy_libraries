@@ -125,9 +125,9 @@ _read_values := array.concat(
 		],
 		[[p, pattern, x] |
 			is_object(input.config)
-			count(_any_key_parents) > 0
-			walk(input.config, [p, x])
-			p[0] in {any_key.parent[0] | some any_key in _any_key_parents}
+			some top in {any_key.parent[0] | some any_key in _any_key_parents}
+			walk(input.config[top], [below, x])
+			p := array.concat([top], below)
 			some pattern in _any_key_patterns(_steps(p))
 			_read_shapes[pattern]
 		],
@@ -157,11 +157,19 @@ _patterns(p) := {x | some x in (({concat("/", _steps(p))} | _any_key_patterns(_s
 _any_key_patterns(steps) := {x |
 	some any_key in _any_key_parents
 	n := count(any_key.parent)
+	steps[n - 1] == any_key.parent[n - 1]
 	count(steps) > n
-	array.slice(steps, 0, n) == any_key.parent
-	not startswith(steps[n], "@")
+	every i, want in any_key.parent { _same_step(want, steps[i]) }
+	_same_step(any_key.step, steps[n])
 	not steps[n] in any_key.except
 	x := concat("/", array.concat(array.concat(any_key.parent, [any_key.step]), array.slice(steps, n + 1, count(steps))))
+}
+
+_same_step(want, step) if want == step
+
+_same_step(want, step) if {
+	startswith(want, "*")
+	not startswith(step, "@")
 }
 
 # "**" in a pattern: the rules read that key at any depth
@@ -461,6 +469,8 @@ _read_shapes := {
 	"firewall/family/inet/filter/0/term/0": {"object"},
 	"firewall/family/inet/filter/0/term/0/name": {"number", "string"},
 	"firewall/family/inet/filter/0/term/0/from": {"empty object", "flag", "object"},
+	"firewall/family/inet/filter/0/term/0/from/*/0": {"number", "object", "string"},
+	"firewall/family/inet/filter/0/term/0/from/*": {"empty object", "flag", "list", "number", "object", "string", "true"},
 	"firewall/family/inet/filter/0/term/0/from/address": {"empty list", "list", "object"},
 	"firewall/family/inet/filter/0/term/0/from/address/0": {"object"},
 	"firewall/family/inet/filter/0/term/0/from/address/0/except/0": {"number", "object", "string"},
@@ -571,6 +581,8 @@ _read_shapes := {
 	"firewall/family/inet6/filter/0/term/0": {"object"},
 	"firewall/family/inet6/filter/0/term/0/name": {"number", "string"},
 	"firewall/family/inet6/filter/0/term/0/from": {"empty object", "flag", "object"},
+	"firewall/family/inet6/filter/0/term/0/from/*/0": {"number", "object", "string"},
+	"firewall/family/inet6/filter/0/term/0/from/*": {"empty object", "flag", "list", "number", "object", "string", "true"},
 	"firewall/family/inet6/filter/0/term/0/from/address": {"empty list", "list", "object"},
 	"firewall/family/inet6/filter/0/term/0/from/address/0": {"object"},
 	"firewall/family/inet6/filter/0/term/0/from/address/0/except/0": {"number", "object", "string"},
@@ -648,6 +660,8 @@ _read_shapes := {
 	"firewall/filter/0/term/0": {"object"},
 	"firewall/filter/0/term/0/name": {"number", "string"},
 	"firewall/filter/0/term/0/from": {"empty object", "flag", "object"},
+	"firewall/filter/0/term/0/from/*/0": {"number", "object", "string"},
+	"firewall/filter/0/term/0/from/*": {"empty object", "flag", "list", "number", "object", "string", "true"},
 	"firewall/filter/0/term/0/from/address": {"empty list", "list", "object"},
 	"firewall/filter/0/term/0/from/address/0": {"object"},
 	"firewall/filter/0/term/0/from/address/0/except/0": {"number", "object", "string"},
@@ -815,6 +829,8 @@ _read_shapes := {
 	"policy-options/policy-statement": {"empty list", "list"},
 	"policy-options/policy-statement/0": {"object"},
 	"policy-options/policy-statement/0/from": {"empty object", "flag", "object"},
+	"policy-options/policy-statement/0/from/*/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/from/*": {"empty object", "flag", "list", "number", "object", "string", "true"},
 	"policy-options/policy-statement/0/from/as-path": {"empty list", "list", "number", "object", "string"},
 	"policy-options/policy-statement/0/from/as-path/0": {"number", "object", "string"},
 	"policy-options/policy-statement/0/from/as-path/0/list_name": {"number", "string"},
@@ -842,13 +858,16 @@ _read_shapes := {
 	"policy-options/policy-statement/0/from/route-filter/address": {"string"},
 	"policy-options/policy-statement/0/from/route-filter/prefix-length-range": {"string"},
 	"policy-options/policy-statement/0/from/route-filter/reject": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/from/source-address-filter": {"empty list", "empty object", "flag", "list", "number", "object", "string", "true"},
 	"policy-options/policy-statement/0/from/source-address-filter/0": {"number", "object", "string"},
-	"policy-options/policy-statement/0/from/source-address-filter": {"empty list", "empty object", "list", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/from/source-address-filter/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/term": {"empty list", "list"},
 	"policy-options/policy-statement/0/term/0": {"object"},
 	"policy-options/policy-statement/0/term/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/from": {"empty object", "flag", "object"},
+	"policy-options/policy-statement/0/term/0/from/*/0": {"number", "object", "string"},
+	"policy-options/policy-statement/0/term/0/from/*": {"empty object", "flag", "list", "number", "object", "string", "true"},
 	"policy-options/policy-statement/0/term/0/from/as-path": {"empty list", "list", "number", "object", "string"},
 	"policy-options/policy-statement/0/term/0/from/as-path/0": {"number", "object", "string"},
 	"policy-options/policy-statement/0/term/0/from/as-path/0/list_name": {"number", "string"},
@@ -876,8 +895,9 @@ _read_shapes := {
 	"policy-options/policy-statement/0/term/0/from/route-filter/address": {"string"},
 	"policy-options/policy-statement/0/term/0/from/route-filter/prefix-length-range": {"string"},
 	"policy-options/policy-statement/0/term/0/from/route-filter/reject": {"empty object", "flag", "object", "true"},
+	"policy-options/policy-statement/0/term/0/from/source-address-filter": {"empty list", "empty object", "flag", "list", "number", "object", "string", "true"},
 	"policy-options/policy-statement/0/term/0/from/source-address-filter/0": {"number", "object", "string"},
-	"policy-options/policy-statement/0/term/0/from/source-address-filter": {"empty list", "empty object", "list", "number", "object", "string", "true"},
+	"policy-options/policy-statement/0/term/0/from/source-address-filter/0/name": {"number", "string"},
 	"policy-options/policy-statement/0/term/0/then": {"empty object", "flag", "object"},
 	"policy-options/policy-statement/0/term/0/then/accept": {"empty object", "flag", "object", "true"},
 	"policy-options/policy-statement/0/term/0/then/reject": {"empty object", "flag", "object", "true"},
@@ -1756,6 +1776,8 @@ _read_shapes := {
 	"system": {"empty object", "flag", "object"},
 	"system/ddos-protection": {"empty object", "flag", "object"},
 	"system/ddos-protection/protocols": {"empty object", "flag", "object"},
+	"system/ddos-protection/protocols/*/0": {"number", "object", "string"},
+	"system/ddos-protection/protocols/*": {"empty object", "flag", "list", "number", "object", "string", "true"},
 	"system/no-redirects": {"empty object", "flag", "object", "true"},
 	"system/ports": {"empty object", "flag", "object"},
 	"system/ports/auxiliary": {"empty object", "flag", "object"},
@@ -2092,7 +2114,7 @@ _entry_identifiers := {
 }
 
 # objects the rules read under every key, and the keys they read at any depth
-_any_key_parents := [{"parent": ["firewall", "family"], "step": "*", "except": []}]
+_any_key_parents := [{"parent": ["firewall", "family"], "step": "*", "except": []}, {"parent": ["firewall", "family", "inet", "filter", "0", "term", "0", "from"], "step": "*", "except": []}, {"parent": ["firewall", "family", "inet6", "filter", "0", "term", "0", "from"], "step": "*", "except": []}, {"parent": ["firewall", "filter", "0", "term", "0", "from"], "step": "*", "except": []}, {"parent": ["policy-options", "policy-statement", "0", "from"], "step": "*", "except": []}, {"parent": ["policy-options", "policy-statement", "0", "term", "0", "from"], "step": "*", "except": []}, {"parent": ["system", "ddos-protection", "protocols"], "step": "*", "except": []}]
 
 _any_depth_keys := set()
 
@@ -2103,7 +2125,7 @@ _cfg := input.config if is_object(input.config)
 _full if {
 	input.collection_status.config == "ok"
 	is_object(_cfg.system)
-	count([k | some k in object.keys(_cfg.system); not startswith(k, "@")]) > 0
+	_has_statement(_cfg.system)
 }
 
 # evidence for a feature-absent Not_Applicable (the library's reading, see the module header): the whole
@@ -2127,6 +2149,32 @@ _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [concat
 _inactive_step(obj, parent, key) if object.get(obj, array.concat(parent, [key, "@", "inactive"]), false) == true
 
 _at(path) := _get(_cfg, path)
+
+# The statements of an object that are in force: its keys without "@" attributes, without deactivated statements and without
+# lists whose entries are all deactivated. Every rule that asks WHICH keys an object has asks here; the gate then requires
+# each of those values to be readable, so a null or empty value is not taken for a statement.
+_active_keys(o) := {k |
+	some k in object.keys(o)
+	not startswith(k, "@")
+	not startswith(k, "inactive:")
+	not _inactive_step(o, [], k)
+	not _all_inactive(o[k])
+}
+
+_all_inactive(v) if {
+	is_array(v)
+	count(v) > 0
+	every e in v {
+		is_object(e)
+		_entry_inactive(e)
+	}
+}
+
+# the object holds at least one statement with a value
+_has_statement(o) if {
+	some k in _active_keys(o)
+	not o[k] in [null, false, "", []]
+}
 
 # a Junos presence flag: [null] in display json (true / {} also accepted)
 _flagval(v) if v == [null]
@@ -2382,7 +2430,7 @@ _ntp_servers := _entries(["system", "ntp", "server"])
 
 _ntp_keys := _entries(["system", "ntp", "authentication-key"])
 
-_ntp_trusted := {sprintf("%v", [k]) | some k in object.get(_cfg, ["system", "ntp", "trusted-key"], [])}
+_ntp_trusted := {sprintf("%v", [k]) | some k in _get(_cfg, ["system", "ntp", "trusted-key"])}
 
 # every NTP server is authenticated with a trusted key of an allowed type
 _ntp_authenticated(types) if {
@@ -2505,14 +2553,14 @@ _rt_unit(n) := u if {
 }
 
 # ── RTR: values as strings (named-list entries by name; one value as a list of one) ─────────────
-_rt_raw(obj, path) := v if {
+_rt_raw(obj, path) := [x | some x in v; not _rt_inactive_item(x)] if {
 	v := _get(obj, path)
 	is_array(v)
 } else := [v] if {
 	v := _get(obj, path)
 } else := []
 
-_rt_items(obj, path) := [_rt_str(x) | some x in _rt_raw(obj, path); not _rt_inactive_item(x)]
+_rt_items(obj, path) := [_rt_str(x) | some x in _rt_raw(obj, path)]
 
 _rt_inactive_item(x) if {
 	is_object(x)
@@ -2601,11 +2649,7 @@ _rt_permits(t) if {
 }
 
 # the match conditions of a term: the keys of its `from`, without "@" attributes and deactivated statements
-_rt_conditions(t) := {k |
-	some k, _ in _rt_from(t)
-	not startswith(k, "@")
-	not _inactive_step(_rt_from(t), [], k)
-}
+_rt_conditions(t) := _active_keys(_rt_from(t))
 
 _rt_nofrom(t) if count(_rt_conditions(t)) == 0
 
@@ -3139,7 +3183,7 @@ _rt_copp if {
 _rt_copp if {
 	ps := _at(["system", "ddos-protection", "protocols"])
 	is_object(ps)
-	count([k | some k in object.keys(ps); not startswith(k, "@")]) > 0
+	count(_active_keys(ps)) > 0
 }
 
 # lo0 chain: a term dropping fragmented ICMP before any term that may permit ICMP
@@ -3199,7 +3243,7 @@ _rt_allowed_if(svc, _) if not _set(["system", "services", svc])
 _rt_allowed_if(_, k) if input.declared[k] == true
 
 # ── RTR part B ─────────────────────────────────────────────────────────────────────────────────
-_rt_fams := {f | some f in object.keys(object.get(_cfg, ["firewall", "family"], {})); not startswith(f, "@")} | {"inet"}
+_rt_fams := {f | some f in _active_keys(_get(_cfg, ["firewall", "family"]))} | {"inet"}
 
 _rt_every_term := [t | some fam in _rt_fams; some f in _rt_all_filters(fam); some t in _entries_in(f, ["term"])]
 
@@ -3908,7 +3952,8 @@ _rt_ba_cs1_all if {
 	every p in ps {
 		some c in _rt_cos_for(p)
 		some u in _entries_in(c, ["unit"])
-		_str_in(_get(u, ["classifiers", "dscp"])[0], ["name"]) in _rt_cs1_ba
+		some e in _entries_in(u, ["classifiers", "dscp"])
+		_str_in(e, ["name"]) in _rt_cs1_ba
 	}
 }
 

@@ -1015,14 +1015,86 @@ test_differential_01_r_jusx_ip_000003 if {
 	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"security": {"idp": {"active-policy": "unused"}}}})
 }
 
-test_differential_02_r_jusx_ip_000005 if {
+test_differential_02_r_jusx_ip_000003 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null], "@drop-connection": {"inactive": true}}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_03_r_jusx_ip_000003 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": {"@": {"inactive": true}}}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_04_r_jusx_ip_000003 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null], "@drop-connection": {"junos-configuration-metadata:inactive": true}}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_05_r_jusx_ip_000003 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": null}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_06_r_jusx_ip_000003 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": ""}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_07_r_jusx_ip_000003 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"inactive:drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_08_r_jusx_ip_000003 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null], "no-action": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_09_r_jusx_ip_000003 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_10_r_jusx_ip_000028 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000028 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null], "@drop-connection": {"inactive": true}}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_11_r_jusx_ip_000028 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000028 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": {"@": {"inactive": true}}}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_12_r_jusx_ip_000028 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000028 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null], "@drop-connection": {"junos-configuration-metadata:inactive": true}}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_13_r_jusx_ip_000028 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000028 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": null}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_14_r_jusx_ip_000028 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000028 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": ""}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_15_r_jusx_ip_000028 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000028 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"inactive:drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_16_r_jusx_ip_000028 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000028 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null], "no-action": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_17_r_jusx_ip_000028 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000028 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_18_r_jusx_ip_000003 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": {}, "no-action": [null], "@no-action": {"inactive": true}}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
+}
+
+test_differential_19_r_jusx_ip_000003 if {
+	juniper_srx_sg_idps.core.status_r_jusx_ip_000003 == "Open" with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {"application-services": {"idp-policy": "idp-std", "@": {"inactive": true}}}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
+}
+
+test_differential_20_r_jusx_ip_000005 if {
 	juniper_srx_sg_idps.core.status_r_jusx_ip_000005 == "Open" with input as object.union(green_fixture, {"declared": {"outbound_zones": ["trust"]}})
 }
 
-test_differential_03_r_jusx_ip_000006 if {
+test_differential_21_r_jusx_ip_000006 if {
 	juniper_srx_sg_idps.core.status_r_jusx_ip_000006 == "Open" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}, "@": {"inactive": true}}]}}}})
 }
 
-test_differential_04_r_jusx_ip_000007 if {
+test_differential_22_r_jusx_ip_000007 if {
 	juniper_srx_sg_idps.core.status_r_jusx_ip_000007 == "Not_a_Finding" with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 }

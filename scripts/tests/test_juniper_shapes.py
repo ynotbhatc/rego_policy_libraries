@@ -63,12 +63,32 @@ _list(v) := [v] if is_string(v)
         got = self.derive(one + 'findings := [1 | some x in _list(_get(_cfg, ["k"])); startswith(x, "a"); startswith(_get(_cfg, ["k"]), "a")]')
         self.assertEqual(got[("k",)][0], ["string"])
 
+    def test_keys_that_count_as_statements_have_their_values_checked(self):
+        keys = "\n\n".join(self.shapes.PRIMITIVES[n] for n in ("_active_keys", "_all_inactive", "_entry_inactive"))
+        got = self.derive(keys + """
+
+_from(t) := v if {
+	v := _get(t, ["from"])
+	is_object(v)
+}
+
+findings := [x |
+	some fam in _active_keys(_get(_cfg, ["family"]))
+	x := count(_active_keys(_from(_get(_cfg, ["family", fam]))))
+]""")
+        for path in (("family", "*"), ("family", "*", "from", "*")):
+            self.assertNotIn("empty list", got[path][0])
+            self.assertIn("flag", got[path][0])
+        self.assertIn(("family", "*", "from", "*", 0), got)
+
     def test_an_unclassified_reader_stops_generation(self):
         for name, rules in {
             "builtin": 'findings := [json.marshal(_get(_cfg, ["system"]))]',
             "computed key": 'findings := [x | x := _get(_cfg, [lower(input.declared.k)])]',
             "walk below the root": 'findings := [x | walk(_get(_cfg, ["system"]), [_, x])]',
             "keys of an untested value": 'findings := [k | some k, _ in _get(_cfg, ["system"])]',
+            "keys without their values": 'findings := [k | o := _get(_cfg, ["system"]); is_object(o); some k in object.keys(o)]',
+            "keys of a typed value": 'findings := [k | o := _get(_cfg, ["system"]); is_object(o); some k, _ in o]',
             "no kind in common": 'findings := [1 | startswith(_get(_cfg, ["k"]), "a"); count(_get(_cfg, ["k"])) > 0]',
         }.items():
             with self.subTest(name), self.assertRaises(self.shapes.Unclassified):

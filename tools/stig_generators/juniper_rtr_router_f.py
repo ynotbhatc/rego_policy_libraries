@@ -73,7 +73,8 @@ _rt_ba_cs1_all if {
 	every p in ps {
 		some c in _rt_cos_for(p)
 		some u in _entries_in(c, ["unit"])
-		_str_in(_get(u, ["classifiers", "dscp"])[0], ["name"]) in _rt_cs1_ba
+		some e in _entries_in(u, ["classifiers", "dscp"])
+		_str_in(e, ["name"]) in _rt_cs1_ba
 	}
 }
 
@@ -201,6 +202,14 @@ PROBES = [
     # a deactivated match condition does not limit the term, and an attribute is not a condition
     ("JUNI-RT-000250", blanket_term("EXT_IN", {"protocol": ["tcp"], "@protocol": {"inactive": True}}), "Open"),
     ("JUNI-RT-000250", blanket_term("EXT_IN", {"@": {"comment": "/* all */"}}), "Open"),
+    # nor does a condition without a value, under its marker in any form, or with every entry of its list deactivated
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"packet-length": None}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"packet-length": False}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"packet-length": ""}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"packet-length": []}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"packet-length": ["64"], "@packet-length": {"junos-configuration-metadata:inactive": True}}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"inactive:packet-length": ["64"]}), "Open"),
+    ("JUNI-RT-000250", blanket_term("EXT_IN", {"destination-prefix-list": [{"name": "OOBM", "@": {"inactive": True}}]}), "Open"),
     ("JUNI-RT-000740", cos_display_json(), "Not_a_Finding"),
     ("JUNI-RT-000610", seq(decl(router_roles=["perimeter"]), decl(vrf_plan={})), "Open"),   # VRFs configured: a PE whatever the role says
 ]

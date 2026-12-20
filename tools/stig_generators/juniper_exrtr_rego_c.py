@@ -37,7 +37,7 @@ _ex_rf_orlonger(e) if {
 
 _ex_rf_exact(e) if _on_in(e, ["exact"])
 
-_ex_rf_exact(e) if count([k | some k in object.keys(e); not startswith(k, "@"); not k in {"address", "name"}]) == 0
+_ex_rf_exact(e) if count([k | some k in _active_keys(e); not k in {"address", "name"}]) == 0
 
 # prefix-list-filter {list_name, orlonger|exact|longer}
 _ex_plf(t) := [e | some e in _rt_raw(_rt_from(t), ["prefix-list-filter"]); is_object(e)]

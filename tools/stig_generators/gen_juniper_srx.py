@@ -595,7 +595,7 @@ PLATFORMS["juniper_srx_sg_vpn"] = {"pkg": "juniper_srx_sg_vpn", "platform": "Jun
 # ── SRX IDPS V2R1 ─────────────────────────────────────────────────────────────────────────────────
 IDP_HELPERS = r'''
 # IDP policies in force: security idp active-policy / default-policy, and every idp-policy a security policy applies
-_appsvc(p) := object.get(p, ["then", "permit", "application-services"], {})
+_appsvc(p) := _get(p, ["then", "permit", "application-services"])
 
 _policy_idp_names := {n |
 	some x in _policies
@@ -619,11 +619,13 @@ _idp_in_force if {
 	_idp_bound(x)
 }
 
+# the one action in force of a rule; undefined (the rule then fails) when there is none, or more than one
 _action(r) := k if {
 	a := _get(r, ["then", "action"])
 	is_object(a)
-	some k in object.keys(a)
-	not startswith(k, "@")
+	ks := _active_keys(a)
+	count(ks) == 1
+	some k in ks
 }
 
 _blocking := {"drop-packet", "drop-connection", "close-client", "close-server", "close-client-and-server"}
@@ -699,7 +701,7 @@ def idp_rules():
                             reads="security.alarms.potential-violation.idp"),
         "JUSX-IP-000002": A("idp_policies_block_ppsm_restricted_traffic",
                             "security/IDP policies block or restrict the traffic the PPSM CAL and vulnerability assessments identify as harmful"),
-        "JUSX-IP-000003": inforce(['every r in _idp_rules {\n\t\tnot _action(r) in {"no-action", "ignore-connection"}\n\t}'],
+        "JUSX-IP-000003": inforce(['every r in _idp_rules {\n\t\t_action(r)\n\t\tnot _action(r) in {"no-action", "ignore-connection"}\n\t}'],
                                   "active IDP rulebases must not use no-action or ignore-connection", [noaction,
                                   S(f"{RULE}.then.action", {"ignore-connection": [None]})]),
         "JUSX-IP-000004": inforce(['every r in _idp_rules {\n\t\t_str_in(r, ["then", "severity"])\n\t}'],
@@ -768,6 +770,27 @@ def idp_rules():
 def idp_probes():
     return [
         ("JUSX-IP-000003", S("security.idp.active-policy", "unused"), "Not_a_Finding"),     # policy still applied by a security policy
+        # an action that is deactivated (marker in any form), has no value, or is one of two is not an action in force
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "@drop-connection": {"inactive": True}}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": {"@": {"inactive": True}}}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "@drop-connection": {"junos-configuration-metadata:inactive": True}}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": None}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": ""}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"inactive:drop-connection": [None]}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "no-action": [None]}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "@drop-connection": {"inactive": True}}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": {"@": {"inactive": True}}}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "@drop-connection": {"junos-configuration-metadata:inactive": True}}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": None}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": ""}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"inactive:drop-connection": [None]}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": [None], "no-action": [None]}), "Open"),
+        ("JUSX-IP-000028", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {}), "Open"),
+        ("JUSX-IP-000003", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.then.action", {"drop-connection": {}, "no-action": [None], "@no-action": {"inactive": True}}), "Not_a_Finding"),
+        # IDP applied by a deactivated permit clause is not applied
+        ("JUSX-IP-000003", Fx(lambda c: c["security"]["policies"]["policy"][0]["policy"][0]["then"]["permit"]["application-services"].update(
+            {"@": {"inactive": True}})), "Open"),
         ("JUSX-IP-000005", decl(outbound_zones=["trust"]), "Open"),
         ("JUSX-IP-000006", Fx(lambda c: c["security"]["idp"]["idp-policy"][0].update({"@": {"inactive": True}})), "Open"),
         ("JUSX-IP-000007", S("security.idp.idp-policy.idp-std.rulebase-ips.rule.r1.match.attacks",

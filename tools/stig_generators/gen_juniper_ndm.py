@@ -503,7 +503,7 @@ _health_monitor_ok if {
 _free_pct(l) := n if {
 	fs := _get(l, ["free-space"])
 	_on_in(fs, ["percent"])
-	ns := [x | some k in object.keys(fs); k != "percent"; x := _num(fs[k])]
+	ns := [x | some k in _active_keys(fs); k != "percent"; x := _num(fs[k])]
 	count(ns) == 1
 	n := ns[0]
 }
@@ -526,6 +526,7 @@ def ex_probes():
         ("JUEX-NM-000080", S(RETRY + ".tries-before-disconnect", "3"), "Not_a_Finding"),     # number as text
         ("JUEX-NM-000080", S(RETRY + ".tries-before-disconnect", "three"), "Open"),
         ("JUEX-NM-000080", S(RETRY + ".tries-before-disconnect", True), "Open"),
+        ("JUEX-NM-000490", S("system.ntp.@trusted-key", {"inactive": True}), "Open"),       # no key is trusted
         ("JUEX-NM-000270", inactive(PW + ".minimum-length"), "Open"),                       # inactive leaf
         ("JUEX-NM-000270", S(PW + ".minimum-length", "15"), "Not_a_Finding"),
         ("JUEX-NM-000360", S("system.login.class.sec-admin.idle-timeout", 0), "Open"),
@@ -897,7 +898,7 @@ _shell_denied if {
 }
 
 _class_no_shell(c) if {
-	perms := object.get(c, "permissions", [])
+	perms := object.get(c, "permissions", []) # a deactivated list still counts: the finding stays
 	not "all" in perms
 	not "shell" in perms
 }
