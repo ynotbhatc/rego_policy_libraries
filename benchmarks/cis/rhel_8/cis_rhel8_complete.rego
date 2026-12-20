@@ -5209,7 +5209,7 @@ CONTROL_INDEX := [
 	{"basis": "evidence", "evidence": ["firewall.active", "firewall.type", "packages.firewalld"], "id": "4.1.1", "profile": ["Level 1 - Server", "Level 1 - Workstation"]},
 	{"basis": "evidence", "evidence": ["firewall.backend"], "id": "4.1.2", "profile": ["Level 1 - Server", "Level 1 - Workstation"]},
 	{"basis": "evidence", "evidence": ["services"], "id": "4.1.3", "profile": ["Level 1 - Server", "Level 1 - Workstation"]},
-	{"basis": "evidence", "evidence": ["firewall.zones"], "id": "4.1.4", "profile": ["Level 1 - Server", "Level 1 - Workstation"]},
+	{"basis": "evidence", "evidence": ["firewall.default_zone", "firewall.zones"], "id": "4.1.4", "profile": ["Level 1 - Server", "Level 1 - Workstation"]},
 	{"basis": "attestation", "evidence": ["attest.firewalld_loopback_traffic_configured"], "id": "4.1.5", "profile": ["Level 1 - Server", "Level 1 - Workstation"]},
 	{"basis": "attestation", "evidence": ["attest.firewalld_loopback_source_traffic_configured"], "id": "4.1.6", "profile": ["Level 1 - Server", "Level 1 - Workstation"]},
 	{"basis": "attestation", "evidence": ["attest.firewalld_services_ports_reviewed"], "id": "4.1.7", "profile": ["Level 1 - Server", "Level 1 - Workstation"]},

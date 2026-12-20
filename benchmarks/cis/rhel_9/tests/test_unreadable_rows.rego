@@ -83,29 +83,80 @@ test_firewalld_zone_interfaces if {
 
 accepting(bindings) := object.union({"name": "x", "target": "ACCEPT", "permanent_target": "ACCEPT", "icmp_block_inversion": false, "icmp_blocks": []}, bindings)
 
+with_zone(facts, bindings) := put(facts, "/firewall/zones/-", accepting(bindings))
+
+no_default := json.remove(zone_facts, ["/firewall/default_zone"])
+
+default_is(name) := put(zone_facts, "/firewall/default_zone", name)
+
+zone_result(facts) := "pass" if data.cis_rhel9.network.compliant with input as facts
+
+zone_result(facts) := "not met" if {
+	vs := data.cis_rhel9.network.violations with input as facts
+	"4.1.4: not met — firewalld active zone target must be explicitly configured" in vs
+}
+
+zone_result(facts) := "missing" if {
+	vs := data.cis_rhel9.network.violations with input as facts
+	count(vs) > 0
+	every v in vs { startswith(v, "4.1.4: evidence missing") }
+}
+
 # `every` over an empty interface list is true: a zone bound to sources only was exempt, whatever its target
-test_firewalld_zone_scope if {
-	# in scope: the target is checked. Without a sources field the zone is an active one without an interface.
+test_accepting_zone_in_force_fails if {
 	every bindings in [
 		{"interfaces": [], "sources": ["192.0.2.0/24"]},
-		{"interfaces": []},
 		{"interfaces": ["lo"], "sources": ["192.0.2.0/24"]},
 		{"interfaces": ["lo", "eth1"], "sources": []},
+		{"interfaces": ["eth1"]},
 	] {
-		vs := data.cis_rhel9.network.violations with input as put(zone_facts, "/firewall/zones/-", accepting(bindings))
-		some v in vs
-		startswith(v, "4.1.4: not met")
-		data.cis_rhel9.network.compliant with input as put(zone_facts, "/firewall/zones/-", object.union(zone_facts.firewall.zones[0], bindings))
+		zone_result(with_zone(zone_facts, bindings)) == "not met"
+		zone_result(with_zone(no_default, bindings)) == "not met"
 	}
 
-	# out of scope: loopback only, and a zone nothing is bound to
-	every bindings in [{"interfaces": ["lo"]}, {"interfaces": ["lo", "virbr0"], "sources": []}, {"interfaces": [], "sources": []}] {
-		data.cis_rhel9.network.compliant with input as put(zone_facts, "/firewall/zones/-", accepting(bindings))
-
-		# such zones alone do not show a protected one
-		only := json.patch(zone_facts, [{"op": "replace", "path": "/firewall/zones", "value": [accepting(bindings)]}])
-		not data.cis_rhel9.network.compliant with input as only
+	# the default zone takes what no other zone claims, with nothing bound to it
+	every bindings in [{"interfaces": [], "sources": []}, {"interfaces": []}, {"interfaces": ["lo"], "sources": []}] {
+		zone_result(with_zone(default_is("x"), bindings)) == "not met"
 	}
+}
+
+# the stock zone "trusted": ACCEPT, nothing bound to it
+test_accepting_zone_without_an_outside_binding if {
+	every bindings in [{"interfaces": [], "sources": []}, {"interfaces": ["lo"], "sources": []}, {"interfaces": ["virbr0"], "sources": []}] {
+		zone_result(with_zone(zone_facts, bindings)) == "pass"
+		zone_result(with_zone(no_default, bindings)) == "missing"
+		vs := data.cis_rhel9.network.violations with input as with_zone(no_default, bindings)
+		every v in vs { contains(v, "default zone not collected") }
+		every unset in [null, "", "not_set", "unknown", 1, ["public"]] {
+			zone_result(with_zone(default_is(unset), bindings)) == "missing"
+		}
+	}
+
+	# without its sources such a zone may be in force
+	every bindings in [{"interfaces": []}, {"interfaces": ["lo"]}] {
+		vs := data.cis_rhel9.network.violations with input as with_zone(zone_facts, bindings)
+		count(vs) == 1
+		contains(vs[_], "zones[x].sources not collected")
+	}
+}
+
+test_zone_that_refuses_traffic_needs_no_more_facts if {
+	every bindings in [{"interfaces": []}, {"interfaces": [], "sources": []}, {"interfaces": ["lo"]}, {"interfaces": [], "sources": ["192.0.2.0/24"]}] {
+		facts := put(no_default, "/firewall/zones/-", object.union(zone_facts.firewall.zones[0], object.union(bindings, {"name": "x"})))
+		zone_result(json.remove(facts, ["/firewall/zones/1"])) == "pass"
+	}
+}
+
+test_missing_facts_do_not_hide_an_open_zone if {
+	facts := put(with_zone(no_default, {"interfaces": ["lo"]}), "/firewall/zones/-", object.union(accepting({"interfaces": ["eth1"]}), {"name": "y"}))
+	zone_result(facts) == "not met"
+}
+
+# a default zone outside the list is in force all the same
+test_default_zone_must_be_listed if {
+	vs := data.cis_rhel9.network.violations with input as default_is("trusted-lan")
+	some v in vs
+	contains(v, "the default zone trusted-lan is not in firewall.zones")
 }
 
 log_facts := json.filter(good, ["attest/journald_file_access_reviewed", "attest/journald_rotation_reviewed", "attest/logrotate_reviewed", "attest/rsyslog_logging_rules_reviewed", "attest/rsyslog_remote_host_configured", "attest/rsyslog_tls_ca_configured", "attest/rsyslog_tls_client_cert_configured", "journald", "log_file_permissions", "packages/rsyslog-gnutls", "packages/rsyslog-openssl", "rsyslog", "services/systemd-journal-remote.service", "services/systemd-journal-remote.socket"])

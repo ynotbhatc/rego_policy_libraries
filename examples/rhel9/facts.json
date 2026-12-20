@@ -890,6 +890,7 @@
   },
   "firewall": {
     "backend": "nftables",
+    "default_zone": "public",
     "zones": [
       {
         "name": "public",
@@ -902,7 +903,8 @@
         "icmp_blocks": [
           "timestamp-reply",
           "timestamp-request"
-        ]
+        ],
+        "sources": []
       },
       {
         "name": "trusted",
@@ -912,7 +914,8 @@
         "target": "ACCEPT",
         "permanent_target": "ACCEPT",
         "icmp_block_inversion": false,
-        "icmp_blocks": []
+        "icmp_blocks": [],
+        "sources": []
       }
     ],
     "log_denied": "off"

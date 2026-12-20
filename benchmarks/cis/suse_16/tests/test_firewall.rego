@@ -64,7 +64,7 @@ test_4_1_3_hollow_evidence_not_a_pass if {
 }
 
 test_4_1_4_pass if {
-	vs := data.cis_suse16.firewall.violations with input as {"firewalld": {"zones": [{"name": "public", "interfaces": ["eth0"], "target": "default", "permanent_target": "default"}, {"name": "trusted", "interfaces": ["lo"], "target": "ACCEPT", "permanent_target": "ACCEPT"}]}}
+	vs := data.cis_suse16.firewall.violations with input as {"firewalld": {"default_zone": "public", "zones": [{"name": "public", "interfaces": ["eth0"], "target": "default", "permanent_target": "default"}, {"name": "trusted", "interfaces": ["lo"], "sources": [], "target": "ACCEPT", "permanent_target": "ACCEPT"}]}}
 	count([v | some v in vs; startswith(v, "4.1.4: ")]) == 0
 }
 
@@ -80,7 +80,7 @@ test_4_1_4_evidence_missing if {
 }
 
 test_4_1_4_hollow_evidence_not_a_pass if {
-	vs := data.cis_suse16.firewall.violations with input as {"firewalld": {"zones": []}}
+	vs := data.cis_suse16.firewall.violations with input as {"firewalld": {"default_zone": "", "zones": []}}
 	count([v | some v in vs; startswith(v, "4.1.4: ")]) > 0
 }
 

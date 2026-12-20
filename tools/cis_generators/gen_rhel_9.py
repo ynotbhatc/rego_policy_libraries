@@ -1141,13 +1141,16 @@ put("4.1.2", "backend", custom([f'text_collected({FW}backend)'], [[f'lower({FW}b
 put("4.1.3", "firewalld.service", unit_running("firewalld.service"))
 _z = [{"name": "public", "interfaces": ["eth0"], "target": "default", "permanent_target": "default",
        "icmp_block_inversion": False, "icmp_blocks": ["timestamp-reply", "timestamp-request"]},
-      {"name": "trusted", "interfaces": ["lo"], "target": "ACCEPT", "permanent_target": "ACCEPT",
+      {"name": "trusted", "interfaces": ["lo"], "sources": [], "target": "ACCEPT", "permanent_target": "ACCEPT",
        "icmp_block_inversion": False, "icmp_blocks": []}]
 put("4.1.4", "active zone target", custom(
-    [f'is_array({FW}zones)', f'count({FW}zones) > 0', f'every z in {FW}zones {{ zone_bindings_reported(z) }}'],
-    [[f'count([z | some z in {FW}zones; not zone_out_of_scope(z)]) > 0', f'every z in {FW}zones {{ zone_target_ok(z) }}']],
-    "firewall.zones", {"firewall": {"zones": _z}},
-    {"firewall": {"zones": [dict(_z[0], target="ACCEPT", permanent_target="ACCEPT")]}}, reads=[["firewall", "zones"]]))
+    None,
+    [[f'count([z | some z in {FW}zones; not zone_out_of_scope(z)]) > 0', f'every z in {FW}zones {{ zone_target_ok(z) }}', 'count(zone_gaps) == 0']],
+    "firewall.zones", {"firewall": {"default_zone": "public", "zones": _z}},
+    {"firewall": {"zones": [dict(_z[0], target="ACCEPT", permanent_target="ACCEPT")]}},
+    reads=[["firewall", "zones"], ["firewall", "default_zone"]],
+    ev_alts=[['zones_reported', 'count(zone_gaps) == 0'], ['zones_reported', 'zone_fails']]))
+L["4.1.4"].named_gaps = "zone_facts_named"   # its missing facts have findings of their own (EXTRA["network"])
 put("4.1.5", "loopback traffic", attest("firewalld_loopback_traffic_configured"))
 put("4.1.6", "loopback source address", attest("firewalld_loopback_source_traffic_configured"))
 put("4.1.7", "services and ports", attest("firewalld_services_ports_reviewed"))
@@ -1962,7 +1965,7 @@ mta_interfaces_open if {
     "network": r'''
 virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
 
-# What is bound to a zone decides whether it is in scope, so every zone reports its interfaces as a list of names, and
+# What is bound to a zone decides whether it is in force, so every zone reports its interfaces as a list of names, and
 # its sources, when they are sent, as a list of addresses.
 zone_bindings_reported(z) if {
 	is_array(z.interfaces)
@@ -1977,29 +1980,113 @@ zone_sources_reported(z) if {
 	every s in z.sources { text_collected(s) }
 }
 
-# a zone serving only loopback/virtual interfaces is out of scope; one that also serves source addresses is not
-zone_out_of_scope(z) if {
-	count(z.interfaces) > 0
-	every i in z.interfaces { virtual_iface(i) }
-	not count(object.get(z, "sources", [])) > 0
+# A zone is in force for what is bound to it: an interface that is not loopback or virtual, or a source address. The
+# default zone takes every connection no other zone claims, so it is in force with nothing bound to it.
+zone_in_force(z) if {
+	some i in z.interfaces
+	not virtual_iface(i)
 }
 
-# So is a zone nothing is bound to (firewalld calls it inactive). That takes both lists, empty: a collector that sends
-# the active zones without their sources sends no interface for a zone that is bound to sources only.
+zone_in_force(z) if count(z.sources) > 0
+
+zone_in_force(z) if z.name == default_zone
+
+# firewall.default_zone: the output of `firewall-cmd --get-default-zone` ("not_set" and "unknown" are what the AAC
+# role writes when the command gave nothing)
+default_zone := trim_space(input.firewall.default_zone) if {
+	text_collected(input.firewall.default_zone)
+	not input.firewall.default_zone in {"not_set", "unknown"}
+}
+
+# a target is one of firewalld's own (default, ACCEPT, DROP, %%REJECT%%, which firewall-cmd also prints as
+# REJECT); ACCEPT is the one the recommendation rules out, and any other word is not a target
+zone_refuses(z) if {
+	every key in ["target", "permanent_target"] {
+		is_string(z[key])
+		lower(z[key]) in {"default", "drop", "%%reject%%", "reject"}
+	}
+}
+
+# Out of scope: a zone serving only loopback/virtual interfaces, and a zone nothing is bound to. With a target that
+# refuses traffic no more has to be known. The stock zone "trusted" accepts everything, so for such a zone the facts
+# must say that no source is bound to it and that another zone is the default one.
 zone_out_of_scope(z) if {
-	z.interfaces == []
+	not zone_in_force(z)
+	zone_refuses(z)
+	count(z.interfaces) > 0
+}
+
+zone_out_of_scope(z) if {
+	not zone_in_force(z)
+	zone_refuses(z)
 	z.sources == []
+}
+
+zone_out_of_scope(z) if {
+	not zone_in_force(z)
+	z.sources == []
+	text_collected(z.name)
+	default_zone != z.name
 }
 
 zone_target_ok(z) if zone_out_of_scope(z)
 
-# a target is one of firewalld's own (default, ACCEPT, DROP, %%REJECT%%, which firewall-cmd also prints as
-# REJECT); ACCEPT is the one the recommendation rules out, and any other word is not a target
 zone_target_ok(z) if {
 	not zone_out_of_scope(z)
-	is_string(z.target)
-	lower(z.target) in {"default", "drop", "%%reject%%", "reject"}
+	zone_refuses(z)
 	lower(z.target) == lower(z.permanent_target)
+}
+
+zones_reported if {
+	is_array(input.firewall.zones)
+	count(input.firewall.zones) > 0
+	every z in input.firewall.zones { zone_bindings_reported(z) }
+}
+
+# zones that may be in force and may accept everything: which fact is missing to tell
+undecided_zones contains z if {
+	some z in input.firewall.zones
+	zone_bindings_reported(z)
+	not zone_in_force(z)
+	not zone_refuses(z)
+}
+
+zone_gaps contains msg if {
+	some z in undecided_zones
+	not "sources" in object.keys(z)
+	msg := sprintf("4.1.4: evidence missing — firewall.zones[%v].sources not collected: the zone (target %v) has no outside interface and is in force when a source address is bound to it; send the list, empty when there is none", [object.get(z, "name", "?"), object.get(z, "target", "not collected")])
+}
+
+zone_gaps contains msg if {
+	some z in undecided_zones
+	not default_zone
+	msg := sprintf("4.1.4: evidence missing — default zone not collected (firewall.default_zone): zone %v (target %v) has no outside interface and is in force when it is the default zone", [object.get(z, "name", "?"), object.get(z, "target", "not collected")])
+}
+
+zone_gaps contains "4.1.4: evidence missing — firewall.zones[].name not collected for a zone that may be the default zone" if {
+	some z in undecided_zones
+	not text_collected(object.get(z, "name", null))
+}
+
+zone_gaps contains msg if {
+	zones_reported
+	not default_zone in {z.name | some z in input.firewall.zones}
+	msg := sprintf("4.1.4: evidence missing — the default zone %s is not in firewall.zones: it is in force with nothing bound to it, so its target is needed", [default_zone])
+}
+
+violations contains msg if some msg in zone_gaps
+
+# the missing facts above name themselves; the general finding is for a list that cannot be read
+zone_facts_named if {
+	zones_reported
+	count(zone_gaps) > 0
+}
+
+# a zone in force with a target that does not pass is a failure whatever is missing about another zone
+zone_fails if {
+	some z in input.firewall.zones
+	zone_in_force(z)
+	not zone_target_ok(z)
 }
 
 # ICMP timestamps: only a zone whose target is "default" needs the explicit block
@@ -2565,7 +2652,10 @@ def emit_control(rid, rec, spec, helper_text=None):
     out += rule_block(f"p_{k}", passes, getattr(spec, "pass_helpers", None))
     miss = f"{rid}: evidence missing — {spec.field} not collected"
     fail = f"{rid}: not met — {rec['title']}"
-    out += [f"violations contains {J(miss)} if not e_{k}", ""]
+    if getattr(spec, "named_gaps", None):  # a helper already reports the missing facts by name
+        out += [f"violations contains {J(miss)} if {{", f"\tnot e_{k}", f"\tnot {spec.named_gaps}", "}", ""]
+    else:
+        out += [f"violations contains {J(miss)} if not e_{k}", ""]
     gate = []
     if getattr(spec, "umask_facts", None):
         out += unreadable_umask(rid, k, spec.umask_facts)
