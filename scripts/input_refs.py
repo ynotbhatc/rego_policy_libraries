@@ -684,7 +684,7 @@ class CodeValues:
     TABLE = 80               # a constant with more literals than this is a catalogue, not a list of values
 
     def __init__(self, scan, graph):
-        self.scan, self.graph, self.defs = scan, graph, {}     # defs: (pkg, rule) -> [(names, {literal: None})]
+        self.scan, self.graph, self.defs, self.by_name = scan, graph, {}, {}     # defs: (pkg, rule) -> [(names, {literal: None})]
         for f, a in scan.asts.items():
             for r in a.get("rules") or []:
                 n = _rule_name(r)
@@ -738,6 +738,21 @@ class CodeValues:
                 seen.add(k)
                 todo += self.graph.get(k, ())
         return sorted(k for k in seen if self.scan.rule_paths.get(k))
+
+    def together(self, readers, key):
+        """The names that stand in one rule with `key`, or with the name of a rule that reads it: what a fact can
+        select is read where the fact, or a rule made of it, is tested."""
+        if not self.by_name:
+            for (_, rule), defs in self.defs.items():
+                for names, _ in defs:
+                    for n in names:
+                        self.by_name.setdefault(n, []).append((rule, names))
+        mine = {k[1] for k in readers}
+        direct = [(rule, names) for rule, names in self.by_name.get(key, ()) if rule in mine]
+        out = set().union(*(names for _, names in direct))
+        for rule in {rule for rule, _ in direct}:
+            out |= set().union(*(names for _, names in self.by_name.get(rule, ())))
+        return out
 
     def beside(self, readers, path):
         """[literal] beside the fact at `path` (list indexes are ANY), the rules that name most of the path first."""

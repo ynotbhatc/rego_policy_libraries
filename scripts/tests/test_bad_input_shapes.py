@@ -527,7 +527,7 @@ class LibraryTest(unittest.TestCase):
     WANT = {
         "corporate.git_approval/decision": {"empty", "null:changed_files", "drop:changed_files", "empty:changed_files[0]"},
         "provider_change.main": {"null:prior_state", "drop:prior_state", "text:prior_state", "text:prior_state.tags_all"},
-        "cis_debian_11.main": {"null:mount_options.mounts", "null:required_partitions.partitions",
+        "cis_debian_11": {"null:mount_options.mounts", "null:required_partitions.partitions",
                                "null:disabled_filesystem_modules.modules", "null:sticky_bit_check.world_writable_dirs",
                                "null:ssh_private_keys.analysis"},
         "cis_oci.main": {f"drop:oci.iam.users[0].{k}" for k in ("api_keys", "customer_secret_keys", "auth_tokens", "db_passwords")},
@@ -541,7 +541,7 @@ class LibraryTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.r = run_harness(ROOT, cls.TREES, [p.replace(".", "/") + "/compliance_report" for p in cls.WANT if "/" not in p],
+        cls.r = run_harness(ROOT, cls.TREES, [p.replace(".", "/") + "/compliance_report" for p in cls.WANT if p.endswith(".main")],
                             only=list(cls.WANT))
 
     def test_the_inputs_are_cases_and_none_is_excused(self):
