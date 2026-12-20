@@ -41,6 +41,15 @@ _nonempty_string(v) if {
 	v != ""
 }
 
+# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
+# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
+# in one row, or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+_rating(row) := r if {
+	stated := {row[k] | some k in ["impact_categorization", "impact_level"]}
+	count(stated) == 1
+	some r in stated
+} else := null
+
 # Main NERC CIP compliance evaluation
 nerc_cip_compliant if {
 	bes_cyber_system_categorization_compliant # CIP-002
@@ -68,7 +77,7 @@ all_bes_cyber_systems_identified if {
 all_bes_cyber_systems_categorized if {
 	_nonempty_list(["bes_cyber_systems"])
 	every system in input.bes_cyber_systems {
-		system.impact_categorization in ["high", "medium", "low"]
+		_rating(system) in ["high", "medium", "low"]
 	}
 }
 
@@ -115,8 +124,17 @@ personnel_records_present if {
 	is_array(input.personnel)
 }
 
+# Whom the two checks below judge is decided by access_level: a record that cannot be read, or states none, may be a
+# person with access.
+_access_levels_stated if {
+	every person in _list(["personnel"]) {
+		_nonempty_string(person.access_level)
+	}
+}
+
 personnel_with_access_have_assessments if {
 	personnel_records_present
+	_access_levels_stated
 	violations := [person |
 		person := input.personnel[_]
 		person.access_level in ["authorized_unescorted_physical_access", "authorized_electronic_access", "authorized_cyber_asset_access"]
@@ -127,6 +145,7 @@ personnel_with_access_have_assessments if {
 
 cybersecurity_training_completed if {
 	personnel_records_present
+	_access_levels_stated
 	violations := [person |
 		person := input.personnel[_]
 		person.access_level in ["authorized_electronic_access", "authorized_cyber_asset_access"]
@@ -145,7 +164,7 @@ electronic_security_perimeter_compliant if {
 # and personnel evidence requirements. Absence of those records is a finding.
 high_medium_systems := [system |
 	some system in _list(["bes_cyber_systems"])
-	system.impact_categorization in ["high", "medium"]
+	_rating(system) in ["high", "medium"]
 ]
 
 # An inventory that is not a usable list cannot rule high/medium systems out.

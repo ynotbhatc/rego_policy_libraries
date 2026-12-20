@@ -105,6 +105,10 @@ _attr_present(row, key) if is_number(row[key])
 _attr_present(row, key) if {
 	is_array(row[key])
 	count(row[key]) > 0
+	every entry in row[key] {
+		not entry in {null, ""}
+		not entry in [[], {}]
+	}
 }
 
 _attr_present(row, key) if {
@@ -127,10 +131,19 @@ all_bes_cyber_systems_categorized if {
 	count(_systems) > 0
 	violations := [system |
 		some system in _systems
-		not valid_impact_categorization(object.get(system, "impact_categorization", null))
+		not valid_impact_categorization(_rating(system))
 	]
 	count(violations) == 0
 }
+
+# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
+# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
+# in one row, or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+_rating(row) := r if {
+	stated := {row[k] | some k in ["impact_categorization", "impact_level"]}
+	count(stated) == 1
+	some r in stated
+} else := null
 
 valid_impact_categorization(cat) if cat == "high"
 valid_impact_categorization(cat) if cat == "medium"
@@ -140,11 +153,11 @@ valid_impact_categorization(cat) if cat == "low"
 # under attachment1.high_impact_criteria keep their historical criterion_2_* names)
 high_impact_criteria_documented if {
 	every system in input.bes_cyber_systems {
-		valid_impact_categorization(object.get(system, "impact_categorization", null)) # an uncategorised system is no evidence
-		system.impact_categorization != "high"
+		valid_impact_categorization(_rating(system)) # an uncategorised system is no evidence
+		_rating(system) != "high"
 	}
 } else if {
-	high_systems := [s | s := input.bes_cyber_systems[_]; s.impact_categorization == "high"]
+	high_systems := [s | s := input.bes_cyber_systems[_]; _rating(s) == "high"]
 	count(high_systems) > 0
 	input.attachment1.high_impact_criteria.criterion_2_1_control_centers.evaluated == true
 	input.attachment1.high_impact_criteria.criterion_2_2_transmission_facilities.evaluated == true
@@ -159,11 +172,11 @@ high_impact_criteria_documented if {
 # under attachment1.medium_impact_criteria keep their historical criterion_3_* names)
 medium_impact_criteria_documented if {
 	every system in input.bes_cyber_systems {
-		valid_impact_categorization(object.get(system, "impact_categorization", null)) # an uncategorised system is no evidence
-		system.impact_categorization != "medium"
+		valid_impact_categorization(_rating(system)) # an uncategorised system is no evidence
+		_rating(system) != "medium"
 	}
 } else if {
-	medium_systems := [s | s := input.bes_cyber_systems[_]; s.impact_categorization == "medium"]
+	medium_systems := [s | s := input.bes_cyber_systems[_]; _rating(s) == "medium"]
 	count(medium_systems) > 0
 	input.attachment1.medium_impact_criteria.criterion_3_1_control_centers.evaluated == true
 	input.attachment1.medium_impact_criteria.criterion_3_2_transmission.evaluated == true
@@ -198,6 +211,7 @@ review_triggered_by_changes if {
 }
 
 review_triggered_by_changes if {
+	is_array(input.bes_environment_changes)
 	every change in input.bes_environment_changes {
 		change.categorization_impact_assessed == true
 		change.categorization_updated_if_needed == true
@@ -237,9 +251,10 @@ eacms_classified if {
 }
 
 eacms_classified if {
+	is_array(input.electronic_access_control_systems)
 	every eacm in input.electronic_access_control_systems {
 		_attr_present(eacm, "associated_bes_system_id")
-		valid_impact_categorization(eacm.impact_categorization)
+		valid_impact_categorization(_rating(eacm))
 		_attr_present(eacm, "classification_rationale")
 	}
 }
@@ -249,9 +264,10 @@ pacs_classified if {
 }
 
 pacs_classified if {
+	is_array(input.physical_access_control_systems)
 	every pac in input.physical_access_control_systems {
 		_attr_present(pac, "associated_bes_system_id")
-		valid_impact_categorization(pac.impact_categorization)
+		valid_impact_categorization(_rating(pac))
 	}
 }
 
@@ -467,9 +483,9 @@ report := {
 	},
 	"systems": {
 		"total": count(_systems),
-		"high_impact": count([s | some s in _systems; s.impact_categorization == "high"]),
-		"medium_impact": count([s | some s in _systems; s.impact_categorization == "medium"]),
-		"low_impact": count([s | some s in _systems; s.impact_categorization == "low"]),
+		"high_impact": count([s | some s in _systems; _rating(s) == "high"]),
+		"medium_impact": count([s | some s in _systems; _rating(s) == "medium"]),
+		"low_impact": count([s | some s in _systems; _rating(s) == "low"]),
 	},
 	"violations": violations,
 	"violation_count": count(violations),

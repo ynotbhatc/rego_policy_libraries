@@ -93,9 +93,18 @@ bes_inventory_present if is_array(input.bes_cyber_systems)
 # one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
 _in_scope(system) if not _rated_low(system)
 
-# Only the word "low" takes a row out of scope. Asked this way round an absent key counts too: `not system.impact_categorization in [...]`
-# is undefined, not true, when the key is missing, and the row was skipped.
-_rated_low(system) if lower(trim_space(system.impact_categorization)) == "low"
+# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
+# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
+# in one row, or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+_rating(row) := r if {
+	stated := {row[k] | some k in ["impact_categorization", "impact_level"]}
+	count(stated) == 1
+	some r in stated
+} else := null
+
+# Only the word "low" takes a row out of scope. Asked this way round an absent rating counts too: `not x in [...]` is
+# undefined, not true, when x is missing, and the row was skipped.
+_rated_low(system) if lower(trim_space(_rating(system))) == "low"
 
 # CIP-007-6: Systems Security Management
 # Requirement: Manage system security by specifying select technical, operational,
@@ -300,10 +309,10 @@ log_review_applicable if not bes_inventory_present
 
 log_review_applicable if {
 	some system in input.bes_cyber_systems
-	lower(trim_space(system.impact_categorization)) == "high"
+	lower(trim_space(_rating(system))) == "high"
 }
 
-_readable_rating(system) if lower(trim_space(system.impact_categorization)) in ["high", "medium", "low"]
+_readable_rating(system) if lower(trim_space(_rating(system))) in ["high", "medium", "low"]
 
 # A system whose categorization is missing or unreadable may be high impact: the review is applicable.
 log_review_applicable if {
@@ -724,6 +733,37 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
+# The requirements judged per BES Cyber System, high and medium impact only. When the inventory was collected and every
+# system in it is rated low, no system was judged: the requirement is not applicable, not passed.
+_per_system_requirements := {
+	"R1_1_ports_minimized",
+	"R1_2_physical_ports",
+	"R2_3_patches_applied",
+	"R3_1_malicious_code_prevention",
+	"R4_1_security_event_logging",
+	"R5_1_unique_credentials",
+	"R5_4_default_passwords_changed",
+	"R5_7_login_limiting",
+}
+
+_not_applicable contains k if {
+	some k in _per_system_requirements
+	_every_system_rated_low
+}
+
+_every_system_rated_low if {
+	is_array(input.bes_cyber_systems)
+	count(input.bes_cyber_systems) > 0
+	every system in input.bes_cyber_systems {
+		_rated_low(system)
+	}
+}
+
+# R4 Part 4.4 applies to high impact BES Cyber Systems only.
+_not_applicable contains "R4_4_log_review_current" if not log_review_applicable
+
+not_applicable_controls := count([k | some k, ok in _scored_requirements; ok == true; k in _not_applicable])
+
 _requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
 
 default failed_controls := 0
@@ -743,5 +783,6 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })

@@ -112,22 +112,31 @@ date_problem(v) := "missing" if not date_ns(v)
 # part applies.
 # An inventory row whose impact_categorization is absent or not one of high / medium / low shows neither class
 # absent (CIP-002 reports the row); with such a row every part applies, as with no inventory.
+# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
+# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
+# in one row, or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+_rating(row) := r if {
+	stated := {row[k] | some k in ["impact_categorization", "impact_level"]}
+	count(stated) == 1
+	some r in stated
+} else := null
+
 inventory_present if {
 	is_array(input.bes_cyber_systems)
 	count(input.bes_cyber_systems) > 0
 	every s in input.bes_cyber_systems {
-		object.get(s, "impact_categorization", null) in {"high", "medium", "low"}
+		_rating(s) in {"high", "medium", "low"}
 	}
 }
 
 low_impact_systems_absent if {
 	inventory_present
-	count([s | some s in input.bes_cyber_systems; s.impact_categorization == "low"]) == 0
+	count([s | some s in input.bes_cyber_systems; _rating(s) == "low"]) == 0
 }
 
 high_medium_systems_absent if {
 	inventory_present
-	count([s | some s in input.bes_cyber_systems; s.impact_categorization in {"high", "medium"}]) == 0
+	count([s | some s in input.bes_cyber_systems; _rating(s) in {"high", "medium"}]) == 0
 }
 
 # =============================================================================
@@ -286,11 +295,17 @@ vendor_remote_access_undeclared if {
 
 cip_senior_manager_designated if {
 	input.cybersecurity_organization.senior_manager.designated == true
-	input.cybersecurity_organization.senior_manager.name
-	input.cybersecurity_organization.senior_manager.title
+	_named(input.cybersecurity_organization.senior_manager.name)
+	_named(input.cybersecurity_organization.senior_manager.title)
 	input.cybersecurity_organization.senior_manager.authority_documented == true
 	input.cybersecurity_organization.senior_manager.responsibilities_defined == true
 	input.cybersecurity_organization.senior_manager.accountability_documented == true
+}
+
+# A name is a text that is not blank: a bare reference is true for null and for "".
+_named(v) if {
+	is_string(v)
+	not lower(trim_space(v)) in {"", "true", "false", "null"}
 }
 
 # =============================================================================

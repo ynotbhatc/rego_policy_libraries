@@ -73,9 +73,18 @@ default unused_ports_disabled := false
 # one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
 _system_in_scope(system) if not _rated_low(system)
 
-# Only the word "low" takes a row out of scope. Asked this way round an absent key counts too: `not system.impact_categorization in [...]`
-# is undefined, not true, when the key is missing, and the row was skipped.
-_rated_low(system) if lower(trim_space(system.impact_categorization)) == "low"
+# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
+# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
+# in one row, or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+_rating(row) := r if {
+	stated := {row[k] | some k in ["impact_categorization", "impact_level"]}
+	count(stated) == 1
+	some r in stated
+} else := null
+
+# Only the word "low" takes a row out of scope. Asked this way round an absent rating counts too: `not x in [...]` is
+# undefined, not true, when x is missing, and the row was skipped.
+_rated_low(system) if lower(trim_space(_rating(system))) == "low"
 
 # R1.1 - All applicable BES Cyber Systems must be within a defined ESP
 all_applicable_systems_in_esp if {
@@ -102,7 +111,18 @@ electronic_security_perimeters_documented if {
 		esp.documented == true
 		esp.boundary_defined == true
 		esp.electronic_access_points_identified == true
-		count(esp.electronic_access_points) > 0
+		_access_points_listed(esp.electronic_access_points)
+	}
+}
+
+# The EAPs of an ESP: a non-empty list in which every entry names or describes one. count() is also above 0 for a
+# text, an object and [null].
+_access_points_listed(eaps) if {
+	is_array(eaps)
+	count(eaps) > 0
+	every eap in eaps {
+		not eap in {null, ""}
+		not eap in [[], {}]
 	}
 }
 
@@ -181,6 +201,9 @@ remote_access_encrypted if {
 # minutes; not a numbered part of CIP-005-7
 remote_access_session_timeout if {
 	is_number(input.remote_access.session_management.idle_timeout_minutes)
+
+	# 0 switches the timeout off on the usual devices, and a negative number is no timeout
+	input.remote_access.session_management.idle_timeout_minutes > 0
 	input.remote_access.session_management.idle_timeout_minutes <= 15
 	input.remote_access.session_management.timeout_implemented == true
 }
@@ -496,8 +519,8 @@ report := {
 	"esp_summary": {
 		"total_esps": count(_list_at("electronic_security_perimeter_ids")),
 		"total_eaps": count(_list_at("electronic_access_points")),
-		"high_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); s.impact_categorization == "high"]),
-		"medium_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); s.impact_categorization == "medium"]),
+		"high_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); _rating(s) == "high"]),
+		"medium_impact_systems": count([s | some s in _list_at("bes_cyber_systems"); _rating(s) == "medium"]),
 	},
 	"violations": violations,
 	"violation_count": count(violations),
@@ -521,6 +544,28 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
+# The requirements judged per BES Cyber System, high and medium impact only. When the inventory was collected and every
+# system in it is rated low, no system was judged: the requirement is not applicable, not passed.
+_per_system_requirements := {
+	"R1_1_systems_in_esp",
+	"R1_supporting_unused_ports_disabled",
+}
+
+_not_applicable contains k if {
+	some k in _per_system_requirements
+	_every_system_rated_low
+}
+
+_every_system_rated_low if {
+	is_array(input.bes_cyber_systems)
+	count(input.bes_cyber_systems) > 0
+	every system in input.bes_cyber_systems {
+		_rated_low(system)
+	}
+}
+
+not_applicable_controls := count([k | some k, ok in _scored_requirements; ok == true; k in _not_applicable])
+
 _requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
 
 default failed_controls := 0
@@ -540,5 +585,6 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })

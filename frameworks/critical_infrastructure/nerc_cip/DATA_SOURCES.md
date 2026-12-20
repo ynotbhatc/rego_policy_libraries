@@ -36,7 +36,7 @@ modules' reports (CIP-015 excepted, through `nerc_cip_cip015`). Shapes it requir
 
 | Fact | Shape | Standard |
 |---|---|---|
-| `bes_cyber_systems` | non-empty list of objects, each `impact_level` high/medium/low | CIP-002 (and CIP-003 Section 6 scope) |
+| `bes_cyber_systems` | non-empty list of objects, each `impact_level` (or `impact_categorization`) high/medium/low | CIP-002 (and CIP-003 Section 6 scope) |
 | `personnel` | non-empty list of objects: `training_completed`, `risk_assessment_completed` | CIP-004 |
 | `electronic_access_points` | non-empty list of objects: `deny_by_default`, `authenticated` | CIP-005 R1 |
 | `remote_access.uses_intermediary_device`, `remote_access.intermediary_device.{access_controlled, monitored}` | bool, each `true` | CIP-005 R2.1 |
@@ -106,7 +106,7 @@ say "supporting check" in the description.
 |---|---|---|---|---|
 | `bes_cyber_systems[].system_id` | string | CMDB / GIS asset registry | Query asset DB via REST API or JDBC | **Stubbed** |
 | `bes_cyber_systems[].name` | string | CMDB | As above | **Stubbed** |
-| `bes_cyber_systems[].impact_level` | enum `high\|medium\|low` | CMDB (CIP classification field) | As above | **Stubbed** |
+| `bes_cyber_systems[].impact_categorization` or `.impact_level` (every module reads both; two different values are no rating) | enum `high\|medium\|low` | CMDB (CIP classification field) | As above | **Stubbed** |
 | `bes_cyber_systems[].has_external_routable_connectivity` | bool | Network inventory / firewall policy | Firewall rule query or IPAM | **Stubbed** |
 | `bes_cyber_systems[].esp_name` | string | CMDB / network diagram | As above | **Stubbed** |
 | `bes_cyber_systems[].asset_type` | string | CMDB | As above | **Stubbed** |

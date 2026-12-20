@@ -102,13 +102,22 @@ r1_systems_identified if {
 	insm_systems_present
 	every system in [s | some s in input.insm.systems; not insm_out_of_scope(s)] {
 		_nonempty_string(system.system_id)
-		system.impact_categorization in ["high", "medium"]
+		_rating(system) in ["high", "medium"]
 		system.has_external_routable_connectivity == true
 		_nonempty_string(system.esp_name)
 	}
 }
 
-insm_out_of_scope(system) if system.impact_categorization == "low"
+# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
+# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
+# in one row, or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+_rating(row) := r if {
+	stated := {row[k] | some k in ["impact_categorization", "impact_level"]}
+	count(stated) == 1
+	some r in stated
+} else := null
+
+insm_out_of_scope(system) if _rating(system) == "low"
 
 insm_out_of_scope(system) if system.has_external_routable_connectivity == false
 
@@ -129,7 +138,7 @@ insm_systems_present if {
 
 # Systems in scope for R2 (High/Medium impact with External Routable Connectivity)
 r2_applicable(system) if {
-	system.impact_categorization in ["high", "medium"]
+	_rating(system) in ["high", "medium"]
 	system.has_external_routable_connectivity == true
 }
 
@@ -151,6 +160,17 @@ r2_3_ok(system) if {
 	# a non-empty list of tools; count() of a string or an object passed (audit 2026-11-28 M5)
 	is_array(system.malicious_comm_detection.tools)
 	count(system.malicious_comm_detection.tools) > 0
+	every tool in system.malicious_comm_detection.tools {
+		_tool_named(tool)
+	}
+}
+
+# The name of the tool, or an object that describes it: null, "" and {} name none.
+_tool_named(tool) if _nonempty_string(tool)
+
+_tool_named(tool) if {
+	is_object(tool)
+	count(tool) > 0
 }
 
 r2_4_ok(system) if {
@@ -460,7 +480,7 @@ cip_015_compliance_report := {
 	"violations": cip_015_violations,
 	"violation_count": count(cip_015_violations),
 	"systems_assessed": count(_systems_list),
-	"applicable_systems": count([s | s := input.insm.systems[_]; s.impact_categorization in ["high", "medium"]; s.has_external_routable_connectivity == true]),
+	"applicable_systems": count([s | s := input.insm.systems[_]; _rating(s) in ["high", "medium"]; s.has_external_routable_connectivity == true]),
 	"metadata": {
 		"standard": "NERC CIP-015-1",
 		"full_title": "Internal Network Security Monitoring",

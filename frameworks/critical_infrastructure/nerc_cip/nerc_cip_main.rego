@@ -57,9 +57,18 @@ else := fallback
 # CIP-002: BES Cyber System Categorization
 # =============================================================================
 
+# The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
+# nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
+# in one row, or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+_rating(row) := r if {
+	stated := {row[k] | some k in ["impact_categorization", "impact_level"]}
+	count(stated) == 1
+	some r in stated
+} else := null
+
 _valid_impact(s) if {
 	is_object(s)
-	s.impact_level in {"high", "medium", "low"}
+	_rating(s) in {"high", "medium", "low"}
 }
 
 all_bes_cyber_systems_categorized if {
@@ -118,7 +127,7 @@ organization_violations contains msg if {
 
 # CIP-003-9 (US enforceable 2026-04-01), Attachment 1 Section 6: vendor electronic
 # remote access to assets containing low impact BES Cyber Systems. Applies when
-# the inventory holds a low impact system, and also when there is no inventory
+# the inventory holds a low impact system or one without a readable rating, and also when there is no inventory
 # (absence of an inventory is not absence of low impact systems). Not allowing
 # vendor remote access must be stated with `allowed: false`.
 low_impact_systems_possible if not _nonempty_list(_in(["bes_cyber_systems"]))
@@ -126,7 +135,7 @@ low_impact_systems_possible if not _nonempty_list(_in(["bes_cyber_systems"]))
 low_impact_systems_possible if {
 	_nonempty_list(_in(["bes_cyber_systems"]))
 	some s in input.bes_cyber_systems
-	s.impact_level == "low"
+	not _rating(s) in {"high", "medium"}
 }
 
 organization_violations contains msg if {
