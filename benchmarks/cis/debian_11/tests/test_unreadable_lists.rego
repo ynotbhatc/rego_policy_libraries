@@ -238,3 +238,61 @@ test_each_sysctl_control_needs_its_parameter if {
 	with_ipv6 := json.patch(section_facts.network, [{"op": "replace", "path": "/ipv6/disabled", "value": false}])
 	has(data.cis_debian_11.network.violations, "CIS 3.2.9: evidence missing") with input as with_ipv6
 }
+
+# ── found by the review of 2026-12-20 ──
+net_with(firewall) := vs if {
+	vs := data.cis_debian_11.network.violations with input as put(section_facts.network, "/firewall", object.union({"active": true}, firewall))
+}
+
+test_firewall_type_words if {
+	every type in ["ufw", "UFW", "ufw "] {
+		has(net_with({"type": type, "default_incoming": "allow"}), "CIS 3.5.1.1: UFW default incoming policy is 'allow'")
+		has(net_with({"type": type}), "CIS 3.5.1.1: evidence missing")
+		every policy in ["deny", "reject"] {
+			net_with({"type": type, "default_incoming": policy}) == []
+		}
+	}
+	every type in ["nftables", "firewalld"] {
+		net_with({"type": type}) == []
+	}
+	every type in ["none", "iptables-legacy", "iptables", "shorewall", ""] {
+		has(net_with({"type": type}), "CIS 3.5.x: ")
+	}
+}
+
+time_with(name, chronyd) := vs if {
+	doc := put(put(section_facts.services, "/time_synchronization/active_service", name), "/chronyd", chronyd)
+	vs := data.cis_debian_11.services.violations with input as doc
+}
+
+test_time_service_names if {
+	every name in ["chrony", "chronyd", "chrony.service", "Chronyd"] {
+		time_with(name, {"service_active": true, "has_time_sources": true}) == []
+		has(time_with(name, {"service_active": false, "has_time_sources": true}), "CIS 2.1.1: chronyd is selected but not active")
+		has(time_with(name, {"service_active": true, "has_time_sources": false}), "CIS 2.1.1: chronyd has no time sources")
+		has(time_with(name, {}), "CIS 2.1.1: evidence missing")
+	}
+	time_with("ntp", {}) == []
+	every name in ["none", "cron", "systemd"] {
+		has(time_with(name, {"service_active": true, "has_time_sources": true}), "CIS 2.1.1: time_synchronization.active_service")
+	}
+}
+
+test_rows_of_analysis_are_findings_whatever_the_other_facts_say if {
+	facts := section_facts.services
+	has(data.cis_debian_11.services.violations, "CIS 2.3.x: Unnecessary client package installed: talk") with input as put(facts, "/client_packages/analysis/-", {"package": "talk", "installed": true})
+	has(data.cis_debian_11.services.violations, "CIS 2.2.x: Unnecessary service 'squid' is active") with input as put(facts, "/unnecessary_services/analysis/-", {"service": "squid", "active": true})
+	has(data.cis_debian_11.services.violations, "CIS 2.2.x: Unnecessary service 'squid' is enabled") with input as put(facts, "/unnecessary_services/analysis/-", {"service": "squid", "active": false, "enabled": true})
+	data.cis_debian_11.services.compliant with input as put(facts, "/unnecessary_services/analysis/-", {"service": "squid", "active": false, "enabled": false})
+}
+
+test_rows_without_a_name if {
+	every path, id in {
+		"/disabled_filesystem_modules/modules/0/module": "CIS 1.1.1.x", "/required_partitions/partitions/0/mount_point": "CIS 1.1.2",
+		"/mount_options/mounts/0/mount_point": "CIS 1.1.x", "/sticky_bit_check/world_writable_dirs/0/path": "CIS 1.1.22",
+	} {
+		every doc in [json.remove(section_facts.filesystem, [path]), put(section_facts.filesystem, path, null), put(section_facts.filesystem, path, " ")] {
+			has(data.cis_debian_11.filesystem.violations, sprintf("%s: evidence missing", [id])) with input as doc
+		}
+	}
+}

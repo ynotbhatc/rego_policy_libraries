@@ -80,6 +80,21 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
+fnum(v) := v if {
+	is_number(v)
+	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # ── packages / services ──
 services_collected if {
 	is_object(input.services)
@@ -161,7 +176,7 @@ _mount_row_ok(m) if {
 # the last password change of an account is a number, or an explicit null: shadow(5) leaves the field empty when password
 # aging is off, the collector sends that as null, and the benchmark's audit drops it ("never"). A row without the key
 # was not read.
-_shadow_last_change_ok(u) if is_number(u.last_change)
+_shadow_last_change_ok(u) if is_number(fnum(u.last_change))
 
 _shadow_last_change_ok(u) if {
 	u.last_change == null
@@ -350,10 +365,10 @@ p_1_7_4 if {
 p_1_7_4 if {
 	input.initial_setup.gdm_installed == true
 	input.initial_setup.gdm_dconf_profile_exists == true
-	num(input.initial_setup.gdm_idle_delay) > 0
-	num(input.initial_setup.gdm_idle_delay) <= 900
-	num(input.initial_setup.gdm_lock_delay) >= 0
-	num(input.initial_setup.gdm_lock_delay) <= 5
+	fnum(input.initial_setup.gdm_idle_delay) > 0
+	fnum(input.initial_setup.gdm_idle_delay) <= 900
+	fnum(input.initial_setup.gdm_lock_delay) >= 0
+	fnum(input.initial_setup.gdm_lock_delay) <= 5
 	input.initial_setup.gdm_lock_enabled == true
 }
 

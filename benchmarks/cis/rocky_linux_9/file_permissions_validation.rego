@@ -97,13 +97,19 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
-# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a JSON number
-# only. num() above is for numbers parsed out of collected text (a config line, an sshd value); a string in a
-# numeric field is not evidence, so "365" or "900" there never passes. These facts are whole numbers; a fraction
-# (30.5 days) is not a value the source can hold, so it is not evidence either.
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
 fnum(v) := v if {
 	is_number(v)
 	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
 }
 
 # ── packages / services ──
@@ -685,15 +691,14 @@ e_7_1_11 if {
 e_7_1_11 if {
 	is_array(input.world_writable.files)
 	is_array(input.sticky_bit.world_writable_without_sticky)
-	is_number(object.get(input.world_writable, "count", 0))
-	object.get(input.world_writable, "count", 0) > 0
+	fnum(object.get(input.world_writable, "count", 0)) > 0
 }
 
 default p_7_1_11 := false
 
 p_7_1_11 if {
 	count(input.world_writable.files) == 0
-	object.get(input.world_writable, "count", 0) == 0
+	fnum(object.get(input.world_writable, "count", 0)) == 0
 	count(input.sticky_bit.world_writable_without_sticky) == 0
 }
 
@@ -730,15 +735,13 @@ e_7_1_12 if {
 e_7_1_12 if {
 	is_array(input.unowned_files.files)
 	is_array(input.ungrouped_files.files)
-	is_number(object.get(input.unowned_files, "count", 0))
-	object.get(input.unowned_files, "count", 0) > 0
+	fnum(object.get(input.unowned_files, "count", 0)) > 0
 }
 
 e_7_1_12 if {
 	is_array(input.unowned_files.files)
 	is_array(input.ungrouped_files.files)
-	is_number(object.get(input.ungrouped_files, "count", 0))
-	object.get(input.ungrouped_files, "count", 0) > 0
+	fnum(object.get(input.ungrouped_files, "count", 0)) > 0
 }
 
 default p_7_1_12 := false
@@ -746,8 +749,8 @@ default p_7_1_12 := false
 p_7_1_12 if {
 	count(input.unowned_files.files) == 0
 	count(input.ungrouped_files.files) == 0
-	object.get(input.unowned_files, "count", 0) == 0
-	object.get(input.ungrouped_files, "count", 0) == 0
+	fnum(object.get(input.unowned_files, "count", 0)) == 0
+	fnum(object.get(input.ungrouped_files, "count", 0)) == 0
 }
 
 violations contains "7.1.12: evidence missing — unowned_files.files/ungrouped_files.files not collected" if not e_7_1_12

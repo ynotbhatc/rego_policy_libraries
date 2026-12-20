@@ -97,13 +97,19 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
-# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a JSON number
-# only. num() above is for numbers parsed out of collected text (a config line, an sshd value); a string in a
-# numeric field is not evidence, so "365" or "900" there never passes. These facts are whole numbers; a fraction
-# (30.5 days) is not a value the source can hold, so it is not evidence either.
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
 fnum(v) := v if {
 	is_number(v)
 	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
 }
 
 # ── packages / services ──
@@ -502,7 +508,7 @@ violations contains "4.5.4: not met — password hashing algorithm must be SHA-5
 default e_4_6_1_1 := false
 
 e_4_6_1_1 if {
-	is_number(input.pam.pass_max_days)
+	is_number(fnum(input.pam.pass_max_days))
 	is_array(input.user_group.shadow_entries)
 	count(input.user_group.shadow_entries) > 0
 	every u in input.user_group.shadow_entries { is_boolean(u.has_password) }
@@ -529,7 +535,7 @@ violations contains "4.6.1.1: not met — password expiration must be 365 days o
 default e_4_6_1_2 := false
 
 e_4_6_1_2 if {
-	is_number(input.pam.pass_min_days)
+	is_number(fnum(input.pam.pass_min_days))
 	is_array(input.user_group.shadow_entries)
 	count(input.user_group.shadow_entries) > 0
 	every u in input.user_group.shadow_entries { is_boolean(u.has_password) }
@@ -555,7 +561,7 @@ violations contains "4.6.1.2: not met — minimum days between password changes 
 default e_4_6_1_3 := false
 
 e_4_6_1_3 if {
-	is_number(input.pam.pass_warn_age)
+	is_number(fnum(input.pam.pass_warn_age))
 	is_array(input.user_group.shadow_entries)
 	count(input.user_group.shadow_entries) > 0
 	every u in input.user_group.shadow_entries { is_boolean(u.has_password) }
@@ -581,7 +587,7 @@ violations contains "4.6.1.3: not met — password expiration warning days must 
 default e_4_6_1_4 := false
 
 e_4_6_1_4 if {
-	is_number(input.pam.inactive_days)
+	is_number(fnum(input.pam.inactive_days))
 	is_array(input.user_group.shadow_entries)
 	count(input.user_group.shadow_entries) > 0
 	every u in input.user_group.shadow_entries { is_boolean(u.has_password) }
@@ -654,7 +660,7 @@ violations contains "4.6.2: not met — system accounts must be secured" if {
 default e_4_6_3 := false
 
 e_4_6_3 if {
-	is_number(input.pam.tmout)
+	is_number(fnum(input.pam.tmout))
 	is_boolean(input.pam.tmout_readonly_exported)
 }
 
@@ -678,7 +684,7 @@ violations contains "4.6.3: not met — default user shell timeout must be 900 s
 default e_4_6_4 := false
 
 e_4_6_4 if {
-	is_number(input.pam.root_gid)
+	is_number(fnum(input.pam.root_gid))
 }
 
 default p_4_6_4 := false

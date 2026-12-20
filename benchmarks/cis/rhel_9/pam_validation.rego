@@ -97,13 +97,19 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
-# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a JSON number
-# only. num() above is for numbers parsed out of collected text (a config line, an sshd value); a string in a
-# numeric field is not evidence, so "365" or "900" there never passes. These facts are whole numbers; a fraction
-# (30.5 days) is not a value the source can hold, so it is not evidence either.
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
 fnum(v) := v if {
 	is_number(v)
 	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
 }
 
 # ── packages / services ──
@@ -929,7 +935,7 @@ violations contains "5.3.3.4.4: not met — checked condition — pam_unix inclu
 default e_5_4_1_1 := false
 
 e_5_4_1_1 if {
-	is_number(input.pam.pass_max_days)
+	is_number(fnum(input.pam.pass_max_days))
 	is_array(input.user_group.shadow_entries)
 	count(input.user_group.shadow_entries) > 0
 	every u in input.user_group.shadow_entries { is_boolean(u.has_password) }
@@ -966,7 +972,7 @@ violations contains "5.4.1.2: manual review not attested — set attest.minimum_
 default e_5_4_1_3 := false
 
 e_5_4_1_3 if {
-	is_number(input.pam.pass_warn_age)
+	is_number(fnum(input.pam.pass_warn_age))
 	is_array(input.user_group.shadow_entries)
 	count(input.user_group.shadow_entries) > 0
 	every u in input.user_group.shadow_entries { is_boolean(u.has_password) }
@@ -1013,7 +1019,7 @@ violations contains "5.4.1.4: not met — strong password hashing algorithm must
 default e_5_4_1_5 := false
 
 e_5_4_1_5 if {
-	is_number(input.pam.inactive_days)
+	is_number(fnum(input.pam.inactive_days))
 	is_array(input.user_group.shadow_entries)
 	count(input.user_group.shadow_entries) > 0
 	every u in input.user_group.shadow_entries { is_boolean(u.has_password) }
@@ -1293,7 +1299,7 @@ violations contains "5.4.3.1: not met — nologin must be not listed in /etc/she
 default e_5_4_3_2 := false
 
 e_5_4_3_2 if {
-	is_number(input.pam.tmout)
+	is_number(fnum(input.pam.tmout))
 	is_boolean(input.pam.tmout_readonly_exported)
 }
 

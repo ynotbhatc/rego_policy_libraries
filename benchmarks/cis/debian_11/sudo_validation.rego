@@ -36,6 +36,16 @@ default input_doc := {}
 
 input_doc := input
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
 # A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
 # octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
@@ -109,19 +119,17 @@ violations contains msg if {
 
 # CIS 5.3.6: sudo authentication timeout must match the approved configuration
 violations contains msg if {
-	is_number(input.sudo.timestamp_timeout)
-	input.sudo.timestamp_timeout > 15
-	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v minutes, should be 15 or less", [input.sudo.timestamp_timeout])
+	number_of(input.sudo.timestamp_timeout) > 15
+	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v minutes, should be 15 or less", [number_of(input.sudo.timestamp_timeout)])
 }
 
 violations contains msg if {
-	is_number(input.sudo.timestamp_timeout)
-	input.sudo.timestamp_timeout < 0
-	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v; a negative value disables the timeout, should be 0 to 15", [input.sudo.timestamp_timeout])
+	number_of(input.sudo.timestamp_timeout) < 0
+	msg := sprintf("CIS 5.3.6: sudo timestamp_timeout is %v; a negative value disables the timeout, should be 0 to 15", [number_of(input.sudo.timestamp_timeout)])
 }
 
 violations contains msg if {
-	not is_number(object.get(input_doc, ["sudo", "timestamp_timeout"], 0))
+	not number_of(object.get(input_doc, ["sudo", "timestamp_timeout"], 0))
 	msg := "CIS 5.3.6: evidence missing — sudo.timestamp_timeout is not a number"
 }
 

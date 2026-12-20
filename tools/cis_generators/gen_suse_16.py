@@ -430,6 +430,21 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
+fnum(v) := v if {
+	is_number(v)
+	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # ── packages / services ──
 services_collected if {
 	is_object(input.services)
@@ -511,7 +526,7 @@ _mount_row_ok(m) if {
 # the last password change of an account is a number, or an explicit null: shadow(5) leaves the field empty when password
 # aging is off, the collector sends that as null, and the benchmark's audit drops it ("never"). A row without the key
 # was not read.
-_shadow_last_change_ok(u) if is_number(u.last_change)
+_shadow_last_change_ok(u) if is_number(fnum(u.last_change))
 
 _shadow_last_change_ok(u) if {
 	u.last_change == null
@@ -775,8 +790,8 @@ L["1.8.2"] = gdm(["gdm_disable_user_list", "gdm_disable_user_list_override_allow
                  {"gdm_disable_user_list": True, "gdm_disable_user_list_override_allowed": False},
                  {"gdm_disable_user_list": False, "gdm_disable_user_list_override_allowed": False})
 L["1.8.3"] = gdm(["gdm_idle_delay", "gdm_lock_delay", "gdm_lock_override_allowed"],
-                 [f"num({I}gdm_idle_delay) > 0", f"num({I}gdm_idle_delay) <= 900",
-                  f"num({I}gdm_lock_delay) >= 0", f"num({I}gdm_lock_delay) <= 5", I + "gdm_lock_override_allowed == false"],
+                 [f"fnum({I}gdm_idle_delay) > 0", f"fnum({I}gdm_idle_delay) <= 900",
+                  f"fnum({I}gdm_lock_delay) >= 0", f"fnum({I}gdm_lock_delay) <= 5", I + "gdm_lock_override_allowed == false"],
                  {"gdm_idle_delay": 900, "gdm_lock_delay": 5, "gdm_lock_override_allowed": False},
                  {"gdm_idle_delay": 0, "gdm_lock_delay": 5, "gdm_lock_override_allowed": False})
 L["1.8.4"] = gdm(["gdm_automount_disabled", "gdm_automount_open_disabled", "gdm_automount_override_allowed"],
@@ -835,8 +850,8 @@ L["2.2.5"] = pkg_absent(["tftp"])
 
 # 2.3 chrony
 L["2.3.1.1"] = custom(
-    ['num(input.chronyd.servers_configured) >= 0', 'num(input.chronyd.pools_configured) >= 0'],
-    [['num(input.chronyd.servers_configured) > 0'], ['num(input.chronyd.pools_configured) > 0']],
+    ['fnum(input.chronyd.servers_configured) >= 0', 'fnum(input.chronyd.pools_configured) >= 0'],
+    [['fnum(input.chronyd.servers_configured) > 0'], ['fnum(input.chronyd.pools_configured) > 0']],
     "chronyd.servers_configured/pools_configured",
     {"chronyd": {"servers_configured": 0, "pools_configured": 2}},
     {"chronyd": {"servers_configured": 0, "pools_configured": 0}},
@@ -1031,8 +1046,8 @@ L["5.2.5"] = text_has(SU, "!authenticate", False, "Defaults use_pty", "Defaults 
 L["5.2.6"] = custom(
     None,
     [['count(sudo_timeouts) > 0', 'every t in sudo_timeouts { t >= 0; t <= 15 }'],
-     ['count(sudo_timeouts) == 0', 'num(input.sudo.default_timestamp_timeout) >= 0',
-      'num(input.sudo.default_timestamp_timeout) <= 15']],
+     ['count(sudo_timeouts) == 0', 'fnum(input.sudo.default_timestamp_timeout) >= 0',
+      'fnum(input.sudo.default_timestamp_timeout) <= 15']],
     "sudo.sudoers_content/sudo.default_timestamp_timeout",
     {"sudo": {"sudoers_content": "Defaults timestamp_timeout=15"}},
     {"sudo": {"sudoers_content": "Defaults timestamp_timeout=-1"}},
@@ -1113,7 +1128,7 @@ def shadow_rule(defs_path, defs_cond, user_cond, good_def, bad_def, good_user, f
     dp = ref(defs_path)
     return custom(
         [f'{dp} != null', f'is_array({ref(SH)})', f'count({ref(SH)}) > 0'],
-        [[f'v := num({dp})'] + defs_cond + [
+        [[f'v := fnum({dp})'] + defs_cond + [
           f'every u in [u | some u in {ref(SH)}; u.has_password == true] {{ {user_cond} }}']],
         f"{dotted(defs_path)}/user_group.shadow_entries",
         merge(nest(defs_path, good_def), nest(SH, [dict({"user": "alice", "has_password": True}, **good_user)])),
@@ -1121,18 +1136,18 @@ def shadow_rule(defs_path, defs_cond, user_cond, good_def, bad_def, good_user, f
         nest(defs_path, good_def), reads=[defs_path, SH])
 
 
-L["5.4.1.1"] = shadow_rule(["pam", "pass_max_days"], ['v >= 1', 'v <= 365'], 'u.max_days >= 1; u.max_days <= 365',
+L["5.4.1.1"] = shadow_rule(["pam", "pass_max_days"], ['v >= 1', 'v <= 365'], 'fnum(u.max_days) >= 1; fnum(u.max_days) <= 365',
                            365, 99999, {"max_days": 365}, "max_days")
 L["5.4.1.2"] = attest("minimum_password_days_reviewed")
-L["5.4.1.3"] = shadow_rule(["pam", "pass_warn_age"], ['v >= 7'], 'is_number(u.warn_days); u.warn_days >= 7', 7, 3, {"warn_days": 7}, "warn_days")
+L["5.4.1.3"] = shadow_rule(["pam", "pass_warn_age"], ['v >= 7'], 'fnum(u.warn_days) >= 7', 7, 3, {"warn_days": 7}, "warn_days")
 L["5.4.1.4"] = custom(['is_string(input.pam.encrypt_method)'], [['upper(input.pam.encrypt_method) in {"SHA512", "YESCRYPT"}']],
                       "pam.encrypt_method", {"pam": {"encrypt_method": "SHA512"}}, {"pam": {"encrypt_method": "MD5"}},
                       reads=[["pam", "encrypt_method"]])
-L["5.4.1.5"] = shadow_rule(["pam", "inactive_days"], ['v >= 0', 'v <= 45'], 'u.inactive >= 0; u.inactive <= 45',
+L["5.4.1.5"] = shadow_rule(["pam", "inactive_days"], ['v >= 0', 'v <= 45'], 'fnum(u.inactive) >= 0; fnum(u.inactive) <= 45',
                            45, -1, {"inactive": 30}, "inactive")
 L["5.4.1.6"] = custom(
     [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ _shadow_last_change_ok(u) }}'],
-    [[f'every u in [u | some u in {ref(SH)}; is_number(u.last_change)] {{ u.last_change <= today_days }}']], "user_group.shadow_entries",
+    [[f'every u in [u | some u in {ref(SH)}; u.last_change != null] {{ fnum(u.last_change) <= today_days }}']], "user_group.shadow_entries",
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 19000}]),
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 9999999}]), reads=[SH])
 PW = ["user_group", "passwd_content"]
@@ -1172,7 +1187,7 @@ SHELLS = ["user_group", "shells_content"]
 UMIN = ["user_group", "uid_min"]
 SHELLS_TXT = "/bin/bash\n/bin/sh\n/usr/sbin/nologin"
 L["5.4.2.7"] = custom(
-    [f'is_string({ref(PW)})', 'count(passwd_rows) > 0', f'is_string({ref(SHELLS)})', f'is_number({ref(UMIN)})'],
+    [f'is_string({ref(PW)})', 'count(passwd_rows) > 0', f'is_string({ref(SHELLS)})', f'fnum({ref(UMIN)}) >= 0'],
     [['count(system_accounts_with_shell) == 0']], "user_group.passwd_content/shells_content/uid_min",
     {"user_group": {"passwd_content": PASSWD, "shells_content": SHELLS_TXT, "uid_min": 1000}},
     {"user_group": {"passwd_content": PASSWD + "\ndaemon:x:2:2::/:/bin/bash", "shells_content": SHELLS_TXT, "uid_min": 1000}},
@@ -1184,7 +1199,7 @@ L["5.4.2.8"] = custom(
     {"user_group": {"passwd_content": PASSWD, "shells_content": SHELLS_TXT, "shadow_entries": [{"user": "bin", "locked": False}]}},
     reads=[PW, SHELLS, SH])
 L["5.4.3.1"] = text_has(SHELLS, "/nologin\\b", False, "/bin/bash\n/bin/sh", SHELLS_TXT)
-L["5.4.3.2"] = custom(['input.pam.tmout != null'], [['num(input.pam.tmout) > 0', 'num(input.pam.tmout) <= 900']], "pam.tmout",
+L["5.4.3.2"] = custom(['input.pam.tmout != null'], [['fnum(input.pam.tmout) > 0', 'fnum(input.pam.tmout) <= 900']], "pam.tmout",
                       {"pam": {"tmout": 900}}, {"pam": {"tmout": 0}}, reads=[["pam", "tmout"]])
 L["5.4.3.3"] = custom(['input.pam.default_umask != null'], [['umask_ok(input.pam.default_umask)']],
                       "pam.default_umask", {"pam": {"default_umask": "027"}}, {"pam": {"default_umask": "022"}},
@@ -1526,10 +1541,13 @@ pam_motd_ok(l) if {
 ''',
     "services": r'''
 # Postfix prints inet_interfaces on every host it is installed on (postconf), so the value is optional only where
-# Postfix is not shown to be installed: the listener list alone then answers the check.
+# the package list does not name Postfix or says it is absent: the listener list alone then answers the check. A value
+# that is neither true nor false ("true" as text) says neither.
 mta_interfaces_reported if is_string(input.mta.inet_interfaces)
 
-mta_interfaces_reported if not input.packages.postfix == true
+mta_interfaces_reported if object.get(input, ["packages", "postfix"], null) == null
+
+mta_interfaces_reported if input.packages.postfix == false
 
 # postfix inet_interfaces (when collected): "all" or a non-loopback value listens off-host
 mta_interfaces_open if regex.match(`\ball\b`, lower(input.mta.inet_interfaces))
@@ -1552,7 +1570,12 @@ mta_interfaces_open if {
 }
 ''',
     "firewall": r'''
-virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
+# the bridges and container or VM ends that Docker (docker0, docker_gwbridge, br-<12 hex digits of the network id>),
+# libvirt (virbr0), Podman (podman0), CNI (cni0, cni-podman0) and veth pairs name themselves. Any other bridge may have
+# a physical member: br-ex of Open vSwitch and OpenShift faces the network, so its zone is judged.
+virtual_iface(i) if {
+	regex.match(`^(lo|docker0|docker_gwbridge|br-[0-9a-f]{12}|virbr[0-9]+(-nic)?|podman[0-9]+|cni[0-9]+|cni-podman[0-9]+|veth[0-9a-f]+)$`, i)
+}
 
 # What is bound to a zone decides whether it is in force, so every zone reports its interfaces as a list of names, and
 # its sources, when they are sent, as a list of addresses.
@@ -1632,35 +1655,27 @@ zones_reported if {
 	every z in input.firewalld.zones { zone_bindings_reported(z) }
 }
 
-# zones that may be in force and may accept everything: which fact is missing to tell
-undecided_zones contains z if {
+# Zones that may be in force and may accept everything, with the facts that are missing to tell: one finding per zone.
+zone_gaps contains msg if {
 	some z in input.firewalld.zones
 	zone_bindings_reported(z)
 	not zone_in_force(z)
 	not zone_refuses(z)
-}
-
-zone_gaps contains msg if {
-	some z in undecided_zones
-	not "sources" in object.keys(z)
-	msg := sprintf("4.1.4: evidence missing — firewalld.zones[%v].sources not collected: the zone (target %v) has no outside interface and is in force when a source address is bound to it; send the list, empty when there is none", [object.get(z, "name", "?"), object.get(z, "target", "not collected")])
-}
-
-zone_gaps contains msg if {
-	some z in undecided_zones
-	not default_zone
-	msg := sprintf("4.1.4: evidence missing — default zone not collected (firewalld.default_zone): zone %v (target %v) has no outside interface and is in force when it is the default zone", [object.get(z, "name", "?"), object.get(z, "target", "not collected")])
-}
-
-zone_gaps contains "4.1.4: evidence missing — firewalld.zones[].name not collected for a zone that may be the default zone" if {
-	some z in undecided_zones
-	not text_collected(object.get(z, "name", null))
+	missing := array.concat(
+		[fact | fact := "sources not collected (firewalld.zones[].sources)"; not "sources" in object.keys(z)],
+		array.concat(
+			[fact | fact := "default zone not collected (firewalld.default_zone)"; not default_zone],
+			[fact | fact := "zone name not collected (firewalld.zones[].name)"; not text_collected(object.get(z, "name", null))],
+		),
+	)
+	count(missing) > 0
+	msg := sprintf("4.1.4: evidence missing — zone %v, target %v, may be in force: %s", [object.get(z, "name", "(no name)"), object.get(z, "target", "not collected"), concat(", ", missing)])
 }
 
 zone_gaps contains msg if {
 	zones_reported
 	not default_zone in {z.name | some z in input.firewalld.zones}
-	msg := sprintf("4.1.4: evidence missing — the default zone %s is not in firewalld.zones: it is in force with nothing bound to it, so its target is needed", [default_zone])
+	msg := sprintf("4.1.4: evidence missing — default zone %s is not in firewalld.zones: it is in force with nothing bound to it, so send it with its target", [default_zone])
 }
 
 violations contains msg if some msg in zone_gaps
@@ -1830,7 +1845,7 @@ umask_symbolic_keeps(u, class) := kept[count(kept) - 1] if {
 	count(kept) > 0
 }
 
-system_uid(uid) if uid < input.user_group.uid_min
+system_uid(uid) if uid < fnum(input.user_group.uid_min)
 
 system_uid(uid) if uid == 65534
 
@@ -2192,7 +2207,9 @@ def emit_module(name, title, ids, recs):
              *([
                  "# Facts of 4.1.4: firewalld.zones[] = {name, interfaces[], sources[], target, permanent_target} and firewalld.default_zone",
                  "# (`firewall-cmd --get-default-zone`). sources (empty when none) and default_zone are needed for a zone with",
-                 "# target ACCEPT that has no outside interface; without them 4.1.4 reports which one was not collected.",
+                 "# target ACCEPT that has no outside interface; without them 4.1.4 names the zone and what was not collected.",
+                 "# A collector that lists the active zones only must add the default zone, with its target, also when nothing is",
+                 "# bound to it: it takes every connection no other zone claims, and firewalld 1.x does not list it as active.",
              ] if name == "firewall" else []),
              "", "import rego.v1", "",
              "default compliant := false", "",
@@ -2523,6 +2540,8 @@ def emit_main(recs):
 # total_controls is the number of recommendations applicable to the selected profile; standard_total is
 # the benchmark's {len(recs)}. A control passes only when real facts (or an attestation) satisfy it, so
 # failed_controls counts distinct failing recommendation ids, including those whose evidence is missing.
+# When the profile is not recognised and no recommendation failed, that finding counts as one failed control beside the
+# recommendations: total_controls is then standard_total + 1.
 
 import data.cis_suse16 as bench
 import rego.v1

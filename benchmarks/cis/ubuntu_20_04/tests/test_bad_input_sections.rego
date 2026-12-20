@@ -128,7 +128,7 @@ test_network_tallies_must_be_numbers if {
 		["/sysctl_parameters/non_compliant_count", "sysctl_parameters.non_compliant_count", "CIS 3.x"],
 		["/wireless_interfaces/count", "wireless_interfaces.count", "CIS 3.3.2"],
 	]
-	r := data.cis_ubuntu_20_04.network.report with input as json.patch(net_good, [{"op": "add", "path": path, "value": "0"}])
+	r := data.cis_ubuntu_20_04.network.report with input as json.patch(net_good, [{"op": "add", "path": path, "value": "00"}])
 	not r.compliant
 	sprintf("%s: evidence missing — %s is not a number (got string)", [prefix, name]) in r.violations
 	data.cis_ubuntu_20_04.network.report.compliant with input as json.remove(json.patch(net_good, [{"op": "add", "path": path, "value": 0}]), [path])
@@ -146,7 +146,7 @@ test_ipv6_required_off_fixture_passes if data.cis_ubuntu_20_04.network.report.co
 test_ipv6_address_count_is_scored_when_ipv6_must_be_off if {
 	on := data.cis_ubuntu_20_04.network.report with input as json.patch(network_ipv6_required_off, [{"op": "replace", "path": "/ipv6/address_count", "value": 2}])
 	"CIS 3.3.1: IPv6 is enabled but should be disabled (status: enabled, addresses: 2)" in on.violations
-	str := data.cis_ubuntu_20_04.network.report with input as json.patch(network_ipv6_required_off, [{"op": "replace", "path": "/ipv6/address_count", "value": "0"}])
+	str := data.cis_ubuntu_20_04.network.report with input as json.patch(network_ipv6_required_off, [{"op": "replace", "path": "/ipv6/address_count", "value": "00"}])
 	"CIS 3.3.1: evidence missing — ipv6.address_count is not a number" in str.violations
 	gone := data.cis_ubuntu_20_04.network.report with input as json.remove(network_ipv6_required_off, ["/ipv6/address_count"])
 	"CIS 3.3.1: evidence missing — ipv6.address_count not collected" in gone.violations

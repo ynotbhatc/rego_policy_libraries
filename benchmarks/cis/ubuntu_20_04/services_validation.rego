@@ -72,28 +72,48 @@ time_sync_violations contains violation if {
 	violation := "CIS 2.1.1: Time synchronization not properly configured"
 }
 
+# The selected service under one name. Debian and Ubuntu call the unit chrony, other systems chronyd; a collector may
+# send the unit name with or without its suffix.
+time_service := object.get({"chrony": "chronyd"}, name, name) if {
+	name := trim_suffix(lower(trim_space(input.time_synchronization.active_service)), ".service")
+}
+
+# the services 2.1.1 names; ntp has no facts of its own here and is judged by has_active_service and compliant
+known_time_services := {"chronyd", "systemd-timesyncd", "ntp", "ntpd", "ntpsec"}
+
+time_sync_violations contains violation if {
+	time_service != ""
+	not time_service in known_time_services
+	violation := sprintf("CIS 2.1.1: time_synchronization.active_service '%s' is not a time service this check knows (systemd-timesyncd, chrony or ntp)", [input.time_synchronization.active_service])
+}
+
 # systemd-timesyncd (Ubuntu default) or chrony
 time_sync_violations contains violation if {
-	input.time_synchronization.active_service == "systemd-timesyncd"
+	time_service == "systemd-timesyncd"
 	input.timesyncd.service_active == false
 	violation := "CIS 2.1.1: systemd-timesyncd is selected but not active"
 }
 
 time_sync_violations contains violation if {
-	input.time_synchronization.active_service == "chronyd"
+	time_service == "chronyd"
 	input.chronyd.service_active == false
 	violation := "CIS 2.1.1: chronyd is selected but not active"
 }
 
 time_sync_violations contains violation if {
-	input.time_synchronization.active_service == "chronyd"
+	time_service == "chronyd"
 	input.chronyd.has_time_sources == false
 	violation := "CIS 2.1.1: chronyd has no time sources configured"
 }
 
-# CIS 2.2.x: Unnecessary services
+# CIS 2.2.x: Unnecessary services. non_compliant is the collector's selection from analysis; a service that is active or
+# enabled is a finding in either list.
+unnecessary_service_rows contains row if some row in input.unnecessary_services.non_compliant
+
+unnecessary_service_rows contains row if some row in input.unnecessary_services.analysis
+
 unnecessary_service_violations contains violation if {
-	some service in input.unnecessary_services.non_compliant
+	some service in unnecessary_service_rows
 	service.active == true
 	violation := sprintf("CIS 2.2.x: Unnecessary service '%s' is active (risk: %s)", [
 		object.get(service, "service", "not collected"),
@@ -102,7 +122,7 @@ unnecessary_service_violations contains violation if {
 }
 
 unnecessary_service_violations contains violation if {
-	some service in input.unnecessary_services.non_compliant
+	some service in unnecessary_service_rows
 	service.enabled == true
 	service.active == false
 	violation := sprintf("CIS 2.2.x: Unnecessary service '%s' is enabled (risk: %s)", [
@@ -151,7 +171,7 @@ package_violations contains violation if {
 
 # CIS 2.3.x: Client packages (Ubuntu uses apt names)
 package_violations contains violation if {
-	some pkg in input.client_packages.installed_packages
+	some pkg in package_rows.client_packages
 	violation := sprintf("CIS 2.3.x: Unnecessary client package installed: %s (%s, severity: %s)", [
 		object.get(pkg, "package", "not collected"),
 		object.get(pkg, "version", "not collected"),
@@ -242,15 +262,16 @@ time_service_flags := {
 }
 
 time_sync_violations contains msg if {
-	some path in time_service_flags[input.time_synchronization.active_service]
+	some path in time_service_flags[time_service]
 	msg := flag_evidence("CIS 2.1.1", path)
 }
 
 # any_installed and the package rows are two statements of one fact: an installed row is a finding whatever the summary
-# says, and a summary that says yes is a finding when no row names the package
+# says, and a summary that says yes is a finding when no row names the package. For the client packages the rows are
+# those of installed_packages and the installed ones of analysis.
 package_rows := {
 	"webserver": [row | some row in input.webserver.packages; row.installed == true],
-	"client_packages": object.get(input_doc, ["client_packages", "installed_packages"], []),
+	"client_packages": ({row | some row in input.client_packages.installed_packages} | {row | some row in input.client_packages.analysis; row.installed == true}),
 	"x11": [row | some row in input.x11.packages; row.installed == true],
 }
 

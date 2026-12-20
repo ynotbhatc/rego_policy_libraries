@@ -36,6 +36,16 @@ default input_doc := {}
 
 input_doc := input
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 base_violations := array.concat(
 	array.concat([v | some v in sysctl_violations], [v | some v in ip_forwarding_violations]),
 	array.concat([v | some v in ipv6_violations], [v | some v in network_interface_violations]),
@@ -104,15 +114,13 @@ sysctl_violations contains msg if {
 
 # CIS 3.1.1: IP forwarding disabled
 ip_forwarding_violations contains msg if {
-	is_number(input.ip_forwarding.ipv4_forwarding)
-	input.ip_forwarding.ipv4_forwarding != 0
-	msg := sprintf("CIS 3.1.1: IPv4 forwarding is enabled (value: %v, expected: 0)", [input.ip_forwarding.ipv4_forwarding])
+	number_of(input.ip_forwarding.ipv4_forwarding) != 0
+	msg := sprintf("CIS 3.1.1: IPv4 forwarding is enabled (value: %v, expected: 0)", [number_of(input.ip_forwarding.ipv4_forwarding)])
 }
 
 ip_forwarding_violations contains msg if {
-	is_number(input.ip_forwarding.ipv6_forwarding)
-	input.ip_forwarding.ipv6_forwarding != 0
-	msg := sprintf("CIS 3.1.1: IPv6 forwarding is enabled (value: %v, expected: 0)", [input.ip_forwarding.ipv6_forwarding])
+	number_of(input.ip_forwarding.ipv6_forwarding) != 0
+	msg := sprintf("CIS 3.1.1: IPv6 forwarding is enabled (value: %v, expected: 0)", [number_of(input.ip_forwarding.ipv6_forwarding)])
 }
 
 # CIS 3.1.2: Packet redirect sending disabled
@@ -159,15 +167,14 @@ sysctl_violations contains msg if {
 ipv6_violations contains msg if {
 	input.require_ipv6_disabled == true
 	input.ipv6.disabled == false
-	is_number(input.ipv6.address_count)
-	input.ipv6.address_count > 0
-	msg := sprintf("CIS 3.3.1: IPv6 is enabled but should be disabled (status: %v, addresses: %d)", [object.get(input.ipv6, "status", "unknown"), input.ipv6.address_count])
+	number_of(input.ipv6.address_count) > 0
+	msg := sprintf("CIS 3.3.1: IPv6 is enabled but should be disabled (status: %v, addresses: %d)", [object.get(input.ipv6, "status", "unknown"), number_of(input.ipv6.address_count)])
 }
 
 ipv6_violations contains msg if {
 	input.require_ipv6_disabled == true
 	input.ipv6.disabled == false
-	not is_number(object.get(input_doc, ["ipv6", "address_count"], 0))
+	not number_of(object.get(input_doc, ["ipv6", "address_count"], 0))
 	msg := "CIS 3.3.1: evidence missing — ipv6.address_count is not a number"
 }
 
@@ -211,29 +218,35 @@ network_interface_violations contains msg if {
 	msg := sprintf("CIS 3.5.x: No active firewall detected (type: %v)", [object.get(input.firewall, "type", "unknown")])
 }
 
+# the type as a word, whatever its case and padding: "UFW" is judged as ufw
+firewall_type := lower(trim_space(input.firewall.type))
+
 network_interface_violations contains msg if {
-	input.firewall.type == "iptables"
-	input.firewall.type != "ufw"
-	input.firewall.type != "nftables"
+	firewall_type == "iptables"
 	msg := "CIS 3.5.x: Using legacy iptables instead of ufw or nftables"
+}
+
+# "none", "iptables-legacy" or any other word is not a firewall this section knows how to judge
+network_interface_violations contains msg if {
+	firewall_type != ""
+	not firewall_type in {"ufw", "nftables", "firewalld", "iptables"}
+	msg := sprintf("CIS 3.5.x: firewall.type '%s' is not a supported firewall (ufw, nftables or firewalld)", [input.firewall.type])
 }
 
 # UFW-specific: default deny incoming
 network_interface_violations contains msg if {
-	input.firewall.type == "ufw"
-	input.firewall.default_incoming != "deny"
-	input.firewall.default_incoming != "reject"
+	firewall_type == "ufw"
+	not lower(trim_space(input.firewall.default_incoming)) in {"deny", "reject"}
 	msg := sprintf("CIS 3.5.1.1: UFW default incoming policy is '%s', should be deny or reject", [input.firewall.default_incoming])
 }
 
 # Risk assessment
 risk_level := "critical" if {
-	input.ip_forwarding.ipv4_forwarding != 0
+	number_of(input.ip_forwarding.ipv4_forwarding) != 0
 } else := "critical" if {
 	not input.firewall.active == true
 } else := "high" if {
-	is_number(input.sysctl_parameters.non_compliant_count)
-	input.sysctl_parameters.non_compliant_count > 5
+	number_of(input.sysctl_parameters.non_compliant_count) > 5
 } else := "medium" if {
 	input.wireless_interfaces.has_wireless == true
 } else := "low"
@@ -291,7 +304,7 @@ ip_forwarding_violations contains msg if {
 	some key in ["ipv4_forwarding", "ipv6_forwarding"]
 	v := object.get(input_doc, ["ip_forwarding", key], null)
 	not is_null(v)
-	not is_number(v)
+	not number_of(v)
 	msg := sprintf("CIS 3.1.1: evidence missing — ip_forwarding.%s is not a number (got %s)", [key, type_name(v)])
 }
 
@@ -322,7 +335,7 @@ count_violations contains msg if {
 	some [prefix, path] in optional_counts
 	fact_sent(path)
 	v := object.get(input_doc, path, null)
-	not is_number(v)
+	not number_of(v)
 	msg := sprintf("%s: evidence missing — %s is not a number (got %s)", [prefix, concat(".", path), type_name(v)])
 }
 
@@ -364,7 +377,7 @@ network_interface_violations contains msg if {
 }
 
 network_interface_violations contains msg if {
-	input.firewall.type == "ufw"
+	firewall_type == "ufw"
 	msg := sprintf("CIS 3.5.1.1: evidence missing — firewall.default_incoming %s", [text_problem(input.firewall, "default_incoming")])
 }
 

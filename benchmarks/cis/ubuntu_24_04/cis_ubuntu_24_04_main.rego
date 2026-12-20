@@ -23,6 +23,8 @@ package cis_ubuntu_24_04.main
 # total_controls is the number of recommendations applicable to the selected profile; standard_total is
 # the benchmark's 332. A control passes only when real facts (or an attestation) satisfy it, so
 # failed_controls counts distinct failing recommendation ids, including those whose evidence is missing.
+# When the profile is not recognised and no recommendation failed, that finding counts as one failed control beside the
+# recommendations: total_controls is then standard_total + 1.
 
 import data.cis_ubuntu_24_04 as bench
 import rego.v1

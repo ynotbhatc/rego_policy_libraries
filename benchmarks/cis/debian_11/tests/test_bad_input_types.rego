@@ -120,7 +120,7 @@ bool_absent_ok(main, i, p, s) if {
 # a number sent as a string, a boolean or null fails the report
 number_wrong_type_fails(main) if {
 	every p in number_leaves {
-		every bad in [sprintf("%v", [object.get(fx, p, null)]), true, null] {
+		every bad in [sprintf("0%v", [object.get(fx, p, null)]), "", true, null] {
 			r := data[main].main.compliance_report with input as replaced(p, bad)
 				with data.cis_debian_11.auditd.rules_violations as set()
 				with data.cis_debian_11.auditd.rules_violations as set()
@@ -180,7 +180,7 @@ mixed := json.patch(fx, [
 	{"op": "replace", "path": ["sudo", "use_pty"], "value": false},
 	{"op": "replace", "path": ["cron", "crond_enabled"], "value": "true"},
 	{"op": "remove", "path": ["initial_setup", "gdm_installed"]},
-	{"op": "replace", "path": ["pam", "pass_max_days"], "value": "365"},
+	{"op": "replace", "path": ["pam", "pass_max_days"], "value": "0365"},
 ])
 
 test_mixed_input_counts_are_consistent if {

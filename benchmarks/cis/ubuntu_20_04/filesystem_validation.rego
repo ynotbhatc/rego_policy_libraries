@@ -189,6 +189,47 @@ usb_storage_violation contains msg if {
 	msg := flag_evidence("CIS 1.1.24", ["usb_storage_disabled", key])
 }
 
+# a row says something about the module, mount point or directory it names: without the name it says nothing
+row_names := {
+	"CIS 1.1.1.x": ["disabled_filesystem_modules", "modules", "module"],
+	"CIS 1.1.2": ["required_partitions", "partitions", "mount_point"],
+	"CIS 1.1.x": ["mount_options", "mounts", "mount_point"],
+	"CIS 1.1.22": ["sticky_bit_check", "world_writable_dirs", "path"],
+}
+
+unnamed_rows contains msg if {
+	some prefix, [section, list, key] in row_names
+	some i, row in input[section][list]
+	is_object(row)
+	not name_given(object.get(row, key, null))
+	msg := sprintf("%s: evidence missing — %s.%s[%d].%s is not a name (got %s)", [prefix, section, list, i, key, type_name(object.get(row, key, null))])
+}
+
+name_given(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+filesystem_module_violations contains msg if {
+	some msg in unnamed_rows
+	startswith(msg, "CIS 1.1.1.x: ")
+}
+
+partition_violations contains msg if {
+	some msg in unnamed_rows
+	startswith(msg, "CIS 1.1.2: ")
+}
+
+mount_option_violations contains msg if {
+	some msg in unnamed_rows
+	startswith(msg, "CIS 1.1.x: ")
+}
+
+sticky_bit_violations contains msg if {
+	some msg in unnamed_rows
+	startswith(msg, "CIS 1.1.22: ")
+}
+
 # =============================================================================
 # AGGREGATE ALL VIOLATIONS
 # =============================================================================

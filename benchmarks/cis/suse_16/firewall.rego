@@ -22,7 +22,9 @@ package cis_suse16.firewall
 # closed with '<id>: evidence missing — <field> not collected'; Manual ones need input.attest.<name>.
 # Facts of 4.1.4: firewalld.zones[] = {name, interfaces[], sources[], target, permanent_target} and firewalld.default_zone
 # (`firewall-cmd --get-default-zone`). sources (empty when none) and default_zone are needed for a zone with
-# target ACCEPT that has no outside interface; without them 4.1.4 reports which one was not collected.
+# target ACCEPT that has no outside interface; without them 4.1.4 names the zone and what was not collected.
+# A collector that lists the active zones only must add the default zone, with its target, also when nothing is
+# bound to it: it takes every connection no other zone claims, and firewalld 1.x does not list it as active.
 
 import rego.v1
 
@@ -82,6 +84,21 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 }
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
+
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
+fnum(v) := v if {
+	is_number(v)
+	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
 
 # ── packages / services ──
 services_collected if {
@@ -164,7 +181,7 @@ _mount_row_ok(m) if {
 # the last password change of an account is a number, or an explicit null: shadow(5) leaves the field empty when password
 # aging is off, the collector sends that as null, and the benchmark's audit drops it ("never"). A row without the key
 # was not read.
-_shadow_last_change_ok(u) if is_number(u.last_change)
+_shadow_last_change_ok(u) if is_number(fnum(u.last_change))
 
 _shadow_last_change_ok(u) if {
 	u.last_change == null
@@ -231,7 +248,12 @@ valid_shells := {s |
 	not regex.match(`/nologin$`, s)
 }
 
-virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
+# the bridges and container or VM ends that Docker (docker0, docker_gwbridge, br-<12 hex digits of the network id>),
+# libvirt (virbr0), Podman (podman0), CNI (cni0, cni-podman0) and veth pairs name themselves. Any other bridge may have
+# a physical member: br-ex of Open vSwitch and OpenShift faces the network, so its zone is judged.
+virtual_iface(i) if {
+	regex.match(`^(lo|docker0|docker_gwbridge|br-[0-9a-f]{12}|virbr[0-9]+(-nic)?|podman[0-9]+|cni[0-9]+|cni-podman[0-9]+|veth[0-9a-f]+)$`, i)
+}
 
 # What is bound to a zone decides whether it is in force, so every zone reports its interfaces as a list of names, and
 # its sources, when they are sent, as a list of addresses.
@@ -311,35 +333,27 @@ zones_reported if {
 	every z in input.firewalld.zones { zone_bindings_reported(z) }
 }
 
-# zones that may be in force and may accept everything: which fact is missing to tell
-undecided_zones contains z if {
+# Zones that may be in force and may accept everything, with the facts that are missing to tell: one finding per zone.
+zone_gaps contains msg if {
 	some z in input.firewalld.zones
 	zone_bindings_reported(z)
 	not zone_in_force(z)
 	not zone_refuses(z)
-}
-
-zone_gaps contains msg if {
-	some z in undecided_zones
-	not "sources" in object.keys(z)
-	msg := sprintf("4.1.4: evidence missing — firewalld.zones[%v].sources not collected: the zone (target %v) has no outside interface and is in force when a source address is bound to it; send the list, empty when there is none", [object.get(z, "name", "?"), object.get(z, "target", "not collected")])
-}
-
-zone_gaps contains msg if {
-	some z in undecided_zones
-	not default_zone
-	msg := sprintf("4.1.4: evidence missing — default zone not collected (firewalld.default_zone): zone %v (target %v) has no outside interface and is in force when it is the default zone", [object.get(z, "name", "?"), object.get(z, "target", "not collected")])
-}
-
-zone_gaps contains "4.1.4: evidence missing — firewalld.zones[].name not collected for a zone that may be the default zone" if {
-	some z in undecided_zones
-	not text_collected(object.get(z, "name", null))
+	missing := array.concat(
+		[fact | fact := "sources not collected (firewalld.zones[].sources)"; not "sources" in object.keys(z)],
+		array.concat(
+			[fact | fact := "default zone not collected (firewalld.default_zone)"; not default_zone],
+			[fact | fact := "zone name not collected (firewalld.zones[].name)"; not text_collected(object.get(z, "name", null))],
+		),
+	)
+	count(missing) > 0
+	msg := sprintf("4.1.4: evidence missing — zone %v, target %v, may be in force: %s", [object.get(z, "name", "(no name)"), object.get(z, "target", "not collected"), concat(", ", missing)])
 }
 
 zone_gaps contains msg if {
 	zones_reported
 	not default_zone in {z.name | some z in input.firewalld.zones}
-	msg := sprintf("4.1.4: evidence missing — the default zone %s is not in firewalld.zones: it is in force with nothing bound to it, so its target is needed", [default_zone])
+	msg := sprintf("4.1.4: evidence missing — default zone %s is not in firewalld.zones: it is in force with nothing bound to it, so send it with its target", [default_zone])
 }
 
 violations contains msg if some msg in zone_gaps

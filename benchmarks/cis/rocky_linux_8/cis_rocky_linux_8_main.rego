@@ -29,8 +29,8 @@ package cis_rocky_linux_8.main
 #
 # 3. compliance_percentage is passed_controls / total_controls, and 100 means compliant. When every recommendation
 #    in scope passed but a finding that cites no recommendation stands (PROFILE NOT SELECTED) the report is not
-#    compliant: that finding counts as one failed control beside the recommendations (total_controls is then one
-#    more than their number, passed + failed == total_controls still holds), and compliance_percentage (and
+#    compliant: that finding counts as one failed control beside the recommendations (total_controls is then
+#    standard_total + 1, passed + failed == total_controls still holds), and compliance_percentage (and
 #    section_compliance_percentage) is null with compliance_percentage_reason (section_compliance_percentage_reason)
 #    stating why. 100 never appears beside compliant == false.
 #

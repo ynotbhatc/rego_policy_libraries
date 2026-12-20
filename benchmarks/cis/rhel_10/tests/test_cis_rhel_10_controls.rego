@@ -40,7 +40,7 @@ test_cron_allow_mode_600_ok if not has("UNMAPPED-RHEL10-5.2: cron access must be
 # #300 type traps: a non-number must not pass shell_timeout_configured.
 test_shell_timeout_configured_number_type_traps if {
 	data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": 600}}
-	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": "1"}}
+	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": "01"}}
 	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": null}}
 	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": "not-a-number"}}
 }
@@ -61,7 +61,7 @@ test_faillock_deny_zero_or_negative_fails if {
 
 test_faillock_deny_over_the_ceiling_missing_or_mistyped_fails if {
 	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(6)
-	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input("3")
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input("three")
 	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(null)
 	not data.cis.rhel_10.pam_faillock_configured with input as {"ansible_facts": {"pam_config": {"faillock": {"unlock_time": 900}}}}
 }

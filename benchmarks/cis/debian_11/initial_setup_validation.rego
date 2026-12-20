@@ -42,6 +42,16 @@ default input_doc := {}
 
 input_doc := input
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
 # A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
 # octal 644, while a collector that sends the stat mode as a number sends 420 for the same file.
@@ -294,9 +304,8 @@ violations contains msg if {
 	input.initial_setup.gdm_installed == true
 	input.initial_setup.gui_required == true
 	input.initial_setup.gdm_screen_lock_enabled == true
-	is_number(input.initial_setup.gdm_idle_delay)
-	input.initial_setup.gdm_idle_delay > 900
-	msg := sprintf("CIS 1.8.4: GDM idle delay is %d seconds, should be 900 or less", [input.initial_setup.gdm_idle_delay])
+	number_of(input.initial_setup.gdm_idle_delay) > 900
+	msg := sprintf("CIS 1.8.4: GDM idle delay is %d seconds, should be 900 or less", [number_of(input.initial_setup.gdm_idle_delay)])
 }
 
 # an idle delay of 0 means the session never goes idle, so the screen never locks
@@ -304,9 +313,8 @@ violations contains msg if {
 	input.initial_setup.gdm_installed == true
 	input.initial_setup.gui_required == true
 	input.initial_setup.gdm_screen_lock_enabled == true
-	is_number(input.initial_setup.gdm_idle_delay)
-	input.initial_setup.gdm_idle_delay < 1
-	msg := sprintf("CIS 1.8.4: GDM idle delay is %v, which disables the idle lock; should be 1 to 900 seconds", [input.initial_setup.gdm_idle_delay])
+	number_of(input.initial_setup.gdm_idle_delay) < 1
+	msg := sprintf("CIS 1.8.4: GDM idle delay is %v, which disables the idle lock; should be 1 to 900 seconds", [number_of(input.initial_setup.gdm_idle_delay)])
 }
 
 # lock delay (seconds between the screen blanking and the lock): 0 to 5
@@ -314,18 +322,16 @@ violations contains msg if {
 	input.initial_setup.gdm_installed == true
 	input.initial_setup.gui_required == true
 	input.initial_setup.gdm_screen_lock_enabled == true
-	is_number(input.initial_setup.gdm_lock_delay)
-	input.initial_setup.gdm_lock_delay > 5
-	msg := sprintf("CIS 1.8.4: GDM lock delay is %v seconds, should be 5 or less", [input.initial_setup.gdm_lock_delay])
+	number_of(input.initial_setup.gdm_lock_delay) > 5
+	msg := sprintf("CIS 1.8.4: GDM lock delay is %v seconds, should be 5 or less", [number_of(input.initial_setup.gdm_lock_delay)])
 }
 
 violations contains msg if {
 	input.initial_setup.gdm_installed == true
 	input.initial_setup.gui_required == true
 	input.initial_setup.gdm_screen_lock_enabled == true
-	is_number(input.initial_setup.gdm_lock_delay)
-	input.initial_setup.gdm_lock_delay < 0
-	msg := sprintf("CIS 1.8.4: GDM lock delay is %v, not a valid delay; should be 0 to 5 seconds", [input.initial_setup.gdm_lock_delay])
+	number_of(input.initial_setup.gdm_lock_delay) < 0
+	msg := sprintf("CIS 1.8.4: GDM lock delay is %v, not a valid delay; should be 0 to 5 seconds", [number_of(input.initial_setup.gdm_lock_delay)])
 }
 
 violations contains msg if {
@@ -334,7 +340,7 @@ violations contains msg if {
 	input.initial_setup.gdm_screen_lock_enabled == true
 	v := object.get(input_doc, ["initial_setup", "gdm_lock_delay"], null)
 	not is_null(v)
-	not is_number(v)
+	not number_of(v)
 	msg := "CIS 1.8.4: evidence missing — initial_setup.gdm_lock_delay is not a number"
 }
 
@@ -350,7 +356,7 @@ violations contains msg if {
 	input.initial_setup.gdm_installed == true
 	input.initial_setup.gui_required == true
 	input.initial_setup.gdm_screen_lock_enabled == true
-	not is_number(object.get(input_doc, ["initial_setup", "gdm_idle_delay"], 0))
+	not number_of(object.get(input_doc, ["initial_setup", "gdm_idle_delay"], 0))
 	msg := "CIS 1.8.4: evidence missing — initial_setup.gdm_idle_delay is not a number"
 }
 

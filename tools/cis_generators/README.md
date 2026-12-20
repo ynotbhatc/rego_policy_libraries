@@ -33,7 +33,7 @@ Unreadable rows in the Linux generators (2026-12-20). A row a check cannot read 
 leave out: `crit()` (critical_files.analysis) needs a file name in every row, the firewalld checks need the interface
 list of every zone (`zone_out_of_scope`: an ACCEPT zone is exempt only with an empty `sources` list and a `default_zone` fact that names another zone), and 22.04's 1.6.1 the path of every motd file. An either-or pair falls back to its second source
 only when the first was not sent at all (`kernel_args_absent`); a unit entry needs `status` and `state`
-(`unit_reported`); and 7.2.2 of the Debian, Ubuntu and SUSE modules reads `password_empty` or the has_password / locked
+(`unit_reported`); a numeric field is a whole number or its plain decimal text (`fnum`); and 7.2.2 of the Debian, Ubuntu and SUSE modules reads `password_empty` or the has_password / locked
 pair (`password_set`). The same run brought the generators back in step with guards that had been added to their
 output by hand (`pam_arg_in_range`, the `is_number` lines). `gen_rhel_8.py` and `gen_rocky_linux_8.py` still emit a
 `findings` field that the committed roll-ups do not have, and the profile tests split by hand into slices are not

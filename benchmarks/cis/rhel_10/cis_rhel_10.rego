@@ -41,6 +41,16 @@ mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max))
 # true for a value that is a file mode, within a limit or not: a string of octal digits
 mode_readable(m) if octal(m) >= 0
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # Main compliance rule - all controls must pass
 default compliant := false
 
@@ -221,9 +231,9 @@ network_violations := array.concat(
 	array.concat(
 		array.concat(
 			["3.1.1: evidence missing — ansible_facts.ansible_interfaces not collected" | not interfaces_collected],
-			[sprintf("3.1.1: evidence missing — ansible_facts.ansible_%s not collected: the IPv6 state of interface %s is not known (nor do the disable_ipv6 values of ansible_facts.ansible_sysctl state it)", [interface_key(name), name]) |
+			[sprintf("3.1.1: evidence missing — ansible_facts.ansible_%s not collected: the IPv6 state of interface %s is not known (neither ipv6.disabled nor the disable_ipv6 values of ansible_facts.ansible_sysctl state it)", [interface_key(name), name]) |
 				some name in interfaces_without_details
-				not ipv6_state_in_sysctl
+				not ipv6_state_known
 			],
 		),
 		[
@@ -268,8 +278,9 @@ interface_details_readable(details) if {
 	type_name(details.ipv6) in {"array", "object"}
 }
 
-# Ansible replaces the characters a variable name cannot hold ("br-ex" is ansible_br_ex)
-interface_key(name) := regex.replace(name, `[^A-Za-z0-9_]`, "_")
+# Ansible replaces the hyphens of a fact name and nothing else (PrefixFactNamespace in module_utils/facts/namespace.py):
+# br-ex is ansible_br_ex, and the VLAN eth0.100 stays ansible_eth0.100
+interface_key(name) := replace(name, "-", "_")
 
 interface_details contains interface if {
 	some interface in input.ansible_facts.ansible_interfaces
@@ -294,19 +305,37 @@ ipv6_enabled if {
 	count(interface.ipv6) > 0
 }
 
+# The collector's ipv6.disabled (the kernel was started without IPv6, or has no IPv6) decides where the interface
+# details were not sent: false is IPv6 in use, unless the kernel settings below turn it off.
+ipv6_enabled if {
+	count(interfaces_without_details) > 0
+	input.ipv6.disabled == false
+	not ipv6_off_in_sysctl
+}
+
+ipv6_state_known if is_boolean(input.ipv6.disabled)
+
+ipv6_state_known if ipv6_state_in_sysctl
+
 # the kernel settings state the IPv6 status of the host on their own: on (0) or off (1), for all and default
 ipv6_state_in_sysctl if ipv6_properly_configured
 
-ipv6_state_in_sysctl if {
-	sysctl := input.ansible_facts.ansible_sysctl
-	sysctl["net.ipv6.conf.all.disable_ipv6"] == "1"
-	sysctl["net.ipv6.conf.default.disable_ipv6"] == "1"
+ipv6_state_in_sysctl if ipv6_off_in_sysctl
+
+ipv6_off_in_sysctl if {
+	disable_ipv6("all") == "1"
+	disable_ipv6("default") == "1"
 }
 
 ipv6_properly_configured if {
-	sysctl := input.ansible_facts.ansible_sysctl
-	sysctl["net.ipv6.conf.all.disable_ipv6"] == "0"
-	sysctl["net.ipv6.conf.default.disable_ipv6"] == "0"
+	disable_ipv6("all") == "0"
+	disable_ipv6("default") == "0"
+}
+
+# the value as a text, sent as the text `sysctl -n` prints or as a number
+disable_ipv6(scope) := sprintf("%v", [v]) if {
+	v := input.ansible_facts.ansible_sysctl[sprintf("net.ipv6.conf.%s.disable_ipv6", [scope])]
+	type_name(v) in {"string", "number"}
 }
 
 wireless_interface(interface) if {
@@ -497,21 +526,17 @@ default pam_faillock_configured := false
 
 pam_faillock_configured if {
 	pam := input.ansible_facts.pam_config
-	is_number(pam.faillock.deny)
-	pam.faillock.deny > 0 # deny = 0 never locks an account
-	pam.faillock.deny <= 5
-	is_number(pam.faillock.unlock_time)
-	pam.faillock.unlock_time >= 900
+	number_of(pam.faillock.deny) > 0 # deny = 0 never locks an account
+	number_of(pam.faillock.deny) <= 5
+	number_of(pam.faillock.unlock_time) >= 900
 }
 
 default pam_pwquality_configured := false
 
 pam_pwquality_configured if {
 	pam := input.ansible_facts.pam_config
-	is_number(pam.pwquality.minlen)
-	pam.pwquality.minlen >= 14
-	is_number(pam.pwquality.minclass)
-	pam.pwquality.minclass >= 4
+	number_of(pam.pwquality.minlen) >= 14
+	number_of(pam.pwquality.minclass) >= 4
 }
 
 default password_lockout_configured := false
@@ -534,9 +559,8 @@ default shell_timeout_configured := false
 
 shell_timeout_configured if {
 	timeout := input.ansible_facts.shell_timeout
-	is_number(timeout)
-	timeout > 0 # TMOUT=0 turns the shell timeout off
-	timeout <= 900
+	number_of(timeout) > 0 # TMOUT=0 turns the shell timeout off
+	number_of(timeout) <= 900
 }
 
 default su_access_restricted := false

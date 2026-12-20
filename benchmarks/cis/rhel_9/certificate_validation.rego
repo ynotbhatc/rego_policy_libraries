@@ -54,6 +54,16 @@ expiry_critical_days := 7
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 weak_signature(alg) if {
 	weak := {"md5", "sha1", "md2", "md4"}
 	some w in weak
@@ -62,14 +72,12 @@ weak_signature(alg) if {
 
 weak_key(cert) if {
 	cert.key_type == "RSA"
-	is_number(cert.key_bits)
-	cert.key_bits < 2048
+	number_of(cert.key_bits) < 2048
 }
 
 weak_key(cert) if {
 	cert.key_type == "EC"
-	is_number(cert.key_bits)
-	cert.key_bits < 256
+	number_of(cert.key_bits) < 256
 }
 
 weak_key(cert) if {
@@ -81,26 +89,24 @@ weak_key(cert) if {
 # NIST IA-5: Expired certificates
 violations contains msg if {
 	some cert in input.certificates.system_certs
-	is_number(cert.days_until_expiry)
-	cert.days_until_expiry < 0
+	number_of(cert.days_until_expiry) < 0
 	msg := sprintf(
 		"NIST IA-5: Certificate '%v' EXPIRED %v days ago — replace immediately",
-		[cert.subject, cert.days_until_expiry * -1],
+		[cert.subject, number_of(cert.days_until_expiry) * -1],
 	)
 }
 
 violations contains msg if {
 	some cert in input.certificates.system_certs
-	not is_number(object.get(cert, "days_until_expiry", 0))
+	not number_of(object.get(cert, "days_until_expiry", 0))
 	msg := sprintf("NIST IA-5: evidence missing — certificate '%v' days_until_expiry is not a number", [cert.subject])
 }
 
 # Critical: expiring within 7 days
 violations contains msg if {
 	some cert in input.certificates.system_certs
-	is_number(cert.days_until_expiry)
-	cert.days_until_expiry >= 0
-	cert.days_until_expiry <= expiry_critical_days
+	number_of(cert.days_until_expiry) >= 0
+	number_of(cert.days_until_expiry) <= expiry_critical_days
 	msg := sprintf(
 		"NIST IA-5: Certificate '%v' expires in %v days (CRITICAL — renew now)",
 		[cert.subject, cert.days_until_expiry],
@@ -110,8 +116,8 @@ violations contains msg if {
 # Warning: expiring within 30 days
 violations contains msg if {
 	some cert in input.certificates.system_certs
-	cert.days_until_expiry > expiry_critical_days
-	cert.days_until_expiry <= expiry_warning_days
+	number_of(cert.days_until_expiry) > expiry_critical_days
+	number_of(cert.days_until_expiry) <= expiry_warning_days
 	msg := sprintf(
 		"NIST IA-5: Certificate '%v' expires in %v days (WARNING — schedule renewal)",
 		[cert.subject, cert.days_until_expiry],
@@ -121,7 +127,7 @@ violations contains msg if {
 # Evidence missing: a cert record without an expiry cannot be judged
 violations contains msg if {
 	some cert in input.certificates.system_certs
-	not is_number(object.get(cert, "days_until_expiry", null))
+	not number_of(object.get(cert, "days_until_expiry", null))
 	msg := sprintf(
 		"NIST IA-5: evidence missing — Certificate '%v' has no days_until_expiry",
 		[object.get(cert, "subject", "unknown")],
@@ -132,7 +138,7 @@ violations contains msg if {
 violations contains msg if {
 	some cert in input.certificates.system_certs
 	cert.key_type in {"RSA", "EC"}
-	not is_number(object.get(cert, "key_bits", null))
+	not number_of(object.get(cert, "key_bits", null))
 	msg := sprintf(
 		"NIST SC-13: evidence missing — Certificate '%v' has no key_bits",
 		[object.get(cert, "subject", "unknown")],
@@ -153,7 +159,7 @@ violations contains msg if {
 violations contains msg if {
 	some cert in input.certificates.system_certs
 	cert.key_type in {"RSA", "EC"}
-	not is_number(object.get(cert, "key_bits", 0))
+	not number_of(object.get(cert, "key_bits", 0))
 	msg := sprintf("NIST SC-13: evidence missing — certificate '%v' key_bits is not a number", [cert.subject])
 }
 
@@ -315,18 +321,16 @@ compliance_report := {
 	"total_certs": count(cert_rows),
 	"expired": count([c |
 		some c in cert_rows
-		is_number(c.days_until_expiry)
-		c.days_until_expiry < 0
+		number_of(c.days_until_expiry) < 0
 	]),
 	"expiring_critical": count([c |
 		some c in cert_rows
-		is_number(c.days_until_expiry)
-		c.days_until_expiry >= 0
-		c.days_until_expiry <= expiry_critical_days
+		number_of(c.days_until_expiry) >= 0
+		number_of(c.days_until_expiry) <= expiry_critical_days
 	]),
 	"expiring_warning": count([c |
 		some c in cert_rows
-		c.days_until_expiry > expiry_critical_days
-		c.days_until_expiry <= expiry_warning_days
+		number_of(c.days_until_expiry) > expiry_critical_days
+		number_of(c.days_until_expiry) <= expiry_warning_days
 	]),
 }

@@ -549,13 +549,19 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
-# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a JSON number
-# only. num() above is for numbers parsed out of collected text (a config line, an sshd value); a string in a
-# numeric field is not evidence, so "365" or "900" there never passes. These facts are whole numbers; a fraction
-# (30.5 days) is not a value the source can hold, so it is not evidence either.
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a whole JSON number, or
+# the plain decimal text of one, because an Ansible template gives "365" where 365 was meant. The text states the same
+# number and is held to the same limits. Nothing else is read: not null, a boolean, an empty or padded text, a
+# fraction, or digits with a leading zero ("010" is an octal number to some tools). num() above is for numbers parsed
+# out of collected text (a config line, an sshd value). File modes are not numbers and have their own rule (octal()).
 fnum(v) := v if {
 	is_number(v)
 	v == floor(v)
+}
+
+fnum(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
 }
 
 # ── packages / services ──
@@ -850,7 +856,9 @@ put("1.4.5", "interactive boot", custom(
     {"boot_security": {"kernel_args": ["ro crashkernel=1G audit=1"]}},
     {"boot_security": {"kernel_args": ["ro systemd.confirm_spawn=1"]}}, {"boot_security": {"aide_installed": True}},
     reads=[KA, GRUB],
-    ev_alts=[['kernel_args_collected'], ['kernel_args_absent', f'text_collected({ref(GRUB)})']]))
+    ev_alts=[['kernel_args_collected'], ['kernel_args_absent', f'text_collected({ref(GRUB)})'],
+             # the GRUB text has the argument: a failure, whatever the list could not say
+             [f'regex_in_text({ref(GRUB)}, `systemd\\.confirm_spawn`)']]))
 
 # ── 1.5 process hardening ──
 put("1.5.1", "fs.protected_hardlinks", sysctl("fs.protected_hardlinks", ["1"]))
@@ -1426,7 +1434,7 @@ def shadow_rule(defs_path, defs_cond, user_cond, good_def, bad_def, good_user):
     """login.defs default AND every user that has a password."""
     dp = ref(defs_path)
     return custom(
-        [f'is_number({dp})', f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ is_boolean(u.has_password) }}'],
+        [f'is_number(fnum({dp}))', f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ is_boolean(u.has_password) }}'],
         [[f'v := fnum({dp})'] + defs_cond + [f'every u in [u | some u in {ref(SH)}; u.has_password == true] {{ {user_cond} }}']],
         f"{dotted(defs_path)}/user_group.shadow_entries",
         merge(nest(defs_path, good_def), nest(SH, [dict({"user": "alice", "has_password": True}, **good_user)])),
@@ -1500,7 +1508,7 @@ put("5.4.2.8", "without a valid login shell are locked", custom(
 put("5.4.3.1", "nologin is not listed", text_has(["user_group", "shells_content"], "/nologin\\b", False,
                                                   "/bin/bash\n/bin/sh", "/bin/bash\n/usr/sbin/nologin"))
 put("5.4.3.2", "shell timeout", custom(
-    [f'is_number({PA}tmout)', f'is_boolean({PA}tmout_readonly_exported)'],
+    [f'is_number(fnum({PA}tmout))', f'is_boolean({PA}tmout_readonly_exported)'],
     [[f'fnum({PA}tmout) > 0', f'fnum({PA}tmout) <= 900', f'{PA}tmout_readonly_exported == true']],
     "pam.tmout/tmout_readonly_exported", {"pam": {"tmout": 900, "tmout_readonly_exported": True}},
     {"pam": {"tmout": 0, "tmout_readonly_exported": True}}, {"pam": {"tmout": 900}},
@@ -1815,15 +1823,14 @@ def sweep_ev(lists, counts):
     """ev_alts: the offender lists collected, and either a sweep that finished or something found"""
     base = [f'is_array({x})' for x in lists]
     finished = [f'object.get({c.rsplit(".", 1)[0]}, "truncated", false) == false' for c in counts]
-    found = [[f'count({x}) > 0'] for x in lists] + [[f'is_number(object.get({c.rsplit(".", 1)[0]}, "count", 0))',
-                                                      f'object.get({c.rsplit(".", 1)[0]}, "count", 0) > 0'] for c in counts]
+    found = [[f'count({x}) > 0'] for x in lists] + [[f'fnum(object.get({c.rsplit(".", 1)[0]}, "count", 0)) > 0'] for c in counts]
     return [base + finished] + [base + f for f in found]
 
 
 _WW = sweep_ev(["input.world_writable.files", "input.sticky_bit.world_writable_without_sticky"], ["input.world_writable.count"])
 put("7.1.11", "world writable files", custom(
     _WW[0],
-    [['count(input.world_writable.files) == 0', 'object.get(input.world_writable, "count", 0) == 0',
+    [['count(input.world_writable.files) == 0', 'fnum(object.get(input.world_writable, "count", 0)) == 0',
       'count(input.sticky_bit.world_writable_without_sticky) == 0']],
     "world_writable.files/sticky_bit.world_writable_without_sticky",
     {"world_writable": {"files": [], "count": 0}, "sticky_bit": {"world_writable_without_sticky": []}},
@@ -1835,7 +1842,7 @@ _UO = sweep_ev(["input.unowned_files.files", "input.ungrouped_files.files"],
 put("7.1.12", "without an owner and a group", custom(
     _UO[0],
     [['count(input.unowned_files.files) == 0', 'count(input.ungrouped_files.files) == 0',
-      'object.get(input.unowned_files, "count", 0) == 0', 'object.get(input.ungrouped_files, "count", 0) == 0']],
+      'fnum(object.get(input.unowned_files, "count", 0)) == 0', 'fnum(object.get(input.ungrouped_files, "count", 0)) == 0']],
     "unowned_files.files/ungrouped_files.files",
     {"unowned_files": {"files": [], "count": 0}, "ungrouped_files": {"files": [], "count": 0}},
     {"unowned_files": {"files": [], "count": 0}, "ungrouped_files": {"files": ["/srv/orphan"], "count": 1}},
@@ -1938,10 +1945,13 @@ mta_flag_readable if object.get(input, ["mta", "has_mta"], null) == null
 mta_flag_readable if is_boolean(input.mta.has_mta)
 
 # Postfix prints inet_interfaces on every host it is installed on (postconf), so the value is optional only where
-# Postfix is not shown to be installed: the listener list alone then answers the check.
+# the package list does not name Postfix or says it is absent: the listener list alone then answers the check. A value
+# that is neither true nor false ("true" as text) says neither.
 mta_interfaces_reported if is_string(input.mta.inet_interfaces)
 
-mta_interfaces_reported if not input.packages.postfix == true
+mta_interfaces_reported if object.get(input, ["packages", "postfix"], null) == null
+
+mta_interfaces_reported if input.packages.postfix == false
 
 # postfix inet_interfaces (when collected): "all" or a non-loopback value listens off-host
 mta_interfaces_open if regex.match(`\ball\b`, lower(input.mta.inet_interfaces))
@@ -1964,7 +1974,12 @@ mta_interfaces_open if {
 }
 ''',
     "network": r'''
-virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
+# the bridges and container or VM ends that Docker (docker0, docker_gwbridge, br-<12 hex digits of the network id>),
+# libvirt (virbr0), Podman (podman0), CNI (cni0, cni-podman0) and veth pairs name themselves. Any other bridge may have
+# a physical member: br-ex of Open vSwitch and OpenShift faces the network, so its zone is judged.
+virtual_iface(i) if {
+	regex.match(`^(lo|docker0|docker_gwbridge|br-[0-9a-f]{12}|virbr[0-9]+(-nic)?|podman[0-9]+|cni[0-9]+|cni-podman[0-9]+|veth[0-9a-f]+)$`, i)
+}
 
 # What is bound to a zone decides whether it is in force, so every zone reports its interfaces as a list of names, and
 # its sources, when they are sent, as a list of addresses.
@@ -2044,35 +2059,27 @@ zones_reported if {
 	every z in input.firewall.zones { zone_bindings_reported(z) }
 }
 
-# zones that may be in force and may accept everything: which fact is missing to tell
-undecided_zones contains z if {
+# Zones that may be in force and may accept everything, with the facts that are missing to tell: one finding per zone.
+zone_gaps contains msg if {
 	some z in input.firewall.zones
 	zone_bindings_reported(z)
 	not zone_in_force(z)
 	not zone_refuses(z)
-}
-
-zone_gaps contains msg if {
-	some z in undecided_zones
-	not "sources" in object.keys(z)
-	msg := sprintf("4.1.4: evidence missing — firewall.zones[%v].sources not collected: the zone (target %v) has no outside interface and is in force when a source address is bound to it; send the list, empty when there is none", [object.get(z, "name", "?"), object.get(z, "target", "not collected")])
-}
-
-zone_gaps contains msg if {
-	some z in undecided_zones
-	not default_zone
-	msg := sprintf("4.1.4: evidence missing — default zone not collected (firewall.default_zone): zone %v (target %v) has no outside interface and is in force when it is the default zone", [object.get(z, "name", "?"), object.get(z, "target", "not collected")])
-}
-
-zone_gaps contains "4.1.4: evidence missing — firewall.zones[].name not collected for a zone that may be the default zone" if {
-	some z in undecided_zones
-	not text_collected(object.get(z, "name", null))
+	missing := array.concat(
+		[fact | fact := "sources not collected (firewall.zones[].sources)"; not "sources" in object.keys(z)],
+		array.concat(
+			[fact | fact := "default zone not collected (firewall.default_zone)"; not default_zone],
+			[fact | fact := "zone name not collected (firewall.zones[].name)"; not text_collected(object.get(z, "name", null))],
+		),
+	)
+	count(missing) > 0
+	msg := sprintf("4.1.4: evidence missing — zone %v, target %v, may be in force: %s", [object.get(z, "name", "(no name)"), object.get(z, "target", "not collected"), concat(", ", missing)])
 }
 
 zone_gaps contains msg if {
 	zones_reported
 	not default_zone in {z.name | some z in input.firewall.zones}
-	msg := sprintf("4.1.4: evidence missing — the default zone %s is not in firewall.zones: it is in force with nothing bound to it, so its target is needed", [default_zone])
+	msg := sprintf("4.1.4: evidence missing — default zone %s is not in firewall.zones: it is in force with nothing bound to it, so send it with its target", [default_zone])
 }
 
 violations contains msg if some msg in zone_gaps
@@ -2693,7 +2700,9 @@ def emit_module(name, ids, recs):
              *([
                  "# Facts of 4.1.4: firewall.zones[] = {name, interfaces[], sources[], target, permanent_target} and firewall.default_zone",
                  "# (`firewall-cmd --get-default-zone`). sources (empty when none) and default_zone are needed for a zone with",
-                 "# target ACCEPT that has no outside interface; without them 4.1.4 reports which one was not collected.",
+                 "# target ACCEPT that has no outside interface; without them 4.1.4 names the zone and what was not collected.",
+                 "# A collector that lists the active zones only must add the default zone, with its target, also when nothing is",
+                 "# bound to it: it takes every connection no other zone claims, and firewalld 1.x does not list it as active.",
              ] if name == "network" else []),
              f"# Roll-up: package {PKG} (section key {key}); profile scoping happens there, this package reports",
              "# every recommendation of the section.", "",
@@ -3589,8 +3598,8 @@ def emit_main(recs):
 #
 # 3. compliance_percentage is passed_controls / total_controls, and 100 means compliant. When every recommendation
 #    in scope passed but a finding that cites no recommendation stands (PROFILE NOT SELECTED) the report is not
-#    compliant: that finding counts as one failed control beside the recommendations (total_controls is then one
-#    more than their number, passed + failed == total_controls still holds), and compliance_percentage (and
+#    compliant: that finding counts as one failed control beside the recommendations (total_controls is then
+#    standard_total + 1, passed + failed == total_controls still holds), and compliance_percentage (and
 #    section_compliance_percentage) is null with compliance_percentage_reason (section_compliance_percentage_reason)
 #    stating why. 100 never appears beside compliant == false.
 #

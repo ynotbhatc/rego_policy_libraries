@@ -39,6 +39,13 @@ test_mta_interfaces if {
 	}
 	vs := data.cis_debian_12.services.violations with input as json.remove(postfix, ["/mta/inet_interfaces"])
 	failed(vs, "2.1.2")
+
+	# "true" as text does not say that Postfix is absent
+	every unread in ["true", "false", 1] {
+		doc := json.patch(service_facts, [{"op": "add", "path": "/packages/postfix", "value": unread}, {"op": "remove", "path": "/mta/inet_interfaces"}])
+		unsure := data.cis_debian_12.services.violations with input as doc
+		failed(unsure, "2.1.2")
+	}
 	every other in [json.remove(service_facts, ["/packages/postfix"]), put(service_facts, "/packages/postfix", false)] {
 		data.cis_debian_12.services.compliant with input as json.remove(other, ["/mta/inet_interfaces"])
 		unreadable := data.cis_debian_12.services.violations with input as json.patch(other, [{"op": "add", "path": "/mta/inet_interfaces", "value": ["all"]}])
@@ -57,6 +64,14 @@ test_time_daemon_units if {
 		not data.cis_debian_12.time_sync.compliant with input as put(time_facts, unit, bad)
 	}
 	data.cis_debian_12.time_sync.compliant with input as json.remove(time_facts, [unit])
+
+	# a row of systemd-timesyncd that cannot be read is missing evidence, not a daemon that is off
+	every bad in [null, {"status": "enabled"}, {"state": "running"}] {
+		vs := data.cis_debian_12.time_sync.violations with input as put(time_facts, unit, bad)
+		some v in vs
+		startswith(v, "2.3.2.2: evidence missing")
+		not "2.3.2.2: not met — systemd-timesyncd must be turned on and running" in vs
+	}
 }
 
 account_facts := json.filter(good, ["user_group/dotfiles", "user_group/group_content", "user_group/interactive_homes", "user_group/passwd_content", "user_group/shadow_entries"])

@@ -106,6 +106,16 @@ mode_unreadable(m) if {
 # group (020) or world (002) write bit set
 group_or_world_writable(mode) if bits.and(octal(mode), 18) != 0
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 deprecated_key_type(t) if {
 	deprecated := {"ssh-dss", "ssh-dsa", "ecdsa-sha2-nistp192"}
 	deprecated[t]
@@ -192,8 +202,7 @@ violations contains msg if {
 	some entry in input.authorized_keys.files
 	some key in entry.keys
 	key.type == "ssh-rsa"
-	is_number(key.bits)
-	key.bits < 2048
+	number_of(key.bits) < 2048
 	msg := sprintf(
 		"NIST SC-13: RSA key in %v is %v bits (user: %v) — NIST SP 800-131A minimum is 2048 bits",
 		[entry.path, key.bits, entry.user],
@@ -204,7 +213,7 @@ violations contains msg if {
 	some entry in input.authorized_keys.files
 	some key in entry.keys
 	key.type == "ssh-rsa"
-	not is_number(object.get(key, "bits", null))
+	not number_of(object.get(key, "bits", null))
 	msg := sprintf("NIST SC-13: evidence missing — RSA key bits in %v is not a number (user: %v)", [entry.path, entry.user])
 }
 
@@ -260,7 +269,7 @@ violations contains msg if {
 	count(input.authorized_keys.approved_fingerprints) > 0
 	some entry in input.authorized_keys.files
 	some key in entry.keys
-	key.age_minutes < threshold
+	number_of(key.age_minutes) < number_of(threshold)
 	not approved_fingerprint(object.get(key, "fingerprint", null))
 	msg := sprintf(
 		"NIST IA-3: Key %v added to %v within last %v minutes and is not in the approved list (user: %v) — INVESTIGATE IMMEDIATELY",
@@ -365,14 +374,14 @@ violations contains msg if {
 	some entry in input.authorized_keys.files
 	some key in entry.keys
 	v := key.age_minutes
-	not is_number(v)
+	not number_of(v)
 	msg := sprintf("NIST IA-3: evidence missing — key age_minutes in %v is not a number (got %s) (user: %v)", [entry.path, type_name(v), entry.user])
 }
 
 # the alert threshold is a number of minutes when it is sent
 violations contains msg if {
 	v := input.authorized_keys.recent_key_threshold_minutes
-	not is_number(v)
+	not number_of(v)
 	msg := sprintf("NIST IA-3: evidence missing — authorized_keys.recent_key_threshold_minutes is not a number (got %s)", [type_name(v)])
 }
 

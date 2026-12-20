@@ -35,6 +35,16 @@ default input_doc := {}
 
 input_doc := input
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 # Missing evidence must not pass: every check below judges a collected list/map/string,
 # and an absent key would otherwise yield no violation. An empty list IS valid evidence
 # ("no offenders") but the key must be present.
@@ -114,28 +124,26 @@ violations contains msg if {
 # CIS 6.2.6: the local account database must not contain duplicate user names
 violations contains msg if {
 	some username, cnt in input.user_group.duplicate_usernames
-	is_number(cnt)
-	cnt > 1
-	msg := sprintf("CIS 6.2.6: Duplicate username %s found %d times", [username, cnt])
+	number_of(cnt) > 1
+	msg := sprintf("CIS 6.2.6: Duplicate username %s found %d times", [username, number_of(cnt)])
 }
 
 violations contains msg if {
 	some username, cnt in input.user_group.duplicate_usernames
-	not is_number(cnt)
+	not number_of(cnt)
 	msg := sprintf("CIS 6.2.6: evidence missing — duplicate_usernames count for %s is not a number", [username])
 }
 
 # CIS 6.2.7: the local account database must not contain duplicate group names
 violations contains msg if {
 	some groupname, cnt in input.user_group.duplicate_groupnames
-	is_number(cnt)
-	cnt > 1
-	msg := sprintf("CIS 6.2.7: Duplicate group name %s found %d times", [groupname, cnt])
+	number_of(cnt) > 1
+	msg := sprintf("CIS 6.2.7: Duplicate group name %s found %d times", [groupname, number_of(cnt)])
 }
 
 violations contains msg if {
 	some groupname, cnt in input.user_group.duplicate_groupnames
-	not is_number(cnt)
+	not number_of(cnt)
 	msg := sprintf("CIS 6.2.7: evidence missing — duplicate_groupnames count for %s is not a number", [groupname])
 }
 

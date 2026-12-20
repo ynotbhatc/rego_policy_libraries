@@ -36,6 +36,16 @@ default input_doc := {}
 
 input_doc := input
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 violations := array.concat(
 	[v | some v in install_violations],
 	array.concat([v | some v in service_violations], [v | some v in profile_violations]),
@@ -71,13 +81,12 @@ profile_violations contains "CIS 1.6.1.3: evidence missing - apparmor.unloaded_p
 }
 
 profile_violations contains msg if {
-	is_number(input.apparmor.unloaded_profiles)
-	input.apparmor.unloaded_profiles > 0
-	msg := sprintf("CIS 1.6.1.3: %d AppArmor profiles are not loaded", [input.apparmor.unloaded_profiles])
+	number_of(input.apparmor.unloaded_profiles) > 0
+	msg := sprintf("CIS 1.6.1.3: %d AppArmor profiles are not loaded", [number_of(input.apparmor.unloaded_profiles)])
 }
 
 profile_violations contains msg if {
-	not is_number(object.get(input_doc, ["apparmor", "unloaded_profiles"], 0))
+	not number_of(object.get(input_doc, ["apparmor", "unloaded_profiles"], 0))
 	msg := "CIS 1.6.1.3: evidence missing — apparmor.unloaded_profiles is not a number"
 }
 
@@ -94,13 +103,12 @@ profile_violations contains "CIS 1.6.1.4: evidence missing - apparmor.complain_p
 }
 
 profile_violations contains msg if {
-	is_number(input.apparmor.complain_profiles)
-	input.apparmor.complain_profiles > 0
-	msg := sprintf("CIS 1.6.1.4: %d AppArmor profiles are in complain mode (should be enforce)", [input.apparmor.complain_profiles])
+	number_of(input.apparmor.complain_profiles) > 0
+	msg := sprintf("CIS 1.6.1.4: %d AppArmor profiles are in complain mode (should be enforce)", [number_of(input.apparmor.complain_profiles)])
 }
 
 profile_violations contains msg if {
-	not is_number(object.get(input_doc, ["apparmor", "complain_profiles"], 0))
+	not number_of(object.get(input_doc, ["apparmor", "complain_profiles"], 0))
 	msg := "CIS 1.6.1.4: evidence missing — apparmor.complain_profiles is not a number"
 }
 

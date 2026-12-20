@@ -39,6 +39,13 @@ test_mta_interfaces if {
 	}
 	vs := data.cis_amazon_linux_2023.services.violations with input as json.remove(postfix, ["/mta/inet_interfaces"])
 	failed(vs, "2.2.15")
+
+	# "true" as text does not say that Postfix is absent
+	every unread in ["true", "false", 1] {
+		doc := json.patch(service_facts, [{"op": "add", "path": "/packages/postfix", "value": unread}, {"op": "remove", "path": "/mta/inet_interfaces"}])
+		unsure := data.cis_amazon_linux_2023.services.violations with input as doc
+		failed(unsure, "2.2.15")
+	}
 	every other in [json.remove(service_facts, ["/packages/postfix"]), put(service_facts, "/packages/postfix", false)] {
 		data.cis_amazon_linux_2023.services.compliant with input as json.remove(other, ["/mta/inet_interfaces"])
 		unreadable := data.cis_amazon_linux_2023.services.violations with input as json.patch(other, [{"op": "add", "path": "/mta/inet_interfaces", "value": ["all"]}])

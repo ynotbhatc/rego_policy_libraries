@@ -36,6 +36,16 @@ default input_doc := {}
 
 input_doc := input
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 base_violations := array.concat(
 	array.concat([v | some v in critical_file_violations], [v | some v in world_writable_violations]),
 	array.concat([v | some v in ownership_violations], [v | some v in suid_sgid_violations]),
@@ -103,13 +113,12 @@ world_writable_violations contains msg if {
 }
 
 world_writable_violations contains msg if {
-	is_number(input.world_writable.count)
-	input.world_writable.count > 0
-	msg := sprintf("CIS 6.1.10: %d world-writable files found on system", [input.world_writable.count])
+	number_of(input.world_writable.count) > 0
+	msg := sprintf("CIS 6.1.10: %d world-writable files found on system", [number_of(input.world_writable.count)])
 }
 
 world_writable_violations contains msg if {
-	not is_number(object.get(input_doc, ["world_writable", "count"], 0))
+	not number_of(object.get(input_doc, ["world_writable", "count"], 0))
 	msg := "CIS 6.1.10: evidence missing — world_writable.count is not a number"
 }
 
@@ -120,13 +129,12 @@ ownership_violations contains msg if {
 }
 
 ownership_violations contains msg if {
-	is_number(input.unowned_files.count)
-	input.unowned_files.count > 0
-	msg := sprintf("CIS 6.1.11: %d unowned files found on system", [input.unowned_files.count])
+	number_of(input.unowned_files.count) > 0
+	msg := sprintf("CIS 6.1.11: %d unowned files found on system", [number_of(input.unowned_files.count)])
 }
 
 ownership_violations contains msg if {
-	not is_number(object.get(input_doc, ["unowned_files", "count"], 0))
+	not number_of(object.get(input_doc, ["unowned_files", "count"], 0))
 	msg := "CIS 6.1.11: evidence missing — unowned_files.count is not a number"
 }
 
@@ -137,13 +145,12 @@ ownership_violations contains msg if {
 }
 
 ownership_violations contains msg if {
-	is_number(input.ungrouped_files.count)
-	input.ungrouped_files.count > 0
-	msg := sprintf("CIS 6.1.12: %d ungrouped files found on system", [input.ungrouped_files.count])
+	number_of(input.ungrouped_files.count) > 0
+	msg := sprintf("CIS 6.1.12: %d ungrouped files found on system", [number_of(input.ungrouped_files.count)])
 }
 
 ownership_violations contains msg if {
-	not is_number(object.get(input_doc, ["ungrouped_files", "count"], 0))
+	not number_of(object.get(input_doc, ["ungrouped_files", "count"], 0))
 	msg := "CIS 6.1.12: evidence missing — ungrouped_files.count is not a number"
 }
 
@@ -155,20 +162,18 @@ suid_sgid_violations contains msg if {
 }
 
 suid_sgid_violations contains msg if {
-	is_number(input.suid_files.total_count)
-	input.suid_files.total_count > 20
-	is_number(input.suid_files.unknown_count)
-	input.suid_files.unknown_count > 5
-	msg := sprintf("CIS 6.1.13: Excessive unknown SUID binaries found (%d unknown out of %d total)", [input.suid_files.unknown_count, input.suid_files.total_count])
+	number_of(input.suid_files.total_count) > 20
+	number_of(input.suid_files.unknown_count) > 5
+	msg := sprintf("CIS 6.1.13: Excessive unknown SUID binaries found (%d unknown out of %d total)", [number_of(input.suid_files.unknown_count), number_of(input.suid_files.total_count)])
 }
 
 suid_sgid_violations contains msg if {
-	not is_number(object.get(input_doc, ["suid_files", "unknown_count"], 0))
+	not number_of(object.get(input_doc, ["suid_files", "unknown_count"], 0))
 	msg := "CIS 6.1.13: evidence missing — suid_files.unknown_count is not a number"
 }
 
 suid_sgid_violations contains msg if {
-	not is_number(object.get(input_doc, ["suid_files", "total_count"], 0))
+	not number_of(object.get(input_doc, ["suid_files", "total_count"], 0))
 	msg := "CIS 6.1.13: evidence missing — suid_files.total_count is not a number"
 }
 
@@ -179,21 +184,19 @@ suid_review_required(file) if is_string(file)
 
 # unknown binaries that are counted and not named cannot have been reviewed
 suid_sgid_violations contains msg if {
-	is_number(input.suid_files.unknown_count)
-	input.suid_files.unknown_count > 0
+	number_of(input.suid_files.unknown_count) > 0
 	is_null(object.get(input_doc, ["suid_files", "unknown_binaries"], null))
-	msg := sprintf("CIS 6.1.13: evidence missing — suid_files.unknown_binaries not collected (%v unknown binaries counted)", [input.suid_files.unknown_count])
+	msg := sprintf("CIS 6.1.13: evidence missing — suid_files.unknown_binaries not collected (%v unknown binaries counted)", [number_of(input.suid_files.unknown_count)])
 }
 
 # CIS 6.1.14: SGID executables
 suid_sgid_violations contains msg if {
-	is_number(input.sgid_files.count)
-	input.sgid_files.count > 30
-	msg := sprintf("CIS 6.1.14: Excessive SGID binaries found (%d files)", [input.sgid_files.count])
+	number_of(input.sgid_files.count) > 30
+	msg := sprintf("CIS 6.1.14: Excessive SGID binaries found (%d files)", [number_of(input.sgid_files.count)])
 }
 
 suid_sgid_violations contains msg if {
-	not is_number(object.get(input_doc, ["sgid_files", "count"], 0))
+	not number_of(object.get(input_doc, ["sgid_files", "count"], 0))
 	msg := "CIS 6.1.14: evidence missing — sgid_files.count is not a number"
 }
 
@@ -248,7 +251,7 @@ fact_sent(path) if {
 critical_file_violations contains msg if {
 	fact_sent(["critical_files", "non_compliant_count"])
 	v := object.get(input_doc, ["critical_files", "non_compliant_count"], null)
-	not is_number(v)
+	not number_of(v)
 	msg := sprintf("CIS 6.1.x: evidence missing — critical_files.non_compliant_count is not a number (got %s)", [type_name(v)])
 }
 
@@ -298,17 +301,13 @@ suid_sgid_violations contains msg if {
 }
 
 risk_level := "critical" if {
-	is_number(input.world_writable.count)
-	input.world_writable.count > 0
+	number_of(input.world_writable.count) > 0
 } else := "critical" if {
-	is_number(input.critical_files.non_compliant_count)
-	input.critical_files.non_compliant_count > 0
+	number_of(input.critical_files.non_compliant_count) > 0
 } else := "high" if {
-	is_number(input.suid_files.unknown_count)
-	input.suid_files.unknown_count > 5
+	number_of(input.suid_files.unknown_count) > 5
 } else := "medium" if {
-	is_number(input.unowned_files.count)
-	input.unowned_files.count > 0
+	number_of(input.unowned_files.count) > 0
 } else := "low"
 
 # ---------------------------------------------------------------------------

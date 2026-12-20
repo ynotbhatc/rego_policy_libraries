@@ -144,8 +144,8 @@ APP, APR = "input.apparmor.profiles", "input.apparmor.processes"
 _prof = {"loaded": 37, "enforce": 35, "complain": 2}
 put("1.3.1.3", "not disabled", custom(
     [f'{APP}.loaded != null', f'{APP}.enforce != null', f'{APP}.complain != null', f'{APR}.unconfined != null'],
-    [[f'num({APP}.loaded) > 0', f'num({APP}.enforce) + num({APP}.complain) == num({APP}.loaded)',
-      f'num({APR}.unconfined) == 0']],
+    [[f'fnum({APP}.loaded) > 0', f'fnum({APP}.enforce) + fnum({APP}.complain) == fnum({APP}.loaded)',
+      f'fnum({APR}.unconfined) == 0']],
     "apparmor.profiles/apparmor.processes",
     {"apparmor": {"profiles": _prof, "processes": {"unconfined": 0}}},
     {"apparmor": {"profiles": dict(_prof, enforce=30), "processes": {"unconfined": 0}}},
@@ -192,8 +192,8 @@ put("1.7.3", "disable-user-list", base.gdm(["gdm_dconf_profile_exists", "gdm_dis
 _lk = {"gdm_idle_delay": 900, "gdm_lock_delay": 5, "gdm_lock_enabled": True}
 put("1.7.4", "screen locks when the user is idle", base.gdm(
     ["gdm_dconf_profile_exists", "gdm_idle_delay", "gdm_lock_delay", "gdm_lock_enabled"],
-    [PROF, f"num({I}gdm_idle_delay) > 0", f"num({I}gdm_idle_delay) <= 900",
-     f"num({I}gdm_lock_delay) >= 0", f"num({I}gdm_lock_delay) <= 5", I + "gdm_lock_enabled == true"],
+    [PROF, f"fnum({I}gdm_idle_delay) > 0", f"fnum({I}gdm_idle_delay) <= 900",
+     f"fnum({I}gdm_lock_delay) >= 0", f"fnum({I}gdm_lock_delay) <= 5", I + "gdm_lock_enabled == true"],
     dict(_p, **_lk), dict(_p, **dict(_lk, gdm_idle_delay=0))))
 
 
@@ -344,8 +344,8 @@ _um.field = "pam.profile_d_raw/pam.default_umask/pam.collected"
 
 # 5.2.6: the default timeout is compared only as a number (brief rule 2: guard every comparison)
 _st = L["5.2.6"]
-_st.passes = [_st.passes[0], ['count(sudo_timeouts) == 0', 'is_number(input.sudo.default_timestamp_timeout)',
-                              'input.sudo.default_timestamp_timeout >= 0', 'input.sudo.default_timestamp_timeout <= 15']]
+_st.passes = [_st.passes[0], ['count(sudo_timeouts) == 0', 'fnum(input.sudo.default_timestamp_timeout) >= 0',
+                              'fnum(input.sudo.default_timestamp_timeout) <= 15']]
 
 # 7.1.8: no "absent passes" note in 22.04: /etc/gshadow- must exist with the stated access
 put("7.1.8", "/etc/gshadow-", base.crit("/etc/gshadow-", "0640", ["root", "shadow"]))
@@ -379,7 +379,7 @@ def audit22(watches=(), syscalls=(), execs=(), extra_ev=(), extra_conds=(), extr
     for p in execs:
         conds += [f'audit22_exec({s}, {json.dumps(p)})' for s in SETS]
         good.append(f"-a always,exit -F path={p} -F perm=x -F auid>=1000 -F auid!=unset -k k")
-    ev = [f'is_array({ref(AR)})', f'is_array({ref(ARD)})'] + ([f'is_number({ref(UMIN)})'] if uses_uid else [])
+    ev = [f'is_array({ref(AR)})', f'is_array({ref(ARD)})'] + ([f'fnum({ref(UMIN)}) >= 0'] if uses_uid else [])
     reads = [AR, ARD] + ([UMIN] if uses_uid else []) + list(extra_reads)
     field = "auditd.active_rules/auditd.rules" + ("/user_group.uid_min" if uses_uid else "")
 
@@ -494,7 +494,7 @@ audit_keyed(l) if regex.match(`(^|\s)key=\S`, l)
 
 # auid>=UID_MIN (user_group.uid_min, /etc/login.defs) and auid!=unset
 audit22_auid(l) if {
-	regex.match(concat("", [`(^|\s)auid>=`, format_int(input.user_group.uid_min, 10), `(\s|$)`]), l)
+	regex.match(concat("", [`(^|\s)auid>=`, format_int(fnum(input.user_group.uid_min), 10), `(\s|$)`]), l)
 	regex.match(audit_unset, l)
 }
 

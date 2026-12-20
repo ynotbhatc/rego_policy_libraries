@@ -39,6 +39,13 @@ test_mta_interfaces if {
 	}
 	vs := data.cis_rhel8.services.violations with input as json.remove(postfix, ["/mta/inet_interfaces"])
 	failed(vs, "2.1.23")
+
+	# "true" as text does not say that Postfix is absent
+	every unread in ["true", "false", 1] {
+		doc := json.patch(service_facts, [{"op": "add", "path": "/packages/postfix", "value": unread}, {"op": "remove", "path": "/mta/inet_interfaces"}])
+		unsure := data.cis_rhel8.services.violations with input as doc
+		failed(unsure, "2.1.23")
+	}
 	every other in [json.remove(service_facts, ["/packages/postfix"]), put(service_facts, "/packages/postfix", false)] {
 		data.cis_rhel8.services.compliant with input as json.remove(other, ["/mta/inet_interfaces"])
 		unreadable := data.cis_rhel8.services.violations with input as json.patch(other, [{"op": "add", "path": "/mta/inet_interfaces", "value": ["all"]}])
@@ -127,14 +134,29 @@ test_accepting_zone_without_an_outside_binding if {
 		zone_result(with_zone(zone_facts, bindings)) == "pass"
 		vs := data.cis_rhel8.network.violations with input as with_zone(no_default, bindings)
 		zone_verdict(vs) == "missing"
-		every v in vs { contains(v, "default zone not collected") }
+		[contains(v, "may be in force: default zone not collected") | some v in vs; contains(v, "zone x, target ACCEPT,")] == [true]
 	}
 
 	# without its sources such a zone may be in force
 	every bindings in [{"interfaces": []}, {"interfaces": ["lo"]}] {
 		vs := data.cis_rhel8.network.violations with input as with_zone(zone_facts, bindings)
 		count(vs) == 1
-		contains(vs[_], "zones[x].sources not collected")
+		contains(vs[_], "zone x, target ACCEPT, may be in force: sources not collected (firewall.zones[].sources)")
+
+		# one line per zone, with everything that is missing
+		both := data.cis_rhel8.network.violations with input as with_zone(no_default, bindings)
+		count([v | some v in both; contains(v, "zone x,")]) == 1
+		contains(both[_], "sources not collected (firewall.zones[].sources), default zone not collected (firewall.default_zone)")
+	}
+}
+
+# only bridges that Docker, libvirt, Podman and CNI name themselves are known to have no physical member
+test_bridges_of_containers_and_machines if {
+	every name in ["docker0", "docker_gwbridge", "br-0123456789ab", "virbr0", "podman0", "cni0", "cni-podman0", "veth1a2b3c4"] {
+		zone_result(with_zone(zone_facts, {"interfaces": [name], "sources": []})) == "pass"
+	}
+	every name in ["br-ex", "br-0123456789", "br-int0000000", "br0", "bridge0", "docker-lan", "virbr-lan", "lo1"] {
+		zone_result(with_zone(zone_facts, {"interfaces": [name], "sources": []})) == "not met"
 	}
 }
 
@@ -160,5 +182,5 @@ test_missing_facts_do_not_hide_an_open_zone if {
 test_default_zone_must_be_listed if {
 	vs := data.cis_rhel8.network.violations with input as default_is("trusted-lan")
 	some v in vs
-	contains(v, "the default zone trusted-lan is not in firewall.zones")
+	contains(v, "default zone trusted-lan is not in firewall.zones")
 }

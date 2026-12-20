@@ -24,7 +24,9 @@ package cis_amazon_linux_2023.main
 #    whole object undefined, which OPA returns as {} — a silently empty result instead of an error.
 # 2. total_controls is the number of recommendations applicable to the selected profile (counted from the
 #    controls table, never hard-coded); standard_total is the benchmark's 243. failed_controls counts
-#    distinct failing recommendation ids, including those whose evidence is missing.
+#    distinct failing recommendation ids, including those whose evidence is missing. When the profile is not
+#    recognised and no recommendation failed, that finding counts as one failed control beside the
+#    recommendations: total_controls is then standard_total + 1.
 #
 # FAIL-CLOSED GATE: with no facts at all every control counts as failed and an explicit FAIL-CLOSED
 # violation is reported. PARTIAL INPUT: a section that received none of its input keys is NOT ASSESSED

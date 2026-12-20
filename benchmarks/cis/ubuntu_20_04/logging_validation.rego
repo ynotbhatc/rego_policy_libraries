@@ -35,6 +35,16 @@ default input_doc := {}
 
 input_doc := input
 
+# a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
+# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
+# leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if is_number(v)
+
+number_of(v) := to_number(v) if {
+	is_string(v)
+	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
+}
+
 base_violations := array.concat(
 	array.concat([v | some v in rsyslog_violations], [v | some v in journald_violations]),
 	[v | some v in log_file_violations],
@@ -141,14 +151,13 @@ rsyslog_violations contains msg if {
 }
 
 rsyslog_violations contains msg if {
-	is_number(input.rsyslog.logging_rules_count)
-	input.rsyslog.logging_rules_count > 0
-	input.rsyslog.logging_rules_count < 4
-	msg := sprintf("CIS 4.2.1.5: Insufficient rsyslog logging rules (%d rules, expected at least 4)", [input.rsyslog.logging_rules_count])
+	number_of(input.rsyslog.logging_rules_count) > 0
+	number_of(input.rsyslog.logging_rules_count) < 4
+	msg := sprintf("CIS 4.2.1.5: Insufficient rsyslog logging rules (%d rules, expected at least 4)", [number_of(input.rsyslog.logging_rules_count)])
 }
 
 rsyslog_violations contains msg if {
-	not is_number(object.get(input_doc, ["rsyslog", "logging_rules_count"], 0))
+	not number_of(object.get(input_doc, ["rsyslog", "logging_rules_count"], 0))
 	msg := "CIS 4.2.1.5: evidence missing — rsyslog.logging_rules_count is not a number"
 }
 

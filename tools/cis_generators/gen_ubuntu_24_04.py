@@ -182,12 +182,12 @@ DTT = ["sudo", "default_timestamp_timeout"]
 put24("5.2.6", "timestamp_timeout", custom(
     None,
     [['count(sudo_timeouts) > 0', 'every t in sudo_timeouts { t >= 0; t <= 15 }'],
-     ['count(sudo_timeouts) == 0', f'is_number({ref(DTT)})', f'{ref(DTT)} >= 0', f'{ref(DTT)} <= 15']],
+     ['count(sudo_timeouts) == 0', f'fnum({ref(DTT)}) >= 0', f'fnum({ref(DTT)}) <= 15']],
     "sudo.sudoers_content/sudo.default_timestamp_timeout",
     nest(SU, "Defaults env_reset, timestamp_timeout=15"), nest(SU, "Defaults timestamp_timeout=-1"),
     nest(SU, "Defaults use_pty"), reads=[SU, DTT],
     ev_alts=[[f'is_string({ref(SU)})', 'count(sudo_timeouts) > 0'],
-             [f'is_string({ref(SU)})', f'is_number({ref(DTT)})']]))
+             [f'is_string({ref(SU)})', f'is_number(fnum({ref(DTT)}))']]))
 
 # 6.1.2.6: the 24.04 audit looks for TCP reception only (imtcp, $InputTCPServerRun)
 put24("6.1.2.6", "receive logs", base.text_has(
@@ -263,8 +263,8 @@ _prof = {"loaded": 34, "enforce": 34, "complain": 0}
 put24("1.3.1.3", "AppArmor Profiles are enforcing", custom(
     ['input.apparmor.profiles.loaded != null', 'input.apparmor.profiles.enforce != null',
      'input.apparmor.profiles.complain != null', 'input.apparmor.processes.unconfined != null'],
-    [['num(input.apparmor.profiles.loaded) > 0', 'num(input.apparmor.profiles.enforce) == num(input.apparmor.profiles.loaded)',
-      'num(input.apparmor.profiles.complain) == 0', 'num(input.apparmor.processes.unconfined) == 0']],
+    [['fnum(input.apparmor.profiles.loaded) > 0', 'fnum(input.apparmor.profiles.enforce) == fnum(input.apparmor.profiles.loaded)',
+      'fnum(input.apparmor.profiles.complain) == 0', 'fnum(input.apparmor.processes.unconfined) == 0']],
     "apparmor.profiles/apparmor.processes",
     {"apparmor": {"profiles": _prof, "processes": {"unconfined": 0}}},
     {"apparmor": {"profiles": dict(_prof, enforce=32, complain=2), "processes": {"unconfined": 0}}},

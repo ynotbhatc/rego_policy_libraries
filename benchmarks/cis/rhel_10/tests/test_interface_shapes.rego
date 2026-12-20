@@ -51,8 +51,35 @@ test_names_with_their_ansible_facts if {
 }
 
 test_interface_names_are_looked_up_as_ansible_writes_them if {
-	violations({"ansible_interfaces": ["br-ex", "eth0.100"], "ansible_br_ex": lo, "ansible_eth0_100": lo}, disable_all) == []
-	count(violations({"ansible_interfaces": ["br-ex"], "ansible_br_ex": with_ipv6}, disable_all)) == 1
+	# only the hyphen is replaced: a VLAN keeps its dot
+	violations({"ansible_interfaces": ["br-ex", "eth0.100"], "ansible_br_ex": lo, "ansible_eth0.100": lo}, disable_all) == []
+	violations({"ansible_interfaces": ["br-ex"], "ansible_br_ex": with_ipv6}, disable_all) == ["3.1.1: Verify if IPv6 is enabled on the system"]
+	violations({"ansible_interfaces": ["eth0.100"], "ansible_eth0.100": with_ipv6}, disable_all) == ["3.1.1: Verify if IPv6 is enabled on the system"]
+	has(violations({"ansible_interfaces": ["eth0.100"], "ansible_eth0_100": lo}, disable_all), "3.1.1: evidence missing — ansible_facts.ansible_eth0.100 not collected")
+}
+
+names_with(ipv6, sysctl) := vs if {
+	facts := object.union(json.remove(good, ["/ansible_facts/ansible_sysctl"]).ansible_facts, {"ansible_interfaces": ["lo", "eth0"], "ansible_sysctl": object.union({"fs.suid_dumpable": "0"}, sysctl)})
+	vs := data.cis.rhel_10.violations with input as {"ansible_facts": facts, "ipv6": ipv6}
+}
+
+test_collector_ipv6_status_decides_for_names_alone if {
+	names_with({"disabled": true}, {}) == []
+	names_with({"disabled": false}, {}) == ["3.1.1: Verify if IPv6 is enabled on the system"]
+	off := {"net.ipv6.conf.all.disable_ipv6": 1, "net.ipv6.conf.default.disable_ipv6": 1}
+	names_with({"disabled": false}, off) == []
+	every unread in [null, "true", 1] {
+		has(names_with({"disabled": unread}, {}), "3.1.1: evidence missing")
+	}
+}
+
+test_disable_ipv6_as_number_or_text if {
+	every v in [0, "0", 1, "1"] {
+		names_with({}, {"net.ipv6.conf.all.disable_ipv6": v, "net.ipv6.conf.default.disable_ipv6": v}) == []
+	}
+	every v in [true, false, null, "", 2] {
+		has(names_with({}, {"net.ipv6.conf.all.disable_ipv6": v, "net.ipv6.conf.default.disable_ipv6": v}), "3.1.1: evidence missing")
+	}
 }
 
 test_kernel_settings_answer_for_names_alone if {

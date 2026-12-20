@@ -63,7 +63,7 @@ authorized_keys_rsa := json.patch(ak_good, [
 test_authorized_keys_rsa_fixture_passes if ak.compliance_report.compliant with input as authorized_keys_rsa
 
 test_rsa_key_bits_must_be_a_number_of_at_least_2048 if {
-	str := ak.compliance_report with input as json.patch(authorized_keys_rsa, [{"op": "replace", "path": "/authorized_keys/files/0/keys/0/bits", "value": "4096"}])
+	str := ak.compliance_report with input as json.patch(authorized_keys_rsa, [{"op": "replace", "path": "/authorized_keys/files/0/keys/0/bits", "value": "4096 bits"}])
 	"NIST SC-13: evidence missing — RSA key bits in /home/a/.ssh/authorized_keys is not a number (user: a)" in str.violations
 	small := ak.compliance_report with input as json.patch(authorized_keys_rsa, [{"op": "replace", "path": "/authorized_keys/files/0/keys/0/bits", "value": 1024}])
 	"NIST SC-13: RSA key in /home/a/.ssh/authorized_keys is 1024 bits (user: a) — NIST SP 800-131A minimum is 2048 bits" in small.violations
@@ -84,7 +84,7 @@ test_approved_fingerprints_must_be_a_list_when_sent if {
 }
 
 test_recent_key_threshold_must_be_a_number_when_sent if {
-	r := ak.compliance_report with input as json.patch(ak_good, [{"op": "add", "path": "/authorized_keys/recent_key_threshold_minutes", "value": "60"}])
+	r := ak.compliance_report with input as json.patch(ak_good, [{"op": "add", "path": "/authorized_keys/recent_key_threshold_minutes", "value": "60m"}])
 	r.compliant == false
 	"NIST IA-3: evidence missing — authorized_keys.recent_key_threshold_minutes is not a number (got string)" in r.violations
 }

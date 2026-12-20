@@ -550,7 +550,7 @@ put("4.6.2", "system accounts are secured", all_of(rh("5.4.2.7", "valid login sh
 L["4.6.2"].hollow_ok = True
 put("4.6.3", "shell timeout", rh("5.4.3.2", "shell timeout"))
 put("4.6.4", "root account is GID 0", custom(
-    [f'is_number({PA}root_gid)'], [[f'fnum({PA}root_gid) == 0']], "pam.root_gid",
+    [f'is_number(fnum({PA}root_gid))'], [[f'fnum({PA}root_gid) == 0']], "pam.root_gid",
     {"pam": {"root_gid": 0}}, {"pam": {"root_gid": 10}}, reads=[["pam", "root_gid"]]))
 put("4.6.5", "default user umask", rh("5.4.3.4", "default user umask"))
 put("4.6.6", "root password is set", attest("root_password_set"))
@@ -1317,7 +1317,9 @@ def emit_main(recs):
 #    whole object undefined, which OPA returns as {{}} — a silently empty result instead of an error.
 # 2. total_controls is the number of recommendations applicable to the selected profile (counted from the
 #    controls table, never hard-coded); standard_total is the benchmark's {len(recs)}. failed_controls counts
-#    distinct failing recommendation ids, including those whose evidence is missing.
+#    distinct failing recommendation ids, including those whose evidence is missing. When the profile is not
+#    recognised and no recommendation failed, that finding counts as one failed control beside the
+#    recommendations: total_controls is then standard_total + 1.
 #
 # FAIL-CLOSED GATE: with no facts at all every control counts as failed and an explicit FAIL-CLOSED
 # violation is reported. PARTIAL INPUT: a section that received none of its input keys is NOT ASSESSED
