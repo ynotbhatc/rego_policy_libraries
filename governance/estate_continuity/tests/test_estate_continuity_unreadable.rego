@@ -22,11 +22,11 @@ test_unreadable_attempt_state_and_config if {
 	}
 }
 
-# passed + failed + not applicable = total (regrade L2: the pending hosts were in no bucket)
+# passed + failed + not applicable + pending = total, also when the only finding belongs to no host
 test_counts_add_up if {
 	every doc in [_fx, {}, {"hosts": []}, object.union(_fx, {"config": "defaults"}), {"hosts": [{"name": "n", "in_inventory": true, "hours_since_first_seen": 1}]}, {"hosts": [null]}] {
 		r := data.estate_continuity.main.compliance_report with input as doc
-		(r.passed_controls + r.failed_controls) + r.not_applicable_controls == r.total_controls
+		((r.passed_controls + r.failed_controls) + r.not_applicable_controls) + r.pending_controls == r.total_controls
 		r.compliant == (r.failed_controls == 0)
 	}
 	fx := data.estate_continuity.main.compliance_report with input as _fx
