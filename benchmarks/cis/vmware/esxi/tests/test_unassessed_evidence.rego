@@ -35,3 +35,12 @@ test_all_null_facts_report_counts_no_unassessed_control_as_passed if {
 	r.failed_controls >= 1
 	r.passed_controls == 0
 }
+
+# the module header lists no VM name: a VM record without one is as readable as one with it
+test_vm_records_without_a_name_are_readable if {
+	full := data.cis_vmware_esxi.compliance_report with input as fixture
+	vms := [object.remove(v, ["name"]) | some v in fixture.esxi.vms]
+	inp := json.patch(fixture, [{"op": "replace", "path": "/esxi/vms", "value": vms}])
+	nameless := data.cis_vmware_esxi.compliance_report with input as inp
+	nameless.passed_controls == full.passed_controls
+}

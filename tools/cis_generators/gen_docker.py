@@ -187,7 +187,7 @@ C = [
            ok2=['_d("tlsverify", false) == true', '_nonempty(_d("tlscacert", ""))', '_nonempty(_d("tlscert", ""))',
                 '_nonempty(_d("tlskey", ""))']),
     daemon("2.9", "default ulimit", "default ulimits must be set on the daemon or the defaults attested as suitable",
-           ['is_object(_d("default-ulimits", null))', 'count(_d("default-ulimits", {})) > 0', 'every n, u in _d("default-ulimits", {}) { is_string(n); is_number(u.Soft); is_number(u.Hard) }'], rm("/docker/daemon/default-ulimits"),
+           ['is_object(_d("default-ulimits", null))', 'count(_d("default-ulimits", {})) > 0', 'every n, u in _d("default-ulimits", {}) {\n\t\tis_string(n)\n\t\tis_number(u.Soft)\n\t\tis_number(u.Hard)\n\t}'], rm("/docker/daemon/default-ulimits"),
            ok2=attested("default_ulimits_reviewed")),
     daemon("2.15", "new privileges", "the daemon must set no-new-privileges for containers",
            ['_d("no-new-privileges", false) == true'], rep("/docker/daemon/no-new-privileges", False)),
@@ -698,6 +698,16 @@ findings := [{{
 	"remediation": "Apply the {BENCH} recommendation named in each violation; collect the missing facts where a violation reports evidence missing",
 }}]
 
+# With no profile level sent nothing is known to be in scope: the recommendations were evaluated at Level 2 but none
+# counts as passed, so a report that is not compliant never states zero failed controls (PROFILE NOT SELECTED). A level
+# that was sent and is wrong already fails every Level 2 recommendation with its own finding.
+_failed_count := count(_applicable_ids) if {{
+	_level_defaulted
+	not _level_invalid
+}}
+
+else := count(_failed_ids)
+
 compliance_report := {{
 	"benchmark": "{BENCH}",
 	"version": "{VERSION}",
@@ -707,8 +717,8 @@ compliance_report := {{
 	"standard_total_source": "{BENCH}, recommendations counted from the CIS workbook",
 	"profile": {{"level": _level, "level_defaulted": _level_defaulted, "mac_frameworks": sort([m | some m in _mac])}},
 	"swarm_profile": swarm_profile,
-	"failed_controls": count(_failed_ids),
-	"passed_controls": count(_applicable_ids) - count(_failed_ids),
+	"failed_controls": _failed_count,
+	"passed_controls": count(_applicable_ids) - _failed_count,
 	"level_1": {{"total": count(_level_ids(1)), "failed": count(_level_ids(1) & _failed_ids)}},
 	"level_2": {{"total": count(_level_ids(2)), "failed": count(_level_ids(2) & _failed_ids)}},
 	"swarm": {{"total": count(_swarm_ids), "failed": count(_swarm_ids & _failed_ids)}},
@@ -899,7 +909,8 @@ test_level_absent_is_not_selected_and_never_compliant if {{
 		r.profile.level == 2
 		r.profile.level_defaulted == true
 		r.compliant == false
-		r.failed_controls == 0
+		r.failed_controls == r.total_controls
+		r.passed_controls == 0
 		data.cis_docker.main.compliance_report.compliance_percentage < 100 with input as inp
 		count([v | some v in r.violations; startswith(v, "PROFILE NOT SELECTED: ")]) == 1
 		not main_compliant(inp)

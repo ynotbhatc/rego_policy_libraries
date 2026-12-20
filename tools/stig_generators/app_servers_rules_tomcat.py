@@ -184,6 +184,8 @@ _jmx_used if {
 }
 
 _jmx_unused if {
+	_collected(["tomcat", "unit_jvm_options"])
+	_collected(["tomcat", "process_args"])
 	is_array(input.tomcat.unit_jvm_options)
 	is_array(input.tomcat.process_args)
 	not _jmx_used

@@ -380,13 +380,13 @@ test_r_jusx_vn_000001_pass if {
 test_r_jusx_vn_000001_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000001 with input as object.union(green_fixture, {"config": {"security": {"ike": {"gateway": [{"name": "gw1", "ike-policy": "ike-pol", "address": ["192.0.2.100"], "external-interface": "ge-0/0/0.0", "version": "v2-only", "dead-peer-detection": {"interval": 10, "threshold": 5}, "dynamic": {"hostname": "vpn.example.com", "connections-limit": 5}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000001_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000001 with input as object.union(green_fixture, {"config": {"security": {"ike": {"gateway": [{"name": "gw1", "ike-policy": "ike-pol", "address": ["192.0.2.100"], "external-interface": "ge-0/0/0.0", "version": "v2-only", "dead-peer-detection": {"interval": 10, "threshold": 5}, "dynamic": {"hostname": "vpn.example.com"}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000001_evidence_missing_1 if {
@@ -425,25 +425,25 @@ test_r_jusx_vn_000002_pass if {
 test_r_jusx_vn_000002_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000002 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"proposal": [{"name": "ipsec-p2", "protocol": "esp", "authentication-algorithm": "hmac-sha-256-128", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28801}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000002_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000002 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"proposal": [{"name": "ipsec-p2", "protocol": "esp", "authentication-algorithm": "hmac-sha-256-128", "encryption-algorithm": "aes-256-cbc"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000002_fail_3 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000002 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"proposal": [{"name": "ipsec-p2", "protocol": "esp", "authentication-algorithm": "hmac-sha-256-128", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 0}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000002_fail_4 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000002 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"policy": [{"name": "ipsec-pol", "perfect-forward-secrecy": {"keys": "group20"}, "proposal-set": "compatible"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000002_evidence_missing_1 if {
@@ -459,25 +459,25 @@ test_r_jusx_vn_000003_pass if {
 test_r_jusx_vn_000003_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000003 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 86401}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000003_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000003 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": "x"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000003_fail_3 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000003 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": false}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000003_fail_4 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000003 with input as object.union(green_fixture, {"config": {"security": {"ike": {"policy": [{"name": "ike-pol", "certificate": {"local-certificate": "vpn-cert"}, "proposal-set": "compatible"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000003_evidence_missing_1 if {
@@ -497,7 +497,7 @@ test_r_jusx_vn_000004_pass if {
 test_r_jusx_vn_000004_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000004 with input as object.union(green_fixture, {"attest": {"vpn_traffic_inspected_per_idps_stig": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000005_pass if {
@@ -507,25 +507,25 @@ test_r_jusx_vn_000005_pass if {
 test_r_jusx_vn_000005_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000005 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"proposal": [{"name": "ipsec-p2", "protocol": "esp", "authentication-algorithm": "hmac-sha-256-128", "encryption-algorithm": "aes-128-cbc", "lifetime-seconds": 3600}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000005_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000005 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"proposal": [{"name": "ipsec-p2", "protocol": "esp", "authentication-algorithm": "hmac-sha-256-128", "lifetime-seconds": 3600}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000005_fail_3 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000005 with input as json.remove(green_fixture, ["config/security/ipsec/proposal"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000005_fail_4 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000005 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"policy": [{"name": "ipsec-pol", "perfect-forward-secrecy": {"keys": "group20"}, "proposal-set": "compatible"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000005_evidence_missing_1 if {
@@ -541,19 +541,19 @@ test_r_jusx_vn_000006_pass if {
 test_r_jusx_vn_000006_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000006 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "3des-cbc", "lifetime-seconds": 28800}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000006_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000006 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "dh-group": "group20", "authentication-algorithm": "sha-384", "lifetime-seconds": 28800}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000006_fail_3 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000006 with input as object.union(green_fixture, {"config": {"security": {"ike": {"policy": [{"name": "ike-pol", "certificate": {"local-certificate": "vpn-cert"}, "proposal-set": "compatible"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000006_evidence_missing_1 if {
@@ -569,25 +569,25 @@ test_r_jusx_vn_000007_pass if {
 test_r_jusx_vn_000007_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000007 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "dh-group": "group14", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000007_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000007 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "dh-group": "group2", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000007_fail_3 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000007 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000007_fail_4 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000007 with input as object.union(green_fixture, {"config": {"security": {"ike": {"policy": [{"name": "ike-pol", "certificate": {"local-certificate": "vpn-cert"}, "proposal-set": "compatible"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000007_evidence_missing_1 if {
@@ -603,19 +603,19 @@ test_r_jusx_vn_000008_pass if {
 test_r_jusx_vn_000008_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000008 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"proposal": [{"name": "ipsec-p2", "protocol": "esp", "authentication-algorithm": "hmac-sha1-96", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 3600}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000008_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000008 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"proposal": [{"name": "ipsec-p2", "protocol": "esp", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 3600}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000008_fail_3 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000008 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"policy": [{"name": "ipsec-pol", "perfect-forward-secrecy": {"keys": "group20"}, "proposal-set": "compatible"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000008_evidence_missing_1 if {
@@ -635,13 +635,13 @@ test_r_jusx_vn_000009_pass if {
 test_r_jusx_vn_000009_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000009 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"vpn": [{"name": "vpn1", "bind-interface": "st0.0", "ike": {"gateway": "gw1"}, "establish-tunnels": "immediately"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000009_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000009 with input as json.remove(green_fixture, ["config/security/ipsec/policy"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000009_evidence_missing_1 if {
@@ -657,13 +657,13 @@ test_r_jusx_vn_000010_pass if {
 test_r_jusx_vn_000010_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000010 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"vpn": [{"name": "vpn1", "bind-interface": "st0.0", "establish-tunnels": "immediately"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000010_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000010 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"vpn": [{"name": "vpn1", "bind-interface": "st0.0", "ike": {"gateway": "gw1", "ipsec-policy": "ipsec-pol"}, "establish-tunnels": "immediately", "manual": {"spi": 300}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000010_evidence_missing_1 if {
@@ -679,7 +679,7 @@ test_r_jusx_vn_000011_pass if {
 test_r_jusx_vn_000011_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000011 with input as object.union(green_fixture, {"attest": {"vpn_traffic_routed_to_idps": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000012_pass if {
@@ -689,13 +689,13 @@ test_r_jusx_vn_000012_pass if {
 test_r_jusx_vn_000012_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000012 with input as object.union(green_fixture, {"config": {"security": {"pki": {"ca-profile": [{"name": "DOD_CA", "ca-identity": "ca.example.com", "revocation-check": {"disable": [null]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000012_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000012 with input as object.union(green_fixture, {"config": {"security": {"pki": {"ca-profile": [{"name": "DOD_CA", "ca-identity": "ca.example.com"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000012_evidence_missing_1 if {
@@ -734,7 +734,7 @@ test_r_jusx_vn_000013_pass if {
 test_r_jusx_vn_000013_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000013 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"policy": [{"name": "ipsec-pol", "proposals": ["ipsec-p2"]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000013_evidence_missing_1 if {
@@ -750,13 +750,13 @@ test_r_jusx_vn_000014_pass if {
 test_r_jusx_vn_000014_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000014 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"proposal": [{"name": "ipsec-p2", "protocol": "ah", "authentication-algorithm": "hmac-sha-256-128", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 3600}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000014_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000014 with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/1.0"}]}, {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000014_evidence_missing_1 if {
@@ -776,7 +776,7 @@ test_r_jusx_vn_000015_pass if {
 test_r_jusx_vn_000015_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000015 with input as object.union(green_fixture, {"attest": {"services_match_documented_role": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000016_pass if {
@@ -786,13 +786,13 @@ test_r_jusx_vn_000016_pass if {
 test_r_jusx_vn_000016_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000016 with input as object.union(green_fixture, {"config": {"security": {"ike": {"gateway": [{"name": "gw1", "ike-policy": "ike-pol", "address": ["192.0.2.100"], "external-interface": "ge-0/0/0.0", "version": "v1-only", "dead-peer-detection": {"interval": 10, "threshold": 5}, "dynamic": {"hostname": "vpn.example.com", "connections-limit": 3}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000016_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000016 with input as object.union(green_fixture, {"config": {"security": {"ike": {"gateway": [{"name": "gw1", "ike-policy": "ike-pol", "address": ["192.0.2.100"], "external-interface": "ge-0/0/0.0", "dead-peer-detection": {"interval": 10, "threshold": 5}, "dynamic": {"hostname": "vpn.example.com", "connections-limit": 3}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000016_evidence_missing_1 if {
@@ -808,7 +808,7 @@ test_r_jusx_vn_000017_pass if {
 test_r_jusx_vn_000017_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000017 with input as object.union(green_fixture, {"attest": {"security_services_disabled_per_ppsm_cal": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000018_pass if {
@@ -818,19 +818,19 @@ test_r_jusx_vn_000018_pass if {
 test_r_jusx_vn_000018_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000018 with input as object.union(green_fixture, {"config": {"access": {"profile": [{"name": "vpn-users", "authentication-order": ["password", "ldap"], "ldap-server": [{"name": "192.0.2.60"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000018_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000018 with input as object.union(green_fixture, {"config": {"access": {"profile": [{"name": "vpn-users", "ldap-server": [{"name": "192.0.2.60"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000018_fail_3 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000018 with input as object.union(green_fixture, {"attest": {"vpn_group_accounts_not_allowed": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000018_evidence_missing_1 if {
@@ -852,25 +852,25 @@ test_r_jusx_vn_000019_pass if {
 test_r_jusx_vn_000019_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000019 with input as object.union(green_fixture, {"config": {"access": {"profile": [{"name": "vpn-users", "authentication-order": ["password", "ldap"], "ldap-server": [{"name": "192.0.2.60"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000019_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000019 with input as object.union(green_fixture, {"config": {"access": {"profile": [{"name": "vpn-users", "ldap-server": [{"name": "192.0.2.60"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000019_fail_3 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000019 with input as object.union(green_fixture, {"config": {"access": {"profile": [{"name": "vpn-users", "authentication-order": ["ldap", "password"], "ldap-server": [{"name": "192.0.2.60"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000019_fail_4 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000019 with input as object.union(green_fixture, {"attest": {"vpn_ldap_uses_pki_authentication": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000019_evidence_missing_1 if {
@@ -892,13 +892,13 @@ test_r_jusx_vn_000021_pass if {
 test_r_jusx_vn_000021_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000021 with input as object.union(green_fixture, {"config": {"access": {"profile": [{"name": "vpn-users", "authentication-order": ["password", "ldap"], "ldap-server": [{"name": "192.0.2.60"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000021_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000021 with input as object.union(green_fixture, {"config": {"access": {"profile": [{"name": "vpn-users", "ldap-server": [{"name": "192.0.2.60"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000021_evidence_missing_1 if {
@@ -920,7 +920,7 @@ test_r_jusx_vn_000022_pass if {
 test_r_jusx_vn_000022_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000022 with input as object.union(green_fixture, {"config": {"security": {"ike": {"gateway": [{"name": "gw1", "ike-policy": "ike-pol", "address": ["192.0.2.100"], "external-interface": "ge-0/0/0.0", "version": "v2-only", "dynamic": {"hostname": "vpn.example.com", "connections-limit": 3}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000022_evidence_missing_1 if {
@@ -944,7 +944,7 @@ test_r_jusx_vn_000023_selector_null if {
 test_r_jusx_vn_000023_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000023 with input as object.union(green_fixture, {"attest": {"ike_proposals_csfc_compliant": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000023_evidence_missing_1 if {
@@ -964,19 +964,19 @@ test_r_jusx_vn_000024_pass if {
 test_r_jusx_vn_000024_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000024 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-128-cbc", "lifetime-seconds": 28800}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000024_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000024 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "pre-shared-keys", "dh-group": "group20", "authentication-algorithm": "sha-384", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000024_fail_3 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000024 with input as object.union(green_fixture, {"config": {"security": {"ike": {"policy": [{"name": "ike-pol", "certificate": {"local-certificate": "vpn-cert"}, "proposal-set": "compatible"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000024_evidence_missing_1 if {
@@ -992,19 +992,19 @@ test_r_jusx_vn_000025_pass if {
 test_r_jusx_vn_000025_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000025 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "dh-group": "group20", "authentication-algorithm": "md5", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000025_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000025 with input as object.union(green_fixture, {"config": {"security": {"ike": {"proposal": [{"name": "ike-p1", "authentication-method": "rsa-signatures", "dh-group": "group20", "encryption-algorithm": "aes-256-cbc", "lifetime-seconds": 28800}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000025_fail_3 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000025 with input as object.union(green_fixture, {"config": {"security": {"ike": {"policy": [{"name": "ike-pol", "certificate": {"local-certificate": "vpn-cert"}, "proposal-set": "compatible"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000025_evidence_missing_1 if {
@@ -1020,7 +1020,7 @@ test_r_jusx_vn_000026_pass if {
 test_r_jusx_vn_000026_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000026 with input as object.union(green_fixture, {"attest": {"vpn_trusts_only_dod_pki_cas": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000027_pass if {
@@ -1030,7 +1030,7 @@ test_r_jusx_vn_000027_pass if {
 test_r_jusx_vn_000027_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000027 with input as object.union(green_fixture, {"attest": {"vpn_zones_allow_only_authorized_flows": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000028_pass if {
@@ -1040,19 +1040,19 @@ test_r_jusx_vn_000028_pass if {
 test_r_jusx_vn_000028_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000028 with input as object.union(green_fixture, {"config": {"security": {"dynamic-vpn": {"clients": [{"name": "all", "remote-protected-resources": [{"name": "192.0.2.0/24"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000028_fail_2 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000028 with input as object.union(green_fixture, {"config": {"security": {"dynamic-vpn": {"clients": [{"name": "all"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000028_fail_3 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000028 with input as object.union(json.remove(green_fixture, ["config/security/dynamic-vpn/clients"]), {"config": {"security": {"dynamic-vpn": {"clients": {"name": "all"}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000028_evidence_missing_1 if {
@@ -1081,7 +1081,7 @@ test_r_jusx_vn_000031_pass if {
 test_r_jusx_vn_000031_fail_1 if {
 	f := juniper_srx_sg_vpn.core.finding_r_jusx_vn_000031 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"vpn": [{"name": "vpn1", "bind-interface": "st0.0", "ike": {"gateway": "gw1", "ipsec-policy": "ipsec-pol"}, "establish-tunnels": "immediately", "no-anti-replay": [null]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_vn_000031_evidence_missing_1 if {

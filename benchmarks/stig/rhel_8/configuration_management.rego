@@ -28,7 +28,42 @@ import rego.v1
 default compliant := false
 
 # a fact the collector supplied (any non-null value)
-_collected(path) if object.get(input, path, null) != null
+_collected(path) if {
+	v := object.get(input, path, null)
+	v != null
+	_entries_filled(v)
+	_not_hollow(v)
+}
+
+# a non-empty object holds at least one value that is not null
+_not_hollow(v) if not is_object(v)
+
+_not_hollow(v) if count(v) == 0
+
+_not_hollow(v) if {
+	is_object(v)
+	walk(v, [_, x])
+	not is_object(x)
+	not is_array(x)
+	x != null
+}
+
+# a list holds no entry without a value: an entry whose every leaf is null (or that is empty) is a slot that was never filled
+_entries_filled(v) if not _has_empty_entry(v)
+
+_has_empty_entry(v) if {
+	walk(v, [p, x])
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _has_leaf(x)
+}
+
+_has_leaf(x) if {
+	walk(x, [_, y])
+	not is_object(y)
+	not is_array(y)
+	y != null
+}
 
 # the value at path as a trimmed string; undefined unless it is a string
 _str(path) := trim_space(v) if {
@@ -85,6 +120,9 @@ _weak_hash(h) if {
 # CAT I - HIGH SEVERITY
 # =============================================================================
 
+# the value at path is a list (a function, so that a missing input document reads as not collected)
+_list_collected(path) if is_array(object.get(input, path, null))
+
 # RHEL-08-010020 | V-230223 | CAT I - systemwide crypto policy FIPS (V2R9: no subpolicies)
 # update-crypto-policies --show must be exactly FIPS (V2R9 removed the subpolicy allowance); CURRENT.pol hash must
 # include the seven listed algorithms, none with SHA1 or below 224 bits; min_rsa_size must be at least 2048.
@@ -137,7 +175,7 @@ finding_rhel_08_010020 := {
 
 # RHEL-08-010293 | V-288829 | CAT I - OpenSSL includes the crypto-policies back-end (added in V2R9)
 # the lines of /etc/pki/tls/openssl.cnf must include /etc/crypto-policies/back-ends/opensslcnf.config
-missing_rhel_08_010293 := [concat(".", p) | some p in [["openssl_cnf", "lines"]]; not is_array(object.get(input, p, null))]
+missing_rhel_08_010293 := [concat(".", p) | some p in [["openssl_cnf", "lines"]]; not _list_collected(p)]
 
 default openssl_includes_crypto_policy := false
 

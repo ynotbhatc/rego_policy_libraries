@@ -51,9 +51,6 @@ _accounted(r) if {
 # KEYS THAT DO NOT MEET THE CONTRACT AS WRITTEN (each with its reason; nothing is skipped silently):
 #   kubernetes (data.kubernetes.main): an internal alias without a report on empty input, not an entrypoint
 #     a customer queries; the CIS Kubernetes report is cis_kubernetes. No test.
-#   sap_abap_baseline: counts 6 of its 138 checks as passed on empty input (listed in the unassessed-pass
-#     measurement, UNASSESSED_LIST: 'empty': '6 of 138'); it is fixed by that work, not by the count fields.
-#     Its test checks the sums but not passed == 0, with a TODO to switch to _contract.
 #   csa_ccm: 71 of its 197 controls have no check in the module (controls_not_checked); they are neither
 #     passed nor failed, so _accounted adds controls_not_checked to the sum.
 #   cis_m365_v7: no compliant field by design (a coverage report, not a verdict); its test says so.
@@ -1080,10 +1077,7 @@ test_key_sap_abap_baseline if {
 	r := data.sap_abap_baseline.main.compliance_report with input as {}
 	is_object(r)
 	r.compliant == false
-
-	# TODO: unassessed-pass defect, 6 checks count as passed on empty input; use _contract once fixed
-	_accounted(r)
-	r.failed_controls <= r.total_controls
+	_contract(r)
 	r.total_controls > 0
 	r.failed_controls > 0
 	r.passed_controls == r.total_controls - r.failed_controls

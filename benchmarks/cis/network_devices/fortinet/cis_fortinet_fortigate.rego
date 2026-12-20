@@ -141,7 +141,21 @@ _wan_interfaces := [i | some i in input.fortigate_config.system.interface; lower
 
 _wan_names := {i.name | some i in _wan_interfaces}
 
-_accept_policies := [p | some p in input.fortigate_config.firewall.policy; lower(object.get(p, "action", "deny")) == "accept"]
+# The effective action of a firewall policy. FortiOS leaves default values out of `show`, and the default action of a
+# policy is deny, so a policy without an action is a deny policy; null and anything that is not a string are unreadable.
+_policy_action(p) := a if {
+	a := object.get(p, "action", "deny")
+	is_string(a)
+}
+
+# The action of an application-list entry. No default is relied on here: an entry without an action, or with one that
+# is not a string, is unreadable evidence (the safe side; the FortiOS CLI reference default could not be verified).
+_app_entry_action(e) := a if {
+	a := e.action
+	is_string(a)
+}
+
+_accept_policies := [p | some p in input.fortigate_config.firewall.policy; lower(_policy_action(p)) == "accept"]
 
 # accept policies whose destination includes a WAN-role interface (traffic outbound to the Internet)
 _wan_accept_policies := [p |
@@ -156,7 +170,7 @@ _restricted_trusthosts(a) if {
 
 # A local-in policy that does not accept needs no virtual patching: action is the FortiOS value "deny" (the
 # default when unset). Any other value ("false", a number) is not a deny and must show virtual_patch enabled.
-_local_in_patched(p) if lower(object.get(p, "action", "deny")) == "deny"
+_local_in_patched(p) if lower(_policy_action(p)) == "deny"
 
 _local_in_patched(p) if object.get(p, "virtual_patch", "") == "enable"
 
@@ -184,7 +198,7 @@ _isdb_outbound := {
 	"Spam-Spamming.Server", "VPN-Anonymous.VPN", "Malicious-Malicious.Server",
 }
 
-_deny_policies := [p | some p in input.fortigate_config.firewall.policy; lower(object.get(p, "action", "deny")) == "deny"]
+_deny_policies := [p | some p in input.fortigate_config.firewall.policy; lower(_policy_action(p)) == "deny"]
 
 _denied_isdb_src := {n | some p in _deny_policies; some n in _names(object.get(p, "internet_service_src_name", []))}
 
@@ -217,7 +231,7 @@ _webfilter_blocked(prof) := {sprintf("%v", [f.category]) |
 # FortiGuard application category ids blocked by a list (2 P2P, 6 Proxy)
 _app_blocked_categories(l) := {c |
 	some e in object.get(l, "entries", [])
-	object.get(e, "action", "") == "block"
+	_app_entry_action(e) == "block"
 	some c in _names(object.get(e, "category", []))
 }
 
@@ -843,7 +857,7 @@ default e_2_4_6 := false
 
 e_2_4_6 if {
 	is_array(input.fortigate_config.firewall.local_in_policy)
-	every p in input.fortigate_config.firewall.local_in_policy { is_number(p.policyid) }
+	every p in input.fortigate_config.firewall.local_in_policy { some v in p; v != null}
 }
 
 _v_administration contains "2.4.6: evidence missing — fortigate_config.firewall.local_in_policy not collected" if {
@@ -892,7 +906,7 @@ default e_2_4_8 := false
 
 e_2_4_8 if {
 	is_array(input.fortigate_config.firewall.local_in_policy)
-	every p in input.fortigate_config.firewall.local_in_policy { is_number(p.policyid) }
+	every p in input.fortigate_config.firewall.local_in_policy { some v in p; v != null}
 }
 
 _v_administration contains "2.4.8: evidence missing — fortigate_config.firewall.local_in_policy not collected" if {
@@ -1031,7 +1045,7 @@ default e_3_2 := false
 e_3_2 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { is_string(p.action) }
+	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
 }
 
 _v_firewall contains "3.2: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1056,7 +1070,7 @@ default e_3_3 := false
 e_3_3 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { is_string(p.action) }
+	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
 }
 
 _v_firewall contains "3.3: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1080,7 +1094,7 @@ default e_3_4 := false
 e_3_4 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { is_string(p.action) }
+	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
 }
 
 _v_firewall contains "3.4: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1105,7 +1119,7 @@ default e_4_1_1 := false
 e_4_1_1 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { is_string(p.action) }
+	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
 	is_array(input.fortigate_config.system.interface)
 	count(_wan_interfaces) > 0
 	is_array(input.fortigate_config.ips.sensor)
@@ -1132,7 +1146,7 @@ default e_4_1_2 := false
 e_4_1_2 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { is_string(p.action) }
+	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
 }
 
 _v_security_profiles contains "4.1.2: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1178,7 +1192,7 @@ default e_4_2_2 := false
 e_4_2_2 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { is_string(p.action) }
+	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
 }
 
 _v_security_profiles contains "4.2.2: evidence missing — fortigate_config.firewall.policy not collected" if {
@@ -1364,7 +1378,7 @@ default e_4_3_3 := false
 e_4_3_3 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { is_string(p.action) }
+	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
 	is_array(input.fortigate_config.system.interface)
 	count(_wan_interfaces) > 0
 }
@@ -1416,7 +1430,7 @@ e_4_5_1 if {
 	is_array(input.fortigate_config.application.list)
 	count(input.fortigate_config.application.list) > 0
 	every l in input.fortigate_config.application.list { is_string(l.name) }
-	every l in input.fortigate_config.application.list { every e in object.get(l, "entries", []) { is_string(e.action) } }
+	every l in input.fortigate_config.application.list { every e in object.get(l, "entries", []) { _app_entry_action(e) } }
 }
 
 _v_security_profiles contains "4.5.1: evidence missing — fortigate_config.application.list not collected" if {
@@ -1441,7 +1455,7 @@ e_4_5_2 if {
 	is_array(input.fortigate_config.application.list)
 	count(input.fortigate_config.application.list) > 0
 	every l in input.fortigate_config.application.list { is_string(l.name) }
-	every l in input.fortigate_config.application.list { every e in object.get(l, "entries", []) { is_string(e.action) } }
+	every l in input.fortigate_config.application.list { every e in object.get(l, "entries", []) { _app_entry_action(e) } }
 }
 
 _v_security_profiles contains "4.5.2: evidence missing — fortigate_config.application.list not collected" if {
@@ -1457,7 +1471,7 @@ _v_security_profiles contains "4.5.2: applications running on non-default ports 
 default r_4_5_3 := false
 
 r_4_5_3 if {
-	every l in input.fortigate_config.application.list { every e in object.get(l, "entries", []) { object.get(e, "action", "") != "pass" } }
+	every l in input.fortigate_config.application.list { every e in object.get(l, "entries", []) { _app_entry_action(e) != "pass" } }
 }
 
 default e_4_5_3 := false
@@ -1466,7 +1480,7 @@ e_4_5_3 if {
 	is_array(input.fortigate_config.application.list)
 	count(input.fortigate_config.application.list) > 0
 	every l in input.fortigate_config.application.list { is_string(l.name) }
-	every l in input.fortigate_config.application.list { every e in object.get(l, "entries", []) { is_string(e.action) } }
+	every l in input.fortigate_config.application.list { every e in object.get(l, "entries", []) { _app_entry_action(e) } }
 }
 
 _v_security_profiles contains "4.5.3: evidence missing — fortigate_config.application.list not collected" if {
@@ -1490,7 +1504,7 @@ default e_4_5_4 := false
 e_4_5_4 if {
 	is_array(input.fortigate_config.firewall.policy)
 	count(input.fortigate_config.firewall.policy) > 0
-	every p in input.fortigate_config.firewall.policy { is_string(p.action) }
+	every p in input.fortigate_config.firewall.policy { _policy_action(p) }
 }
 
 _v_security_profiles contains "4.5.4: evidence missing — fortigate_config.firewall.policy not collected" if {

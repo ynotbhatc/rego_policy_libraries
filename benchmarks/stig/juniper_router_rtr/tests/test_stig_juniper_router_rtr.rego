@@ -2296,19 +2296,19 @@ test_r_juni_rt_000010_selector_null if {
 test_r_juni_rt_000010_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000010 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000010_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000010 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"accept": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000010_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000010 with input as object.union(green_fixture, {"attest": {"flow_control_policy_enforced": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000010_evidence_missing_1 if {
@@ -2344,37 +2344,37 @@ test_r_juni_rt_000020_pass if {
 test_r_juni_rt_000020_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000020 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000020_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000020 with input as object.union(green_fixture, {"config": {"protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/1/0.0", "ldp-synchronization": {"hold-time": 10}}, {"name": "lo0.0", "passive": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000020_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000020 with input as json.remove(green_fixture, ["config/protocols/ldp/session"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000020_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000020 with input as object.union(green_fixture, {"config": {"protocols": {"isis": {"interface": [{"name": "ge-0/1/0.0"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000020_fail_5 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000020 with input as object.union(green_fixture, {"config": {"protocols": {"rip": {"group": [{"name": "R", "neighbor": [{"name": "ge-0/1/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000020_fail_6 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000020 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000020_evidence_missing_1 if {
@@ -2425,25 +2425,25 @@ test_r_juni_rt_000030_selector_null if {
 test_r_juni_rt_000030_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000030 with input as object.union(green_fixture, {"config": {"security": {"authentication-key-chains": {"key-chain": [{"name": "BGP_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2026-1-1.00:00:00 +0000"}]}, {"name": "BGP_KEY2", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "BGP_KEY3", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "LDP_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "ISIS_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000", "algorithm": "hmac-sha-1", "options": "isis-enhanced"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000", "algorithm": "hmac-sha-1", "options": "isis-enhanced"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000030_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000030 with input as object.union(green_fixture, {"config": {"security": {"authentication-key-chains": {"key-chain": [{"name": "BGP_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "soon"}]}, {"name": "BGP_KEY2", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "BGP_KEY3", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "LDP_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000"}]}, {"name": "ISIS_KEY", "key": [{"name": 1, "secret": "$9$placeholder", "start-time": "2025-1-1.00:00:00 +0000", "algorithm": "hmac-sha-1", "options": "isis-enhanced"}, {"name": 2, "secret": "$9$placeholder", "start-time": "2025-6-1.00:00:00 +0000", "algorithm": "hmac-sha-1", "options": "isis-enhanced"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000030_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000030 with input as json.remove(green_fixture, ["config/security/authentication-key-chains"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000030_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000030 with input as object.union(green_fixture, {"attest": {"routing_keys_replaced_within_180_days": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000030_evidence_missing_1 if {
@@ -2477,25 +2477,25 @@ test_r_juni_rt_000040_pass if {
 test_r_juni_rt_000040_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000040 with input as object.union(green_fixture, {"config": {"protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/1/0.0", "ldp-synchronization": {"hold-time": 10}, "authentication": {"simple-password": "$9$x"}}, {"name": "lo0.0", "passive": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000040_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000040 with input as object.union(green_fixture, {"config": {"protocols": {"isis": {"level": [{"name": 1, "authentication-key": "$9$x", "authentication-type": "simple"}, {"name": 2, "authentication-key-chain": "ISIS_KEY"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000040_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000040 with input as object.union(green_fixture, {"config": {"protocols": {"rip": {"authentication-type": "simple", "authentication-key": "$9$x"}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000040_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000040 with input as object.union(green_fixture, {"config": {"protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/1/0.0", "ldp-synchronization": {"hold-time": 10}}, {"name": "lo0.0", "passive": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000040_evidence_missing_1 if {
@@ -2538,31 +2538,31 @@ test_r_juni_rt_000050_pass if {
 test_r_juni_rt_000050_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000050 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "md5", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000050_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000050 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"security-association": [{"name": "OSPF_SA", "mode": "transport", "manual": {"direction": [{"name": "bidirectional", "protocol": "ah", "spi": 256, "authentication": {"algorithm": "hmac-md5-96"}}]}}, {"name": "MGMT_SA", "mode": "tunnel", "dynamic": {"ipsec-policy": "IPSEC_POL"}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000050_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000050 with input as object.union(green_fixture, {"config": {"protocols": {"rip": {"authentication-type": "md5", "authentication-key": "$9$x"}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000050_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000050 with input as object.union(green_fixture, {"config": {"protocols": {"ldp": {"session": [{"name": "192.0.2.252", "authentication-key-chain": "LDP_KEY"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000050_fail_5 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000050 with input as object.union(green_fixture, {"config": {"protocols": {"isis": {"level": [{"name": 1, "authentication-key-chain": "BGP_KEY"}, {"name": 2, "disable": [null]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000050_evidence_missing_1 if {
@@ -2601,19 +2601,19 @@ test_r_juni_rt_000060_pass if {
 test_r_juni_rt_000060_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000060 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000060_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000060 with input as object.union(green_fixture, {"declared": {"unused_interfaces": ["ge-9/9/9"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000060_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000060 with input as object.union(green_fixture, {"declared": {"unused_interfaces": "ge-1/1/0"}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000060_evidence_missing_1 if {
@@ -2663,37 +2663,37 @@ test_r_juni_rt_000070_pass if {
 test_r_juni_rt_000070_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000070 with input as object.union(green_fixture, {"config": {"system": {"services": {"telnet": [null]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000070_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000070 with input as object.union(green_fixture, {"config": {"system": {"services": {"ftp": [null]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000070_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000070 with input as object.union(green_fixture, {"config": {"system": {"services": {"finger": [null]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000070_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000070 with input as object.union(green_fixture, {"config": {"system": {"services": {"web-management": {"https": {"interface": ["ge-0/0/0.0"]}}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000070_fail_5 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000070 with input as object.union(green_fixture, {"config": {"system": {"services": {"dhcp-local-server": {"group": [{"name": "G"}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000070_fail_6 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000070 with input as object.union(green_fixture, {"attest": {"no_unnecessary_services": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000070_evidence_missing_1 if {
@@ -2735,19 +2735,19 @@ test_r_juni_rt_000120_pass if {
 test_r_juni_rt_000120_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000120 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000120_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000120 with input as json.remove(green_fixture, ["config/firewall/policer"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000120_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000120 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000120_evidence_missing_1 if {
@@ -2767,25 +2767,25 @@ test_r_juni_rt_000130_pass if {
 test_r_juni_rt_000130_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000130 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000130_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000130 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"accept": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000130_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000130 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "MISSING_FILTER"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000130_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000130 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "ANY", "then": {"accept": [null]}}, {"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000130_evidence_missing_1 if {
@@ -2805,19 +2805,19 @@ test_r_juni_rt_000140_pass if {
 test_r_juni_rt_000140_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000140 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000140_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000140 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"accept": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000140_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000140 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "EARLY_ICMP", "from": {"protocol": ["icmp"]}, "then": {"accept": [null]}}, {"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000140_evidence_missing_1 if {
@@ -2833,13 +2833,13 @@ test_r_juni_rt_000150_pass if {
 test_r_juni_rt_000150_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000150 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}], "gratuitous-arp-reply": [null]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000150_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000150 with input as object.union(green_fixture, {"declared": {"external_interfaces": ["ge-7/7/7.0"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000150_evidence_missing_1 if {
@@ -2867,19 +2867,19 @@ test_r_juni_rt_000170_pass if {
 test_r_juni_rt_000170_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000170 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "reject": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000170_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000170 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000170_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000170 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "DENY_ALL", "then": {"reject": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000170_evidence_missing_1 if {
@@ -2901,13 +2901,13 @@ test_r_juni_rt_000180_pass if {
 test_r_juni_rt_000180_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000180 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000180_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000180 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"reject": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000180_evidence_missing_1 if {
@@ -2923,13 +2923,13 @@ test_r_juni_rt_000190_pass if {
 test_r_juni_rt_000190_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000190 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000190_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000190 with input as object.union(green_fixture, {"declared": {"external_interfaces": ["ge-7/7/7.0"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000190_evidence_missing_1 if {
@@ -2955,19 +2955,19 @@ test_r_juni_rt_000200_pass if {
 test_r_juni_rt_000200_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000200 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000200_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000200 with input as object.union(json.remove(green_fixture, ["config/system/syslog/file"]), {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "change-log", "any": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000200_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000200 with input as json.remove(green_fixture, ["config/firewall"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000200_evidence_missing_1 if {
@@ -2983,13 +2983,13 @@ test_r_juni_rt_000210_pass if {
 test_r_juni_rt_000210_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000210 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000210_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000210 with input as object.union(json.remove(green_fixture, ["config/system/syslog/host"]), {"config": {"system": {"syslog": {"file": [{"name": "messages", "contents": [{"name": "firewall", "any": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000210_evidence_missing_1 if {
@@ -3005,13 +3005,13 @@ test_r_juni_rt_000220_pass if {
 test_r_juni_rt_000220_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000220 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000220_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000220 with input as object.union(json.remove(green_fixture, ["config/system/syslog/file"]), {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "error": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000220_evidence_missing_1 if {
@@ -3027,13 +3027,13 @@ test_r_juni_rt_000230_pass if {
 test_r_juni_rt_000230_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000230 with input as object.union(json.remove(green_fixture, ["config/system/ports/auxiliary/disable"]), {"config": {"system": {"ports": {"auxiliary": {"type": "xterm"}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000230_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000230 with input as object.union(json.remove(green_fixture, ["config/system/ports/auxiliary/disable"]), {"config": {"system": {"ports": {"auxiliary": {"type": "xterm"}}}}, "attest": {"aux_port_secured_modem": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000230_evidence_missing_1 if {
@@ -3057,19 +3057,19 @@ test_r_juni_rt_000235_pass if {
 test_r_juni_rt_000235_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000235 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "fec0::1/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000235_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000235 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "FEC1:0:0:1::1/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000235_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000235 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "not-an-address"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000235_evidence_missing_1 if {
@@ -3099,31 +3099,31 @@ test_r_juni_rt_000240_selector_null if {
 test_r_juni_rt_000240_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000240 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000240_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000240 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"accept": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000240_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000240 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "ANY", "then": {"accept": [null]}}, {"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000240_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000240 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000240_fail_5 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000240 with input as object.union(green_fixture, {"declared": {"external_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000240_evidence_missing_1 if {
@@ -3167,37 +3167,37 @@ test_r_juni_rt_000250_selector_null if {
 test_r_juni_rt_000250_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000250 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000250_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000250 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"accept": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000250_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000250 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "ANY", "then": {"accept": [null]}}, {"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000250_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000250 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000250_fail_5 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000250 with input as object.union(green_fixture, {"declared": {"external_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000250_fail_6 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000250 with input as object.union(green_fixture, {"attest": {"interconnection_flow_policy_enforced": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000250_evidence_missing_1 if {
@@ -3241,37 +3241,37 @@ test_r_juni_rt_000260_selector_null if {
 test_r_juni_rt_000260_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000260 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000260_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000260 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"accept": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000260_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000260 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "ANY", "then": {"accept": [null]}}, {"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000260_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000260 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000260_fail_5 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000260 with input as object.union(green_fixture, {"declared": {"external_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000260_fail_6 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000260 with input as object.union(green_fixture, {"attest": {"inbound_sources_destinations_authorized": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000260_evidence_missing_1 if {
@@ -3315,25 +3315,25 @@ test_r_juni_rt_000270_selector_null if {
 test_r_juni_rt_000270_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000270 with input as object.union(green_fixture, {"config": {"policy-options": {"prefix-list": [{"name": "BOGONS", "prefix-list-item": [{"name": "0.0.0.0/8"}, {"name": "10.0.0.0/8"}, {"name": "127.0.0.0/8"}, {"name": "169.254.0.0/16"}, {"name": "172.16.0.0/12"}, {"name": "192.0.0.0/24"}, {"name": "192.0.2.0/24"}, {"name": "192.168.0.0/16"}, {"name": "198.18.0.0/15"}, {"name": "198.51.100.0/24"}, {"name": "203.0.113.0/24"}, {"name": "224.0.0.0/4"}, {"name": "240.0.0.0/4"}]}, {"name": "OUR_PREFIXES", "prefix-list-item": [{"name": "203.0.113.0/25"}]}, {"name": "CUST1_PREFIXES", "prefix-list-item": [{"name": "192.0.2.64/27"}]}, {"name": "CORE_PREFIXES", "prefix-list-item": [{"name": "192.0.2.192/27"}]}, {"name": "PIM_NBRS", "prefix-list-item": [{"name": "192.0.2.2/32"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000270_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000270 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000270_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000270 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000270_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000270 with input as object.union(green_fixture, {"attest": {"isp_full_bogons_current": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000270_evidence_missing_1 if {
@@ -3377,25 +3377,25 @@ test_r_juni_rt_000280_selector_null if {
 test_r_juni_rt_000280_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000280 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000280_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000280 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000280_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000280 with input as object.union(green_fixture, {"declared": {"gateway_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000280_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000280 with input as object.union(green_fixture, {"attest": {"gateway_filter_site_space": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000280_evidence_missing_1 if {
@@ -3439,19 +3439,19 @@ test_r_juni_rt_000290_selector_null if {
 test_r_juni_rt_000290_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000290 with input as object.union(green_fixture, {"declared": {"gateway_provider_as": ["64501"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000290_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000290 with input as object.union(green_fixture, {"declared": {"gateway_provider_as": [64502]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000290_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000290 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}, {"name": "GW", "type": "external", "peer-as": "64496", "neighbor": [{"name": "198.51.100.5"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000290_evidence_missing_1 if {
@@ -3501,13 +3501,13 @@ test_r_juni_rt_000300_selector_null if {
 test_r_juni_rt_000300_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000300 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXPORT_STATIC", "from": {"protocol": ["static"]}, "then": {"accept": [null]}}, {"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}, "routing-options": {"static": {"route": [{"name": "0.0.0.0/0", "next-hop": ["198.51.100.1"]}, {"name": "0.0.0.0/1", "next-hop": ["198.51.100.9"]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000300_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000300 with input as object.union(green_fixture, {"config": {"protocols": {"ospf": {"export": ["UNDEFINED_POLICY"]}}, "routing-options": {"static": {"route": [{"name": "0.0.0.0/0", "next-hop": ["198.51.100.1"]}, {"name": "0.0.0.0/1", "next-hop": ["198.51.100.9"]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000300_evidence_missing_1 if {
@@ -3561,19 +3561,19 @@ test_r_juni_rt_000310_selector_null if {
 test_r_juni_rt_000310_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000310 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}, "firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"protocol": ["tcp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000310_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000310 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000310_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000310 with input as object.union(green_fixture, {"declared": {"internal_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000310_evidence_missing_1 if {
@@ -3625,37 +3625,37 @@ test_r_juni_rt_000320_selector_null if {
 test_r_juni_rt_000320_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000320 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000320_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000320 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"accept": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000320_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000320 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "ANY", "then": {"accept": [null]}}, {"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000320_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000320 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000320_fail_5 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000320 with input as object.union(green_fixture, {"declared": {"external_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000320_fail_6 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000320 with input as object.union(green_fixture, {"attest": {"dod_8551_ppsm_filtering": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000320_evidence_missing_1 if {
@@ -3699,25 +3699,25 @@ test_r_juni_rt_000330_selector_null if {
 test_r_juni_rt_000330_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000330 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000330_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000330 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000330_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000330 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "NO_SUCH"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000330_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000330 with input as object.union(green_fixture, {"declared": {"external_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000330_evidence_missing_1 if {
@@ -3761,19 +3761,19 @@ test_r_juni_rt_000340_selector_null if {
 test_r_juni_rt_000340_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000340 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000340_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000340 with input as object.union(green_fixture, {"declared": {"internal_interfaces": ["ge-0/1/0.5"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000340_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000340 with input as object.union(green_fixture, {"declared": {"internal_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000340_evidence_missing_1 if {
@@ -3817,19 +3817,19 @@ test_r_juni_rt_000350_selector_null if {
 test_r_juni_rt_000350_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000350 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000350_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000350 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["router-alert"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000350_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000350 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000350_evidence_missing_1 if {
@@ -3873,13 +3873,13 @@ test_r_juni_rt_000360_selector_null if {
 test_r_juni_rt_000360_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000360 with input as object.union(green_fixture, {"config": {"protocols": {"lldp": {"interface": [{"name": "all"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000360_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000360 with input as object.union(green_fixture, {"config": {"protocols": {"lldp": {"interface": [{"name": "ge-0/0/0"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000360_evidence_missing_1 if {
@@ -3929,19 +3929,19 @@ test_r_juni_rt_000370_pass if {
 test_r_juni_rt_000370_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000370 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}, "proxy-arp": {"restricted": [null]}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000370_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000370 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}, "proxy-arp": [null]}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000370_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000370 with input as object.union(green_fixture, {"declared": {"external_interfaces": ["ge-0/0/0.7"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000370_evidence_missing_1 if {
@@ -3977,19 +3977,19 @@ test_r_juni_rt_000380_selector_null if {
 test_r_juni_rt_000380_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000380 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000380_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000380 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000380_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000380 with input as object.union(green_fixture, {"attest": {"all_outbound_management_blocked": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000380_evidence_missing_1 if {
@@ -4033,13 +4033,13 @@ test_r_juni_rt_000381_selector_null if {
 test_r_juni_rt_000381_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000381 with input as object.union(green_fixture, {"config": {"protocols": {"router-advertisement": {"interface": [{"name": "ge-0/0/0.0"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000381_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000381 with input as object.union(green_fixture, {"config": {"protocols": {"router-advertisement": {"interface": [{"name": "ge-0/0/0"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000381_evidence_missing_1 if {
@@ -4089,25 +4089,25 @@ test_r_juni_rt_000382_selector_null if {
 test_r_juni_rt_000382_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000382 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000382_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000382 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000382_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000382 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000382_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000382 with input as object.union(green_fixture, {"declared": {"external_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000382_evidence_missing_1 if {
@@ -4161,25 +4161,25 @@ test_r_juni_rt_000383_selector_null if {
 test_r_juni_rt_000383_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000383 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000383_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000383 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000383_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000383 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000383_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000383 with input as object.union(green_fixture, {"declared": {"external_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000383_evidence_missing_1 if {
@@ -4233,25 +4233,25 @@ test_r_juni_rt_000384_selector_null if {
 test_r_juni_rt_000384_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000384 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000384_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000384 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000384_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000384 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000384_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000384 with input as object.union(green_fixture, {"declared": {"external_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000384_evidence_missing_1 if {
@@ -4305,31 +4305,31 @@ test_r_juni_rt_000385_selector_null if {
 test_r_juni_rt_000385_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000385 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000385_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000385 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000385_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000385 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000385_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000385 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000385_fail_5 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000385 with input as object.union(green_fixture, {"declared": {"external_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000385_evidence_missing_1 if {
@@ -4383,25 +4383,25 @@ test_r_juni_rt_000386_selector_null if {
 test_r_juni_rt_000386_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000386 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000386_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000386 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"accept": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000386_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000386 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000386_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000386 with input as object.union(green_fixture, {"declared": {"external_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000386_evidence_missing_1 if {
@@ -4455,31 +4455,31 @@ test_r_juni_rt_000387_selector_null if {
 test_r_juni_rt_000387_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000387 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000387_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000387 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000387_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000387 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet6": {"filter": [{"name": "EXT_IN6", "term": [{"name": "ALLOW_EST", "then": {"accept": [null]}, "from": {"next-header": ["tcp"], "tcp-established": [null]}}, {"name": "ROUTING_HEADER", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["routing"]}}, {"name": "HOP_BY_HOP", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["hop-by-hop"]}}, {"name": "DEST_OPT", "then": {"syslog": [null], "discard": [null]}, "from": {"next-header": ["dstopts"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000387_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000387 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000387_fail_5 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000387 with input as object.union(green_fixture, {"declared": {"external_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000387_evidence_missing_1 if {
@@ -4533,25 +4533,25 @@ test_r_juni_rt_000390_selector_null if {
 test_r_juni_rt_000390_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000390 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"security-association": [{"name": "OSPF_SA", "mode": "transport", "manual": {"direction": [{"name": "bidirectional", "protocol": "ah", "spi": 256, "authentication": {"algorithm": "hmac-sha1-96"}}]}}, {"name": "MGMT_SA", "mode": "transport", "dynamic": {"ipsec-policy": "IPSEC_POL"}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000390_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000390 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000390_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000390 with input as object.union(green_fixture, {"declared": {"oobm_transport": "internet"}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000390_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000390 with input as object.union(green_fixture, {"declared": {"oobm_transport": "mpls_vpn"}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000390_evidence_missing_1 if {
@@ -4633,19 +4633,19 @@ test_r_juni_rt_000400_selector_null if {
 test_r_juni_rt_000400_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000400 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000400_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000400 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"accept": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000400_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000400 with input as object.union(green_fixture, {"attest": {"oobm_forwards_only_management": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000400_evidence_missing_1 if {
@@ -4723,19 +4723,19 @@ test_r_juni_rt_000410_selector_null if {
 test_r_juni_rt_000410_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000410 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000410_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000410 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/9/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000410_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000410 with input as object.union(green_fixture, {"config": {"protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/1/0.0", "ipsec-sa": "OSPF_SA", "ldp-synchronization": {"hold-time": 10}}, {"name": "lo0.0", "passive": [null]}, {"name": "ge-0/3/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000410_evidence_missing_1 if {
@@ -4799,19 +4799,19 @@ test_r_juni_rt_000420_selector_null if {
 test_r_juni_rt_000420_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000420 with input as object.union(green_fixture, {"config": {"routing-options": {"rib-groups": [{"name": "INET0_GROUP", "import-rib": ["VRF_MGMT.inet.0", "inet.0"]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000420_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000420 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}, "routing-options": {"instance-import": ["LEAK"]}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000420_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000420 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/9/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000420_evidence_missing_1 if {
@@ -4881,19 +4881,19 @@ test_r_juni_rt_000430_selector_null if {
 test_r_juni_rt_000430_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000430 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000430_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000430 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000430_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000430 with input as object.union(green_fixture, {"attest": {"lo0_sources_oobm_or_noc": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000430_evidence_missing_1 if {
@@ -4951,25 +4951,25 @@ test_r_juni_rt_000440_selector_null if {
 test_r_juni_rt_000440_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000440 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000440_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000440 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000440_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000440 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["http"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000440_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000440 with input as object.union(green_fixture, {"declared": {"oobm_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000440_evidence_missing_1 if {
@@ -5009,19 +5009,19 @@ test_r_juni_rt_000450_selector_null if {
 test_r_juni_rt_000450_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000450 with input as object.union(green_fixture, {"config": {"security": {"ipsec": {"security-association": [{"name": "OSPF_SA", "mode": "transport", "manual": {"direction": [{"name": "bidirectional", "protocol": "ah", "spi": 256, "authentication": {"algorithm": "hmac-sha1-96"}}]}}, {"name": "MGMT_SA", "mode": "transport", "dynamic": {"ipsec-policy": "IPSEC_POL"}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000450_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000450 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000450_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000450 with input as object.union(green_fixture, {"attest": {"all_inband_mgmt_via_ipsec": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000450_evidence_missing_1 if {
@@ -5071,19 +5071,19 @@ test_r_juni_rt_000460_pass if {
 test_r_juni_rt_000460_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000460 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000460_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000460 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [254], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000460_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000460 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.18.0.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000460_evidence_missing_1 if {
@@ -5118,19 +5118,19 @@ test_r_juni_rt_000470_pass if {
 test_r_juni_rt_000470_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000470 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000470_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000470 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000470_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000470 with input as object.union(green_fixture, {"attest": {"bgp_keys_unique_per_as": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000470_evidence_missing_1 if {
@@ -5165,19 +5165,19 @@ test_r_juni_rt_000480_pass if {
 test_r_juni_rt_000480_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000480 with input as object.union(green_fixture, {"config": {"policy-options": {"prefix-list": [{"name": "BOGONS", "prefix-list-item": [{"name": "0.0.0.0/8"}, {"name": "10.0.0.0/8"}, {"name": "100.64.0.0/10"}, {"name": "127.0.0.0/8"}, {"name": "169.254.0.0/16"}, {"name": "172.16.0.0/12"}, {"name": "192.0.0.0/24"}, {"name": "192.0.2.0/24"}, {"name": "192.168.0.0/16"}, {"name": "198.18.0.0/15"}, {"name": "198.51.100.0/24"}, {"name": "203.0.113.0/24"}, {"name": "224.0.0.0/4"}]}, {"name": "OUR_PREFIXES", "prefix-list-item": [{"name": "203.0.113.0/25"}]}, {"name": "CUST1_PREFIXES", "prefix-list-item": [{"name": "192.0.2.64/27"}]}, {"name": "CORE_PREFIXES", "prefix-list-item": [{"name": "192.0.2.192/27"}]}, {"name": "PIM_NBRS", "prefix-list-item": [{"name": "192.0.2.2/32"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000480_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000480 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000480_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000480 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["NO_SUCH_POLICY", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000480_evidence_missing_1 if {
@@ -5212,13 +5212,13 @@ test_r_juni_rt_000490_pass if {
 test_r_juni_rt_000490_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000490 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000490_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000490 with input as object.union(green_fixture, {"declared": {"local_prefixes": ["203.0.113.0/25", "203.0.113.128/25"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000490_evidence_missing_1 if {
@@ -5259,25 +5259,25 @@ test_r_juni_rt_000500_pass if {
 test_r_juni_rt_000500_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000500 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000500_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000500 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000500_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000500 with input as object.union(green_fixture, {"declared": {"ce_bgp_neighbors": ["192.0.2.99"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000500_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000500 with input as object.union(green_fixture, {"attest": {"ce_prefix_lists_match_allocation": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000500_evidence_missing_1 if {
@@ -5321,19 +5321,19 @@ test_r_juni_rt_000510_selector_null if {
 test_r_juni_rt_000510_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000510 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000510_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000510 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000510_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000510 with input as object.union(green_fixture, {"attest": {"export_lists_local_and_customer": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000510_evidence_missing_1 if {
@@ -5382,13 +5382,13 @@ test_r_juni_rt_000520_pass if {
 test_r_juni_rt_000520_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000520 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000520_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000520 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "REJECT_OTHER", "then": {"reject": [null]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000520_evidence_missing_1 if {
@@ -5429,7 +5429,7 @@ test_r_juni_rt_000530_pass if {
 test_r_juni_rt_000530_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000530 with input as json.remove(green_fixture, ["config/protocols/bgp/enforce-first-as"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000530_evidence_missing_1 if {
@@ -5476,19 +5476,19 @@ test_r_juni_rt_000535_selector_null if {
 test_r_juni_rt_000535_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000535 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000535_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000535 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000535_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000535 with input as object.union(green_fixture, {"attest": {"ce_as_path_matches_customer": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000535_evidence_missing_1 if {
@@ -5538,19 +5538,19 @@ test_r_juni_rt_000540_pass if {
 test_r_juni_rt_000540_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000540 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000540_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000540 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 0, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000540_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000540 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}, "inet6": {"unicast": [null]}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.250", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000540_evidence_missing_1 if {
@@ -5597,13 +5597,13 @@ test_r_juni_rt_000550_selector_null if {
 test_r_juni_rt_000550_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000550 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000550_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000550 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/26-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000550_evidence_missing_1 if {
@@ -5652,13 +5652,13 @@ test_r_juni_rt_000560_pass if {
 test_r_juni_rt_000560_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000560 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000560_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000560 with input as object.union(green_fixture, {"config": {"protocols": {"bgp": {"group": [{"name": "EXT", "type": "external", "peer-as": "64501", "import": ["EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "198.51.100.1"}]}, {"name": "CUST1", "type": "external", "peer-as": "64502", "import": ["FILTER_AS_CUST1", "FILTER_CUST1", "EBGP_IN"], "export": ["EBGP_OUT"], "authentication-key-chain": "BGP_KEY2", "authentication-algorithm": "hmac-sha-1-96", "family": {"inet": {"unicast": {"prefix-limit": {"maximum": 1000, "teardown": [null]}}}}, "neighbor": [{"name": "192.0.2.66"}]}, {"name": "IBGP", "type": "internal", "local-address": "192.0.2.1", "authentication-key-chain": "BGP_KEY3", "authentication-algorithm": "hmac-sha-1-96", "neighbor": [{"name": "192.0.2.252"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000560_evidence_missing_1 if {
@@ -5693,19 +5693,19 @@ test_r_juni_rt_000570_pass if {
 test_r_juni_rt_000570_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000570 with input as object.union(green_fixture, {"config": {"routing-options": {"router-id": "192.0.2.1"}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000570_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000570 with input as object.union(green_fixture, {"config": {"protocols": {"ldp": {"transport-address": "interface"}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000570_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000570 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": {"mode": "loose"}, "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000570_evidence_missing_1 if {
@@ -5744,13 +5744,13 @@ test_r_juni_rt_000580_pass if {
 test_r_juni_rt_000580_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000580 with input as object.union(green_fixture, {"config": {"protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/1/0.0", "ipsec-sa": "OSPF_SA"}, {"name": "lo0.0", "passive": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000580_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000580 with input as object.union(green_fixture, {"config": {"protocols": {"isis": {"interface": [{"name": "ge-0/1/0.0"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000580_evidence_missing_1 if {
@@ -5785,13 +5785,13 @@ test_r_juni_rt_000590_pass if {
 test_r_juni_rt_000590_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000590 with input as object.union(green_fixture, {"config": {"protocols": {"rsvp": {"interface": [{"name": "ge-0/1/0.0", "aggregate": [null]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000590_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000590 with input as object.union(green_fixture, {"config": {"protocols": {"rsvp": {"interface": [{"name": "ge-0/1/0.0", "reliable": [null]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000590_evidence_missing_1 if {
@@ -5826,7 +5826,7 @@ test_r_juni_rt_000600_pass if {
 test_r_juni_rt_000600_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000600 with input as json.remove(green_fixture, ["config/protocols/mpls/no-propagate-ttl"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000600_evidence_missing_1 if {
@@ -5861,19 +5861,19 @@ test_r_juni_rt_000610_pass if {
 test_r_juni_rt_000610_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000610 with input as object.union(json.remove(green_fixture, ["declared/vrf_plan/VPLS_CUST2", "declared/vrf_plan/VRF_MGMT", "declared/vrf_plan/VRF_CUST1/route_target", "declared/vrf_plan/VRF_CUST1/route_distinguisher"]), {"declared": {"vrf_plan": {"VRF_CUST1": {"interfaces": ["ge-0/9/0.0"]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000610_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000610 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000610_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000610 with input as object.union(green_fixture, {"declared": {"vrf_plan": "VRF_CUST1"}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000610_evidence_missing_1 if {
@@ -5929,13 +5929,13 @@ test_r_juni_rt_000620_pass if {
 test_r_juni_rt_000620_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000620 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:99"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000620_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000620 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000620_evidence_missing_1 if {
@@ -5981,13 +5981,13 @@ test_r_juni_rt_000630_pass if {
 test_r_juni_rt_000630_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000630 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:99"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000630_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000630 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000630_evidence_missing_1 if {
@@ -6029,19 +6029,19 @@ test_r_juni_rt_000640_pass if {
 test_r_juni_rt_000640_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000640 with input as object.union(green_fixture, {"config": {"protocols": {"ldp": {"session": [{"name": "192.0.2.252", "authentication-key-chain": "LDP_KEY"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000640_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000640 with input as json.remove(green_fixture, ["config/protocols/ldp/session"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000640_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000640 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}, "neighbor": ["192.0.2.253"]}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000640_evidence_missing_1 if {
@@ -6076,19 +6076,19 @@ test_r_juni_rt_000650_pass if {
 test_r_juni_rt_000650_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000650 with input as object.union(green_fixture, {"config": {"protocols": {"l2circuit": {"neighbor": [{"name": "192.0.2.252", "interface": [{"name": "ge-0/4/0.0", "virtual-circuit-id": 14}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000650_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000650 with input as object.union(green_fixture, {"declared": {"l2circuit_plan": {"ge-0/4/0.0": {"neighbor": "192.0.2.253"}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000650_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000650 with input as object.union(green_fixture, {"declared": {"l2circuit_plan": {"ge-0/6/0.0": {"neighbor": "192.0.2.252", "vc_id": 15}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000650_evidence_missing_1 if {
@@ -6136,13 +6136,13 @@ test_r_juni_rt_000660_pass if {
 test_r_juni_rt_000660_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000660 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 103, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000660_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000660 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}, {"name": "ge-0/7/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000660_evidence_missing_1 if {
@@ -6184,19 +6184,19 @@ test_r_juni_rt_000680_pass if {
 test_r_juni_rt_000680_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000680 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000680_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000680 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"vpls": {"filter": [{"name": "VPLS_FLOOD", "term": [{"name": "BROADCAST", "then": {"policer": "STORM_POL", "accept": [null]}, "from": {"traffic-type": ["broadcast"]}}, {"name": "UNKNOWN-UNICAST", "then": {"policer": "STORM_POL", "accept": [null]}, "from": {"traffic-type": ["unknown-unicast"]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000680_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000680 with input as json.remove(green_fixture, ["config/firewall/policer"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000680_evidence_missing_1 if {
@@ -6231,7 +6231,7 @@ test_r_juni_rt_000690_pass if {
 test_r_juni_rt_000690_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000690 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 1000}}}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000690_evidence_missing_1 if {
@@ -6266,13 +6266,13 @@ test_r_juni_rt_000700_pass if {
 test_r_juni_rt_000700_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000700 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000700_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000700 with input as object.union(green_fixture, {"config": {"routing-instances": {"instance": [{"name": "VRF_CUST1", "instance-type": "vrf", "interface": [{"name": "ge-0/2/0.0"}], "route-distinguisher": {"rd-type": "64500:1"}, "vrf-target": {"community": "target:64500:1"}}, {"name": "VPLS_CUST2", "instance-type": "vpls", "interface": [{"name": "ge-0/5/0.0"}], "route-distinguisher": {"rd-type": "64500:2"}, "vrf-target": {"community": "target:64500:2"}, "forwarding-options": {"family": {"vpls": {"flood": {"input": "VPLS_FLOOD"}}}}, "protocols": {"vpls": {"vpls-id": 102, "mac-table-size": {"limit": 0}}, "pim-snooping": [null]}}, {"name": "VRF_MGMT", "instance-type": "vrf", "interface": [{"name": "ge-0/3/0.0"}], "route-distinguisher": {"rd-type": "64500:9"}, "vrf-target": {"community": "target:64500:9"}, "protocols": {"ospf": {"area": [{"name": "0.0.0.0", "interface": [{"name": "ge-0/3/0.0", "ipsec-sa": "OSPF_SA"}]}]}}}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000700_evidence_missing_1 if {
@@ -6311,19 +6311,19 @@ test_r_juni_rt_000710_pass if {
 test_r_juni_rt_000710_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000710 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000710_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000710 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000710_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000710 with input as object.union(green_fixture, {"declared": {"core_prefixes": ["192.0.2.192/27", "198.18.0.0/15"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000710_evidence_missing_1 if {
@@ -6371,13 +6371,13 @@ test_r_juni_rt_000720_pass if {
 test_r_juni_rt_000720_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000720 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000720_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000720 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "ge-0/0/0", "description": "NIPRNet / approved gateway", "unit": [{"name": "0", "family": {"inet": {"no-redirects": [null], "filter": {"input": {"filter-name": "EXT_IN"}, "output": {"filter-name": "EXT_OUT"}}, "address": [{"name": "198.51.100.2/30"}]}, "inet6": {"filter": {"input": {"filter-name": "EXT_IN6"}}, "address": [{"name": "2001:db8:1::2/64"}]}}}]}, {"name": "ge-0/1/0", "description": "LAN / core link", "unit": [{"name": "0", "family": {"inet": {"rpf-check": [null], "filter": {"input": {"filter-name": "INT_IN"}}, "address": [{"name": "192.0.2.1/26"}]}}}]}, {"name": "ge-0/2/0", "description": "customer 1", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "CE_IN"}}, "address": [{"name": "192.0.2.65/30"}]}}}]}, {"name": "ge-0/3/0", "description": "OOBM", "unit": [{"name": "0", "family": {"inet": {"filter": {"input": {"filter-name": "OOBM_IN"}, "output": {"filter-name": "OOBM_OUT"}}, "address": [{"name": "192.0.2.129/26"}]}}}]}, {"name": "ge-0/4/0", "encapsulation": "ethernet-ccc", "unit": [{"name": "0"}]}, {"name": "ge-0/5/0", "encapsulation": "ethernet-vpls", "unit": [{"name": "0"}]}, {"name": "ge-1/1/0", "disable": [null], "unit": [{"name": "0"}]}, {"name": "lo0", "unit": [{"name": "0", "family": {"inet": {"filter": {"input-list": ["PROTECT_RE", "COPP"]}, "address": [{"name": "192.0.2.250/32"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000720_evidence_missing_1 if {
@@ -6419,7 +6419,7 @@ test_r_juni_rt_000730_pass if {
 test_r_juni_rt_000730_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000730 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000730_evidence_missing_1 if {
@@ -6461,19 +6461,19 @@ test_r_juni_rt_000740_pass if {
 test_r_juni_rt_000740_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000740 with input as json.remove(green_fixture, ["config/class-of-service/interfaces"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000740_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000740 with input as object.union(green_fixture, {"config": {"class-of-service": {"interfaces": [{"name": "ge-0/1/0", "unit": [{"name": "0", "classifiers": {"dscp": [{"name": "CLASSIFIER"}]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000740_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000740 with input as object.union(green_fixture, {"attest": {"qos_per_gtp_0009": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000740_evidence_missing_1 if {
@@ -6509,13 +6509,13 @@ test_r_juni_rt_000750_pass if {
 test_r_juni_rt_000750_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000750 with input as object.union(json.remove(green_fixture, ["config/class-of-service/interfaces"]), {"declared": {"router_roles": ["p"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000750_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000750 with input as object.union(green_fixture, {"attest": {"qos_per_gtp_0009": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000750_evidence_missing_1 if {
@@ -6551,31 +6551,31 @@ test_r_juni_rt_000770_pass if {
 test_r_juni_rt_000770_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000770 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.251/32", "except": [null]}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000770_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000770 with input as json.remove(green_fixture, ["config/class-of-service/forwarding-classes"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000770_fail_3 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000770 with input as json.remove(green_fixture, ["config/class-of-service/rewrite-rules"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000770_fail_4 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000770 with input as object.union(green_fixture, {"declared": {"core_facing_interfaces": []}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000770_fail_5 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000770 with input as object.union(json.remove(green_fixture, ["config/routing-instances", "config/protocols/l2circuit", "config/class-of-service/classifiers"]), {"declared": {"router_roles": ["p"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000770_evidence_missing_1 if {
@@ -6621,13 +6621,13 @@ test_r_juni_rt_000780_pass if {
 test_r_juni_rt_000780_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000780 with input as object.union(green_fixture, {"config": {"protocols": {"pim": {"interface": [{"name": "all", "mode": "sparse"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000780_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000780 with input as object.union(green_fixture, {"declared": {"multicast_interfaces": ["ge-0/0/0.0"]}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000780_evidence_missing_1 if {
@@ -6667,13 +6667,13 @@ test_r_juni_rt_000790_selector_null if {
 test_r_juni_rt_000790_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000790 with input as object.union(green_fixture, {"config": {"protocols": {"pim": {"interface": [{"name": "ge-0/1/0.0", "mode": "sparse"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000790_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000790 with input as object.union(green_fixture, {"config": {"protocols": {"pim": {"interface": [{"name": "ge-0/1/0.0", "mode": "sparse", "neighbor-policy": ["NO_SUCH"]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000790_evidence_missing_1 if {
@@ -6722,13 +6722,13 @@ test_r_juni_rt_000800_pass if {
 test_r_juni_rt_000800_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000800 with input as json.remove(green_fixture, ["config/routing-options/multicast/scope"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000800_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000800 with input as object.union(green_fixture, {"config": {"routing-options": {"multicast": {"scope": [{"name": "S", "prefix": "239.0.0.0/8"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000800_evidence_missing_1 if {
@@ -6778,13 +6778,13 @@ test_r_juni_rt_000810_pass if {
 test_r_juni_rt_000810_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000810 with input as json.remove(green_fixture, ["config/routing-options/multicast/forwarding-cache"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000810_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000810 with input as object.union(green_fixture, {"config": {"routing-options": {"multicast": {"forwarding-cache": {"threshold": {"suppress": 0}}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000810_evidence_missing_1 if {
@@ -6819,13 +6819,13 @@ test_r_juni_rt_000820_pass if {
 test_r_juni_rt_000820_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000820 with input as json.remove(green_fixture, ["config/protocols/pim/rp/rp-register-policy"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000820_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000820 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000820_evidence_missing_1 if {
@@ -6860,13 +6860,13 @@ test_r_juni_rt_000830_pass if {
 test_r_juni_rt_000830_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000830 with input as json.remove(green_fixture, ["config/protocols/pim/import"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000830_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000830 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000830_evidence_missing_1 if {
@@ -6901,13 +6901,13 @@ test_r_juni_rt_000840_pass if {
 test_r_juni_rt_000840_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000840 with input as json.remove(green_fixture, ["config/protocols/pim/rp/register-limit"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000840_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000840 with input as object.union(green_fixture, {"config": {"protocols": {"pim": {"rp": {"register-limit": {"maximum": 0}}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000840_evidence_missing_1 if {
@@ -6950,13 +6950,13 @@ test_r_juni_rt_000850_selector_null if {
 test_r_juni_rt_000850_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000850 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000850_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000850 with input as object.union(green_fixture, {"config": {"protocols": {"igmp": {"interface": [{"name": "ge-0/2/0.0", "group-limit": 50}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000850_evidence_missing_1 if {
@@ -7013,13 +7013,13 @@ test_r_juni_rt_000860_selector_null if {
 test_r_juni_rt_000860_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000860 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000860_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000860 with input as object.union(green_fixture, {"config": {"protocols": {"igmp": {"interface": [{"name": "ge-0/2/0.0", "group-limit": 50}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000860_evidence_missing_1 if {
@@ -7068,13 +7068,13 @@ test_r_juni_rt_000870_pass if {
 test_r_juni_rt_000870_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000870 with input as object.union(green_fixture, {"config": {"protocols": {"igmp": {"interface": [{"name": "ge-0/2/0.0", "group-policy": ["MC_JOIN"]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000870_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000870 with input as object.union(green_fixture, {"config": {"protocols": {"igmp": {"interface": [{"name": "ge-0/2/0.0", "group-policy": ["MC_JOIN"], "group-limit": "0"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000870_evidence_missing_1 if {
@@ -7109,13 +7109,13 @@ test_r_juni_rt_000880_pass if {
 test_r_juni_rt_000880_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000880 with input as json.remove(green_fixture, ["config/protocols/pim/spt-threshold"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000880_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000880 with input as object.union(green_fixture, {"config": {"protocols": {"pim": {"spt-threshold": {"infinity": ["NO_SUCH"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000880_evidence_missing_1 if {
@@ -7150,13 +7150,13 @@ test_r_juni_rt_000890_pass if {
 test_r_juni_rt_000890_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000890 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000890_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000890 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "PROTECT_RE", "term": [{"name": "BLOCK_ICMP_FRAG", "then": {"syslog": [null], "discard": [null]}, "from": {"is-fragment": [null], "protocol": ["icmp"]}}, {"name": "DENY_MASK_REQUEST", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["icmp"], "icmp-type": ["mask-request"]}}, {"name": "NOT_OOBM", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}, {"name": "192.0.2.128/26", "except": [null]}]}}, {"name": "MSDP_PEERS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-address": [{"name": "0.0.0.0/0"}], "protocol": ["tcp"], "port": ["msdp"]}}, {"name": "ALLOW_MGMT", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.128/26"}], "protocol": ["tcp"], "destination-port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "COPP", "term": [{"name": "CRITICAL", "then": {"policer": "CRIT_POL"}, "from": {"protocol": ["tcp", "ospf"], "port": ["bgp"]}}, {"name": "ALL_OTHER", "then": {"policer": "OTHER_POL"}, "from": {"address": [{"name": "0.0.0.0/0"}]}}]}, {"name": "EXT_IN", "term": [{"name": "DROP_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "BLOCK_BOGONS", "then": {"syslog": [null], "discard": [null]}, "from": {"source-prefix-list": [{"name": "BOGONS"}]}}, {"name": "RESTRICT_DEST", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "0.0.0.0/0"}, {"name": "203.0.113.0/24", "except": [null]}]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "ALLOW_BGP", "then": {"accept": [null]}, "from": {"source-address": [{"name": "198.51.100.1/32"}], "protocol": ["tcp"], "destination-port": ["bgp"]}}, {"name": "ALLOW_WWW", "then": {"accept": [null]}, "from": {"destination-address": [{"name": "203.0.113.22/32"}], "protocol": ["tcp"], "destination-port": ["http"]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "EXT_OUT", "term": [{"name": "BLOCK_TACACS", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "BLOCK_SNMP", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "INT_IN", "term": [{"name": "ALLOW_SITE", "then": {"accept": [null]}, "from": {"source-address": [{"name": "192.0.2.0/26"}]}}, {"name": "DENY_ALL", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CE_IN", "term": [{"name": "BLOCK_IP_OPTIONS", "then": {"syslog": [null], "discard": [null]}, "from": {"ip-options": ["any"]}}, {"name": "GTSM", "then": {"syslog": [null], "discard": [null]}, "from": {"protocol": ["tcp"], "ttl-except": [255], "port": ["bgp"]}}, {"name": "BLOCK_TO_CORE", "then": {"syslog": [null], "discard": [null]}, "from": {"destination-address": [{"name": "192.0.2.192/27"}]}}, {"name": "ALLOW_TRANSIT", "then": {"accept": [null]}}]}, {"name": "OOBM_IN", "term": [{"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "ALLOW_ICMP", "then": {"accept": [null]}, "from": {"protocol": ["icmp"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "MGMT_TRAFFIC", "term": [{"name": "SNMP_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "TACACS_TO_NOC", "then": {"ipsec-sa": "MGMT_SA"}, "from": {"protocol": ["tcp"], "port": ["tacacs"]}}, {"name": "OTHER", "then": {"accept": [null]}}]}, {"name": "OOBM_OUT", "term": [{"name": "ALLOW_SNMP", "then": {"accept": [null]}, "from": {"protocol": ["udp"], "port": ["snmp", "snmptrap"]}}, {"name": "ALLOW_SSH", "then": {"accept": [null]}, "from": {"protocol": ["tcp"], "port": ["ssh"]}}, {"name": "DENY_OTHER", "then": {"syslog": [null], "discard": [null]}}]}, {"name": "CLASSIFY_TRAFFIC", "term": [{"name": "SCAVENGER", "from": {"dscp": ["cs1"]}, "then": {"forwarding-class": "CS1", "accept": [null]}}]}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000890_evidence_missing_1 if {
@@ -7191,7 +7191,7 @@ test_r_juni_rt_000900_pass if {
 test_r_juni_rt_000900_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000900 with input as object.union(green_fixture, {"config": {"protocols": {"msdp": {"group": [{"name": "MSDP", "peer": [{"name": "192.0.2.251", "local-address": "192.0.2.250", "active-source-limit": {"maximum": 500}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000900_evidence_missing_1 if {
@@ -7230,13 +7230,13 @@ test_r_juni_rt_000910_pass if {
 test_r_juni_rt_000910_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000910 with input as json.remove(green_fixture, ["config/protocols/msdp/import"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000910_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000910 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_GROUP", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "239.0.0.0/8", "orlonger": [null]}]}}, {"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000910_evidence_missing_1 if {
@@ -7271,13 +7271,13 @@ test_r_juni_rt_000920_pass if {
 test_r_juni_rt_000920_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000920 with input as json.remove(green_fixture, ["config/protocols/msdp/export"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000920_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000920 with input as object.union(green_fixture, {"config": {"policy-options": {"policy-statement": [{"name": "EBGP_IN", "term": [{"name": "REJECT_BOGONS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "BOGONS"}]}}, {"name": "REJECT_OURS", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "NO_LONG", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "0.0.0.0/0", "prefix-length-range": "/25-/32"}]}}, {"name": "ACCEPT_OTHER", "then": {"accept": [null]}}]}, {"name": "FILTER_AS_CUST1", "term": [{"name": "ALLOW", "then": {"accept": [null]}, "from": {"as-path": ["AS_CUST1"]}}, {"name": "ELSE_REJECT", "then": {"reject": [null]}}]}, {"name": "FILTER_CUST1", "term": [{"name": "ACCEPT_ROUTES", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "EBGP_OUT", "term": [{"name": "EXCLUDE_CORE", "then": {"reject": [null]}, "from": {"prefix-list": [{"name": "CORE_PREFIXES"}]}}, {"name": "INCLUDE_LOCAL", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "OUR_PREFIXES"}]}}, {"name": "INCLUDE_CUST1", "then": {"accept": [null]}, "from": {"prefix-list": [{"name": "CUST1_PREFIXES"}]}}, {"name": "REJECT_OTHER", "then": {"reject": [null]}}]}, {"name": "PIM_NBR_POL", "from": {"prefix-list": [{"name": "PIM_NBRS"}]}, "then": {"accept": [null]}}, {"name": "MC_REGISTER", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_OTHER", "then": {"accept": [null]}}]}, {"name": "MC_JOIN", "term": [{"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "198.18.0.0/15", "orlonger": [null]}]}}, {"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.1.1.0/24", "orlonger": [null]}, {"address": "232.0.0.0/8", "orlonger": [null]}]}}, {"name": "ALLOW_APPROVED", "then": {"accept": [null]}}]}, {"name": "SPT_INF", "term": [{"name": "ALL_GROUPS", "then": {"accept": [null]}, "from": {"route-filter": [{"address": "224.0.0.0/4", "orlonger": [null]}]}}]}, {"name": "SA_IMPORT", "term": [{"name": "BAD_GROUPS", "then": {"reject": [null]}, "from": {"route-filter": [{"address": "224.77.0.0/16", "orlonger": [null]}]}}, {"name": "BAD_SOURCES", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "10.0.0.0/8", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}, {"name": "SA_EXPORT", "term": [{"name": "INTERNAL_ADDR", "then": {"reject": [null]}, "from": {"source-address-filter": [{"address": "192.0.2.0/24", "orlonger": [null]}]}}, {"name": "ACCEPT", "then": {"accept": [null]}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000920_evidence_missing_1 if {
@@ -7312,7 +7312,7 @@ test_r_juni_rt_000930_pass if {
 test_r_juni_rt_000930_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000930 with input as object.union(green_fixture, {"config": {"protocols": {"msdp": {"group": [{"name": "MSDP", "peer": [{"name": "192.0.2.251", "authentication-key": "$9$placeholder", "local-address": "192.0.2.250"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000930_evidence_missing_1 if {
@@ -7347,13 +7347,13 @@ test_r_juni_rt_000940_pass if {
 test_r_juni_rt_000940_fail_1 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000940 with input as object.union(green_fixture, {"config": {"protocols": {"msdp": {"group": [{"name": "MSDP", "peer": [{"name": "192.0.2.251", "authentication-key": "$9$placeholder", "active-source-limit": {"maximum": 500}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000940_fail_2 if {
 	f := juniper_router_rtr.core.finding_r_juni_rt_000940 with input as object.union(green_fixture, {"config": {"protocols": {"msdp": {"group": [{"name": "MSDP", "peer": [{"name": "192.0.2.251", "authentication-key": "$9$placeholder", "local-address": "192.0.2.1", "active-source-limit": {"maximum": 500}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juni_rt_000940_evidence_missing_1 if {

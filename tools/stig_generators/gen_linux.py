@@ -48,7 +48,8 @@ FIPS_SSH_MACS = "hmac-sha2-512,hmac-sha2-256"
 
 # semantic logic → (rego body lines builder, fixture contribution)
 def pkg_absent(p):
-    return ([f'not "{p}" in input.packages'], {})
+    # an absence is only shown by an inventory that was collected: a list of package names, never empty on a host
+    return (['is_array(input.packages)', 'count(input.packages) > 0', 'every n in input.packages { is_string(n) }', f'not "{p}" in input.packages'], {})
 def pkg_present(p):
     return ([f'"{p}" in input.packages'], ("packages", p))
 def sshd(k, v):

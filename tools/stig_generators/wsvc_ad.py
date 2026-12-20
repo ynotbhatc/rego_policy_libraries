@@ -64,6 +64,8 @@ FOREST_HELPERS = r'''
 _ds_heuristics_ok(ds) if {
 	is_object(ds)
 	object.get(ds, "dsHeuristics", null) == null
+	some v in ds
+	v != null
 }
 
 _ds_heuristics_ok(ds) if {

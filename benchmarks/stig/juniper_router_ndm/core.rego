@@ -56,6 +56,141 @@ import rego.v1
 # evidence present: the value exists at the path (an explicit null counts as not collected)
 _collected(path) if object.get(input, path, null) != null
 
+# ── readability of input.config: one document-level gate. Every status below depends on it, so an unreadable
+# configuration leaves no rule Not_a_Finding or Not_Applicable, absence rules and Not_Applicable clauses included.
+# Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
+# boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
+# a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
+_config_readable if {
+	is_object(input.config)
+	count(_unreadable_paths) == 0
+}
+
+# a config that is present but is not an object (a string, a list) is itself unreadable; an absent or null config is
+# "evidence missing" in every rule
+_unreadable_paths contains "config" if {
+	c := object.get(input, "config", null)
+	c != null
+	not is_object(c)
+}
+
+_unreadable_paths contains _cfg_path(p, k) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	is_object(x)
+	some k, v in x
+	_unreadable_member(k, v)
+}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	is_array(x)
+	some i, v in x
+	_unreadable_element(x, v)
+}
+
+_unreadable_member(_, v) if v == null
+
+_unreadable_member(k, v) if {
+	is_boolean(v)
+	k != "inactive"
+}
+
+_unreadable_member(k, v) if {
+	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
+	not _ident_ok(v)
+}
+
+_unreadable_member("key", v) if {
+	not is_array(v)
+	not is_object(v)
+	not _ident_ok(v)
+}
+
+_unreadable_member("key", v) if v == {}
+
+_unreadable_member("key", v) if v == []
+
+_unreadable_element(x, v) if {
+	v == null
+	count(x) != 1
+}
+
+_unreadable_element(_, v) if is_boolean(v)
+
+_unreadable_element(_, v) if v == ""
+
+_unreadable_element(_, v) if {
+	is_object(v)
+	not _cfg_has_value(v)
+}
+
+_unreadable_element(x, v) if {
+	v != null
+	not is_object(v)
+	some w in x
+	is_object(w)
+}
+
+_ident_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
+# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
+# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
+# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
+_value_list_keys := {"authentication-order", "destination-address", "member", "source-address", "trusted-key"}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	count(p) > 0
+	p[count(p) - 1] in _value_list_keys
+	is_array(x)
+	some i, v in x
+	not _value_ok(v)
+}
+
+_value_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+_value_ok(v) if is_number(v)
+
+_value_ok(v) if {
+	is_object(v)
+	_ident_ok(object.get(v, "name", null))
+}
+
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "list_name", null))
+}
+
+# route-filter and source-address-filter entries carry their prefix as "address"
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "address", null))
+}
+
+_ident_ok(v) if is_number(v)
+
+# an object has a leaf that is not null
+_cfg_has_value(v) if {
+	walk(v, [_, y])
+	not is_object(y)
+	not is_array(y)
+	y != null
+}
+
+_cfg_path(p, k) := concat(".", array.concat([sprintf("%v", [s]) | some s in p], [sprintf("%v", [k])]))
+
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
@@ -617,11 +752,18 @@ r_juni_nd_000010 if {
 	_n(["system", "services", "ssh", "connection-limit"]) >= 1
 }
 
-status_r_juni_nd_000010 := "Not_a_Finding" if r_juni_nd_000010
+status_r_juni_nd_000010 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000010
 
 else := "Open"
 
-detail_r_juni_nd_000010 := "JUNI-ND-000010: Not_a_Finding" if r_juni_nd_000010
+detail_r_juni_nd_000010 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000010", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000010: Not_a_Finding" if r_juni_nd_000010
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000010", concat(", ", missing_r_juni_nd_000010)]) if count(missing_r_juni_nd_000010) > 0
 
@@ -648,11 +790,18 @@ r_juni_nd_000090 if {
 	_some_dest_logs("change-log")
 }
 
-status_r_juni_nd_000090 := "Not_a_Finding" if r_juni_nd_000090
+status_r_juni_nd_000090 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000090
 
 else := "Open"
 
-detail_r_juni_nd_000090 := "JUNI-ND-000090: Not_a_Finding" if r_juni_nd_000090
+detail_r_juni_nd_000090 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000090", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000090: Not_a_Finding" if r_juni_nd_000090
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000090", concat(", ", missing_r_juni_nd_000090)]) if count(missing_r_juni_nd_000090) > 0
 
@@ -679,11 +828,18 @@ r_juni_nd_000100 if {
 	_some_dest_logs("change-log")
 }
 
-status_r_juni_nd_000100 := "Not_a_Finding" if r_juni_nd_000100
+status_r_juni_nd_000100 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000100
 
 else := "Open"
 
-detail_r_juni_nd_000100 := "JUNI-ND-000100: Not_a_Finding" if r_juni_nd_000100
+detail_r_juni_nd_000100 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000100", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000100: Not_a_Finding" if r_juni_nd_000100
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000100", concat(", ", missing_r_juni_nd_000100)]) if count(missing_r_juni_nd_000100) > 0
 
@@ -710,11 +866,18 @@ r_juni_nd_000110 if {
 	_some_dest_logs("change-log")
 }
 
-status_r_juni_nd_000110 := "Not_a_Finding" if r_juni_nd_000110
+status_r_juni_nd_000110 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000110
 
 else := "Open"
 
-detail_r_juni_nd_000110 := "JUNI-ND-000110: Not_a_Finding" if r_juni_nd_000110
+detail_r_juni_nd_000110 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000110", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000110: Not_a_Finding" if r_juni_nd_000110
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000110", concat(", ", missing_r_juni_nd_000110)]) if count(missing_r_juni_nd_000110) > 0
 
@@ -741,11 +904,18 @@ r_juni_nd_000120 if {
 	_some_dest_logs("change-log")
 }
 
-status_r_juni_nd_000120 := "Not_a_Finding" if r_juni_nd_000120
+status_r_juni_nd_000120 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000120
 
 else := "Open"
 
-detail_r_juni_nd_000120 := "JUNI-ND-000120: Not_a_Finding" if r_juni_nd_000120
+detail_r_juni_nd_000120 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000120", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000120: Not_a_Finding" if r_juni_nd_000120
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000120", concat(", ", missing_r_juni_nd_000120)]) if count(missing_r_juni_nd_000120) > 0
 
@@ -773,11 +943,18 @@ r_juni_nd_000140 if {
 	input.attest.lo0_filter_restricts_management_access == true
 }
 
-status_r_juni_nd_000140 := "Not_a_Finding" if r_juni_nd_000140
+status_r_juni_nd_000140 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000140
 
 else := "Open"
 
-detail_r_juni_nd_000140 := "JUNI-ND-000140: Not_a_Finding" if r_juni_nd_000140
+detail_r_juni_nd_000140 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000140", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000140: Not_a_Finding" if r_juni_nd_000140
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000140", concat(", ", missing_r_juni_nd_000140)]) if count(missing_r_juni_nd_000140) > 0
 
@@ -806,11 +983,18 @@ r_juni_nd_000150 if {
 	_n(["system", "login", "retry-options", "lockout-period"]) >= 15
 }
 
-status_r_juni_nd_000150 := "Not_a_Finding" if r_juni_nd_000150
+status_r_juni_nd_000150 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000150
 
 else := "Open"
 
-detail_r_juni_nd_000150 := "JUNI-ND-000150: Not_a_Finding" if r_juni_nd_000150
+detail_r_juni_nd_000150 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000150", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000150: Not_a_Finding" if r_juni_nd_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000150", concat(", ", missing_r_juni_nd_000150)]) if count(missing_r_juni_nd_000150) > 0
 
@@ -837,11 +1021,18 @@ r_juni_nd_000160 if {
 	_banner_ok(["system", "login", "message"])
 }
 
-status_r_juni_nd_000160 := "Not_a_Finding" if r_juni_nd_000160
+status_r_juni_nd_000160 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000160
 
 else := "Open"
 
-detail_r_juni_nd_000160 := "JUNI-ND-000160: Not_a_Finding" if r_juni_nd_000160
+detail_r_juni_nd_000160 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000160", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000160: Not_a_Finding" if r_juni_nd_000160
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000160", concat(", ", missing_r_juni_nd_000160)]) if count(missing_r_juni_nd_000160) > 0
 
@@ -868,11 +1059,18 @@ r_juni_nd_000210 if {
 	_some_dest_logs("change-log")
 }
 
-status_r_juni_nd_000210 := "Not_a_Finding" if r_juni_nd_000210
+status_r_juni_nd_000210 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000210
 
 else := "Open"
 
-detail_r_juni_nd_000210 := "JUNI-ND-000210: Not_a_Finding" if r_juni_nd_000210
+detail_r_juni_nd_000210 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000210", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000210: Not_a_Finding" if r_juni_nd_000210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000210", concat(", ", missing_r_juni_nd_000210)]) if count(missing_r_juni_nd_000210) > 0
 
@@ -899,11 +1097,18 @@ r_juni_nd_000250 if {
 	_some_dest_logs("authorization")
 }
 
-status_r_juni_nd_000250 := "Not_a_Finding" if r_juni_nd_000250
+status_r_juni_nd_000250 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000250
 
 else := "Open"
 
-detail_r_juni_nd_000250 := "JUNI-ND-000250: Not_a_Finding" if r_juni_nd_000250
+detail_r_juni_nd_000250 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000250", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000250: Not_a_Finding" if r_juni_nd_000250
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000250", concat(", ", missing_r_juni_nd_000250)]) if count(missing_r_juni_nd_000250) > 0
 
@@ -930,11 +1135,18 @@ r_juni_nd_000330 if {
 	_some_dest_logs("change-log")
 }
 
-status_r_juni_nd_000330 := "Not_a_Finding" if r_juni_nd_000330
+status_r_juni_nd_000330 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000330
 
 else := "Open"
 
-detail_r_juni_nd_000330 := "JUNI-ND-000330: Not_a_Finding" if r_juni_nd_000330
+detail_r_juni_nd_000330 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000330", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000330: Not_a_Finding" if r_juni_nd_000330
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000330", concat(", ", missing_r_juni_nd_000330)]) if count(missing_r_juni_nd_000330) > 0
 
@@ -960,11 +1172,18 @@ r_juni_nd_000380 if {
 	input.attest.audit_config_restricted_by_class == true
 }
 
-status_r_juni_nd_000380 := "Not_a_Finding" if r_juni_nd_000380
+status_r_juni_nd_000380 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000380
 
 else := "Open"
 
-detail_r_juni_nd_000380 := "JUNI-ND-000380: Not_a_Finding" if r_juni_nd_000380
+detail_r_juni_nd_000380 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000380", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000380: Not_a_Finding" if r_juni_nd_000380
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000380", concat(", ", missing_r_juni_nd_000380)]) if count(missing_r_juni_nd_000380) > 0
 
@@ -990,11 +1209,18 @@ r_juni_nd_000390 if {
 	input.attest.audit_deletion_restricted_by_class == true
 }
 
-status_r_juni_nd_000390 := "Not_a_Finding" if r_juni_nd_000390
+status_r_juni_nd_000390 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000390
 
 else := "Open"
 
-detail_r_juni_nd_000390 := "JUNI-ND-000390: Not_a_Finding" if r_juni_nd_000390
+detail_r_juni_nd_000390 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000390", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000390: Not_a_Finding" if r_juni_nd_000390
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000390", concat(", ", missing_r_juni_nd_000390)]) if count(missing_r_juni_nd_000390) > 0
 
@@ -1020,11 +1246,18 @@ r_juni_nd_000460 if {
 	input.attest.software_change_restricted_by_class == true
 }
 
-status_r_juni_nd_000460 := "Not_a_Finding" if r_juni_nd_000460
+status_r_juni_nd_000460 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000460
 
 else := "Open"
 
-detail_r_juni_nd_000460 := "JUNI-ND-000460: Not_a_Finding" if r_juni_nd_000460
+detail_r_juni_nd_000460 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000460", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000460: Not_a_Finding" if r_juni_nd_000460
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000460", concat(", ", missing_r_juni_nd_000460)]) if count(missing_r_juni_nd_000460) > 0
 
@@ -1055,11 +1288,18 @@ r_juni_nd_000470 if {
 	input.attest.enabled_services_operationally_required == true
 }
 
-status_r_juni_nd_000470 := "Not_a_Finding" if r_juni_nd_000470
+status_r_juni_nd_000470 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000470
 
 else := "Open"
 
-detail_r_juni_nd_000470 := "JUNI-ND-000470: Not_a_Finding" if r_juni_nd_000470
+detail_r_juni_nd_000470 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000470", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000470: Not_a_Finding" if r_juni_nd_000470
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000470", concat(", ", missing_r_juni_nd_000470)]) if count(missing_r_juni_nd_000470) > 0
 
@@ -1087,11 +1327,18 @@ r_juni_nd_000490 if {
 	_aaa_first
 }
 
-status_r_juni_nd_000490 := "Not_a_Finding" if r_juni_nd_000490
+status_r_juni_nd_000490 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000490
 
 else := "Open"
 
-detail_r_juni_nd_000490 := "JUNI-ND-000490: Not_a_Finding" if r_juni_nd_000490
+detail_r_juni_nd_000490 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000490", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000490: Not_a_Finding" if r_juni_nd_000490
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000490", concat(", ", missing_r_juni_nd_000490)]) if count(missing_r_juni_nd_000490) > 0
 
@@ -1118,11 +1365,18 @@ r_juni_nd_000530 if {
 	_subset_of(["system", "services", "ssh", "macs"], {"hmac-sha2-256", "hmac-sha2-512"})
 }
 
-status_r_juni_nd_000530 := "Not_a_Finding" if r_juni_nd_000530
+status_r_juni_nd_000530 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000530
 
 else := "Open"
 
-detail_r_juni_nd_000530 := "JUNI-ND-000530: Not_a_Finding" if r_juni_nd_000530
+detail_r_juni_nd_000530 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000530", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000530: Not_a_Finding" if r_juni_nd_000530
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000530", concat(", ", missing_r_juni_nd_000530)]) if count(missing_r_juni_nd_000530) > 0
 
@@ -1149,11 +1403,18 @@ r_juni_nd_000550 if {
 	_n(["system", "login", "password", "minimum-length"]) >= 15
 }
 
-status_r_juni_nd_000550 := "Not_a_Finding" if r_juni_nd_000550
+status_r_juni_nd_000550 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000550
 
 else := "Open"
 
-detail_r_juni_nd_000550 := "JUNI-ND-000550: Not_a_Finding" if r_juni_nd_000550
+detail_r_juni_nd_000550 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000550", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000550: Not_a_Finding" if r_juni_nd_000550
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000550", concat(", ", missing_r_juni_nd_000550)]) if count(missing_r_juni_nd_000550) > 0
 
@@ -1180,11 +1441,18 @@ r_juni_nd_000570 if {
 	_n(["system", "login", "password", "minimum-upper-cases"]) >= 1
 }
 
-status_r_juni_nd_000570 := "Not_a_Finding" if r_juni_nd_000570
+status_r_juni_nd_000570 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000570
 
 else := "Open"
 
-detail_r_juni_nd_000570 := "JUNI-ND-000570: Not_a_Finding" if r_juni_nd_000570
+detail_r_juni_nd_000570 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000570", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000570: Not_a_Finding" if r_juni_nd_000570
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000570", concat(", ", missing_r_juni_nd_000570)]) if count(missing_r_juni_nd_000570) > 0
 
@@ -1211,11 +1479,18 @@ r_juni_nd_000580 if {
 	_n(["system", "login", "password", "minimum-lower-cases"]) >= 1
 }
 
-status_r_juni_nd_000580 := "Not_a_Finding" if r_juni_nd_000580
+status_r_juni_nd_000580 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000580
 
 else := "Open"
 
-detail_r_juni_nd_000580 := "JUNI-ND-000580: Not_a_Finding" if r_juni_nd_000580
+detail_r_juni_nd_000580 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000580", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000580: Not_a_Finding" if r_juni_nd_000580
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000580", concat(", ", missing_r_juni_nd_000580)]) if count(missing_r_juni_nd_000580) > 0
 
@@ -1242,11 +1517,18 @@ r_juni_nd_000590 if {
 	_n(["system", "login", "password", "minimum-numerics"]) >= 1
 }
 
-status_r_juni_nd_000590 := "Not_a_Finding" if r_juni_nd_000590
+status_r_juni_nd_000590 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000590
 
 else := "Open"
 
-detail_r_juni_nd_000590 := "JUNI-ND-000590: Not_a_Finding" if r_juni_nd_000590
+detail_r_juni_nd_000590 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000590", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000590: Not_a_Finding" if r_juni_nd_000590
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000590", concat(", ", missing_r_juni_nd_000590)]) if count(missing_r_juni_nd_000590) > 0
 
@@ -1273,11 +1555,18 @@ r_juni_nd_000600 if {
 	_n(["system", "login", "password", "minimum-punctuations"]) >= 1
 }
 
-status_r_juni_nd_000600 := "Not_a_Finding" if r_juni_nd_000600
+status_r_juni_nd_000600 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000600
 
 else := "Open"
 
-detail_r_juni_nd_000600 := "JUNI-ND-000600: Not_a_Finding" if r_juni_nd_000600
+detail_r_juni_nd_000600 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000600", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000600: Not_a_Finding" if r_juni_nd_000600
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000600", concat(", ", missing_r_juni_nd_000600)]) if count(missing_r_juni_nd_000600) > 0
 
@@ -1304,11 +1593,18 @@ r_juni_nd_000710 if {
 	_idle_timeout_le(5)
 }
 
-status_r_juni_nd_000710 := "Not_a_Finding" if r_juni_nd_000710
+status_r_juni_nd_000710 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000710
 
 else := "Open"
 
-detail_r_juni_nd_000710 := "JUNI-ND-000710: Not_a_Finding" if r_juni_nd_000710
+detail_r_juni_nd_000710 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000710", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000710: Not_a_Finding" if r_juni_nd_000710
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000710", concat(", ", missing_r_juni_nd_000710)]) if count(missing_r_juni_nd_000710) > 0
 
@@ -1335,11 +1631,18 @@ r_juni_nd_000870 if {
 	_some_dest_logs("change-log")
 }
 
-status_r_juni_nd_000870 := "Not_a_Finding" if r_juni_nd_000870
+status_r_juni_nd_000870 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000870
 
 else := "Open"
 
-detail_r_juni_nd_000870 := "JUNI-ND-000870: Not_a_Finding" if r_juni_nd_000870
+detail_r_juni_nd_000870 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000870", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000870: Not_a_Finding" if r_juni_nd_000870
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000870", concat(", ", missing_r_juni_nd_000870)]) if count(missing_r_juni_nd_000870) > 0
 
@@ -1367,11 +1670,18 @@ r_juni_nd_000930 if {
 	_some_dest_logs("change-log")
 }
 
-status_r_juni_nd_000930 := "Not_a_Finding" if r_juni_nd_000930
+status_r_juni_nd_000930 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000930
 
 else := "Open"
 
-detail_r_juni_nd_000930 := "JUNI-ND-000930: Not_a_Finding" if r_juni_nd_000930
+detail_r_juni_nd_000930 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000930", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000930: Not_a_Finding" if r_juni_nd_000930
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000930", concat(", ", missing_r_juni_nd_000930)]) if count(missing_r_juni_nd_000930) > 0
 
@@ -1399,11 +1709,18 @@ r_juni_nd_000970 if {
 	input.attest.audit_storage_meets_org_requirements == true
 }
 
-status_r_juni_nd_000970 := "Not_a_Finding" if r_juni_nd_000970
+status_r_juni_nd_000970 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000970
 
 else := "Open"
 
-detail_r_juni_nd_000970 := "JUNI-ND-000970: Not_a_Finding" if r_juni_nd_000970
+detail_r_juni_nd_000970 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000970", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000970: Not_a_Finding" if r_juni_nd_000970
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000970", concat(", ", missing_r_juni_nd_000970)]) if count(missing_r_juni_nd_000970) > 0
 
@@ -1430,11 +1747,18 @@ r_juni_nd_000990 if {
 	_host_logs_any_at("critical")
 }
 
-status_r_juni_nd_000990 := "Not_a_Finding" if r_juni_nd_000990
+status_r_juni_nd_000990 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_000990
 
 else := "Open"
 
-detail_r_juni_nd_000990 := "JUNI-ND-000990: Not_a_Finding" if r_juni_nd_000990
+detail_r_juni_nd_000990 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-000990", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-000990: Not_a_Finding" if r_juni_nd_000990
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-000990", concat(", ", missing_r_juni_nd_000990)]) if count(missing_r_juni_nd_000990) > 0
 
@@ -1461,11 +1785,18 @@ r_juni_nd_001020 if {
 	count(_ntp_servers) >= 2
 }
 
-status_r_juni_nd_001020 := "Not_a_Finding" if r_juni_nd_001020
+status_r_juni_nd_001020 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001020
 
 else := "Open"
 
-detail_r_juni_nd_001020 := "JUNI-ND-001020: Not_a_Finding" if r_juni_nd_001020
+detail_r_juni_nd_001020 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001020", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001020: Not_a_Finding" if r_juni_nd_001020
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001020", concat(", ", missing_r_juni_nd_001020)]) if count(missing_r_juni_nd_001020) > 0
 
@@ -1492,11 +1823,18 @@ r_juni_nd_001030 if {
 	_tz_utc
 }
 
-status_r_juni_nd_001030 := "Not_a_Finding" if r_juni_nd_001030
+status_r_juni_nd_001030 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001030
 
 else := "Open"
 
-detail_r_juni_nd_001030 := "JUNI-ND-001030: Not_a_Finding" if r_juni_nd_001030
+detail_r_juni_nd_001030 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001030", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001030: Not_a_Finding" if r_juni_nd_001030
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001030", concat(", ", missing_r_juni_nd_001030)]) if count(missing_r_juni_nd_001030) > 0
 
@@ -1522,11 +1860,18 @@ r_juni_nd_001060 if {
 	input.attest.software_install_restricted_by_class == true
 }
 
-status_r_juni_nd_001060 := "Not_a_Finding" if r_juni_nd_001060
+status_r_juni_nd_001060 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001060
 
 else := "Open"
 
-detail_r_juni_nd_001060 := "JUNI-ND-001060: Not_a_Finding" if r_juni_nd_001060
+detail_r_juni_nd_001060 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001060", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001060: Not_a_Finding" if r_juni_nd_001060
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001060", concat(", ", missing_r_juni_nd_001060)]) if count(missing_r_juni_nd_001060) > 0
 
@@ -1561,13 +1906,20 @@ fna_r_juni_nd_001120 if {
 	not _snmp_used
 }
 
-status_r_juni_nd_001120 := "Not_Applicable" if fna_r_juni_nd_001120
+status_r_juni_nd_001120 := "Open" if not _config_readable
+
+else := "Not_Applicable" if fna_r_juni_nd_001120
 
 else := "Not_a_Finding" if r_juni_nd_001120
 
 else := "Open"
 
-detail_r_juni_nd_001120 := "JUNI-ND-001120: Not_Applicable — SNMP not configured: requirement not applicable" if fna_r_juni_nd_001120
+detail_r_juni_nd_001120 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001120", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001120: Not_Applicable — SNMP not configured: requirement not applicable" if fna_r_juni_nd_001120
 
 else := "JUNI-ND-001120: Not_a_Finding" if r_juni_nd_001120
 
@@ -1604,13 +1956,20 @@ fna_r_juni_nd_001130 if {
 	not _snmp_used
 }
 
-status_r_juni_nd_001130 := "Not_Applicable" if fna_r_juni_nd_001130
+status_r_juni_nd_001130 := "Open" if not _config_readable
+
+else := "Not_Applicable" if fna_r_juni_nd_001130
 
 else := "Not_a_Finding" if r_juni_nd_001130
 
 else := "Open"
 
-detail_r_juni_nd_001130 := "JUNI-ND-001130: Not_Applicable — SNMP not configured: requirement not applicable" if fna_r_juni_nd_001130
+detail_r_juni_nd_001130 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001130", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001130: Not_Applicable — SNMP not configured: requirement not applicable" if fna_r_juni_nd_001130
 
 else := "JUNI-ND-001130: Not_a_Finding" if r_juni_nd_001130
 
@@ -1645,11 +2004,18 @@ r_juni_nd_001140 if {
 	input.declared.ntp_fips_auth_unsupported == true
 }
 
-status_r_juni_nd_001140 := "Not_a_Finding" if r_juni_nd_001140
+status_r_juni_nd_001140 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001140
 
 else := "Open"
 
-detail_r_juni_nd_001140 := "JUNI-ND-001140: Not_a_Finding" if r_juni_nd_001140
+detail_r_juni_nd_001140 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001140", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001140: Not_a_Finding" if r_juni_nd_001140
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001140", concat(", ", missing_r_juni_nd_001140)]) if count(missing_r_juni_nd_001140) > 0
 
@@ -1676,11 +2042,18 @@ r_juni_nd_001190 if {
 	_subset_of(["system", "services", "ssh", "macs"], {"hmac-sha2-256", "hmac-sha2-512"})
 }
 
-status_r_juni_nd_001190 := "Not_a_Finding" if r_juni_nd_001190
+status_r_juni_nd_001190 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001190
 
 else := "Open"
 
-detail_r_juni_nd_001190 := "JUNI-ND-001190: Not_a_Finding" if r_juni_nd_001190
+detail_r_juni_nd_001190 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001190", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001190: Not_a_Finding" if r_juni_nd_001190
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001190", concat(", ", missing_r_juni_nd_001190)]) if count(missing_r_juni_nd_001190) > 0
 
@@ -1707,11 +2080,18 @@ r_juni_nd_001200 if {
 	_subset_of(["system", "services", "ssh", "ciphers"], {"aes128-ctr", "aes192-ctr", "aes256-ctr", "aes128-cbc", "aes192-cbc", "aes256-cbc", "aes128-gcm@openssh.com", "aes256-gcm@openssh.com"})
 }
 
-status_r_juni_nd_001200 := "Not_a_Finding" if r_juni_nd_001200
+status_r_juni_nd_001200 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001200
 
 else := "Open"
 
-detail_r_juni_nd_001200 := "JUNI-ND-001200: Not_a_Finding" if r_juni_nd_001200
+detail_r_juni_nd_001200 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001200", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001200: Not_a_Finding" if r_juni_nd_001200
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001200", concat(", ", missing_r_juni_nd_001200)]) if count(missing_r_juni_nd_001200) > 0
 
@@ -1739,11 +2119,18 @@ r_juni_nd_001210 if {
 	input.attest.copp_policers_appropriate == true
 }
 
-status_r_juni_nd_001210 := "Not_a_Finding" if r_juni_nd_001210
+status_r_juni_nd_001210 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001210
 
 else := "Open"
 
-detail_r_juni_nd_001210 := "JUNI-ND-001210: Not_a_Finding" if r_juni_nd_001210
+detail_r_juni_nd_001210 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001210", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001210: Not_a_Finding" if r_juni_nd_001210
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001210", concat(", ", missing_r_juni_nd_001210)]) if count(missing_r_juni_nd_001210) > 0
 
@@ -1770,11 +2157,18 @@ r_juni_nd_001230 if {
 	_some_dest_logs("change-log")
 }
 
-status_r_juni_nd_001230 := "Not_a_Finding" if r_juni_nd_001230
+status_r_juni_nd_001230 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001230
 
 else := "Open"
 
-detail_r_juni_nd_001230 := "JUNI-ND-001230: Not_a_Finding" if r_juni_nd_001230
+detail_r_juni_nd_001230 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001230", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001230: Not_a_Finding" if r_juni_nd_001230
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001230", concat(", ", missing_r_juni_nd_001230)]) if count(missing_r_juni_nd_001230) > 0
 
@@ -1801,11 +2195,18 @@ r_juni_nd_001240 if {
 	_some_dest_logs("change-log")
 }
 
-status_r_juni_nd_001240 := "Not_a_Finding" if r_juni_nd_001240
+status_r_juni_nd_001240 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001240
 
 else := "Open"
 
-detail_r_juni_nd_001240 := "JUNI-ND-001240: Not_a_Finding" if r_juni_nd_001240
+detail_r_juni_nd_001240 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001240", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001240: Not_a_Finding" if r_juni_nd_001240
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001240", concat(", ", missing_r_juni_nd_001240)]) if count(missing_r_juni_nd_001240) > 0
 
@@ -1832,11 +2233,18 @@ r_juni_nd_001250 if {
 	_some_dest_logs("authorization")
 }
 
-status_r_juni_nd_001250 := "Not_a_Finding" if r_juni_nd_001250
+status_r_juni_nd_001250 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001250
 
 else := "Open"
 
-detail_r_juni_nd_001250 := "JUNI-ND-001250: Not_a_Finding" if r_juni_nd_001250
+detail_r_juni_nd_001250 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001250", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001250: Not_a_Finding" if r_juni_nd_001250
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001250", concat(", ", missing_r_juni_nd_001250)]) if count(missing_r_juni_nd_001250) > 0
 
@@ -1864,11 +2272,18 @@ r_juni_nd_001260 if {
 	_some_dest_logs("interactive-commands")
 }
 
-status_r_juni_nd_001260 := "Not_a_Finding" if r_juni_nd_001260
+status_r_juni_nd_001260 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001260
 
 else := "Open"
 
-detail_r_juni_nd_001260 := "JUNI-ND-001260: Not_a_Finding" if r_juni_nd_001260
+detail_r_juni_nd_001260 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001260", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001260: Not_a_Finding" if r_juni_nd_001260
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001260", concat(", ", missing_r_juni_nd_001260)]) if count(missing_r_juni_nd_001260) > 0
 
@@ -1895,11 +2310,18 @@ r_juni_nd_001280 if {
 	_some_dest_logs("authorization")
 }
 
-status_r_juni_nd_001280 := "Not_a_Finding" if r_juni_nd_001280
+status_r_juni_nd_001280 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001280
 
 else := "Open"
 
-detail_r_juni_nd_001280 := "JUNI-ND-001280: Not_a_Finding" if r_juni_nd_001280
+detail_r_juni_nd_001280 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001280", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001280: Not_a_Finding" if r_juni_nd_001280
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001280", concat(", ", missing_r_juni_nd_001280)]) if count(missing_r_juni_nd_001280) > 0
 
@@ -1926,11 +2348,18 @@ r_juni_nd_001300 if {
 	count(_audit_hosts) >= 1
 }
 
-status_r_juni_nd_001300 := "Not_a_Finding" if r_juni_nd_001300
+status_r_juni_nd_001300 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001300
 
 else := "Open"
 
-detail_r_juni_nd_001300 := "JUNI-ND-001300: Not_a_Finding" if r_juni_nd_001300
+detail_r_juni_nd_001300 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001300", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001300: Not_a_Finding" if r_juni_nd_001300
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001300", concat(", ", missing_r_juni_nd_001300)]) if count(missing_r_juni_nd_001300) > 0
 
@@ -1958,11 +2387,18 @@ r_juni_nd_001340 if {
 	input.attest.audit_events_cover_local_list == true
 }
 
-status_r_juni_nd_001340 := "Not_a_Finding" if r_juni_nd_001340
+status_r_juni_nd_001340 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001340
 
 else := "Open"
 
-detail_r_juni_nd_001340 := "JUNI-ND-001340: Not_a_Finding" if r_juni_nd_001340
+detail_r_juni_nd_001340 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001340", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001340: Not_a_Finding" if r_juni_nd_001340
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001340", concat(", ", missing_r_juni_nd_001340)]) if count(missing_r_juni_nd_001340) > 0
 
@@ -1989,11 +2425,18 @@ r_juni_nd_001360 if {
 	_aaa_first_n(2)
 }
 
-status_r_juni_nd_001360 := "Not_a_Finding" if r_juni_nd_001360
+status_r_juni_nd_001360 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001360
 
 else := "Open"
 
-detail_r_juni_nd_001360 := "JUNI-ND-001360: Not_a_Finding" if r_juni_nd_001360
+detail_r_juni_nd_001360 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001360", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001360: Not_a_Finding" if r_juni_nd_001360
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001360", concat(", ", missing_r_juni_nd_001360)]) if count(missing_r_juni_nd_001360) > 0
 
@@ -2021,11 +2464,18 @@ r_juni_nd_001400 if {
 	count(_entries(["system", "archival", "configuration", "archive-sites"])) > 0
 }
 
-status_r_juni_nd_001400 := "Not_a_Finding" if r_juni_nd_001400
+status_r_juni_nd_001400 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001400
 
 else := "Open"
 
-detail_r_juni_nd_001400 := "JUNI-ND-001400: Not_a_Finding" if r_juni_nd_001400
+detail_r_juni_nd_001400 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001400", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001400: Not_a_Finding" if r_juni_nd_001400
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001400", concat(", ", missing_r_juni_nd_001400)]) if count(missing_r_juni_nd_001400) > 0
 
@@ -2053,11 +2503,18 @@ r_juni_nd_001430 if {
 	input.attest.pki_ca_profile_is_approved_provider == true
 }
 
-status_r_juni_nd_001430 := "Not_a_Finding" if r_juni_nd_001430
+status_r_juni_nd_001430 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001430
 
 else := "Open"
 
-detail_r_juni_nd_001430 := "JUNI-ND-001430: Not_a_Finding" if r_juni_nd_001430
+detail_r_juni_nd_001430 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001430", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001430: Not_a_Finding" if r_juni_nd_001430
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001430", concat(", ", missing_r_juni_nd_001430)]) if count(missing_r_juni_nd_001430) > 0
 
@@ -2084,11 +2541,18 @@ r_juni_nd_001440 if {
 	count(_audit_hosts) >= 2
 }
 
-status_r_juni_nd_001440 := "Not_a_Finding" if r_juni_nd_001440
+status_r_juni_nd_001440 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001440
 
 else := "Open"
 
-detail_r_juni_nd_001440 := "JUNI-ND-001440: Not_a_Finding" if r_juni_nd_001440
+detail_r_juni_nd_001440 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001440", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001440: Not_a_Finding" if r_juni_nd_001440
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001440", concat(", ", missing_r_juni_nd_001440)]) if count(missing_r_juni_nd_001440) > 0
 
@@ -2115,11 +2579,18 @@ r_juni_nd_001460 if {
 	_set(["system", "master-password"])
 }
 
-status_r_juni_nd_001460 := "Not_a_Finding" if r_juni_nd_001460
+status_r_juni_nd_001460 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001460
 
 else := "Open"
 
-detail_r_juni_nd_001460 := "JUNI-ND-001460: Not_a_Finding" if r_juni_nd_001460
+detail_r_juni_nd_001460 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001460", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001460: Not_a_Finding" if r_juni_nd_001460
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001460", concat(", ", missing_r_juni_nd_001460)]) if count(missing_r_juni_nd_001460) > 0
 
@@ -2145,11 +2616,18 @@ r_juni_nd_001470 if {
 	input.attest.junos_release_vendor_supported == true
 }
 
-status_r_juni_nd_001470 := "Not_a_Finding" if r_juni_nd_001470
+status_r_juni_nd_001470 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_juni_nd_001470
 
 else := "Open"
 
-detail_r_juni_nd_001470 := "JUNI-ND-001470: Not_a_Finding" if r_juni_nd_001470
+detail_r_juni_nd_001470 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUNI-ND-001470", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUNI-ND-001470: Not_a_Finding" if r_juni_nd_001470
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUNI-ND-001470", concat(", ", missing_r_juni_nd_001470)]) if count(missing_r_juni_nd_001470) > 0
 

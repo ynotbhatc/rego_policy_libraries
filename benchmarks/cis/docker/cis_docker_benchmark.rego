@@ -5218,6 +5218,16 @@ findings := [{
 	"remediation": "Apply the CIS Docker Benchmark v1.9.0 recommendation named in each violation; collect the missing facts where a violation reports evidence missing",
 }]
 
+# With no profile level sent nothing is known to be in scope: the recommendations were evaluated at Level 2 but none
+# counts as passed, so a report that is not compliant never states zero failed controls (PROFILE NOT SELECTED). A level
+# that was sent and is wrong already fails every Level 2 recommendation with its own finding.
+_failed_count := count(_applicable_ids) if {
+	_level_defaulted
+	not _level_invalid
+}
+
+else := count(_failed_ids)
+
 compliance_report := {
 	"benchmark": "CIS Docker Benchmark v1.9.0",
 	"version": "v1.9.0",
@@ -5227,8 +5237,8 @@ compliance_report := {
 	"standard_total_source": "CIS Docker Benchmark v1.9.0, recommendations counted from the CIS workbook",
 	"profile": {"level": _level, "level_defaulted": _level_defaulted, "mac_frameworks": sort([m | some m in _mac])},
 	"swarm_profile": swarm_profile,
-	"failed_controls": count(_failed_ids),
-	"passed_controls": count(_applicable_ids) - count(_failed_ids),
+	"failed_controls": _failed_count,
+	"passed_controls": count(_applicable_ids) - _failed_count,
 	"level_1": {"total": count(_level_ids(1)), "failed": count(_level_ids(1) & _failed_ids)},
 	"level_2": {"total": count(_level_ids(2)), "failed": count(_level_ids(2) & _failed_ids)},
 	"swarm": {"total": count(_swarm_ids), "failed": count(_swarm_ids & _failed_ids)},

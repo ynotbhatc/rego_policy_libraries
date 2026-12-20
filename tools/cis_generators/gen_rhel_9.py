@@ -246,6 +246,11 @@ def mnt_sep(path, extra_tmp=False):
 def mnt_opt(path, opt):
     # The option applies to the partition when it exists; the mount table is the collected fact
     # (the separate-partition recommendation fails on its own when the partition is missing).
+    # Why `not mounted(path)` is safe: mounts_collected needs a non-empty table of well-formed rows, not a "/" row (Ansible
+    # leaves out mounts whose device is not a path, so a ZFS or overlay root has none). A path that has no row is
+    # judged by its own recommendation (1.1.2.x.1, "must be its own filesystem", which is `mounted(path)` and fails
+    # without the row); CIS words the option recommendations for the case that a separate partition exists.
+    # tests/test_unassessed_evidence.rego proves, per distribution, that every such path has that sibling and that it fails.
     passes = [[f'not mounted({json.dumps(path)})'],
               [f'every m in mounts_at({json.dumps(path)}) {{ {json.dumps(opt)} in mount_opts(m) }}']]
     other = {"mount": "/", "fstype": "xfs", "options": "rw"}
@@ -609,10 +614,24 @@ kmod_unavailable(e) if {
 }
 
 # ── mounts ──
+# the mount table was collected: a non-empty list of rows, each with a mount point (an absolute path) and its options.
+# Ansible leaves out mounts whose device is not a path, so the root row is not required.
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
-	some m in input.ansible_facts.ansible_mounts
-	m.mount == "/"
+	count(input.ansible_facts.ansible_mounts) > 0
+	every m in input.ansible_facts.ansible_mounts { _mount_row_ok(m) }
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_string(m.options)
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_array(m.options)
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]

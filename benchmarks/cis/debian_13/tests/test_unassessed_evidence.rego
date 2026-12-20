@@ -48,3 +48,45 @@ test_section_removed_drops_every_control_that_reads_it if {
 	cut := data.cis_debian_13.main.compliance_report with input as object.remove(fixture, ["ansible_facts"])
 	full.passed_controls - cut.passed_controls == 26
 }
+
+# Ansible leaves out mounts whose device is not a path (a ZFS or overlay root): a mount table without a "/" row was
+# collected, and no control reports it as missing
+test_mount_table_without_a_root_row_is_collected if {
+	rows := [m | some m in fixture.ansible_facts.ansible_mounts; m.mount != "/"]
+	count(rows) > 0
+	inp := json.patch(fixture, [{"op": "replace", "path": "/ansible_facts/ansible_mounts", "value": rows}])
+	r := data.cis_debian_13.main.compliance_report with input as inp
+	every v in r.violations { not contains(v, "ansible_mounts not collected") }
+}
+
+test_mount_table_with_a_null_row_is_not_collected if {
+	rows := array.concat(fixture.ansible_facts.ansible_mounts, [null])
+	inp := json.patch(fixture, [{"op": "replace", "path": "/ansible_facts/ansible_mounts", "value": rows}])
+	r := data.cis_debian_13.main.compliance_report with input as inp
+	some v in r.violations
+	contains(v, "ansible_mounts not collected")
+}
+
+# every path whose option recommendations pass on `not mounted(path)` has a recommendation of its own that needs the
+# row ("must be its own filesystem"), and it fails when the mount table has no row for the path
+_own_filesystem := {
+	"/dev/shm": "1.1.2.2.1",
+	"/home": "1.1.2.3.1",
+	"/tmp": "1.1.2.1.1",
+	"/var": "1.1.2.4.1",
+	"/var/log": "1.1.2.6.1",
+	"/var/log/audit": "1.1.2.7.1",
+	"/var/tmp": "1.1.2.5.1",
+}
+
+test_every_path_without_a_mount_row_fails_its_own_filesystem_recommendation if {
+	count(_own_filesystem) > 0
+	every path, id in _own_filesystem {
+		rows := [m | some m in fixture.ansible_facts.ansible_mounts; m.mount != path]
+		count(rows) < count(fixture.ansible_facts.ansible_mounts)
+		inp := json.patch(fixture, [{"op": "replace", "path": "/ansible_facts/ansible_mounts", "value": rows}])
+		r := data.cis_debian_13.main.compliance_report with input as inp
+		some v in r.violations
+		startswith(v, concat("", [id, ": not met"]))
+	}
+}

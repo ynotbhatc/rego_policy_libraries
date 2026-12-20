@@ -118,6 +118,9 @@ status_r_ubtu_22_213015 := "Open" if not r_ubtu_22_213015
 default r_ubtu_22_215030 := false
 
 r_ubtu_22_215030 if {
+	is_array(input.packages)
+	count(input.packages) > 0
+	every n in input.packages { is_string(n) }
 	not "rsh-server" in input.packages
 }
 
@@ -136,6 +139,9 @@ status_r_ubtu_22_215030 := "Open" if not r_ubtu_22_215030
 default r_ubtu_22_215035 := false
 
 r_ubtu_22_215035 if {
+	is_array(input.packages)
+	count(input.packages) > 0
+	every n in input.packages { is_string(n) }
 	not "telnet" in input.packages
 }
 

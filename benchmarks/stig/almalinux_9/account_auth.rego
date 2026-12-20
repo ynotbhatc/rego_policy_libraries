@@ -31,7 +31,42 @@ default compliant := false
 # =============================================================================
 
 # evidence present: the value exists at the path (an explicit null counts as not collected)
-_collected(path) if object.get(input, path, null) != null
+_collected(path) if {
+	v := object.get(input, path, null)
+	v != null
+	_entries_filled(v)
+	_not_hollow(v)
+}
+
+# a non-empty object holds at least one value that is not null
+_not_hollow(v) if not is_object(v)
+
+_not_hollow(v) if count(v) == 0
+
+_not_hollow(v) if {
+	is_object(v)
+	walk(v, [_, x])
+	not is_object(x)
+	not is_array(x)
+	x != null
+}
+
+# a list holds no entry without a value: an entry whose every leaf is null (or that is empty) is a slot that was never filled
+_entries_filled(v) if not _has_empty_entry(v)
+
+_has_empty_entry(v) if {
+	walk(v, [p, x])
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _has_leaf(x)
+}
+
+_has_leaf(x) if {
+	walk(x, [_, y])
+	not is_object(y)
+	not is_array(y)
+	y != null
+}
 
 # the value at path as a trimmed string: a string as given, an integer number in decimal
 _str(path) := trim_space(v) if {
@@ -123,13 +158,22 @@ _path_entry_ok(e, home) if {
 # input.sudoers.lines: [{file, line}], the uncommented lines of /etc/sudoers and /etc/sudoers.d/*
 _p4_sudoers := [e | some e in input.sudoers.lines; is_string(e.line); is_string(e.file)]
 
-_p4_sudoers_collected if is_array(input.sudoers.lines)
+_p4_sudoers_collected if {
+	is_array(input.sudoers.lines)
+	every e in input.sudoers.lines {
+		is_string(e.line)
+		is_string(e.file)
+	}
+}
 
 # the sudoers entries whose line matches a (case-insensitive) pattern, as the check's grep -i returns them
 _p4_sudoers_matching(pattern) := [e | some e in _p4_sudoers; regex.match(pattern, e.line)]
 
 # input.pam_d[<file>]: the uncommented lines of /etc/pam.d/<file>, in file order
-_p4_pam(file) := [l | some l in input.pam_d[file]; is_string(l)] if is_array(input.pam_d[file])
+_p4_pam(file) := [l | some l in input.pam_d[file]] if {
+	is_array(input.pam_d[file])
+	every l in input.pam_d[file] { is_string(l) }
+}
 
 # a pam_faillock.so preauth line stands before every pam_unix.so line of the file
 _p4_faillock_preauth_first(file) if {

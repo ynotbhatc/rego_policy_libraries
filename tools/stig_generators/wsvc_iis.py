@@ -100,7 +100,11 @@ COMMON_HELPERS = r'''
 # ── IIS helpers ────────────────────────────────────────────────────────────────────────────────
 _feature(n) if n in {f | some f in input.iis.features}
 
-_features_collected if is_array(input.iis.features)
+_features_collected if {
+	is_array(input.iis.features)
+	count(input.iis.features) > 0
+	every f in input.iis.features { is_string(f) }
+}
 
 _aspnet_absent if {
 	_features_collected

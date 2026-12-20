@@ -175,6 +175,11 @@ def mnt_sep(path, extra_tmp=False):
 def mnt_opt(path, opt):
     # The option applies to the partition when it exists; the mount table is the collected fact
     # (the separate-partition recommendation fails on its own when the partition is missing).
+    # Why `not mounted(path)` is safe: mounts_collected needs a non-empty table of well-formed rows, not a "/" row (Ansible
+    # leaves out mounts whose device is not a path, so a ZFS or overlay root has none). A path that has no row is
+    # judged by its own recommendation (1.1.2.x.1, "must be its own filesystem", which is `mounted(path)` and fails
+    # without the row); CIS words the option recommendations for the case that a separate partition exists.
+    # tests/test_unassessed_evidence.rego proves, per distribution, that every such path has that sibling and that it fails.
     passes = [[f'not mounted({json.dumps(path)})'],
               [f'every m in mounts_at({json.dumps(path)}) {{ {json.dumps(opt)} in mount_opts(m) }}']]
     other = {"mount": "/", "fstype": "xfs", "options": "rw"}
@@ -477,10 +482,38 @@ kmod_unavailable(e) if {
 }
 
 # ── mounts ──
+# the mount table was collected: a non-empty list of rows, each with a mount point (an absolute path) and its options.
+# Ansible leaves out mounts whose device is not a path, so the root row is not required.
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
-	some m in input.ansible_facts.ansible_mounts
-	m.mount == "/"
+	count(input.ansible_facts.ansible_mounts) > 0
+	every m in input.ansible_facts.ansible_mounts { _mount_row_ok(m) }
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_string(m.options)
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_array(m.options)
+}
+
+# the last password change of an account is a number; the collector sends null for an account with no password aging
+# (a locked account, or one without a password: shadow(5) leaves the field empty)
+_shadow_last_change_ok(u) if is_number(u.last_change)
+
+_shadow_last_change_ok(u) if {
+	u.locked == true
+	object.get(u, "last_change", null) == null
+}
+
+_shadow_last_change_ok(u) if {
+	u.has_password == false
+	object.get(u, "last_change", null) == null
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -1090,8 +1123,8 @@ L["5.4.1.4"] = custom(['is_string(input.pam.encrypt_method)'], [['upper(input.pa
 L["5.4.1.5"] = shadow_rule(["pam", "inactive_days"], ['v >= 0', 'v <= 45'], 'u.inactive >= 0; u.inactive <= 45',
                            45, -1, {"inactive": 30}, "inactive")
 L["5.4.1.6"] = custom(
-    [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ is_number(u.last_change) }}'],
-    [[f'every u in {ref(SH)} {{ u.last_change <= today_days }}']], "user_group.shadow_entries",
+    [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ _shadow_last_change_ok(u) }}'],
+    [[f'every u in [u | some u in {ref(SH)}; is_number(u.last_change)] {{ u.last_change <= today_days }}']], "user_group.shadow_entries",
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 19000}]),
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 9999999}]), reads=[SH])
 PW = ["user_group", "passwd_content"]
