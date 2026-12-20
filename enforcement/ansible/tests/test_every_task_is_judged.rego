@@ -6,6 +6,7 @@ import rego.v1
 
 import data.aac.repo.hygiene
 import data.sentinel.ansible as sentinel
+import data.sentinel_ansible.main as bridge
 
 _play(extra) := {"plays": [object.union({"name": "Deploy", "hosts": "webservers"}, extra)]}
 
@@ -49,10 +50,10 @@ test_secret_is_denied_wherever_it_is if {
 }
 
 test_every_spelling_of_all_hosts_is_denied if {
-	every hosts in ["all", "ALL", "*", ["all"], ["web", "all"], "web,all", "web:all", true, "{{ target | default('all') }}", "{{ target | d(\"all\") }}", ["web,all"], "{{ target }}:all", "all[0:]", "all[:]", "*[0:-1]", "~.*", "~^.+$", ["web", "all[0:]"], "~(.*)", "**", "{{ target or 'all' }}", "{{ x if y else 'all' }}", "{{ 'all' if y else x }}", "{{ 'all' }}", "{{ groups['all'] }}", "{{ x }},{{ y | d('*') }}"] {
+	every hosts in ["all", "ALL", "*", ["all"], ["web", "all"], "web,all", "web:all", true, "{{ target | default('all') }}", "{{ target | d(\"all\") }}", ["web,all"], "{{ target }}:all", "all[0:]", "all[:]", "*[0:-1]", "~.*", "~^.+$", ["web", "all[0:]"], "~(.*)", "**", "{{ target or 'all' }}", "{{ x if y else 'all' }}", "{{ 'all' if y else x }}", "{{ 'all' }}", "{{ groups['all'] }}", "{{ x }},{{ y | d('*') }}", "{{ groups.all }}", "{{ groups['all'] | list }}", "{{ groups['all'] | sort | join(',') }}", "{{ (groups['all']) }}", "{{- groups.get('all') -}}", "{{ target | default(groups['all']) }}", "{{ target | default(groups['all'] | unique) | list }}", "{{ groups['all'] if y else 'web' }}", "{{ x or groups['all'] }}", "{{ groups['web'] + groups['all'] }}", "{{ groups['all'] + ['x'] }}", "{{ groups['all'][0:] }}"] {
 		_ids({"plays": [{"name": "p", "hosts": hosts}]}) == {"SENTINEL-ANS-002"}
 	}
-	every hosts in ["webservers", ["web", "db"], "all:&production", "all:!db", "*.example.com", "small", "{{ target }}", "{{ target | default('web') }}", "{{ target | d('web') }}", "all[0]", "all[0:5]", "all[1:]", "web[0:]", "~web.*", "~.*:!db", "{{ x | d('all') }}:!db", "{{ x or 'all' }}:&web", "{{ target or 'web' }}", "{{ grid('all') }}", "{{ groups['web'] }}", "{{ x if y == 'all' else 'web' }}", "~(web|db)"] {
+	every hosts in ["webservers", ["web", "db"], "all:&production", "all:!db", "*.example.com", "small", "{{ target }}", "{{ target | default('web') }}", "{{ target | d('web') }}", "all[0]", "all[0:5]", "all[1:]", "web[0:]", "~web.*", "~.*:!db", "{{ x | d('all') }}:!db", "{{ x or 'all' }}:&web", "{{ target or 'web' }}", "{{ grid('all') }}", "{{ groups['web'] }}", "{{ x if y == 'all' else 'web' }}", "~(web|db)", "{{ groups['all'] | first }}", "{{ groups['all'][0] }}", "{{ groups['all'] | difference(groups['db']) }}", "{{ groups['all'] | sort | first }}", "{{ (groups['all']) | random }}", "{{ groups['all'][0:5] }}", "{{ groups.all.0 }}", "{{ groups['all'] | select('match', 'web') | list }}", "{{ target | default(groups['all'] | first) }}", "{{ 'web' if 'x' in groups['all'] else 'db' }}", "{{ groups['allweb'] }}"] {
 		_ids({"plays": [{"name": "p", "hosts": hosts}]}) == set()
 	}
 }
@@ -69,6 +70,64 @@ test_unknown_environment_is_production if {
 test_import_playbook_needs_no_name if {
 	_ids({"plays": [{"import_playbook": "site.yml"}, {"ansible.builtin.import_playbook": "db.yml"}]}) == set()
 	_ids({"plays": [{"hosts": "web"}]}) == {"SENTINEL-ANS-001"}
+
+	# an entry that imports nothing is no import
+	every bad in [null, "", true] {
+		_ids({"plays": [{"import_playbook": bad}]}) == {"SENTINEL-ANS-000", "SENTINEL-ANS-001"}
+	}
+}
+
+# ── what cannot be read ──────────────────────────────────────────────────────
+test_no_input_document_is_denied if {
+	not sentinel.allow
+	not sentinel.result.allow
+	not bridge.compliant
+	not bridge.compliance_report.allow
+	not hygiene.compliant
+	every bad in [null, [], "", true, 1, [{}], {}, {"plays": null}] {
+		sentinel.allow == false with input as bad
+		sentinel.result.allow == false with input as bad
+		bridge.compliance_report.compliant == false with input as bad
+		bridge.compliance_report.allow == false with input as bad
+		hygiene.compliant == false with input as bad
+	}
+}
+
+test_play_without_hosts_is_denied if {
+	_ids({"plays": [{"name": "p"}]}) == {"SENTINEL-ANS-000"}
+	every bad in [null, "", " ", [], [null], ["web", ""], false, 7, {"web": 1}] {
+		_ids({"plays": [{"name": "p", "hosts": bad}]}) == {"SENTINEL-ANS-000"}
+	}
+}
+
+test_play_without_tasks_is_allowed_and_an_unreadable_one_is_not if {
+	every place in [{}, {"tasks": null}, {"tasks": []}, {"vars": null}, {"tags": null}, {"pre_tasks": null, "handlers": null}] {
+		_ids(_play(place)) == set()
+	}
+	every bad in [{"tasks": [{}]}, {"handlers": [{}]}, {"tasks": {}}, {"tasks": false}, {"tasks": [_in_block({})]}, {"tasks": [{"name": "t", "tags": ["a"], "vars": "x"}]}] {
+		"SENTINEL-ANS-000" in _ids(_play(bad))
+	}
+	every bad in [{"tasks": [{}]}, {"handlers": [{}]}, {"tasks": [_in_block({})]}] {
+		some v in _hygiene(bad)
+		startswith(v, "AAC-ANS-000")
+	}
+	_hygiene({"tasks": null, "handlers": []}) == set()
+}
+
+test_tags_that_are_no_tags if {
+	every tags in ["web", "web,db", ["web"], ["", "web"], [7]] {
+		_ids(_play({"tasks": [{"name": "t", "tags": tags}]})) == set()
+		_ids(_play({"tags": tags, "tasks": [{"name": "t"}]})) == set()
+	}
+	every tags in ["", " ", ",", [], [""], [" "]] {
+		_ids(_play({"tasks": [{"name": "t", "tags": tags}]})) == {"SENTINEL-ANS-004"}
+		_ids(_play({"tags": tags, "tasks": [{"name": "t"}]})) == {"SENTINEL-ANS-004"}
+	}
+	every tags in [7, true, {"a": 1}, [null], [{}]] {
+		"SENTINEL-ANS-000" in _ids(_play({"tasks": [{"name": "t", "tags": tags}]}))
+		"SENTINEL-ANS-000" in _ids(_play({"tags": tags, "tasks": [{"name": "t"}]}))
+	}
+	_ids(_play({"tasks": [{"name": "t", "block": null}]})) == {"SENTINEL-ANS-004"}
 }
 
 test_malformed_task_lists_are_denied if {

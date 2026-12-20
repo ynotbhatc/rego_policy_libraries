@@ -46,13 +46,19 @@ import rego.v1
 # PLAYBOOK SHAPE (SENTINEL-ANS-000)
 # =============================================================================
 
+# The input document, or {} when there is none or it is not an object: with no input document `input` is undefined, every
+# rule that reads it is undefined with it, and a gate without findings would answer allow.
+default _input := {}
+
+_input := input if is_object(input)
+
 violations contains msg if {
-	not is_array(object.get(input, "plays", null))
-	msg := sprintf("SENTINEL-ANS-000: Malformed playbook: input.plays must be a list of plays, got %v; nothing was evaluated", [_type(object.get(input, "plays", null))])
+	not is_array(object.get(_input, "plays", null))
+	msg := sprintf("SENTINEL-ANS-000: Malformed playbook: input.plays must be a list of plays, got %v; nothing was evaluated", [_type(object.get(_input, "plays", null))])
 }
 
 violations contains msg if {
-	some i, play in input.plays
+	some i, play in _input.plays
 	problem := _play_problems(play)[_]
 	msg := sprintf("SENTINEL-ANS-000: Malformed playbook: play [%v] %v", [i, problem])
 }
@@ -66,10 +72,13 @@ _play_problems(play) := {"is not a mapping"} if not is_object(play)
 _play_problems(play) := {p |
 	some p, bad in {
 		"has a name that is not a string": _set_and_not(play, "name", {"string"}),
+		"has no hosts (a pattern or a list of patterns)": _bad_hosts(play),
+		"has tags that are not text or a list of them": _bad_tags(object.get(play, "tags", null)),
 		"has vars that are not a mapping": _set_and_not(play, "vars", {"object"}),
 		"has tasks that are not a list": _bad_task_list(play),
-		"has a task that is not a mapping": _bad_task(play),
-		"has a task whose tags are not a string or a list": _bad_task_tags(play),
+		"has a task that is not a mapping, or is empty": _bad_task(play),
+		"has a task whose tags are not text or a list of them": _bad_task_tags(play),
+		"has a task whose vars are not a mapping": _bad_task_vars(play),
 	}
 	bad
 } if {
@@ -98,13 +107,56 @@ _bad_task_list(play) if {
 
 _bad_task(play) if {
 	some [_, _, task] in _tasks(play)
-	not is_object(task)
+	not _task_readable(task)
 } else := false
+
+_task_readable(task) if {
+	is_object(task)
+	count(task) > 0
+}
 
 _bad_task_tags(play) if {
 	some [_, _, task] in _tasks(play)
-	_set_and_not(task, "tags", {"string", "array"})
+	_bad_tags(object.get(task, "tags", null))
 } else := false
+
+_bad_task_vars(play) if {
+	some [_, _, task] in _tasks(play)
+	_set_and_not(task, "vars", {"object"})
+} else := false
+
+# one tag, text with commas between tags, or a list of them (a number in a list is a tag too)
+_bad_tags(tags) if {
+	not type_name(tags) in {"null", "string", "array"}
+} else if {
+	is_array(tags)
+	some tag in tags
+	not type_name(tag) in {"string", "number"}
+} else := false
+
+# Ansible refuses a play without hosts. Only an import_playbook entry has none. `hosts: true` is how some parsers read
+# "all"; SENTINEL-ANS-002 reports it.
+_bad_hosts(play) if {
+	not _is_import(play)
+	not _hosts_readable(object.get(play, "hosts", null))
+} else := false
+
+_hosts_readable(hosts) if _nonblank(hosts)
+
+_hosts_readable(hosts) if hosts == true
+
+_hosts_readable(hosts) if {
+	is_array(hosts)
+	count(hosts) > 0
+	every pattern in hosts {
+		_nonblank(pattern)
+	}
+}
+
+_nonblank(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
 
 # Every task of a play as [section, path, task]: those of each section and, inside blocks, at any depth.
 # A path is <section>, <n>, (block | rescue | always, <n>)*
@@ -137,7 +189,7 @@ _task_step(i, step) if {
 # =============================================================================
 
 violations contains msg if {
-	some i, play in input.plays
+	some i, play in _input.plays
 
 	# a null name is no name (`not play.name` is false for null)
 	not is_string(object.get(play, "name", null))
@@ -149,8 +201,8 @@ violations contains msg if {
 }
 
 violations contains msg if {
-	some play in input.plays
-	play.name == ""
+	some play in _input.plays
+	trim_space(play.name) == ""
 	msg := sprintf(
 		"SENTINEL-ANS-001: Play '%v' has an empty 'name' field",
 		[object.get(play, "name", "(unnamed)")],
@@ -159,15 +211,15 @@ violations contains msg if {
 
 # `- import_playbook: site.yml` is not a play: the plays of that file carry the names, and are judged with that file
 _is_import(entry) if {
-	some key in object.keys(entry)
-	key in {"import_playbook", "ansible.builtin.import_playbook"}
+	some key in ["import_playbook", "ansible.builtin.import_playbook"]
+	_nonblank(entry[key])
 }
 
 # The environments the production rules do not apply to. A name that is not here ("prod", "Production", a typing
 # error) is production.
 non_production_environments := {"development", "dev", "test", "testing", "qa", "uat", "staging", "stage", "sandbox", "lab"}
 
-_non_production if lower(trim_space(input.sentinel_environment)) in non_production_environments
+_non_production if lower(trim_space(_input.sentinel_environment)) in non_production_environments
 
 # =============================================================================
 # NO BARE 'all' HOSTS IN PRODUCTION
@@ -196,9 +248,23 @@ _patterns(text) := split(replace(regex.replace(plain, `(all|ALL|\*)\[0?:(-1)?\]`
 	plain := regex.replace(regex.replace(text, _template_of_every_host, "all"), `\{\{.*?\}\}`, "TEMPLATE")
 }
 
-# {{ x | default('all') }}, {{ x | d('all') }}, {{ x or 'all' }}, {{ x if y else 'all' }}, {{ 'all' if y else x }},
-# {{ groups['all'] }}
-_template_of_every_host := `(?i)\{\{-?(?:(?:[^}]|\}[^}])*?(?:\bor|\belse|\b(?:default|d)\s*\()[\s(]*['"](?:all|\*)['"]|[\s(]*['"](?:all|\*)['"]|(?:[^}]|\}[^}])*?\bgroups\s*(?:\.\s*all\b|\[\s*['"]all['"]|\.get\(\s*['"]all['"]))(?:[^}]|\}[^}])*\}\}`
+# {{ x | default('all') }}, {{ x | d('all') }}, {{ x or 'all' }}, {{ x if y else 'all' }}, {{ 'all' if y else x }}, and
+# the same with groups['all'] in place of 'all'. groups['all'] is a list: it is every host as it stands, or behind
+# filters that keep every element (_whole). An index or any other filter, groups['all'][0], groups['all'] | first,
+# groups['all'] | difference(...), takes some of them.
+_template_of_every_host := concat("", [
+	`(?i)\{\{-?(?:`,
+	_before, `['"](?:all|\*)['"]`, _rest,
+	`|`, _before, `groups\s*(?:\.\s*all\b|\[\s*['"]all['"]\s*\]|\.get\(\s*['"]all['"]\s*\))`, _whole, `(?:\s*\)`, _whole, `)*`,
+	`\s*(?:-|(?:\+|(?:if|else|or)\b)`, _rest, `)?)\}\}`,
+])
+
+_rest := `(?:[^}]|\}[^}])*`
+
+# the start of the template, or what makes the next value its result
+_before := `(?:(?:[^}]|\}[^}])*?(?:\bor|\belse|\+|\b(?:default|d|union)\s*\())?[\s(]*`
+
+_whole := `(?:\s*\[0?:\])?(?:\s*\|\s*(?:list|unique|sort|reverse|shuffle|flatten|map|join|string|default|d)\b(?:\s*\([^()]*\))?)*`
 
 # "all", "*" and the regular expression "~.*" are every host; an exclusion (!) or intersection (&) beside them is an explicit limit
 _pattern_is_all(patterns) if {
@@ -215,7 +281,7 @@ hosts_targets_all(hosts) if {
 }
 
 violations contains msg if {
-	some play in input.plays
+	some play in _input.plays
 	hosts_targets_all(play.hosts)
 
 	# Use sentinel_environment (not 'environment' which is an Ansible reserved keyword)
@@ -240,7 +306,7 @@ _all_vars(play) := {play.vars | is_object(play.vars)} | {task.vars |
 }
 
 violations contains msg if {
-	some play in input.plays
+	some play in _input.plays
 	some vars in _all_vars(play)
 	walk(vars, [path, var_value])
 	is_string(var_value)
@@ -261,7 +327,7 @@ violations contains msg if {
 # =============================================================================
 
 violations contains msg if {
-	some play in input.plays
+	some play in _input.plays
 	_no_tags(object.get(play, "tags", null))
 	some [section, path, task] in _tasks(play)
 	section != "handlers"
@@ -276,7 +342,7 @@ violations contains msg if {
 	)
 }
 
-_is_block(task) if "block" in object.keys(task)
+_is_block(task) if is_array(task.block)
 
 # a block around the task has tags
 _block_tagged(play, path) if {
@@ -286,10 +352,17 @@ _block_tagged(play, path) if {
 	not _no_tags(object.get(task, "tags", null))
 }
 
-# no tags: the key is absent, null, or an empty string or list
-_no_tags(tags) if tags == null
+# no tags: the key is absent or null, or there is no tag in the text or list
+_no_tags(tags) if not _some_tag(tags)
 
-_no_tags(tags) if count(tags) == 0
+_some_tag(tags) if {
+	some tag in _tag_list(tags)
+	trim_space(sprintf("%v", [tag])) != ""
+}
+
+_tag_list(tags) := split(tags, ",") if is_string(tags)
+
+_tag_list(tags) := tags if is_array(tags)
 
 # =============================================================================
 # ALLOW / RESULT

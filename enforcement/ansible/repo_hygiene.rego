@@ -187,6 +187,15 @@ violation contains msg if {
 	msg := sprintf("AAC-ANS-000: %s: play %d: %s[%d] is not a mapping (got %s) — it was not evaluated", [path_label, i, block, j, type_name(task)])
 }
 
+# `- {}` names no module: what the task does was lost. A play without tasks, or with `tasks:` left empty (null), is
+# valid in Ansible and changes nothing.
+violation contains msg if {
+	some i, play in _plays
+	some task in all_tasks(play)
+	task == {}
+	msg := sprintf("AAC-ANS-000: %s: play %d holds an empty task — it was not evaluated", [path_label, i])
+}
+
 violation contains msg if {
 	some i, play in _plays
 	some task in all_tasks(play)
