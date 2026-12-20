@@ -410,11 +410,15 @@ _kube_proxy_config_metrics_ok if object.get(input.kube_proxy.config, "metricsBin
 _kube_proxy_config_metrics_ok if _loopback_hostport(input.kube_proxy.config.metricsBindAddress)
 
 # ── files ────────────────────────────────────────────────────────────────────
-# a collected, non-empty file list (an empty list proves nothing)
+# a collected, non-empty file list (an empty list proves nothing). The rules pick entries by path, so an entry without one
+# would leave the check unseen: the list is then not collected.
 _files(g) := fs if {
 	fs := object.get(input, ["files", g], null)
 	is_array(fs)
 	count(fs) > 0
+	every x in fs {
+		_nonempty(x.path)
+	}
 }
 
 _base(p) := b if {
@@ -440,7 +444,10 @@ _pki_certs(g) := [x | some x in _files(g); is_string(x.path); endswith(x.path, "
 
 _pki_keys(g) := [x | some x in _files(g); is_string(x.path); endswith(x.path, ".key")]
 
-default _etcd_data_dir := "/var/lib/etcd"
+# --data-dir not given: the directory kubeadm uses. A --data-dir that is sent and cannot be read names no directory.
+_etcd_data_dir := "/var/lib/etcd" if not _component_flag_sent("etcd", "data-dir")
+
+_component_flag_sent(c, name) if count(_keys(c, name)) > 0
 
 _etcd_data_dir := d if {
 	d := trim_right(trim_space(_fl("etcd", "data-dir")), "/")

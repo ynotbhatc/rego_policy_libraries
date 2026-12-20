@@ -206,7 +206,7 @@ _named_list(m, name) := l if {
 	count(ks) == 1
 	l := m[ks[0]]
 	is_array(l)
-	every x in l { is_string(x) }
+	every x in l { _nonempty(x) }
 }
 
 # <field>[<name>] of a parsed OpenShift config file; undefined when the file was not collected
@@ -256,13 +256,17 @@ _all_true(l) if {
 _absent_or_true(l) if every x in l { _bool(x) == "true" }
 
 # feature gates of the kube-apiserver operator's observed configuration ("Name=bool" entries)
-_op_args(name) := _named_list(object.get(_obj("kubeapiserver"), ["spec", "observedConfig", "apiServerArguments"], {}), name)
+# the operator always writes apiServerArguments there: without them nothing is known about the gates
+_op_args(name) := _named_list(_obj("kubeapiserver").spec.observedConfig.apiServerArguments, name)
 
-_gate_vals(name) := [_gate_val(p) |
-	some e in _list_set(_op_args("feature-gates"))
-	p := split(e, "=")
-	trim_space(p[0]) == name
-]
+_gate_vals(name) := vals if {
+	entries := _list_set(_op_args("feature-gates"))
+	vals := [_gate_val(p) |
+		some e in entries
+		p := split(e, "=")
+		trim_space(p[0]) == name
+	]
+}
 
 _gate_val(p) := b if {
 	count(p) == 2
@@ -340,7 +344,11 @@ _probes_healthz(o, cname) if {
 # every whitespace-separated token of a container's command and args
 _container_tokens(o, cname) := toks if {
 	c := _container(o, cname)
-	words := array.concat(object.get(c, "command", []), object.get(c, "args", []))
+	every key in ["command", "args"] {
+		every word in object.get(c, key, []) { _nonempty(word) }
+	}
+	is_array(c.args)
+	words := array.concat(object.get(c, "command", []), c.args)
 	toks := [t | some a in words; is_string(a); some t in regex.split(`\s+`, trim_space(a)); t != ""]
 }
 
@@ -358,7 +366,7 @@ _scheduler_no_bind_or_port if {
 # ── TLS ──────────────────────────────────────────────────────────────────────
 _tls_ok(v) if v in {"VersionTLS12", "VersionTLS13"}
 
-_tls_profile := object.get(_obj("apiserver"), ["spec", "tlsSecurityProfile"], null)
+_tls_profile := object.get(_obj("apiserver").spec, "tlsSecurityProfile", null)
 
 # absent or empty means the Intermediate default
 _tls_profile_ok if _tls_profile in {null, {}}
@@ -460,7 +468,14 @@ _scc_collected if {
 	is_array(input.scc.items)
 	count(input.scc.items) > 0
 	input.collection_status.scc == "ok"
+	every s in input.scc.items {
+		is_object(s)
+		count(s) > 0
+	}
 }
+
+# The API always prints the capability lists of an SCC: null or [] when it holds none.
+_scc_lists_none(s, field) if s[field] in {null, []}
 
 # The SCC allow* fields are booleans in the API object. A string or a number in their place is a collection
 # error: it is not read as a refusal, and it is reported under the recommendation that reads the field.
@@ -502,11 +517,15 @@ _default_ns_allowed(r) if r in {"service/kubernetes", "service/openshift"}
 _unauthenticated_default := {"self-access-reviewers", "system:oauth-token-deleters", "system:openshift:public-info-viewer", "system:public-info-viewer", "system:scope-impersonation", "system:webhooks"}
 
 # ── files ────────────────────────────────────────────────────────────────────
-# a collected, non-empty file list (an empty list proves nothing)
+# a collected, non-empty file list (an empty list proves nothing). The rules pick entries by path, so an entry without one
+# would leave the check unseen: the list is then not collected.
 _files(g) := fs if {
 	fs := object.get(input, ["files", g], null)
 	is_array(fs)
 	count(fs) > 0
+	every x in fs {
+		_nonempty(x.path)
+	}
 }
 
 _base(p) := b if {
@@ -3006,9 +3025,9 @@ default r_5_2_8 := false
 
 r_5_2_8 if {
 	some s1 in input.scc.items
-	object.get(s1, "allowedCapabilities", null) == null
+	_scc_lists_none(s1, "allowedCapabilities")
 	some s2 in input.scc.items
-	object.get(s2, "defaultAddCapabilities", null) == null
+	_scc_lists_none(s2, "defaultAddCapabilities")
 }
 
 default e_5_2_8 := false
