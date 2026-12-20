@@ -74,7 +74,8 @@ ansible.windows.win_powershell, community.windows.win_iis_website / win_iis_weba
                                    recycling_conditions [..], recycling_log_events [..], rapid_fail_enabled,
                                    rapid_fail_interval ("00:05:00")}]
   input.iis.system_drive         : the OS drive ("C:")
-  input.local_groups[<group>]    : Get-LocalGroupMember names for the privileged groups IIST-SI-000221 lists
+  input.local_groups[<group>]    : Get-LocalGroupMember names for the privileged groups IIST-SI-000221 lists, every one of
+                                   them ([] for a group without members, or one the server does not have)
   input.iis.designations         : script_blacklist (ISSO-approved denied extensions, ".exe"), web_admin_groups
 """
 
@@ -684,7 +685,7 @@ SITE = {
     "IIST-SI-000220": site([['_has_flag(x.ssl_flags, "SslRequireCert")']], "ssl_flags", "Ssl", '"Client Certificates Required" must be selected on every site',
                            **na(["external_auth_cert_handling", "public_facing", "sharepoint", "wsus", "ssl_offloaded", "scep_ndes", "ocsp_crl_only", "oos"],
                                 "certificate handling offloaded, public server, SharePoint, WSUS, SCEP/NDES, OCSP only or OOS")),
-    "IIST-SI-000221": R([], [SITES, "local_groups"], lambda g: mutate(g, "local_groups.Administrators", lambda l: l + ["WEB01\\IUSR"]),
+    "IIST-SI-000221": R([], [SITES, "local_groups"] + [("local_groups", g) for g in _PRIV_GROUPS if not g.startswith("Certificate")], lambda g: mutate(g, "local_groups.Administrators", lambda l: l + ["WEB01\\IUSR"]),
                         "the anonymous access account of every site must not be a member of a privileged local group",
                         per={"list": SITES, "ok": [["_anon_ok(x)"]]}),
     "IIST-SI-000223": site([['x.session_state.mode == "InProc"'], ['_role("web_farm_state_server")']], "session_state.mode", "Off",
