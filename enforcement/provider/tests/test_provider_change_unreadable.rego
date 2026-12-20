@@ -309,6 +309,18 @@ test_contradicting_halves_are_denied if {
 	}
 }
 
+# A value that cannot be read is a finding in either half; one that config leaves out is the provider's.
+test_unreadable_value_in_config_is_denied if {
+	row := {"cidr_blocks": ["10.0.0.0/8"]}
+	doc := _create("aws_security_group", {"ingress": [row]})
+	every bad in ["x", [null], [{}], [{"cidr_blocks": "10.0.0.0/8"}], [{"cidr_blocks": [""]}], [{"cidr_blocks": ["10.0.0.0/8"], "self": "no"}]] {
+		_denied(object.union(doc, {"config": {"ingress": bad}}), "cannot evaluate")
+	}
+	every ok in [{}, {"name": "x"}, {"ingress": null}, {"ingress": [row]}] {
+		_allowed(object.union(doc, {"config": ok}))
+	}
+}
+
 test_rule_without_a_source_is_denied if {
 	every c in [
 		["aws_security_group_rule", {"type": "ingress"}, {"source_security_group_id": "sg-1"}, ["prefix_list_ids", "ipv6_cidr_blocks"]],
@@ -333,6 +345,7 @@ test_row_of_a_group_names_its_source if {
 	_denied(_create("azurerm_network_security_group", {"security_rule": [_azure({}), {}]}), "security_rule.1 names no source")
 	_allowed(_create("azurerm_network_security_group", {"security_rule": [{"direction": "Inbound", "access": "Deny"}]}))
 	_denied(_create("google_compute_firewall", {"source_ranges": ["10.0.0.0/8"]}), "neither allow nor deny")
+	_denied(_create("google_compute_firewall", {"source_ranges": ["10.0.0.0/8"], "deny": "all"}), "neither allow nor deny")
 	_allowed(_create("google_compute_firewall", {"source_ranges": ["0.0.0.0/0"], "deny": [{"protocol": "all"}]}))
 }
 

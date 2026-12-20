@@ -606,19 +606,20 @@ _not_an_ingress if {
 	_gcp_disabled
 }
 
-# Every value the rules in scope read, as [rule, name for the message, value, type].
+# Every value the rules in scope read, as [rule, name for the message, value, type], in either half of the document.
 _governed contains [id, attr, value, kind] if {
 	some id, by_type in governing_attributes
 	id in applicable_rules
 	some attr, kind in by_type[_type]
-	value := _attr(attr)
+	some value in _stated(attr)
 }
 
 _governed contains [id, sprintf("%s.%d.%s", [attr, i, part]), value, kind] if {
 	some id, by_type in governing_attributes
 	id in applicable_rules
 	some attr, _ in by_type[_type]
-	some i, block in _blocks(_attr(attr))
+	some blocks in _stated(attr)
+	some i, block in _blocks(blocks)
 	some part, kind in _judged_parts[attr]
 	value := block[part]
 	value != null
@@ -632,7 +633,8 @@ _governed contains [id, sprintf("%s grantee uri", [attr]), uri, "string"] if {
 	id in applicable_rules
 	some attr, _ in by_type[_type]
 	attr in _grant_attributes
-	walk(_attr(attr), [path, uri])
+	some blocks in _stated(attr)
+	walk(blocks, [path, uri])
 	path[count(path) - 1] == "uri"
 	uri != null
 }
@@ -643,7 +645,8 @@ _governed contains [id, sprintf("%s %s", [attr, part]), value, "blocks"] if {
 	id in applicable_rules
 	some attr, _ in by_type[_type]
 	attr in _grant_attributes
-	walk(_attr(attr), [path, value])
+	some blocks in _stated(attr)
+	walk(blocks, [path, value])
 	part := path[count(path) - 1]
 	part in {"grant", "grantee"}
 	value != null
@@ -740,7 +743,8 @@ deny contains reason if {
 	"PC-003" in applicable_rules
 	some attr, arguments in _block_source_arguments
 	governing_attributes["PC-003"][_type][attr]
-	some i, block in _blocks(_attr(attr))
+	some blocks in _stated(attr)
+	some i, block in _blocks(blocks)
 	is_object(block)
 	not _block_admits_nobody(attr, block)
 	count({a | some a in arguments; _names_a_source(block[a])}) == 0
@@ -759,12 +763,19 @@ deny contains reason if {
 	"PC-003" in applicable_rules
 	startswith(_type, "aws_")
 	not _not_an_ingress
-	some rule in array.concat([_effective], _blocks(_attr_or_null("ingress")))
+	some view in _views
+	some rule in array.concat([view], _blocks(object.get(view, "ingress", null)))
 	some field in ["cidr_blocks", "ipv6_cidr_blocks", "cidr_ipv4", "cidr_ipv6"]
 	some cidr in _strings(object.get(rule, field, null))
 	_visible(cidr)
 	not regex.match(`^[0-9A-Fa-f:.]+/[0-9]{1,3}$`, trim_space(cidr))
 	reason := sprintf("PC-003: %s %s cannot evaluate: %s holds text that is not a CIDR", [_type, _address, field])
+}
+
+_states_a_block(value) if {
+	some block in _blocks(value)
+	is_object(block)
+	count(block) > 0
 }
 
 _attr_or_null(name) := object.get(_effective, name, null)
@@ -778,9 +789,8 @@ deny contains reason if {
 	"PC-003" in applicable_rules
 	_type == "google_compute_firewall"
 	not _not_an_ingress
-	every attr in ["allow", "deny"] {
-		_empty(_attr_or_null(attr))
-	}
+	not _states_a_block(_attr_or_null("allow"))
+	not _states_a_block(_attr_or_null("deny"))
 	not _unknown("allow")
 	reason := sprintf("PC-003: %s %s cannot evaluate: neither allow nor deny is stated; the provider requires one of them", [_type, _address])
 }
@@ -845,7 +855,8 @@ deny contains reason if {
 deny contains reason if {
 	"PC-001" in applicable_rules
 	some attr in _grant_attributes
-	walk(_attr(attr), [path, block])
+	some blocks in _stated(attr)
+	walk(blocks, [path, block])
 	_grantee_lost(attr, path, block)
 	reason := sprintf("PC-001: %s %s cannot evaluate: a block of %s does not say whom it admits", [_type, _address, attr])
 }
