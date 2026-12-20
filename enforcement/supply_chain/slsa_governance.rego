@@ -333,7 +333,7 @@ violations contains "SBOM: SBOM format not recognized (expected SPDX-2.x or Cycl
 
 violations contains "SBOM: SBOM contains no components (empty bill of materials)" if {
 	_slsa_true(["sbom", "present"])
-	count(object.get(_input, ["sbom", "components"], [])) == 0
+	object.get(_input, ["sbom", "components"], null) in {null, []}
 }
 
 # a fact that is stated as text: null, "" and any other type state nothing

@@ -23,6 +23,10 @@ test_null_fields_are_missing_fields if {
 		_denied(_set("/sbom/creation_timestamp", bad), "creation_timestamp")
 		_denied(_set("/sbom/components/0/purl", bad), "PURL")
 	}
+	every none in [null, []] {
+		_denied(_set("/sbom/components", none), "SBOM contains no components")
+	}
+	_denied(json.remove(all_pass, ["/sbom/components"]), "SBOM contains no components")
 	no_license := json.patch(all_pass, [
 		{"op": "add", "path": "/sbom/components/0/license_declared", "value": null},
 		{"op": "add", "path": "/sbom/components/0/license_concluded", "value": null},

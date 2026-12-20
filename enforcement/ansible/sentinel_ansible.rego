@@ -190,19 +190,20 @@ hosts_targets_all(hosts) if {
 	])
 }
 
-# The patterns of one hosts text. "all[0:]" is a slice that leaves nobody out, so it is read as "all".
-_patterns(text) := split(replace(regex.replace(text, `(all|ALL|\*)\[0?:(-1)?\]`, "all"), ":", ","), ",")
-
-# a variable that falls back to every host: "{{ target | default('all') }}", or with the short name d()
-hosts_targets_all(hosts) if {
-	is_string(hosts)
-	regex.match(`(?i)\b(?:default|d)\(\s*['"](all|\*)['"]`, hosts)
+# The patterns of one hosts text. A template counts as "all" when every host is one of its results, and as a pattern of
+# its own otherwise. "all[0:]" is a slice that leaves nobody out, so it is read as "all".
+_patterns(text) := split(replace(regex.replace(plain, `(all|ALL|\*)\[0?:(-1)?\]`, "all"), ":", ","), ",") if {
+	plain := regex.replace(regex.replace(text, _template_of_every_host, "all"), `\{\{.*?\}\}`, "TEMPLATE")
 }
+
+# {{ x | default('all') }}, {{ x | d('all') }}, {{ x or 'all' }}, {{ x if y else 'all' }}, {{ 'all' if y else x }},
+# {{ groups['all'] }}
+_template_of_every_host := `(?i)\{\{-?(?:(?:[^}]|\}[^}])*?(?:\bor|\belse|\b(?:default|d)\s*\()[\s(]*['"](?:all|\*)['"]|[\s(]*['"](?:all|\*)['"]|(?:[^}]|\}[^}])*?\bgroups\s*(?:\.\s*all\b|\[\s*['"]all['"]|\.get\(\s*['"]all['"]))(?:[^}]|\}[^}])*\}\}`
 
 # "all", "*" and the regular expression "~.*" are every host; an exclusion (!) or intersection (&) beside them is an explicit limit
 _pattern_is_all(patterns) if {
 	some p in patterns
-	regex.match(`(?i)^(all|\*|~\^?\.[*+]?\$?)$`, trim_space(p))
+	regex.match(`(?i)^(all|\*+|~\^?\(*\.[*+]?\)*\$?)$`, trim_space(p))
 	every q in patterns {
 		not startswith(trim_space(q), "!")
 		not startswith(trim_space(q), "&")

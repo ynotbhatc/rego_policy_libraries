@@ -49,10 +49,10 @@ test_secret_is_denied_wherever_it_is if {
 }
 
 test_every_spelling_of_all_hosts_is_denied if {
-	every hosts in ["all", "ALL", "*", ["all"], ["web", "all"], "web,all", "web:all", true, "{{ target | default('all') }}", "{{ target | d(\"all\") }}", ["web,all"], "{{ target }}:all", "all[0:]", "all[:]", "*[0:-1]", "~.*", "~^.+$", ["web", "all[0:]"]] {
+	every hosts in ["all", "ALL", "*", ["all"], ["web", "all"], "web,all", "web:all", true, "{{ target | default('all') }}", "{{ target | d(\"all\") }}", ["web,all"], "{{ target }}:all", "all[0:]", "all[:]", "*[0:-1]", "~.*", "~^.+$", ["web", "all[0:]"], "~(.*)", "**", "{{ target or 'all' }}", "{{ x if y else 'all' }}", "{{ 'all' if y else x }}", "{{ 'all' }}", "{{ groups['all'] }}", "{{ x }},{{ y | d('*') }}"] {
 		_ids({"plays": [{"name": "p", "hosts": hosts}]}) == {"SENTINEL-ANS-002"}
 	}
-	every hosts in ["webservers", ["web", "db"], "all:&production", "all:!db", "*.example.com", "small", "{{ target }}", "{{ target | default('web') }}", "{{ target | d('web') }}", "all[0]", "all[0:5]", "all[1:]", "web[0:]", "~web.*", "~.*:!db"] {
+	every hosts in ["webservers", ["web", "db"], "all:&production", "all:!db", "*.example.com", "small", "{{ target }}", "{{ target | default('web') }}", "{{ target | d('web') }}", "all[0]", "all[0:5]", "all[1:]", "web[0:]", "~web.*", "~.*:!db", "{{ x | d('all') }}:!db", "{{ x or 'all' }}:&web", "{{ target or 'web' }}", "{{ grid('all') }}", "{{ groups['web'] }}", "{{ x if y == 'all' else 'web' }}", "~(web|db)"] {
 		_ids({"plays": [{"name": "p", "hosts": hosts}]}) == set()
 	}
 }
