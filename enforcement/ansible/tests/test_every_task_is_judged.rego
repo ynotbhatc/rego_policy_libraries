@@ -49,10 +49,10 @@ test_secret_is_denied_wherever_it_is if {
 }
 
 test_every_spelling_of_all_hosts_is_denied if {
-	every hosts in ["all", "ALL", "*", ["all"], ["web", "all"], "web,all", "web:all", true, "{{ target | default('all') }}", "{{ target | d(\"all\") }}", ["web,all"], "{{ target }}:all"] {
+	every hosts in ["all", "ALL", "*", ["all"], ["web", "all"], "web,all", "web:all", true, "{{ target | default('all') }}", "{{ target | d(\"all\") }}", ["web,all"], "{{ target }}:all", "all[0:]", "all[:]", "*[0:-1]", "~.*", "~^.+$", ["web", "all[0:]"]] {
 		_ids({"plays": [{"name": "p", "hosts": hosts}]}) == {"SENTINEL-ANS-002"}
 	}
-	every hosts in ["webservers", ["web", "db"], "all:&production", "all:!db", "*.example.com", "small", "{{ target }}", "{{ target | default('web') }}", "{{ target | d('web') }}"] {
+	every hosts in ["webservers", ["web", "db"], "all:&production", "all:!db", "*.example.com", "small", "{{ target }}", "{{ target | default('web') }}", "{{ target | d('web') }}", "all[0]", "all[0:5]", "all[1:]", "web[0:]", "~web.*", "~.*:!db"] {
 		_ids({"plays": [{"name": "p", "hosts": hosts}]}) == set()
 	}
 }

@@ -108,6 +108,13 @@ test_production_environment_without_a_usable_name_is_reported if {
 	_allowed(object.union(_job({"environment": {"name": "production"}}), reviewed))
 }
 
+# `url` is a link GitHub shows beside the deployment: it says nothing about reviewers, and used to switch the rule off
+test_production_environment_with_a_url_needs_reviewers if {
+	doc := _job({"environment": {"name": "production", "url": "https://example.com"}})
+	_denied(doc, "Deployment: Job 'a' targets production environment but no required reviewers")
+	_allowed(object.union(doc, {"_metadata": {"environments": [{"name": "production", "reviewers": ["a"]}]}}))
+}
+
 _container("short", image) := image
 
 _container("long", image) := {"image": image}

@@ -435,7 +435,6 @@ violations contains sprintf("Deployment: Job '%s' targets production environment
 	some job_name, job in input.jobs
 	is_production_deployment(job)
 	job.environment
-	object.get(job, ["environment", "url"], null) == null
 	not has_required_reviewers(environment_name(job))
 }
 

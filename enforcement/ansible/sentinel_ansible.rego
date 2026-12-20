@@ -177,7 +177,7 @@ _non_production if lower(trim_space(input.sentinel_environment)) in non_producti
 # (some YAML 1.1 parsers). Handle both to be safe.
 hosts_targets_all(hosts) if {
 	is_string(hosts)
-	_pattern_is_all(split(replace(hosts, ":", ","), ","))
+	_pattern_is_all(_patterns(hosts))
 }
 
 # a list of patterns is their union
@@ -186,9 +186,12 @@ hosts_targets_all(hosts) if {
 	_pattern_is_all([p |
 		some h in hosts
 		is_string(h)
-		some p in split(replace(h, ":", ","), ",")
+		some p in _patterns(h)
 	])
 }
+
+# The patterns of one hosts text. "all[0:]" is a slice that leaves nobody out, so it is read as "all".
+_patterns(text) := split(replace(regex.replace(text, `(all|ALL|\*)\[0?:(-1)?\]`, "all"), ":", ","), ",")
 
 # a variable that falls back to every host: "{{ target | default('all') }}", or with the short name d()
 hosts_targets_all(hosts) if {
@@ -196,10 +199,10 @@ hosts_targets_all(hosts) if {
 	regex.match(`(?i)\b(?:default|d)\(\s*['"](all|\*)['"]`, hosts)
 }
 
-# "all" and "*" are every host; an exclusion (!) or intersection (&) beside them is an explicit limit
+# "all", "*" and the regular expression "~.*" are every host; an exclusion (!) or intersection (&) beside them is an explicit limit
 _pattern_is_all(patterns) if {
 	some p in patterns
-	lower(trim_space(p)) in {"all", "*"}
+	regex.match(`(?i)^(all|\*|~\^?\.[*+]?\$?)$`, trim_space(p))
 	every q in patterns {
 		not startswith(trim_space(q), "!")
 		not startswith(trim_space(q), "&")
