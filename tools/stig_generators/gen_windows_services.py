@@ -29,6 +29,7 @@ The rule tables live in wsvc_ad.py, wsvc_dns.py and wsvc_iis.py (each with its p
 import copy, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from evidence_guard import guard as guard_evidence  # noqa: E402
 from gen_k8s import MAIN_TMPL as _K8S_MAIN, SEV, deep_merge, esc, key_main, key_main_tests, rego_ident, rego_lines  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -464,6 +465,7 @@ def emit(key, cfg):
     kf = os.path.join(outdir, f"stig_{cfg['dir']}_key_main.rego")
     open(kf, "w").write(key_main(meta, cfg["dir"], pkg, "gen_windows_services.py"))
     subprocess.run(["opa", "fmt", "-w", core, comp, tf, mf, kf], check=True)
+    guard_evidence(outdir)
     print(f"{key} -> {cfg['dir']}: {len(rules)} of {len(cat['rules'])} rules ({cat1} CAT I): {n_mac} machine, "
           f"{n_mix} machine+attestation, {n_att} attestation-only, {n_na} with N/A; {ver} {cat['release_date']}")
 

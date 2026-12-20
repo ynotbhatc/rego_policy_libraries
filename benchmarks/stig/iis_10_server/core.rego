@@ -2888,47 +2888,294 @@ finding_r_iist_sv_000220 := {
 	"detail": detail_r_iist_sv_000220,
 }
 
-findings := [
-	finding_r_iist_sv_000103,
-	finding_r_iist_sv_000110,
-	finding_r_iist_sv_000111,
-	finding_r_iist_sv_000116,
-	finding_r_iist_sv_000117,
-	finding_r_iist_sv_000118,
-	finding_r_iist_sv_000119,
-	finding_r_iist_sv_000120,
-	finding_r_iist_sv_000121,
-	finding_r_iist_sv_000123,
-	finding_r_iist_sv_000124,
-	finding_r_iist_sv_000125,
-	finding_r_iist_sv_000130,
-	finding_r_iist_sv_000131,
-	finding_r_iist_sv_000132,
-	finding_r_iist_sv_000134,
-	finding_r_iist_sv_000135,
-	finding_r_iist_sv_000136,
-	finding_r_iist_sv_000137,
-	finding_r_iist_sv_000138,
-	finding_r_iist_sv_000140,
-	finding_r_iist_sv_000142,
-	finding_r_iist_sv_000143,
-	finding_r_iist_sv_000144,
-	finding_r_iist_sv_000145,
-	finding_r_iist_sv_000147,
-	finding_r_iist_sv_000148,
-	finding_r_iist_sv_000149,
-	finding_r_iist_sv_000151,
-	finding_r_iist_sv_000152,
-	finding_r_iist_sv_000153,
-	finding_r_iist_sv_000154,
-	finding_r_iist_sv_000156,
-	finding_r_iist_sv_000158,
-	finding_r_iist_sv_000159,
-	finding_r_iist_sv_000160,
-	finding_r_iist_sv_000200,
-	finding_r_iist_sv_000205,
-	finding_r_iist_sv_000215,
-	finding_r_iist_sv_000220,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "iis.designations.approved_programs" if {
+	v := input.iis.designations.approved_programs
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "iis.designations.approved_programs[]" if {
+	some v1 in input.iis.designations.approved_programs
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "iis.designations.approved_programs[]" if {
+	some v1 in input.iis.designations.approved_programs
+	trim_space(v1) == ""
+}
+
+_unreadable contains "iis.designations.inetmgr_readers" if {
+	v := input.iis.designations.inetmgr_readers
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "iis.designations.inetmgr_readers[]" if {
+	some v1 in input.iis.designations.inetmgr_readers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "iis.designations.inetmgr_readers[]" if {
+	some v1 in input.iis.designations.inetmgr_readers
+	trim_space(v1) == ""
+}
+
+_unreadable contains "iis.designations.web_manager_groups" if {
+	v := input.iis.designations.web_manager_groups
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "iis.designations.web_manager_groups[]" if {
+	some v1 in input.iis.designations.web_manager_groups
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "iis.designations.web_manager_groups[]" if {
+	some v1 in input.iis.designations.web_manager_groups
+	trim_space(v1) == ""
+}
+
+_unreadable contains "iis.features" if {
+	v := input.iis.features
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "iis.features[]" if {
+	some v1 in input.iis.features
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "iis.features[]" if {
+	some v1 in input.iis.features
+	trim_space(v1) == ""
+}
+
+_unreadable contains "iis.files.inetmgr_acl" if {
+	v := input.iis.files.inetmgr_acl
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "iis.files.inetmgr_acl[].rights" if {
+	some v1 in input.iis.files.inetmgr_acl
+	v := v1.rights
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "iis.files.inetmgr_acl[].rights" if {
+	some v1 in input.iis.files.inetmgr_acl
+	not "rights" in object.keys(v1)
+}
+
+_unreadable contains "iis.files.inetpub_acl" if {
+	v := input.iis.files.inetpub_acl
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "iis.files.inetpub_acl[].rights" if {
+	some v1 in input.iis.files.inetpub_acl
+	v := v1.rights
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "iis.files.inetpub_acl[].rights" if {
+	some v1 in input.iis.files.inetpub_acl
+	trim_space(v1.rights) == ""
+}
+
+_unreadable contains "iis.files.inetpub_acl[].rights" if {
+	some v1 in input.iis.files.inetpub_acl
+	not "rights" in object.keys(v1)
+}
+
+_unreadable contains "iis.server.custom_headers" if {
+	v := input.iis.server.custom_headers
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "iis.server.custom_headers[]" if {
+	some v1 in input.iis.server.custom_headers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "iis.server.custom_headers[]" if {
+	some v1 in input.iis.server.custom_headers
+	trim_space(v1) == ""
+}
+
+_unreadable contains "iis.server.hsts_supported" if {
+	v := input.iis.server.hsts_supported
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "iis.server.log.custom_fields[]" if {
+	some v1 in input.iis.server.log.custom_fields
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "iis.server.log.custom_fields[].source_name" if {
+	some v1 in input.iis.server.log.custom_fields
+	v := v1.source_name
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "iis.server.log.custom_fields[].source_name" if {
+	some v1 in input.iis.server.log.custom_fields
+	not "source_name" in object.keys(v1)
+}
+
+_unreadable contains "iis.server.log.custom_fields[].source_type" if {
+	some v1 in input.iis.server.log.custom_fields
+	v := v1.source_type
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "iis.server.log.custom_fields[].source_type" if {
+	some v1 in input.iis.server.log.custom_fields
+	not "source_type" in object.keys(v1)
+}
+
+_unreadable contains "iis.server.mime_map[]" if {
+	some v1 in input.iis.server.mime_map
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "iis.server.mime_map[].file_extension" if {
+	some v1 in input.iis.server.mime_map
+	v := v1.file_extension
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "iis.server.mime_map[].file_extension" if {
+	some v1 in input.iis.server.mime_map
+	trim_space(v1.file_extension) == ""
+}
+
+_unreadable contains "iis.server.mime_map[].file_extension" if {
+	some v1 in input.iis.server.mime_map
+	not "file_extension" in object.keys(v1)
+}
+
+_unreadable contains "iis.server.proxy.enabled" if {
+	v := input.iis.server.proxy.enabled
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "iis.wmsvc.ip_restrictions" if {
+	v := input.iis.wmsvc.ip_restrictions
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "iis.wmsvc.ip_restrictions[]" if {
+	some v1 in input.iis.wmsvc.ip_restrictions
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "registry[]" if {
+	some v1 in input.registry
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "registry[].DisabledByDefault" if {
+	some v1 in input.registry
+	v := v1.DisabledByDefault
+	not type_name(v) in {"number", "string"}
+}
+
+_unreadable contains "registry[].Enabled" if {
+	some v1 in input.registry
+	v := v1.Enabled
+	not type_name(v) in {"number", "string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"iis.designations.approved_programs": {"IIST-SV-000148"},
+	"iis.designations.approved_programs[]": {"IIST-SV-000148"},
+	"iis.designations.inetmgr_readers": {"IIST-SV-000147"},
+	"iis.designations.inetmgr_readers[]": {"IIST-SV-000147"},
+	"iis.designations.web_manager_groups": {"IIST-SV-000147"},
+	"iis.designations.web_manager_groups[]": {"IIST-SV-000147"},
+	"iis.features": {"IIST-SV-000125", "IIST-SV-000134", "IIST-SV-000135", "IIST-SV-000137", "IIST-SV-000149", "IIST-SV-000159", "IIST-SV-000215"},
+	"iis.features[]": {"IIST-SV-000125", "IIST-SV-000134", "IIST-SV-000135", "IIST-SV-000137", "IIST-SV-000149", "IIST-SV-000159", "IIST-SV-000215"},
+	"iis.files.inetmgr_acl": {"IIST-SV-000147"},
+	"iis.files.inetmgr_acl[].rights": {"IIST-SV-000147"},
+	"iis.files.inetpub_acl": {"IIST-SV-000144"},
+	"iis.files.inetpub_acl[].rights": {"IIST-SV-000144"},
+	"iis.server.custom_headers": {"IIST-SV-000215"},
+	"iis.server.custom_headers[]": {"IIST-SV-000215"},
+	"iis.server.hsts_supported": {"IIST-SV-000205"},
+	"iis.server.log.custom_fields[]": {"IIST-SV-000110", "IIST-SV-000111"},
+	"iis.server.log.custom_fields[].source_name": {"IIST-SV-000110", "IIST-SV-000111"},
+	"iis.server.log.custom_fields[].source_type": {"IIST-SV-000110", "IIST-SV-000111"},
+	"iis.server.mime_map": {"IIST-SV-000124"},
+	"iis.server.mime_map[]": {"IIST-SV-000124"},
+	"iis.server.mime_map[].file_extension": {"IIST-SV-000124"},
+	"iis.server.proxy.enabled": {"IIST-SV-000119"},
+	"iis.wmsvc.ip_restrictions": {"IIST-SV-000142"},
+	"iis.wmsvc.ip_restrictions[]": {"IIST-SV-000142"},
+	"registry[]": {"IIST-SV-000153", "IIST-SV-000154"},
+	"registry[].DisabledByDefault": {"IIST-SV-000153", "IIST-SV-000154"},
+	"registry[].Enabled": {"IIST-SV-000153", "IIST-SV-000154"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_iist_sv_000103,
+		finding_r_iist_sv_000110,
+		finding_r_iist_sv_000111,
+		finding_r_iist_sv_000116,
+		finding_r_iist_sv_000117,
+		finding_r_iist_sv_000118,
+		finding_r_iist_sv_000119,
+		finding_r_iist_sv_000120,
+		finding_r_iist_sv_000121,
+		finding_r_iist_sv_000123,
+		finding_r_iist_sv_000124,
+		finding_r_iist_sv_000125,
+		finding_r_iist_sv_000130,
+		finding_r_iist_sv_000131,
+		finding_r_iist_sv_000132,
+		finding_r_iist_sv_000134,
+		finding_r_iist_sv_000135,
+		finding_r_iist_sv_000136,
+		finding_r_iist_sv_000137,
+		finding_r_iist_sv_000138,
+		finding_r_iist_sv_000140,
+		finding_r_iist_sv_000142,
+		finding_r_iist_sv_000143,
+		finding_r_iist_sv_000144,
+		finding_r_iist_sv_000145,
+		finding_r_iist_sv_000147,
+		finding_r_iist_sv_000148,
+		finding_r_iist_sv_000149,
+		finding_r_iist_sv_000151,
+		finding_r_iist_sv_000152,
+		finding_r_iist_sv_000153,
+		finding_r_iist_sv_000154,
+		finding_r_iist_sv_000156,
+		finding_r_iist_sv_000158,
+		finding_r_iist_sv_000159,
+		finding_r_iist_sv_000160,
+		finding_r_iist_sv_000200,
+		finding_r_iist_sv_000205,
+		finding_r_iist_sv_000215,
+		finding_r_iist_sv_000220,
+	]
 ]
 
 default compliant := false

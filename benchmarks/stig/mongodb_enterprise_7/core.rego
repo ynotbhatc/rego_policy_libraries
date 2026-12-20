@@ -2418,58 +2418,187 @@ status_r_md7x_00_012500 := "Not_a_Finding" if r_md7x_00_012500
 
 status_r_md7x_00_012500 := "Open" if not r_md7x_00_012500
 
-findings := [
-	finding_r_md7x_00_000150,
-	finding_r_md7x_00_000200,
-	finding_r_md7x_00_000300,
-	finding_r_md7x_00_000400,
-	finding_r_md7x_00_002000,
-	finding_r_md7x_00_002300,
-	finding_r_md7x_00_002600,
-	finding_r_md7x_00_002700,
-	finding_r_md7x_00_002800,
-	finding_r_md7x_00_002900,
-	finding_r_md7x_00_003000,
-	finding_r_md7x_00_003200,
-	finding_r_md7x_00_003350,
-	finding_r_md7x_00_003600,
-	finding_r_md7x_00_003800,
-	finding_r_md7x_00_003900,
-	finding_r_md7x_00_004100,
-	finding_r_md7x_00_004200,
-	finding_r_md7x_00_004300,
-	finding_r_md7x_00_004400,
-	finding_r_md7x_00_004500,
-	finding_r_md7x_00_004600,
-	finding_r_md7x_00_004900,
-	finding_r_md7x_00_005200,
-	finding_r_md7x_00_005400,
-	finding_r_md7x_00_005500,
-	finding_r_md7x_00_005700,
-	finding_r_md7x_00_005800,
-	finding_r_md7x_00_006000,
-	finding_r_md7x_00_006100,
-	finding_r_md7x_00_006200,
-	finding_r_md7x_00_006400,
-	finding_r_md7x_00_006700,
-	finding_r_md7x_00_006800,
-	finding_r_md7x_00_007200,
-	finding_r_md7x_00_007300,
-	finding_r_md7x_00_007400,
-	finding_r_md7x_00_007700,
-	finding_r_md7x_00_007800,
-	finding_r_md7x_00_008000,
-	finding_r_md7x_00_008300,
-	finding_r_md7x_00_008400,
-	finding_r_md7x_00_008500,
-	finding_r_md7x_00_008800,
-	finding_r_md7x_00_008900,
-	finding_r_md7x_00_009000,
-	finding_r_md7x_00_009100,
-	finding_r_md7x_00_009200,
-	finding_r_md7x_00_009300,
-	finding_r_md7x_00_012400,
-	finding_r_md7x_00_012500,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "mongodb.admin_db_users[].roles[].role" if {
+	some v1 in input.mongodb.admin_db_users
+	some v2 in v1.roles
+	trim_space(v2.role) == ""
+}
+
+_unreadable contains "mongodb.approved_admin_client_sources[]" if {
+	some v1 in input.mongodb.approved_admin_client_sources
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "mongodb.approved_admin_client_sources[]" if {
+	some v1 in input.mongodb.approved_admin_client_sources
+	trim_space(v1) == ""
+}
+
+_unreadable contains "mongodb.cmdline_opts" if {
+	v := input.mongodb.cmdline_opts
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "mongodb.cmdline_opts.net" if {
+	v := input.mongodb.cmdline_opts.net
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "mongodb.cmdline_opts.net.tls" if {
+	v := input.mongodb.cmdline_opts.net.tls
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "mongodb.cmdline_opts.net.tls.FIPSMode" if {
+	v := input.mongodb.cmdline_opts.net.tls.FIPSMode
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "mongodb.config" if {
+	v := input.mongodb.config
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "mongodb.config.auditLog.destination" if {
+	trim_space(input.mongodb.config.auditLog.destination) == ""
+}
+
+_unreadable contains "mongodb.config.net" if {
+	v := input.mongodb.config.net
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "mongodb.config.net.tls" if {
+	v := input.mongodb.config.net.tls
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "mongodb.config.net.tls.FIPSMode" if {
+	v := input.mongodb.config.net.tls.FIPSMode
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "mongodb.config.security.kmip.port" if {
+	v := input.mongodb.config.security.kmip.port
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "mongodb.config.security.ldap.servers" if {
+	v := input.mongodb.config.security.ldap.servers
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "mongodb.custom_admin_roles" if {
+	v := input.mongodb.custom_admin_roles
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "mongodb.custom_admin_roles[]" if {
+	some v1 in input.mongodb.custom_admin_roles
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "mongodb.custom_admin_roles[]" if {
+	some v1 in input.mongodb.custom_admin_roles
+	trim_space(v1) == ""
+}
+
+_unreadable contains "mongodb.files" if {
+	v := input.mongodb.files
+	not type_name(v) in {"object"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"mongodb.admin_db_users[].roles[].role": {"MD7X-00-003350"},
+	"mongodb.approved_admin_client_sources[]": {"MD7X-00-003350"},
+	"mongodb.cmdline_opts": {"MD7X-00-004400", "MD7X-00-006000", "MD7X-00-006100", "MD7X-00-008300"},
+	"mongodb.cmdline_opts.net": {"MD7X-00-004400", "MD7X-00-008300"},
+	"mongodb.cmdline_opts.net.tls": {"MD7X-00-004400", "MD7X-00-008300"},
+	"mongodb.cmdline_opts.net.tls.FIPSMode": {"MD7X-00-004400", "MD7X-00-008300"},
+	"mongodb.config": {"MD7X-00-000150", "MD7X-00-000200", "MD7X-00-000400", "MD7X-00-002000", "MD7X-00-003200", "MD7X-00-003600", "MD7X-00-003800", "MD7X-00-003900", "MD7X-00-004200", "MD7X-00-004400", "MD7X-00-004900", "MD7X-00-005800", "MD7X-00-006700", "MD7X-00-007300", "MD7X-00-007700", "MD7X-00-008500", "MD7X-00-008800", "MD7X-00-008900", "MD7X-00-012400"},
+	"mongodb.config.auditLog.destination": {"MD7X-00-000400", "MD7X-00-002000", "MD7X-00-007300", "MD7X-00-012400"},
+	"mongodb.config.net": {"MD7X-00-000150", "MD7X-00-003900", "MD7X-00-004400", "MD7X-00-004900", "MD7X-00-008800", "MD7X-00-008900"},
+	"mongodb.config.net.tls": {"MD7X-00-003900", "MD7X-00-004400", "MD7X-00-004900", "MD7X-00-008800", "MD7X-00-008900"},
+	"mongodb.config.net.tls.FIPSMode": {"MD7X-00-004400"},
+	"mongodb.config.security.kmip.port": {"MD7X-00-008500"},
+	"mongodb.config.security.ldap.servers": {"MD7X-00-000200", "MD7X-00-004200"},
+	"mongodb.custom_admin_roles": {"MD7X-00-003350"},
+	"mongodb.custom_admin_roles[]": {"MD7X-00-003350"},
+	"mongodb.files": {"MD7X-00-002000", "MD7X-00-002300", "MD7X-00-002700", "MD7X-00-004100", "MD7X-00-005500"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_md7x_00_000150,
+		finding_r_md7x_00_000200,
+		finding_r_md7x_00_000300,
+		finding_r_md7x_00_000400,
+		finding_r_md7x_00_002000,
+		finding_r_md7x_00_002300,
+		finding_r_md7x_00_002600,
+		finding_r_md7x_00_002700,
+		finding_r_md7x_00_002800,
+		finding_r_md7x_00_002900,
+		finding_r_md7x_00_003000,
+		finding_r_md7x_00_003200,
+		finding_r_md7x_00_003350,
+		finding_r_md7x_00_003600,
+		finding_r_md7x_00_003800,
+		finding_r_md7x_00_003900,
+		finding_r_md7x_00_004100,
+		finding_r_md7x_00_004200,
+		finding_r_md7x_00_004300,
+		finding_r_md7x_00_004400,
+		finding_r_md7x_00_004500,
+		finding_r_md7x_00_004600,
+		finding_r_md7x_00_004900,
+		finding_r_md7x_00_005200,
+		finding_r_md7x_00_005400,
+		finding_r_md7x_00_005500,
+		finding_r_md7x_00_005700,
+		finding_r_md7x_00_005800,
+		finding_r_md7x_00_006000,
+		finding_r_md7x_00_006100,
+		finding_r_md7x_00_006200,
+		finding_r_md7x_00_006400,
+		finding_r_md7x_00_006700,
+		finding_r_md7x_00_006800,
+		finding_r_md7x_00_007200,
+		finding_r_md7x_00_007300,
+		finding_r_md7x_00_007400,
+		finding_r_md7x_00_007700,
+		finding_r_md7x_00_007800,
+		finding_r_md7x_00_008000,
+		finding_r_md7x_00_008300,
+		finding_r_md7x_00_008400,
+		finding_r_md7x_00_008500,
+		finding_r_md7x_00_008800,
+		finding_r_md7x_00_008900,
+		finding_r_md7x_00_009000,
+		finding_r_md7x_00_009100,
+		finding_r_md7x_00_009200,
+		finding_r_md7x_00_009300,
+		finding_r_md7x_00_012400,
+		finding_r_md7x_00_012500,
+	]
 ]
 
 default compliant := false

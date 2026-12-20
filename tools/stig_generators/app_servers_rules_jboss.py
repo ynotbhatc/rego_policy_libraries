@@ -536,19 +536,6 @@ JB_PROBES = [
     ("JBOS-AS-000735", U({"jboss": {"profiles": {"standalone": {**PROFILE, "syslog_handlers": []}}}, "attest": {"jboss_rotated_logs_transferred_weekly": False}}), "Open"),
 ]
 
-JB_UNREADABLE = r'''
-_unreadable contains path if {
-	some path in [["jboss", "process_args"], ["jboss", "home_entries"], ["host", "sudo_privileged_users"]]
-	_bad_name_list(path)
-}
-
-_unreadable contains path if {
-	some profile, _ in input.jboss.profiles
-	some k in ["syslog_handlers", "periodic_rotating_file_handlers"]
-	path := ["jboss", "profiles", profile, k]
-	_bad_name_list(path)
-}
-'''
 
 JB_PROBES += [
     # evidence that cannot be read
@@ -557,13 +544,20 @@ JB_PROBES += [
     ("JBOS-AS-000235", P(("jboss", "home_entries", 0), ""), "Open"),
     ("JBOS-AS-000285", P(("jboss", "process_args", 0), ""), "Open"),
     ("JBOS-AS-000230", P(("host", "sudo_privileged_users", 0), ""), "Open"),
+    ("JBOS-AS-000230", P(("host", "group_members", "wheel"), [{"name": "jboss"}]), "Open"),
+    ("JBOS-AS-000230", P(("host", "group_members", "wheel"), [""]), "Open"),
+    ("JBOS-AS-000075", U({"jboss": {"management": {"interfaces": {"other-interface": "unreadable"}}}}), "Open"),
+    ("JBOS-AS-000305", U({"jboss": {"management": {"security_realms": {"OtherRealm": "unreadable"}}}}), "Open"),
+    ("JBOS-AS-000305", U({"jboss": {"management": {"security_realms": {"OtherRealm": {"authentication": "unreadable"}}}}}), "Open"),
+    # unreadable arguments beside a localhost management address: the exemption is judged on the same evidence
+    ("JBOS-AS-000285", U({"jboss": {"process_args": ["-bmanagement", "127.0.0.1"]}}), "Not_a_Finding"),
+    ("JBOS-AS-000285", U({"jboss": {"process_args": ["-bmanagement", "127.0.0.1", {"arg": "-b=0.0.0.0"}]}}), "Open"),
 ]
 
 PLATFORMS = {
     "jboss_eap_6_3": {
         "dir": "jboss_eap_6_3", "platform": "JBoss Enterprise Application Platform 6.3", "domains": "[web-server, linux]",
-        "rules": JB_RULES, "contract": JB_CONTRACT, "helpers": JB_HELPERS, "probes": JB_PROBES, "green_base": GREEN_BASE,
-        "unreadable": JB_UNREADABLE},
+        "rules": JB_RULES, "contract": JB_CONTRACT, "helpers": JB_HELPERS, "probes": JB_PROBES, "green_base": GREEN_BASE},
 }
 
 JB_RULES["JBOS-AS-000015"]["bad_expr"] = RM([("jboss", "profiles", "standalone", "web_connectors", "https")])

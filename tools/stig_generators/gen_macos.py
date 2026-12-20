@@ -18,7 +18,48 @@ from gen_f5 import allof, anyof, fact, deep, fn_bodies, HELPERS as F5_HELPERS, c
 
 C = cat_rules("apple_macos_26")
 
-HELPERS = F5_HELPERS + r'''
+# a list entry or an object without one value counts as not collected (as in the other generated modules)
+_COLLECTED = r'''_collected(path) if {
+	v := object.get(input, path, null)
+	v != null
+	_entries_filled(v)
+	_not_hollow(v)
+}
+
+# a non-empty object holds at least one value that is not null
+_not_hollow(v) if not is_object(v)
+
+_not_hollow(v) if count(v) == 0
+
+_not_hollow(v) if {
+	is_object(v)
+	walk(v, [_, x])
+	not is_object(x)
+	not is_array(x)
+	x != null
+}
+
+# a list holds no entry without a value: an entry whose every leaf is null (or that is empty) is a slot that was never filled
+_entries_filled(v) if not _has_empty_entry(v)
+
+_has_empty_entry(v) if {
+	walk(v, [p, x])
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _has_leaf(x)
+}
+
+_has_leaf(x) if {
+	walk(x, [_, y])
+	not is_object(y)
+	not is_array(y)
+	y != null
+}
+'''
+_PLAIN = "_collected(path) if object.get(input, path, null) != null\n"
+assert F5_HELPERS.count(_PLAIN) == 1
+
+HELPERS = F5_HELPERS.replace(_PLAIN, _COLLECTED) + r'''
 # octal permission string without a leading 0 ("0700" -> "700"); special bits stay ("4700" stays "4700")
 _mode(m) := substring(m, 1, 3) if {
 	is_string(m)

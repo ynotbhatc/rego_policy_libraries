@@ -33,6 +33,7 @@ compare EXACTLY where DISA's command tests an exact mode (stat %a | grep, find !
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from evidence_guard import P, guard as guard_evidence  # noqa: F401  (P is used by the platform tables)
 from gen_k8s import R, allof, anyof, attest, deep_merge, rego_ident, esc, rego_lines, MAIN_TMPL, SEV  # noqa: F401
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -99,7 +100,6 @@ _collected(path) if {
 	v != null
 	_entries_filled(v)
 	_not_hollow(v)
-	not _holds_unreadable(path)
 }
 
 # a non-empty object holds at least one value that is not null
@@ -255,32 +255,6 @@ compliant := _compliant
 violations := _violations
 """
 
-# Added for a platform that declares the shape of its evidence (cfg["unreadable"]): an entry that cannot be read is
-# never dropped by the rule that looks through the list, the whole fact counts as not collected.
-UNREADABLE = r'''
-# evidence that was collected and cannot be read (a text where the contract has an entry, an entry without its
-# name, text where it has a list) counts as not collected: every rule that lists the fact, or a part of it, is Open
-_holds_unreadable(path) if {
-	some u in _unreadable
-	n := min([count(path), count(u)])
-	array.slice(path, 0, n) == array.slice(u, 0, n)
-}
-
-_not_a_list(path) if {
-	v := object.get(input, path, null)
-	v != null
-	not is_array(v)
-}
-
-# lists of names: a list, and every member a text that is not blank
-_bad_name_list(path) if _not_a_list(path)
-
-_bad_name_list(path) if {
-	some n in object.get(input, path, [])
-	not _nonempty(n)
-}
-'''
-
 
 def evlist(ev):
     return "[" + ", ".join(json.dumps(list(e)) for e in ev) + "]"
@@ -318,10 +292,7 @@ def emit(key, cfg):
                     "# input.attest.<key> is true; Not_Applicable only on the NA clause's own explicit evidence.",
                     "#", "# Input contract:"]
     lines += ["#   " + l.rstrip() if l.strip() else "#" for l in cfg["contract"].strip("\n").split("\n")]
-    shared = HELPERS if cfg.get("unreadable") else HELPERS.replace("\tnot _holds_unreadable(path)\n", "")
-    lines += ["", "import rego.v1", shared.rstrip(), ""]
-    if cfg.get("unreadable"):
-        lines += [UNREADABLE.strip("\n"), "", cfg["unreadable"].strip("\n"), ""]
+    lines += ["", "import rego.v1", HELPERS.rstrip(), ""]
     if cfg.get("helpers"):
         lines += [cfg["helpers"].strip("\n"), ""]
     finds, green, tests = [], json.loads(json.dumps(cfg.get("green_base", {}))), []
@@ -445,22 +416,17 @@ def emit(key, cfg):
         if sid not in rules:
             raise SystemExit(f"{key}: probe for unknown rule {sid}")
         t += [f"test_differential_{k:02d}_{rego_ident(sid)} if {{",
-              f"\tf := data.stig.{d}.core.finding_{rego_ident(sid)} with input as {expr}",
-              f'\tf.status == "{want}"', "}", ""]
+              f"\tfs := data.stig.{d}.core.findings with input as {expr}",
+              f'\t{{f.status | some f in fs; f.stig_id == "{sid}"}} == {{"{want}"}}', "}", ""]
     open(os.path.join(outdir, "tests", f"test_stig_{d}.rego"), "w").write("\n".join(t).rstrip() + "\n")
     subprocess.run(["opa", "fmt", "-w", outdir], check=True)
+    guard_evidence(outdir)
     print(f"{d}: {n} of {len(cat['rules'])} rules ({cat1} CAT I): {n_mac} machine, "
           f"{n_mix} machine+attestation, {n_att} attestation-only; {ver} {cat['release_date']}")
 
 
 def U(patch):
     return f"object.union(green_fixture, {json.dumps(patch)})"
-
-
-def P(path, value):
-    """The green fixture with the value at <path> (a tuple) replaced."""
-    ptr = "/" + "/".join(str(x).replace("~", "~0").replace("/", "~1") for x in path)
-    return f'json.patch(green_fixture, [{json.dumps({"op": "replace", "path": ptr, "value": value})}])'
 
 
 def RM(paths, patch=None):

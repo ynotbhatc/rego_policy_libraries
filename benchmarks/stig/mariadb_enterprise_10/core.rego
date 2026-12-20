@@ -4863,114 +4863,280 @@ status_r_madb_10_012600 := "Not_a_Finding" if r_madb_10_012600
 
 status_r_madb_10_012600 := "Open" if not r_madb_10_012600
 
-findings := [
-	finding_r_madb_10_000100,
-	finding_r_madb_10_000200,
-	finding_r_madb_10_000300,
-	finding_r_madb_10_000400,
-	finding_r_madb_10_000500,
-	finding_r_madb_10_000600,
-	finding_r_madb_10_000700,
-	finding_r_madb_10_000800,
-	finding_r_madb_10_000900,
-	finding_r_madb_10_001000,
-	finding_r_madb_10_001600,
-	finding_r_madb_10_001700,
-	finding_r_madb_10_001800,
-	finding_r_madb_10_002000,
-	finding_r_madb_10_002100,
-	finding_r_madb_10_002200,
-	finding_r_madb_10_002300,
-	finding_r_madb_10_002400,
-	finding_r_madb_10_002500,
-	finding_r_madb_10_002600,
-	finding_r_madb_10_002700,
-	finding_r_madb_10_002800,
-	finding_r_madb_10_002900,
-	finding_r_madb_10_003000,
-	finding_r_madb_10_003100,
-	finding_r_madb_10_003200,
-	finding_r_madb_10_003400,
-	finding_r_madb_10_003500,
-	finding_r_madb_10_003600,
-	finding_r_madb_10_003700,
-	finding_r_madb_10_003750,
-	finding_r_madb_10_003800,
-	finding_r_madb_10_003900,
-	finding_r_madb_10_004000,
-	finding_r_madb_10_004100,
-	finding_r_madb_10_004200,
-	finding_r_madb_10_004300,
-	finding_r_madb_10_004400,
-	finding_r_madb_10_004500,
-	finding_r_madb_10_004600,
-	finding_r_madb_10_004700,
-	finding_r_madb_10_004900,
-	finding_r_madb_10_005000,
-	finding_r_madb_10_005100,
-	finding_r_madb_10_005200,
-	finding_r_madb_10_005400,
-	finding_r_madb_10_005500,
-	finding_r_madb_10_005600,
-	finding_r_madb_10_005700,
-	finding_r_madb_10_005800,
-	finding_r_madb_10_005900,
-	finding_r_madb_10_006200,
-	finding_r_madb_10_006300,
-	finding_r_madb_10_006400,
-	finding_r_madb_10_006500,
-	finding_r_madb_10_006600,
-	finding_r_madb_10_006700,
-	finding_r_madb_10_006800,
-	finding_r_madb_10_006900,
-	finding_r_madb_10_007300,
-	finding_r_madb_10_007400,
-	finding_r_madb_10_007500,
-	finding_r_madb_10_007600,
-	finding_r_madb_10_007800,
-	finding_r_madb_10_007900,
-	finding_r_madb_10_008000,
-	finding_r_madb_10_008100,
-	finding_r_madb_10_008200,
-	finding_r_madb_10_008300,
-	finding_r_madb_10_008400,
-	finding_r_madb_10_008500,
-	finding_r_madb_10_008600,
-	finding_r_madb_10_008700,
-	finding_r_madb_10_008900,
-	finding_r_madb_10_009000,
-	finding_r_madb_10_009100,
-	finding_r_madb_10_009200,
-	finding_r_madb_10_009300,
-	finding_r_madb_10_009400,
-	finding_r_madb_10_009500,
-	finding_r_madb_10_009600,
-	finding_r_madb_10_009700,
-	finding_r_madb_10_009800,
-	finding_r_madb_10_009900,
-	finding_r_madb_10_010000,
-	finding_r_madb_10_010100,
-	finding_r_madb_10_010200,
-	finding_r_madb_10_010300,
-	finding_r_madb_10_010400,
-	finding_r_madb_10_010500,
-	finding_r_madb_10_010600,
-	finding_r_madb_10_010700,
-	finding_r_madb_10_010800,
-	finding_r_madb_10_010900,
-	finding_r_madb_10_011000,
-	finding_r_madb_10_011100,
-	finding_r_madb_10_011200,
-	finding_r_madb_10_011300,
-	finding_r_madb_10_011400,
-	finding_r_madb_10_011500,
-	finding_r_madb_10_011600,
-	finding_r_madb_10_011700,
-	finding_r_madb_10_011800,
-	finding_r_madb_10_011900,
-	finding_r_madb_10_012000,
-	finding_r_madb_10_012400,
-	finding_r_madb_10_012600,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "mariadb.audit_filters[].rule[]" if {
+	some v1 in input.mariadb.audit_filters
+	some v2 in v1.rule
+	not type_name(v2) in {"array", "string"}
+}
+
+_unreadable contains "mariadb.audit_filters[].rule[]" if {
+	some v1 in input.mariadb.audit_filters
+	some v2 in v1.rule
+	trim_space(v2) == ""
+}
+
+_unreadable contains "mariadb.audit_filters[].rule[][]" if {
+	some v1 in input.mariadb.audit_filters
+	some v2 in v1.rule
+	some v3 in v2
+	not type_name(v3) in {"string"}
+}
+
+_unreadable contains "mariadb.audit_filters[].rule[][]" if {
+	some v1 in input.mariadb.audit_filters
+	some v2 in v1.rule
+	some v3 in v2
+	trim_space(v3) == ""
+}
+
+_unreadable contains "mariadb.databases[]" if {
+	some v1 in input.mariadb.databases
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "mariadb.databases[]" if {
+	some v1 in input.mariadb.databases
+	trim_space(v1) == ""
+}
+
+_unreadable contains "mariadb.packages[][]" if {
+	some v1 in input.mariadb.packages
+	some v2 in v1
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "mariadb.plugins" if {
+	v := input.mariadb.plugins
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "mariadb.plugins.pam" if {
+	v := input.mariadb.plugins.pam
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "mariadb.users" if {
+	v := input.mariadb.users
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "mariadb.users[]" if {
+	some v1 in input.mariadb.users
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "mariadb.users[].is_role" if {
+	some v1 in input.mariadb.users
+	v := v1.is_role
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "mariadb.users[].is_role" if {
+	some v1 in input.mariadb.users
+	not "is_role" in object.keys(v1)
+}
+
+_unreadable contains "mariadb.variables.default_password_lifetime" if {
+	v := input.mariadb.variables.default_password_lifetime
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "mariadb.variables.max_statement_time" if {
+	v := input.mariadb.variables.max_statement_time
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "mariadb.variables.simple_password_check_digits" if {
+	v := input.mariadb.variables.simple_password_check_digits
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "mariadb.variables.simple_password_check_letters_same_case" if {
+	v := input.mariadb.variables.simple_password_check_letters_same_case
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "mariadb.variables.simple_password_check_other_characters" if {
+	v := input.mariadb.variables.simple_password_check_other_characters
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "mariadb.variables.ssl_key" if {
+	trim_space(input.mariadb.variables.ssl_key) == ""
+}
+
+_unreadable contains "mariadb.variables.tcp_keepalive_interval" if {
+	v := input.mariadb.variables.tcp_keepalive_interval
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "mariadb.variables.tcp_keepalive_probes" if {
+	v := input.mariadb.variables.tcp_keepalive_probes
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "mariadb.variables.tcp_keepalive_time" if {
+	v := input.mariadb.variables.tcp_keepalive_time
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "os" if {
+	v := input.os
+	not type_name(v) in {"object"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"mariadb.audit_filters[].rule[]": {"MADB-10-000700", "MADB-10-009400", "MADB-10-009500", "MADB-10-009600", "MADB-10-009700", "MADB-10-009800", "MADB-10-009900", "MADB-10-010000", "MADB-10-010100", "MADB-10-010200", "MADB-10-010300", "MADB-10-010400", "MADB-10-010500", "MADB-10-011000", "MADB-10-011100", "MADB-10-011200", "MADB-10-011300", "MADB-10-011400", "MADB-10-011700", "MADB-10-012000"},
+	"mariadb.audit_filters[].rule[][]": {"MADB-10-000700", "MADB-10-009400", "MADB-10-009500", "MADB-10-009600", "MADB-10-009700", "MADB-10-009800", "MADB-10-009900", "MADB-10-010000", "MADB-10-010100", "MADB-10-010200", "MADB-10-010300", "MADB-10-010400", "MADB-10-010500", "MADB-10-011000", "MADB-10-011100", "MADB-10-011200", "MADB-10-011300", "MADB-10-011400", "MADB-10-011700", "MADB-10-012000"},
+	"mariadb.databases": {"MADB-10-003100"},
+	"mariadb.databases[]": {"MADB-10-003100"},
+	"mariadb.packages[]": {"MADB-10-009200"},
+	"mariadb.packages[][]": {"MADB-10-009200"},
+	"mariadb.plugins": {"MADB-10-000200", "MADB-10-005200", "MADB-10-008600", "MADB-10-008700"},
+	"mariadb.plugins.pam": {"MADB-10-000200"},
+	"mariadb.users": {"MADB-10-000100", "MADB-10-000200", "MADB-10-000300", "MADB-10-003900"},
+	"mariadb.users[]": {"MADB-10-000100", "MADB-10-000200", "MADB-10-000300", "MADB-10-003900"},
+	"mariadb.users[].is_role": {"MADB-10-000100", "MADB-10-000200", "MADB-10-000300", "MADB-10-003900"},
+	"mariadb.variables.default_password_lifetime": {"MADB-10-003750"},
+	"mariadb.variables.max_statement_time": {"MADB-10-004700"},
+	"mariadb.variables.simple_password_check_digits": {"MADB-10-003700"},
+	"mariadb.variables.simple_password_check_letters_same_case": {"MADB-10-003700"},
+	"mariadb.variables.simple_password_check_other_characters": {"MADB-10-003700"},
+	"mariadb.variables.ssl_key": {"MADB-10-004100", "MADB-10-008900", "MADB-10-009000"},
+	"mariadb.variables.tcp_keepalive_interval": {"MADB-10-004700"},
+	"mariadb.variables.tcp_keepalive_probes": {"MADB-10-004700"},
+	"mariadb.variables.tcp_keepalive_time": {"MADB-10-004700"},
+	"os": {"MADB-10-000200", "MADB-10-004400"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_madb_10_000100,
+		finding_r_madb_10_000200,
+		finding_r_madb_10_000300,
+		finding_r_madb_10_000400,
+		finding_r_madb_10_000500,
+		finding_r_madb_10_000600,
+		finding_r_madb_10_000700,
+		finding_r_madb_10_000800,
+		finding_r_madb_10_000900,
+		finding_r_madb_10_001000,
+		finding_r_madb_10_001600,
+		finding_r_madb_10_001700,
+		finding_r_madb_10_001800,
+		finding_r_madb_10_002000,
+		finding_r_madb_10_002100,
+		finding_r_madb_10_002200,
+		finding_r_madb_10_002300,
+		finding_r_madb_10_002400,
+		finding_r_madb_10_002500,
+		finding_r_madb_10_002600,
+		finding_r_madb_10_002700,
+		finding_r_madb_10_002800,
+		finding_r_madb_10_002900,
+		finding_r_madb_10_003000,
+		finding_r_madb_10_003100,
+		finding_r_madb_10_003200,
+		finding_r_madb_10_003400,
+		finding_r_madb_10_003500,
+		finding_r_madb_10_003600,
+		finding_r_madb_10_003700,
+		finding_r_madb_10_003750,
+		finding_r_madb_10_003800,
+		finding_r_madb_10_003900,
+		finding_r_madb_10_004000,
+		finding_r_madb_10_004100,
+		finding_r_madb_10_004200,
+		finding_r_madb_10_004300,
+		finding_r_madb_10_004400,
+		finding_r_madb_10_004500,
+		finding_r_madb_10_004600,
+		finding_r_madb_10_004700,
+		finding_r_madb_10_004900,
+		finding_r_madb_10_005000,
+		finding_r_madb_10_005100,
+		finding_r_madb_10_005200,
+		finding_r_madb_10_005400,
+		finding_r_madb_10_005500,
+		finding_r_madb_10_005600,
+		finding_r_madb_10_005700,
+		finding_r_madb_10_005800,
+		finding_r_madb_10_005900,
+		finding_r_madb_10_006200,
+		finding_r_madb_10_006300,
+		finding_r_madb_10_006400,
+		finding_r_madb_10_006500,
+		finding_r_madb_10_006600,
+		finding_r_madb_10_006700,
+		finding_r_madb_10_006800,
+		finding_r_madb_10_006900,
+		finding_r_madb_10_007300,
+		finding_r_madb_10_007400,
+		finding_r_madb_10_007500,
+		finding_r_madb_10_007600,
+		finding_r_madb_10_007800,
+		finding_r_madb_10_007900,
+		finding_r_madb_10_008000,
+		finding_r_madb_10_008100,
+		finding_r_madb_10_008200,
+		finding_r_madb_10_008300,
+		finding_r_madb_10_008400,
+		finding_r_madb_10_008500,
+		finding_r_madb_10_008600,
+		finding_r_madb_10_008700,
+		finding_r_madb_10_008900,
+		finding_r_madb_10_009000,
+		finding_r_madb_10_009100,
+		finding_r_madb_10_009200,
+		finding_r_madb_10_009300,
+		finding_r_madb_10_009400,
+		finding_r_madb_10_009500,
+		finding_r_madb_10_009600,
+		finding_r_madb_10_009700,
+		finding_r_madb_10_009800,
+		finding_r_madb_10_009900,
+		finding_r_madb_10_010000,
+		finding_r_madb_10_010100,
+		finding_r_madb_10_010200,
+		finding_r_madb_10_010300,
+		finding_r_madb_10_010400,
+		finding_r_madb_10_010500,
+		finding_r_madb_10_010600,
+		finding_r_madb_10_010700,
+		finding_r_madb_10_010800,
+		finding_r_madb_10_010900,
+		finding_r_madb_10_011000,
+		finding_r_madb_10_011100,
+		finding_r_madb_10_011200,
+		finding_r_madb_10_011300,
+		finding_r_madb_10_011400,
+		finding_r_madb_10_011500,
+		finding_r_madb_10_011600,
+		finding_r_madb_10_011700,
+		finding_r_madb_10_011800,
+		finding_r_madb_10_011900,
+		finding_r_madb_10_012000,
+		finding_r_madb_10_012400,
+		finding_r_madb_10_012600,
+	]
 ]
 
 default compliant := false

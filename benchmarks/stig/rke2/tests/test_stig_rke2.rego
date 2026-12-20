@@ -45,21 +45,31 @@ green_fixture := {
 		"audit_policy": {
 			"apiVersion": "audit.k8s.io/v1",
 			"kind": "Policy",
-			"metadata": {"name": "rke2-audit-policy"},
+			"metadata": {
+				"name": "rke2-audit-policy",
+			},
 			"rules": [
 				{
 					"level": "Metadata",
-					"resources": [{
-						"group": "",
-						"resources": ["secrets"],
-					}],
+					"resources": [
+						{
+							"group": "",
+							"resources": [
+								"secrets",
+							],
+						},
+					],
 				},
 				{
 					"level": "RequestResponse",
-					"resources": [{
-						"group": "",
-						"resources": ["*"],
-					}],
+					"resources": [
+						{
+							"group": "",
+							"resources": [
+								"*",
+							],
+						},
+					],
 				},
 			],
 		},
@@ -150,12 +160,14 @@ green_fixture := {
 					"group": "root",
 				},
 			],
-			"data": [{
-				"name": "v1.30.2-rke2r1-a1b2c3",
-				"mode": "0750",
-				"owner": "root",
-				"group": "root",
-			}],
+			"data": [
+				{
+					"name": "v1.30.2-rke2r1-a1b2c3",
+					"mode": "0750",
+					"owner": "root",
+					"group": "root",
+				},
+			],
 			"server": [
 				{
 					"name": "cred",
@@ -214,7 +226,9 @@ green_fixture := {
 	},
 	"cluster": {
 		"namespace_resources": {
-			"default": ["service/kubernetes"],
+			"default": [
+				"service/kubernetes",
+			],
 			"kube-public": [],
 			"kube-node-lease": [],
 		},

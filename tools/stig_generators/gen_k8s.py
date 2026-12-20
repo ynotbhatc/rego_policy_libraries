@@ -74,8 +74,9 @@ RKE2 input contract (one evaluation per RKE2 server node):
   input.cluster.namespace_resources / input.cluster.images / input.collection_status : as for Kubernetes
   input.attest.<key>                       : organizational attestations
 """
-import json, os, re, sys
+import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from evidence_guard import guard as guard_evidence  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
@@ -1506,6 +1507,9 @@ def emit(key, cfg):
         "# Uniform library entrypoint contract (consumed by the .main alias's",
         "# fail-closed gate): total_controls + open_findings are required.",
         "compliance_report := {",
+        "\t# every rule's DISA status (Not_a_Finding, Open, Not_Applicable, Not_Reviewed), for rollups such as",
+        "\t# crosswalk.correlation; violations stay the open findings",
+        '\t"rule_results": [{"rule": f.stig_id, "status": f.status} | some f in all_findings],',
         '\t"total_controls": count(all_findings),', '\t"open_findings": open_findings,',
         '\t"passed_controls": count(all_findings) - count(open_findings),', '\t"failed_controls": count(open_findings),',
         '\t"compliant": fully_compliant,', "}"]
@@ -1541,6 +1545,8 @@ def emit(key, cfg):
         open(os.path.join(outdir, f"stig_{key}_main.rego"), "w").write(
             MAIN_TMPL.format(name=cfg["platform"], pkg=pkg, meta=mmeta))
         open(os.path.join(outdir, f"stig_{key}_key_main.rego"), "w").write(key_main(meta, key, pkg, "gen_k8s.py"))
+    subprocess.run(["opa", "fmt", "-w", outdir], check=True)
+    guard_evidence(outdir)
     print(f"{key}: {len(rules)} of {len(cat['rules'])} rules ({cat1} CAT I): {n_mac} machine, "
           f"{n_mix} machine+attestation, {n_att} attestation-only; {ver} {cat['release_date']}")
 

@@ -93,6 +93,22 @@ content — tooling that regenerates it from DISA's own XCCDF data.
   accepted forms. `--check` (run by `make check-generated`) fails when the file is stale or when a generated
   section module reads an input path the contract lacks. Re-run it after every `gen_rhel9.py` run.
 
+## evidence_guard.py (added 2026-12-20)
+
+`evidence_guard.py <module directory> [...]` derives from a generated module which facts its rules read (every rule,
+helper, Not Applicable clause and exemption) and damages each of them on the inputs of the module's own tests. A rule
+that passes because evidence cannot be read gets a guard: the block "evidence that cannot be read" in the module, the
+`_judged()` wrapper around its findings list, and `tests/test_<module>_unreadable_evidence.rego`, which holds one
+damaged input per guarded place. The finding is then Open with "<id>: evidence invalid — <fact> cannot be read".
+
+- The generators call it as their last step. A rule that passes on damaged evidence and that no guard settles stops the
+  build and is printed with the fact, the damage and the test input.
+- No fact is listed by hand. `evidence_accepted.py` holds the places where passing is right (a documented default, the
+  clause of DISA's check), each with its reason; a line that matches nothing stops the build.
+- `--check` changes nothing and fails when a module does not carry the guard it should; it needs `opa`, no catalog.
+  The sweep reads the module's tests: a new rule without a pass and a fail input is not swept.
+- `EVIDENCE_GUARD=skip` skips it while a table is being written. Run it before committing.
+
 ## Lessons encoded
 
 - Platforms leave the library (Win 10, Ubuntu 20.04) — absence means SUNSET.md, never silence.

@@ -742,23 +742,110 @@ finding_r_apas_at_000122 := {
 	"detail": detail_r_apas_at_000122,
 }
 
-findings := [
-	finding_r_apas_at_000010,
-	finding_r_apas_at_000011,
-	finding_r_apas_at_000012,
-	finding_r_apas_at_000015,
-	finding_r_apas_at_000017,
-	finding_r_apas_at_000031,
-	finding_r_apas_at_000032,
-	finding_r_apas_at_000034,
-	finding_r_apas_at_000044,
-	finding_r_apas_at_000047,
-	finding_r_apas_at_000050,
-	finding_r_apas_at_000055,
-	finding_r_apas_at_000078,
-	finding_r_apas_at_000093,
-	finding_r_apas_at_000110,
-	finding_r_apas_at_000122,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "controller.authenticators" if {
+	v := input.controller.authenticators
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "controller.authenticators[]" if {
+	some v1 in input.controller.authenticators
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "controller.authenticators[].type" if {
+	some v1 in input.controller.authenticators
+	trim_space(v1.type) == ""
+}
+
+_unreadable contains "controller.ldap_server_uris[]" if {
+	some v1 in input.controller.ldap_server_uris
+	trim_space(v1) == ""
+}
+
+_unreadable contains "host.chrony.sources" if {
+	v := input.host.chrony.sources
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "host.chrony.sources[]" if {
+	some v1 in input.host.chrony.sources
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "host.chrony.sources[]" if {
+	some v1 in input.host.chrony.sources
+	trim_space(v1) == ""
+}
+
+_unreadable contains "org_policy" if {
+	v := input.org_policy
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "org_policy.ntp_servers" if {
+	v := input.org_policy.ntp_servers
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "org_policy.ntp_servers[]" if {
+	some v1 in input.org_policy.ntp_servers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "org_policy.ntp_servers[]" if {
+	some v1 in input.org_policy.ntp_servers
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"controller.authenticators": {"APAS-AT-000047"},
+	"controller.authenticators[]": {"APAS-AT-000047"},
+	"controller.authenticators[].type": {"APAS-AT-000047"},
+	"controller.ldap_server_uris[]": {"APAS-AT-000055"},
+	"host.chrony.sources": {"APAS-AT-000093"},
+	"host.chrony.sources[]": {"APAS-AT-000093"},
+	"org_policy": {"APAS-AT-000010", "APAS-AT-000017", "APAS-AT-000031", "APAS-AT-000093"},
+	"org_policy.ntp_servers": {"APAS-AT-000093"},
+	"org_policy.ntp_servers[]": {"APAS-AT-000093"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_apas_at_000010,
+		finding_r_apas_at_000011,
+		finding_r_apas_at_000012,
+		finding_r_apas_at_000015,
+		finding_r_apas_at_000017,
+		finding_r_apas_at_000031,
+		finding_r_apas_at_000032,
+		finding_r_apas_at_000034,
+		finding_r_apas_at_000044,
+		finding_r_apas_at_000047,
+		finding_r_apas_at_000050,
+		finding_r_apas_at_000055,
+		finding_r_apas_at_000078,
+		finding_r_apas_at_000093,
+		finding_r_apas_at_000110,
+		finding_r_apas_at_000122,
+	]
 ]
 
 default compliant := false

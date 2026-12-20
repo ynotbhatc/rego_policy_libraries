@@ -6,6 +6,7 @@ import copy
 import json
 
 from gen_windows_services import R, attest, or_attest, with_attest, setv, mutate, U
+from evidence_guard import P
 
 COMMON_CONTRACT = """
   input.iis.features             : installed Windows features (ansible.windows.win_feature_info / Get-WindowsFeature
@@ -791,7 +792,7 @@ SITE_PROBES = [
     # maxAllowedContentLength is a uint: a negative value is invalid evidence, not "2147483647 or less"
     ("IIST-SI-000226", lambda g: U(setv(g, "iis.sites.0.request_filtering.max_allowed_content_length", -1)), "Open", "site-a"),
     ("IIST-SI-000202", U({"iis": {"sites": []}}), "Open"),
-    ("IIST-SI-000202", "json.remove(green_fixture, [\"iis/sites\"])", "Open", "evidence missing"),
+    ("IIST-SI-000202", "json.remove(green_fixture, [\"iis/sites\"])", "Open"),
     ("IIST-SI-000202", lambda g: U(setv(g, "iis.sites.0.session_state.cookieless", "AutoDetect")), "Open", "site-a"),
     ("IIST-SI-000221", lambda g: U(setv(g, "iis.sites.1.anonymous_auth", {"enabled": True, "user_name": ""})), "Not_a_Finding"),
     ("IIST-SI-000221", lambda g: U(setv(g, "iis.sites.1.anonymous_auth", {"enabled": True, "user_name": "EXAMPLE\\webanon"})), "Not_a_Finding"),
@@ -819,10 +820,32 @@ SITE_PROBES = [
     ("IIST-SI-000270", U({"registry": {HTTPP: {"DisableServerHeader": "2"}}}), "Not_a_Finding"),
 ]
 
+SERVER_PROBES += [
+    # evidence that cannot be read
+    ("IIST-SV-000124", P(("iis", "server", "mime_map", 0), "unreadable"), "Open"),
+    ("IIST-SV-000124", P(("iis", "server", "mime_map", 0, "file_extension"), None), "Open"),
+    ("IIST-SV-000142", P(("iis", "wmsvc", "ip_restrictions"), "unreadable"), "Open"),
+    ("IIST-SV-000142", P(("iis", "wmsvc", "ip_restrictions", 0), "unreadable"), "Open"),
+]
+
+SITE_PROBES += [
+    # evidence that cannot be read
+    ("IIST-SI-000214", P(("iis", "sites", 0, "mime_map", 0), "unreadable"), "Open"),
+    ("IIST-SI-000214", P(("iis", "sites", 0, "mime_map", 0, "file_extension"), None), "Open"),
+    ("IIST-SI-000215", P(("iis", "sites", 0, "handlers", 0), "unreadable"), "Open"),
+    ("IIST-SI-000215", P(("iis", "sites", 0, "handlers", 0, "path"), None), "Open"),
+    ("IIST-SI-000215", P(("iis", "sites", 0), "unreadable"), "Open"),
+    ("IIST-SI-000255", P(("iis", "app_pools", 0, "recycling_conditions"), "unreadable"), "Open"),
+    ("IIST-SI-000255", P(("iis", "app_pools", 0, "recycling_log_events"), {"0": "Time"}), "Open"),
+    ("IIST-SI-000221", P(("local_groups", "Administrators"), "unreadable"), "Open"),
+    ("IIST-SI-000221", P(("local_groups", "Administrators", 0), ""), "Open"),
+]
+
 PLATFORMS = {
     "ms_iis_10_0_server": {"pkg": "iis_10_server", "dir": "iis_10_server", "platform": "Microsoft IIS 10.0 Server",
                            "domains": "[windows, web-server]", "rules": SERVER, "green": SERVER_GREEN, "contract": SERVER_CONTRACT,
-                           "helpers": SERVER_HELPERS, "probes": SERVER_PROBES, "green_na": ["IIST-SV-000149", "IIST-SV-000160"]},
+                           "helpers": SERVER_HELPERS, "probes": SERVER_PROBES,
+                           "green_na": ["IIST-SV-000149", "IIST-SV-000160"]},
     "ms_iis_10_0_site": {"pkg": "iis_10_site", "dir": "iis_10_site", "platform": "Microsoft IIS 10.0 Site",
                          "domains": "[windows, web-server]", "rules": SITE, "green": SITE_GREEN, "contract": SITE_CONTRACT,
                          "helpers": SITE_HELPERS, "probes": SITE_PROBES,

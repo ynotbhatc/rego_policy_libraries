@@ -15,6 +15,7 @@ import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_k8s import (R, allof, anyof, attest, deep_merge, rego_ident, esc, rego_lines, SEV,  # noqa: F401
                      MAIN_TMPL, with_line)
+from evidence_guard import guard as guard_evidence  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
@@ -246,6 +247,7 @@ def emit(key, cfg):
     open(os.path.join(outdir, f"stig_{key}_key_main.rego"), "w").write(KEY_TMPL.format(meta=kmeta, key=key, pkg=pkg))
     open(os.path.join(outdir, f"sample_{key}_facts.json"), "w").write(json.dumps(green, indent=2) + "\n")
     subprocess.run(["opa", "fmt", "-w", outdir], check=True)
+    guard_evidence(outdir)
     print(f"{key}: {len(rules)} of {len(cat['rules'])} rules ({cat1} CAT I): {n_mac} machine, "
           f"{n_mix} machine+attestation, {n_att} attestation-only, {n_na} with N/A clause; {ver} {cat['release_date']}")
 

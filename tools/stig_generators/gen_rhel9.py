@@ -37,6 +37,7 @@ block `make coverage` writes) and the aggregation tail after the lists are carri
 The input contract is documented per rule (evidence paths) in rhel9_rules.py.
 """
 import copy, importlib, json, os, re, shutil, subprocess, sys
+from evidence_guard import guard as guard_evidence  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -460,6 +461,7 @@ def generate(plat):
     if plat != "rhel_9":
         complete_note(plat, cat, len(RULES), cfg["table"])
         subprocess.run([opa, "fmt", "-w", os.path.join(OUT, f"stig_{plat}_complete.rego")], check=True)
+    guard_evidence(OUT)
     print(f"{plat}: {len(RULES)} of {len(cat['rules'])} {cat['version']} rules {sev}; {n_reviewed} with tests")
 
 

@@ -44,6 +44,7 @@ collected"; config absence checks require input.config.lines to be a non-empty l
 import difflib, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_k8s import MAIN_TMPL, deep_merge, esc, key_main, key_main_tests   # noqa: E402  (shared machinery; not edited)
+from evidence_guard import guard as guard_evidence  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
@@ -878,6 +879,7 @@ def emit(key, P):
         MAIN_TMPL.format(name=P["platform"], pkg=pkg, meta=mmeta).replace("gen_k8s.py", "gen_cisco.py"))
     open(os.path.join(outdir, f"stig_{key}_key_main.rego"), "w").write(key_main(meta, key, pkg, "gen_cisco.py"))
     subprocess.run(["opa", "fmt", "-w", outdir], check=True)
+    guard_evidence(outdir)
     print(f"{key}: {len(rules)} of {len(cat['rules'])} rules ({cat1} CAT I): {n_mac} machine, {n_mix} machine+attestation, "
           f"{n_att} attestation-only, {n_na} with an N/A clause; {ver} {cat['release_date']}")
 

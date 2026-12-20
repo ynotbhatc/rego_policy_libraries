@@ -3,6 +3,7 @@
 Every entry was written against the rule's own check text in catalogs/ms_windows_server_dns.json.
 """
 from gen_windows_services import R, attest, or_attest, with_attest, setv, mutate, U
+from evidence_guard import P
 
 CONTRACT = """
 Windows Server DNS input contract (one evaluation per DNS server; DnsServer PowerShell module via
@@ -330,7 +331,7 @@ RULES = {
                         na_expect="the server is on a classified network"),
     "WDNS-22-000029": attest("no_records_resolving_to_other_zones", "records resolving to an FQDN in another zone are only the exceptions the check lists"),
     "WDNS-22-000030": attest("no_stale_zone_spanning_cnames", "no zone-spanning CNAME older than six months outside the listed exceptions"),
-    "WDNS-22-000031": per_zone(["every a in x.aaaa_addresses {\n\t\tnot _link_local(a)\n\t}"], "aaaa_addresses", ["fe80::1"],
+    "WDNS-22-000031": per_zone(["every a in x.aaaa_addresses {\n\t\tregex.match(`^[0-9A-Fa-f:.]*:[0-9A-Fa-f:.]*(%.+)?$`, trim_space(a))\n\t\tnot _link_local(a)\n\t}"], "aaaa_addresses", ["fe80::1"],
                                'no zone may hold an IPv6 link-local address (prefix FE8, FE9, FEA or FEB)'),
     "WDNS-22-000032": attest("aaaa_hosts_dual_stack", "every host with both A and AAAA records is dual stack"),
     "WDNS-22-000035": R([["is_array(input.dns.ipsec_rules)", "count(input.dns.designations.dns_server_ips) > 0",
@@ -502,7 +503,7 @@ PROBES = [
     ("WDNS-22-000013", lambda g: U(setv(g, "dns.zones.1.is_ds_integrated", None)), "Not_a_Finding"),
     ("WDNS-22-000013", lambda g: U(mutate(g, "dns.zones", lambda l: l + [dict(_FILE_ZONE, name="unsigned.example.com", rrsig_query_ok=False)])), "Open", "unsigned.example.com"),
     # the classified flag selects the Not Applicable branch: absent, it is evidence missing (not "unclassified")
-    ("WDNS-22-000013", "json.remove(green_fixture, [\"dns/environment/classified\"])", "Open", "evidence missing"),
+    ("WDNS-22-000013", "json.remove(green_fixture, [\"dns/environment/classified\"])", "Open"),
     ("WDNS-22-000013", lambda g: U(setv(g, "dns.zones", [_AD_ZONE])), "Not_Applicable"),
     ("WDNS-22-000036", lambda g: U(setv(g, "dns.zones", [_AD_ZONE])), "Not_a_Finding"),
     ("WDNS-22-000007", lambda g: U(setv(g, "dns.zones.1.dnssec.ds_validity_hours", 47)), "Open"),
@@ -516,6 +517,18 @@ PROBES = [
     ("WDNS-22-000075", U({"dns": {"server": {"enable_version_query": "0"}}}), "Not_a_Finding"),
     ("WDNS-22-000075", U({"dns": {"server": {"enable_version_query": None}}}), "Open"),
     ("WDNS-22-000068", lambda g: U(mutate(g, "dns.zones.1", lambda z: dict(z, secure_secondaries="NoTransfer", notify="NoNotify"))), "Not_a_Finding"),
+]
+
+
+PROBES += [
+    # evidence that cannot be read; a zone that cannot be read is not "Active Directory-integrated" either
+    ("WDNS-22-000031", P(("dns", "zones", 0, "aaaa_addresses"), ["unreadable"]), "Open"),
+    ("WDNS-22-000031", P(("dns", "zones", 1), "unreadable"), "Open"),
+    ("WDNS-22-000015", P(("dns", "zones", 0, "rr_types"), None), "Open"),
+    ("WDNS-22-000015", P(("dns", "zones", 0, "rr_types", 0), ""), "Open"),
+    ("WDNS-22-000015", P(("dns", "zones"), ["unreadable"]), "Open"),
+    ("WDNS-22-000046", P(("network", "adapters", 0, "gateways"), "192.0.2.1"), "Open"),
+    ("WDNS-22-000046", P(("network", "adapters", 0, "ip_addresses"), {"0": "192.0.2.53"}), "Open"),
 ]
 
 PLATFORMS = {

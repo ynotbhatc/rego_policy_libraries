@@ -807,49 +807,6 @@ TC_PROBES = [
     ("TCAT-AS-001680", U({"tomcat": {"unit_jvm_options": JVM + ["-Dorg.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH=true"]}}), "Open"),
 ]
 
-TC_UNREADABLE = r'''
-# the parsed XML files: {path of the tree: tree}
-_xml_trees := object.union_n([
-	{["tomcat", k]: t |
-		some k in ["server_xml", "web_xml", "context_xml", "manager_context_xml", "manager_web_xml"]
-		t := input.tomcat[k]
-		t != null
-	},
-	{["tomcat", k, app]: t |
-		some k in ["app_context_xmls", "app_web_xmls"]
-		some app, t in input.tomcat[k]
-		t != null
-	},
-])
-
-# an element of a parsed tree: its tag, its attributes (an object) and its children (a list), as the contract says
-_xml_node_ok(n) if {
-	is_object(n)
-	_nonempty(n.tag)
-	is_object(n.attrs)
-	is_array(n.children)
-}
-
-_bad_xml(t) if not _xml_node_ok(t)
-
-_bad_xml(t) if {
-	walk(t, [at, children])
-	at[count(at) - 1] == "children"
-	is_array(children)
-	some c in children
-	not _xml_node_ok(c)
-}
-
-_unreadable contains path if {
-	some path, t in _xml_trees
-	_bad_xml(t)
-}
-
-_unreadable contains path if {
-	some path in [["tomcat", "webapps"], ["tomcat", "process_args"], ["tomcat", "unit_jvm_options"]]
-	_bad_name_list(path)
-}
-'''
 
 _X = ("tomcat", "server_xml", "children")
 _M = ("tomcat", "manager_web_xml", "children")
@@ -863,11 +820,19 @@ TC_PROBES += [
     ("TCAT-AS-001320", P(_M + (0, "children"), None), "Open"),
     ("TCAT-AS-001320", P(_M + (0, "children", 0, "tag"), None), "Open"),
     ("TCAT-AS-001320", P(_M + (0,), "unreadable"), "Open"),
+    # a web application list that cannot be read does not show that the manager application is deleted
+    ("TCAT-AS-001320", U({"tomcat": {"webapps": [{"name": "manager"}], "manager_web_xml": el("web-app", children=[el("auth-method", text="BASIC")])}}), "Open"),
+    ("TCAT-AS-000600", U({"tomcat": {"webapps": [{"name": "manager"}], "server_xml": el("Server")}}), "Open"),
+    # attribute values and element text that are not text, beside compliant siblings
+    ("TCAT-AS-000240", P(_X + (1, "children", 1, "children", 0, "attrs", "className"), None), "Open"),
+    ("TCAT-AS-000520", U({"tomcat": {"web_xml": el("web-app", children=WEB_XML["children"] + [el("servlet", children=[el("servlet-class", text=None)])])}}), "Open"),
+    # a malformed account beside a good one
+    ("TCAT-AS-001050", U({"host": {"getent_passwd": {**GETENT, "tomcat2": "tomcat"}}}), "Open"),
+    ("TCAT-AS-001050", U({"host": {"getent_passwd": {**GETENT, "tomcat2": ["x", "1003", "1003"]}}}), "Open"),
 ]
 
 PLATFORMS = {
     "apache_tomcat_application_server_9": {
         "dir": "apache_tomcat_9", "platform": "Apache Tomcat Application Server 9", "domains": "[web-server, linux]",
-        "rules": TC_RULES, "contract": TC_CONTRACT, "helpers": TC_HELPERS, "probes": TC_PROBES, "green_base": GREEN_BASE,
-        "unreadable": TC_UNREADABLE},
+        "rules": TC_RULES, "contract": TC_CONTRACT, "helpers": TC_HELPERS, "probes": TC_PROBES, "green_base": GREEN_BASE},
 }

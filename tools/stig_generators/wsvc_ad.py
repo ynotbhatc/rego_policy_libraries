@@ -3,6 +3,7 @@
 Every entry was written against the rule's own check text in catalogs/active_directory_{domain,forest}.json.
 """
 from gen_windows_services import R, attest, or_attest, with_attest, setv, mutate, U
+from evidence_guard import P
 
 # ════════════════════════════════════ FOREST ════════════════════════════════════════════════════
 FOREST_CONTRACT = """
@@ -601,6 +602,18 @@ DOMAIN_PROBES = [
 # AD.0270 is Not Applicable when no domain controller is read-only: every is_read_only must be a boolean, so a
 # badly typed flag leaves the rule Open instead of quietly requiring the attestation
 DOMAIN["AD.0270"]["typed_items"] = [("ad.domain_controllers", "is_read_only")]
+
+
+DOMAIN_PROBES += [
+    # evidence that cannot be read
+    ("AD.0001", P(("ad", "groups", "Enterprise Admins", 0, "sid"), None), "Open"),
+    ("AD.0003", P(("ad", "groups", "Administrators", 0), "unreadable"), "Open"),
+    ("AD.0220", P(("ad", "groups", "Pre-Windows 2000 Compatible Access", 0), "unreadable"), "Open"),
+    ("AD.0190", P(("ad", "trusts", 0), "unreadable"), "Open"),
+    ("DS00.6140_AD", P(("ad", "domain_controllers", 0), "unreadable"), "Open"),
+    ("DS00.3230_AD", P(("ad", "sites"), "unreadable"), "Open"),
+    ("DS00.3230_AD", P(("ad", "sites", 0), "unreadable"), "Open"),
+]
 
 PLATFORMS = {
     "active_directory_domain": {"pkg": "active_directory_domain", "dir": "active_directory_domain",

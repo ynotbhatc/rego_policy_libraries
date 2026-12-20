@@ -2346,44 +2346,470 @@ default status_r_f5bi_ap_300164 := "Open"
 
 status_r_f5bi_ap_300164 := "Not_a_Finding" if r_f5bi_ap_300164
 
-findings := [
-	finding_r_f5bi_ap_300001,
-	finding_r_f5bi_ap_300002,
-	finding_r_f5bi_ap_300003,
-	finding_r_f5bi_ap_300006,
-	finding_r_f5bi_ap_300007,
-	finding_r_f5bi_ap_300008,
-	finding_r_f5bi_ap_300012,
-	finding_r_f5bi_ap_300013,
-	finding_r_f5bi_ap_300015,
-	finding_r_f5bi_ap_300018,
-	finding_r_f5bi_ap_300041,
-	finding_r_f5bi_ap_300042,
-	finding_r_f5bi_ap_300043,
-	finding_r_f5bi_ap_300045,
-	finding_r_f5bi_ap_300047,
-	finding_r_f5bi_ap_300052,
-	finding_r_f5bi_ap_300054,
-	finding_r_f5bi_ap_300056,
-	finding_r_f5bi_ap_300059,
-	finding_r_f5bi_ap_300061,
-	finding_r_f5bi_ap_300064,
-	finding_r_f5bi_ap_300065,
-	finding_r_f5bi_ap_300068,
-	finding_r_f5bi_ap_300069,
-	finding_r_f5bi_ap_300151,
-	finding_r_f5bi_ap_300152,
-	finding_r_f5bi_ap_300153,
-	finding_r_f5bi_ap_300154,
-	finding_r_f5bi_ap_300155,
-	finding_r_f5bi_ap_300156,
-	finding_r_f5bi_ap_300157,
-	finding_r_f5bi_ap_300159,
-	finding_r_f5bi_ap_300160,
-	finding_r_f5bi_ap_300161,
-	finding_r_f5bi_ap_300162,
-	finding_r_f5bi_ap_300163,
-	finding_r_f5bi_ap_300164,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "bigip.afm.policies[]" if {
+	some v1 in input.bigip.afm.policies
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.afm.policies[].rules" if {
+	some v1 in input.bigip.afm.policies
+	v := v1.rules
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.afm.policies[].rules" if {
+	some v1 in input.bigip.afm.policies
+	not "rules" in object.keys(v1)
+}
+
+_unreadable contains "bigip.afm.policies[].rules[]" if {
+	some v1 in input.bigip.afm.policies
+	some v2 in v1.rules
+	not type_name(v2) in {"object"}
+}
+
+_unreadable contains "bigip.afm.policies[].rules[].classification_policy" if {
+	some v1 in input.bigip.afm.policies
+	some v2 in v1.rules
+	not "classification_policy" in object.keys(v2)
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents" if {
+	some v1 in input.bigip.apm.access_profiles
+	v := v1.agents
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	not type_name(v2) in {"object"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].cert_type" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	v := v2.cert_type
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	v := v2.expressions
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions[].acls" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	some v3 in v2.expressions
+	v := v3.acls
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions[].acls[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	some v3 in v2.expressions
+	some v4 in v3.acls
+	not type_name(v4) in {"string"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].expressions[].acls[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	some v3 in v2.expressions
+	some v4 in v3.acls
+	trim_space(v4) == ""
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].type" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	v := v2.type
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].type" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	trim_space(v2.type) == ""
+}
+
+_unreadable contains "bigip.apm.access_profiles[].agents[].type" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.agents
+	not "type" in object.keys(v2)
+}
+
+_unreadable contains "bigip.apm.access_profiles[].httponly_cookie" if {
+	some v1 in input.bigip.apm.access_profiles
+	v := v1.httponly_cookie
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].httponly_cookie" if {
+	some v1 in input.bigip.apm.access_profiles
+	not "httponly_cookie" in object.keys(v1)
+}
+
+_unreadable contains "bigip.apm.access_profiles[].log_settings" if {
+	some v1 in input.bigip.apm.access_profiles
+	v := v1.log_settings
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].log_settings[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.log_settings
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].log_settings[]" if {
+	some v1 in input.bigip.apm.access_profiles
+	some v2 in v1.log_settings
+	trim_space(v2) == ""
+}
+
+_unreadable contains "bigip.apm.access_profiles[].type" if {
+	some v1 in input.bigip.apm.access_profiles
+	v := v1.type
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].type" if {
+	some v1 in input.bigip.apm.access_profiles
+	not "type" in object.keys(v1)
+}
+
+_unreadable contains "bigip.apm.access_profiles[].uses_connectivity_resources" if {
+	some v1 in input.bigip.apm.access_profiles
+	v := v1.uses_connectivity_resources
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "bigip.apm.access_profiles[].uses_connectivity_resources" if {
+	some v1 in input.bigip.apm.access_profiles
+	not "uses_connectivity_resources" in object.keys(v1)
+}
+
+_unreadable contains "bigip.apm.connectivity_profiles[].windows_always_connected_mode" if {
+	some v1 in input.bigip.apm.connectivity_profiles
+	v := v1.windows_always_connected_mode
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "bigip.apm.connectivity_profiles[].windows_always_connected_mode" if {
+	some v1 in input.bigip.apm.connectivity_profiles
+	not "windows_always_connected_mode" in object.keys(v1)
+}
+
+_unreadable contains "bigip.apm.connectivity_profiles[].windows_machine_tunnel_service" if {
+	some v1 in input.bigip.apm.connectivity_profiles
+	v := v1.windows_machine_tunnel_service
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "bigip.apm.connectivity_profiles[].windows_machine_tunnel_service" if {
+	some v1 in input.bigip.apm.connectivity_profiles
+	not "windows_machine_tunnel_service" in object.keys(v1)
+}
+
+_unreadable contains "bigip.asm.policies[]" if {
+	some v1 in input.bigip.asm.policies
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.asm.policies[].http_protocol_compliance" if {
+	some v1 in input.bigip.asm.policies
+	not "http_protocol_compliance" in object.keys(v1)
+}
+
+_unreadable contains "bigip.dos.device_protection[]" if {
+	some v1 in input.bigip.dos.device_protection
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.dos.device_protection[].vectors" if {
+	some v1 in input.bigip.dos.device_protection
+	not "vectors" in object.keys(v1)
+}
+
+_unreadable contains "bigip.ltm.client_ssl_profiles[]" if {
+	some v1 in input.bigip.ltm.client_ssl_profiles
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.ltm.client_ssl_profiles[].options" if {
+	some v1 in input.bigip.ltm.client_ssl_profiles
+	not "options" in object.keys(v1)
+}
+
+_unreadable contains "bigip.ltm.client_ssl_profiles[].options[]" if {
+	some v1 in input.bigip.ltm.client_ssl_profiles
+	some v2 in v1.options
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "bigip.ltm.client_ssl_profiles[].options[]" if {
+	some v1 in input.bigip.ltm.client_ssl_profiles
+	some v2 in v1.options
+	trim_space(v2) == ""
+}
+
+_unreadable contains "bigip.ltm.ftp_profiles[]" if {
+	some v1 in input.bigip.ltm.ftp_profiles
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.ltm.ftp_profiles[].protocol_security" if {
+	some v1 in input.bigip.ltm.ftp_profiles
+	not "protocol_security" in object.keys(v1)
+}
+
+_unreadable contains "bigip.ltm.smtp_profiles[]" if {
+	some v1 in input.bigip.ltm.smtp_profiles
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.ltm.smtp_profiles[].protocol_security" if {
+	some v1 in input.bigip.ltm.smtp_profiles
+	not "protocol_security" in object.keys(v1)
+}
+
+_unreadable contains "bigip.ltm.virtual_servers[]" if {
+	some v1 in input.bigip.ltm.virtual_servers
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "bigip.ltm.virtual_servers[].asm_policy" if {
+	some v1 in input.bigip.ltm.virtual_servers
+	v := v1.asm_policy
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "bigip.ltm.virtual_servers[].asm_policy" if {
+	some v1 in input.bigip.ltm.virtual_servers
+	not "asm_policy" in object.keys(v1)
+}
+
+_unreadable contains "bigip.ltm.virtual_servers[].client_ssl_profiles" if {
+	some v1 in input.bigip.ltm.virtual_servers
+	v := v1.client_ssl_profiles
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "bigip.ltm.virtual_servers[].client_ssl_profiles" if {
+	some v1 in input.bigip.ltm.virtual_servers
+	not "client_ssl_profiles" in object.keys(v1)
+}
+
+_unreadable contains "bigip.ltm.virtual_servers[].client_ssl_profiles[]" if {
+	some v1 in input.bigip.ltm.virtual_servers
+	some v2 in v1.client_ssl_profiles
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "bigip.ltm.virtual_servers[].ftp_profile" if {
+	some v1 in input.bigip.ltm.virtual_servers
+	not "ftp_profile" in object.keys(v1)
+}
+
+_unreadable contains "bigip.ltm.virtual_servers[].protocol_inspection_profile" if {
+	some v1 in input.bigip.ltm.virtual_servers
+	v := v1.protocol_inspection_profile
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "bigip.ltm.virtual_servers[].protocol_inspection_profile" if {
+	some v1 in input.bigip.ltm.virtual_servers
+	not "protocol_inspection_profile" in object.keys(v1)
+}
+
+_unreadable contains "bigip.ltm.virtual_servers[].smtp_profile" if {
+	some v1 in input.bigip.ltm.virtual_servers
+	v := v1.smtp_profile
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "bigip.ltm.virtual_servers[].smtp_profile" if {
+	some v1 in input.bigip.ltm.virtual_servers
+	not "smtp_profile" in object.keys(v1)
+}
+
+_unreadable contains "site" if {
+	v := input.site
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "site.dos_families[]" if {
+	some v1 in input.site.dos_families
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "site.dos_families[]" if {
+	some v1 in input.site.dos_families
+	trim_space(v1) == ""
+}
+
+_unreadable contains "site.ftp_virtual_servers[]" if {
+	some v1 in input.site.ftp_virtual_servers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "site.http_virtual_servers[]" if {
+	some v1 in input.site.http_virtual_servers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "site.persistent_cookie_required_profiles" if {
+	v := input.site.persistent_cookie_required_profiles
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "site.persistent_cookie_required_profiles[]" if {
+	some v1 in input.site.persistent_cookie_required_profiles
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "site.persistent_cookie_required_profiles[]" if {
+	some v1 in input.site.persistent_cookie_required_profiles
+	trim_space(v1) == ""
+}
+
+_unreadable contains "site.ppsm_approved_ports" if {
+	v := input.site.ppsm_approved_ports
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "site.ppsm_approved_ports[]" if {
+	some v1 in input.site.ppsm_approved_ports
+	not type_name(v1) in {"number"}
+}
+
+_unreadable contains "site.remote_access_virtual_servers[]" if {
+	some v1 in input.site.remote_access_virtual_servers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "site.smtp_virtual_servers[]" if {
+	some v1 in input.site.smtp_virtual_servers
+	not type_name(v1) in {"string"}
+}
+
+# the rules that read each of those places
+_readers := {
+	"bigip.afm.policies[]": {"F5BI-AP-300068", "F5BI-AP-300069"},
+	"bigip.afm.policies[].rules": {"F5BI-AP-300068", "F5BI-AP-300069"},
+	"bigip.afm.policies[].rules[]": {"F5BI-AP-300068", "F5BI-AP-300069"},
+	"bigip.afm.policies[].rules[].classification_policy": {"F5BI-AP-300068", "F5BI-AP-300069"},
+	"bigip.apm.access_profiles[].agents": {"F5BI-AP-300012", "F5BI-AP-300015", "F5BI-AP-300047", "F5BI-AP-300052", "F5BI-AP-300054", "F5BI-AP-300154", "F5BI-AP-300155"},
+	"bigip.apm.access_profiles[].agents[]": {"F5BI-AP-300012", "F5BI-AP-300015", "F5BI-AP-300047", "F5BI-AP-300052", "F5BI-AP-300054", "F5BI-AP-300154", "F5BI-AP-300155"},
+	"bigip.apm.access_profiles[].agents[].cert_type": {"F5BI-AP-300052", "F5BI-AP-300154"},
+	"bigip.apm.access_profiles[].agents[].expressions": {"F5BI-AP-300012"},
+	"bigip.apm.access_profiles[].agents[].expressions[].acls": {"F5BI-AP-300012"},
+	"bigip.apm.access_profiles[].agents[].expressions[].acls[]": {"F5BI-AP-300012"},
+	"bigip.apm.access_profiles[].agents[].type": {"F5BI-AP-300012", "F5BI-AP-300015", "F5BI-AP-300047", "F5BI-AP-300052", "F5BI-AP-300054", "F5BI-AP-300154", "F5BI-AP-300155"},
+	"bigip.apm.access_profiles[].httponly_cookie": {"F5BI-AP-300151"},
+	"bigip.apm.access_profiles[].log_settings": {"F5BI-AP-300018"},
+	"bigip.apm.access_profiles[].log_settings[]": {"F5BI-AP-300018"},
+	"bigip.apm.access_profiles[].type": {"F5BI-AP-300151"},
+	"bigip.apm.access_profiles[].uses_connectivity_resources": {"F5BI-AP-300151"},
+	"bigip.apm.connectivity_profiles[].windows_always_connected_mode": {"F5BI-AP-300163"},
+	"bigip.apm.connectivity_profiles[].windows_machine_tunnel_service": {"F5BI-AP-300163"},
+	"bigip.asm.policies[]": {"F5BI-AP-300006", "F5BI-AP-300007", "F5BI-AP-300008", "F5BI-AP-300043"},
+	"bigip.asm.policies[].http_protocol_compliance": {"F5BI-AP-300043"},
+	"bigip.dos.device_protection[]": {"F5BI-AP-300059"},
+	"bigip.dos.device_protection[].vectors": {"F5BI-AP-300059"},
+	"bigip.ltm.client_ssl_profiles[]": {"F5BI-AP-300003"},
+	"bigip.ltm.client_ssl_profiles[].options": {"F5BI-AP-300003"},
+	"bigip.ltm.client_ssl_profiles[].options[]": {"F5BI-AP-300003"},
+	"bigip.ltm.ftp_profiles[]": {"F5BI-AP-300042"},
+	"bigip.ltm.ftp_profiles[].protocol_security": {"F5BI-AP-300042"},
+	"bigip.ltm.smtp_profiles[]": {"F5BI-AP-300041"},
+	"bigip.ltm.smtp_profiles[].protocol_security": {"F5BI-AP-300041"},
+	"bigip.ltm.virtual_servers[]": {"F5BI-AP-300002", "F5BI-AP-300003", "F5BI-AP-300041", "F5BI-AP-300042", "F5BI-AP-300043", "F5BI-AP-300045", "F5BI-AP-300162"},
+	"bigip.ltm.virtual_servers[].asm_policy": {"F5BI-AP-300002", "F5BI-AP-300043"},
+	"bigip.ltm.virtual_servers[].client_ssl_profiles": {"F5BI-AP-300003"},
+	"bigip.ltm.virtual_servers[].client_ssl_profiles[]": {"F5BI-AP-300003"},
+	"bigip.ltm.virtual_servers[].ftp_profile": {"F5BI-AP-300042"},
+	"bigip.ltm.virtual_servers[].protocol_inspection_profile": {"F5BI-AP-300162"},
+	"bigip.ltm.virtual_servers[].smtp_profile": {"F5BI-AP-300041"},
+	"site": {"F5BI-AP-300001", "F5BI-AP-300002", "F5BI-AP-300003", "F5BI-AP-300006", "F5BI-AP-300007", "F5BI-AP-300008", "F5BI-AP-300012", "F5BI-AP-300041", "F5BI-AP-300042", "F5BI-AP-300043", "F5BI-AP-300045", "F5BI-AP-300052", "F5BI-AP-300054", "F5BI-AP-300059", "F5BI-AP-300061", "F5BI-AP-300065", "F5BI-AP-300068", "F5BI-AP-300069", "F5BI-AP-300153", "F5BI-AP-300154", "F5BI-AP-300160", "F5BI-AP-300161", "F5BI-AP-300162", "F5BI-AP-300164"},
+	"site.dos_families": {"F5BI-AP-300059", "F5BI-AP-300061"},
+	"site.dos_families[]": {"F5BI-AP-300059", "F5BI-AP-300061"},
+	"site.ftp_virtual_servers": {"F5BI-AP-300042"},
+	"site.ftp_virtual_servers[]": {"F5BI-AP-300042"},
+	"site.http_virtual_servers": {"F5BI-AP-300043"},
+	"site.http_virtual_servers[]": {"F5BI-AP-300043"},
+	"site.persistent_cookie_required_profiles": {"F5BI-AP-300153"},
+	"site.persistent_cookie_required_profiles[]": {"F5BI-AP-300153"},
+	"site.ppsm_approved_ports": {"F5BI-AP-300045"},
+	"site.ppsm_approved_ports[]": {"F5BI-AP-300045"},
+	"site.remote_access_virtual_servers": {"F5BI-AP-300002", "F5BI-AP-300162"},
+	"site.remote_access_virtual_servers[]": {"F5BI-AP-300002", "F5BI-AP-300162"},
+	"site.smtp_virtual_servers": {"F5BI-AP-300041"},
+	"site.smtp_virtual_servers[]": {"F5BI-AP-300041"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_f5bi_ap_300001,
+		finding_r_f5bi_ap_300002,
+		finding_r_f5bi_ap_300003,
+		finding_r_f5bi_ap_300006,
+		finding_r_f5bi_ap_300007,
+		finding_r_f5bi_ap_300008,
+		finding_r_f5bi_ap_300012,
+		finding_r_f5bi_ap_300013,
+		finding_r_f5bi_ap_300015,
+		finding_r_f5bi_ap_300018,
+		finding_r_f5bi_ap_300041,
+		finding_r_f5bi_ap_300042,
+		finding_r_f5bi_ap_300043,
+		finding_r_f5bi_ap_300045,
+		finding_r_f5bi_ap_300047,
+		finding_r_f5bi_ap_300052,
+		finding_r_f5bi_ap_300054,
+		finding_r_f5bi_ap_300056,
+		finding_r_f5bi_ap_300059,
+		finding_r_f5bi_ap_300061,
+		finding_r_f5bi_ap_300064,
+		finding_r_f5bi_ap_300065,
+		finding_r_f5bi_ap_300068,
+		finding_r_f5bi_ap_300069,
+		finding_r_f5bi_ap_300151,
+		finding_r_f5bi_ap_300152,
+		finding_r_f5bi_ap_300153,
+		finding_r_f5bi_ap_300154,
+		finding_r_f5bi_ap_300155,
+		finding_r_f5bi_ap_300156,
+		finding_r_f5bi_ap_300157,
+		finding_r_f5bi_ap_300159,
+		finding_r_f5bi_ap_300160,
+		finding_r_f5bi_ap_300161,
+		finding_r_f5bi_ap_300162,
+		finding_r_f5bi_ap_300163,
+		finding_r_f5bi_ap_300164,
+	]
 ]
 
 default compliant := false

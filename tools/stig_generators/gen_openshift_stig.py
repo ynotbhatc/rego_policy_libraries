@@ -19,6 +19,7 @@ import json, os, re, subprocess, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_rhel9 as G  # noqa: E402
 from linux_stig_table import Table  # noqa: E402
+from evidence_guard import guard as guard_evidence  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "benchmarks", "stig", "openshift_4")
@@ -348,6 +349,7 @@ def main():
          '\tdata.stig.openshift_4.core.status_cntr_os_000090 == "Not_Reviewed" with input as json.remove(green_fixture, ["attest/cntr_os_000090_rbac_review"])', "}", ""]
     open(tpath, "w").write("\n".join(t + tests).rstrip() + "\n")
     subprocess.run([shutil.which("opa"), "fmt", "-w", path, tpath], check=True)
+    guard_evidence(os.path.dirname(path))
     print(f"openshift_4: {len(RULES)} of {len(cat['rules'])} {cat['version']} rules")
 
 

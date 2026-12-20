@@ -1687,3 +1687,31 @@ test_probe_16_r_iist_sv_000220 if {
 	f.stig_id == "IIST-SV-000220"
 	f.status == "Not_a_Finding"
 }
+
+test_probe_17_r_iist_sv_000124 if {
+	fs := iis_10_server.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/iis/server/mime_map/0", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "IIST-SV-000124"
+	f.status == "Open"
+}
+
+test_probe_18_r_iist_sv_000124 if {
+	fs := iis_10_server.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/iis/server/mime_map/0/file_extension", "value": null}])
+	some f in fs
+	f.stig_id == "IIST-SV-000124"
+	f.status == "Open"
+}
+
+test_probe_19_r_iist_sv_000142 if {
+	fs := iis_10_server.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/iis/wmsvc/ip_restrictions", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "IIST-SV-000142"
+	f.status == "Open"
+}
+
+test_probe_20_r_iist_sv_000142 if {
+	fs := iis_10_server.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/iis/wmsvc/ip_restrictions/0", "value": "unreadable"}])
+	some f in fs
+	f.stig_id == "IIST-SV-000142"
+	f.status == "Open"
+}

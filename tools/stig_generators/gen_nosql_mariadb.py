@@ -19,6 +19,7 @@ empty-input and green-fixture tests, and differential probes for the traps in th
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_k8s import R, allof, deep_merge, rego_lines, rego_ident, esc, MAIN_TMPL, key_main, key_main_tests
+from evidence_guard import guard as guard_evidence  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
@@ -317,6 +318,7 @@ def emit(key, cfg):
     kmain = os.path.join(outdir, f"stig_{key}_key_main.rego")
     open(kmain, "w").write(key_main(meta, key, pkg, "gen_nosql_mariadb.py"))
     run_opa_fmt([core, agg, tst, main, kmain])
+    guard_evidence(outdir)
     print(f"{key}: {len(rules)} of {len(cat['rules'])} rules ({cat1} CAT I): {n_mac} machine, {n_mix} machine+attestation, "
           f"{n_att} attestation-only, {n_na} with an N/A clause; {ver} {cat['release_date']}")
 
