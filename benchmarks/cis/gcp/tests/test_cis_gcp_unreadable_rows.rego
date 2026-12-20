@@ -102,3 +102,17 @@ test_flag_sent_without_a_value_is_not_an_unset_flag if {
 	some v in r.violations
 	startswith(v, "CIS GCP 6.2.1: instance pg: flag")
 }
+
+test_ingress_rule_without_a_source_is_a_finding if {
+	r := _report with input as object.union(_green, {"firewall_rules": [{"name": "r", "allowed": [{"IPProtocol": "tcp", "ports": ["443"]}]}]})
+	_cites(r, "3.6")
+	tagged := _report with input as object.union(_green, {"firewall_rules": [{"name": "r", "sourceTags": ["web"], "allowed": [{"IPProtocol": "tcp", "ports": ["22"]}]}]})
+	tagged.compliant
+}
+
+test_signed_zone_without_key_specs_is_a_finding if {
+	zone := {"name": "z", "visibility": "public", "dnssecConfig": {"state": "on"}}
+	r := _report with input as object.union(_green, {"dns_managed_zones": [zone]})
+	_cites(r, "3.4")
+	_cites(r, "3.5")
+}

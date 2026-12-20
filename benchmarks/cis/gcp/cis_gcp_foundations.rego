@@ -426,6 +426,31 @@ _unread contains [id, sprintf("evidence missing — firewall_rules[%d].allowed (
 	some id in ["3.6", "3.7"]
 }
 
+# Without a source range, tag or service account nothing says where an ingress rule lets traffic in from; the API
+# returns sourceRanges ["0.0.0.0/0"] for a rule created without a source.
+_unread contains [id, sprintf("evidence missing — firewall_rules[%d]: no sourceRanges, sourceTags or sourceServiceAccounts collected", [i])] if {
+	some i, rule in input.firewall_rules
+	not lower(object.get(rule, "direction", "INGRESS")) == "egress"
+	_filled_objects(object.get(rule, "allowed", null))
+	every field in ["sourceRanges", "sourceTags", "sourceServiceAccounts"] {
+		not _named_list(object.get(rule, field, null))
+	}
+	some id in ["3.6", "3.7"]
+}
+
+_named_list(v) if {
+	_readable("texts", v)
+	count(v) > 0
+}
+
+# A zone that signs lists the key algorithms it signs with.
+_unread contains [id, sprintf("evidence missing — dns_managed_zones[%d].dnssecConfig.defaultKeySpecs not collected", [i])] if {
+	some i, zone in input.dns_managed_zones
+	_dnssec_on(zone)
+	not _filled_objects(object.get(zone, ["dnssecConfig", "defaultKeySpecs"], null))
+	some id in ["3.4", "3.5"]
+}
+
 _type_text := {
 	"text": "a text", "texts": "a list of texts", "object": "an object", "objects": "a list of objects", "list": "a list",
 	"cidr": "an address range", "cidrs": "a list of address ranges", "ports": "a list of ports or port ranges",

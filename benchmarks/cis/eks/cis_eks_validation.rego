@@ -343,17 +343,17 @@ _record_problems contains ["service_accounts", sprintf("service_accounts[%d].met
 }
 
 # kind says where the pod spec is and which checks read it; namespace and serviceAccountName are compared by name.
-# Kubernetes fills the last two in on the server, so kubectl output carries them; one that is sent must be a name.
+# Every namespaced object kubectl prints carries its namespace. serviceAccountName may be absent (the namespace's
+# default account is used); one that is sent must be a name.
 _record_problems contains ["workloads", sprintf("workloads[%d].kind is missing or not a string", [i])] if {
 	some i, w in workloads
 	not _text(object.get(w, "kind", null))
 }
 
-_record_problems contains [inventory, sprintf("%s[%d].metadata.namespace is not a name", [inventory, i])] if {
+_record_problems contains [inventory, sprintf("%s[%d].metadata.namespace is missing or not a name", [inventory, i])] if {
 	some inventory in ["workloads", "service_accounts"]
 	some i, obj in eks[inventory]
-	"namespace" in object.keys(_meta(obj))
-	not _text(_meta(obj).namespace)
+	not _text(object.get(_meta(obj), "namespace", null))
 }
 
 _record_problems contains ["workloads", sprintf("workloads[%d]: serviceAccountName is not a name", [i])] if {
@@ -431,6 +431,7 @@ _record_problems contains ["access_entries", sprintf("access_entries[%d].princip
 }
 
 _record_problems contains ["cluster.resourcesVpcConfig", sprintf("cluster.resourcesVpcConfig.publicAccessCidrs[%d] is not a CIDR", [i])] if {
+	not eks.cluster.resourcesVpcConfig.endpointPublicAccess == false
 	some i, c in eks.cluster.resourcesVpcConfig.publicAccessCidrs
 	not _cidr(c)
 }
@@ -745,15 +746,21 @@ access_entry_modes := {"API", "API_AND_CONFIG_MAP"}
 access_entries_enabled if eks.cluster.accessConfig.authenticationMode in access_entry_modes
 
 entry_scoped(e) if {
+	is_array(e.accessPolicies)
 	some p in e.accessPolicies
-	_filled(p)
+	_policy_arn(p)
 }
 
 entry_scoped(e) if {
-	some field in ["accessPolicies", "kubernetesGroups"]
-	some name in e[field]
+	is_array(e.kubernetesGroups)
+	some name in e.kubernetesGroups
 	_text(name)
 }
+
+# list-associated-access-policies returns {policyArn, accessScope, ...}; the ARN alone is read as well
+_policy_arn(p) if startswith(p.policyArn, "arn:")
+
+_policy_arn(p) if startswith(p, "arn:")
 
 violations contains "CIS EKS 4.1.7: cluster authentication mode is CONFIG_MAP only; access entries are not available" if {
 	evaluated("4.1.7")

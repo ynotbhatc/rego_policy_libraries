@@ -10,11 +10,16 @@ _green := data.cis_eks.main_test.compliant_input
 
 _report := data.cis_eks.main.compliance_report
 
+# an access entry whose policies name nothing is not scoped; every other case is invalid evidence
+_finding("4.1.7") := ""
+
+_finding(id) := "evidence invalid" if id != "4.1.7"
+
 _set(path, value) := json.patch(_green, [{"op": "add", "path": path, "value": value}])
 
 _invalid(r, id) if {
 	some msg in r.violations
-	startswith(msg, sprintf("CIS EKS %s: evidence invalid", [id]))
+	startswith(msg, sprintf("CIS EKS %s: %s", [id, _finding(id)]))
 }
 
 # [path, values that cannot be read there, a control that reads the inventory]
@@ -32,7 +37,7 @@ _cases := [
 	["/cis_eks/role_bindings/0/subjects", [null, "x", {}, [null], ["default"]], "4.1.5"],
 	["/cis_eks/access_entries/0", [null, "x", {}], "4.1.7"],
 	["/cis_eks/ecr/repository_scanning_configurations/0", [null, "x", {}], "5.1.1"],
-	["/cis_eks/cluster/resourcesVpcConfig/publicAccessCidrs", [[null], [""], ["anywhere"]], "5.4.1"],
+	["/cis_eks/access_entries/0/accessPolicies", ["x", ["unreadable"], {"policyArn": "arn:aws:eks::aws:cluster-access-policy/x"}], "4.1.7"],
 ]
 
 _replace(path, value) := json.patch(_green, [{"op": "replace", "path": path, "value": value}])
@@ -77,4 +82,11 @@ test_access_entry_with_blank_policies_is_not_scoped if {
 	r := _report with input as object.union(_green, {"cis_eks": {"access_entries": [{"principalArn": "arn:aws:iam::1:role/x", "accessPolicies": [null, {}], "kubernetesGroups": [""]}]}})
 	some msg in r.violations
 	startswith(msg, "CIS EKS 4.1.7: access entries have no access policy")
+}
+
+test_public_cidr_that_is_not_a_range if {
+	every cidrs in [[null], [""], ["anywhere"]] {
+		r := _report with input as object.union(_green, {"cis_eks": {"cluster": {"resourcesVpcConfig": {"endpointPublicAccess": true, "endpointPrivateAccess": true, "publicAccessCidrs": cidrs}}}})
+		_invalid(r, "5.4.1")
+	}
 }
