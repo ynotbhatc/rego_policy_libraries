@@ -87,7 +87,12 @@ date_problem(v) := "future" if date_ns(v) > now_ns
 date_problem(v) := "missing" if not date_ns(v)
 
 # Per-system requirements need the BES Cyber System inventory to have been collected.
-bes_inventory_present if is_array(input.bes_cyber_systems)
+# An empty list is no inventory, as in CIP-002, CIP-005 and CIP-006: it would leave every per-system requirement
+# without a system to judge, and met.
+bes_inventory_present if {
+	is_array(input.bes_cyber_systems)
+	count(input.bes_cyber_systems) > 0
+}
 
 # A system is in scope when it is high or medium impact, and also when its impact categorization is missing or not
 # one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
@@ -95,16 +100,20 @@ _in_scope(system) if not _rated_low(system)
 
 # The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
 # nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
-# in one row, or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+# in one row (letter case and blanks apart), or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
 _rating(row) := r if {
-	stated := {row[k] | some k in ["impact_categorization", "impact_level"]}
+	stated := {_rating_word(row[k]) | some k in ["impact_categorization", "impact_level"]}
 	count(stated) == 1
 	some r in stated
 } else := null
 
+_rating_word(v) := lower(trim_space(v)) if {
+	is_string(v)
+} else := null
+
 # Only the word "low" takes a row out of scope. Asked this way round an absent rating counts too: `not x in [...]` is
 # undefined, not true, when x is missing, and the row was skipped.
-_rated_low(system) if lower(trim_space(_rating(system))) == "low"
+_rated_low(system) if _rating(system) == "low"
 
 # CIP-007-6: Systems Security Management
 # Requirement: Manage system security by specifying select technical, operational,
@@ -309,10 +318,10 @@ log_review_applicable if not bes_inventory_present
 
 log_review_applicable if {
 	some system in input.bes_cyber_systems
-	lower(trim_space(_rating(system))) == "high"
+	_rating(system) == "high"
 }
 
-_readable_rating(system) if lower(trim_space(_rating(system))) in ["high", "medium", "low"]
+_readable_rating(system) if _rating(system) in ["high", "medium", "low"]
 
 # A system whose categorization is missing or unreadable may be high impact: the review is applicable.
 log_review_applicable if {
@@ -445,7 +454,7 @@ login_attempt_limiting if {
 # VIOLATIONS
 # =============================================================================
 
-violations contains v if {
+_findings contains v if {
 	not ports_and_services_minimized
 	v := {
 		"standard": "CIP-007",
@@ -456,7 +465,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not patch_tracking_process
 	v := {
 		"standard": "CIP-007",
@@ -467,7 +476,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not security_patch_evaluation_timely
 	v := {
 		"standard": "CIP-007",
@@ -478,7 +487,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not security_patches_applied
 	v := {
 		"standard": "CIP-007",
@@ -489,7 +498,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not malicious_code_prevention_implemented
 	v := {
 		"standard": "CIP-007",
@@ -500,7 +509,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not security_event_logging_enabled
 	v := {
 		"standard": "CIP-007",
@@ -511,7 +520,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not unique_authentication_credentials
 	v := {
 		"standard": "CIP-007",
@@ -522,7 +531,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	input.password_policy.expiration_configured == true
 	not password_change_interval_met
 	v := {
@@ -537,7 +546,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not password_policy_enforced
 	v := {
 		"standard": "CIP-007",
@@ -549,7 +558,7 @@ violations contains v if {
 }
 
 # decisions 2026-10-19: every rule that gates compliant has a matching violation.
-violations contains v if {
+_findings contains v if {
 	not ports_and_services_policy
 	v := {
 		"standard": "CIP-007",
@@ -560,7 +569,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not physical_io_ports_protected
 	v := {
 		"standard": "CIP-007",
@@ -571,7 +580,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not malicious_code_response_documented
 	v := {
 		"standard": "CIP-007",
@@ -582,7 +591,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not security_event_alerting
 	v := {
 		"standard": "CIP-007",
@@ -593,7 +602,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not default_passwords_changed
 	v := {
 		"standard": "CIP-007",
@@ -604,7 +613,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not shared_accounts_minimized
 	v := {
 		"standard": "CIP-007",
@@ -615,7 +624,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not login_attempt_limiting
 	v := {
 		"standard": "CIP-007",
@@ -626,7 +635,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not security_log_review_current
 	v := {
 		"standard": "CIP-007",
@@ -640,7 +649,7 @@ violations contains v if {
 # A dated record that is absent, not a date, or later than the evaluation time
 # gets its own finding, so missing evidence is not reported as "overdue" and a
 # future date is never read as a completed activity.
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "missing"
 	v := {
@@ -652,7 +661,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "future"
 	v := {
@@ -668,7 +677,20 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+# CIP-007-6 section 4.2.3.5 exempts "Responsible Entities that identify that they have no BES Cyber Systems categorized as
+# high impact or medium impact according to the CIP-002 identification and categorization processes", and every
+# Applicable Systems column of its tables starts at medium impact
+# (https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-007-6.pdf). With an inventory in which
+# every system is readable and rated low, no requirement of this standard applies. One system without a readable
+# rating, or an empty or missing inventory, keeps all of them in scope.
+violations contains v if {
+	some v in _findings
+	not _every_system_rated_low
+}
+
 default compliant := false
+
+compliant if _every_system_rated_low
 
 compliant if {
 	ports_and_services_policy
@@ -693,6 +715,7 @@ report := {
 	"standard": "CIP-007-6",
 	"title": "Systems Security Management",
 	"compliant": compliant,
+	"applicable": _every_system_rated_low == false,
 	"requirements": {
 		"R1_ports_policy": ports_and_services_policy,
 		"R1_1_ports_minimized": ports_and_services_minimized,
@@ -733,23 +756,14 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
-# The requirements judged per BES Cyber System, high and medium impact only. When the inventory was collected and every
-# system in it is rated low, no system was judged: the requirement is not applicable, not passed.
-_per_system_requirements := {
-	"R1_1_ports_minimized",
-	"R1_2_physical_ports",
-	"R2_3_patches_applied",
-	"R3_1_malicious_code_prevention",
-	"R4_1_security_event_logging",
-	"R5_1_unique_credentials",
-	"R5_4_default_passwords_changed",
-	"R5_7_login_limiting",
-}
-
+# With every system rated low the whole standard is not applicable (see _every_system_rated_low): not applicable, not
+# passed.
 _not_applicable contains k if {
-	some k in _per_system_requirements
+	some k, _ in _scored_requirements
 	_every_system_rated_low
 }
+
+default _every_system_rated_low := false
 
 _every_system_rated_low if {
 	is_array(input.bes_cyber_systems)
@@ -762,9 +776,9 @@ _every_system_rated_low if {
 # R4 Part 4.4 applies to high impact BES Cyber Systems only.
 _not_applicable contains "R4_4_log_review_current" if not log_review_applicable
 
-not_applicable_controls := count([k | some k, ok in _scored_requirements; ok == true; k in _not_applicable])
+not_applicable_controls := count([k | some k, _ in _scored_requirements; k in _not_applicable])
 
-_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true; not k in _not_applicable])
 
 default failed_controls := 0
 

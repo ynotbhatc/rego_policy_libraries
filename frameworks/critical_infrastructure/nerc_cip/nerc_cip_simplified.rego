@@ -43,11 +43,15 @@ _nonempty_string(v) if {
 
 # The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
 # nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
-# in one row, or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+# in one row (letter case and blanks apart), or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
 _rating(row) := r if {
-	stated := {row[k] | some k in ["impact_categorization", "impact_level"]}
+	stated := {_rating_word(row[k]) | some k in ["impact_categorization", "impact_level"]}
 	count(stated) == 1
 	some r in stated
+} else := null
+
+_rating_word(v) := lower(trim_space(v)) if {
+	is_string(v)
 } else := null
 
 # Main NERC CIP compliance evaluation
@@ -132,17 +136,27 @@ _access_levels_stated if {
 	}
 }
 
-_access_level_stated(person) if _nonempty_string(person.access_level)
+_access_level_stated(person) if _key(person.access_level) in (_access_levels | _no_access_levels)
+
+# The words are compared without letter case, blanks and hyphens; another word is no statement (as in CIP-004).
+_key(v) := replace(replace(lower(trim_space(v)), " ", "_"), "-", "_") if is_string(v)
+
+_access_levels := {"authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access"}
+
+_no_access_levels := {"none", "no_access", "escorted", "escorted_physical_access", "visitor"}
 
 # a person who has left holds no access to judge (as in CIP-004)
-_access_level_stated(person) if person.employment_status == "terminated"
+_access_level_stated(person) if {
+	not "access_level" in object.keys(person)
+	_key(person.employment_status) in {"terminated", "resigned", "retired", "separated", "departed"}
+}
 
 personnel_with_access_have_assessments if {
 	personnel_records_present
 	_access_levels_stated
 	violations := [person |
 		person := input.personnel[_]
-		person.access_level in ["authorized_unescorted_physical_access", "authorized_electronic_access", "authorized_cyber_asset_access"]
+		_key(person.access_level) in _access_levels
 		not person.risk_assessment.completed == true
 	]
 	count(violations) == 0
@@ -153,7 +167,7 @@ cybersecurity_training_completed if {
 	_access_levels_stated
 	violations := [person |
 		person := input.personnel[_]
-		person.access_level in ["authorized_electronic_access", "authorized_cyber_asset_access"]
+		_key(person.access_level) in {"authorized_electronic_access", "authorized_cyber_asset_access"}
 		not person.cybersecurity_training.completed == true
 	]
 	count(violations) == 0
@@ -174,6 +188,12 @@ high_medium_systems := [system |
 
 # An inventory that is not a usable list cannot rule high/medium systems out.
 has_high_medium_systems if count(high_medium_systems) > 0
+
+# nor can a system without a readable rating
+has_high_medium_systems if {
+	some system in _list(["bes_cyber_systems"])
+	not _rating(system) in {"high", "medium", "low"}
+}
 
 has_high_medium_systems if not _nonempty_list(["bes_cyber_systems"])
 

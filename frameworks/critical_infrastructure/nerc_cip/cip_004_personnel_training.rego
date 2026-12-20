@@ -93,11 +93,21 @@ personnel_roster_present if {
 # The per-person checks below pick people by access level (or by employment status). A person whose level is
 # missing or null is picked by none of them, so the check would pass over them unseen: the requirement is judged
 # only on a roster where every person states it.
-# a status or level is a word; a yes/no word ("true", "false", "no") is a mistyped fact, not a level
-_word(v) if {
-	is_string(v)
-	not lower(v) in {"", "true", "false", "yes", "no", "null"}
-}
+# The words this module knows, compared without letter case, blanks and hyphens. Another word is a finding: "Terminated"
+# was no termination, and "Authorized_Electronic_Access" no access.
+_key(v) := replace(replace(lower(trim_space(v)), " ", "_"), "-", "_") if is_string(v)
+
+_access_levels := {"authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access"}
+
+_no_access_levels := {"none", "no_access", "escorted", "escorted_physical_access", "visitor"}
+
+_employed := {"active", "employed", "on_leave", "leave", "contractor", "transferred", "reassigned"}
+
+_departed := {"terminated", "resigned", "retired", "separated", "departed"}
+
+_has_access(person) if _key(person.access_level) in _access_levels
+
+_has_left(person) if _key(person.employment_status) in _departed
 
 personnel_access_known if {
 	personnel_roster_present
@@ -106,16 +116,25 @@ personnel_access_known if {
 	}
 }
 
-_access_stated(person) if _word(object.get(person, "access_level", null))
+_access_stated(person) if _key(person.access_level) in (_access_levels | _no_access_levels)
 
 # a person who has left holds no access to judge
-_access_stated(person) if object.get(person, "employment_status", null) == "terminated"
+_access_stated(person) if {
+	not "access_level" in object.keys(person)
+	_has_left(person)
+}
 
 personnel_status_known if {
 	personnel_roster_present
 	every person in input.personnel {
-		_word(object.get(person, "employment_status", "active")) # absent reads as active; null is no status
+		_status_known(person)
 	}
+}
+
+# absent reads as active; null or another word is no status
+_status_known(person) if {
+	is_object(person)
+	_key(object.get(person, "employment_status", "active")) in (_employed | _departed)
 }
 
 # CIP-004-7: Personnel & Training
@@ -187,7 +206,7 @@ training_completed_for_all_authorized_personnel if {
 }
 
 requires_cybersecurity_training(person) if {
-	person.access_level in ["authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access"]
+	_has_access(person)
 }
 
 training_current(person) if {
@@ -227,7 +246,7 @@ personnel_risk_assessments_current if {
 }
 
 requires_risk_assessment(person) if {
-	person.access_level in ["authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access"]
+	_has_access(person)
 }
 
 # DATA_SOURCES.md documents flat risk_assessment_completed / risk_assessment_date;
@@ -276,7 +295,7 @@ pra_before_access_granted if {
 # (4.1.2) based on need
 
 requires_access_authorization(person) if {
-	person.access_level in ["authorized_electronic_access", "authorized_unescorted_physical_access", "authorized_cyber_asset_access"]
+	_has_access(person)
 }
 
 access_authorization_documented if {
@@ -328,7 +347,7 @@ access_revoked_timely_on_termination if {
 	personnel_status_known
 	violations := [person |
 		person := input.personnel[_]
-		person.employment_status == "terminated"
+		_has_left(person)
 		not access_revoked_within_24h(person)
 	]
 	count(violations) == 0
@@ -350,7 +369,7 @@ shared_accounts_managed if {
 	personnel_status_known
 	violations := [person |
 		person := input.personnel[_]
-		person.employment_status == "terminated"
+		_has_left(person)
 		not person.had_shared_account_access == false
 		not person.shared_account.password_changed == true
 	]
@@ -699,7 +718,7 @@ dated_evidence contains {
 	"value": field.value,
 } if {
 	some i, person in input.personnel
-	person.employment_status == "terminated"
+	_has_left(person)
 	person.access_revocation.completed == true
 	some field in [
 		{"name": "termination_date", "value": object.get(person, "termination_date", null)},
@@ -821,8 +840,8 @@ report := {
 	},
 	"personnel_summary": {
 		"total_personnel": count(_personnel_list),
-		"authorized_electronic": count([p | p := input.personnel[_]; p.access_level == "authorized_electronic_access"]),
-		"authorized_physical": count([p | p := input.personnel[_]; p.access_level == "authorized_unescorted_physical_access"]),
+		"authorized_electronic": count([p | p := input.personnel[_]; _key(p.access_level) == "authorized_electronic_access"]),
+		"authorized_physical": count([p | p := input.personnel[_]; _key(p.access_level) == "authorized_unescorted_physical_access"]),
 	},
 	"violations": violations,
 	"violation_count": count(violations),

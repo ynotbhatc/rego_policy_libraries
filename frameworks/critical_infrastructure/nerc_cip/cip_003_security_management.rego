@@ -114,11 +114,15 @@ date_problem(v) := "missing" if not date_ns(v)
 # absent (CIP-002 reports the row); with such a row every part applies, as with no inventory.
 # The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
 # nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
-# in one row, or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+# in one row (letter case and blanks apart), or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
 _rating(row) := r if {
-	stated := {row[k] | some k in ["impact_categorization", "impact_level"]}
+	stated := {_rating_word(row[k]) | some k in ["impact_categorization", "impact_level"]}
 	count(stated) == 1
 	some r in stated
+} else := null
+
+_rating_word(v) := lower(trim_space(v)) if {
+	is_string(v)
 } else := null
 
 inventory_present if {

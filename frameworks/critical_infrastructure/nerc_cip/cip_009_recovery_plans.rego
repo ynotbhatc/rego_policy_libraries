@@ -24,16 +24,20 @@ _in_scope(system) if not _rated_low(system)
 
 # The impact rating of a row, under the key impact_categorization or impact_level: the CIP modules read the first and
 # nerc_cip.main the second, so an inventory written for one was read as unrated by the other. Two different ratings
-# in one row, or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
+# in one row (letter case and blanks apart), or one that is null, are no rating (null): the row is judged as in scope and reported by CIP-002.
 _rating(row) := r if {
-	stated := {row[k] | some k in ["impact_categorization", "impact_level"]}
+	stated := {_rating_word(row[k]) | some k in ["impact_categorization", "impact_level"]}
 	count(stated) == 1
 	some r in stated
 } else := null
 
+_rating_word(v) := lower(trim_space(v)) if {
+	is_string(v)
+} else := null
+
 # Only the word "low" takes a row out of scope. Asked this way round an absent rating counts too: `not x in [...]` is
 # undefined, not true, when x is missing, and the row was skipped.
-_rated_low(system) if lower(trim_space(_rating(system))) == "low"
+_rated_low(system) if _rating(system) == "low"
 
 # fail-closed: these booleans are referenced by the report and must be false, not undefined, without facts
 default activation_criteria_tested := false
@@ -94,7 +98,12 @@ date_problem(v) := "future" if date_ns(v) > now_ns
 date_problem(v) := "missing" if not date_ns(v)
 
 # Per-system requirements need the BES Cyber System inventory to have been collected.
-bes_inventory_present if is_array(input.bes_cyber_systems)
+# An empty list is no inventory, as in CIP-002, CIP-005 and CIP-006: it would leave every per-system requirement
+# without a system to judge, and met.
+bes_inventory_present if {
+	is_array(input.bes_cyber_systems)
+	count(input.bes_cyber_systems) > 0
+}
 
 # CIP-009-6: Recovery Plans for BES Cyber Systems
 # Requirement: Recovery plans for BES Cyber Systems to support the
@@ -331,7 +340,7 @@ dated_evidence contains {
 # VIOLATIONS
 # =============================================================================
 
-violations contains v if {
+_findings contains v if {
 	not recovery_plans_documented
 	v := {
 		"standard": "CIP-009",
@@ -342,7 +351,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not backup_processes_documented
 	v := {
 		"standard": "CIP-009",
@@ -353,7 +362,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not recovery_plan_activation_criteria
 	v := {
 		"standard": "CIP-009",
@@ -364,7 +373,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not recovery_plans_current
 	v := {
 		"standard": "CIP-009",
@@ -375,7 +384,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	recovery_events_undeclared
 	v := {
 		"standard": "CIP-009",
@@ -386,7 +395,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not recovery_events_undeclared
 	not post_event_plan_updates
 	v := {
@@ -398,7 +407,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not recovery_testing_performed
 	v := {
 		"standard": "CIP-009",
@@ -409,7 +418,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not backup_testing_performed
 	v := {
 		"standard": "CIP-009",
@@ -421,7 +430,7 @@ violations contains v if {
 }
 
 # decisions 2026-10-19: every rule that gates compliant has a matching violation.
-violations contains v if {
+_findings contains v if {
 	not recovery_plan_roles_defined
 	v := {
 		"standard": "CIP-009",
@@ -432,7 +441,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not log_preservation_process
 	v := {
 		"standard": "CIP-009",
@@ -443,7 +452,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not network_reconnection_process
 	v := {
 		"standard": "CIP-009",
@@ -454,7 +463,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not plans_communicated
 	v := {
 		"standard": "CIP-009",
@@ -465,7 +474,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not activation_criteria_tested
 	v := {
 		"standard": "CIP-009",
@@ -479,7 +488,7 @@ violations contains v if {
 # A dated record that is absent, not a date, or later than the evaluation time
 # gets its own finding, so missing evidence is not reported as "overdue" and a
 # future date is never read as a completed activity.
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "missing"
 	v := {
@@ -491,7 +500,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "future"
 	v := {
@@ -507,7 +516,20 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+# CIP-009-6 section 4.2.3.5 exempts "Responsible Entities that identify that they have no BES Cyber Systems categorized as
+# high impact or medium impact according to the CIP-002 identification and categorization processes", and every
+# Applicable Systems column of its tables starts at medium impact
+# (https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-009-6.pdf). With an inventory in which
+# every system is readable and rated low, no requirement of this standard applies. One system without a readable
+# rating, or an empty or missing inventory, keeps all of them in scope.
+violations contains v if {
+	some v in _findings
+	not _every_system_rated_low
+}
+
 default compliant := false
+
+compliant if _every_system_rated_low
 
 compliant if {
 	recovery_plans_documented
@@ -528,6 +550,7 @@ report := {
 	"standard": "CIP-009-6",
 	"title": "Recovery Plans for BES Cyber Systems",
 	"compliant": compliant,
+	"applicable": _every_system_rated_low == false,
 	"requirements": {
 		"R1_plans_documented": recovery_plans_documented,
 		"R1_1_activation_criteria": recovery_plan_activation_criteria,
@@ -564,20 +587,14 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
-# The requirements judged per BES Cyber System, high and medium impact only. When the inventory was collected and every
-# system in it is rated low, no system was judged: the requirement is not applicable, not passed.
-_per_system_requirements := {
-	"R1_plans_documented",
-	"R1_3_backup_processes",
-	"R2_1_recovery_tested",
-	"R2_2_backup_tested",
-	"R3_supporting_plans_current",
-}
-
+# With every system rated low the whole standard is not applicable (see _every_system_rated_low): not applicable, not
+# passed.
 _not_applicable contains k if {
-	some k in _per_system_requirements
+	some k, _ in _scored_requirements
 	_every_system_rated_low
 }
+
+default _every_system_rated_low := false
 
 _every_system_rated_low if {
 	is_array(input.bes_cyber_systems)
@@ -587,9 +604,9 @@ _every_system_rated_low if {
 	}
 }
 
-not_applicable_controls := count([k | some k, ok in _scored_requirements; ok == true; k in _not_applicable])
+not_applicable_controls := count([k | some k, _ in _scored_requirements; k in _not_applicable])
 
-_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true; not k in _not_applicable])
 
 default failed_controls := 0
 
