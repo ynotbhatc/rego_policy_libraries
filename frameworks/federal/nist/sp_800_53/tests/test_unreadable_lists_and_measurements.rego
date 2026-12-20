@@ -53,9 +53,11 @@ test_a_period_of_zero_is_never if {
 }
 
 test_ir_sections_that_are_not_objects if {
-	every section in ["training", "testing"] {
+	every section, control in {"training": "NIST IR-2: evidence missing", "testing": "NIST IR-3: evidence missing"} {
 		every bad in [null, "done", []] {
-			not _compliant("incident_response", sprintf("ir_controls/%s", [section]), bad)
+			doc := json.patch(_modules.incident_response, [{"op": "replace", "path": sprintf("ir_controls/%s", [section]), "value": bad}])
+			some v in data.nist.sp800_53.incident_response.compliance_report.violations with input as doc
+			startswith(v, control)
 		}
 	}
 }

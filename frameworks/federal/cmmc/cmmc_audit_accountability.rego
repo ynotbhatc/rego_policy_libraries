@@ -245,7 +245,7 @@ violation_3_3_6 contains "3.3.6: No log analysis tool configured for on-demand a
 # The name of the tool: null, true or a list is not one.
 _log_analysis_tool_named if {
 	is_string(input.audit.log_analysis_tool)
-	trim_space(input.audit.log_analysis_tool) != ""
+	not lower(trim_space(input.audit.log_analysis_tool)) in {"", "true", "false", "yes", "no", "null"}
 }
 
 # ---------------------------------------------------------------------------

@@ -112,3 +112,16 @@ test_cip_003_class_that_is_absent_is_not_applicable if {
 		_adds_up(r)
 	}
 }
+
+_simplified_personnel(row) if {
+	fx := data.nerc.cip.simplified_parts_test.all_pass
+	data.nerc.cip.simplified.personnel_risk_assessment_compliant with input as object.union(fx, {"personnel": array.concat(fx.personnel, [row])})
+}
+
+test_simplified_access_level_is_stated if {
+	_simplified_personnel({"person_id": "x", "access_level": "none"})
+	_simplified_personnel({"person_id": "x", "employment_status": "terminated"})
+	every row in [null, "x", {}, {"person_id": "x"}, {"person_id": "x", "access_level": null}] {
+		not _simplified_personnel(row)
+	}
+}

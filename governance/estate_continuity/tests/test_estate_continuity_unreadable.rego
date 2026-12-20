@@ -16,7 +16,8 @@ test_unreadable_attempt_state_and_config if {
 	_compliant("replace", "hosts/0/provider_state", "stopping")
 	_compliant("remove", "hosts/0/provider_state", null)
 	_compliant("replace", "config", {})
-	every bad in [null, [], "defaults"] {
+	_compliant("replace", "config", null)
+	every bad in [[], "defaults"] {
 		not _compliant("replace", "config", bad)
 	}
 }

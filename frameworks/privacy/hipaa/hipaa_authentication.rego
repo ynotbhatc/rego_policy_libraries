@@ -73,6 +73,12 @@ advisories contains msg if {
 	msg := "Advisory (library practice, not a 45 CFR requirement): MFA is not required for privileged accounts. All privileged ePHI system accounts must use MFA."
 }
 
+# An absent list of methods is not "no SMS": it is stated as not collected.
+advisories contains msg if {
+	object.get(input, ["mfa", "methods_allowed"], null) == null
+	msg := "Advisory (library practice, not a 45 CFR requirement): evidence missing — mfa.methods_allowed not collected; whether SMS is the only MFA method was not reviewed."
+}
+
 advisories contains msg if {
 	"sms" in input.mfa.methods_allowed
 	not input.mfa.stronger_method_also_available == true

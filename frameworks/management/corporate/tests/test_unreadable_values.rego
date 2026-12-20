@@ -23,7 +23,7 @@ test_access_control if {
 		"users/u1/roles/0/approval_date": ["2999-01-01T00:00:00Z", null],
 		"users/u1/mfa_methods": [[null, null], ["totp", ""], "totp", ["totp", {}]],
 		"users/u1/manager_id": [null, ""],
-		"role_definitions/developer": [null, "", {}, {"documented": false}, {"documented": "true"}],
+		"role_definitions/developer": [null, "", "writes code", [{"documented": true}], {}, {"documented": false}, {"documented": "true"}],
 		"active_sessions": [[null], [{"user_id": null}], ["s1"]],
 		"emergency_access": [null, [null], ["x"]],
 		"financial_processes": [[null], [{"name": "pay", "criticality_level": null, "participants": [{"user_id": "a", "role": "preparer"}, {"user_id": "a", "role": "reviewer"}]}], [{"name": "pay", "criticality_level": "low", "participants": [{"user_id": "a"}]}]],
@@ -40,7 +40,7 @@ test_access_control_valid_shapes if {
 	every path, value in {
 		"active_sessions": [{"user_id": "u1"}],
 		"users/u1/roles/0/approved_by": 1007,
-		"role_definitions/developer": "writes code",
+		"role_definitions/developer": {"purpose": "writes code"},
 		"financial_processes": [{"name": "pay", "criticality_level": "critical", "participants": [{"user_id": "a", "role": "preparer"}, {"user_id": "b", "role": "reviewer"}]}],
 		"it_processes": [{"name": "ship", "environment": "test", "participants": [{"user_id": "a", "role": "developer"}, {"user_id": "a", "role": "deployer"}]}],
 		"approval_workflows": [{"self_approval_prohibited": true, "escalation_procedures_defined": true, "risk_level": "high", "required_approvers": ["a", "b"]}],

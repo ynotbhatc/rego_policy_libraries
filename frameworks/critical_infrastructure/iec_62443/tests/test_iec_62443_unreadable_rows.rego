@@ -101,3 +101,9 @@ test_limits_where_zero_or_less_is_no_limit if {
 test_report_is_defined_without_an_input_document if {
 	data.iec_62443_main.iec_62443_compliance_report.compliant == false
 }
+
+test_zone_type_is_a_text if {
+	every bad in [null, 1, ["ot"]] {
+		_ids(_report(json.patch(_fx, [{"op": "add", "path": "zones/1/type", "value": bad}]))) == {"SR 5.2"}
+	}
+}

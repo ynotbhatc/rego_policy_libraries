@@ -37,3 +37,12 @@ test_accounts_without_a_username_are_named if {
 	some v in data.hipaa.authentication.violations with input as _with("users/0", {"using_default_password": true})
 	contains(v, "<unnamed>")
 }
+
+test_uncollected_lists_are_advisories if {
+	some a in data.hipaa.transmission_security.advisories with input as json.remove(_fx, ["tls/enabled_ciphers"])
+	contains(a, "tls.enabled_ciphers not collected")
+	some b in data.hipaa.authentication.advisories with input as json.remove(_fx, ["mfa/methods_allowed"])
+	contains(b, "mfa.methods_allowed not collected")
+	some c in data.hipaa.audit_controls.advisories with input as json.remove(_fx, ["phi_systems/0/audited_events"])
+	contains(c, "does not audit event type")
+}

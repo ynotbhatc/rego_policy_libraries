@@ -400,10 +400,8 @@ role_appropriate_for_environment(user, env) if {
 	_roles_readable(user.environment_access[env])
 }
 
-# The roles, when stated, are a list of names: the privileged and segregation checks select by name, so an unreadable
-# one would not be judged.
-_roles_readable(access) if not "roles" in object.keys(access)
-
+# The roles are a list of names: the privileged and segregation checks select by name, so access without roles, or with
+# an unreadable one, would not be judged.
 _roles_readable(access) if {
 	is_array(access.roles)
 	every role in access.roles {

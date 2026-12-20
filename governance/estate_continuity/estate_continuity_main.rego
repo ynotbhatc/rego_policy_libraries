@@ -389,6 +389,7 @@ violation contains msg if {
 violation contains msg if {
 	some field, c in input
 	field == "config"
+	c != null # null is "not set", like a key that is left out
 	not is_object(c)
 	msg := sprintf("AAC estate continuity: config must be an object, got %s — the estate's own limits cannot be applied", [type_name(c)])
 }

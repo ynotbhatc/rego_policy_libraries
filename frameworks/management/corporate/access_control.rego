@@ -386,18 +386,27 @@ role_definitions_documented if {
 	count(undefined_roles) == 0
 }
 
+# A definition is an object that describes the role, or true. A text or a list in its place cannot be read as one.
+_role_definition(v) if v == true
+
+_role_definition(v) if {
+	is_object(v)
+	_defined(v)
+}
+
 role_definition_exists(role_name) if {
-	_defined(input.role_definitions[role_name])
+	_role_definition(input.role_definitions[role_name])
 	_get(input.role_definitions[role_name], "documented", true) == true
 }
 
-# the definition itself: null, "" and {} define nothing
+# a stated value: a text, a number, true, or an object that holds one; null, "" and {} state nothing
 _defined(v) if _stated(v)
 
 _defined(v) if v == true
 
 _defined(v) if {
-	some entry in v
+	is_object(v)
+	some _, entry in v
 	entry != null
 }
 

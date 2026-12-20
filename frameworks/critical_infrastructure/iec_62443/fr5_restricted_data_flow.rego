@@ -115,6 +115,15 @@ zone_class(name) := _norm(z.type) if {
 	_norm(name) in ot_zone_names
 }
 
+# The type may be left out when the name is a common one; sent as null or another type it cannot be read.
+violations contains msg if {
+	some zone in _zones_rows
+	some field, value in zone
+	field == "type"
+	not is_string(value)
+	msg := sprintf("IEC 62443 SR 5.2 (RDF): evidence invalid - type of zone '%v' is not a text (got %s), so the boundaries of the zone cannot be decided.", [object.get(zone, "name", "<unnamed>"), type_name(value)])
+}
+
 _zone_known(name) if zone_class(name)
 
 _zone_known(name) if _norm(name) in dmz_zone_names

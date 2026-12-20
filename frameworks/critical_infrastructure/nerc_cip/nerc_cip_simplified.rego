@@ -128,9 +128,14 @@ personnel_records_present if {
 # person with access.
 _access_levels_stated if {
 	every person in _list(["personnel"]) {
-		_nonempty_string(person.access_level)
+		_access_level_stated(person)
 	}
 }
+
+_access_level_stated(person) if _nonempty_string(person.access_level)
+
+# a person who has left holds no access to judge (as in CIP-004)
+_access_level_stated(person) if person.employment_status == "terminated"
 
 personnel_with_access_have_assessments if {
 	personnel_records_present

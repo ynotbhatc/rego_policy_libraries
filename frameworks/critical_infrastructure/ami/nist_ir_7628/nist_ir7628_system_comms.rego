@@ -71,7 +71,7 @@ has_enabled_ciphers_evidence if {
 	# an entry that is not the name of a cipher suite could be a prohibited one
 	every cipher in input.system_comms.encryption.enabled_ciphers {
 		is_string(cipher)
-		trim_space(cipher) != ""
+		not lower(trim_space(cipher)) in {"", "true", "false", "yes", "no", "null"}
 	}
 }
 

@@ -116,13 +116,19 @@ _attr_present(row, key) if {
 	count(row[key]) > 0
 }
 
+# functional_obligations and cyber_assets are lists: a text or an object in their place is not read.
+_list_present(row, key) if {
+	is_array(row[key])
+	_attr_present(row, key)
+}
+
 all_bes_cyber_systems_identified if {
 	count(_systems) > 0
 	every system in _systems {
 		_attr_present(system, "system_id")
 		_attr_present(system, "system_name")
-		_attr_present(system, "functional_obligations")
-		_attr_present(system, "cyber_assets")
+		_list_present(system, "functional_obligations")
+		_list_present(system, "cyber_assets")
 	}
 }
 

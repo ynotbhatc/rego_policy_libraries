@@ -84,7 +84,7 @@ advisories contains msg if {
 	some phi_system in _phi_systems_rows
 	phi_system.audit_logging_enabled == true
 	some required_event in required_audit_events
-	not required_event in phi_system.audited_events
+	not required_event in object.get(phi_system, "audited_events", [])
 	msg := sprintf(
 		"Advisory (library practice, not a 45 CFR requirement): ePHI system '%v' does not audit event type '%v'.",
 		[phi_system.name, required_event],

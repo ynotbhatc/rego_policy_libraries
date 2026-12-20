@@ -573,7 +573,7 @@ adequate_backup_access_controls(system) if {
 	system.backup_config.access_controls.mfa_required == true
 	is_array(system.backup_config.access_controls.authorized_users)
 	every user in system.backup_config.access_controls.authorized_users {
-		not user in {null, ""}
+		not user in [null, "", {}, []]
 	}
 	count(system.backup_config.access_controls.authorized_users) <= max_backup_admins(system)
 }

@@ -172,6 +172,12 @@ advisories contains msg if {
 	msg := "Advisory (library practice, not a 45 CFR requirement): evidence missing — tls.minimum_version not collected. TLS 1.2 is the minimum acceptable; TLS 1.3 is recommended."
 }
 
+# An absent cipher list is not "no weak cipher": it is stated as not collected.
+advisories contains msg if {
+	object.get(input, ["tls", "enabled_ciphers"], null) == null
+	msg := "Advisory (library practice, not a 45 CFR requirement): evidence missing — tls.enabled_ciphers not collected; the enabled cipher suites were not reviewed."
+}
+
 advisories contains msg if {
 	some cipher in input.tls.enabled_ciphers
 	cipher in weak_ciphers
