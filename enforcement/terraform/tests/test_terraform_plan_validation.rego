@@ -22,7 +22,7 @@ test_s3_with_encryption_passes if {
 	f := plan.findings with input as _plan([{
 		"address": "aws_s3_bucket.data", "type": "aws_s3_bucket",
 		"change": {"actions": ["create"], "after": {
-			"server_side_encryption_configuration": {"rule": {}},
+			"server_side_encryption_configuration": [{"rule": [{}]}],
 			"tags": {"Environment": "p", "Owner": "o", "CostCenter": "c"},
 		}},
 	}])
@@ -124,7 +124,7 @@ test_clean_plan_allows if {
 	clean := _plan([{
 		"address": "aws_s3_bucket.ok", "type": "aws_s3_bucket",
 		"change": {"actions": ["create"], "after": {
-			"server_side_encryption_configuration": {"rule": {}},
+			"server_side_encryption_configuration": [{"rule": [{}]}],
 			"tags": {"Environment": "prod", "Owner": "team", "CostCenter": "cc1"},
 		}},
 	}])

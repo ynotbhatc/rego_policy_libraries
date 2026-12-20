@@ -46,17 +46,44 @@ import rego.v1
 #
 # A document that is not a readable plan is denied, never waved through (SENTINEL-TF-000): the gate
 # judges resource_changes, so that list must be there and every entry must have the plan's shape.
-# A plan with no changes omits the list; it is accepted only as a plan document (format_version set).
+# A plan with no changes omits the list. It is accepted with what Terraform always writes beside it: format_version,
+# terraform_version and planned_values, which then shows no resource.
 
 # =============================================================================
 # PLAN SHAPE (SENTINEL-TF-000)
 # =============================================================================
 
-_changes := object.get(input, "resource_changes", null)
+# The input document, or {} when there is none or it is not an object: with no input document `input` is undefined, every
+# rule that reads it is undefined with it, and a gate without findings would answer allow.
+default _input := {}
 
-violations contains "SENTINEL-TF-000: Malformed plan: input.resource_changes is missing and the document is not a Terraform plan (no format_version); nothing was evaluated" if {
+_input := input if is_object(input)
+
+_changes := object.get(_input, "resource_changes", null)
+
+violations contains "SENTINEL-TF-000: Malformed plan: input.resource_changes is missing and the document is not a Terraform plan without changes (format_version, terraform_version and planned_values without resources); nothing was evaluated" if {
 	not _changes_stated
-	not is_string(object.get(input, "format_version", null))
+	not _plan_without_changes
+}
+
+# What `terraform show -json` writes when nothing changes: both versions and planned_values, which then shows no
+# resource. planned_values is made from the same changes, so a resource there means that the list was lost.
+_plan_without_changes if {
+	is_string(_input.format_version)
+	is_string(_input.terraform_version)
+	is_object(_input.planned_values)
+	not _planned_resources
+}
+
+_planned_resources if {
+	walk(_input.planned_values, [path, resources])
+	path[count(path) - 1] == "resources"
+	count(resources) > 0
+}
+
+violations contains "SENTINEL-TF-000: Malformed plan: input.resource_changes is empty and planned_values shows resources" if {
+	_changes == []
+	_planned_resources
 }
 
 violations contains "SENTINEL-TF-000: Malformed plan: input.resource_changes is null; a plan lists its changes or omits the key" if {
@@ -64,7 +91,7 @@ violations contains "SENTINEL-TF-000: Malformed plan: input.resource_changes is 
 	_changes == null
 }
 
-_changes_stated if "resource_changes" in object.keys(input)
+_changes_stated if "resource_changes" in object.keys(_input)
 
 violations contains msg if {
 	_changes != null
@@ -80,7 +107,7 @@ violations contains msg if {
 }
 
 violations contains "SENTINEL-TF-000: Malformed plan: the plan is marked errored, so it does not list every change" if {
-	errored := object.get(input, "errored", null)
+	errored := object.get(_input, "errored", null)
 	errored != null
 	errored != false
 }
@@ -151,7 +178,7 @@ tag_present(change, tag) if {
 # The changes the rules below judge. A delete, a `removed` block (forget) and a resource the plan leaves as it is
 # (no-op) propose nothing; what a no-op resource looks like is for the scan of the running account.
 _judged contains change if {
-	some change in input.resource_changes
+	some change in _input.resource_changes
 	not change.change.actions in [["delete"], ["no-op"], ["forget"]]
 	not _data_read(change)
 }
@@ -165,7 +192,7 @@ _data_read(change) if {
 # A plan that Terraform wrote (format_version) renders every argument of a resource, an unset one as null: a resource
 # with no tags, tags_all or labels in either half has no such argument (aws_iam_role_policy, aws_s3_bucket_acl).
 _type_without_tags(change) if {
-	is_string(input.format_version)
+	is_string(_input.format_version)
 	is_object(change.change.after)
 	is_object(change.change.after_unknown)
 	count({"tags", "tags_all", "labels", "tag"} & (object.keys(change.change.after) | object.keys(change.change.after_unknown))) == 0
@@ -307,6 +334,12 @@ covers_port(rule, _) if {
 	not _range_numeric(rule)
 }
 
+# Only icmp, icmpv6 and the protocols written as another number have no ports. Any other text is read as every port.
+covers_port(rule, _) if {
+	not _protocol(rule) in {"", "tcp", "6", "udp", "17"}
+	not regex.match(`^(icmp|icmpv6|0|[1-9][0-9]*)$`, _protocol(rule))
+}
+
 _range_numeric(rule) if {
 	is_number(rule.from_port)
 	is_number(rule.to_port)
@@ -420,7 +453,7 @@ violations contains msg if {
 _config := _config_rows
 
 _config_rows[address] contains r if {
-	walk(input.configuration.root_module, [path, r])
+	walk(_input.configuration.root_module, [path, r])
 	n := count(path)
 	n % 3 == 2
 	path[n - 2] == "resources"
@@ -503,7 +536,7 @@ _variable_nodes(expression, module) := nodes if {
 
 # Every variable as [node, where its value comes from]: "known", "other", or the set of variables it is passed from.
 _variables contains [node, source] if {
-	walk(input.configuration.root_module, [path, module])
+	walk(_input.configuration.root_module, [path, module])
 	_module_path(path)
 	some name, declared in module.variables
 	node := concat("", [_module_prefix(path), "var.", name])
@@ -515,7 +548,7 @@ _variable_source([], _, _) := "known"
 
 _variable_source(path, name, declared) := source if {
 	count(path) > 0
-	call := object.get(input.configuration.root_module, array.slice(path, 0, count(path) - 1), {})
+	call := object.get(_input.configuration.root_module, array.slice(path, 0, count(path) - 1), {})
 	expression := object.get(object.get(call, "expressions", {}), name, "not passed")
 	source := _passed(expression, declared, _module_prefix(array.slice(path, 0, count(path) - 3)))
 }
@@ -633,6 +666,198 @@ _ingress_unset(change) if {
 violations contains msg if {
 	some [address, id, attr] in _unknown_judged
 	msg := sprintf("SENTINEL-TF-005: Cannot evaluate %v for '%v': %v is not known until apply; set it to a value Terraform knows at plan time", [id, address, attr])
+}
+
+# ── evidence that cannot be read ──────────────────────────────────────────────
+# What an absent argument means, by the documentation of the AWS provider (registry.terraform.io/providers/hashicorp/aws).
+# A plan shows an argument nobody set as null, leaves it out, or marks it unknown when the provider computes it.
+#   safe default       acl, grant (aws_s3_bucket): a new bucket is private. ingress: no inline rule.
+#   judged elsewhere   region: the region of the provider configuration, read from the plan's `configuration`
+#   no default         type, protocol, from_port and to_port of a rule; ip_protocol of aws_vpc_security_group_ingress_rule;
+#                      one of acl and access_control_policy of aws_s3_bucket_acl; one source of every ingress rule
+# What has no default and is missing was lost from the document: [address, problem].
+
+# Arguments a rule reads. One that the configuration sets to a value and the plan shows neither as a value nor as
+# unknown is a contradiction, and the gate does not pick the convenient half.
+_judged_arguments := {"acl", "grant", "access_control_policy", "ingress", "region", "type", "cidr_blocks", "ipv6_cidr_blocks", "cidr_ipv4", "cidr_ipv6"}
+
+_unreadable contains [c.address, sprintf("%s is set in the configuration and missing from change.after", [attr])] if {
+	some c in _judged
+	some attr in _judged_arguments
+	object.get(c.change.after, attr, null) == null
+	not _unknown_within(object.get(_after_unknown(c), attr, null))
+	some row in _config[_config_address(c.address)]
+	_sets_a_value(_expression(row, attr))
+}
+
+# a constant, or a block that is written out
+_sets_a_value(expression) if not object.get(expression, "constant_value", null) in {null, "", false, [], {}}
+
+_sets_a_value(expression) if {
+	is_array(expression)
+	count(expression) > 0
+}
+
+# after_unknown has the structure of after (internals/json-format); one of another shape hides what is unknown.
+_unreadable contains [c.address, sprintf("change.after_unknown has %s at %v where change.after has %s", [type_name(marks), concat(".", [sprintf("%v", [step]) | some step in path]), type_name(value)])] if {
+	some c in _judged
+	walk(_after_unknown(c), [path, marks])
+	count(path) > 0
+	type_name(marks) in {"array", "object"}
+	value := object.get(c.change.after, path, null)
+	value != null
+	type_name(value) != type_name(marks)
+}
+
+_unreadable contains [c.address, sprintf("change.after_unknown marks %d entries at %v where change.after has %d", [count(marks), concat(".", [sprintf("%v", [step]) | some step in path]), count(value)])] if {
+	some c in _judged
+	walk(_after_unknown(c), [path, marks])
+	is_array(marks)
+	value := object.get(c.change.after, path, null)
+	is_array(value)
+	count(marks) > count(value)
+}
+
+# Terraform leaves out the expressions of a resource whose author set nothing.
+_unreadable contains [c.address, "has expressions in the configuration that are not an object"] if {
+	some c in _judged
+	some row in _config[_config_address(c.address)]
+	not is_object(object.get(row, "expressions", {}))
+}
+
+# Every source an ingress rule can name. A rule that names none lost it: AWS takes no such rule.
+_source_fields := {"cidr_blocks", "ipv6_cidr_blocks", "prefix_list_ids", "security_groups", "source_security_group_id", "cidr_ipv4", "cidr_ipv6", "prefix_list_id", "referenced_security_group_id"}
+
+_names_a_source(rule, _) if {
+	some field in _source_fields
+	some value in _as_list(object.get(rule, field, null))
+	is_string(value)
+	trim_space(value) != ""
+}
+
+_names_a_source(rule, _) if rule.self == true
+
+_names_a_source(_, unknown) if {
+	some field in (_source_fields | {"self"})
+	_unknown_within(_child(unknown, field))
+}
+
+_unreadable contains [address, "has an ingress rule without any source (no CIDR, security group, prefix list or self)"] if {
+	some [address, _, rule, unknown] in _ingress_rules
+	is_object(rule)
+	not _names_a_source(rule, unknown)
+}
+
+_unreadable contains [address, sprintf("has an ingress rule whose %s is missing", [field])] if {
+	some [address, _, rule, unknown] in _ingress_rules
+	is_object(rule)
+	some field in _required_fields(rule)
+	object.get(rule, field, null) == null
+	not _unknown_within(_child(unknown, field))
+}
+
+# aws_vpc_security_group_ingress_rule: the ports are optional there, and a missing range is read as every port
+_required_fields(rule) := {"ip_protocol"} if {
+	"ip_protocol" in object.keys(rule)
+} else := {"protocol", "from_port", "to_port"}
+
+_unreadable contains [address, sprintf("has an ingress rule whose %s is a %s, not text", [field, type_name(value)])] if {
+	some [address, _, rule, _] in _ingress_rules
+	some field in ["protocol", "ip_protocol"]
+	value := object.get(rule, field, null)
+	value != null
+	not is_string(value)
+}
+
+_unreadable contains [address, sprintf("has an ingress rule whose self is a %s, not true or false", [type_name(value)])] if {
+	some [address, _, rule, _] in _ingress_rules
+	value := object.get(rule, "self", null)
+	not type_name(value) in {"boolean", "null"}
+}
+
+# The provider accepts nothing but CIDR notation. Text that is not ("", "any") was compared as a network that is not open.
+_unreadable contains [address, sprintf("has an ingress rule whose %s holds text that is not a CIDR", [field])] if {
+	some [address, _, rule, _] in _ingress_rules
+	some field in ["cidr_blocks", "ipv6_cidr_blocks", "cidr_ipv4", "cidr_ipv6"]
+	some cidr in _as_list(object.get(rule, field, null))
+	is_string(cidr)
+	not regex.match(`^[0-9A-Fa-f:.]+/[0-9]{1,3}$`, trim_space(cidr))
+}
+
+_unreadable contains [address, sprintf("has an ingress rule whose %s is a %s, not a list", [field, type_name(value)])] if {
+	some [address, _, rule, _] in _ingress_rules
+	some field in ["cidr_blocks", "ipv6_cidr_blocks"]
+	value := object.get(rule, field, null)
+	value != null
+	not is_array(value)
+}
+
+_unreadable contains [c.address, "has neither acl nor access_control_policy; the provider requires one of them"] if {
+	some c in _judged
+	c.type == "aws_s3_bucket_acl"
+	every attr in ["acl", "access_control_policy"] {
+		object.get(c.change.after, attr, null) in {null, "", []}
+		not _unknown_within(object.get(_after_unknown(c), attr, null))
+	}
+}
+
+# A grant that does not say who gets it: an empty block, or a group without its uri.
+_unreadable contains [c.address, sprintf("has a %s that does not say whom it admits", [attr])] if {
+	some c in _judged
+	c.type in {"aws_s3_bucket", "aws_s3_bucket_acl"}
+	some attr in ["access_control_policy", "grant"]
+	walk(object.get(c.change.after, attr, null), [path, block])
+	_admits_unknown_party(block)
+	not _unknown_within(object.get(_after_unknown(c), array.concat([attr], path), false))
+}
+
+_admits_unknown_party(block) if block == {}
+
+_admits_unknown_party(block) if {
+	block.type == "Group"
+	not _nonblank(object.get(block, "uri", null))
+}
+
+_nonblank(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+# ── the region nobody wrote on the resource ───────────────────────────────────
+# A resource without `region` (provider 5, which has no such argument) goes to the region of its provider configuration.
+# Read when the plan shows it as a constant or a root variable; a region from the environment is in no plan, and no
+# finding can name it. The types below are global: the provider's region says nothing about them.
+_global_types := `^aws_(iam|route53|cloudfront|organizations|waf|globalaccelerator|shield)_`
+
+_provider_regions contains [c.address, region] if {
+	some c in _judged
+	startswith(c.type, "aws_")
+	not regex.match(_global_types, c.type)
+	object.get(c.change.after, "region", null) in {null, ""}
+	some row in _config[_config_address(c.address)]
+	expression := _input.configuration.provider_config[row.provider_config_key].expressions.region
+	region := _root_value(expression)
+	is_string(region)
+	region != ""
+}
+
+_root_value(expression) := expression.constant_value
+
+_root_value(expression) := _input.variables[name].value if {
+	some ref in expression.references
+	name := regex.find_all_string_submatch_n(`^var\.([A-Za-z0-9_-]+)$`, ref, 1)[0][1]
+	count(expression.references) == 1
+}
+
+violations contains msg if {
+	some [address, problem] in _unreadable
+	msg := sprintf("SENTINEL-TF-000: Malformed plan: '%v' %v", [address, problem])
+}
+
+violations contains msg if {
+	some [address, region] in _provider_regions
+	not approved_regions[region]
+	msg := sprintf("SENTINEL-TF-003: Resource '%v' uses the region of its provider configuration, unapproved region '%v' (allowed: %v)", [address, region, concat(", ", approved_regions)])
 }
 
 # =============================================================================

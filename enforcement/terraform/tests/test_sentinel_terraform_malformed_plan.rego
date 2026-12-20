@@ -69,7 +69,7 @@ test_empty_input_is_denied if _denied({})
 
 # A plan with nothing to change omits resource_changes; it is still a plan document.
 test_plan_without_changes_is_allowed if {
-	_allowed({"format_version": "1.2", "terraform_version": "1.9.0"})
+	_allowed({"format_version": "1.2", "terraform_version": "1.9.0", "planned_values": {"root_module": {}}})
 	_allowed({"format_version": "1.2", "resource_changes": []})
 }
 
