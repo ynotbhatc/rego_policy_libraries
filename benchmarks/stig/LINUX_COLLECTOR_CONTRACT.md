@@ -45,11 +45,11 @@ is not read by any rule: RHEL-09-671010 reports `evidence missing — fips.fips_
 
 | Platform | Table | Rules | Fact paths read | Attestation keys |
 |---|---|---:|---:|---:|
-| RHEL 9 (`rhel_9`) | `rhel9_rules.py` | 445 | 484 | 98 |
+| RHEL 9 (`rhel_9`) | `rhel9_rules.py` | 445 | 485 | 98 |
 | Oracle Linux 9 (`oracle_linux_9`) | `ol9_rules.py` | 114 | 143 | 20 |
 | Oracle Linux 8 (`oracle_linux_8`) | `ol8_rules.py` | 95 | 135 | 20 |
 | RHEL 10 (`rhel_10`) | `rhel10_rules.py` | 100 | 164 | 21 |
-| AlmaLinux 9 (`almalinux_9`) | `almalinux9_rules.py` | 393 | 452 | 79 |
+| AlmaLinux 9 (`almalinux_9`) | `almalinux9_rules.py` | 393 | 453 | 79 |
 
 ## Fact paths
 
@@ -249,7 +249,7 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `firewalld.default_zone.target_runtime` | string | _str | R9 | `"DROP"` | RHEL-09-251020: firewall-cmd --get-active-zones (zone names; empty when none or firewalld is not running) and the target of the default zon… | R9: RHEL-09-251020 |
 | `firewalld.zone_services` | array of string |  | R9 | `["drop (active)", "  services: ssh"]` | RHEL-09-251035: document review: the lines of firewall-cmd --list-all-zones \| grep -e "active" -e "services" are collected for the reviewe… | R9: RHEL-09-251035 |
 | `firewalld_conf.FirewallBackend` | string | _str | R9 AL9 | `"nftables"` | RHEL-09-251030: FirewallBackend as configured in /etc/firewalld/firewalld.conf (null when missing or commented out) | R9: RHEL-09-251030<br>AL9: ALMA-09-042370 |
-| `fstab` | array of object |  | R9 OL8 AL9 | `[{"mount_point": "/", "fs_type": "xfs", "options": "default…` | RHEL-09-231065: NFS entries of /etc/fstab (grep nfs /etc/fstab) must carry nodev; no NFS entry is Not Applicable | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590<br>AL9: ALMA-09-023120, ALMA-09-023230, ALMA-09-023450 |
+| `fstab` | array of object | _collected | R9 OL8 AL9 | `[{"mount_point": "/", "fs_type": "xfs", "options": "default…` | RHEL-09-231065: NFS entries of /etc/fstab (grep nfs /etc/fstab) must carry nodev; no NFS entry is Not Applicable | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590<br>AL9: ALMA-09-023120, ALMA-09-023230, ALMA-09-023450 |
 | `fstab[].fs_type` | string |  |  | `"xfs"` |  | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590<br>AL9: ALMA-09-023120, ALMA-09-023230, ALMA-09-023450 |
 | `fstab[].mount_point` | string |  |  | `"/"` |  | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590<br>AL9: ALMA-09-023120, ALMA-09-023230, ALMA-09-023450 |
 | `fstab[].options` | string |  |  | `"defaults"` |  | R9: RHEL-09-231065, RHEL-09-231070, RHEL-09-231075<br>OL8: OL08-00-010541, OL08-00-010542, OL08-00-010543, OL08-00-010570, OL08-00-010590<br>AL9: ALMA-09-023120, ALMA-09-023230, ALMA-09-023450 |
@@ -439,10 +439,10 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `packages.ypserv` | boolean |  | AL9 | `false` | ALMA-09-031150: input.packages[<name>]: installed (dnf list --installed <name>) | AL9: ALMA-09-031150 |
 | `pam.password_auth.pam_unix_password_lines` | array of string |  | R9 AL9 | `["password    sufficient    pam_unix.so sha512 shadow use_a…` | RHEL-09-671025: the lines of /etc/pam.d/password-auth that match ^password.*pam_unix.so (grep '^password.*pam_unix.so') | R9: RHEL-09-671025<br>AL9: ALMA-09-037530 |
 | `pam_d` | object |  |  |  |  | R9: RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 … (+5)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 … (+2) |
-| `pam_d["password-auth"]` | array of string |  | R9 AL9 | `["auth required pam_env.so", "auth required pam_faillock.so…` | RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive) | R9: RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 … (+5)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 … (+2) |
+| `pam_d["password-auth"]` | array of string | _collected | R9 AL9 | `["auth required pam_env.so", "auth required pam_faillock.so…` | RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive) | R9: RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 … (+5)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 … (+2) |
 | `pam_d.su` | array of string |  | R9 AL9 | `["auth sufficient pam_rootok.so", "auth required pam_wheel.…` | RHEL-09-432035: uncommented lines of /etc/pam.d/su (input.pam_d.su) naming pam_wheel.so | R9: RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035, RHEL-09-611040 … (+4)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-015750, ALMA-09-032140, ALMA-09-032470, ALMA-09-037200 |
 | `pam_d.sudo` | array of string |  | R9 AL9 | `["auth include system-auth", "account include system-auth",…` | RHEL-09-611145: uncommented lines of /etc/pam.d/sudo (input.pam_d.sudo) naming pam_succeed_if | R9: RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035, RHEL-09-611040 … (+4)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-015750, ALMA-09-032140, ALMA-09-032470, ALMA-09-037200 |
-| `pam_d["system-auth"]` | array of string |  | R9 AL9 | `["auth required pam_env.so", "auth required pam_faillock.so…` | RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive) | R9: RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 … (+5)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 … (+2) |
+| `pam_d["system-auth"]` | array of string | _collected | R9 AL9 | `["auth required pam_env.so", "auth required pam_faillock.so…` | RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive) | R9: RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 … (+5)<br>AL9: ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 … (+2) |
 | `password_policy.dcredit` | number | _num | R9 OL9 R10 | `-1` | RHEL-09-611070: effective dcredit from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611070<br>OL9: OL09-00-001020<br>R10: RHEL-10-600310 |
 | `password_policy.dictcheck` | number | _num | R9 | `1` | RHEL-09-611105: effective dictcheck from /etc/security/pwquality.conf and pwquality.conf.d/*.conf (null when missing or commented out) | R9: RHEL-09-611105 |
 | `password_policy.difok` | number | _num | R9 | `8` | RHEL-09-611115: effective difok from /etc/security/pwquality.conf and pwquality.conf.d/*.conf | R9: RHEL-09-611115 |

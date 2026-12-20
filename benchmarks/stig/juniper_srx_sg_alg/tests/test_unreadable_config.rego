@@ -131,6 +131,8 @@ _statuses(inp) := {f.stig_id: f.status | some f in data.stig.juniper_srx_sg_alg.
 test_unreadable_markers_and_list_identifiers_leave_the_configuration_unreadable if {
 	every damage in [
 		{"@": null}, {"@": "inactive"}, {"@": {"inactive": "true"}}, {"@": {"inactive": null}}, {"@": {"active": false}},
+		{"@": {"junos-configuration-metadata:active": false}}, {"@": {"junos-configuration-metadata:inactive": true}},
+		{"@protocol-version": [{"inactive": true}]}, {"@authentication-order": [null, {"inactive": true}]},
 		{"@zz": [null, {"inactive": 1}]}, {"vlan-id": [10]}, {"name": ["a"]}, {"name": []},
 	] {
 		inp := object.union(green_fixture, {"config": {"zz-probe": damage}})

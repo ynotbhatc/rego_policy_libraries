@@ -929,7 +929,7 @@ stig.juniper_srx_sg_alg.core 135
 stig.juniper_srx_sg_idps 131
 stig.juniper_srx_sg_idps.core 135
 stig.juniper_srx_sg_ndm 344
-stig.juniper_srx_sg_ndm.core 135
+stig.juniper_srx_sg_ndm.core 136
 stig.juniper_srx_sg_vpn 155
 stig.juniper_srx_sg_vpn.core 135
 stig.kubernetes 330

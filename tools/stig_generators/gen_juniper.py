@@ -85,7 +85,7 @@ CATS = os.path.join(HERE, "catalogs")
 
 # the keys under which the rules read lists of values through the list helpers; the readability gate treats a list
 # under any of them as a list of values. Derived from the generated rules, so it cannot fall behind them.
-VALUE_LIST_HELPERS = ("_rt_items", "_rt_addrs", "_rt_excepts", "_rt_eff_items", "_rt_raw", "_strs_in", "_rt_term_prefixes")
+VALUE_LIST_HELPERS = ("_rt_items", "_rt_addrs", "_rt_excepts", "_rt_eff_items", "_rt_raw", "_strs_in", "_strs", "_subset_of", "_rt_term_prefixes")
 VALUE_LIST_EXTRA = ("trusted-key", "authentication-order", "member", "source-address", "destination-address")
 
 
@@ -240,6 +240,8 @@ _statuses(inp) := {{f.stig_id: f.status | some f in data.stig.{key}.core.finding
 test_unreadable_markers_and_list_identifiers_leave_the_configuration_unreadable if {{
 	every damage in [
 		{{"@": null}}, {{"@": "inactive"}}, {{"@": {{"inactive": "true"}}}}, {{"@": {{"inactive": null}}}}, {{"@": {{"active": false}}}},
+		{{"@": {{"junos-configuration-metadata:active": false}}}}, {{"@": {{"junos-configuration-metadata:inactive": true}}}},
+		{{"@protocol-version": [{{"inactive": true}}]}}, {{"@authentication-order": [null, {{"inactive": true}}]}},
 		{{"@zz": [null, {{"inactive": 1}}]}}, {{"vlan-id": [10]}}, {{"name": ["a"]}}, {{"name": []}},
 	] {{
 		inp := object.union(green_fixture, {{"config": {{"zz-probe": damage}}}})

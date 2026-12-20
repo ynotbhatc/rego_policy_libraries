@@ -358,7 +358,23 @@ _attribute_ok(k, v) if {
 _markers_ok(v) if {
 	is_object(v)
 	is_boolean(object.get(v, "inactive", false))
-	object.get(v, "active", true) == true
+	every k, w in v { _marker_readable(k, w) }
+}
+
+# a marker can carry a module prefix ("junos-configuration-metadata:active"): `active` is true in any form, and a prefixed
+# `inactive: true` is not the form the rules know, so it leaves the configuration unreadable
+_marker_readable(k, _) if not regex.match(`(^|:)(active|inactive)$`, k)
+
+_marker_readable(k, w) if {
+	regex.match(`(^|:)active$`, k)
+	w == true
+}
+
+_marker_readable("inactive", w) if is_boolean(w)
+
+_marker_readable(k, w) if {
+	endswith(k, ":inactive")
+	w == false
 }
 
 _value_marker_ok(_, e) if e == null
