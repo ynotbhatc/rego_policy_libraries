@@ -57,7 +57,9 @@ package stig.iis_10_site.core
 #                                      recycling_conditions [..], recycling_log_events [..], rapid_fail_enabled,
 #                                      rapid_fail_interval ("00:05:00")}]
 #     input.iis.system_drive         : the OS drive ("C:")
-#     input.local_groups[<group>]    : Get-LocalGroupMember names for the privileged groups IIST-SI-000221 lists
+#     input.local_groups[<group>]    : Get-LocalGroupMember names for the privileged groups IIST-SI-000221 lists, every one of
+#                                      them, "Certificate Service DCOM Access" (any name that starts with "Certificate
+#                                      Service") included; [] for a group without members, or one the server does not have
 #     input.iis.designations         : script_blacklist (ISSO-approved denied extensions, ".exe"), web_admin_groups
 
 import rego.v1
@@ -246,7 +248,16 @@ _priv_group(g) if g in {
 	"Print Operators", "Remote Desktop Users", "Replicator",
 }
 
-_priv_group(g) if startswith(g, "Certificate Service")
+# "Certificate Services (of any designation)" in the check; Windows Server has "Certificate Service DCOM Access"
+_certificate_group(g) if startswith(lower(g), "certificate service")
+
+_priv_group(g) if _certificate_group(g)
+
+_certificate_group_collected if {
+	some g, members in input.local_groups
+	_certificate_group(g)
+	members != null
+}
 
 _priv_member(g, members, user) if {
 	_priv_group(g)
@@ -1557,7 +1568,7 @@ finding_r_iist_si_000220 := {
 }
 
 # IIST-SI-000221 | V-218750 | CAT I | machine
-missing_r_iist_si_000221 := [concat(".", p) | some p in [["iis", "sites"], ["local_groups"]]; not _collected(p)]
+missing_r_iist_si_000221 := array.concat([concat(".", p) | some p in [["iis", "sites"], ["local_groups"], ["local_groups", "Administrators"], ["local_groups", "Backup Operators"], ["local_groups", "Distributed COM Users"], ["local_groups", "Event Log Readers"], ["local_groups", "Network Configuration Operators"], ["local_groups", "Performance Log Users"], ["local_groups", "Performance Monitor Users"], ["local_groups", "Power Users"], ["local_groups", "Print Operators"], ["local_groups", "Remote Desktop Users"], ["local_groups", "Replicator"]]; not _collected(p)], ["local_groups (a group whose name starts with Certificate Service)" | not _certificate_group_collected])
 
 default r_iist_si_000221 := false
 
@@ -4705,6 +4716,171 @@ _unreadable contains "iis.sites[].ssl_flags" if {
 	not "ssl_flags" in object.keys(v1)
 }
 
+_unreadable contains "local_groups.Administrators" if {
+	v := input.local_groups.Administrators
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "local_groups.Administrators[]" if {
+	some v1 in input.local_groups.Administrators
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "local_groups.Administrators[]" if {
+	some v1 in input.local_groups.Administrators
+	trim_space(v1) == ""
+}
+
+_unreadable contains "local_groups.Replicator" if {
+	v := input.local_groups.Replicator
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "local_groups.Replicator[]" if {
+	some v1 in input.local_groups.Replicator
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "local_groups.Replicator[]" if {
+	some v1 in input.local_groups.Replicator
+	trim_space(v1) == ""
+}
+
+_unreadable contains "local_groups[\"Backup Operators\"]" if {
+	v := input.local_groups["Backup Operators"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "local_groups[\"Backup Operators\"][]" if {
+	some v1 in input.local_groups["Backup Operators"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "local_groups[\"Backup Operators\"][]" if {
+	some v1 in input.local_groups["Backup Operators"]
+	trim_space(v1) == ""
+}
+
+_unreadable contains "local_groups[\"Distributed COM Users\"]" if {
+	v := input.local_groups["Distributed COM Users"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "local_groups[\"Distributed COM Users\"][]" if {
+	some v1 in input.local_groups["Distributed COM Users"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "local_groups[\"Distributed COM Users\"][]" if {
+	some v1 in input.local_groups["Distributed COM Users"]
+	trim_space(v1) == ""
+}
+
+_unreadable contains "local_groups[\"Event Log Readers\"]" if {
+	v := input.local_groups["Event Log Readers"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "local_groups[\"Event Log Readers\"][]" if {
+	some v1 in input.local_groups["Event Log Readers"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "local_groups[\"Event Log Readers\"][]" if {
+	some v1 in input.local_groups["Event Log Readers"]
+	trim_space(v1) == ""
+}
+
+_unreadable contains "local_groups[\"Network Configuration Operators\"]" if {
+	v := input.local_groups["Network Configuration Operators"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "local_groups[\"Network Configuration Operators\"][]" if {
+	some v1 in input.local_groups["Network Configuration Operators"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "local_groups[\"Network Configuration Operators\"][]" if {
+	some v1 in input.local_groups["Network Configuration Operators"]
+	trim_space(v1) == ""
+}
+
+_unreadable contains "local_groups[\"Performance Log Users\"]" if {
+	v := input.local_groups["Performance Log Users"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "local_groups[\"Performance Log Users\"][]" if {
+	some v1 in input.local_groups["Performance Log Users"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "local_groups[\"Performance Log Users\"][]" if {
+	some v1 in input.local_groups["Performance Log Users"]
+	trim_space(v1) == ""
+}
+
+_unreadable contains "local_groups[\"Performance Monitor Users\"]" if {
+	v := input.local_groups["Performance Monitor Users"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "local_groups[\"Performance Monitor Users\"][]" if {
+	some v1 in input.local_groups["Performance Monitor Users"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "local_groups[\"Performance Monitor Users\"][]" if {
+	some v1 in input.local_groups["Performance Monitor Users"]
+	trim_space(v1) == ""
+}
+
+_unreadable contains "local_groups[\"Power Users\"]" if {
+	v := input.local_groups["Power Users"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "local_groups[\"Power Users\"][]" if {
+	some v1 in input.local_groups["Power Users"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "local_groups[\"Power Users\"][]" if {
+	some v1 in input.local_groups["Power Users"]
+	trim_space(v1) == ""
+}
+
+_unreadable contains "local_groups[\"Print Operators\"]" if {
+	v := input.local_groups["Print Operators"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "local_groups[\"Print Operators\"][]" if {
+	some v1 in input.local_groups["Print Operators"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "local_groups[\"Print Operators\"][]" if {
+	some v1 in input.local_groups["Print Operators"]
+	trim_space(v1) == ""
+}
+
+_unreadable contains "local_groups[\"Remote Desktop Users\"]" if {
+	v := input.local_groups["Remote Desktop Users"]
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "local_groups[\"Remote Desktop Users\"][]" if {
+	some v1 in input.local_groups["Remote Desktop Users"]
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "local_groups[\"Remote Desktop Users\"][]" if {
+	some v1 in input.local_groups["Remote Desktop Users"]
+	trim_space(v1) == ""
+}
+
 _unreadable contains "local_groups[]" if {
 	some v1 in input.local_groups
 	not type_name(v1) in {"array"}
@@ -4762,6 +4938,28 @@ _readers := {
 	"iis.sites[].session_state": {"IIST-SI-000202", "IIST-SI-000223", "IIST-SI-000236", "IIST-SI-000246"},
 	"iis.sites[].session_state.compression_enabled": {"IIST-SI-000246"},
 	"iis.sites[].ssl_flags": {"IIST-SI-000203", "IIST-SI-000204", "IIST-SI-000220", "IIST-SI-000242"},
+	"local_groups.Administrators": {"IIST-SI-000221"},
+	"local_groups.Administrators[]": {"IIST-SI-000221"},
+	"local_groups.Replicator": {"IIST-SI-000221"},
+	"local_groups.Replicator[]": {"IIST-SI-000221"},
+	"local_groups[\"Backup Operators\"]": {"IIST-SI-000221"},
+	"local_groups[\"Backup Operators\"][]": {"IIST-SI-000221"},
+	"local_groups[\"Distributed COM Users\"]": {"IIST-SI-000221"},
+	"local_groups[\"Distributed COM Users\"][]": {"IIST-SI-000221"},
+	"local_groups[\"Event Log Readers\"]": {"IIST-SI-000221"},
+	"local_groups[\"Event Log Readers\"][]": {"IIST-SI-000221"},
+	"local_groups[\"Network Configuration Operators\"]": {"IIST-SI-000221"},
+	"local_groups[\"Network Configuration Operators\"][]": {"IIST-SI-000221"},
+	"local_groups[\"Performance Log Users\"]": {"IIST-SI-000221"},
+	"local_groups[\"Performance Log Users\"][]": {"IIST-SI-000221"},
+	"local_groups[\"Performance Monitor Users\"]": {"IIST-SI-000221"},
+	"local_groups[\"Performance Monitor Users\"][]": {"IIST-SI-000221"},
+	"local_groups[\"Power Users\"]": {"IIST-SI-000221"},
+	"local_groups[\"Power Users\"][]": {"IIST-SI-000221"},
+	"local_groups[\"Print Operators\"]": {"IIST-SI-000221"},
+	"local_groups[\"Print Operators\"][]": {"IIST-SI-000221"},
+	"local_groups[\"Remote Desktop Users\"]": {"IIST-SI-000221"},
+	"local_groups[\"Remote Desktop Users\"][]": {"IIST-SI-000221"},
 	"local_groups[]": {"IIST-SI-000221"},
 	"local_groups[][]": {"IIST-SI-000221"},
 }

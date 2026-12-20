@@ -273,6 +273,10 @@ def emit(key, cfg):
         evs = ", ".join(json.dumps(list(e)) for e in ev)
         miss = (f"missing_{i} := [concat(\".\", p) | some p in [{evs}]; not _collected(p)]" if ev
                 else f"missing_{i} := []")
+        if spec.get("ev_unless"):                      # evidence that no single path names: [(what is missing, helper that finds it)]
+            extra = ", ".join(f'{json.dumps(label)} | not {helper}' for label, helper in spec["ev_unless"])
+            assert len(spec["ev_unless"]) == 1, sid
+            miss = miss.replace(f"missing_{i} := ", f"missing_{i} := array.concat(", 1) + f", [{extra}])"
         lines += [f"# {sid} | {r['vuln_id']} | {sev} | {spec['kind']}", miss, ""]
         sel_paths = []
         items = spec.get("typed_items", [])   # (list path, field): a yes/no field of every listed object

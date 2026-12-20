@@ -75,7 +75,8 @@ ansible.windows.win_powershell, community.windows.win_iis_website / win_iis_weba
                                    rapid_fail_interval ("00:05:00")}]
   input.iis.system_drive         : the OS drive ("C:")
   input.local_groups[<group>]    : Get-LocalGroupMember names for the privileged groups IIST-SI-000221 lists, every one of
-                                   them ([] for a group without members, or one the server does not have)
+                                   them, "Certificate Service DCOM Access" (any name that starts with "Certificate
+                                   Service") included; [] for a group without members, or one the server does not have
   input.iis.designations         : script_blacklist (ISSO-approved denied extensions, ".exe"), web_admin_groups
 """
 
@@ -547,7 +548,16 @@ _priv_group(g) if g in {"Administrators", "Backup Operators", "Distributed COM U
 	"Network Configuration Operators", "Performance Log Users", "Performance Monitor Users", "Power Users",
 	"Print Operators", "Remote Desktop Users", "Replicator"}
 
-_priv_group(g) if startswith(g, "Certificate Service")
+# "Certificate Services (of any designation)" in the check; Windows Server has "Certificate Service DCOM Access"
+_certificate_group(g) if startswith(lower(g), "certificate service")
+
+_priv_group(g) if _certificate_group(g)
+
+_certificate_group_collected if {
+	some g, members in input.local_groups
+	_certificate_group(g)
+	members != null
+}
 
 _priv_member(g, members, user) if {
 	_priv_group(g)
@@ -840,6 +850,17 @@ SITE_PROBES += [
     ("IIST-SI-000255", P(("iis", "app_pools", 0, "recycling_log_events"), {"0": "Time"}), "Open"),
     ("IIST-SI-000221", P(("local_groups", "Administrators"), "unreadable"), "Open"),
     ("IIST-SI-000221", P(("local_groups", "Administrators", 0), ""), "Open"),
+]
+
+SITE["IIST-SI-000221"]["ev_unless"] = [("local_groups (a group whose name starts with Certificate Service)", "_certificate_group_collected")]
+
+SITE_PROBES += [
+    ("IIST-SI-000221", 'json.remove(green_fixture, ["local_groups/Certificate Service DCOM Access"])', "Open",
+     "evidence missing — local_groups (a group whose name starts with Certificate Service) not collected"),
+    ("IIST-SI-000221", P(("local_groups", "Certificate Service DCOM Access"), None), "Open"),
+    ("IIST-SI-000221", 'json.patch(green_fixture, [{"op": "move", "from": "/local_groups/Certificate Service DCOM Access", '
+     '"path": "/local_groups/Certificate Services"}])', "Not_a_Finding"),
+    ("IIST-SI-000221", P(("local_groups", "Certificate Service DCOM Access"), ["WEB01\\IUSR"]), "Open", "site-a"),
 ]
 
 PLATFORMS = {

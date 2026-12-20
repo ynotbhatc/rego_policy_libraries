@@ -2390,3 +2390,33 @@ test_probe_35_r_iist_si_000221 if {
 	f.stig_id == "IIST-SI-000221"
 	f.status == "Open"
 }
+
+test_probe_36_r_iist_si_000221 if {
+	fs := iis_10_site.core.findings with input as json.remove(green_fixture, ["local_groups/Certificate Service DCOM Access"])
+	some f in fs
+	f.stig_id == "IIST-SI-000221"
+	f.status == "Open"
+	contains(f.detail, "evidence missing — local_groups (a group whose name starts with Certificate Service) not collected")
+}
+
+test_probe_37_r_iist_si_000221 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/local_groups/Certificate Service DCOM Access", "value": null}])
+	some f in fs
+	f.stig_id == "IIST-SI-000221"
+	f.status == "Open"
+}
+
+test_probe_38_r_iist_si_000221 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "move", "from": "/local_groups/Certificate Service DCOM Access", "path": "/local_groups/Certificate Services"}])
+	some f in fs
+	f.stig_id == "IIST-SI-000221"
+	f.status == "Not_a_Finding"
+}
+
+test_probe_39_r_iist_si_000221 if {
+	fs := iis_10_site.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/local_groups/Certificate Service DCOM Access", "value": ["WEB01\\IUSR"]}])
+	some f in fs
+	f.stig_id == "IIST-SI-000221"
+	f.status == "Open"
+	contains(f.detail, "site-a")
+}

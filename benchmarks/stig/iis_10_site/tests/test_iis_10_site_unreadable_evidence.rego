@@ -151,6 +151,63 @@ _core_cases := [
 	{"at": "iis.sites[].ssl_flags", "damage": "null", "rule": "IIST-SI-000203", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/iis/sites/0/ssl_flags", "value": null}]},
 	{"at": "iis.sites[].ssl_flags", "damage": "number", "rule": "IIST-SI-000203", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/iis/sites/0/ssl_flags", "value": 7}]},
 	{"at": "iis.sites[].ssl_flags", "damage": "removed", "rule": "IIST-SI-000203", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "remove", "path": "/iis/sites/0/ssl_flags"}]},
+	{"at": "local_groups.Administrators", "damage": "as an object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Administrators", "value": {"0": "WEB01\\Administrator"}}]},
+	{"at": "local_groups.Administrators", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Administrators", "value": 7}]},
+	{"at": "local_groups.Administrators", "damage": "text", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Administrators", "value": "unreadable"}]},
+	{"at": "local_groups.Administrators[]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Administrators/-", "value": ""}]},
+	{"at": "local_groups.Administrators[]", "damage": "in a list", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Administrators", "value": [["WEB01\\Administrator", "EXAMPLE\\Domain Admins"]]}]},
+	{"at": "local_groups.Administrators[]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Administrators/-", "value": 7}]},
+	{"at": "local_groups.Administrators[]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Administrators/-", "value": {"name": "zz_unreadable"}}]},
+	{"at": "local_groups.Replicator", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Replicator", "value": 7}]},
+	{"at": "local_groups.Replicator", "damage": "text", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Replicator", "value": "unreadable"}]},
+	{"at": "local_groups.Replicator[]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Replicator/-", "value": ""}]},
+	{"at": "local_groups.Replicator[]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Replicator/-", "value": 7}]},
+	{"at": "local_groups.Replicator[]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Replicator/-", "value": {"name": "zz_unreadable"}}]},
+	{"at": "local_groups[\"Backup Operators\"]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Backup Operators", "value": 7}]},
+	{"at": "local_groups[\"Backup Operators\"]", "damage": "text", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Backup Operators", "value": "unreadable"}]},
+	{"at": "local_groups[\"Backup Operators\"][]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Backup Operators/-", "value": ""}]},
+	{"at": "local_groups[\"Backup Operators\"][]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Backup Operators/-", "value": 7}]},
+	{"at": "local_groups[\"Backup Operators\"][]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Backup Operators/-", "value": {"name": "zz_unreadable"}}]},
+	{"at": "local_groups[\"Distributed COM Users\"]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Distributed COM Users", "value": 7}]},
+	{"at": "local_groups[\"Distributed COM Users\"]", "damage": "text", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Distributed COM Users", "value": "unreadable"}]},
+	{"at": "local_groups[\"Distributed COM Users\"][]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Distributed COM Users/-", "value": ""}]},
+	{"at": "local_groups[\"Distributed COM Users\"][]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Distributed COM Users/-", "value": 7}]},
+	{"at": "local_groups[\"Distributed COM Users\"][]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Distributed COM Users/-", "value": {"name": "zz_unreadable"}}]},
+	{"at": "local_groups[\"Event Log Readers\"]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Event Log Readers", "value": 7}]},
+	{"at": "local_groups[\"Event Log Readers\"]", "damage": "text", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Event Log Readers", "value": "unreadable"}]},
+	{"at": "local_groups[\"Event Log Readers\"][]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Event Log Readers/-", "value": ""}]},
+	{"at": "local_groups[\"Event Log Readers\"][]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Event Log Readers/-", "value": 7}]},
+	{"at": "local_groups[\"Event Log Readers\"][]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Event Log Readers/-", "value": {"name": "zz_unreadable"}}]},
+	{"at": "local_groups[\"Network Configuration Operators\"]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Network Configuration Operators", "value": 7}]},
+	{"at": "local_groups[\"Network Configuration Operators\"]", "damage": "text", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Network Configuration Operators", "value": "unreadable"}]},
+	{"at": "local_groups[\"Network Configuration Operators\"][]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Network Configuration Operators/-", "value": ""}]},
+	{"at": "local_groups[\"Network Configuration Operators\"][]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Network Configuration Operators/-", "value": 7}]},
+	{"at": "local_groups[\"Network Configuration Operators\"][]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Network Configuration Operators/-", "value": {"name": "zz_unreadable"}}]},
+	{"at": "local_groups[\"Performance Log Users\"]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Performance Log Users", "value": 7}]},
+	{"at": "local_groups[\"Performance Log Users\"]", "damage": "text", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Performance Log Users", "value": "unreadable"}]},
+	{"at": "local_groups[\"Performance Log Users\"][]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Performance Log Users/-", "value": ""}]},
+	{"at": "local_groups[\"Performance Log Users\"][]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Performance Log Users/-", "value": 7}]},
+	{"at": "local_groups[\"Performance Log Users\"][]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Performance Log Users/-", "value": {"name": "zz_unreadable"}}]},
+	{"at": "local_groups[\"Performance Monitor Users\"]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Performance Monitor Users", "value": 7}]},
+	{"at": "local_groups[\"Performance Monitor Users\"]", "damage": "text", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Performance Monitor Users", "value": "unreadable"}]},
+	{"at": "local_groups[\"Performance Monitor Users\"][]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Performance Monitor Users/-", "value": ""}]},
+	{"at": "local_groups[\"Performance Monitor Users\"][]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Performance Monitor Users/-", "value": 7}]},
+	{"at": "local_groups[\"Performance Monitor Users\"][]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Performance Monitor Users/-", "value": {"name": "zz_unreadable"}}]},
+	{"at": "local_groups[\"Power Users\"]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Power Users", "value": 7}]},
+	{"at": "local_groups[\"Power Users\"]", "damage": "text", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Power Users", "value": "unreadable"}]},
+	{"at": "local_groups[\"Power Users\"][]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Power Users/-", "value": ""}]},
+	{"at": "local_groups[\"Power Users\"][]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Power Users/-", "value": 7}]},
+	{"at": "local_groups[\"Power Users\"][]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Power Users/-", "value": {"name": "zz_unreadable"}}]},
+	{"at": "local_groups[\"Print Operators\"]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Print Operators", "value": 7}]},
+	{"at": "local_groups[\"Print Operators\"]", "damage": "text", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Print Operators", "value": "unreadable"}]},
+	{"at": "local_groups[\"Print Operators\"][]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Print Operators/-", "value": ""}]},
+	{"at": "local_groups[\"Print Operators\"][]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Print Operators/-", "value": 7}]},
+	{"at": "local_groups[\"Print Operators\"][]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Print Operators/-", "value": {"name": "zz_unreadable"}}]},
+	{"at": "local_groups[\"Remote Desktop Users\"]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Remote Desktop Users", "value": 7}]},
+	{"at": "local_groups[\"Remote Desktop Users\"]", "damage": "text", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Remote Desktop Users", "value": "unreadable"}]},
+	{"at": "local_groups[\"Remote Desktop Users\"][]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Remote Desktop Users/-", "value": ""}]},
+	{"at": "local_groups[\"Remote Desktop Users\"][]", "damage": "number", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Remote Desktop Users/-", "value": 7}]},
+	{"at": "local_groups[\"Remote Desktop Users\"][]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Remote Desktop Users/-", "value": {"name": "zz_unreadable"}}]},
 	{"at": "local_groups[]", "damage": "as an object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "replace", "path": "/local_groups/Administrators", "value": {"0": "WEB01\\Administrator"}}]},
 	{"at": "local_groups[]", "damage": "blank", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/zz_unreadable", "value": ""}]},
 	{"at": "local_groups[]", "damage": "empty object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/zz_unreadable", "value": {}}]},
@@ -165,8 +222,106 @@ _core_cases := [
 	{"at": "local_groups[][]", "damage": "object", "rule": "IIST-SI-000221", "patch": [{"op": "replace", "path": "/iis/roles/public_facing", "value": true}, {"op": "replace", "path": "/iis/roles/public_requires_auth", "value": true}, {"op": "add", "path": "/local_groups/Administrators/-", "value": {"name": "zz_unreadable"}}]},
 ]
 
-test_core_unreadable_evidence_is_open if {
-	every c in _core_cases {
+test_core_unreadable_evidence_is_open_1 if {
+	every c in array.slice(_core_cases, 0, 15) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_2 if {
+	every c in array.slice(_core_cases, 15, 30) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_3 if {
+	every c in array.slice(_core_cases, 30, 45) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_4 if {
+	every c in array.slice(_core_cases, 45, 60) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_5 if {
+	every c in array.slice(_core_cases, 60, 75) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_6 if {
+	every c in array.slice(_core_cases, 75, 90) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_7 if {
+	every c in array.slice(_core_cases, 90, 105) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_8 if {
+	every c in array.slice(_core_cases, 105, 120) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_9 if {
+	every c in array.slice(_core_cases, 120, 135) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_10 if {
+	every c in array.slice(_core_cases, 135, 150) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_11 if {
+	every c in array.slice(_core_cases, 150, 165) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_12 if {
+	every c in array.slice(_core_cases, 165, 180) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_13 if {
+	every c in array.slice(_core_cases, 180, 195) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_14 if {
+	every c in array.slice(_core_cases, 195, 210) {
+		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
+		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
+	}
+}
+
+test_core_unreadable_evidence_is_open_15 if {
+	every c in array.slice(_core_cases, 210, 225) {
 		fs := data.stig.iis_10_site.core.findings with input as json.patch(_core_base, c.patch)
 		{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}
 	}

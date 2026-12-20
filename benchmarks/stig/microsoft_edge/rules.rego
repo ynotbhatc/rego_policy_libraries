@@ -3188,66 +3188,127 @@ finding_edge_00_000070 := {
 	"fix_text": "Set the policy value for \"Computer Configuration/Administrative Templates/Microsoft Edge/Spell checking provided by Microsoft Editor\" to \"Disabled\".",
 }
 
-findings := [
-	finding_edge_00_000001,
-	finding_edge_00_000002,
-	finding_edge_00_000003,
-	finding_edge_00_000004,
-	finding_edge_00_000005,
-	finding_edge_00_000006,
-	finding_edge_00_000008,
-	finding_edge_00_000009,
-	finding_edge_00_000010,
-	finding_edge_00_000011,
-	finding_edge_00_000012,
-	finding_edge_00_000013,
-	finding_edge_00_000014,
-	finding_edge_00_000015,
-	finding_edge_00_000016,
-	finding_edge_00_000017,
-	finding_edge_00_000018,
-	finding_edge_00_000019,
-	finding_edge_00_000020,
-	finding_edge_00_000021,
-	finding_edge_00_000022,
-	finding_edge_00_000023,
-	finding_edge_00_000024,
-	finding_edge_00_000025,
-	finding_edge_00_000026,
-	finding_edge_00_000027,
-	finding_edge_00_000028,
-	finding_edge_00_000029,
-	finding_edge_00_000030,
-	finding_edge_00_000031,
-	finding_edge_00_000032,
-	finding_edge_00_000033,
-	finding_edge_00_000034,
-	finding_edge_00_000036,
-	finding_edge_00_000039,
-	finding_edge_00_000041,
-	finding_edge_00_000042,
-	finding_edge_00_000043,
-	finding_edge_00_000045,
-	finding_edge_00_000047,
-	finding_edge_00_000048,
-	finding_edge_00_000050,
-	finding_edge_00_000051,
-	finding_edge_00_000052,
-	finding_edge_00_000054,
-	finding_edge_00_000055,
-	finding_edge_00_000056,
-	finding_edge_00_000057,
-	finding_edge_00_000058,
-	finding_edge_00_000059,
-	finding_edge_00_000060,
-	finding_edge_00_000061,
-	finding_edge_00_000062,
-	finding_edge_00_000063,
-	finding_edge_00_000064,
-	finding_edge_00_000065,
-	finding_edge_00_000066,
-	finding_edge_00_000067,
-	finding_edge_00_000068,
-	finding_edge_00_000069,
-	finding_edge_00_000070,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "registry[]" if {
+	some v1 in input.registry
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "registry[].exists" if {
+	some v1 in input.registry
+	v := v1.exists
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "registry[].exists" if {
+	some v1 in input.registry
+	not "exists" in object.keys(v1)
+}
+
+_unreadable contains "registry[].values" if {
+	some v1 in input.registry
+	v := v1.values
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "registry[].values[]" if {
+	some v1 in input.registry
+	some v2 in v1.values
+	not type_name(v2) in {"number", "string"}
+}
+
+_unreadable contains "registry[].values[]" if {
+	some v1 in input.registry
+	some v2 in v1.values
+	trim_space(v2) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"registry[]": {"EDGE-00-000001", "EDGE-00-000002", "EDGE-00-000003", "EDGE-00-000004", "EDGE-00-000005", "EDGE-00-000006", "EDGE-00-000008", "EDGE-00-000009", "EDGE-00-000010", "EDGE-00-000011", "EDGE-00-000012", "EDGE-00-000013", "EDGE-00-000014", "EDGE-00-000015", "EDGE-00-000016", "EDGE-00-000017", "EDGE-00-000018", "EDGE-00-000019", "EDGE-00-000020", "EDGE-00-000021", "EDGE-00-000022", "EDGE-00-000023", "EDGE-00-000024", "EDGE-00-000025", "EDGE-00-000026", "EDGE-00-000027", "EDGE-00-000028", "EDGE-00-000029", "EDGE-00-000030", "EDGE-00-000031", "EDGE-00-000032", "EDGE-00-000033", "EDGE-00-000034", "EDGE-00-000036", "EDGE-00-000039", "EDGE-00-000041", "EDGE-00-000042", "EDGE-00-000043", "EDGE-00-000047", "EDGE-00-000048", "EDGE-00-000050", "EDGE-00-000051", "EDGE-00-000052", "EDGE-00-000054", "EDGE-00-000055", "EDGE-00-000056", "EDGE-00-000057", "EDGE-00-000058", "EDGE-00-000059", "EDGE-00-000060", "EDGE-00-000061", "EDGE-00-000062", "EDGE-00-000063", "EDGE-00-000064", "EDGE-00-000065", "EDGE-00-000066", "EDGE-00-000067", "EDGE-00-000068", "EDGE-00-000069", "EDGE-00-000070"},
+	"registry[].exists": {"EDGE-00-000001", "EDGE-00-000002", "EDGE-00-000003", "EDGE-00-000004", "EDGE-00-000005", "EDGE-00-000006", "EDGE-00-000008", "EDGE-00-000009", "EDGE-00-000010", "EDGE-00-000011", "EDGE-00-000012", "EDGE-00-000013", "EDGE-00-000014", "EDGE-00-000015", "EDGE-00-000016", "EDGE-00-000017", "EDGE-00-000018", "EDGE-00-000019", "EDGE-00-000020", "EDGE-00-000021", "EDGE-00-000022", "EDGE-00-000023", "EDGE-00-000024", "EDGE-00-000025", "EDGE-00-000026", "EDGE-00-000027", "EDGE-00-000028", "EDGE-00-000029", "EDGE-00-000030", "EDGE-00-000031", "EDGE-00-000032", "EDGE-00-000033", "EDGE-00-000034", "EDGE-00-000036", "EDGE-00-000039", "EDGE-00-000041", "EDGE-00-000042", "EDGE-00-000043", "EDGE-00-000047", "EDGE-00-000048", "EDGE-00-000050", "EDGE-00-000051", "EDGE-00-000052", "EDGE-00-000054", "EDGE-00-000055", "EDGE-00-000056", "EDGE-00-000057", "EDGE-00-000058", "EDGE-00-000059", "EDGE-00-000060", "EDGE-00-000061", "EDGE-00-000062", "EDGE-00-000063", "EDGE-00-000064", "EDGE-00-000065", "EDGE-00-000066", "EDGE-00-000067", "EDGE-00-000068", "EDGE-00-000069", "EDGE-00-000070"},
+	"registry[].values": {"EDGE-00-000001", "EDGE-00-000002", "EDGE-00-000003", "EDGE-00-000004", "EDGE-00-000005", "EDGE-00-000006", "EDGE-00-000008", "EDGE-00-000009", "EDGE-00-000010", "EDGE-00-000011", "EDGE-00-000012", "EDGE-00-000013", "EDGE-00-000014", "EDGE-00-000015", "EDGE-00-000016", "EDGE-00-000017", "EDGE-00-000018", "EDGE-00-000019", "EDGE-00-000020", "EDGE-00-000021", "EDGE-00-000022", "EDGE-00-000023", "EDGE-00-000024", "EDGE-00-000025", "EDGE-00-000026", "EDGE-00-000027", "EDGE-00-000028", "EDGE-00-000029", "EDGE-00-000030", "EDGE-00-000031", "EDGE-00-000032", "EDGE-00-000033", "EDGE-00-000034", "EDGE-00-000036", "EDGE-00-000039", "EDGE-00-000041", "EDGE-00-000042", "EDGE-00-000043", "EDGE-00-000047", "EDGE-00-000048", "EDGE-00-000050", "EDGE-00-000051", "EDGE-00-000052", "EDGE-00-000054", "EDGE-00-000055", "EDGE-00-000056", "EDGE-00-000057", "EDGE-00-000058", "EDGE-00-000059", "EDGE-00-000060", "EDGE-00-000061", "EDGE-00-000062", "EDGE-00-000063", "EDGE-00-000064", "EDGE-00-000065", "EDGE-00-000066", "EDGE-00-000067", "EDGE-00-000068", "EDGE-00-000069", "EDGE-00-000070"},
+	"registry[].values[]": {"EDGE-00-000001", "EDGE-00-000002", "EDGE-00-000003", "EDGE-00-000004", "EDGE-00-000005", "EDGE-00-000006", "EDGE-00-000008", "EDGE-00-000009", "EDGE-00-000010", "EDGE-00-000011", "EDGE-00-000012", "EDGE-00-000013", "EDGE-00-000014", "EDGE-00-000015", "EDGE-00-000016", "EDGE-00-000017", "EDGE-00-000018", "EDGE-00-000019", "EDGE-00-000020", "EDGE-00-000021", "EDGE-00-000022", "EDGE-00-000023", "EDGE-00-000024", "EDGE-00-000025", "EDGE-00-000026", "EDGE-00-000027", "EDGE-00-000028", "EDGE-00-000029", "EDGE-00-000030", "EDGE-00-000031", "EDGE-00-000032", "EDGE-00-000033", "EDGE-00-000034", "EDGE-00-000036", "EDGE-00-000039", "EDGE-00-000041", "EDGE-00-000042", "EDGE-00-000043", "EDGE-00-000047", "EDGE-00-000048", "EDGE-00-000050", "EDGE-00-000051", "EDGE-00-000052", "EDGE-00-000054", "EDGE-00-000055", "EDGE-00-000056", "EDGE-00-000057", "EDGE-00-000058", "EDGE-00-000059", "EDGE-00-000060", "EDGE-00-000061", "EDGE-00-000062", "EDGE-00-000063", "EDGE-00-000064", "EDGE-00-000065", "EDGE-00-000066", "EDGE-00-000067", "EDGE-00-000068", "EDGE-00-000069", "EDGE-00-000070"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_edge_00_000001,
+		finding_edge_00_000002,
+		finding_edge_00_000003,
+		finding_edge_00_000004,
+		finding_edge_00_000005,
+		finding_edge_00_000006,
+		finding_edge_00_000008,
+		finding_edge_00_000009,
+		finding_edge_00_000010,
+		finding_edge_00_000011,
+		finding_edge_00_000012,
+		finding_edge_00_000013,
+		finding_edge_00_000014,
+		finding_edge_00_000015,
+		finding_edge_00_000016,
+		finding_edge_00_000017,
+		finding_edge_00_000018,
+		finding_edge_00_000019,
+		finding_edge_00_000020,
+		finding_edge_00_000021,
+		finding_edge_00_000022,
+		finding_edge_00_000023,
+		finding_edge_00_000024,
+		finding_edge_00_000025,
+		finding_edge_00_000026,
+		finding_edge_00_000027,
+		finding_edge_00_000028,
+		finding_edge_00_000029,
+		finding_edge_00_000030,
+		finding_edge_00_000031,
+		finding_edge_00_000032,
+		finding_edge_00_000033,
+		finding_edge_00_000034,
+		finding_edge_00_000036,
+		finding_edge_00_000039,
+		finding_edge_00_000041,
+		finding_edge_00_000042,
+		finding_edge_00_000043,
+		finding_edge_00_000045,
+		finding_edge_00_000047,
+		finding_edge_00_000048,
+		finding_edge_00_000050,
+		finding_edge_00_000051,
+		finding_edge_00_000052,
+		finding_edge_00_000054,
+		finding_edge_00_000055,
+		finding_edge_00_000056,
+		finding_edge_00_000057,
+		finding_edge_00_000058,
+		finding_edge_00_000059,
+		finding_edge_00_000060,
+		finding_edge_00_000061,
+		finding_edge_00_000062,
+		finding_edge_00_000063,
+		finding_edge_00_000064,
+		finding_edge_00_000065,
+		finding_edge_00_000066,
+		finding_edge_00_000067,
+		finding_edge_00_000068,
+		finding_edge_00_000069,
+		finding_edge_00_000070,
+	]
 ]
