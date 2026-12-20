@@ -161,3 +161,35 @@ test_metadata_switches_in_every_spelling if {
 		}
 	}
 }
+
+# an unknown word in a field that decides scope does not take the resource out of the check
+test_unknown_words_stay_in_scope if {
+	cases := [
+		["kms_keys/0", {"name": "k", "purpose": "false", "iam_policy": {}}, "1.11"],
+		["subnetworks/0", {"name": "s", "purpose": "false"}, "3.10"],
+		["backend_services/0", {"name": "b", "protocol": "false"}, "2.17"],
+		["service_accounts/0", {"email": "a@p.iam.gserviceaccount.com", "keys": [{"name": "k", "keyType": "false"}]}, "1.8"],
+		["bigquery_tables/0", {"id": "t", "encryptionConfiguration": {"kmsKeyName": "false"}}, "7.2"],
+	]
+	doc := json.patch(_green, [{"op": "replace", "path": c[0], "value": c[1]} | some c in cases])
+	every c in cases {
+		some found in data.cis_gcp_foundations.findings with input as doc
+		found[0] == c[2]
+	}
+}
+
+test_closed_vocabularies if {
+	unreadable := {
+		"role": ["false", "", null], "members": [["false"], "user:a@example.com"], "email": ["false", null],
+		"DNS key type": ["false"], "DNS algorithm": ["false"], "IP type": ["false"],
+	}
+	every type, values in unreadable {
+		every v in values {
+			not data.cis_gcp_foundations._readable(type, v)
+		}
+	}
+	every role in ["roles/owner", "projects/p/roles/custom", "organizations/1/roles/custom"] {
+		data.cis_gcp_foundations._readable("role", role)
+	}
+	data.cis_gcp_foundations._readable("members", ["allUsers", "user:a@example.com", "principalSet://iam.googleapis.com/x", "deleted:user:a@example.com?uid=1"])
+}

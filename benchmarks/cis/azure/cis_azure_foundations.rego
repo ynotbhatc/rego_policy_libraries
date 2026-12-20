@@ -2095,13 +2095,23 @@ blob_soft_delete_ok(sa) if {
 storage_default_deny(sa) if lower(p(sa, "publicNetworkAccess")) in {"disabled", "securedbyperimeter"}
 
 storage_default_deny(sa) if {
-	some k in ["networkRuleSet", "networkAcls"]
-	lower(p(sa, k).defaultAction) == "deny"
+	sent := [rules | some k in ["networkRuleSet", "networkAcls"]; rules := p(sa, k)]
+	count(sent) > 0
+
+	# the CLI says networkRuleSet, the REST API networkAcls: when both are there they must agree
+	every rules in sent {
+		lower(rules.defaultAction) == "deny"
+	}
 }
 
 https_only(sa) if {
-	some k in ["enableHttpsTrafficOnly", "supportsHttpsTrafficOnly"]
-	p_true(sa, k)
+	sent := [v | some k in ["enableHttpsTrafficOnly", "supportsHttpsTrafficOnly"]; v := p(sa, k)]
+	count(sent) > 0
+
+	# the CLI and the REST API name the setting differently: when both are there they must agree
+	every v in sent {
+		v == true
+	}
 }
 
 # ── readable rows ─────────────────────────────────────────────────────────────────────

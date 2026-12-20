@@ -322,7 +322,7 @@ _incomplete contains id if some [id, _] in missing_evidence
 _row_fields := [
 	["iam_policy", ["1.6", "1.7", "1.9", "1.12"], ["bindings"], "objects", true],
 	["iam_policy", ["2.1"], ["auditConfigs"], "objects", false],
-	["service_accounts", ["1.5", "1.8"], ["email"], "text", true],
+	["service_accounts", ["1.5", "1.8"], ["email"], "email", true],
 	["service_accounts", ["1.5", "1.8"], ["keys"], "objects", true],
 	["kms_keys", ["1.10"], ["iam_policy", "bindings"], "objects", false],
 	["kms_keys", ["1.11"], ["purpose"], "text", false],
@@ -357,24 +357,24 @@ _row_fields := [
 
 # [inventory, recommendations, list in the row, field of its entries, type, always returned]
 _entry_fields := [
-	["iam_policy", ["1.6", "1.7", "1.9", "1.12"], ["bindings"], "role", "text", true],
-	["iam_policy", ["1.6", "1.7", "1.9", "1.12"], ["bindings"], "members", "texts", true],
+	["iam_policy", ["1.6", "1.7", "1.9", "1.12"], ["bindings"], "role", "role", true],
+	["iam_policy", ["1.6", "1.7", "1.9", "1.12"], ["bindings"], "members", "members", true],
 	["iam_policy", ["2.1"], ["auditConfigs"], "auditLogConfigs", "objects", true],
 	["service_accounts", ["1.5", "1.8"], ["keys"], "keyType", "text", true],
-	["kms_keys", ["1.10"], ["iam_policy", "bindings"], "members", "texts", true],
-	["storage_buckets", ["5.1"], ["iam_policy", "bindings"], "members", "texts", true],
+	["kms_keys", ["1.10"], ["iam_policy", "bindings"], "members", "members", true],
+	["storage_buckets", ["5.1"], ["iam_policy", "bindings"], "members", "members", true],
 	["api_keys", ["1.15"], ["restrictions", "apiTargets"], "service", "text", true],
-	["dns_managed_zones", ["3.4", "3.5"], ["dnssecConfig", "defaultKeySpecs"], "keyType", "text", true],
-	["dns_managed_zones", ["3.4", "3.5"], ["dnssecConfig", "defaultKeySpecs"], "algorithm", "text", true],
+	["dns_managed_zones", ["3.4", "3.5"], ["dnssecConfig", "defaultKeySpecs"], "keyType", "DNS key type", true],
+	["dns_managed_zones", ["3.4", "3.5"], ["dnssecConfig", "defaultKeySpecs"], "algorithm", "DNS algorithm", true],
 	["firewall_rules", ["3.6", "3.7"], ["allowed"], "IPProtocol", "protocol", true],
 	["firewall_rules", ["3.6", "3.7"], ["allowed"], "ports", "ports", false],
-	["compute_instances", ["4.1", "4.2"], ["serviceAccounts"], "email", "text", true],
+	["compute_instances", ["4.1", "4.2"], ["serviceAccounts"], "email", "email", true],
 	["compute_instances", ["4.2"], ["serviceAccounts"], "scopes", "texts", false],
 	["compute_instances", ["4.3", "4.4", "4.5"], ["metadata", "items"], "key", "text", true],
 	["compute_instances", ["4.9"], ["networkInterfaces"], "accessConfigs", "list", false],
 	["sql_instances", _sql_flag_ids, ["settings", "databaseFlags"], "name", "text", true],
 	["sql_instances", ["6.5"], ["settings", "ipConfiguration", "authorizedNetworks"], "value", "cidr", true],
-	["sql_instances", ["6.7"], ["ipAddresses"], "type", "text", true],
+	["sql_instances", ["6.7"], ["ipAddresses"], "type", "IP type", true],
 	["bigquery_datasets", ["7.1"], ["access"], "specialGroup", "text", false],
 	["bigquery_datasets", ["7.1"], ["access"], "iamMember", "text", false],
 ]
@@ -449,6 +449,9 @@ _unread contains [id, sprintf("evidence missing — dns_managed_zones[%d].dnssec
 }
 
 _type_text := {
+	"role": "a role name", "members": "a list of principals", "email": "an e-mail address",
+	"DNS key type": "keySigning or zoneSigning", "DNS algorithm": "a DNSSEC algorithm of the Cloud DNS API",
+	"IP type": "an IP address type of the Cloud SQL API",
 	"text": "a text", "texts": "a list of texts", "object": "an object", "objects": "a list of objects", "list": "a list",
 	"cidr": "an address range", "cidrs": "a list of address ranges", "ports": "a list of ports or port ranges",
 	"protocol": "a protocol name or number", "visibility": "public or private", "direction": "INGRESS or EGRESS",
@@ -456,6 +459,23 @@ _type_text := {
 }
 
 _readable("text", v) if nonempty_string(v)
+
+_readable("role", v) if regex.match(`^((projects|organizations)/[^/]+/)?roles/\S+$`, v)
+
+_readable("members", v) if {
+	is_array(v)
+	every x in v {
+		regex.match(`^(allUsers|allAuthenticatedUsers|[A-Za-z]+:\S.*)$`, x)
+	}
+}
+
+_readable("email", v) if regex.match(`^\S+@\S+$`, v)
+
+_readable("DNS key type", v) if v in {"keySigning", "zoneSigning"}
+
+_readable("DNS algorithm", v) if lower(v) in {"rsasha1", "rsasha256", "rsasha512", "ecdsap256sha256", "ecdsap384sha384"}
+
+_readable("IP type", v) if v in {"PRIMARY", "OUTGOING", "PRIVATE", "MIGRATED_1ST_GEN"}
 
 _readable("object", v) if is_object(v)
 
@@ -691,7 +711,7 @@ findings contains ["1.5", sprintf("service account %s holds user-managed key %s"
 	some sa in input.service_accounts
 	user_managed_sa(sa.email)
 	some k in object.get(sa, "keys", [])
-	k.keyType == "USER_MANAGED"
+	not k.keyType == "SYSTEM_MANAGED"
 }
 
 findings contains [id, sprintf("service account %s: key list not collected", [nm(sa, "email")])] if {
@@ -716,7 +736,7 @@ findings contains ["1.7", sprintf("%s holds %s at project level", [m, role])] if
 findings contains ["1.8", sprintf("user-managed key %s of %s is older than 90 days", [nm(k, "name"), nm(sa, "email")])] if {
 	some sa in input.service_accounts
 	some k in object.get(sa, "keys", [])
-	k.keyType == "USER_MANAGED"
+	not k.keyType == "SYSTEM_MANAGED"
 	not _sa_key_recent(k)
 }
 
@@ -742,7 +762,8 @@ findings contains ["1.10", sprintf("KMS key %s is shared with %s", [nm(k, "name"
 	public_member(m)
 }
 
-_symmetric_key(k) if object.get(k, "purpose", "ENCRYPT_DECRYPT") == "ENCRYPT_DECRYPT"
+# Only a purpose the API documents as something else takes a key out of the check: an unknown word does not.
+_symmetric_key(k) if not object.get(k, "purpose", "ENCRYPT_DECRYPT") in {"ASYMMETRIC_SIGN", "ASYMMETRIC_DECRYPT", "RAW_ENCRYPT_DECRYPT", "MAC", "KEY_ENCAPSULATION"}
 
 rotation_period_ok(p) if {
 	m := regex.find_all_string_submatch_n(`^([0-9]+(\.[0-9]+)?)s$`, p, 1)[0]
@@ -893,9 +914,12 @@ any_service_enabled(name) if {
 	_svc_is(s, name)
 }
 
+# the backend protocols of the other load balancers; any other word is read as HTTP(S)
+_not_an_http_backend(bs) if upper(bs.protocol) in {"SSL", "TCP", "UDP", "GRPC", "H2C", "UNSPECIFIED"}
+
 findings contains ["2.17", sprintf("HTTP(S) backend service %s does not log requests", [nm(bs, "name")])] if {
 	some bs in input.backend_services
-	upper(object.get(bs, "protocol", "")) in {"HTTP", "HTTPS", "HTTP2"}
+	not _not_an_http_backend(bs)
 	not bs.logConfig.enable == true
 }
 
@@ -971,9 +995,12 @@ _flow_logs_ok(s) if {
 	not _flow_logs_filtered(s)
 }
 
+# the purposes of proxy-only, Private Service Connect and Private NAT subnets; any other word is checked like PRIVATE
+_subnets_without_flow_logs := {"REGIONAL_MANAGED_PROXY", "GLOBAL_MANAGED_PROXY", "INTERNAL_HTTPS_LOAD_BALANCER", "PRIVATE_SERVICE_CONNECT", "PRIVATE_NAT", "PEER_MIGRATION"}
+
 findings contains ["3.10", sprintf("subnet %s does not have full VPC Flow Logs", [nm(s, "name")])] if {
 	some s in input.subnetworks
-	object.get(s, "purpose", "PRIVATE") == "PRIVATE"
+	not object.get(s, "purpose", "PRIVATE") in _subnets_without_flow_logs
 	not _flow_logs_ok(s)
 }
 
@@ -1134,14 +1161,16 @@ findings contains ["7.2", sprintf("table %s is not encrypted with a customer-man
 	not _table_cmek(t)
 }
 
-_table_cmek(t) if nonempty_string(t.encryptionConfiguration.kmsKeyName)
+_kms_key(name) if regex.match(`^projects/[^/]+/locations/[^/]+/keyRings/[^/]+/cryptoKeys/[^/]+`, name)
+
+_table_cmek(t) if _kms_key(t.encryptionConfiguration.kmsKeyName)
 
 findings contains ["7.3", sprintf("dataset %s has no default customer-managed key", [nm(d, "id")])] if {
 	some d in input.bigquery_datasets
 	not _dataset_cmek(d)
 }
 
-_dataset_cmek(d) if nonempty_string(d.defaultEncryptionConfiguration.kmsKeyName)
+_dataset_cmek(d) if _kms_key(d.defaultEncryptionConfiguration.kmsKeyName)
 
 # ── Section 8: Dataproc ───────────────────────────────────────────────────────────────
 
@@ -1150,7 +1179,7 @@ findings contains ["8.1", sprintf("Dataproc cluster %s is not encrypted with a c
 	not _dataproc_cmek(c)
 }
 
-_dataproc_cmek(c) if nonempty_string(c.config.encryptionConfig.gcePdKmsKeyName)
+_dataproc_cmek(c) if _kms_key(c.config.encryptionConfig.gcePdKmsKeyName)
 
 # ── Aggregate ─────────────────────────────────────────────────────────────────────────
 

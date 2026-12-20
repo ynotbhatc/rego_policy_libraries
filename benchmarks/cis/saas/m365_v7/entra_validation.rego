@@ -910,9 +910,10 @@ APP_RESTRICTION_SCOPES := {
 _scope_list(scope, collection) := _arr(input.entra.app_management, array.concat(APP_RESTRICTION_SCOPES[scope], [collection]))
 
 # restrictForAppsCreatedAfterDateTime: null or the year-1 date means every
-# application; otherwise the date must not be after the assessment. A rule without the property was not read
-# completely: it is not shown to apply.
-_applies_now(r) if r.restrictForAppsCreatedAfterDateTime == null
+# application; otherwise the date must not be after the assessment. Microsoft's example "Enable a restriction for all
+# applications" sets the restriction without the property
+# (https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-app-management-policies).
+_applies_now(r) if object.get(r, "restrictForAppsCreatedAfterDateTime", null) == null
 
 _applies_now(r) if {
 	is_string(r.restrictForAppsCreatedAfterDateTime)

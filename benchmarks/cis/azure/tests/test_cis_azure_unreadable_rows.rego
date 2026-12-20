@@ -114,3 +114,16 @@ test_rule_sources_that_are_everywhere if {
 	}
 	not b.rule_open({"sourceAddressPrefixes": ["10.0.0.0/8", "VirtualNetwork"]})
 }
+
+test_two_names_of_one_setting_must_agree if {
+	every sa in [{"enableHttpsTrafficOnly": true, "supportsHttpsTrafficOnly": false}, {"enableHttpsTrafficOnly": false, "supportsHttpsTrafficOnly": true}, {}] {
+		not b.https_only(sa)
+	}
+	every sa in [{"enableHttpsTrafficOnly": true}, {"properties": {"supportsHttpsTrafficOnly": true}}] {
+		b.https_only(sa)
+	}
+	every sa in [{"networkRuleSet": {"defaultAction": "Deny"}, "networkAcls": {"defaultAction": "Allow"}}, {"networkRuleSet": {}, "networkAcls": {"defaultAction": "Deny"}}] {
+		not b.storage_default_deny(sa)
+	}
+	b.storage_default_deny({"networkAcls": {"defaultAction": "Deny"}})
+}
