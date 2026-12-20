@@ -62,10 +62,11 @@ test_password_max_age_over_missing_or_mistyped_fails if {
 
 # a credential or key without a readable time, and an inventory of another type, show nothing
 test_unreadable_iam_evidence_fails if {
+	now := time.format(time.now_ns())
 	every user in [
 		null, "alice", {}, {"last_used": null}, {"last_used": "unknown"}, {"last_used": "2999-01-01T00:00:00Z"},
 		{"console_access": false}, {"console_access": true, "active_access_keys": 0}, {"console_access": false, "active_access_keys": 1},
-		{"console_access": true, "created_date": "2020-01-01T00:00:00Z"}, {"last_used": "2020-01-01T00:00:00Z", "created_date": time.format(time.now_ns())},
+		{"console_access": true, "created_date": "2020-01-01T00:00:00Z"}, {"last_used": "2020-01-01T00:00:00Z", "created_date": now},
 	] {
 		not data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": user}}
 	}
@@ -80,7 +81,7 @@ test_unreadable_iam_evidence_fails if {
 		not data.cis.aws.iam.iam_policies_not_attached_to_users with input as {"iam_user_attached_policies": list}
 	}
 	data.cis.aws.iam.no_root_access_keys with input as {"root_access_keys": []}
-	data.cis.aws.iam.access_keys_rotated with input as {"iam_access_keys": [{"created_date": time.format(time.now_ns())}]}
+	data.cis.aws.iam.access_keys_rotated with input as {"iam_access_keys": [{"created_date": now}]}
 }
 
 # a user without a credential passes; one who never used an active credential is judged by the creation date
