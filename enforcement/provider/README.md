@@ -68,7 +68,8 @@ provider default and is judged as such (no `acl` is private, no `ingress` is no 
 A provider also reports an argument nobody set as unknown when it computes it: `acl` of a new
 `aws_s3_bucket`, `ingress` of a new `aws_security_group`, `security_rule` of a new
 `azurerm_network_security_group`. The document does not tell the two apart, so the gate denies.
-Stating the value (`acl: private`, `ingress: []`) makes it known.
+Stating the value makes it known (`acl: private`; `ingress: []` too, which also tells the AWS provider
+to remove rules that separate rule resources added).
 
 ## Output: the decision
 
