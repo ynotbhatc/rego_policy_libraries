@@ -1542,29 +1542,77 @@ finding_r_cisc_l2_000270 := {
 	"detail": detail_r_cisc_l2_000270,
 }
 
-findings := [
-	finding_r_cisc_l2_000020,
-	finding_r_cisc_l2_000030,
-	finding_r_cisc_l2_000060,
-	finding_r_cisc_l2_000070,
-	finding_r_cisc_l2_000080,
-	finding_r_cisc_l2_000090,
-	finding_r_cisc_l2_000100,
-	finding_r_cisc_l2_000110,
-	finding_r_cisc_l2_000120,
-	finding_r_cisc_l2_000130,
-	finding_r_cisc_l2_000140,
-	finding_r_cisc_l2_000150,
-	finding_r_cisc_l2_000160,
-	finding_r_cisc_l2_000170,
-	finding_r_cisc_l2_000190,
-	finding_r_cisc_l2_000210,
-	finding_r_cisc_l2_000220,
-	finding_r_cisc_l2_000230,
-	finding_r_cisc_l2_000240,
-	finding_r_cisc_l2_000250,
-	finding_r_cisc_l2_000260,
-	finding_r_cisc_l2_000270,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "config.lines[]" if {
+	some v1 in input.config.lines
+	trim_space(v1) == ""
+}
+
+_unreadable contains "config.sections[\"interface Vlan1\"][]" if {
+	some v1 in input.config.sections["interface Vlan1"]
+	trim_space(v1) == ""
+}
+
+_unreadable contains "config.sections[][]" if {
+	some v1 in input.config.sections
+	some v2 in v1
+	trim_space(v2) == ""
+}
+
+_unreadable contains "declared.trunks_requiring_default_vlan[]" if {
+	some v1 in input.declared.trunks_requiring_default_vlan
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"config.lines[]": {"CISC-L2-000020", "CISC-L2-000030", "CISC-L2-000060", "CISC-L2-000070", "CISC-L2-000080", "CISC-L2-000090", "CISC-L2-000100", "CISC-L2-000110", "CISC-L2-000120", "CISC-L2-000130", "CISC-L2-000140", "CISC-L2-000150", "CISC-L2-000160", "CISC-L2-000170", "CISC-L2-000190", "CISC-L2-000210", "CISC-L2-000220", "CISC-L2-000230", "CISC-L2-000240", "CISC-L2-000250", "CISC-L2-000260", "CISC-L2-000270"},
+	"config.sections[\"interface Vlan1\"][]": {"CISC-L2-000240"},
+	"config.sections[][]": {"CISC-L2-000020", "CISC-L2-000060", "CISC-L2-000070", "CISC-L2-000080", "CISC-L2-000090", "CISC-L2-000100", "CISC-L2-000120", "CISC-L2-000140", "CISC-L2-000160", "CISC-L2-000170", "CISC-L2-000190", "CISC-L2-000210", "CISC-L2-000220", "CISC-L2-000230", "CISC-L2-000240", "CISC-L2-000250", "CISC-L2-000260", "CISC-L2-000270"},
+	"declared.trunks_requiring_default_vlan[]": {"CISC-L2-000230"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_cisc_l2_000020,
+		finding_r_cisc_l2_000030,
+		finding_r_cisc_l2_000060,
+		finding_r_cisc_l2_000070,
+		finding_r_cisc_l2_000080,
+		finding_r_cisc_l2_000090,
+		finding_r_cisc_l2_000100,
+		finding_r_cisc_l2_000110,
+		finding_r_cisc_l2_000120,
+		finding_r_cisc_l2_000130,
+		finding_r_cisc_l2_000140,
+		finding_r_cisc_l2_000150,
+		finding_r_cisc_l2_000160,
+		finding_r_cisc_l2_000170,
+		finding_r_cisc_l2_000190,
+		finding_r_cisc_l2_000210,
+		finding_r_cisc_l2_000220,
+		finding_r_cisc_l2_000230,
+		finding_r_cisc_l2_000240,
+		finding_r_cisc_l2_000250,
+		finding_r_cisc_l2_000260,
+		finding_r_cisc_l2_000270,
+	]
 ]
 
 default compliant := false

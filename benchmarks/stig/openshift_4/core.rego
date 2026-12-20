@@ -781,21 +781,247 @@ finding_cntr_os_001010 := {
 	"fix_text": "systemctl disable --now sshd.service with a MachineConfig",
 }
 
-findings := [
-	finding_cntr_os_000460,
-	finding_cntr_os_000660,
-	finding_cntr_os_000090,
-	finding_cntr_os_000170,
-	finding_cntr_os_000400,
-	finding_cntr_os_000510,
-	finding_cntr_os_001010,
-	finding_cntr_os_000010,
-	finding_cntr_os_000030,
-	finding_cntr_os_000320,
-	finding_cntr_os_000560,
-	finding_cntr_os_000720,
-	finding_cntr_os_000860,
-	finding_cntr_os_000930,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "openshift.cluster_version" if {
+	v := input.openshift.cluster_version
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "openshift.cluster_version" if {
+	trim_space(input.openshift.cluster_version) == ""
+}
+
+_unreadable contains "openshift.hyperconverged.spec" if {
+	v := input.openshift.hyperconverged.spec
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "openshift.hyperconverged.spec" if {
+	not "spec" in object.keys(input.openshift.hyperconverged)
+}
+
+_unreadable contains "openshift.hyperconverged.spec.featureGates" if {
+	v := input.openshift.hyperconverged.spec.featureGates
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "openshift.hyperconverged.spec.featureGates" if {
+	not "featureGates" in object.keys(input.openshift.hyperconverged.spec)
+}
+
+_unreadable contains "openshift.image_config.spec" if {
+	v := input.openshift.image_config.spec
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "openshift.image_config.spec" if {
+	count(input.openshift.image_config.spec) == 0
+}
+
+_unreadable contains "openshift.image_config.spec" if {
+	not "spec" in object.keys(input.openshift.image_config)
+}
+
+_unreadable contains "openshift.image_config.spec.allowedRegistriesForImport[]" if {
+	some v1 in input.openshift.image_config.spec.allowedRegistriesForImport
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "openshift.image_config.spec.allowedRegistriesForImport[]" if {
+	some v1 in input.openshift.image_config.spec.allowedRegistriesForImport
+	count(v1) == 0
+}
+
+_unreadable contains "openshift.image_config.spec.registrySources" if {
+	v := input.openshift.image_config.spec.registrySources
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "rhcos.nodes[].audit_rules[]" if {
+	some v1 in input.rhcos.nodes
+	some v2 in v1.audit_rules
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "rhcos.nodes[].audit_rules[]" if {
+	some v1 in input.rhcos.nodes
+	some v2 in v1.audit_rules
+	trim_space(v2) == ""
+}
+
+_unreadable contains "rhcos.nodes[].boot_entries_options" if {
+	some v1 in input.rhcos.nodes
+	v := v1.boot_entries_options
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "rhcos.nodes[].boot_entries_options[]" if {
+	some v1 in input.rhcos.nodes
+	some v2 in v1.boot_entries_options
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "rhcos.nodes[].boot_entries_options[]" if {
+	some v1 in input.rhcos.nodes
+	some v2 in v1.boot_entries_options
+	trim_space(v2) == ""
+}
+
+_unreadable contains "rhcos.nodes[].cpu_flags" if {
+	some v1 in input.rhcos.nodes
+	v := v1.cpu_flags
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "rhcos.nodes[].cpu_flags[]" if {
+	some v1 in input.rhcos.nodes
+	some v2 in v1.cpu_flags
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "rhcos.nodes[].cpu_flags[]" if {
+	some v1 in input.rhcos.nodes
+	some v2 in v1.cpu_flags
+	trim_space(v2) == ""
+}
+
+_unreadable contains "rhcos.nodes[].dmesg_nx" if {
+	some v1 in input.rhcos.nodes
+	v := v1.dmesg_nx
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "scc.items[]" if {
+	some v1 in input.scc.items
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "scc.items[].groups" if {
+	some v1 in input.scc.items
+	v := v1.groups
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "scc.items[].groups" if {
+	some v1 in input.scc.items
+	not "groups" in object.keys(v1)
+}
+
+_unreadable contains "scc.items[].groups[]" if {
+	some v1 in input.scc.items
+	some v2 in v1.groups
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "scc.items[].groups[]" if {
+	some v1 in input.scc.items
+	some v2 in v1.groups
+	trim_space(v2) == ""
+}
+
+_unreadable contains "scc.items[].metadata" if {
+	some v1 in input.scc.items
+	v := v1.metadata
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "scc.items[].metadata" if {
+	some v1 in input.scc.items
+	not "metadata" in object.keys(v1)
+}
+
+_unreadable contains "scc.items[].metadata.name" if {
+	some v1 in input.scc.items
+	not "name" in object.keys(v1.metadata)
+}
+
+_unreadable contains "scc.items[].runAsUser" if {
+	some v1 in input.scc.items
+	not "runAsUser" in object.keys(v1)
+}
+
+_unreadable contains "scc.items[].users" if {
+	some v1 in input.scc.items
+	v := v1.users
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "scc.items[].users" if {
+	some v1 in input.scc.items
+	not "users" in object.keys(v1)
+}
+
+_unreadable contains "scc.items[].users[]" if {
+	some v1 in input.scc.items
+	some v2 in v1.users
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "scc.items[].users[]" if {
+	some v1 in input.scc.items
+	some v2 in v1.users
+	trim_space(v2) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"openshift.cluster_version": {"CNTR-OS-000400"},
+	"openshift.hyperconverged.spec": {"CNTR-OS-000400", "CNTR-OS-000560"},
+	"openshift.hyperconverged.spec.featureGates": {"CNTR-OS-000400", "CNTR-OS-000560"},
+	"openshift.image_config.spec": {"CNTR-OS-000010"},
+	"openshift.image_config.spec.allowedRegistriesForImport": {"CNTR-OS-000010"},
+	"openshift.image_config.spec.allowedRegistriesForImport[]": {"CNTR-OS-000010"},
+	"openshift.image_config.spec.registrySources": {"CNTR-OS-000010"},
+	"rhcos.nodes[].audit_rules[]": {"CNTR-OS-000320", "CNTR-OS-000720", "CNTR-OS-000930"},
+	"rhcos.nodes[].boot_entries_options": {"CNTR-OS-000170", "CNTR-OS-000560"},
+	"rhcos.nodes[].boot_entries_options[]": {"CNTR-OS-000170", "CNTR-OS-000560"},
+	"rhcos.nodes[].cpu_flags": {"CNTR-OS-000860"},
+	"rhcos.nodes[].cpu_flags[]": {"CNTR-OS-000860"},
+	"rhcos.nodes[].dmesg_nx": {"CNTR-OS-000860"},
+	"scc.items": {"CNTR-OS-000660"},
+	"scc.items[]": {"CNTR-OS-000660"},
+	"scc.items[].groups": {"CNTR-OS-000660"},
+	"scc.items[].groups[]": {"CNTR-OS-000660"},
+	"scc.items[].metadata": {"CNTR-OS-000660"},
+	"scc.items[].metadata.name": {"CNTR-OS-000660"},
+	"scc.items[].runAsUser": {"CNTR-OS-000660"},
+	"scc.items[].users": {"CNTR-OS-000660"},
+	"scc.items[].users[]": {"CNTR-OS-000660"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_cntr_os_000460,
+		finding_cntr_os_000660,
+		finding_cntr_os_000090,
+		finding_cntr_os_000170,
+		finding_cntr_os_000400,
+		finding_cntr_os_000510,
+		finding_cntr_os_001010,
+		finding_cntr_os_000010,
+		finding_cntr_os_000030,
+		finding_cntr_os_000320,
+		finding_cntr_os_000560,
+		finding_cntr_os_000720,
+		finding_cntr_os_000860,
+		finding_cntr_os_000930,
+	]
 ]
 
 default compliant := false

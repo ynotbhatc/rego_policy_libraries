@@ -3042,48 +3042,108 @@ finding_r_casa_vn_000760 := {
 	"detail": detail_r_casa_vn_000760,
 }
 
-findings := [
-	finding_r_casa_vn_000010,
-	finding_r_casa_vn_000020,
-	finding_r_casa_vn_000080,
-	finding_r_casa_vn_000090,
-	finding_r_casa_vn_000120,
-	finding_r_casa_vn_000130,
-	finding_r_casa_vn_000150,
-	finding_r_casa_vn_000160,
-	finding_r_casa_vn_000170,
-	finding_r_casa_vn_000180,
-	finding_r_casa_vn_000190,
-	finding_r_casa_vn_000200,
-	finding_r_casa_vn_000210,
-	finding_r_casa_vn_000230,
-	finding_r_casa_vn_000240,
-	finding_r_casa_vn_000300,
-	finding_r_casa_vn_000310,
-	finding_r_casa_vn_000340,
-	finding_r_casa_vn_000350,
-	finding_r_casa_vn_000360,
-	finding_r_casa_vn_000390,
-	finding_r_casa_vn_000400,
-	finding_r_casa_vn_000410,
-	finding_r_casa_vn_000440,
-	finding_r_casa_vn_000450,
-	finding_r_casa_vn_000460,
-	finding_r_casa_vn_000500,
-	finding_r_casa_vn_000510,
-	finding_r_casa_vn_000520,
-	finding_r_casa_vn_000530,
-	finding_r_casa_vn_000550,
-	finding_r_casa_vn_000560,
-	finding_r_casa_vn_000610,
-	finding_r_casa_vn_000630,
-	finding_r_casa_vn_000640,
-	finding_r_casa_vn_000650,
-	finding_r_casa_vn_000660,
-	finding_r_casa_vn_000700,
-	finding_r_casa_vn_000720,
-	finding_r_casa_vn_000730,
-	finding_r_casa_vn_000760,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "config.lines[]" if {
+	some v1 in input.config.lines
+	trim_space(v1) == ""
+}
+
+_unreadable contains "config.sections.webvpn[]" if {
+	some v1 in input.config.sections.webvpn
+	trim_space(v1) == ""
+}
+
+_unreadable contains "config.sections[][]" if {
+	some v1 in input.config.sections
+	some v2 in v1
+	trim_space(v2) == ""
+}
+
+_unreadable contains "config_all.lines[]" if {
+	some v1 in input.config_all.lines
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.approved_ca_organizations[]" if {
+	some v1 in input.declared.approved_ca_organizations
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.authorized_split_exclude_domains[]" if {
+	some v1 in input.declared.authorized_split_exclude_domains
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"config.lines[]": {"CASA-VN-000010", "CASA-VN-000020", "CASA-VN-000080", "CASA-VN-000090", "CASA-VN-000120", "CASA-VN-000130", "CASA-VN-000150", "CASA-VN-000160", "CASA-VN-000170", "CASA-VN-000180", "CASA-VN-000190", "CASA-VN-000200", "CASA-VN-000210", "CASA-VN-000230", "CASA-VN-000240", "CASA-VN-000300", "CASA-VN-000310", "CASA-VN-000340", "CASA-VN-000350", "CASA-VN-000360", "CASA-VN-000390", "CASA-VN-000400", "CASA-VN-000410", "CASA-VN-000440", "CASA-VN-000450", "CASA-VN-000460", "CASA-VN-000500", "CASA-VN-000510", "CASA-VN-000520", "CASA-VN-000530", "CASA-VN-000610", "CASA-VN-000630", "CASA-VN-000640", "CASA-VN-000650", "CASA-VN-000660", "CASA-VN-000700", "CASA-VN-000720", "CASA-VN-000730", "CASA-VN-000760"},
+	"config.sections.webvpn[]": {"CASA-VN-000390", "CASA-VN-000400", "CASA-VN-000410", "CASA-VN-000440", "CASA-VN-000450", "CASA-VN-000460", "CASA-VN-000660", "CASA-VN-000700"},
+	"config.sections[][]": {"CASA-VN-000130", "CASA-VN-000150", "CASA-VN-000160", "CASA-VN-000170", "CASA-VN-000190", "CASA-VN-000200", "CASA-VN-000210", "CASA-VN-000230", "CASA-VN-000240", "CASA-VN-000310", "CASA-VN-000340", "CASA-VN-000360", "CASA-VN-000390", "CASA-VN-000400", "CASA-VN-000410", "CASA-VN-000440", "CASA-VN-000450", "CASA-VN-000460", "CASA-VN-000630", "CASA-VN-000640", "CASA-VN-000650", "CASA-VN-000660", "CASA-VN-000700", "CASA-VN-000730", "CASA-VN-000760"},
+	"config_all.lines[]": {"CASA-VN-000550", "CASA-VN-000560"},
+	"declared.approved_ca_organizations[]": {"CASA-VN-000120"},
+	"declared.authorized_split_exclude_domains[]": {"CASA-VN-000700"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_casa_vn_000010,
+		finding_r_casa_vn_000020,
+		finding_r_casa_vn_000080,
+		finding_r_casa_vn_000090,
+		finding_r_casa_vn_000120,
+		finding_r_casa_vn_000130,
+		finding_r_casa_vn_000150,
+		finding_r_casa_vn_000160,
+		finding_r_casa_vn_000170,
+		finding_r_casa_vn_000180,
+		finding_r_casa_vn_000190,
+		finding_r_casa_vn_000200,
+		finding_r_casa_vn_000210,
+		finding_r_casa_vn_000230,
+		finding_r_casa_vn_000240,
+		finding_r_casa_vn_000300,
+		finding_r_casa_vn_000310,
+		finding_r_casa_vn_000340,
+		finding_r_casa_vn_000350,
+		finding_r_casa_vn_000360,
+		finding_r_casa_vn_000390,
+		finding_r_casa_vn_000400,
+		finding_r_casa_vn_000410,
+		finding_r_casa_vn_000440,
+		finding_r_casa_vn_000450,
+		finding_r_casa_vn_000460,
+		finding_r_casa_vn_000500,
+		finding_r_casa_vn_000510,
+		finding_r_casa_vn_000520,
+		finding_r_casa_vn_000530,
+		finding_r_casa_vn_000550,
+		finding_r_casa_vn_000560,
+		finding_r_casa_vn_000610,
+		finding_r_casa_vn_000630,
+		finding_r_casa_vn_000640,
+		finding_r_casa_vn_000650,
+		finding_r_casa_vn_000660,
+		finding_r_casa_vn_000700,
+		finding_r_casa_vn_000720,
+		finding_r_casa_vn_000730,
+		finding_r_casa_vn_000760,
+	]
 ]
 
 default compliant := false

@@ -2169,54 +2169,132 @@ finding_r_casa_nd_001420 := {
 	"detail": detail_r_casa_nd_001420,
 }
 
-findings := [
-	finding_r_casa_nd_000010,
-	finding_r_casa_nd_000090,
-	finding_r_casa_nd_000100,
-	finding_r_casa_nd_000110,
-	finding_r_casa_nd_000120,
-	finding_r_casa_nd_000140,
-	finding_r_casa_nd_000160,
-	finding_r_casa_nd_000210,
-	finding_r_casa_nd_000240,
-	finding_r_casa_nd_000260,
-	finding_r_casa_nd_000270,
-	finding_r_casa_nd_000280,
-	finding_r_casa_nd_000290,
-	finding_r_casa_nd_000300,
-	finding_r_casa_nd_000320,
-	finding_r_casa_nd_000430,
-	finding_r_casa_nd_000450,
-	finding_r_casa_nd_000470,
-	finding_r_casa_nd_000490,
-	finding_r_casa_nd_000520,
-	finding_r_casa_nd_000530,
-	finding_r_casa_nd_000550,
-	finding_r_casa_nd_000570,
-	finding_r_casa_nd_000580,
-	finding_r_casa_nd_000690,
-	finding_r_casa_nd_000910,
-	finding_r_casa_nd_000920,
-	finding_r_casa_nd_000930,
-	finding_r_casa_nd_000940,
-	finding_r_casa_nd_000970,
-	finding_r_casa_nd_001050,
-	finding_r_casa_nd_001070,
-	finding_r_casa_nd_001080,
-	finding_r_casa_nd_001140,
-	finding_r_casa_nd_001150,
-	finding_r_casa_nd_001180,
-	finding_r_casa_nd_001200,
-	finding_r_casa_nd_001210,
-	finding_r_casa_nd_001220,
-	finding_r_casa_nd_001230,
-	finding_r_casa_nd_001240,
-	finding_r_casa_nd_001250,
-	finding_r_casa_nd_001310,
-	finding_r_casa_nd_001350,
-	finding_r_casa_nd_001370,
-	finding_r_casa_nd_001410,
-	finding_r_casa_nd_001420,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "config.lines[]" if {
+	some v1 in input.config.lines
+	trim_space(v1) == ""
+}
+
+_unreadable contains "config.sections[][]" if {
+	some v1 in input.config.sections
+	some v2 in v1
+	trim_space(v2) == ""
+}
+
+_unreadable contains "config_all.lines[]" if {
+	some v1 in input.config_all.lines
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared" if {
+	v := input.declared
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "declared.approved_ca_organizations[]" if {
+	some v1 in input.declared.approved_ca_organizations
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.firepower_chassis" if {
+	v := input.declared.firepower_chassis
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "declared.management_networks[]" if {
+	some v1 in input.declared.management_networks
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.required_services[]" if {
+	some v1 in input.declared.required_services
+	trim_space(v1) == ""
+}
+
+_unreadable contains "declared.supported_releases[]" if {
+	some v1 in input.declared.supported_releases
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"config.lines[]": {"CASA-ND-000090", "CASA-ND-000100", "CASA-ND-000110", "CASA-ND-000120", "CASA-ND-000140", "CASA-ND-000160", "CASA-ND-000210", "CASA-ND-000240", "CASA-ND-000260", "CASA-ND-000270", "CASA-ND-000280", "CASA-ND-000290", "CASA-ND-000300", "CASA-ND-000320", "CASA-ND-000430", "CASA-ND-000450", "CASA-ND-000470", "CASA-ND-000490", "CASA-ND-000520", "CASA-ND-000530", "CASA-ND-000550", "CASA-ND-000570", "CASA-ND-000580", "CASA-ND-000690", "CASA-ND-000910", "CASA-ND-000930", "CASA-ND-000940", "CASA-ND-000970", "CASA-ND-001050", "CASA-ND-001070", "CASA-ND-001080", "CASA-ND-001140", "CASA-ND-001150", "CASA-ND-001180", "CASA-ND-001200", "CASA-ND-001210", "CASA-ND-001220", "CASA-ND-001230", "CASA-ND-001240", "CASA-ND-001250", "CASA-ND-001310", "CASA-ND-001350", "CASA-ND-001370", "CASA-ND-001410"},
+	"config.sections[][]": {"CASA-ND-000430", "CASA-ND-001350"},
+	"config_all.lines[]": {"CASA-ND-000010", "CASA-ND-000470", "CASA-ND-000690", "CASA-ND-000920", "CASA-ND-001140", "CASA-ND-001150"},
+	"declared": {"CASA-ND-000010", "CASA-ND-000140", "CASA-ND-000430", "CASA-ND-000940", "CASA-ND-001080", "CASA-ND-001180", "CASA-ND-001370", "CASA-ND-001420"},
+	"declared.approved_ca_organizations[]": {"CASA-ND-001370"},
+	"declared.firepower_chassis": {"CASA-ND-000940", "CASA-ND-001080"},
+	"declared.management_networks[]": {"CASA-ND-000140"},
+	"declared.required_services[]": {"CASA-ND-000430"},
+	"declared.supported_releases[]": {"CASA-ND-001420"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_casa_nd_000010,
+		finding_r_casa_nd_000090,
+		finding_r_casa_nd_000100,
+		finding_r_casa_nd_000110,
+		finding_r_casa_nd_000120,
+		finding_r_casa_nd_000140,
+		finding_r_casa_nd_000160,
+		finding_r_casa_nd_000210,
+		finding_r_casa_nd_000240,
+		finding_r_casa_nd_000260,
+		finding_r_casa_nd_000270,
+		finding_r_casa_nd_000280,
+		finding_r_casa_nd_000290,
+		finding_r_casa_nd_000300,
+		finding_r_casa_nd_000320,
+		finding_r_casa_nd_000430,
+		finding_r_casa_nd_000450,
+		finding_r_casa_nd_000470,
+		finding_r_casa_nd_000490,
+		finding_r_casa_nd_000520,
+		finding_r_casa_nd_000530,
+		finding_r_casa_nd_000550,
+		finding_r_casa_nd_000570,
+		finding_r_casa_nd_000580,
+		finding_r_casa_nd_000690,
+		finding_r_casa_nd_000910,
+		finding_r_casa_nd_000920,
+		finding_r_casa_nd_000930,
+		finding_r_casa_nd_000940,
+		finding_r_casa_nd_000970,
+		finding_r_casa_nd_001050,
+		finding_r_casa_nd_001070,
+		finding_r_casa_nd_001080,
+		finding_r_casa_nd_001140,
+		finding_r_casa_nd_001150,
+		finding_r_casa_nd_001180,
+		finding_r_casa_nd_001200,
+		finding_r_casa_nd_001210,
+		finding_r_casa_nd_001220,
+		finding_r_casa_nd_001230,
+		finding_r_casa_nd_001240,
+		finding_r_casa_nd_001250,
+		finding_r_casa_nd_001310,
+		finding_r_casa_nd_001350,
+		finding_r_casa_nd_001370,
+		finding_r_casa_nd_001410,
+		finding_r_casa_nd_001420,
+	]
 ]
 
 default compliant := false
