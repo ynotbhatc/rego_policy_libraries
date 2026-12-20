@@ -18,6 +18,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - A judged value that is unknown at plan time is denied. An argument nobody set, or made only of variables, constants and
     defaults, counts as unset. **Newly denied:** an IAM policy built with `jsonencode` around an ARN that does not exist
     yet; the message names two ways to write it.
+  - An inline ingress block whose source lists are all empty admits nobody and is allowed. So is a value that `ignore_changes`
+    left as it was.
+  - **Google and Azure:** ordinary Google resources were denied for their region and missing tags. Regions are compared for AWS
+    only, Google labels count as tags, and Azure tag names are read in any case. `enforcement/README.md` lists which
+    providers each rule judges.
   - Separate S3 encryption resources, `default_tags`, portless protocols, `removed` blocks and no-op resources are accepted.
   - A plan that lost a source, protocol, port, ACL or its list of changes is denied. A resource without `region` is judged by
     the region of its provider configuration; a region taken from the environment is in no plan and gives no finding.
@@ -26,6 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `unknown_paths` (an empty list when everything is known). Masked, mistyped or missing governing values are denied, and so
   are rules without a source. `config` no longer fills in a value the plan lost. An unknown attribute that neither `config`
   nor `planned_state` holds is the provider default. Public grants on the bucket are found.
+  `options.ignore_changes` is honoured.
 - **Dockerfile gate:** keywords are read in any case, with stages, flags, ONBUILD and variables. `from evil:latest` passed.
 - **Dockerfile and CI/CD gates:** a download is denied when an interpreter gets it as its program: through a pipe (also
   from a loop or a group), `<(...)`, `-c`, `<<<`, a here document, `eval` or a variable. One that is read as data is
