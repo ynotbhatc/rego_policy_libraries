@@ -584,7 +584,7 @@ _all_named(v) if {
 
 # An interface-range is the same sign: resolved, its statements stand at its members. Only a rule that expands ranges itself
 # can read one: every range where the module reads member-range, else one that lists its members by name and shares none of them with
-# an interface entry (the statements of both belong together).
+# an interface entry or another range (the statements of all of them belong together).
 _hidden_by_ranges(reads) := {name |
 	_overlap_interfaces(reads)
 	some r in _cfg.interfaces["interface-range"]
@@ -609,10 +609,13 @@ _ranges_readable(rs) if {
 	every r in rs { is_object(r) }
 }
 
-_expanded(reads, _) if {
+_expanded(reads, r) if {
 	"interfaces/interface-range/0/member-range" in object.keys(_read_shapes)
 	some p in reads
 	startswith(p, "interfaces/interface-range")
+	spans := object.get(r, "member-range", [])
+	is_array(spans)
+	every s in spans { _span_on_one_card(s) }
 }
 
 _expanded(reads, r) if {
@@ -624,11 +627,31 @@ _expanded(reads, r) if {
 	every m in members { _plain_member(m) }
 }
 
+# ge-0/0/5 to ge-0/0/10; a span over more than one card or slot is not expanded by any rule
+_span_on_one_card(s) if {
+	first := regex.find_all_string_submatch_n(`^(.*/)[0-9]+$`, object.get(s, "name", object.get(s, "list_name", null)), 1)
+	last := regex.find_all_string_submatch_n(`^(.*/)[0-9]+$`, object.get(s, "end-range", null), 1)
+	first[0][1] == last[0][1]
+}
+
 _plain_member(m) if {
 	name := object.get(m, "name", null)
 	is_string(name)
 	not regex.match(`[*?\[\]{}<>]`, name)
 	not _interface_named(name)
+	count([1 | some r in _ranges_in_force; some other in r.member; other.name == name]) == 1
+	every r in _ranges_in_force { _lists_members_by_name(r) }
+}
+
+_ranges_in_force := [r | some r in _cfg.interfaces["interface-range"]; not _entry_inactive(r)]
+
+# a range that could cover any interface makes every other one uncertain
+_lists_members_by_name(r) if {
+	not "member-range" in object.keys(r)
+	every m in object.get(r, "member", []) {
+		is_string(m.name)
+		not regex.match(`[*?\[\]{}<>]`, m.name)
+	}
 }
 
 _interface_named(name) if {
