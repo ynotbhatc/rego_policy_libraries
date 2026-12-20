@@ -333,7 +333,7 @@ C = [
             [[f'_flag_false("{KUBELET}", "anonymous-auth")'],
              [f'_unset("{KUBELET}", "anonymous-auth")', '_kcv(["authentication", "anonymous", "enabled"]) == false']],
             kcfg("authentication/anonymous/enabled", True)),
-    kubelet("4.2.2", "alwaysallow", "kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)",
+    kubelet("4.2.2", "alwaysallow", "kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)",
             [[f'_fl("{KUBELET}", "authorization-mode") == "Webhook"'],
              [f'_unset("{KUBELET}", "authorization-mode")', '_nonempty(_kcv(["authorization", "mode"]))',
               '_kcv(["authorization", "mode"]) == "Webhook"']],

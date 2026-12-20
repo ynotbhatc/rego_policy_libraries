@@ -1685,13 +1685,15 @@ _source_known(s) if canonical_address(s)
 _source_known(s) if regex.match(`^[a-z][a-z0-9]+(\.[a-z0-9]+)?$`, s)
 
 # The allow rules of a group add up: the sources of those that reach one of the ports over one protocol are together
-# every address, and no rule is open by itself (that one is named by its own finding). Priorities are not weighed, here
+# every address for one destination, and no rule is open by itself (that one is named by its own finding). Priorities are not weighed, here
 # or in the check of a single rule.
 nsg_open_together(n, protocols, ports) if {
 	some protocol in (protocols - {"*", "any"})
 	some port in ports
+	some base in nsg_rules(n)
 	reach := [r |
 		some r in nsg_rules(n)
+		_reaches_destination_of(r, base)
 		rule_field(r, "access") == "allow"
 		rule_field(r, "direction") == "inbound"
 		rule_field(r, "protocol") in {protocol, "*", "any"}
@@ -1703,6 +1705,12 @@ nsg_open_together(n, protocols, ports) if {
 		not rule_open(r)
 	}
 }
+
+_reaches_destination_of(r, base) if _destination(r) == _destination(base)
+
+_reaches_destination_of(r, _) if _any_in(rule_destinations(r))
+
+_destination(r) := {"addresses": {d | some d in rule_destinations(r)}, "groups": {g | some g in p(r, "destinationApplicationSecurityGroups")}}
 
 internet_inbound_allow(r, protocols, ports) if {
 	rule_field(r, "access") == "allow"
@@ -2257,7 +2265,7 @@ _messages contains sprintf("%s: %s — evidence invalid — %s", [id, recommenda
 }
 
 _type_text := {
-	"principal type": "Application, ManagedIdentity, Legacy or SocialIdp",
+	"principal type": "Application, ManagedIdentity, ServiceIdentity, Legacy or SocialIdp",
 	"SSL policy": "an SSL policy with a predefined policy name or a protocol version TLSv1_0 to TLSv1_3",
 	"name": "a name", "names": "a list of names", "object": "an object", "record": "a resource object",
 	"records": "a list of objects", "identified": "a list of objects with an id",
@@ -2275,7 +2283,7 @@ readable("names", v) if {
 
 readable("object", v) if is_object(v)
 
-readable("principal type", v) if lower(v) in {"application", "managedidentity", "legacy", "socialidp"}
+readable("principal type", v) if lower(v) in {"application", "managedidentity", "serviceidentity", "legacy", "socialidp"}
 
 readable("SSL policy", v) if {
 	is_object(v)

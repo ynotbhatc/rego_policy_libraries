@@ -689,17 +689,22 @@ open_to_internet(rule, port) if {
 	_whole_space(object.get(rule, "sourceRanges", []))
 }
 
-# Rules add up when they apply to the same instances: same network, target tags and target service accounts. The names of
+# Rules add up when they apply to the same instances: same network, target tags and target service accounts,
+# or no targets at all, which is every instance of the network. The names of
 # the rules whose ranges are together every address, when none is open by itself. Deny rules and priorities are not
 # weighed, here or for a single rule.
 open_together(rule, port) := sort([nm(r, "name") | some r in reach]) if {
 	_lets_in(rule, port)
-	reach := [r | some r in input.firewall_rules; _lets_in(r, port); _targets(r) == _targets(rule)]
+	reach := [r | some r in input.firewall_rules; _lets_in(r, port); _reaches_targets_of(r, rule)]
 	_whole_space([s | some r in reach; some s in object.get(r, "sourceRanges", [])])
 	every r in reach {
 		not _whole_space(object.get(r, "sourceRanges", []))
 	}
 }
+
+_reaches_targets_of(r, rule) if _targets(r) == _targets(rule)
+
+_reaches_targets_of(r, rule) if _targets(r) == [object.get(rule, "network", ""), set(), set()]
 
 _targets(rule) := [object.get(rule, "network", ""), {t | some t in object.get(rule, "targetTags", [])}, {t | some t in object.get(rule, "targetServiceAccounts", [])}]
 

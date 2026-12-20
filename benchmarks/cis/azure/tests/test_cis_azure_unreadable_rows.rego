@@ -172,6 +172,28 @@ test_rules_of_a_group_add_up if {
 	not b.nsg_open_together({"securityRules": [_allow("0.0.0.0/1", "22"), object.union(_allow("128.0.0.0/1", "22"), {"protocol": "Udp"})]}, tcp, [22])
 }
 
+_to(rule, where) := object.union(rule, where)
+
+# halves open a host only when both reach it; a rule for every destination reaches each of them
+test_rules_add_up_per_destination if {
+	tcp := {"tcp", "*", "any"}
+	low := _allow("0.0.0.0/1", "22")
+	high := _allow("128.0.0.0/1", "22")
+	one := {"destinationAddressPrefix": "10.0.0.4"}
+	two := {"destinationAddressPrefix": "10.0.0.5"}
+	every_host := {"destinationAddressPrefix": "*"}
+	b.nsg_open_together({"securityRules": [_to(low, one), _to(high, one)]}, tcp, [22])
+	b.nsg_open_together({"securityRules": [_to(low, every_host), _to(high, one)]}, tcp, [22])
+	not b.nsg_open_together({"securityRules": [_to(low, one), _to(high, two)]}, tcp, [22])
+}
+
+test_every_service_principal_type_of_graph_is_known if {
+	every type in ["Application", "ManagedIdentity", "ServiceIdentity", "Legacy", "SocialIdp"] {
+		b.readable("principal type", type)
+	}
+	not b.readable("principal type", "Robot")
+}
+
 test_closed_words if {
 	every v in [{"policyName": "x"}, {"minProtocolVersion": "TLS1_0"}, "x"] {
 		not b.readable("SSL policy", v)

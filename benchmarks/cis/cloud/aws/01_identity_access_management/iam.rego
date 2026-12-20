@@ -87,7 +87,7 @@ _no_active_keys(user) if user.active_access_keys == 0
 _no_active_keys(user) if {
 	is_object(user)
 	not "active_access_keys" in object.keys(user)
-	input.iam_access_keys == []
+	_collected_empty(input.iam_access_keys)
 }
 
 days_since_last_used(last_used) := days if {

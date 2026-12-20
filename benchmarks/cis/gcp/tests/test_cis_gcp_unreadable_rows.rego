@@ -230,6 +230,16 @@ test_firewall_rules_add_up_on_the_same_targets if {
 	count([1 | some f in apart; f[0] == "3.6"]) == 0
 }
 
+# a rule without targets reaches the instances of every tag
+test_firewall_rule_without_targets_adds_up_with_a_tagged_one if {
+	web := object.union(_half("web", "128.0.0.0/1", "n"), {"targetTags": ["web"]})
+	db := object.union(_half("db", "0.0.0.0/1", "n"), {"targetTags": ["db"]})
+	open := data.cis_gcp_foundations.findings with input as {"firewall_rules": [_half("all", "0.0.0.0/1", "n"), web]}
+	["3.6", "firewall rules all, web together allow tcp/22 from the internet"] in open
+	apart := data.cis_gcp_foundations.findings with input as {"firewall_rules": [db, web]}
+	count([1 | some f in apart; f[0] == "3.6"]) == 0
+}
+
 test_words_the_api_does_not_know if {
 	every type, words in {
 		"protocol": ["TCP/IP", "ssh", "", 300], "key purpose": ["false", "encrypt"], "subnet purpose": ["private"], "backend protocol": ["false"],

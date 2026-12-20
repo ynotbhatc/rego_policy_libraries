@@ -149,7 +149,7 @@ if NODES:
                 [['_flag_false("kubelet", "anonymous-auth")'],
                  ['_unset("kubelet", "anonymous-auth")', '_kcv(["authentication", "anonymous", "enabled"]) == false']],
                 kcfg("authentication/anonymous/enabled", True)),
-        kubelet("authz", "alwaysallow", "kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)",
+        kubelet("authz", "alwaysallow", "kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)",
                 [['_fl("kubelet", "authorization-mode") == "Webhook"'],
                  ['_unset("kubelet", "authorization-mode")', '_nonempty(_kcv(["authorization", "mode"]))',
                   '_kcv(["authorization", "mode"]) == "Webhook"']],

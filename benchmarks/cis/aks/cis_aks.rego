@@ -519,7 +519,7 @@ _v_worker_nodes contains "3.2.2: evidence missing — kubelet.flags (and kubelet
 	not e_3_2_2
 }
 
-_v_worker_nodes contains "3.2.2: kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)" if {
+_v_worker_nodes contains "3.2.2: kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)" if {
 	_applies("3.2.2")
 	e_3_2_2
 	not r_3_2_2
@@ -1464,7 +1464,7 @@ recommendations := {
 		"section": 3,
 	},
 	"3.2.2": {
-		"title": "kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)",
+		"title": "kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)",
 		"level": 1,
 		"assessment": "Automated",
 		"profiles": ["Level 1"],

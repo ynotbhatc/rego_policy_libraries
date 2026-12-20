@@ -94,6 +94,7 @@ test_users_without_a_used_credential if {
 		data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": user}}
 	}
 	data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": {"console_access": false}}, "iam_access_keys": []}
+	data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": {"console_access": false}}, "iam_access_keys": {}}
 	not data.cis.aws.iam.old_credentials_disabled with input as {"iam_users": {"alice": {"console_access": false}}, "iam_access_keys": [{"created_date": now}]}
 	data.cis.aws.iam.access_keys_rotated with input as {"iam_access_keys": {"AKIA1": {"created_date": now}}}
 }
