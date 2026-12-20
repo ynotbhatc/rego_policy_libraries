@@ -123,17 +123,34 @@ test_unknown_attribute_nobody_set_is_the_provider_default if {
 		["aws_s3_bucket", "acl"], ["aws_s3_bucket", "grant"], ["aws_security_group", "ingress"],
 		["azurerm_network_security_group", "security_rule"], ["aws_vpc_security_group_ingress_rule", "cidr_ipv6"],
 	]
+	others := {"tags": _tags, "cidr_ipv4": "10.0.0.0/8"}
 	every c in cases {
 		doc := object.union(_create(c[0], {c[1]: null}), {"unknown_paths": ["id", c[1]]})
-		_allowed(object.union(doc, {"config": {"tags": _tags}}))
-		_allowed(object.union(doc, {"config": {"tags": _tags, c[1]: null}}))
+		_allowed(object.union(doc, {"config": others}))
+		_allowed(object.union(doc, {"config": object.union(others, {c[1]: null})}))
 
 		# the author set it, or nobody can tell
 		_denied(object.union(doc, {"config": {"tags": _tags, c[1]: "x"}}), sprintf("%s unknown at plan time", [c[1]]))
-		every config in [null, "x", []] {
+		every config in [null, "x", [], {}] {
 			_denied(object.union(doc, {"config": config}), sprintf("%s unknown at plan time", [c[1]]))
 		}
 		_denied(doc, sprintf("%s unknown at plan time", [c[1]]))
+	}
+}
+
+# config and planned state contradict each other, or the rule says nothing about its source: the document lost what the
+# author wrote.
+test_unknown_attribute_that_was_lost_from_config_is_denied if {
+	partly := _create("aws_security_group", {"name": "web", "ingress": [{"from_port": 22, "cidr_blocks": null}]})
+	_denied(object.union(partly, {"config": {"name": "web"}, "unknown_paths": ["ingress.0.cidr_blocks"]}), "ingress unknown at plan time")
+	every c in [
+		["aws_vpc_security_group_ingress_rule", {"ip_protocol": "tcp"}, "cidr_ipv4", {"referenced_security_group_id": "sg-1"}],
+		["aws_security_group_rule", {"type": "ingress"}, "cidr_blocks", {"source_security_group_id": "sg-1"}],
+		["azurerm_network_security_rule", {"direction": "Inbound", "access": "Allow"}, "source_address_prefix", {"source_address_prefixes": ["10.0.0.0/8"]}],
+	] {
+		doc := object.union(_create(c[0], c[1]), {"unknown_paths": [c[2]]})
+		_denied(object.union(doc, {"config": c[1]}), sprintf("%s unknown at plan time", [c[2]]))
+		_allowed(object.union(doc, {"config": object.union(c[1], c[3])}))
 	}
 }
 
@@ -162,6 +179,14 @@ test_bucket_grant_to_everyone_is_denied if {
 
 # A tag key written twice ended the decision in an evaluation error.
 _twice(second) := [{"key": "protected", "value": "false"}, {"key": "protected", "value": second}]
+
+# one block may arrive as an object
+test_auto_scaling_tag_as_a_single_block if {
+	_denied(_doc("aws_autoscaling_group", "delete", {"planned_state": null, "prior_state": {"tag": {"key": "protected", "value": "true"}}}), "is tagged protected=true")
+	_denied(_doc("aws_autoscaling_group", "delete", {"planned_state": null, "prior_state": {"tag": {"key": "protected", "value": "__SENSITIVE__"}}}), "protected tag is masked")
+	_denied(_doc("aws_autoscaling_group", "delete", {"planned_state": null, "prior_state": {"tag": "__SENSITIVE__"}}), "prior_state.tag is masked")
+	_allowed(_doc("aws_autoscaling_group", "delete", {"planned_state": null, "prior_state": {"tag": {"key": "protected", "value": "false"}}}))
+}
 
 test_auto_scaling_tag_written_twice if {
 	_allowed(_doc("aws_autoscaling_group", "delete", {"planned_state": null, "prior_state": {"tag": _twice("no")}}))
@@ -203,6 +228,9 @@ test_world_open_ingress_in_every_shape_is_denied if {
 		["google_compute_firewall", {"allow": [{"protocol": "tcp"}], "source_ranges": ["::0/0"]}],
 		["aws_security_group", {"ingress": [{"cidr_blocks": ["0.0.0.0/1", "128.0.0.0/1"]}]}],
 		["aws_vpc_security_group_ingress_rule", {"cidr_ipv6": "2000::/3"}],
+		["aws_vpc_security_group_ingress_rule", {"cidr_ipv4": "64.0.0.0/2"}],
+		["aws_vpc_security_group_ingress_rule", {"cidr_ipv6": "::ffff:0:0/96"}],
+		["aws_vpc_security_group_ingress_rule", {"cidr_ipv6": "0:0:0:0:0:FFFF:0.0.0.0/96"}],
 		["azurerm_network_security_rule", _azure({"source_address_prefixes": ["0.0.0.0/1", "128.0.0.0/1"]})],
 	] {
 		_denied(_create(c[0], c[1]), "from the whole internet")
@@ -212,7 +240,7 @@ test_world_open_ingress_in_every_shape_is_denied if {
 test_scoped_rules_are_allowed if {
 	every c in [
 		["aws_default_security_group", {"ingress": []}],
-		["aws_security_group", {"ingress": {"cidr_blocks": ["10.0.0.0/8", "192.0.2.0/31"], "ipv6_cidr_blocks": null}}],
+		["aws_security_group", {"ingress": {"cidr_blocks": ["10.0.0.0/8", "192.0.2.0/31"], "ipv6_cidr_blocks": ["fc00::/7", "2001:db8::/32", "2600::/12", "::ffff:10.0.0.0/104", "2001:db8:1::/120"]}}],
 		["azurerm_network_security_rule", _azure({})],
 		["azurerm_network_security_group", {"security_rule": [_azure({}), _azure({"access": "Deny", "source_address_prefix": "*"})]}],
 		["azurerm_network_security_group", {"security_rule": null}],

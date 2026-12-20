@@ -32,8 +32,9 @@
 #   unknown_paths    a list of strings when present (since 1.1.0); absent or null reads as none.
 #                    A path may be written ingress.0.cidr_blocks or ingress[0].cidr_blocks.
 #   config           the arguments the author set, every one of them. An attribute in unknown_paths that `config`
-#                    (an object) does not hold, or holds as null, was set by nobody: the provider computes it, and it
-#                    is judged as the provider default. Without `config` nobody can tell, and it is denied.
+#                    (a non-empty object) does not hold, or holds as null, and of which the planned state shows nothing
+#                    either, was set by nobody: the provider computes it, and it is judged as the provider default.
+#                    Without `config` nobody can tell, and it is denied; so is a rule with no source at all in it.
 # Every deny rule contributes a human-readable reason that names the
 # rule, the resource and the finding.
 
@@ -347,12 +348,17 @@ _tag_values(state) := object.union(
 		},
 		{field: value |
 			some field in ["tag"]
-			value := state[field]
+			value := _tag_blocks(state[field])
 		},
 	),
 )
 
 _network_tags("tags") if startswith(_type, "google_")
+
+# one block may arrive as an object instead of a list of one
+_tag_blocks(value) := [value] if {
+	is_object(value)
+} else := value
 
 # A map of tags, or for an Auto Scaling group the tag { key, value } blocks, where a key may come twice.
 _tags_readable(_, tags) if is_object(tags)
@@ -371,7 +377,7 @@ _tags_of(state) := {[key, value] |
 	is_object(tags)
 	some key, value in tags
 } | {[item.key, object.get(item, "value", null)] |
-	some item in object.get(state, "tag", null)
+	some item in _tag_blocks(object.get(state, "tag", null))
 	is_string(item.key)
 }
 
@@ -393,10 +399,28 @@ _unknown_paths := {regex.replace(p, `\[["']?([^\]"']*)["']?\]`, ".$1") |
 }
 
 # The author did not set the attribute: the provider lists an argument it computes as unknown (acl of a new bucket,
-# ingress of a new security group).
+# ingress of a new security group). `config` says so only when it holds something, and not against the planned state: a
+# plan that shows ingress with an unknown CIDR shows that somebody wrote it.
 _not_set(attr) if {
 	is_object(input.config)
+	count(input.config) > 0
 	object.get(input.config, attr, null) == null
+	object.get(_planned, attr, null) == null
+	not _source_missing(attr)
+}
+
+# A rule says where traffic comes from in one of these. When the config holds none of them, the unknown one is what the
+# author wrote, and the document lost it.
+_source_arguments := {
+	"aws_security_group_rule": {"cidr_blocks", "ipv6_cidr_blocks", "prefix_list_ids", "source_security_group_id", "self"},
+	"aws_vpc_security_group_ingress_rule": {"cidr_ipv4", "cidr_ipv6", "prefix_list_id", "referenced_security_group_id"},
+	"azurerm_network_security_rule": {"source_address_prefix", "source_address_prefixes", "source_application_security_group_ids"},
+}
+
+_source_missing(attr) if {
+	arguments := _source_arguments[_type]
+	attr in arguments
+	count({a | some a in arguments; object.get(input.config, a, null) != null}) == 0
 }
 
 _unknown(attr) if {
@@ -667,11 +691,13 @@ world_cidrs := {"0.0.0.0/0", "::/0"}
 
 _whole_internet(cidr) if cidr in world_cidrs
 
-# A prefix length of 0 is every address, however the address part is spelled. Split in halves it still is, so a /1
-# counts, and for IPv6 anything up to 2000::/3, which is all of the public space.
-_whole_internet(cidr) if regex.match(`/0*[01]$`, trim_space(cidr))
+# A prefix length of 0 is every address, however the address part is spelled. In halves or quarters it still is, so /1
+# and /2 count, for IPv6 also 2000::/3 (all of the public space) and ::ffff:0:0/96 (all of IPv4).
+_whole_internet(cidr) if regex.match(`/0*[0-2]$`, trim_space(cidr))
 
-_whole_internet(cidr) if regex.match(`:.*/0*[23]$`, trim_space(cidr))
+_whole_internet(cidr) if regex.match(`:.*/0*3$`, trim_space(cidr))
+
+_whole_internet(cidr) if regex.match(`(?i)^(?:::|(?:0{1,4}:){5})ffff:(?:0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-8]$`, trim_space(cidr))
 
 # Azure service tags and prefixes that mean "anywhere" (compared lower-cased).
 azure_internet_sources := {"*", "internet", "0.0.0.0/0", "::/0"}
