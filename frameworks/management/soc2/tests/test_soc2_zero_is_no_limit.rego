@@ -13,6 +13,9 @@ test_zero_and_negative if {
 		not _compliant(path, 0)
 		not _compliant(path, -1)
 	}
+}
+
+test_zero_hours_is_a_notice_time if {
 	every path in ["privacy/breach_notification/timeline_compliance/authorities", "privacy/data_subject_requests/response_timeline"] {
 		_compliant(path, 0)
 		not _compliant(path, -1)

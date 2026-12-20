@@ -84,7 +84,10 @@ _target_sl_problem := "not provided" if {
 # requirements that do not read the list are judged as usual.
 _rows(list, label) := [_row(i, r, label) | some i, r in list]
 
-_row(i, r, label) := object.union({label: "<unnamed>"}, r) if {
+_row(i, r, label) := r if {
+	is_object(r)
+	object.get(r, label, null) != null
+} else := object.union({label: "<unnamed>"}, r) if {
 	is_object(r)
 } else := {label: sprintf("<entry %v: not an object, got %s>", [i, type_name(r)])}
 
