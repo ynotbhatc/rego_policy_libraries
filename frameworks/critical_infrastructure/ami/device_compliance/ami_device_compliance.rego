@@ -298,10 +298,29 @@ device_all_violations(device) := msgs if {
 	specific := _specific_violations(device)
 	unmet := [n | some n in _check_names; not _check_ok(device, n)]
 	explained := array.concat(specific, [sprintf("Device %v: check %v is not met (the evidence it reads is missing or unusable)", [_device_id(device), n]) |
-		count(specific) == 0
 		some n in unmet
+		not _explained(specific, n)
 	])
 	msgs := explained
+}
+
+# The text by which a finding names each check. A check that is not met and has no such finding gets a line of its own.
+_finding_text := {
+	"firmware_current": ["is below minimum required version"], "firmware_signed": ["Firmware signature invalid"],
+	"ota_updates_signed": ["OTA firmware updates"], "rollback_protection": ["rollback protection"],
+	"cert_not_expired": ["certificate has expired"], "cert_not_expiring_soon": ["certificate has expired", "certificate expires within"],
+	"cert_algorithm_strong": ["Certificate uses weak algorithm"], "key_rotation_current": ["Key rotation overdue"],
+	"keys_in_secure_storage": ["Keys not stored in secure hardware"], "strong_encryption_only": ["Prohibited encryption algorithms"],
+	"mutual_auth_enabled": ["Mutual authentication"], "comms_encrypted": ["Communications not encrypted"],
+	"no_tamper_detected": ["Physical tamper detected", "Tamper status not reported"],
+	"tamper_status_reported": ["Tamper status not reported"], "tamper_detection_operational": ["Tamper detection hardware"],
+	"secure_boot_enabled": ["Secure boot not enabled"],
+}
+
+_explained(findings, check) if {
+	some text in _finding_text[check]
+	some finding in findings
+	contains(finding, text)
 }
 
 _specific_violations(device) := msgs if {
@@ -315,8 +334,21 @@ _specific_violations(device) := msgs if {
 # AGGREGATE VIOLATIONS ACROSS ALL DEVICES
 # =============================================================================
 
-device_violations[_device_id(device)] := device_all_violations(device) if {
-	device := _device_list[_]
+# One entry per device id. Rows without an id are told apart by their place in the list, and two rows with the same id
+# share an entry: one key with two values is an error that leaves no report at all.
+_device_key(i, device) := sprintf("<no device_id> (entry %d)", [i]) if {
+	object.get(device, "device_id", null) == null
+} else := sprintf("%v", [device.device_id])
+
+_device_findings[key] contains msg if {
+	some i, device in _device_list
+	key := _device_key(i, device)
+	some msg in device_all_violations(device)
+}
+
+device_violations[key] := sort(object.get(_device_findings, key, set())) if {
+	some i, device in _device_list
+	key := _device_key(i, device)
 }
 
 # A list entry that is not a device (null, a string) has no findings of its own, so it would pass unseen.

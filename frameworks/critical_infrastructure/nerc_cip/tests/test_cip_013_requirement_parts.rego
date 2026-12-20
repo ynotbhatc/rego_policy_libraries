@@ -304,13 +304,10 @@ test_low_vendor_without_records_passes if {
 	rep(doc).compliant == true
 }
 
-# TODO(owner): a vendor whose criticality_level is absent or not "high"/"medium"/"low" is
-# treated as out of scope, so its missing assessment and contract are not findings. Whether an
-# undeclared criticality should be a finding is a decision for the owner (the same applies to
-# impact_categorization in the other CIP modules). This test locks the current behaviour.
-test_vendor_with_undeclared_criticality_is_out_of_scope_today if {
+# A system or vendor nobody rated may be in scope, so it is judged: without evidence for it the report is not compliant.
+test_vendor_with_undeclared_criticality_is_judged if {
 	doc := json.patch(all_pass, [{"op": "add", "path": "/vendors/-", "value": {"vendor_id": "V4"}}])
-	rep(doc).compliant == true
+	rep(doc).compliant == false
 }
 
 # The same input with every date moved to keep its distance from today. The tests above pin the clock; the bad-input

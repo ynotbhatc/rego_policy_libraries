@@ -121,9 +121,11 @@ physical_security_plan_current if {
 
 # A system is in scope when it is high or medium impact, and also when its impact categorization is missing or not
 # one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
-_in_scope(row) if row.impact_categorization in ["high", "medium"]
+_in_scope(row) if not _rated_low(row)
 
-_in_scope(row) if not row.impact_categorization in ["high", "medium", "low"]
+# Only the word "low" takes a row out of scope. Asked this way round an absent key counts too: `not row.impact_categorization in [...]`
+# is undefined, not true, when the key is missing, and the row was skipped.
+_rated_low(row) if lower(trim_space(row.impact_categorization)) == "low"
 
 _unreadable_scope(v) if not is_string(v)
 
@@ -293,10 +295,9 @@ physical_access_authorization_reviewed if {
 	is_array(input.personnel)
 	count(input.personnel) > 0
 
-	# A roster in which no row states a readable access_level (a string that is not empty and not a yes/no word)
-	# was not assessed: every row skipped passed the check for nobody.
-	some assessed in input.personnel
-	not _unreadable_scope(object.get(assessed, "access_level", null))
+	# Every row states a readable access_level (a string that is not empty and not a yes/no word): a person whose access is
+	# unknown may have unescorted access, so one such row leaves the review unproven.
+	every person in input.personnel { not _unreadable_scope(object.get(person, "access_level", null)) }
 	violations := [person |
 		person := input.personnel[_]
 		person.access_level == "authorized_unescorted_physical_access"

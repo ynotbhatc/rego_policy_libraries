@@ -71,9 +71,11 @@ default unused_ports_disabled := false
 
 # A system is in scope when it is high or medium impact, and also when its impact categorization is missing or not
 # one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
-_system_in_scope(system) if system.impact_categorization in ["high", "medium"]
+_system_in_scope(system) if not _rated_low(system)
 
-_system_in_scope(system) if not system.impact_categorization in ["high", "medium", "low"]
+# Only the word "low" takes a row out of scope. Asked this way round an absent key counts too: `not system.impact_categorization in [...]`
+# is undefined, not true, when the key is missing, and the row was skipped.
+_rated_low(system) if lower(trim_space(system.impact_categorization)) == "low"
 
 # R1.1 - All applicable BES Cyber Systems must be within a defined ESP
 all_applicable_systems_in_esp if {

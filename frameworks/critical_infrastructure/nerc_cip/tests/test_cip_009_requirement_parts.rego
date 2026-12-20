@@ -276,12 +276,10 @@ test_medium_system_without_records_fails if {
 	rep(low).compliant == true
 }
 
-# TODO(owner): a BES Cyber System whose impact_categorization is absent or not
-# "high"/"medium"/"low" is treated as out of scope (the same holds in the other CIP modules).
-# This test locks the current behaviour.
-test_system_with_undeclared_impact_is_out_of_scope_today if {
+# A system or vendor nobody rated may be in scope, so it is judged: without evidence for it the report is not compliant.
+test_system_with_undeclared_impact_is_judged if {
 	doc := json.patch(all_pass, [{"op": "add", "path": "/bes_cyber_systems/-", "value": {"system_id": "S5"}}])
-	rep(doc).compliant == true
+	rep(doc).compliant == false
 }
 
 # The same input with every date moved to keep its distance from today. The tests above pin the clock; the bad-input

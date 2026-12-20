@@ -74,7 +74,7 @@ _list(name) := v if {
 _named(name) := [x |
 	some x in _list(name)
 	is_string(x)
-	not lower(trim_space(x)) in {"", "true", "false", "yes", "no", "null"}
+	not lower(trim_space(x)) in {"", "true", "false", "yes", "null"} # "no" stays: NO is Norway
 ]
 
 approved := ev.approved_jurisdictions

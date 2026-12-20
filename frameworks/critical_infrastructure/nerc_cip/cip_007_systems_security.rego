@@ -91,9 +91,11 @@ bes_inventory_present if is_array(input.bes_cyber_systems)
 
 # A system is in scope when it is high or medium impact, and also when its impact categorization is missing or not
 # one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
-_in_scope(system) if system.impact_categorization in ["high", "medium"]
+_in_scope(system) if not _rated_low(system)
 
-_in_scope(system) if not system.impact_categorization in ["high", "medium", "low"]
+# Only the word "low" takes a row out of scope. Asked this way round an absent key counts too: `not system.impact_categorization in [...]`
+# is undefined, not true, when the key is missing, and the row was skipped.
+_rated_low(system) if lower(trim_space(system.impact_categorization)) == "low"
 
 # CIP-007-6: Systems Security Management
 # Requirement: Manage system security by specifying select technical, operational,
@@ -298,13 +300,15 @@ log_review_applicable if not bes_inventory_present
 
 log_review_applicable if {
 	some system in input.bes_cyber_systems
-	system.impact_categorization == "high"
+	lower(trim_space(system.impact_categorization)) == "high"
 }
+
+_readable_rating(system) if lower(trim_space(system.impact_categorization)) in ["high", "medium", "low"]
 
 # A system whose categorization is missing or unreadable may be high impact: the review is applicable.
 log_review_applicable if {
 	some system in input.bes_cyber_systems
-	not system.impact_categorization in ["high", "medium", "low"]
+	not _readable_rating(system)
 }
 
 security_log_review_current if {

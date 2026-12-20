@@ -590,7 +590,7 @@ e_4_6_1_5 if {
 default p_4_6_1_5 := false
 
 p_4_6_1_5 if {
-	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { num(u.last_change) <= today_days }
+	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true; not object.get(u, "last_change", "absent") == null] { num(u.last_change) <= today_days }
 }
 
 violations contains "4.6.1.5: evidence missing — user_group.shadow_entries not collected" if not e_4_6_1_5

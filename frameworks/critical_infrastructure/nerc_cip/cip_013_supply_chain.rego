@@ -20,9 +20,11 @@ import rego.v1
 
 # A vendor is in scope when it is high or medium criticality, and also when its criticality level is missing or not
 # one of high, medium, low: a row nobody rated may be in scope, so it is judged and not skipped.
-_in_scope(vendor) if vendor.criticality_level in ["high", "medium"]
+_in_scope(vendor) if not _rated_low(vendor)
 
-_in_scope(vendor) if not vendor.criticality_level in ["high", "medium", "low"]
+# Only the word "low" takes a row out of scope. Asked this way round an absent key counts too: `not vendor.criticality_level in [...]`
+# is undefined, not true, when the key is missing, and the row was skipped.
+_rated_low(vendor) if lower(trim_space(vendor.criticality_level)) == "low"
 
 # fail-closed: these booleans are referenced by the report and must be false, not undefined, without facts
 default cip_senior_manager_approved := false

@@ -76,11 +76,19 @@ test_locked_account_with_empty_last_change_is_readable if {
 }
 
 test_account_with_a_password_and_no_last_change_fails if {
-	entries := array.concat(fixture.user_group.shadow_entries, [{"user": "bob", "has_password": true, "last_change": null}])
+	entries := array.concat(fixture.user_group.shadow_entries, [{"user": "bob", "has_password": true}])
 	inp := json.patch(fixture, [{"op": "replace", "path": "/user_group/shadow_entries", "value": entries}])
 	r := data.cis_debian_12.main.compliance_report with input as inp
 	some v in r.violations
 	startswith(v, "5.4.1.6:")
+}
+
+# the collector sends null for an empty last-change field: aging is off, and the benchmark's audit drops it ("never")
+test_account_with_password_aging_off_passes if {
+	entries := array.concat(fixture.user_group.shadow_entries, [{"user": "bob", "has_password": true, "last_change": null}])
+	inp := json.patch(fixture, [{"op": "replace", "path": "/user_group/shadow_entries", "value": entries}])
+	r := data.cis_debian_12.main.compliance_report with input as inp
+	every v in r.violations { not startswith(v, "5.4.1.6:") }
 }
 
 # every path whose option recommendations pass on `not mounted(path)` has a recommendation of its own that needs the

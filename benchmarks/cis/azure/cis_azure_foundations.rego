@@ -1735,6 +1735,12 @@ gateway_policy_collected(g) if {
 	is_string(object.get(pol, "policyName", null))
 }
 
+# the older form of a policy lists the versions it turns off
+gateway_policy_collected(g) if {
+	pol := p(g, "sslPolicy")
+	{"tlsv1_0", "tlsv1_1"} & {lower(v) | some v in pol.disabledSslProtocols} == {"tlsv1_0", "tlsv1_1"}
+}
+
 weak_ssl_policy(pol) if lower(pol.minProtocolVersion) in {"tlsv1_0", "tlsv1_1"}
 
 weak_ssl_policy(pol) if lower(pol.policyName) in {"appgwsslpolicy20150501", "appgwsslpolicy20170401"}

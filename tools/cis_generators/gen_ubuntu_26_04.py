@@ -514,19 +514,17 @@ _mount_row_ok(m) if {
 	is_array(m.options)
 }
 
-# the last password change of an account is a number; the collector sends null for an account with no password aging
-# (a locked account, or one without a password: shadow(5) leaves the field empty)
+# the last password change of an account is a number, or an explicit null: shadow(5) leaves the field empty when password
+# aging is off, the collector sends that as null, and the benchmark's audit drops it ("never"). A row without the key
+# was not read.
 _shadow_last_change_ok(u) if is_number(u.last_change)
 
 _shadow_last_change_ok(u) if {
-	u.locked == true
-	object.get(u, "last_change", null) == null
+	u.last_change == null
+	some state in ["has_password", "locked"] # a row of nulls says nothing about the account
+	is_boolean(u[state])
 }
 
-_shadow_last_change_ok(u) if {
-	u.has_password == false
-	object.get(u, "last_change", null) == null
-}
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
 

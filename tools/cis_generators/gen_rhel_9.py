@@ -1432,7 +1432,7 @@ put("5.4.1.5", "inactive password lock", shadow_rule(["pam", "inactive_days"], [
                                                      'fnum(u.inactive) >= 0; fnum(u.inactive) <= 45', 30, -1, {"inactive": 30}))
 put("5.4.1.6", "last password change date", custom(
     [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ is_boolean(u.has_password) }}'],
-    [[f'every u in [u | some u in {ref(SH)}; u.has_password == true] {{ fnum(u.last_change) <= today_days }}']], dotted(SH),
+    [[f'every u in [u | some u in {ref(SH)}; u.has_password == true; not object.get(u, "last_change", "absent") == null] {{ fnum(u.last_change) <= today_days }}']], dotted(SH),
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 19000}]),
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 9999999}]), reads=[SH]))
 UG = "input.user_group."

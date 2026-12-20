@@ -36,7 +36,7 @@ approved_jurisdictions := [x |
 	is_array(object.get(_input, "approved_jurisdictions", null))
 	some x in _input.approved_jurisdictions
 	is_string(x)
-	not lower(trim_space(x)) in {"", "true", "false", "yes", "no", "null"}
+	not lower(trim_space(x)) in {"", "true", "false", "yes", "null"} # "no" stays: NO is Norway
 ]
 
 classes := {"public", "internal", "sensitive", "restricted", "sovereign"}

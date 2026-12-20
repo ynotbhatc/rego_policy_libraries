@@ -148,10 +148,11 @@ _policy_action(p) := a if {
 	is_string(a)
 }
 
-# The action of an application-list entry. No default is relied on here: an entry without an action, or with one that
-# is not a string, is unreadable evidence (the safe side; the FortiOS CLI reference default could not be verified).
+# The action of an application-list entry. FortiOS leaves default values out of `show`, and the default is block (FortiOS
+# 7.4.6 CLI reference, config application list, config entries: "action ... option - block"); null and anything that
+# is not a string are unreadable.
 _app_entry_action(e) := a if {
-	a := e.action
+	a := object.get(e, "action", "block")
 	is_string(a)
 }
 
