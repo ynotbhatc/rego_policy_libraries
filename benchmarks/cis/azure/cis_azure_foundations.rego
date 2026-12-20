@@ -2361,7 +2361,7 @@ _messages contains "6.1.1.1: checked condition — a 'Diagnostic Setting' Exists
 	count([s | some s in input.subscription_diagnostic_settings; exporting_setting(s)]) == 0
 }
 
-_messages contains sprintf("6.1.1.1: checked condition — diagnostic setting %v: a logs entry has enabled of type %v, not a boolean, so it enables no log category", [nm(s), type_name(object.get(l, "enabled", null))]) if {
+_messages contains sprintf("6.1.1.1: checked condition — a 'Diagnostic Setting' Exists for Subscription Activity Logs — diagnostic setting %v: a logs entry has enabled of type %v, not a boolean, so it enables no log category", [nm(s), type_name(object.get(l, "enabled", null))]) if {
 	_in_scope("6.1.1.1")
 	_ev_6_1_1_1
 	some s in input.subscription_diagnostic_settings
@@ -2388,7 +2388,7 @@ _messages contains sprintf("6.1.1.2: checked condition — Diagnostic Setting Ca
 	not subscription_category_logged(cat)
 }
 
-_messages contains sprintf("6.1.1.2: checked condition — diagnostic setting %v: a logs entry has enabled of type %v, not a boolean, so it enables no log category", [nm(s), type_name(object.get(l, "enabled", null))]) if {
+_messages contains sprintf("6.1.1.2: checked condition — Diagnostic Setting Captures Appropriate Categories — diagnostic setting %v: a logs entry has enabled of type %v, not a boolean, so it enables no log category", [nm(s), type_name(object.get(l, "enabled", null))]) if {
 	_in_scope("6.1.1.2")
 	_ev_6_1_1_2
 	some s in input.subscription_diagnostic_settings

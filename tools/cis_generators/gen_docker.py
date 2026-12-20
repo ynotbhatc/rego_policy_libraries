@@ -389,7 +389,8 @@ C = [
     fact("7.7", "node certificates", "the swarm node certificate lifetime must be within the allowed maximum (90 days unless set)",
          [f"is_number({D}.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry)"],
          "docker.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry",
-         [f"{D}.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry > 0",
+         [f"is_number({D}.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry)",
+          f"{D}.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry > 0",
           f"{D}.info.Swarm.Cluster.Spec.CAConfig.NodeCertExpiry <= _max_node_cert_ns"],
          rep("/docker/info/Swarm/Cluster/Spec/CAConfig/NodeCertExpiry", 31536000000000000),
          rm("/docker/info/Swarm/Cluster/Spec/CAConfig")),
@@ -753,6 +754,7 @@ _failed := bench.compliance_report.failed_controls
 default _pct := 0
 
 _pct := round(((_total - _failed) * 100000) / _total) / 1000 if {{
+	is_number(_total)
 	_total > 0
 	not _pct_withheld
 }}
@@ -761,11 +763,13 @@ _pct := round(((_total - _failed) * 100000) / _total) / 1000 if {{
 # profile level is absent or invalid): passed + failed == total stays true, and the percentage is null with a
 # stated reason instead of 100 beside compliant == false.
 _pct := null if {{
+	is_number(_total)
 	_total > 0
 	_pct_withheld
 }}
 
 _pct_withheld if {{
+	is_number(_total)
 	_total > 0
 	_failed == 0
 	not bench.compliant
@@ -909,9 +913,16 @@ test_level_absent_is_not_selected_and_never_compliant if {{
 		r.profile.level == 2
 		r.profile.level_defaulted == true
 		r.compliant == false
+
+		# nothing is known to be in scope without a level: no recommendation counts as passed, and a report that is
+		# not compliant states failed controls (it said failed 0, passed 117 of 117 beside compliant == false)
 		r.failed_controls == r.total_controls
 		r.passed_controls == 0
-		data.cis_docker.main.compliance_report.compliance_percentage < 100 with input as inp
+
+		# the percentage is 0: nothing was passed
+		m := data.cis_docker.main.compliance_report with input as inp
+		m.compliance_percentage == 0
+		m.passed_controls + m.failed_controls == m.total_controls
 		count([v | some v in r.violations; startswith(v, "PROFILE NOT SELECTED: ")]) == 1
 		not main_compliant(inp)
 	}}
@@ -920,6 +931,7 @@ test_level_absent_is_not_selected_and_never_compliant if {{
 		r.compliant == true
 		count([v | some v in r.violations; startswith(v, "PROFILE NOT SELECTED")]) == 0
 	}}
+
 	# an unusable level is reported the same way, next to the per-recommendation findings
 	r := b.compliance_report with input as object.union(green, {{"cis_profile": {{"level": "2"}}}})
 	count([v | some v in r.violations; startswith(v, "PROFILE NOT SELECTED: evidence invalid")]) == 1
