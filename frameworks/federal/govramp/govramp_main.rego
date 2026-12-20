@@ -389,7 +389,9 @@ control_result_counts := {s: count([r | some r in control_results; r.status == s
 	some s in ["pass", "fail", "evidence_missing", "not_attested", "not_evaluated"]
 }
 
-passed_controls := count([r | some r in control_results; r.status == "pass"]) if scope_loaded
+_passing_controls := count([r | some r in control_results; r.status == "pass"])
+
+passed_controls := _passing_controls - _unattributed if scope_loaded
 
 passed_controls := 0 if not scope_loaded
 
@@ -397,7 +399,15 @@ _passed_ids := {r.id | some r in control_results; r.status == "pass"}
 
 failed_control_ids := [id | some id in _ordered_ids; not id in _passed_ids]
 
-failed_controls := count(failed_control_ids) if scope_loaded
+failed_controls := count(failed_control_ids) + _unattributed if scope_loaded
+
+# A report that is not compliant has at least one failed control. A finding that belongs to no control (the level is not
+# declared, benchmark results that cannot be joined) leaves one of the controls that passed on their own open.
+_unattributed := 1 if {
+	not compliant
+	count(failed_control_ids) == 0
+	_passing_controls > 0
+} else := 0
 
 failed_controls := total_controls if not scope_loaded
 
