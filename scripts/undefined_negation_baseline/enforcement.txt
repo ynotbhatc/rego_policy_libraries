@@ -13,8 +13,6 @@ enforcement/terraform/sentinel_terraform.rego	covers_port	cmp	rule.from_port <= 
 enforcement/terraform/sentinel_terraform.rego	covers_port	cmp	rule.to_port >= port
 enforcement/terraform/sentinel_terraform.rego	violations	cmp	change.change.actions != ["delete"]
 enforcement/terraform/sentinel_terraform.rego	violations	cmp	change.change.actions != ["delete"]
-enforcement/terraform/sentinel_terraform.rego	violations	cmp	change.change.actions != ["delete"]
-enforcement/terraform/sentinel_terraform.rego	violations	cmp	change.change.actions != ["delete"]
 
 # reason: Terraform plan semantics: the plan carries only configured attributes; an unset one has the provider's default (RDS publicly_accessible false) or a subnet-derived value that a plan cannot show; the rule reports an explicit true / the explicit statement only
 enforcement/terraform/terraform_plan_validation.rego	findings	get-default	object.get(_after(c), "associate_public_ip_address", false) == true
