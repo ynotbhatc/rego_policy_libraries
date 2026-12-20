@@ -337,7 +337,8 @@ test_all_not_applicable_is_not_compliant if {
 	na := {id: {"customer": "x", "provider": "y"} | some id in _ids}
 	r := _r(_inp({"role": "both", "iso27001_isms_in_place": true, "not_applicable": na}))
 	r.compliant == false
-	r.not_applicable_controls == 4
+	r.not_applicable_controls == 3
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.passed_controls == 0
 	r.violation_count == 0
 	_identity(r)

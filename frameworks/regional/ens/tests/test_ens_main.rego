@@ -415,7 +415,8 @@ test_all_not_applicable_is_not_compliant if {
 	}}
 	r := _r(inp)
 	r.compliant == false
-	r.not_applicable_controls == 73
+	r.not_applicable_controls == 72
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.passed_controls == 0
 	_identity(r)
 }

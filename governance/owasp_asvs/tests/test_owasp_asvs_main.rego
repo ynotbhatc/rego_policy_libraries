@@ -331,7 +331,8 @@ test_not_applicable_container_wrong_type if {
 
 test_everything_not_applicable_is_not_a_pass if {
 	r := _r({"owasp_asvs": {"level": 1, "requirements": {}, "not_applicable": {id: "reason" | some id in _ids(1)}}})
-	r.not_applicable_controls == 70
+	r.not_applicable_controls == 69
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.passed_controls == 0
 	r.compliant == false
 }

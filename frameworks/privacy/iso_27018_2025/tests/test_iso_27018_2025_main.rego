@@ -156,9 +156,9 @@ test_processor_false_with_reason_reports_every_control_not_applicable if {
 	r.applicable == false
 	r.compliant == false
 	r.total_controls == 25
-	r.not_applicable_controls == 25
+	r.not_applicable_controls == 24
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.passed_controls == 0
-	r.failed_controls == 0
 	r.violation_count == 0
 	r.not_applicable_reason == "we only provide software the customer runs itself"
 	_identity(r)
@@ -167,7 +167,8 @@ test_processor_false_with_reason_reports_every_control_not_applicable if {
 test_processor_false_ignores_results_and_the_isms_attestation if {
 	r := _r(_inp(_with({"public_cloud_pii_processor": false, "iso27001_isms_in_place": false, "not_applicable_reason": "not a processor"})))
 	r.applicable == false
-	r.not_applicable_controls == 25
+	r.not_applicable_controls == 24
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.violation_count == 0
 	r.compliant == false
 }
@@ -178,7 +179,8 @@ test_processor_false_needs_a_reason if {
 		r.applicable == false
 		r.compliant == false
 		r.violation_count == 1
-		r.not_applicable_controls == 25
+		r.not_applicable_controls == 24
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	}
 	r := _r(_inp({"public_cloud_pii_processor": false}))
 	r.violation_count == 1
@@ -325,7 +327,8 @@ test_all_not_applicable_is_not_compliant if {
 	})
 	r := _r(inp)
 	r.compliant == false
-	r.not_applicable_controls == 25
+	r.not_applicable_controls == 24
+	r.failed_controls == 1 # not compliant never reports 0 failed
 	r.passed_controls == 0
 	r.violation_count == 0
 	_identity(r)

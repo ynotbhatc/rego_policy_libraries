@@ -82,6 +82,10 @@ import rego.v1
 # fact (the 800-53 module's rule). passed_controls + failed_controls + not_applicable_controls = total_controls.
 # failed_controls counts every control that is not a pass. not_applicable_controls is always 0: a control is not
 # applicable only by an explicit statement and the 800-53 module has no such statement yet.
+# A report that is not compliant has at least one failed control: when every control passed and the finding belongs to
+# none (the level is not declared, benchmark results that cannot be joined), one passed control is counted as failed.
+# passed_controls and control_result_counts.pass are then one below the rows of control_results that pass,
+# control_result_counts.report_level_finding is 1 and failed_control_ids stays empty.
 #
 # Benchmark results (optional): input.reports / input.findings in the shapes data.crosswalk.correlation reads. The
 # 800-53 module carries them through the STIG -> CCI -> 800-53 spine; a gap fails the control whatever its declared
@@ -385,7 +389,12 @@ _ordered_ids := array.concat([id | some id in index.order; id in _scope_ids], so
 
 control_results := [_row(id) | some id in _ordered_ids]
 
-control_result_counts := {s: count([r | some r in control_results; r.status == s]) |
+control_result_counts := object.union(_row_counts, {"pass": _row_counts.pass - 1, "report_level_finding": 1}) if {
+	scope_loaded
+	_unattributed == 1
+} else := _row_counts
+
+_row_counts := {s: count([r | some r in control_results; r.status == s]) |
 	some s in ["pass", "fail", "evidence_missing", "not_attested", "not_evaluated"]
 }
 
