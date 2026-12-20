@@ -382,14 +382,14 @@ test_every_finding_open_on_empty_input if {
 	count([f | some f in fs; f.status != "Open"]) == 0
 }
 
-test_fully_compliant_on_green_fixture if {
-	report := juniper_router_ndm.stig_assessment with input as green_fixture
-	report.summary.total_findings == 49
-	report.summary.fully_compliant == true
-}
-
-test_rule_results_cover_every_rule if {
-	rep := juniper_router_ndm.compliance_report with input as green_fixture
+# the key entrypoint is compliant only when the module's main report is, and that only when the assessment is fully
+# compliant: one evaluation proves all three, and that the report lists every rule
+test_key_main_compliant_on_green_fixture if {
+	rep := data.stig_juniper_router_ndm.main.compliance_report with input as green_fixture
+	rep.compliant == true
+	rep.violation_count == 0
+	rep.open_findings == []
+	rep.total_controls == 49
 	count(rep.rule_results) == 49
 }
 
@@ -398,12 +398,6 @@ test_main_fail_closed_on_empty_input if {
 	rep.compliant == false
 	rep.facts_supplied == false
 	rep.failed_controls == 49
-}
-
-test_main_compliant_on_green_fixture if {
-	rep := data.stig.juniper_router_ndm.main.compliance_report with input as green_fixture
-	rep.compliant == true
-	rep.violation_count == 0
 }
 
 test_main_partial_input_is_not_compliant if {
@@ -416,11 +410,6 @@ test_key_main_fail_closed_on_empty_input if {
 	rep := data.stig_juniper_router_ndm.main.compliance_report with input as {}
 	rep.compliant == false
 	rep.facts_supplied == false
-}
-
-test_key_main_compliant_on_green_fixture if {
-	rep := data.stig_juniper_router_ndm.main.compliance_report with input as green_fixture
-	rep.compliant == true
 }
 
 test_r_juni_nd_000010_pass if {

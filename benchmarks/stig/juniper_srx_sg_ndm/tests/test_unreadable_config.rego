@@ -20,8 +20,6 @@ _statuses(inp) := {f.stig_id: f.status | some f in fs} if fs := data.stig.junipe
 # ── an unreadable configuration leaves every rule Open ───────────────────────────────────────────
 # structural: whatever the gate names, on an otherwise passing device, every rule is Open with that path in its detail and
 # the report is not compliant
-test_the_fixture_has_read_paths if count(_read_paths) > 0
-
 test_whatever_the_gate_names_leaves_every_rule_open if {
 	fs := data.stig.juniper_srx_sg_ndm.core.findings with input as green_fixture with data.stig.juniper_srx_sg_ndm.core._unreadable_paths as {"some.path"}
 	count(fs) > 0
@@ -66,6 +64,11 @@ _step(k) := k if is_string(k)
 _step(k) := "0" if is_number(k)
 
 _damaged(damage) := json.patch(green_fixture, [{"op": "replace", "path": concat("", ["/config", _ptr(d[0])]), "value": d[1]} | some d in damage])
+
+test_a_wrong_kind_at_every_read_path_is_named if {
+	deepest := max([count(x[0]) | some x in _read_paths])
+	every depth in numbers.range(1, deepest) { _names_every_place(depth, 0) }
+}
 
 _names_every_place(depth, turn) if {
 	damage := _damage(depth, turn)
@@ -120,36 +123,38 @@ _neighbor_names(e) := object.union(e, {"neighbor": [n.name | some n in e.neighbo
 _neighbor_names(e) := e if e.name != "PLAIN"
 
 # ── valid configuration ──────────────────────────────────────────────────────────────────────────
-test_green_fixture_is_readable if {
-	data.stig.juniper_srx_sg_ndm.core._config_readable with input as green_fixture
+# One document holds every valid form at once; each rule still passes on it, as on the plain pass fixture:
+# - what no rule reads does not matter, whatever it is
+# - display json attributes stand on every object and beside every value
+# - a statement without a value is {} (a presence container) or true (simplified form) instead of [null]
+test_valid_forms_change_no_status if {
+	{s | some inp in _valid_inputs; some s in _statuses(inp)} == {"Not_a_Finding"}
 }
 
-# what no rule reads does not matter
-test_paths_no_rule_reads_do_not_matter if {
-	unread := {sprintf("%szz-unread-%d", [at, i]): v |
-		some i, v in [null, true, false, "", 7, [], {}, [null], [{}], ["", null], {"@": null, "name": null, "vlan-id": [10]}]
-		some at in ["", "@"]
-	}
-	data.stig.juniper_srx_sg_ndm.core._config_readable with input as object.union(green_fixture, {"config": unread})
+_unread := {sprintf("%szz-unread-%d", [at, i]): v |
+	some i, v in [null, true, false, "", 7, [], {}, [null], [{}], ["", null], {"@": null, "name": null, "vlan-id": [10]}]
+	some at in ["", "@"]
 }
 
-# display json attributes on every object and beside every value: comments, protection, active, a list of values annotated
-# value by value
+# comments, protection, active; a list of values is annotated value by value
 _attributes := {"protect": true, "comment": "/* operator note */", "active": true, "junos-configuration-metadata:active": true}
 
-_annotated_inputs := [json.patch(green_fixture, array.concat(
-	[{"op": "add", "path": concat("", [_ptr(array.concat(["config"], p)), "/@"]), "value": _attributes} |
-		walk(green_fixture.config, [p, v])
-		is_object(v)
-	],
-	[{"op": "add", "path": _ptr(_marker_place(p)), "value": w} |
-		walk(green_fixture.config, [p, v])
-		not is_object(v)
-		count(p) > 0
-		is_string(p[count(p) - 1])
-		w := _leaf_attributes(v)
-	],
-))]
+_valid_inputs := [object.union(
+	json.patch(green_fixture, array.concat(
+		array.concat(_other_forms, [{"op": "add", "path": concat("", [_ptr(array.concat(["config"], p)), "/@"]), "value": _attributes} |
+			walk(green_fixture.config, [p, v])
+			is_object(v)
+		]),
+		[{"op": "add", "path": _ptr(_marker_place(p)), "value": w} |
+			walk(green_fixture.config, [p, v])
+			not is_object(v)
+			count(p) > 0
+			is_string(p[count(p) - 1])
+			w := _leaf_attributes(v)
+		],
+	)),
+	{"config": _unread},
+)]
 
 _leaf_attributes(v) := [x | some i, _ in v; x := [null, _attributes][i % 2]] if {
 	is_array(v)
@@ -161,21 +166,11 @@ _leaf_attributes(v) := _attributes if v == [null]
 
 _leaf_attributes(v) := _attributes if not is_array(v)
 
-test_attributes_change_no_status if {
-	every inp in _annotated_inputs {
-		{s | some s in _statuses(inp)} == {"Not_a_Finding"}
-	}
-}
-
-# the two other forms of a statement without a value: {} (a presence container) and true (simplified form)
-test_forms_of_a_statement_without_a_value if {
-	forms := [{"op": "replace", "path": concat("", ["/config", _ptr(p)]), "value": v} |
-		some i, [p, pattern] in [x | some x in _read_paths; object.get(green_fixture.config, x[0], null) == [null]]
-		kinds := data.stig.juniper_srx_sg_ndm.core._read_shapes[pattern]
-		v := [w | some [kind, w] in [["true", true], ["empty object", {}]]; kind in kinds][0]
-	]
-	{s | some s in _statuses(json.patch(green_fixture, forms))} == {"Not_a_Finding"}
-}
+_other_forms := [{"op": "replace", "path": concat("", ["/config", _ptr(p)]), "value": v} |
+	some i, [p, pattern] in [x | some x in _read_paths; object.get(green_fixture.config, x[0], null) == [null]]
+	kinds := data.stig.juniper_srx_sg_ndm.core._read_shapes[pattern]
+	v := [w | some [kind, w] in [["true", true], ["empty object", {}]]; kind in kinds][0]
+]
 
 # ── activation markers at a path the rules read ──────────────────────────────────────────────────
 _containers := sort({p[0] | some [p, _] in _read_paths; is_object(green_fixture.config[p[0]])})
@@ -185,14 +180,10 @@ _bad_markers := [
 	{"junos-configuration-metadata:active": false}, {"junos-configuration-metadata:inactive": true},
 ]
 
-test_unreadable_markers_leave_the_configuration_unreadable if {
+test_markers_that_cannot_be_read_are_refused if {
 	every m in _bad_markers {
 		every k in ["@", "@leaf"] { not data.stig.juniper_srx_sg_ndm.core._attribute_ok("", k, m) }
 	}
-	places := [[_containers[0], "@"], [concat("", ["@", _containers[0]])]]
-	inp := json.patch(green_fixture, [{"op": "add", "path": concat("", ["/config", _ptr(p)]), "value": {"inactive": "true"}} | some p in places])
-	paths := data.stig.juniper_srx_sg_ndm.core._unreadable_paths with input as inp
-	every p in places { _name(p) in paths }
 }
 
 _value_lists := {p |
@@ -206,9 +197,15 @@ _value_lists := {p |
 
 _marker_place(p) := array.concat(["config"], array.concat(array.slice(p, 0, count(p) - 1), [concat("", ["@", p[count(p) - 1]])]))
 
-test_a_switched_off_value_leaves_its_list_unreadable if {
-	places := {_marker_place(p) | some p in _value_lists}
-	inp := json.patch(green_fixture, [{"op": "add", "path": _ptr(place), "value": [{"inactive": true}]} | some place in places])
+# an unreadable marker inside and beside a container, and one switched-off value of every list of values, are named
+test_markers_at_read_paths_are_named if {
+	around := {["config", _containers[0], "@"], ["config", concat("", ["@", _containers[0]])]}
+	lists := {_marker_place(p) | some p in _value_lists}
+	places := around | lists
+	inp := json.patch(green_fixture, array.concat(
+		[{"op": "add", "path": _ptr(place), "value": {"inactive": "true"}} | some place in around],
+		[{"op": "add", "path": _ptr(place), "value": [{"inactive": true}]} | some place in lists],
+	))
 	paths := data.stig.juniper_srx_sg_ndm.core._unreadable_paths with input as inp
 	every place in places {
 		_name(array.slice(place, 1, count(place))) in paths
@@ -228,48 +225,4 @@ test_config_that_is_null_or_absent_leaves_no_rule_passed if {
 		{s | some s in _statuses(inp)} == {"Open"}
 		data.stig.juniper_srx_sg_ndm.compliance_report.compliant == false with input as inp
 	}
-}
-
-test_a_wrong_kind_at_every_read_path_of_depth_1_is_named if {
-	_names_every_place(1, 0)
-}
-
-test_a_wrong_kind_at_every_read_path_of_depth_2_is_named if {
-	_names_every_place(2, 0)
-}
-
-test_a_wrong_kind_at_every_read_path_of_depth_3_is_named if {
-	_names_every_place(3, 0)
-}
-
-test_a_wrong_kind_at_every_read_path_of_depth_4_is_named if {
-	_names_every_place(4, 0)
-}
-
-test_a_wrong_kind_at_every_read_path_of_depth_5_is_named if {
-	_names_every_place(5, 0)
-}
-
-test_a_wrong_kind_at_every_read_path_of_depth_6_is_named if {
-	_names_every_place(6, 0)
-}
-
-test_a_wrong_kind_at_every_read_path_of_depth_7_is_named if {
-	_names_every_place(7, 0)
-}
-
-test_a_wrong_kind_at_every_read_path_of_depth_8_is_named if {
-	_names_every_place(8, 0)
-}
-
-test_a_wrong_kind_at_every_read_path_of_depth_9_is_named if {
-	_names_every_place(9, 0)
-}
-
-test_a_wrong_kind_at_every_read_path_of_depth_10_is_named if {
-	_names_every_place(10, 0)
-}
-
-test_a_wrong_kind_at_every_read_path_of_depth_11_is_named if {
-	_names_every_place(11, 0)
 }

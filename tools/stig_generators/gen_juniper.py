@@ -196,8 +196,6 @@ _statuses(inp) := {f.stig_id: f.status | some f in fs} if fs := data.stig.@KEY@.
 # ── an unreadable configuration leaves every rule Open ───────────────────────────────────────────
 # structural: whatever the gate names, on an otherwise passing device, every rule is Open with that path in its detail and
 # the report is not compliant
-test_the_fixture_has_read_paths if count(_read_paths) > 0
-
 test_whatever_the_gate_names_leaves_every_rule_open if {
 	fs := data.stig.@KEY@.core.findings with input as green_fixture with data.stig.@KEY@.core._unreadable_paths as {"some.path"}
 	count(fs) > 0
@@ -242,6 +240,11 @@ _step(k) := k if is_string(k)
 _step(k) := "0" if is_number(k)
 
 _damaged(damage) := json.patch(green_fixture, [{"op": "replace", "path": concat("", ["/config", _ptr(d[0])]), "value": d[1]} | some d in damage])
+
+test_a_wrong_kind_at_every_read_path_is_named if {
+	deepest := max([count(x[0]) | some x in _read_paths])
+	every depth in numbers.range(1, deepest) { _names_every_place(depth, 0) }
+}
 
 _names_every_place(depth, turn) if {
 	damage := _damage(depth, turn)
@@ -294,36 +297,35 @@ _neighbor_names(e) := object.union(e, {"neighbor": [n.name | some n in e.neighbo
 _neighbor_names(e) := e if e.name != "PLAIN"
 
 # ── valid configuration ──────────────────────────────────────────────────────────────────────────
-test_green_fixture_is_readable if {
-	data.stig.@KEY@.core._config_readable with input as green_fixture
+# One document holds every valid form at once; each rule still passes on it, as on the plain pass fixture:
+# - what no rule reads does not matter, whatever it is
+# - display json attributes stand on every object and beside every value
+# - a statement without a value is {} (a presence container) or true (simplified form) instead of [null]
+test_valid_forms_change_no_status if {
+	{s | some inp in _valid_inputs; some s in _statuses(inp)} == {"Not_a_Finding"}
 }
 
-# what no rule reads does not matter
-test_paths_no_rule_reads_do_not_matter if {
-	unread := {sprintf("%szz-unread-%d", [at, i]): v |
-		some i, v in [null, true, false, "", 7, [], {}, [null], [{}], ["", null], {"@": null, "name": null, "vlan-id": [10]}]
-		some at in ["", "@"]
-	}
-	data.stig.@KEY@.core._config_readable with input as object.union(green_fixture, {"config": unread})
+_unread := {sprintf("%szz-unread-%d", [at, i]): v |
+	some i, v in [null, true, false, "", 7, [], {}, [null], [{}], ["", null], {"@": null, "name": null, "vlan-id": [10]}]
+	some at in ["", "@"]
 }
 
-# display json attributes on every object and beside every value: comments, protection, active, a list of values annotated
-# value by value
+# comments, protection, active; a list of values is annotated value by value
 _attributes := {"protect": true, "comment": "/* operator note */", "active": true, "junos-configuration-metadata:active": true}
 
-_annotated_inputs := [json.patch(green_fixture, array.concat(
-	[{"op": "add", "path": concat("", [_ptr(array.concat(["config"], p)), "/@"]), "value": _attributes} |
+_valid_inputs := [object.union(json.patch(green_fixture, array.concat(array.concat(
+	_other_forms, [{"op": "add", "path": concat("", [_ptr(array.concat(["config"], p)), "/@"]), "value": _attributes} |
 		walk(green_fixture.config, [p, v])
 		is_object(v)
 	],
-	[{"op": "add", "path": _ptr(_marker_place(p)), "value": w} |
+), [{"op": "add", "path": _ptr(_marker_place(p)), "value": w} |
 		walk(green_fixture.config, [p, v])
 		not is_object(v)
 		count(p) > 0
 		is_string(p[count(p) - 1])
 		w := _leaf_attributes(v)
 	],
-))]
+)), {"config": _unread})]
 
 _leaf_attributes(v) := [x | some i, _ in v; x := [null, _attributes][i % 2]] if {
 	is_array(v)
@@ -335,21 +337,11 @@ _leaf_attributes(v) := _attributes if v == [null]
 
 _leaf_attributes(v) := _attributes if not is_array(v)
 
-test_attributes_change_no_status if {
-	every inp in _annotated_inputs {
-		{s | some s in _statuses(inp)} == {"Not_a_Finding"}
-	}
-}
-
-# the two other forms of a statement without a value: {} (a presence container) and true (simplified form)
-test_forms_of_a_statement_without_a_value if {
-	forms := [{"op": "replace", "path": concat("", ["/config", _ptr(p)]), "value": v} |
-		some i, [p, pattern] in [x | some x in _read_paths; object.get(green_fixture.config, x[0], null) == [null]]
-		kinds := data.stig.@KEY@.core._read_shapes[pattern]
-		v := [w | some [kind, w] in [["true", true], ["empty object", {}]]; kind in kinds][0]
-	]
-	{s | some s in _statuses(json.patch(green_fixture, forms))} == {"Not_a_Finding"}
-}
+_other_forms := [{"op": "replace", "path": concat("", ["/config", _ptr(p)]), "value": v} |
+	some i, [p, pattern] in [x | some x in _read_paths; object.get(green_fixture.config, x[0], null) == [null]]
+	kinds := data.stig.@KEY@.core._read_shapes[pattern]
+	v := [w | some [kind, w] in [["true", true], ["empty object", {}]]; kind in kinds][0]
+]
 
 # ── activation markers at a path the rules read ──────────────────────────────────────────────────
 _containers := sort({p[0] | some [p, _] in _read_paths; is_object(green_fixture.config[p[0]])})
@@ -359,14 +351,10 @@ _bad_markers := [
 	{"junos-configuration-metadata:active": false}, {"junos-configuration-metadata:inactive": true},
 ]
 
-test_unreadable_markers_leave_the_configuration_unreadable if {
+test_markers_that_cannot_be_read_are_refused if {
 	every m in _bad_markers {
 		every k in ["@", "@leaf"] { not data.stig.@KEY@.core._attribute_ok("", k, m) }
 	}
-	places := [[_containers[0], "@"], [concat("", ["@", _containers[0]])]]
-	inp := json.patch(green_fixture, [{"op": "add", "path": concat("", ["/config", _ptr(p)]), "value": {"inactive": "true"}} | some p in places])
-	paths := data.stig.@KEY@.core._unreadable_paths with input as inp
-	every p in places { _name(p) in paths }
 }
 
 _value_lists := {p |
@@ -380,9 +368,15 @@ _value_lists := {p |
 
 _marker_place(p) := array.concat(["config"], array.concat(array.slice(p, 0, count(p) - 1), [concat("", ["@", p[count(p) - 1]])]))
 
-test_a_switched_off_value_leaves_its_list_unreadable if {
-	places := {_marker_place(p) | some p in _value_lists}
-	inp := json.patch(green_fixture, [{"op": "add", "path": _ptr(place), "value": [{"inactive": true}]} | some place in places])
+# an unreadable marker inside and beside a container, and one switched-off value of every list of values, are named
+test_markers_at_read_paths_are_named if {
+	around := {["config", _containers[0], "@"], ["config", concat("", ["@", _containers[0]])]}
+	lists := {_marker_place(p) | some p in _value_lists}
+	places := around | lists
+	inp := json.patch(green_fixture, array.concat(
+		[{"op": "add", "path": _ptr(place), "value": {"inactive": "true"}} | some place in around],
+		[{"op": "add", "path": _ptr(place), "value": [{"inactive": true}]} | some place in lists],
+	))
 	paths := data.stig.@KEY@.core._unreadable_paths with input as inp
 	every place in places {
 		_name(array.slice(place, 1, count(place))) in paths
@@ -404,13 +398,6 @@ test_config_that_is_null_or_absent_leaves_no_rule_passed if {
 	}
 }
 """
-_UT_DEPTH = r"""
-test_a_wrong_kind_at_every_read_path_of_depth_@D@_is_named if {
-	_names_every_place(@D@, 0)
-}
-"""
-
-
 def unreadable_test(key, green, rules):
     hidden = []
     for sid, path, value in HIDDEN[key]:
@@ -418,9 +405,7 @@ def unreadable_test(key, green, rules):
         hidden.append({"finding": f"finding_{rego_ident(sid)}", "place": ["config"] + path.split("."),
                        "patch": _set_op(green, path, value), "wrong": wrong})
     table = lambda xs: "[\n" + "".join(f"\t{json.dumps(x)},\n" for x in xs) + "]"
-    depth = lambda v: 1 + max([depth(x) for x in (v.values() if isinstance(v, dict) else v)], default=0) if isinstance(v, (dict, list)) and v else 0
-    text = _UT_HEAD + "".join(_UT_DEPTH.replace("@D@", str(d + 1)) for d in range(depth(green["config"])))
-    return text.replace("@KEY@", key).replace("@HIDDEN@", table(hidden))
+    return _UT_HEAD.replace("@KEY@", key).replace("@HIDDEN@", table(hidden))
 
 
 _GATED = re.compile(r"^(?P<call>(?:\t\w+ := |\t)(?P<core>\w+\.core)\.(?:status|finding)_\w+(?: == \"\w+\")?) with input as (?P<doc>.+)$", re.M)
@@ -789,22 +774,20 @@ def emit(key, cfg):
          "\tis_object(report)", f"\treport.summary.total_findings == {len(rules)}", "}", "",
          "test_every_finding_open_on_empty_input if {", f"\tfs := {pkg}.core.findings with input as {{}}",
          f"\tcount(fs) == {len(rules)}", '\tcount([f | some f in fs; f.status != "Open"]) == 0', "}", "",
-         "test_fully_compliant_on_green_fixture if {", f"\treport := {pkg}.stig_assessment with input as green_fixture",
-         f"\treport.summary.total_findings == {len(rules)}", "\treport.summary.fully_compliant == true", "}", "",
-         "test_rule_results_cover_every_rule if {",
-         f"\trep := {pkg}.compliance_report with input as green_fixture", f"\tcount(rep.rule_results) == {len(rules)}", "}", "",
+         "# the key entrypoint is compliant only when the module's main report is, and that only when the assessment is fully",
+         "# compliant: one evaluation proves all three, and that the report lists every rule",
+         "test_key_main_compliant_on_green_fixture if {",
+         f"\trep := data.stig_{key}.main.compliance_report with input as green_fixture",
+         "\trep.compliant == true", "\trep.violation_count == 0", "\trep.open_findings == []",
+         f"\trep.total_controls == {len(rules)}", f"\tcount(rep.rule_results) == {len(rules)}", "}", "",
          "test_main_fail_closed_on_empty_input if {", f"\trep := data.stig.{pkg}.main.compliance_report with input as {{}}",
          "\trep.compliant == false", "\trep.facts_supplied == false", f"\trep.failed_controls == {len(rules)}", "}", "",
-         "test_main_compliant_on_green_fixture if {", f"\trep := data.stig.{pkg}.main.compliance_report with input as green_fixture",
-         "\trep.compliant == true", "\trep.violation_count == 0", "}", "",
          "test_main_partial_input_is_not_compliant if {",
          f'\trep := data.stig.{pkg}.main.compliance_report with input as {{"config": {{"system": {{"host-name": "x"}}}}}}',
          "\trep.compliant == false", "\trep.facts_supplied == true", "}", "",
          "test_key_main_fail_closed_on_empty_input if {",
          f"\trep := data.stig_{key}.main.compliance_report with input as {{}}",
-         "\trep.compliant == false", "\trep.facts_supplied == false", "}", "",
-         "test_key_main_compliant_on_green_fixture if {",
-         f"\trep := data.stig_{key}.main.compliance_report with input as green_fixture", "\trep.compliant == true", "}", ""] + tests
+         "\trep.compliant == false", "\trep.facts_supplied == false", "}", ""] + tests
     # partial fetch: an empty configuration tree with collection_status partial, the green attestations and
     # declarations kept. No machine-checked rule may pass (catches every rule that passes on absence alone).
     exempt = sorted(cfg.get("partial_exempt", []))
