@@ -84,25 +84,58 @@ practice_assessed(section) if {
 }
 
 # When one fact is true, the facts it is combined with decide whether the practice is the prohibited one: left out, they
-# cannot be read as false.
+# cannot be read as false. The pairs hold in both directions.
 _combined_with := [
-	{"section": "vulnerability_exploitation", "when": "targets_age_vulnerability", "facts": ["causes_significant_harm"]},
-	{"section": "vulnerability_exploitation", "when": "targets_disability_vulnerability", "facts": ["causes_significant_harm"]},
-	{"section": "vulnerability_exploitation", "when": "targets_social_economic_situation", "facts": ["causes_significant_harm"]},
+	{"section": "vulnerability_exploitation", "when": ["targets_age_vulnerability"], "facts": ["causes_significant_harm"]},
+	{"section": "vulnerability_exploitation", "when": ["targets_disability_vulnerability"], "facts": ["causes_significant_harm"]},
+	{"section": "vulnerability_exploitation", "when": ["targets_social_economic_situation"], "facts": ["causes_significant_harm"]},
 	{
-		"section": "social_scoring", "when": "deployed_by_public_authority",
+		"section": "vulnerability_exploitation", "when": ["causes_significant_harm"],
+		"facts": ["targets_age_vulnerability", "targets_disability_vulnerability", "targets_social_economic_situation"],
+	},
+	{
+		"section": "social_scoring", "when": ["deployed_by_public_authority"],
 		"facts": ["evaluates_persons_based_on_social_behavior", "treatment_is_unjustified", "treatment_is_disproportionate"],
 	},
-	{"section": "realtime_biometric_id", "when": "deployed_in_public_spaces", "facts": ["deployed_by_law_enforcement", "geographically_unlimited"]},
-	{"section": "predictive_policing", "when": "assesses_individual_criminal_risk", "facts": ["based_solely_on_profiling", "uses_only_group_characteristics"]},
+	{"section": "social_scoring", "when": ["evaluates_persons_based_on_social_behavior"], "facts": ["deployed_by_public_authority"]},
+	{"section": "social_scoring", "when": ["treatment_is_unjustified"], "facts": ["deployed_by_public_authority"]},
+	{"section": "social_scoring", "when": ["treatment_is_disproportionate"], "facts": ["deployed_by_public_authority"]},
+	{"section": "realtime_biometric_id", "when": ["deployed_in_public_spaces"], "facts": ["deployed_by_law_enforcement"]},
+	{"section": "realtime_biometric_id", "when": ["deployed_by_law_enforcement"], "facts": ["deployed_in_public_spaces"]},
+	{
+		"section": "realtime_biometric_id", "when": ["deployed_in_public_spaces", "deployed_by_law_enforcement"],
+		"facts": ["geographically_unlimited"],
+	},
+	{"section": "facial_recognition_scraping", "when": ["scraping_untargeted"], "facts": ["database_created_by_scraping"]},
+	{"section": "predictive_policing", "when": ["assesses_individual_criminal_risk"], "facts": ["based_solely_on_profiling", "uses_only_group_characteristics"]},
+	{"section": "predictive_policing", "when": ["based_solely_on_profiling"], "facts": ["assesses_individual_criminal_risk"]},
+	{"section": "predictive_policing", "when": ["uses_only_group_characteristics"], "facts": ["assesses_individual_criminal_risk"]},
 ]
 
 violations contains msg if {
 	some c in _combined_with
-	input.eu_ai_act.prohibited[c.section][c.when] == true
+	every fact in c.when {
+		input.eu_ai_act.prohibited[c.section][fact] == true
+	}
 	some fact in c.facts
 	not is_boolean(object.get(input.eu_ai_act.prohibited[c.section], fact, null))
-	msg := sprintf("Article %s: evidence missing — eu_ai_act.prohibited.%s.%s is true and %s is not stated as true or false", [assessed_practices[c.section], c.section, c.when, fact])
+	msg := sprintf("Article %s: evidence missing — eu_ai_act.prohibited.%s.%s is true and %s is not stated as true or false", [assessed_practices[c.section], c.section, concat(" and ", c.when), fact])
+}
+
+# A key this module does not know may be a misspelt or wrapped fact, and nothing else would read it. A text beside the
+# facts (a note, a source) is left alone unless it is a yes/no word.
+violations contains msg if {
+	some section, article in assessed_practices
+	some key, value in input.eu_ai_act.prohibited[section]
+	is_string(key)
+	not [section, key] in _boolean_facts
+	not _annotation(value)
+	msg := sprintf("Article %s: evidence invalid — eu_ai_act.prohibited.%s.%s is not a fact this module knows (got %s)", [article, section, key, type_name(value)])
+}
+
+_annotation(value) if {
+	is_string(value)
+	not lower(trim_space(value)) in {"true", "false", "yes", "no"}
 }
 
 violations contains msg if {

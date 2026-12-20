@@ -33,7 +33,9 @@ test_combined_facts_are_stated if {
 	} {
 		_prohibited(section, facts).compliant == false
 	}
-	_prohibited("realtime_biometric_id", {"deployed_in_public_spaces": true, "deployed_by_law_enforcement": false, "geographically_unlimited": false}).compliant == true
+	_prohibited("realtime_biometric_id", {"deployed_in_public_spaces": true, "deployed_by_law_enforcement": false}).compliant == true
+	_prohibited("realtime_biometric_id", {"deployed_in_public_spaces": true, "deployed_by_law_enforcement": true, "exception_applies": true, "prior_judicial_authorization": true, "limited_to_annex_ii_offenses": true}).compliant == false
+	_prohibited("realtime_biometric_id", {"deployed_in_public_spaces": true, "deployed_by_law_enforcement": true, "exception_applies": true, "prior_judicial_authorization": true, "limited_to_annex_ii_offenses": true, "geographically_unlimited": false}).compliant == true
 	_prohibited("vulnerability_exploitation", {"targets_age_vulnerability": true, "causes_significant_harm": false}).compliant == true
 }
 
@@ -43,4 +45,25 @@ test_wrapped_transparency_section_is_not_declared if {
 	every section, facts in fx.eu_ai_act.transparency {
 		data.eu_ai_act.transparency.compliance_report.compliant == false with input as json.patch(fx, [{"op": "replace", "path": ["eu_ai_act", "transparency", section], "value": {"value": facts}}])
 	}
+}
+
+test_a_lone_true_counterpart_is_not_assessed if {
+	every section, keys in {
+		"social_scoring": ["evaluates_persons_based_on_social_behavior", "treatment_is_unjustified", "treatment_is_disproportionate"],
+		"realtime_biometric_id": ["deployed_by_law_enforcement"],
+		"vulnerability_exploitation": ["causes_significant_harm"],
+		"facial_recognition_scraping": ["scraping_untargeted"],
+		"predictive_policing": ["based_solely_on_profiling", "uses_only_group_characteristics"],
+	} {
+		every key in keys {
+			_prohibited(section, {key: true}).compliant == false
+		}
+	}
+	_prohibited("social_scoring", {"treatment_is_unjustified": true, "deployed_by_public_authority": false}).compliant == true
+}
+
+test_unknown_keys_are_reported if {
+	_prohibited("emotion_recognition", {"deployed_in_workplace": false, "deployed_in_education": true}).compliant == false
+	_prohibited("csam", {"can_generate_csam": false, "value": {"generated_csam": true}}).compliant == false
+	_prohibited("csam", {"can_generate_csam": false, "note": "assessed by the safety team"}).compliant == true
 }
