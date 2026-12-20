@@ -32,14 +32,14 @@ import rego.v1
 #                                             value is read as known, so send the whole plan document.
 #   input.resource_changes[].mode           — "managed" | "data"; a data source read is not judged
 #   input.configuration                     — the plan's configuration tree: shows whether the author set an argument
-#   input.variables                         — the values of the root module's variables (a null one sets nothing)
 #   input.errored                           — true on a plan that failed; such a plan is denied
 #
 # The input is the plan document itself, not wrapped in another object.
 # Encryption is not judged here: enforcement.terraform.plan (terraform_plan_validation.rego) does (AAC-TF-001, 003, 004).
 #
 # A value this gate judges and cannot see at plan time is denied: SENTINEL-TF-005 names the attribute. An argument that
-# nobody set (it is not in the plan's configuration, or is null there, also through module inputs) is read as unset
+# nobody set (it is not in the plan's configuration, or is made of nothing but variables, constants and defaults, which
+# a plan knows, so that an unknown result means null) is read as unset
 # although Terraform marks it unknown: the acl of a new bucket, the ingress of a new security group. Without
 # `configuration` nobody can tell, and it is denied. A dynamic "grant" over an unknown list on aws_s3_bucket cannot be
 # told from a bucket without grants and has no finding; nor can the entries of a managed prefix list (prefix_list_ids).
@@ -236,11 +236,13 @@ _as_list(v) := v if {
 	v == null
 } else := [v]
 
-# A prefix length of 0 is every address, however the address part is spelled. Split in halves it still is, so a /1
-# counts, and for IPv6 anything up to 2000::/3, which is all of the public space.
-_whole_internet(cidr) if regex.match(`/0*[01]$`, trim_space(cidr))
+# A prefix length of 0 is every address, however the address part is spelled. In halves or quarters it still is, so /1
+# and /2 count, for IPv6 also 2000::/3 (all of the public space) and ::ffff:0:0/96 (all of IPv4).
+_whole_internet(cidr) if regex.match(`/0*[0-2]$`, trim_space(cidr))
 
-_whole_internet(cidr) if regex.match(`:.*/0*[23]$`, trim_space(cidr))
+_whole_internet(cidr) if regex.match(`:.*/0*3$`, trim_space(cidr))
+
+_whole_internet(cidr) if regex.match(`(?i)^(?:::|(?:0{1,4}:){5})ffff:(?:0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-8]$`, trim_space(cidr))
 
 # The world-open CIDRs a rule admits, IPv4 or IPv6.
 _list_fields := ["cidr_blocks", "ipv6_cidr_blocks"]
@@ -458,9 +460,16 @@ _module_of(address) := regex.find_n(`^(module\.[^.]+\.)*`, address, 1)[0]
 _expression(row, attr) := object.get(object.get(row, "expressions", {}), attr, null)
 
 # The plan shows the resource's configuration and nobody gave the argument a value: it is not there, it is null, or it
-# is a module input that stays null. This proves "unset" for a plain argument and for the ingress of a security group
-# (an attribute in block syntax: Terraform renders a dynamic "ingress" as an element of ingress, never as a wholly
-# unknown ingress). A dynamic block of any other kind is missing from the configuration and looks unset.
+# is made only of values that a plan always knows (root variables, constants, defaults, also passed through modules). The
+# caller asks about a value that is unknown; made of known values it would be in the plan, unless it is null.
+#
+# This proves "unset" for a plain argument and for the ingress of a security group (an attribute in block syntax:
+# Terraform renders a dynamic "ingress" as an element of ingress, never as a wholly unknown ingress). A dynamic block of
+# any other kind is missing from the configuration and looks unset.
+#
+# The plan lists what an expression refers to, not the expression. A function whose result is unknown without any
+# reference, uuid() or timestamp(), is invisible beside a variable: coalesce(var.acl, uuid()) is read as unset. Alone it
+# is seen. A local value or each.value is not traced, and is denied.
 _argument_unset(change, attr) if {
 	address := _config_address(change.address)
 	rows := _config[address]
@@ -476,12 +485,10 @@ _no_value(expression, _) if {
 	expression.constant_value == null
 }
 
-# Only variables, and all of them null. (The caller asks about a value that is unknown: had the expression turned the
-# nulls into a value, the plan would show that value.)
 _no_value(expression, module) if {
 	nodes := _variable_nodes(expression, module)
 	every node in nodes {
-		node in _null_variables
+		node in _known_variables
 	}
 }
 
@@ -494,7 +501,7 @@ _variable_nodes(expression, module) := nodes if {
 	nodes := {concat("", [module, regex.find_n(`^var\.[A-Za-z0-9_-]+`, ref, 1)[0]]) | some ref in expression.references}
 }
 
-# Every variable as [node, where its value comes from]: "null", "value", or the set of variables it is passed from.
+# Every variable as [node, where its value comes from]: "known", "other", or the set of variables it is passed from.
 _variables contains [node, source] if {
 	walk(input.configuration.root_module, [path, module])
 	_module_path(path)
@@ -503,10 +510,8 @@ _variables contains [node, source] if {
 	source := _variable_source(path, name, declared)
 }
 
-_variable_source([], name, _) := "null" if {
-	name in object.keys(input.variables)
-	object.get(input.variables[name], "value", null) == null
-} else := "value"
+# a plan has the value of every variable of the root module
+_variable_source([], _, _) := "known"
 
 _variable_source(path, name, declared) := source if {
 	count(path) > 0
@@ -515,57 +520,30 @@ _variable_source(path, name, declared) := source if {
 	source := _passed(expression, declared, _module_prefix(array.slice(path, 0, count(path) - 3)))
 }
 
-_passed(expression, declared, parent) := "null" if {
+_passed(expression, declared, parent) := "known" if {
 	expression == "not passed"
 	"default" in object.keys(declared)
-	declared["default"] == null
-} else := "null" if {
+} else := "known" if {
 	"constant_value" in object.keys(expression)
-	expression.constant_value == null
 } else := nodes if {
 	nodes := _variable_nodes(expression, parent)
-} else := "value"
+} else := "other"
 
-_variable_graph[node] contains from if {
+# Each variable and what it is passed from. One that the configuration does not declare leads to "other".
+_variable_graph := {node: from |
 	some [node, source] in _variables
+	from := _edges(source)
+}
+
+_edges(source) := source | {"other" | some from in source; not from in _declared_variables} if {
 	is_set(source)
-	some from in source
-}
-
-_variable_graph[node] contains "value" if {
-	some [node, source] in _variables
-	source == "value"
-}
-
-_variable_graph[node] contains "null" if {
-	some [node, source] in _variables
-	source == "null"
-}
-
-# a variable is null when every value it can be traced to is null
-_null_variables contains node if {
-	some [node, _] in _variables
-	found := graph.reachable(_variable_graph_closed, {node})
-	not "value" in found
-}
-
-# with the ends as nodes of their own, and a variable nobody declared read as one that has a value
-_variable_graph_closed := object.union(
-	{end: _end_edges(end) | some end in (_variable_ends | {"value", "null"})},
-	_variable_graph,
-)
-
-_end_edges(end) := set() if {
-	end in {"value", "null"}
-} else := {"value"} if {
-	not end in _declared_variables
-} else := set()
+} else := {source}
 
 _declared_variables := {node | some [node, _] in _variables}
 
-_variable_ends := {from |
-	some _, sources in _variable_graph
-	some from in sources
+_known_variables contains node if {
+	some node in _declared_variables
+	not "other" in graph.reachable(object.union(_variable_graph, {"known": set(), "other": set()}), {node})
 }
 
 _argument_set(change, attr) if {

@@ -59,80 +59,75 @@ test_wholly_unknown_ingress if {
 	_ids(object.remove(_group(null, true, {}), ["configuration"])) == [{"AAC-TF-012"}, {"SENTINEL-TF-005"}]
 }
 
-# ── module inputs that are null ──────────────────────────────────────────────
+# ── arguments made of values a plan always knows ─────────────────────────────
 _instance := {"tags": _tags, "metadata_options": [{"http_tokens": "required"}]}
 
 # one instance in module.a.module.b, whose argument is the input of b, which is the input of a, which is `passed`
-_nested(passed, declared, variables) := object.union(
-	_plan(
-		[_change("module.a[\"k\"].module.b.aws_instance.x[0]", "aws_instance", _instance, {"associate_public_ip_address": true})],
-		{
-			"variables": {"pub": {"default": null}},
-			"module_calls": {"a": {"expressions": passed, "module": {
-				"variables": {"public": declared},
-				"module_calls": {"b": {"expressions": {"public": {"references": ["var.public"]}}, "module": {
-					"variables": {"public": {}},
-					"resources": [{"address": "aws_instance.x", "expressions": {"associate_public_ip_address": {"references": ["var.public"]}}}],
-				}}},
+_nested(passed, declared) := _plan(
+	[_change("module.a[\"k\"].module.b.aws_instance.x[0]", "aws_instance", _instance, {"associate_public_ip_address": true})],
+	{
+		"variables": {"pub": {"default": null}, "net": {}},
+		"module_calls": {"a": {"expressions": passed, "module": {
+			"variables": {"public": declared},
+			"module_calls": {"b": {"expressions": {"public": {"references": ["var.public"]}}, "module": {
+				"variables": {"public": {}},
+				"resources": [{"address": "aws_instance.x", "expressions": {"associate_public_ip_address": {"references": ["var.public.associate", "var.public"]}}}],
 			}}},
-		},
-	),
-	{"variables": variables},
+		}}},
+	},
 )
 
-_null := {"pub": {"value": null}}
-
-test_module_input_that_stays_null_is_unset if {
+# The plan knows each of these, so an unknown result means null.
+test_argument_made_of_known_values_is_unset if {
 	every doc in [
-		_nested({}, {"default": null}, _null),
-		_nested({"public": {"references": ["var.pub"]}}, {"default": null}, _null),
-		_nested({"public": {"constant_value": null}}, {"default": true}, _null),
+		_nested({}, {"default": null}),
+		_nested({}, {"default": {"associate": null}}),
+		_nested({"public": {"references": ["var.pub"]}}, {"default": null}),
+		_nested({"public": {"references": ["var.net.public", "var.net", "var.pub"]}}, {}),
+		_nested({"public": {"constant_value": {"name": "x"}}}, {}),
+		_nested({"public": {"constant_value": null}}, {"default": true}),
 	] {
 		_ids(doc) == [set(), set()]
 	}
 }
 
-test_module_input_with_a_value_is_set if {
+test_argument_that_depends_on_something_else_is_set if {
 	every doc in [
-		_nested({"public": {"references": ["terraform_data.z.id", "terraform_data.z"]}}, {"default": null}, _null),
-		_nested({"public": {"references": ["local.p"]}}, {"default": null}, _null),
-		_nested({"public": {"references": ["var.pub", "local.p"]}}, {"default": null}, _null),
-		_nested({"public": {}}, {"default": null}, _null),
-		_nested({"public": {"references": ["var.pub"]}}, {"default": null}, {"pub": {"value": true}}),
-		_nested({"public": {"references": ["var.pub"]}}, {"default": null}, {}),
-		_nested({"public": {"references": ["var.other"]}}, {"default": null}, _null),
-		_nested({}, {"default": true}, _null),
-		_nested({}, {}, _null),
+		_nested({"public": {"references": ["terraform_data.z.id", "terraform_data.z"]}}, {"default": null}),
+		_nested({"public": {"references": ["local.p"]}}, {"default": null}),
+		_nested({"public": {"references": ["each.value.public", "each.value"]}}, {"default": null}),
+		_nested({"public": {"references": ["var.pub", "local.p"]}}, {"default": null}),
+		_nested({"public": {"references": ["var.undeclared"]}}, {"default": null}),
+		_nested({"public": {}}, {"default": null}), # uuid(): no reference
+		_nested({}, {}),
 	] {
 		_ids(doc)[0] == {"AAC-TF-012"}
 	}
 }
 
-# a variable of the root module, in each argument the rule was reported for
-test_root_variable_that_is_null_is_unset if {
+# a variable of the root module, whole or a part of it, in each argument the rule was reported for
+test_root_variable_in_every_judged_argument if {
 	cases := [
 		["aws_rds_cluster_instance", "publicly_accessible", {}],
 		["aws_instance", "associate_public_ip_address", _instance],
 		["aws_s3_bucket", "acl", {"server_side_encryption_configuration": [{"rule": [{}]}]}],
 	]
 	every c in cases {
-		doc := _plan(
-			[_change(sprintf("%s.x", [c[0]]), c[0], c[2], {c[1]: true})],
-			{"variables": {"v": {"default": null}}, "resources": [{"address": sprintf("%s.x", [c[0]]), "expressions": {c[1]: {"references": ["var.v"]}}}]},
-		)
-		_ids(object.union(doc, {"variables": {"v": {"value": null}}})) == [set(), set()]
-		_ids(object.union(doc, {"variables": {"v": {"value": "x"}}}))[0] == {"AAC-TF-012"}
+		every references, want in {["var.v"]: set(), ["var.v.x", "var.v", "var.v.x", "var.v"]: set(), ["var.v", "aws_eip.e.id", "aws_eip.e"]: {"AAC-TF-012"}} {
+			doc := _plan(
+				[_change(sprintf("%s.x", [c[0]]), c[0], c[2], {c[1]: true})],
+				{"variables": {"v": {"default": null}}, "resources": [{"address": sprintf("%s.x", [c[0]]), "expressions": {c[1]: {"references": references}}}]},
+			)
+			_ids(doc)[0] == want
+		}
 	}
 }
 
 # A null acl leaves room for a dynamic access_control_policy, which the configuration does not show.
 test_null_acl_does_not_hide_an_unknown_access_control_policy if {
-	doc := object.union(
-		_plan(
-			[_change("aws_s3_bucket_acl.x", "aws_s3_bucket_acl", {"acl": null}, {"access_control_policy": true})],
-			{"variables": {"v": {"default": null}}, "resources": [{"address": "aws_s3_bucket_acl.x", "expressions": {"acl": {"references": ["var.v"]}}}]},
-		),
-		{"variables": {"v": {"value": null}}},
+	doc := _plan(
+		[_change("aws_s3_bucket_acl.x", "aws_s3_bucket_acl", {"acl": null}, {"access_control_policy": true})],
+		{"variables": {"v": {"default": null}}, "resources": [{"address": "aws_s3_bucket_acl.x", "expressions": {"acl": {"references": ["var.v"]}}}]},
 	)
 	_ids(doc) == [{"AAC-TF-012"}, {"SENTINEL-TF-005"}]
 }
@@ -211,6 +206,32 @@ test_every_instance_of_the_document_is_judged if {
 	base := _iam(good, ["data.aws_iam_policy_document.d[0].json", "data.aws_iam_policy_document.d[0]", "data.aws_iam_policy_document.d"])
 	_ids(base)[0] == set()
 	_ids(json.patch(base, [{"op": "add", "path": "/resource_changes/-", "value": bad}]))[0] == {"AAC-TF-009"}
+
+	# data.aws_iam_policy_document.d[each.key].json and d[count.index].json name the document without its instance
+	every which in ["each.key", "count.index"] {
+		by_key := _iam(good, ["data.aws_iam_policy_document.d", which])
+		_ids(by_key)[0] == set()
+		_ids(json.patch(by_key, [{"op": "add", "path": "/resource_changes/-", "value": bad}]))[0] == {"AAC-TF-009"}
+	}
+	_ids(_iam(good, ["data.aws_iam_policy_document.d", "each.value"]))[0] == {"AAC-TF-012"}
+}
+
+# The plan does not show a function around the document (replace(), jsonencode(concat(jsondecode(...)))). The report
+# names every policy that was judged by a document, and the note changes no decision.
+test_policy_judged_by_its_document_has_an_advisory_note if {
+	visible := plan.compliance_report with input as _iam(_document([_statement({})], [_arn_unknown], {}), _refs)
+	visible.allow == true
+	visible.compliant == true
+	visible.violations == []
+	count(visible.advisory_notes) == 1
+	startswith(visible.advisory_notes[0], "aws_iam_policy.p was judged by the statements of data.aws_iam_policy_document.d.")
+
+	denied := plan.compliance_report with input as _iam(_document(null, true, {}), _refs)
+	denied.allow == false
+	denied.advisory_notes == []
+
+	known := plan.compliance_report with input as {"format_version": "1.2", "resource_changes": []}
+	known.advisory_notes == []
 }
 
 # ── bucket encryption by a resource with for_each ────────────────────────────

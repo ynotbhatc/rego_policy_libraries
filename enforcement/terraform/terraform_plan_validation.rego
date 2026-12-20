@@ -17,18 +17,22 @@
 #                                             argument; without it an unknown argument is read as set.
 #   input.errored                           — true on a plan that failed; such a plan is refused
 #
-#   input.variables                         — the values of the root module's variables (a null one sets nothing)
 #
 # Values unknown at plan time (format: https://developer.hashicorp.com/terraform/internals/json-format). A value
 # this gate judges and cannot see is never read as a pass: AAC-TF-012 names it.
 #   - `terraform show -json` also marks an argument nobody set as unknown when the provider computes it (S3 acl,
 #     associate_public_ip_address, the ingress of a new security group). Such an argument is read as unset when the
-#     plan's configuration does not hold it, or holds only null or module inputs that are null. Without
+#     plan's configuration does not hold it, or makes it of nothing but variables, constants and defaults: a plan knows
+#     those, so an unknown result means null. (uuid() beside a variable is not seen; see _argument_unset.) Without
 #     `configuration` nobody can tell, and it is denied.
 #   - An IAM policy document that interpolates the ARN of a resource created in the same plan is unknown as a whole.
 #     Written with jsonencode it is denied. Written as data.aws_iam_policy_document its statements are in the plan, and
-#     they are judged instead. (The plan shows which data source `policy` refers to and not the expression around it: a
-#     function that rewrites its JSON, such as replace(), is not seen.)
+#     they are judged instead. The plan shows which data source `policy` refers to and not the expression around it, so
+#     two ways to change the document on the way are NOT seen:
+#       replace(data.aws_iam_policy_document.d.json, "s3:GetObject", "*")
+#       jsonencode({Statement = concat(jsondecode(data.aws_iam_policy_document.d.json).Statement, [...])})
+#     Every policy judged this way is listed in the report under advisory_notes, for a person to look at. The notes are
+#     no findings and do not change the decision.
 # Not visible: a `dynamic "grant"` (aws_s3_bucket) or `dynamic "inline_policy"` (aws_iam_role) over an unknown list
 # looks exactly like a block nobody wrote; denying it would deny every new bucket and role, so it has no finding.
 # The entries of a managed prefix list (prefix_list_ids) are not in a plan either.
@@ -241,9 +245,16 @@ _module_of(address) := regex.find_n(`^(module\.[^.]+\.)*`, address, 1)[0]
 _expression(row, attr) := object.get(object.get(row, "expressions", {}), attr, null)
 
 # The plan shows the resource's configuration and nobody gave the argument a value: it is not there, it is null, or it
-# is a module input that stays null. This proves "unset" for a plain argument and for the ingress of a security group
-# (an attribute in block syntax: Terraform renders a dynamic "ingress" as an element of ingress, never as a wholly
-# unknown ingress). A dynamic block of any other kind is missing from the configuration and looks unset.
+# is made only of values that a plan always knows (root variables, constants, defaults, also passed through modules). The
+# caller asks about a value that is unknown; made of known values it would be in the plan, unless it is null.
+#
+# This proves "unset" for a plain argument and for the ingress of a security group (an attribute in block syntax:
+# Terraform renders a dynamic "ingress" as an element of ingress, never as a wholly unknown ingress). A dynamic block of
+# any other kind is missing from the configuration and looks unset.
+#
+# The plan lists what an expression refers to, not the expression. A function whose result is unknown without any
+# reference, uuid() or timestamp(), is invisible beside a variable: coalesce(var.acl, uuid()) is read as unset. Alone it
+# is seen. A local value or each.value is not traced, and is denied.
 _argument_unset(c, attr) if {
 	address := _config_address(c.address)
 	rows := _config[address]
@@ -259,12 +270,10 @@ _no_value(expression, _) if {
 	expression.constant_value == null
 }
 
-# Only variables, and all of them null. (The caller asks about a value that is unknown: had the expression turned the
-# nulls into a value, the plan would show that value.)
 _no_value(expression, module) if {
 	nodes := _variable_nodes(expression, module)
 	every node in nodes {
-		node in _null_variables
+		node in _known_variables
 	}
 }
 
@@ -277,7 +286,7 @@ _variable_nodes(expression, module) := nodes if {
 	nodes := {concat("", [module, regex.find_n(`^var\.[A-Za-z0-9_-]+`, ref, 1)[0]]) | some ref in expression.references}
 }
 
-# Every variable as [node, where its value comes from]: "null", "value", or the set of variables it is passed from.
+# Every variable as [node, where its value comes from]: "known", "other", or the set of variables it is passed from.
 _variables contains [node, source] if {
 	walk(_input.configuration.root_module, [path, module])
 	_module_path(path)
@@ -286,10 +295,8 @@ _variables contains [node, source] if {
 	source := _variable_source(path, name, declared)
 }
 
-_variable_source([], name, _) := "null" if {
-	name in object.keys(_input.variables)
-	object.get(_input.variables[name], "value", null) == null
-} else := "value"
+# a plan has the value of every variable of the root module
+_variable_source([], _, _) := "known"
 
 _variable_source(path, name, declared) := source if {
 	count(path) > 0
@@ -298,57 +305,30 @@ _variable_source(path, name, declared) := source if {
 	source := _passed(expression, declared, _module_prefix(array.slice(path, 0, count(path) - 3)))
 }
 
-_passed(expression, declared, parent) := "null" if {
+_passed(expression, declared, parent) := "known" if {
 	expression == "not passed"
 	"default" in object.keys(declared)
-	declared["default"] == null
-} else := "null" if {
+} else := "known" if {
 	"constant_value" in object.keys(expression)
-	expression.constant_value == null
 } else := nodes if {
 	nodes := _variable_nodes(expression, parent)
-} else := "value"
+} else := "other"
 
-_variable_graph[node] contains from if {
+# Each variable and what it is passed from. One that the configuration does not declare leads to "other".
+_variable_graph := {node: from |
 	some [node, source] in _variables
+	from := _edges(source)
+}
+
+_edges(source) := source | {"other" | some from in source; not from in _declared_variables} if {
 	is_set(source)
-	some from in source
-}
-
-_variable_graph[node] contains "value" if {
-	some [node, source] in _variables
-	source == "value"
-}
-
-_variable_graph[node] contains "null" if {
-	some [node, source] in _variables
-	source == "null"
-}
-
-# a variable is null when every value it can be traced to is null
-_null_variables contains node if {
-	some [node, _] in _variables
-	found := graph.reachable(_variable_graph_closed, {node})
-	not "value" in found
-}
-
-# with the ends as nodes of their own, and a variable nobody declared read as one that has a value
-_variable_graph_closed := object.union(
-	{end: _end_edges(end) | some end in (_variable_ends | {"value", "null"})},
-	_variable_graph,
-)
-
-_end_edges(end) := set() if {
-	end in {"value", "null"}
-} else := {"value"} if {
-	not end in _declared_variables
-} else := set()
+} else := {source}
 
 _declared_variables := {node | some [node, _] in _variables}
 
-_variable_ends := {from |
-	some _, sources in _variable_graph
-	some from in sources
+_known_variables contains node if {
+	some node in _declared_variables
+	not "other" in graph.reachable(object.union(_variable_graph, {"known": set(), "other": set()}), {node})
 }
 
 _argument_set(c, attr) if {
@@ -597,7 +577,10 @@ _policy_document_address(c) := concat("", [_module_of(address), name]) if {
 	rows := _config[address]
 	count(rows) == 1
 	some row in rows
-	names := {regex.replace(_config_address(ref), `\.(json|minified_json)$`, "") | some ref in row.expressions.policy.references}
+	names := {regex.replace(_config_address(ref), `\.(json|minified_json)$`, "") |
+		some ref in row.expressions.policy.references
+		not ref in {"each.key", "count.index"} # which instance of it: all of them are judged
+	}
 	count(names) == 1
 	some name in names
 	regex.match(`^data\.aws_iam_policy_document\.[^.]+$`, name)
@@ -613,6 +596,13 @@ _policy_document_reads contains [c.address, read] if {
 	read.type == "aws_iam_policy_document"
 	_data_read(read)
 	_config_address(read.address) == wanted
+}
+
+# For a person to look at; not a finding.
+advisory_notes contains sprintf("%s was judged by the statements of %s. The plan does not show the expression around the document: check that the configuration uses its json unchanged, without replace() or jsondecode()", [address, document]) if {
+	some [address, read] in _policy_document_reads
+	not address in _unknown_policies
+	document := _config_address(read.address)
 }
 
 # Its statements in the shape of a policy document, each with the marks of what is unknown in it.
@@ -963,11 +953,13 @@ _cidrs(rule) := {cidr |
 	is_string(cidr)
 }
 
-# A prefix length of 0 is every address, however the address part is spelled (0.0.0.0/0, ::/0, 0:0:0:0:0:0:0:0/0). Split
-# in halves it still is, so a /1 counts, and for IPv6 anything up to 2000::/3, which is all of the public space.
-_whole_internet(cidr) if regex.match(`/0*[01]$`, trim_space(cidr))
+# A prefix length of 0 is every address, however the address part is spelled. In halves or quarters it still is, so /1
+# and /2 count, for IPv6 also 2000::/3 (all of the public space) and ::ffff:0:0/96 (all of IPv4).
+_whole_internet(cidr) if regex.match(`/0*[0-2]$`, trim_space(cidr))
 
-_whole_internet(cidr) if regex.match(`:.*/0*[23]$`, trim_space(cidr))
+_whole_internet(cidr) if regex.match(`:.*/0*3$`, trim_space(cidr))
+
+_whole_internet(cidr) if regex.match(`(?i)^(?:::|(?:0{1,4}:){5})ffff:(?:0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-8]$`, trim_space(cidr))
 
 # a required tag is present when the tags are a map and the tag holds a string (tags: null, the plan's rendering
 # of an untagged resource, has none)
@@ -1065,4 +1057,5 @@ compliance_report := {
 	"violation_count": count(violation),
 	"violations": [v | some v in violation],
 	"findings": [f | some f in findings],
+	"advisory_notes": sort([note | some note in advisory_notes]),
 }

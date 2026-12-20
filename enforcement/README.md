@@ -136,9 +136,9 @@ needs one, the gate denies and names the attribute. An argument that nobody set 
 computes it (the `acl` of a new bucket, the `ingress` of a new security group). The plan's `configuration` shows that
 nobody set it, so send the whole plan document; without `configuration` the gate denies.
 
-An IAM policy that interpolates the ARN of a resource created in the same plan is unknown as a whole. Written with
-`jsonencode` it is denied until the ARN is known. Written as a `data.aws_iam_policy_document` its statements are in the
-plan, and the gate judges those:
+An IAM policy that interpolates the ARN of a resource created in the same plan is unknown as a whole. Written as
+`jsonencode({...})` it is denied until the ARN is known. Written as a `data.aws_iam_policy_document` its statements are
+in the plan, and the gate judges those:
 
 ```hcl
 data "aws_iam_policy_document" "read" {
@@ -152,6 +152,12 @@ resource "aws_iam_policy" "read" {
   policy = data.aws_iam_policy_document.read.json
 }
 ```
+
+The plan shows which document a policy refers to, not the expression around it. A policy that changes the document on the
+way is therefore judged by the unchanged statements: `replace(data.aws_iam_policy_document.read.json, ...)`, or
+`jsonencode(...)` around `jsondecode(data.aws_iam_policy_document.read.json)`. The report of `enforcement.terraform.plan`
+lists every policy judged by a document under `advisory_notes`, so that a person can look at the configuration. The notes
+are no findings and do not change the decision.
 
 ### Example query
 
