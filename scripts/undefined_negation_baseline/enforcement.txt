@@ -45,7 +45,6 @@ enforcement/kubernetes/sentinel_kubernetes.rego	pod_spec	neg-in	not input.kind i
 enforcement/kubernetes/sentinel_kubernetes.rego	violation_k8s_007	neg-call	not contains(segments[count(segments) - 1], ":")
 
 # reason: fails closed: an undefined type makes the negation true, so the rule judges the block as ingress
-enforcement/provider/provider_change.rego	deny	neg-partial-fn	not _attr("type") == "egress"
 
 # reason: fails closed: an undefined tag lookup makes the negation true, so the tag is reported missing
 enforcement/terraform/terraform_plan_validation.rego	findings	neg-partial-fn	not _tag_present(object.get(_after(c), "tags", {}), t)
@@ -55,3 +54,12 @@ enforcement/terraform/terraform_plan_validation.rego	findings	neg-partial-fn	not
 # reason: both bounds are tested as numbers on the lines before; a bound that is not a number is read as covering the port by the rule after it
 enforcement/terraform/terraform_plan_validation.rego	_rule_covers_port	cmp	rule.from_port <= port
 enforcement/terraform/terraform_plan_validation.rego	_rule_covers_port	cmp	rule.to_port >= port
+
+# reason: only for a delete or no-op, where nothing is planned; on a write a missing list is denied (PC-000)
+enforcement/provider/provider_change.rego	_unknown_paths_ok	get-default	object.get(input, "unknown_paths", null) == null
+
+# reason: config is bound on the first line of the rule, so it is defined here; a missing config is judged by the rules that need it
+enforcement/provider/provider_change.rego	deny	neg-var	not is_object(config)
+
+# reason: object.keys of a bound object; a change whose after is no object has a finding of its own (AAC-TF-000)
+enforcement/terraform/terraform_plan_validation.rego	_global_type	neg-in	not "region" in object.keys(c.change.after)
