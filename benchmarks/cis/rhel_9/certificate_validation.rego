@@ -146,7 +146,7 @@ violations contains msg if {
 	weak_key(cert)
 	msg := sprintf(
 		"NIST SC-13: Certificate '%v' uses weak %v key (%v bits) — minimum: RSA 2048, EC P-256",
-		[cert.subject, cert.key_type, cert.key_bits],
+		[cert.subject, cert.key_type, object.get(cert, "key_bits", "unknown")],
 	)
 }
 
@@ -206,14 +206,57 @@ violations contains msg if {
 	msg := sprintf("NIST %s: evidence missing — certificates.%s is not a list (got %s)", [ctl, key, type_name(v)])
 }
 
+# Rows and fields the checks read. An entry that is not an object, or lacks a field, drops out of every rule above, so
+# it is reported here. An empty subject is a value (a certificate may name its host in the SAN only).
+violations contains msg if {
+	some key, ctl in {"system_certs": "IA-5", "trust_store_certs": "SC-17"}
+	some i, row in input.certificates[key]
+	not is_object(row)
+	msg := sprintf("NIST %s: evidence missing — certificates.%s[%d] is not an object (got %s)", [ctl, key, i, type_name(row)])
+}
+
+violations contains msg if {
+	some i, cert in cert_rows
+	is_object(cert)
+	some key in ["key_type", "signature_algorithm"]
+	msg := sprintf("NIST SC-13: evidence missing — certificates.system_certs[%d].%s %s", [i, key, text_problem(cert, key)])
+}
+
+violations contains msg if {
+	some key in ["system_certs", "trust_store_certs"]
+	some i, cert in input.certificates[key]
+	is_object(cert)
+	problem := text_problem(cert, "subject")
+	problem != "is empty"
+	msg := sprintf("NIST IA-5: evidence missing — certificates.%s[%d].subject %s", [key, i, problem])
+}
+
+# what is wrong with a text field of a collected row; undefined when it is a text that is not blank
+text_problem(row, key) := "not collected" if object.get(row, key, null) == null
+
+text_problem(row, key) := sprintf("is not a string (got %s)", [type_name(v)]) if {
+	v := object.get(row, key, null)
+	v != null
+	not is_string(v)
+}
+
+text_problem(row, key) := "is empty" if trim_space(object.get(row, key, null)) == ""
+
 # CA added to trust store outside of package management (possible MitM staging)
 violations contains msg if {
 	some ca in input.certificates.unexpected_cas
 	msg := sprintf(
 		"NIST SC-17: Unexpected CA '%v' (issuer: %v) added to trust store — verify this is not a MitM intercept certificate",
-		[ca.subject, ca.issuer],
+		[ca_name(ca, "subject"), ca_name(ca, "issuer")],
 	)
 }
+
+# an entry of this list is a finding whatever is known of its names
+ca_name(ca, key) := object.get(ca, key, "not collected") if is_object(ca)
+
+ca_name(ca, "subject") := ca if not is_object(ca)
+
+ca_name(ca, "issuer") := "not collected" if not is_object(ca)
 
 # CA bundle modified outside package management
 violations contains msg if {

@@ -204,7 +204,7 @@ violations contains msg if {
 	some entry in input.authorized_keys.files
 	some key in entry.keys
 	key.type == "ssh-rsa"
-	not is_number(object.get(key, "bits", 0))
+	not is_number(object.get(key, "bits", null))
 	msg := sprintf("NIST SC-13: evidence missing — RSA key bits in %v is not a number (user: %v)", [entry.path, entry.user])
 }
 
@@ -214,11 +214,17 @@ violations contains msg if {
 violations contains msg if {
 	some entry in input.authorized_keys.files
 	some key in entry.keys
-	trim_space(key.comment) == ""
+	not comment_given(key)
 	msg := sprintf(
 		"NIST IA-3: Key %v in %v has no comment — key ownership cannot be determined during audit (user: %v)",
-		[key.fingerprint, entry.path, entry.user],
+		[object.get(key, "fingerprint", "<not collected>"), entry.path, entry.user],
 	)
+}
+
+# a comment that was not collected (absent, null, not a text) attributes the key to nobody either
+comment_given(key) if {
+	is_string(key.comment)
+	trim_space(key.comment) != ""
 }
 
 # ── Unauthorized and Root Keys ────────────────────────────────────────────────
@@ -288,6 +294,63 @@ violations contains "CIS 5.1 (extension): evidence missing — authorized_keys.s
 	is_object(input.authorized_keys)
 	not is_array(object.get(section, "ssh_dirs", null))
 }
+
+# Rows and fields the checks read. An entry that is not an object, or lacks a field, drops out of every rule above, so
+# it is reported here.
+violations contains msg if {
+	some key in ["files", "ssh_dirs"]
+	some i, row in section[key]
+	not is_object(row)
+	msg := sprintf("CIS 5.1 (extension): evidence missing — authorized_keys.%s[%d] is not an object (got %s)", [key, i, type_name(row)])
+}
+
+violations contains msg if {
+	some i, entry in section.files
+	is_object(entry)
+	some key in ["path", "user", "owner", "expected_owner"]
+	msg := sprintf("CIS 5.1 (extension): evidence missing — authorized_keys.files[%d].%s %s", [i, key, text_problem(entry, key)])
+}
+
+violations contains msg if {
+	some i, dir in section.ssh_dirs
+	is_object(dir)
+	msg := sprintf("CIS 5.1 (extension): evidence missing — authorized_keys.ssh_dirs[%d].path %s", [i, text_problem(dir, "path")])
+}
+
+# a file without keys sends an empty list
+violations contains msg if {
+	some i, entry in section.files
+	is_object(entry)
+	not is_array(object.get(entry, "keys", null))
+	msg := sprintf("NIST SC-13: evidence missing — authorized_keys.files[%d].keys is not a list (got %s)", [i, type_name(object.get(entry, "keys", null))])
+}
+
+violations contains msg if {
+	some i, entry in section.files
+	is_array(entry.keys)
+	some j, key in entry.keys
+	not is_object(key)
+	msg := sprintf("NIST SC-13: evidence missing — authorized_keys.files[%d].keys[%d] is not an object (got %s)", [i, j, type_name(key)])
+}
+
+violations contains msg if {
+	some i, entry in section.files
+	is_array(entry.keys)
+	some j, key in entry.keys
+	is_object(key)
+	msg := sprintf("NIST SC-13: evidence missing — authorized_keys.files[%d].keys[%d].type %s", [i, j, text_problem(key, "type")])
+}
+
+# what is wrong with a text field of a collected row; undefined when it is a text that is not blank
+text_problem(row, key) := "not collected" if object.get(row, key, null) == null
+
+text_problem(row, key) := sprintf("is not a string (got %s)", [type_name(v)]) if {
+	v := object.get(row, key, null)
+	v != null
+	not is_string(v)
+}
+
+text_problem(row, key) := "is empty" if trim_space(object.get(row, key, null)) == ""
 
 # the baseline is a list of fingerprints when it is sent (count() of a string is its length, and null would
 # switch the baseline off)
