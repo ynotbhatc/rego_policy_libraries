@@ -27,7 +27,8 @@
     "tags": {
       "owner": "platform-team",
       "environment": "test"
-    }
+    },
+    "acl": "private"
   },
   "changes": [
     {

@@ -364,7 +364,7 @@ test_pc003_aws_sg_rule_unknown_cidr_fails_closed if {
 	patched := object.union(doc.planned_state, {"type": "ingress", "cidr_blocks": null})
 	d := main.decision with input as _with(doc, {
 		"planned_state": patched,
-		"config": object.remove(object.union(doc.config, {"type": "ingress"}), ["cidr_blocks"]),
+		"config": _with(doc.config, {"type": "ingress", "cidr_blocks": ["10.0.0.0/8"]}),
 		"unknown_paths": ["id", "cidr_blocks"],
 	})
 	not d.allow
@@ -375,7 +375,6 @@ test_pc003_aws_vpc_ingress_rule_unknown_cidr_fails_closed if {
 	doc := fixture("aws_vpc_sg_ingress_rule_scoped_allow")
 	d := main.decision with input as _with(doc, {
 		"planned_state": object.union(doc.planned_state, {"cidr_ipv4": null}),
-		"config": object.remove(doc.config, ["cidr_ipv4"]),
 		"unknown_paths": ["id", "cidr_ipv4"],
 	})
 	not d.allow
@@ -397,7 +396,7 @@ test_pc003_azure_unknown_source_fails_closed if {
 	patched := object.union(doc.planned_state, {"access": "Allow", "source_address_prefix": null})
 	d := main.decision with input as _with(doc, {
 		"planned_state": patched,
-		"config": object.remove(object.union(doc.config, {"access": "Allow"}), ["source_address_prefix"]),
+		"config": _with(doc.config, {"access": "Allow", "source_address_prefix": "10.0.0.0/8"}),
 		"unknown_paths": ["id", "source_address_prefix"],
 	})
 	not d.allow
@@ -409,7 +408,7 @@ test_pc003_gcp_unknown_source_ranges_fails_closed_with_one_reason if {
 	doc := fixture("gcp_firewall_world_ingress_deny")
 	d := main.decision with input as _with(doc, {
 		"planned_state": object.union(doc.planned_state, {"source_ranges": null}),
-		"config": object.remove(doc.config, ["source_ranges"]),
+		"config": _with(doc.config, {"source_ranges": ["10.0.0.0/8"]}),
 		"unknown_paths": ["id", "source_ranges"],
 	})
 	not d.allow

@@ -21,7 +21,7 @@
 #
 # Fail closed: `allow` defaults to false and is true only when `deny` is empty; a document
 # without kind, version, action or resource_type is denied with a PC-000 reason; a rule whose
-# governing attribute is listed in `unknown_paths` denies ("cannot evaluate: <attribute> unknown
+# governing attribute the author set and that is listed in `unknown_paths` denies ("cannot evaluate: <attribute> unknown
 # at plan time") instead of passing, while a null or absent attribute is the provider default
 # and is judged as such. The same holds for a governing attribute that is masked or of a type the
 # rule cannot read. Required beside kind, version, action and resource_type:
@@ -31,6 +31,9 @@
 #                    tags, tags_all or labels there (null when it has none)
 #   unknown_paths    a list of strings when present (since 1.1.0); absent or null reads as none.
 #                    A path may be written ingress.0.cidr_blocks or ingress[0].cidr_blocks.
+#   config           the arguments the author set, every one of them. An attribute in unknown_paths that `config`
+#                    (an object) does not hold, or holds as null, was set by nobody: the provider computes it, and it
+#                    is judged as the provider default. Without `config` nobody can tell, and it is denied.
 # Every deny rule contributes a human-readable reason that names the
 # rule, the resource and the finding.
 
@@ -342,7 +345,7 @@ _tag_values(state) := object.union(
 			some i, item in _blocks(object.get(state, block, []))
 			value := item[field]
 		},
-		{"tag": _tag_block_map(value) |
+		{field: value |
 			some field in ["tag"]
 			value := state[field]
 		},
@@ -351,29 +354,33 @@ _tag_values(state) := object.union(
 
 _network_tags("tags") if startswith(_type, "google_")
 
-# tag { key, value } blocks as a map; anything else stays as it is and is then not a map
-_tag_block_map(value) := {item.key: item.value | some item in value} if {
-	_is_kind(value, "blocks")
-	is_array(value)
-	every item in value {
+# A map of tags, or for an Auto Scaling group the tag { key, value } blocks, where a key may come twice.
+_tags_readable(_, tags) if is_object(tags)
+
+_tags_readable("tag", tags) if {
+	is_array(tags)
+	every item in tags {
 		is_string(item.key)
 		item.key != sensitive_marker
 	}
-} else := value
+}
 
 # [key, value] of every tag, wherever it is written
 _tags_of(state) := {[key, value] |
 	some tags in _tag_values(state)
 	is_object(tags)
 	some key, value in tags
+} | {[item.key, object.get(item, "value", null)] |
+	some item in object.get(state, "tag", null)
+	is_string(item.key)
 }
 
 _visible(v) if v != sensitive_marker
 
 # ---------------------------------------------------------------------------
 # Governing attributes: what each rule's decision rests on. One that the rule cannot read is a deny:
-#   unknown   its path is in `unknown_paths` ("acl", "ingress.0.cidr_blocks", "ingress[0].cidr_blocks"):
-#             the provider cannot know the value before apply
+#   unknown   its path is in `unknown_paths` ("acl", "ingress.0.cidr_blocks", "ingress[0].cidr_blocks") and the author
+#             set it: the value cannot be known before apply
 #   masked    the module replaced the value with the sensitive marker
 #   mistyped  a value of a type the rule does not read (an acl that is a list)
 #   missing   an argument the provider requires is absent from the document
@@ -385,12 +392,21 @@ _unknown_paths := {regex.replace(p, `\[["']?([^\]"']*)["']?\]`, ".$1") |
 	is_string(p)
 }
 
+# The author did not set the attribute: the provider lists an argument it computes as unknown (acl of a new bucket,
+# ingress of a new security group).
+_not_set(attr) if {
+	is_object(input.config)
+	object.get(input.config, attr, null) == null
+}
+
 _unknown(attr) if {
+	not _not_set(attr)
 	some p in _unknown_paths
 	p == attr
 }
 
 _unknown(attr) if {
+	not _not_set(attr)
 	some p in _unknown_paths
 	startswith(p, concat("", [attr, "."]))
 	not _not_judged(attr, split(trim_prefix(p, concat("", [attr, "."])), "."))
@@ -402,6 +418,7 @@ _unjudged_parts := {
 	"ingress": {"description", "from_port", "to_port", "protocol", "prefix_list_ids", "security_groups", "self"},
 	"security_rule": {"name", "description", "priority", "protocol", "source_port_range", "source_port_ranges", "destination_port_range", "destination_port_ranges", "destination_address_prefix", "destination_address_prefixes", "source_application_security_group_ids", "destination_application_security_group_ids"},
 	"access_control_policy": {"owner", "display_name", "email_address", "id", "permission"},
+	"grant": {"id", "permissions"},
 	"allow": {"ports", "protocol"},
 }
 
@@ -413,7 +430,7 @@ _not_judged(attr, steps) if {
 # Per rule and resource type: the attributes and the type each is read as.
 governing_attributes := {
 	"PC-001": {
-		"aws_s3_bucket": {"acl": "string", "access_control_policy": "blocks"},
+		"aws_s3_bucket": {"acl": "string", "grant": "blocks"},
 		"aws_s3_bucket_acl": {"acl": "string", "access_control_policy": "blocks"},
 	},
 	"PC-003": {
@@ -507,11 +524,14 @@ _governed contains [id, sprintf("%s.%d.%s", [attr, i, part]), value, kind] if {
 	value != null
 }
 
+# where the two ways to write an ACL grant are: blocks of aws_s3_bucket_acl, and of the bucket itself
+_grant_attributes := {"access_control_policy", "grant"}
+
 _governed contains [id, sprintf("%s grantee uri", [attr]), uri, "string"] if {
 	some id, by_type in governing_attributes
 	id in applicable_rules
 	some attr, _ in by_type[_type]
-	attr == "access_control_policy"
+	attr in _grant_attributes
 	walk(_attr(attr), [path, uri])
 	path[count(path) - 1] == "uri"
 	uri != null
@@ -522,7 +542,7 @@ _governed contains [id, sprintf("%s %s", [attr, part]), value, "blocks"] if {
 	some id, by_type in governing_attributes
 	id in applicable_rules
 	some attr, _ in by_type[_type]
-	attr == "access_control_policy"
+	attr in _grant_attributes
 	walk(_attr(attr), [path, value])
 	part := path[count(path) - 1]
 	part in {"grant", "grantee"}
@@ -612,10 +632,9 @@ deny contains reason if {
 #   resource_types: [aws_s3_bucket, aws_s3_bucket_acl]
 deny contains reason if {
 	"PC-001" in applicable_rules
-	some policy in _blocks(_attr("access_control_policy"))
-	some grant in _blocks(object.get(policy, "grant", []))
-	some grantee in _blocks(object.get(grant, "grantee", []))
-	uri := object.get(grantee, "uri", "")
+	some attr in _grant_attributes
+	walk(_attr(attr), [path, uri])
+	path[count(path) - 1] == "uri"
 	uri in public_grantee_uris
 	reason := sprintf("PC-001: %s %s grants public access through an ACL grant to %s", [_type, _address, uri])
 }
@@ -648,8 +667,11 @@ world_cidrs := {"0.0.0.0/0", "::/0"}
 
 _whole_internet(cidr) if cidr in world_cidrs
 
-# a prefix length of 0 is every address, however the address part is spelled
-_whole_internet(cidr) if regex.match(`/0+$`, trim_space(cidr))
+# A prefix length of 0 is every address, however the address part is spelled. Split in halves it still is, so a /1
+# counts, and for IPv6 anything up to 2000::/3, which is all of the public space.
+_whole_internet(cidr) if regex.match(`/0*[01]$`, trim_space(cidr))
+
+_whole_internet(cidr) if regex.match(`:.*/0*[23]$`, trim_space(cidr))
 
 # Azure service tags and prefixes that mean "anywhere" (compared lower-cased).
 azure_internet_sources := {"*", "internet", "0.0.0.0/0", "::/0"}
@@ -751,6 +773,7 @@ deny contains reason if {
 	reason := sprintf("PC-003: %s %s allows inbound traffic from the whole internet (source %s)", [_type, _address, source])
 }
 
+# a firewall without a direction is an ingress rule (the provider default)
 _gcp_egress if upper(_attr("direction")) == "EGRESS"
 
 _gcp_disabled if _attr("disabled") == true
@@ -864,7 +887,7 @@ deny contains reason if {
 	"PC-004" in applicable_rules
 	some field, tags in _tag_values(_prior)
 	tags != null
-	not is_object(tags)
+	not _tags_readable(field, tags)
 	reason := sprintf("PC-004: %s %s prior_state.%s is masked or is not a map; cannot prove the resource is unprotected", [_type, _address, field])
 }
 

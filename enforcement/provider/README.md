@@ -34,7 +34,7 @@ test fixture. The fields this package reads are marked.
   "requires_replace": ["bucket"],
   "prior_state": {...},                             // read: tags of the resource as it exists (PC-004); required for delete and replace; null on create
   "planned_state": {...},                           // read: what the provider will apply; required for create, update and replace; null on delete
-  "config": {...},                                  // read: stands in for planned values that are still unknown
+  "config": {...},                                  // read: every argument the author set; stands in for planned values that are still unknown
   "changes": [{"path": "acl", "before": "private", "after": "public-read", "unknown": false}],
   "unknown_paths": ["arn"],                         // read: a list of strings; null or absent reads as none
   "sensitive_paths": ["secret"],                    // not read: a masked value is recognised by its marker
@@ -65,11 +65,11 @@ same run (`ingress.0.security_groups`), a computed `grantee.0.display_name`. Nor
 an egress, outbound, deny or disabled rule. A `null` or absent attribute that is *not* listed is the
 provider default and is judged as such (no `acl` is private, no `ingress` is no ingress).
 
-A provider also reports an argument nobody set as unknown when it computes it: `acl` of a new
+A provider also lists an argument nobody set when it computes the value: `acl` of a new
 `aws_s3_bucket`, `ingress` of a new `aws_security_group`, `security_rule` of a new
-`azurerm_network_security_group`. The document does not tell the two apart, so the gate denies.
-Stating the value makes it known (`acl: private`; `ingress: []` too, which also tells the AWS provider
-to remove rules that separate rule resources added).
+`azurerm_network_security_group`. `config` tells the two apart. It holds every argument the author
+set, so an unknown attribute that is absent or `null` there was set by nobody and is judged as the
+provider default. A document without a `config` object cannot show it, and the gate denies.
 
 ## Output: the decision
 
@@ -108,13 +108,13 @@ framework-map validator read this package like any other. `decision` is the cont
   `direction`, `access` or `type` that the provider requires, is denied with `cannot evaluate`.
 - A flag whose safe value is `true` (the four S3 public-access-block protections) is denied when
   it is absent or unknown, not only when it is `false`.
-- A rule whose governing attribute is unknown at plan time (its path is in `unknown_paths`) is
-  denied with `PC-00n: <type> <address> cannot evaluate: <attribute> unknown at plan time`. The
+- A rule whose governing attribute the author set and is unknown at plan time (its path is in
+  `unknown_paths`, and `config` holds it or is missing) is denied with `PC-00n: <type> <address> cannot evaluate: <attribute> unknown at plan time`. The
   `governing_attributes` table in the package names them per rule and resource type: `acl` and
   `access_control_policy` for PC-001; `ingress`, the rule CIDR fields, `direction` / `access` /
   source prefixes, and the GCP `direction` / `disabled` / `allow` / source fields for PC-003.
-  A `null` or absent attribute that is not listed as unknown is the provider default and is
-  judged normally.
+  A `null` or absent attribute that is not listed as unknown, or that nobody set, is the provider
+  default and is judged normally; a `google_compute_firewall` without `direction` is `INGRESS`.
 - A rule that cannot see what it needs never turns a deny into an allow. A masked tag can
   satisfy a presence check (PC-005) but cannot satisfy a value check. On a replace or delete,
   PC-004 denies a masked `protected` tag, a tag map that is masked or is not a map, and a
@@ -130,9 +130,9 @@ single list of rule ids, titles, resource types and actions, and is what `evalua
 | Id | Resource types | Actions | Denies when |
 |---|---|---|---|
 | PC-000 | any | any | `kind` is not `provider_change`; `version` is not 1; `action` is not one of create, update, replace, delete, no-op; `resource_type` is missing or empty; `planned_state` is missing or empty on create, update, replace; `prior_state` is missing or empty on delete, replace; `unknown_paths` is not a list of strings |
-| PC-001 | `aws_s3_bucket`, `aws_s3_bucket_acl` | create, update, replace | `acl` is `public-read`, `public-read-write` or `authenticated-read`; or an `access_control_policy` grant names the AllUsers or AuthenticatedUsers group; or `acl` / `access_control_policy` is unknown at plan time, masked or of the wrong type |
+| PC-001 | `aws_s3_bucket`, `aws_s3_bucket_acl` | create, update, replace | `acl` is `public-read`, `public-read-write` or `authenticated-read`; or an `access_control_policy` (`aws_s3_bucket_acl`) or `grant` (`aws_s3_bucket`) names the AllUsers or AuthenticatedUsers group; or one of them is set and unknown at plan time, masked or of the wrong type |
 | PC-002 | `aws_s3_bucket_public_access_block` | create, update, replace | any of `block_public_acls`, `block_public_policy`, `ignore_public_acls`, `restrict_public_buckets` is false, absent or unknown (one reason per flag) |
-| PC-003 | `aws_security_group` and `aws_default_security_group` (inline `ingress`), `aws_security_group_rule` (`type: ingress`), `aws_vpc_security_group_ingress_rule` (`cidr_ipv4` / `cidr_ipv6`), `azurerm_network_security_rule` and the inline `security_rule` blocks of `azurerm_network_security_group` (`direction: Inbound`, `access: Allow`, source `*`, `Internet`, `0.0.0.0/0` or `::/0` in `source_address_prefix` or `source_address_prefixes`), `google_compute_firewall` (not EGRESS, not disabled, `allow` is non-empty, and `source_ranges` holds a world CIDR or none of `source_ranges`, `source_tags`, `source_service_accounts` is set, which GCP treats as `0.0.0.0/0`) | create, update, replace | ingress is open to `0.0.0.0/0` or `::/0` in any spelling (a prefix length of 0); or the governing attribute (`ingress`, `security_rule`, the CIDR fields, direction / access / sources) is unknown at plan time, masked, of the wrong type, or required and missing |
+| PC-003 | `aws_security_group` and `aws_default_security_group` (inline `ingress`), `aws_security_group_rule` (`type: ingress`), `aws_vpc_security_group_ingress_rule` (`cidr_ipv4` / `cidr_ipv6`), `azurerm_network_security_rule` and the inline `security_rule` blocks of `azurerm_network_security_group` (`direction: Inbound`, `access: Allow`, source `*`, `Internet`, `0.0.0.0/0` or `::/0` in `source_address_prefix` or `source_address_prefixes`), `google_compute_firewall` (not EGRESS, not disabled, `allow` is non-empty, and `source_ranges` holds a world CIDR or none of `source_ranges`, `source_tags`, `source_service_accounts` is set, which GCP treats as `0.0.0.0/0`) | create, update, replace | ingress is open to `0.0.0.0/0` or `::/0` in any spelling (a prefix length of 0), or to halves of it (`0.0.0.0/1`, `2000::/3`); or the governing attribute (`ingress`, `security_rule`, the CIDR fields, direction / access / sources) is set and unknown at plan time, masked, of the wrong type, or required and missing |
 | PC-004 | any | replace, delete | a tag argument of `prior_state` (`tags`, `tags_all`, `labels`, `effective_labels`, `resource_labels`, the `tag` blocks of an Auto Scaling group, Cloud SQL `settings.user_labels`, GKE `node_config.resource_labels`) carries `protected` = `"true"` (case-insensitive key and value, boolean `true` accepted), or carries a masked (`"__SENSITIVE__"`) `protected` value, or cannot be read |
 | PC-005 | the `taggable_resource_types` set (AWS `tags` / `tags_all`, Azure `tags`, GCP `labels`) | create, update, replace | `owner` or `environment` is absent or empty across the tag arguments named in PC-004 of the effective resource (keys matched case-insensitively; one reason per missing tag) |
 | PC-006 | `aws_iam_user_login_profile`, `aws_iam_user` | create | an `aws_iam_user_login_profile` is created, or an `aws_iam_user` is created with a non-empty `login_profile` in its config |

@@ -116,6 +116,59 @@ test_unknown_paths_must_be_a_list_of_strings if {
 	}
 }
 
+# `config` holds every argument the author set. One it does not hold is computed by the provider: the acl of a new
+# bucket, the ingress of a new security group, the rules of a new network security group.
+test_unknown_attribute_nobody_set_is_the_provider_default if {
+	cases := [
+		["aws_s3_bucket", "acl"], ["aws_s3_bucket", "grant"], ["aws_security_group", "ingress"],
+		["azurerm_network_security_group", "security_rule"], ["aws_vpc_security_group_ingress_rule", "cidr_ipv6"],
+	]
+	every c in cases {
+		doc := object.union(_create(c[0], {c[1]: null}), {"unknown_paths": ["id", c[1]]})
+		_allowed(object.union(doc, {"config": {"tags": _tags}}))
+		_allowed(object.union(doc, {"config": {"tags": _tags, c[1]: null}}))
+
+		# the author set it, or nobody can tell
+		_denied(object.union(doc, {"config": {"tags": _tags, c[1]: "x"}}), sprintf("%s unknown at plan time", [c[1]]))
+		every config in [null, "x", []] {
+			_denied(object.union(doc, {"config": config}), sprintf("%s unknown at plan time", [c[1]]))
+		}
+		_denied(doc, sprintf("%s unknown at plan time", [c[1]]))
+	}
+}
+
+# GCP: no direction is INGRESS, whether the provider lists it as unknown or not
+_firewall(ranges) := {"allow": [{"protocol": "tcp"}], "source_ranges": ranges}
+
+test_gcp_firewall_without_direction_is_judged_as_ingress if {
+	every extra in [{}, {"unknown_paths": ["direction"], "config": _firewall(["x"])}] {
+		_denied(object.union(_create("google_compute_firewall", _firewall(["0.0.0.0/0"])), extra), "from the whole internet")
+		_allowed(object.union(_create("google_compute_firewall", _firewall(["10.0.0.0/8"])), extra))
+	}
+}
+
+# PC-001 reads the grant blocks of the bucket itself too
+test_bucket_grant_to_everyone_is_denied if {
+	every group in ["AllUsers", "AuthenticatedUsers"] {
+		_denied(_create("aws_s3_bucket", {"grant": [{"type": "Group", "permissions": ["READ"], "uri": concat("", ["http://acs.amazonaws.com/groups/global/", group])}]}), "grants public access through an ACL grant")
+	}
+	_denied(_create("aws_s3_bucket", {"grant": "__SENSITIVE__"}), "grant is masked")
+	_denied(_create("aws_s3_bucket", {"grant": [{"uri": "__SENSITIVE__"}]}), "grant grantee uri is masked")
+	_allowed(_create("aws_s3_bucket", {"grant": [{"type": "CanonicalUser", "permissions": ["FULL_CONTROL"], "id": "abc", "uri": ""}, {"type": "Group", "permissions": ["WRITE"], "uri": "http://acs.amazonaws.com/groups/s3/LogDelivery"}]}))
+	partly := _create("aws_s3_bucket", {"grant": [{"type": "CanonicalUser", "permissions": ["READ"], "id": null}]})
+	_allowed(object.union(partly, {"config": partly.planned_state, "unknown_paths": ["grant.0.id"]}))
+	_denied(object.union(partly, {"config": partly.planned_state, "unknown_paths": ["grant.0.uri"]}), "grant unknown at plan time")
+}
+
+# A tag key written twice ended the decision in an evaluation error.
+_twice(second) := [{"key": "protected", "value": "false"}, {"key": "protected", "value": second}]
+
+test_auto_scaling_tag_written_twice if {
+	_allowed(_doc("aws_autoscaling_group", "delete", {"planned_state": null, "prior_state": {"tag": _twice("no")}}))
+	_denied(_doc("aws_autoscaling_group", "delete", {"planned_state": null, "prior_state": {"tag": _twice("true")}}), "is tagged protected=true")
+	_allowed(_doc("aws_autoscaling_group", "create", {"planned_state": {"tag": [{"key": "Owner", "value": "a"}, {"key": "Owner", "value": "b"}, {"key": "Environment", "value": "test"}]}}))
+}
+
 test_unknown_path_in_either_notation_is_denied if {
 	state := {"ingress": [{"from_port": 22, "to_port": 22, "cidr_blocks": null}]}
 	every path in ["ingress", "ingress[0]", "ingress.0", "ingress[0].cidr_blocks", "ingress.0.cidr_blocks", "ingress[0].ipv6_cidr_blocks[1]", "ingress[\"a\"].cidr_blocks"] {
@@ -148,6 +201,9 @@ test_world_open_ingress_in_every_shape_is_denied if {
 		["azurerm_network_security_rule", _azure({"direction": "inbound", "access": "allow", "source_address_prefix": "INTERNET"})],
 		["azurerm_network_security_group", {"security_rule": [_azure({}), _azure({"source_address_prefixes": ["::/0"]})]}],
 		["google_compute_firewall", {"allow": [{"protocol": "tcp"}], "source_ranges": ["::0/0"]}],
+		["aws_security_group", {"ingress": [{"cidr_blocks": ["0.0.0.0/1", "128.0.0.0/1"]}]}],
+		["aws_vpc_security_group_ingress_rule", {"cidr_ipv6": "2000::/3"}],
+		["azurerm_network_security_rule", _azure({"source_address_prefixes": ["0.0.0.0/1", "128.0.0.0/1"]})],
 	] {
 		_denied(_create(c[0], c[1]), "from the whole internet")
 	}
@@ -156,7 +212,7 @@ test_world_open_ingress_in_every_shape_is_denied if {
 test_scoped_rules_are_allowed if {
 	every c in [
 		["aws_default_security_group", {"ingress": []}],
-		["aws_security_group", {"ingress": {"cidr_blocks": ["10.0.0.0/8"], "ipv6_cidr_blocks": null}}],
+		["aws_security_group", {"ingress": {"cidr_blocks": ["10.0.0.0/8", "192.0.2.0/31"], "ipv6_cidr_blocks": null}}],
 		["azurerm_network_security_rule", _azure({})],
 		["azurerm_network_security_group", {"security_rule": [_azure({}), _azure({"access": "Deny", "source_address_prefix": "*"})]}],
 		["azurerm_network_security_group", {"security_rule": null}],
