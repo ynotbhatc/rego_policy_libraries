@@ -88,6 +88,8 @@ import rego.v1
 # is neither passed nor not applicable, however many findings it has. control_results lists the 25 controls in the
 # standard's order with status pass | fail | evidence_missing | evidence_invalid | not_applicable. compliant means: the
 # standard applies and is declared, the ISMS attestation is true, no finding, and at least one control passed.
+# When every control passed and a finding belongs to no control (the declaration, an attestation, an unknown id), one
+# control counts as failed: a report that is not compliant never states 0 failed (failed_control_ids is then empty).
 #
 # OPA endpoint: POST http://<host>:8182/v1/data/iso_27018_2025/main/compliance_report
 
@@ -324,6 +326,15 @@ compliant if {
 	count(passed_ids) > 0
 }
 
+# A report that is not compliant has at least one failed control. A finding that belongs to no control (an unrecognised
+# category, level, role or entity type, a missing programme fact) leaves the verdict of the controls it scopes open,
+# so one of the controls that passed on their own evidence is counted as failed.
+_unattributed := 1 if {
+	not compliant
+	count(failed_control_ids) == 0
+	count(passed_ids) > 0
+} else := 0
+
 compliance_report := {
 	"framework": "ISO/IEC 27018:2025 Annex A — PII protection in public clouds acting as PII processors (delta on ISO/IEC 27001 / 27002:2022)",
 	"framework_key": "iso_27018_2025",
@@ -339,8 +350,8 @@ compliance_report := {
 	"base_isms_attested": isms_in_place,
 	"compliant": compliant,
 	"total_controls": count(index.order),
-	"passed_controls": count(passed_ids),
-	"failed_controls": count(failed_control_ids),
+	"passed_controls": count(passed_ids) - _unattributed,
+	"failed_controls": count(failed_control_ids) + _unattributed,
 	"not_applicable_controls": count(not_applicable_ids),
 	"failed_control_ids": failed_control_ids,
 	"not_applicable_ids": not_applicable_ids,

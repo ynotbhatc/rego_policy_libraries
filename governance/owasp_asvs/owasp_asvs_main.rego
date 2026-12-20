@@ -73,6 +73,8 @@ import rego.v1
 # every requirement in scope in the standard's order with status pass | fail | evidence_missing | evidence_invalid |
 # not_applicable. chapter_results summarises per chapter. compliant means: a valid level, no finding, and at least one
 # requirement passed.
+# When every control passed and a finding belongs to no control (the declaration, an attestation, an unknown id), one
+# control counts as failed: a report that is not compliant never states 0 failed (failed_control_ids is then empty).
 #
 # OPA endpoint: POST http://<host>:8182/v1/data/owasp_asvs/main/compliance_report
 
@@ -286,6 +288,15 @@ compliant if {
 	count(passed_ids) > 0
 }
 
+# A report that is not compliant has at least one failed control. A finding that belongs to no control (an unrecognised
+# category, level, role or entity type, a missing programme fact) leaves the verdict of the controls it scopes open,
+# so one of the controls that passed on their own evidence is counted as failed.
+_unattributed := 1 if {
+	not compliant
+	count(failed_control_ids) == 0
+	count(passed_ids) > 0
+} else := 0
+
 compliance_report := {
 	"framework": "OWASP Application Security Verification Standard (ASVS) 5.0.0",
 	"framework_key": "owasp_asvs",
@@ -298,8 +309,8 @@ compliance_report := {
 	"assessed_level": assessed_level,
 	"compliant": compliant,
 	"total_controls": count(in_scope),
-	"passed_controls": count(passed_ids),
-	"failed_controls": count(failed_control_ids),
+	"passed_controls": count(passed_ids) - _unattributed,
+	"failed_controls": count(failed_control_ids) + _unattributed,
 	"not_applicable_controls": count(not_applicable_ids),
 	"failed_control_ids": failed_control_ids,
 	"not_applicable_ids": not_applicable_ids,

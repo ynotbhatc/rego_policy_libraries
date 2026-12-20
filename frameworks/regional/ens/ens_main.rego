@@ -118,6 +118,8 @@ import rego.v1
 # order with status pass | fail | evidence_missing | evidence_invalid | not_applicable and the reinforcements required. group_results and
 # family_results summarise. programme_results lists the organisation-level facts; they are not counted in total_controls but block
 # compliant. compliant means: a valid category, no finding, and at least one measure passed.
+# When every control passed and a finding belongs to no control (the declaration, an attestation, an unknown id), one
+# control counts as failed: a report that is not compliant never states 0 failed (failed_control_ids is then empty).
 #
 # OPA endpoint: POST http://<host>:8182/v1/data/ens/main/compliance_report
 
@@ -551,6 +553,15 @@ compliant if {
 	count(passed_ids) > 0
 }
 
+# A report that is not compliant has at least one failed control. A finding that belongs to no control (an unrecognised
+# category, level, role or entity type, a missing programme fact) leaves the verdict of the controls it scopes open,
+# so one of the controls that passed on their own evidence is counted as failed.
+_unattributed := 1 if {
+	not compliant
+	count(failed_control_ids) == 0
+	count(passed_ids) > 0
+} else := 0
+
 compliance_report := {
 	"framework": "Esquema Nacional de Seguridad (ENS), Real Decreto 311/2022, Anexo II",
 	"framework_key": "ens",
@@ -562,8 +573,8 @@ compliance_report := {
 	"assessed_category": assessed_category,
 	"compliant": compliant,
 	"total_controls": count(in_scope),
-	"passed_controls": count(passed_ids),
-	"failed_controls": count(failed_control_ids),
+	"passed_controls": count(passed_ids) - _unattributed,
+	"failed_controls": count(failed_control_ids) + _unattributed,
 	"not_applicable_controls": count(not_applicable_ids),
 	"failed_control_ids": failed_control_ids,
 	"not_applicable_ids": not_applicable_ids,
