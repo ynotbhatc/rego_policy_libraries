@@ -8,7 +8,7 @@ the second not. LibraryTest runs it over the real modules and asserts that the i
 the cases and that none of them is excused; it does not ask whether they still pass, so it stays true when the
 modules are repaired.
 """
-import os, pathlib, shutil, sys, tempfile, types, unittest
+import contextlib, io, json, os, pathlib, re, shutil, subprocess, sys, tempfile, types, unittest
 from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -177,6 +177,107 @@ class ProbeValueTest(unittest.TestCase):
         self.assertEqual(shapes.rows_read(refs, ("other",), ir.ANY, ir.document), [])
 
 
+class MoreInputsTest(unittest.TestCase):
+    def test_an_unknown_text_is_tried_only_where_the_code_compares_the_fact(self):
+        fx = {"m": {"impact": "low", "owner": "someone", "cfg": {"on": True}}}
+        got = specs(fx, enumerated=lambda p, v: v == "low")
+        self.assertEqual(got["unknown:m.impact"]["m"]["impact"], shapes.UNKNOWN)
+        self.assertNotIn("unknown:m.owner", got)
+        self.assertEqual(got["empty:m.cfg"]["m"]["cfg"], {})
+
+    def test_an_allowed_update_gives_a_delete_and_a_replace(self):
+        update = {"action": "update", "prior_state": {"a": 1}}
+        got = shapes.request_variants([(("p", "ok"), update)], [update, {"action": "delete"}, {"action": "replace"}])
+        self.assertEqual([(c, d["action"]) for c, d in got], [(("p", "ok~delete"), "delete"), (("p", "ok~replace"), "replace")])
+        self.assertEqual(shapes.request_variants([(("p", "ok"), update)], [update]), [])     # no test knows the word
+
+    @unittest.skipUnless(HAVE_OPA, "needs OPA")
+    def test_the_values_the_code_holds_beside_a_fact(self):
+        src = '''
+package t.main
+import rego.v1
+bad_states := {"expired", "revoked"}
+is_bad(s) if s in bad_states
+v contains "state" if is_bad(input.cert.state)
+v contains "port" if { some r in input.rules; r.port == 22 }
+v contains sprintf("a long message about %v", [input.other]) if input.other == "x"
+now := time.now_ns()
+allow if { count(v) == 0; now > 0 }
+'''
+        scan = ir.Scan({"t": ir.parse_sources({"t": src})["t"]}).run()
+        graph = ir.rule_graph(scan)
+        code = ir.CodeValues(scan, graph)
+        readers = code.readers((("t", "main"), "allow"))
+        self.assertLessEqual({"expired", "revoked"}, set(code.beside(readers, ("cert", "state"))))
+        self.assertIn(22, code.beside(readers, ("rules", ir.ANY, "port")))
+        self.assertNotIn(22, code.beside(readers, ("cert", "state")))
+        self.assertEqual(shapes.code_values("ok", ["ok", "expired", 22]), [("a value the code names", "expired")])
+        self.assertTrue(ir.reads_clock(scan, graph, (("t", "main"), "allow")))
+        self.assertFalse(ir.reads_clock(scan, graph, (("t", "main"), "v")))
+
+    def test_the_clock_of_the_gates_is_a_wednesday_noon(self):
+        import datetime
+        for day in range(8):
+            now = 1766188800 + day * 86400 + 3600
+            t = bad.working_hour(now) // 10**9
+            d = datetime.datetime.fromtimestamp(t, datetime.timezone.utc)
+            self.assertEqual((d.weekday(), d.hour), (2, 12))
+            self.assertLess(now - t, 8 * 86400)
+
+
+class CeilingTest(unittest.TestCase):
+    FACTS = {"a.main": {"x.y", "x.z"}, "b.main": {"k"}}
+
+    def scope(self, *names):
+        s = bad.Scope(names)
+        return s
+
+    def test_more_and_fewer_and_gone_are_errors(self):
+        scope = self.scope("a.main", "b.main", "c.main")
+        self.assertEqual(bad.check_ceilings({"a.main": 2, "b.main": 1}, self.FACTS, scope), [])
+        self.assertIn("ceiling 1", bad.check_ceilings({"a.main": 1, "b.main": 1}, self.FACTS, scope)[0])
+        self.assertIn("lower it", bad.check_ceilings({"a.main": 3, "b.main": 1}, self.FACTS, scope)[0])
+        self.assertIn("ceiling 0", bad.check_ceilings({"a.main": 2}, self.FACTS, scope)[0])
+        self.assertIn("lower it", bad.check_ceilings({"a.main": 2, "b.main": 1, "c.main": 1}, self.FACTS, scope)[0])
+        self.assertIn("no entrypoint", bad.check_ceilings({"a.main": 2, "b.main": 1, "gone": 1}, self.FACTS, scope)[0])
+
+    def test_a_partial_run_judges_its_own_packages(self):
+        scope = self.scope("a.main")
+        scope.all = False
+        self.assertEqual(bad.check_ceilings({"a.main": 2, "b.main": 9, "gone": 1}, {"a.main": {"x", "y"}}, scope), [])
+        scope.library = {"a.main", "b.main"}
+        self.assertEqual(len(bad.check_ceilings({"a.main": 2, "b.main": 9, "gone": 1}, {"a.main": {"x", "y"}}, scope)), 1)
+
+    def test_the_file_is_lowered_and_never_raised(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / "c.txt"
+            scope = self.scope("a.main", "b.main")
+            bad.lower_ceilings({}, self.FACTS, scope, f)
+            self.assertEqual(bad.read_ceilings(f), {})
+            bad.lower_ceilings({}, self.FACTS, scope, f, up=True)
+            self.assertEqual(bad.read_ceilings(f), {"a.main": 2, "b.main": 1})
+            bad.lower_ceilings(bad.read_ceilings(f), {"a.main": {"x.y"}, "b.main": {"k", "l"}}, scope, f)
+            self.assertEqual(bad.read_ceilings(f), {"a.main": 1, "b.main": 1})
+
+    def test_facts_are_counted_once_whatever_the_damage(self):
+        got = bad.unscored_facts({("a", "null:r[0].x"): "", ("a", "drop:r[3].x@l2"): "", ("a", "boolno:y"): ""})
+        self.assertEqual(got, {"a": {"r[].x", "y"}})
+
+
+class ChangedPackagesTest(unittest.TestCase):
+    WHERE = {"benchmarks/x/main/m.rego": "x.main", "benchmarks/x/s.rego": "x.s", "frameworks/y/y.rego": "y", "frameworks/y/z/z.rego": "y.z"}
+
+    def test_files_to_packages(self):
+        read = {"tests/t.rego": "import data.y.z", "frameworks/y/tests/fixtures/a/input.json": ""}.get
+        pk = lambda *f: bad.packages_of(f, self.WHERE, read)  # noqa: E731
+        self.assertEqual(pk("frameworks/y/z/z.rego"), {"y.z"})
+        self.assertEqual(pk("benchmarks/x/main/m.rego"), {"x.main"})
+        self.assertEqual(pk("tests/t.rego"), {"y.z"})
+        self.assertEqual(pk("frameworks/y/tests/fixtures/a/input.json"), {"y"})
+        self.assertEqual(pk("benchmarks/x/s.rego"), {"x.s", "x.main"})        # the report of its module
+        self.assertEqual(pk("README.md"), set())
+
+
 class GateVerdictTest(unittest.TestCase):
     def test_a_decision_is_read_by_its_key(self):
         e = "corporate/git_approval/decision"
@@ -263,12 +364,15 @@ v contains "no systems" if count(object.get(input, "systems", [])) == 0
 v contains "system without mfa" if { some s in input.systems; s.mfa == false }
 v contains "impact" if { some t in input.types; t.impact == "" }
 v contains "types" if count(object.get(input, "types", [])) == 0
+v contains "old password" if { some a in input.accounts; a.has_password == true; a.max_days > 365 }
+v contains "no access point" if count(object.get(input, "points", [])) == 0
 compliance_report := {"compliant": count(v) == 0, "violations": [x | some x in v]}
 ''',
     "host/tests/test_main.rego": '''
 package host.main_test
 import rego.v1
-good := {"mounts": [{"path": "/tmp", "nodev": true}], "users": [{"tokens": [{"age_days": 5}]}],
+good := {"accounts": [{"has_password": true, "max_days": 90}], "points": ["EAP-1"],
+         "mounts": [{"path": "/tmp", "nodev": true}], "users": [{"tokens": [{"age_days": 5}]}],
          "systems": [{"mfa": true}], "types": [{"impact": "low"}]}
 ''',
     "host_ok/main.rego": '''
@@ -346,9 +450,73 @@ class HoleTest(unittest.TestCase):
         self.assertLessEqual({"null:mounts", "drop:users[0].tokens", "null:systems[0]", "null:types[0]",
                               "null:types[0].impact", "text:systems"}, got)
 
+    def test_a_fact_that_selects_and_a_row_that_only_counts(self):
+        got = {c: v for (p, c), v in self.r.failures.items() if p == "host.main"}
+        for c in ("null:accounts[0].has_password", "drop:accounts[0].has_password", "boolno:accounts[0].has_password"):
+            self.assertIn("hides another fact: accounts[0].max_days = 1000000000", got[c])
+        self.assertIn("an unreadable row counts as a row", got["null:points[0]"])
+
     def test_a_module_that_refuses_them_is_clean(self):
         self.assertEqual({c: v for (p, c), v in self.r.failures.items() if p == "host_ok.main" and ":" in c}, {})
         self.assertGreater(len(ids(self.r.cases, "host_ok.main")), 60)
+
+
+@unittest.skipUnless(HAVE_OPA, "needs OPA")
+class RedShardTest(unittest.TestCase):
+    """A hole turns exactly one CI shard red, and one red shard turns the required check red."""
+
+    def test_one_hole_fails_one_shard(self):
+        holes = {k: v for k, v in HOLES.items() if k.startswith(("provider/", "host_ok/"))}
+        eps = ["provider/main/compliance_report", "host_ok/main/compliance_report"]
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d).resolve()
+            for name, text in holes.items():
+                f = root / "lib" / name
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text(text)
+            refs = [f"host_ok.main {c}: the toy module reads a text where a boolean belongs as a missing fact"
+                    for c in ("refs_str_false", "refs_str_true", "refs_str_no", "no_input")]
+            (root / "accepted.txt").write_text("\n".join(refs) + "\n")
+            codes = []
+            for i in range(1, bad.CI_SHARDS + 1):
+                with mock.patch.object(bad, "ROOT", root), mock.patch.object(bad, "TREES", ["lib"]), \
+                        mock.patch.object(bad, "_PACKAGES", None), mock.patch.object(bad, "ACCEPTED", root / "accepted.txt"), \
+                        mock.patch.object(bad, "PENDING", root / "none"), mock.patch.object(bad, "UNSCORED_CEILING", root / "ceilings"), \
+                        mock.patch.object(bad, "KNOWN", root / "none"), mock.patch.object(bad, "SECTION_KNOWN", root / "none"), \
+                        mock.patch.object(bad, "check_ceilings", lambda *a: []), mock.patch.object(bad, "MIN_ENTRYPOINTS", 2), \
+                        mock.patch.object(bad, "MIN_GATES", 0), mock.patch.object(bad, "SHARD_MIN_CASES", (0,) * bad.CI_SHARDS), \
+                        mock.patch.object(bad.nodata, "entrypoints", lambda: eps), \
+                        mock.patch.object(sys, "argv", ["x", "--check", "--shard", f"{i}/{bad.CI_SHARDS}"]), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    codes.append(bad.main())
+        red = next(i for i in range(1, bad.CI_SHARDS + 1) if bad.in_shard(eps[0], (i, bad.CI_SHARDS)))
+        self.assertEqual(codes, [int(i == red) for i in range(1, bad.CI_SHARDS + 1)])
+
+    def test_the_required_check_needs_every_shard(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("needs PyYAML")
+        wf = yaml.safe_load((ROOT / ".github" / "workflows" / "opa-test.yml").read_text())
+        job, gate = wf["jobs"]["validate"], wf["jobs"]["validate-all"]
+        self.assertEqual((gate["name"], gate["needs"], gate["if"]), ("Check and Test Rego Policies", "validate", "always()"))
+        self.assertNotIn("continue-on-error", str(wf["jobs"]["validate"]))
+        for result, code in (("success", 0), ("failure", 1), ("cancelled", 1), ("skipped", 1)):
+            script = gate["steps"][0]["run"].replace("${{ needs.validate.result }}", result)
+            self.assertEqual(subprocess.run(["bash", "-e", "-c", script], capture_output=True).returncode, code)
+        shards = {f"harness-{i}" for i in range(1, bad.CI_SHARDS + 1)}
+        m = job["strategy"]["matrix"]
+        for event, old in (("pull_request", False), ("push", False), ("schedule", True)):
+            legs = {(o, p) for o in choose(m["opa"], event) for p in m["part"]} - {
+                (x["opa"], x["part"]) for x in choose(m["exclude"], event)}
+            self.assertLessEqual({("1.23.2", s) for s in shards}, legs, event)
+            self.assertEqual({p for o, p in legs if o == "1.10.0" and p.startswith("harness")}, shards if old else set(), event)
+
+
+def choose(expression, event):
+    """`${{ fromJSON(github.event_name == 'X' && 'A' || 'B') }}` for one event."""
+    name, yes, no = re.fullmatch(r"\$\{\{ fromJSON\(github.event_name == '(\w+)' && '(.*)' \|\| '(.*)'\) \}\}", expression).groups()
+    return json.loads(yes if event == name else no)
 
 
 @unittest.skipUnless(HAVE_OPA, "needs OPA")

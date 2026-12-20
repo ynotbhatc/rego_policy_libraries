@@ -237,10 +237,15 @@ The script's docstring is the full description; what a contributor needs:
   object with its content flipped, unknown, emptied, or as another test of the module has it, so a failing test
   input makes the check sharper). If that passes too, the fixture does not depend on the fact. The case is then not counted when the module's own
   report shows the fact feeds advisory output only (`unscored`), or when another all-pass fixture depends on
-  the fact and fails the mutation (`scoped`). Otherwise, on the primary fixture, it stays a failure and its
-  detail says `inert`: add the fixture that reads the fact, or take the unread field out of the fixture. (On a
-  further fixture the same finding is printed as `unread` and is not a failure; for a list, object or text below
-  the top-level fields it is printed as `undecided`.)
+  the fact and fails the mutation (`scoped`). Otherwise it is an *unscored fact*: not a failure, but counted
+  per package under a ceiling in
+  [`scripts/bad_input_unscored_ceiling.txt`](scripts/bad_input_unscored_ceiling.txt) that only goes down. A package
+  over its ceiling fails the check: score the fact, add the fixture that reads it, or take it out of the fixture.
+  A package under it fails too: run `--only <package> --lower-ceilings` and commit the file with the fix. A new
+  module whose fixture holds facts it only reports needs `--raise-ceilings`, and the pull request says why.
+- **A fact that selects must be readable.** The check also damages one fact and gives a fact beside it an honestly
+  bad value: when `has_password: null` takes a user out of the password-age check, the detail says `hides another
+  fact`. The same holds for a row that only counts: `[null]` is not one access point.
 - **Two lists, never the same case in both.**
   [`scripts/bad_input_known_failures.txt`](scripts/bad_input_known_failures.txt) (framework entrypoints) and
   [`scripts/bad_input_section_known_failures.txt`](scripts/bad_input_section_known_failures.txt) (section
@@ -254,6 +259,12 @@ The script's docstring is the full description; what a contributor needs:
   or a file in this repository). An accepted entry whose case no longer fails, or no longer exists, fails the
   check, so the list cannot outlive what it describes. Check the file's form without running OPA with
   `python3 scripts/check_bad_input_fails.py --lint-accepted`.
+- Fail-open behaviour that is documented and waits for the owner's decision is in
+  [`scripts/bad_input_pending_decision.txt`](scripts/bad_input_pending_decision.txt), in the form of the accepted
+  list. Do not add to it without the owner.
+- **Quick local run:** `python3 scripts/check_bad_input_fails.py --base origin/main --check` runs only the packages
+  whose policy, test or fixture files differ from `origin/main` (uncommitted changes included), with the report of
+  their module directory. Packages elsewhere that import a changed one are not in it; CI always runs everything.
 - `--only <package> --verbose` prints, for one module, the fixtures used, every known entry that still fails,
   and every accepted and excused case with its reason.
 

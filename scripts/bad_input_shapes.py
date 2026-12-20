@@ -11,17 +11,20 @@ from __future__ import annotations
 import json
 
 MARK = "unreadable"      # the text put where an object, a list or a row belongs, and the unknown value of a string
+UNKNOWN = "banana"       # a text no enumeration holds
+RATINGS = {"low", "moderate", "medium", "high", "critical", "very low", "very high"}      # enumerated wherever they stand
 MISSING = object()
 
 # families added by this module. `path` is the node that is damaged; for the add* families it is an empty list.
-#   text      the node replaced by a text                        empty     a list element replaced by {}
+#   text      the node replaced by a text                        empty     an object, or a row of a list, replaced by {}
+#   unknown   a text the code compares with, replaced by a text no enumeration holds
 #   object    a list as an object: its one row itself, or        blank     a text in a list replaced by ""
 #             {"0": row, "1": row}                                addnull / addtext / addempty
 #   bare      a list of one scalar as that scalar                          null, a text or {} put into an empty list
 #   list      an object wrapped in a one-element list
 RESHAPES = ("object", "bare", "list")
 ROW_FAMILIES = {"addnull": None, "addtext": MARK, "addempty": {}}
-FAMILIES = ("text", "empty", "blank") + RESHAPES + tuple(ROW_FAMILIES)
+FAMILIES = ("text", "empty", "blank", "unknown") + RESHAPES + tuple(ROW_FAMILIES)
 
 
 def collapse(path):
@@ -69,8 +72,8 @@ def damage(fx, family, path, v):
     """The fixture with one structural family applied at `path` (v is the value there); None if not one of ours."""
     if family in ROW_FAMILIES:
         return put(fx, path, [ROW_FAMILIES[family]])
-    if family in ("text", "empty", "blank"):
-        return put(fx, path, {"text": MARK, "empty": {}, "blank": ""}[family])
+    if family in ("text", "empty", "blank", "unknown"):
+        return put(fx, path, {"text": MARK, "empty": {}, "blank": "", "unknown": UNKNOWN}[family])
     if family in RESHAPES:
         return put(fx, path, reshape(family, v))
     return None
@@ -104,12 +107,13 @@ def signature(row):
     return tuple(sorted(row)) if isinstance(row, dict) else type(row).__name__
 
 
-def structural_specs(fx, readable, is_meta, first_fields=(), skip=lambda p: False):
+def structural_specs(fx, readable, is_meta, first_fields=(), skip=lambda p: False, enumerated=lambda p, v: False):
     """[(family, path)]: the damage tried on the containers, the rows and the text leaves of one fixture.
       readable(path)  False when the module cannot name the node (it is not tried)
       is_meta(key)    report metadata: never dropped or nulled
       first_fields    paths whose drop / null the caller already has
       skip(path)      True for a node an earlier fixture holds with the same value
+      enumerated(path, text)   True when the code compares the fact with this very text: an unknown one is tried
     One place (collapse) is damaged once, at its first index in document order."""
     out, seen = [], {("drop", collapse(p)) for p in first_fields} | {("null", collapse(p)) for p in first_fields}
 
@@ -132,6 +136,8 @@ def structural_specs(fx, readable, is_meta, first_fields=(), skip=lambda p: Fals
             add("text", p)
             if isinstance(v, dict):
                 add("list", p)
+                if v and not meta:
+                    add("empty", p)
         if isinstance(v, list):
             if not v:
                 for f in ROW_FAMILIES:
@@ -153,6 +159,8 @@ def structural_specs(fx, readable, is_meta, first_fields=(), skip=lambda p: Fals
         if isinstance(p[-1], str) and readable(p) and not skip(p) and not is_meta(p[-1]):
             add("drop", p)
             add("null", p)
+            if enumerated(p, v):
+                add("unknown", p)
     return list(dict.fromkeys(out))
 
 
@@ -248,6 +256,17 @@ def rows_read(refs, path, any_, document):
     return [document(keyed, leaf) if keyed else leaf for leaf in (False, True, MARK)]
 
 
+def code_values(v, literals, cap=12):
+    """[(name, value)]: the literals the code holds beside a text or a number, as values of that fact."""
+    if isinstance(v, str):
+        got = [x for x in literals if isinstance(x, str) and x != v]
+    elif is_num(v):
+        got = [x for x in literals if is_num(x) and x != v]
+    else:
+        got = []
+    return [("a value the code names", x) for x in got[:cap]]
+
+
 class Contrasts:
     """Values the module's test inputs hold, by place: index once, look up per fact."""
 
@@ -272,6 +291,27 @@ class Contrasts:
         got = [(len(k), k, x) for k, x in self.at.get(collapse(path), {}).items()
                if k != here and (type(x) is type(v) or (v is None and x is not None))]
         return [x for _, _, x in sorted(got, key=lambda t: t[:2])[:self.cap]]
+
+
+REQUEST_KEY = ("action", "operation")
+REQUESTS = {"update": ("delete", "replace"), "UPDATE": ("DELETE",)}
+
+
+def request_variants(fixtures, inputs):
+    """[(candidate, document)]: each allowed update as a delete and as a replace, for the words the module's own test
+    inputs use at that place. The document is a fixture only if the gate allows it."""
+    used = {}
+    for d in inputs:
+        for p, v in text_leaves(d):
+            if p[-1] in REQUEST_KEY:
+                used.setdefault(collapse(p), set()).add(v)
+    out = []
+    for (pkg, name), d in fixtures:
+        for p, v in text_leaves(d):
+            for w in REQUESTS.get(v, ()):
+                if w in used.get(collapse(p), ()):
+                    out.append(((pkg, f"{name}~{w.lower()}"), put(d, p, w)))
+    return out
 
 
 def carries_mark(v):
