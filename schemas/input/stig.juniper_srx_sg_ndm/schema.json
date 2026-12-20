@@ -646,36 +646,6 @@
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "health-monitor": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-       "type": "object",
-       "properties": {
-        "falling-threshold": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "number",
-         "x-type-source": "fixture",
-         "examples": [
-          74
-         ]
-        },
-        "interval": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "number",
-         "x-type-source": "fixture",
-         "examples": [
-          300
-         ]
-        },
-        "rising-threshold": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "number",
-         "x-type-source": "fixture",
-         "examples": [
-          75
-         ]
-        }
-       }
-      },
       "v3": {
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
@@ -1237,41 +1207,6 @@
        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
-        "authentication-key": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "array",
-         "x-type-source": "fixture",
-         "items": {
-          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-          "type": "object",
-          "properties": {
-           "name": {
-            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-            "type": "number",
-            "x-type-source": "fixture",
-            "examples": [
-             1
-            ]
-           },
-           "type": {
-            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-            "type": "string",
-            "x-type-source": "fixture",
-            "examples": [
-             "sha256"
-            ]
-           },
-           "value": {
-            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-            "type": "string",
-            "x-type-source": "fixture",
-            "examples": [
-             "$9$placeholder"
-            ]
-           }
-          }
-         }
-        },
         "server": {
          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
          "type": "array",
@@ -1280,14 +1215,6 @@
           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
           "type": "object",
           "properties": {
-           "key": {
-            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-            "type": "number",
-            "x-type-source": "fixture",
-            "examples": [
-             1
-            ]
-           },
            "name": {
             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
             "type": "string",
@@ -1311,25 +1238,6 @@
            }
           }
          }
-        },
-        "trusted-key": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-         "type": "array",
-         "x-type-source": "fixture",
-         "items": {
-          "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-          "type": "number",
-          "x-type-source": "fixture",
-          "examples": [
-           1
-          ]
-         },
-         "examples": [
-          [
-           1,
-           2
-          ]
-         ]
         }
        }
       },
@@ -1416,25 +1324,16 @@
           },
           "ssh": {
            "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-           "type": "object",
-           "properties": {
-            "connection-limit": {
-             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-             "type": "number",
-             "x-type-source": "fixture",
-             "examples": [
-              1
-             ]
-            },
-            "rate-limit": {
-             "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-             "type": "number",
-             "x-type-source": "fixture",
-             "examples": [
-              4
-             ]
-            }
-           }
+           "type": "array",
+           "x-type-source": "fixture",
+           "items": {
+            "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+           },
+           "examples": [
+            [
+             null
+            ]
+           ]
           }
          }
         },
@@ -1552,14 +1451,6 @@
             [
              "v2"
             ]
-           ]
-          },
-          "rate-limit": {
-           "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-           "type": "number",
-           "x-type-source": "fixture",
-           "examples": [
-            4
            ]
           },
           "root-login": {
@@ -2017,10 +1908,6 @@
   "config.snmp.v3[\"notify-filter\"][].oid",
   "config.snmp.v3[\"notify-filter\"][].oid[].include",
   "config.snmp.v3[\"notify-filter\"][].oid[].name",
-  "config.snmp[\"health-monitor\"]",
-  "config.snmp[\"health-monitor\"].interval",
-  "config.snmp[\"health-monitor\"][\"falling-threshold\"]",
-  "config.snmp[\"health-monitor\"][\"rising-threshold\"]",
   "config.system",
   "config.system.archival",
   "config.system.archival.configuration",
@@ -2055,21 +1942,13 @@
   "config.system.login[\"retry-options\"][\"tries-before-disconnect\"]",
   "config.system.ntp",
   "config.system.ntp.server",
-  "config.system.ntp.server[].key",
   "config.system.ntp.server[].name",
   "config.system.ntp.server[].prefer",
-  "config.system.ntp[\"authentication-key\"]",
-  "config.system.ntp[\"authentication-key\"][].name",
-  "config.system.ntp[\"authentication-key\"][].type",
-  "config.system.ntp[\"authentication-key\"][].value",
-  "config.system.ntp[\"trusted-key\"]",
   "config.system.rng",
   "config.system.rng[\"hmac-drbg\"]",
   "config.system.services",
   "config.system.services.netconf",
   "config.system.services.netconf.ssh",
-  "config.system.services.netconf.ssh[\"connection-limit\"]",
-  "config.system.services.netconf.ssh[\"rate-limit\"]",
   "config.system.services.netconf[\"rfc-compliant\"]",
   "config.system.services.ssh",
   "config.system.services.ssh.ciphers",
@@ -2080,7 +1959,6 @@
   "config.system.services.ssh[\"key-exchange\"]",
   "config.system.services.ssh[\"no-tcp-forwarding\"]",
   "config.system.services.ssh[\"protocol-version\"]",
-  "config.system.services.ssh[\"rate-limit\"]",
   "config.system.services.ssh[\"root-login\"]",
   "config.system.syslog",
   "config.system.syslog.archive",

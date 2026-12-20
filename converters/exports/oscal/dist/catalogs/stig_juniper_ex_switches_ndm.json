@@ -984,7 +984,7 @@
        {
         "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000360_stmt",
         "name": "statement",
-        "prose": "The Juniper EX switch must be configured to end all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to "
+        "prose": "The Juniper EX switch must be configured to end all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to fulfill mission requirements."
        }
       ],
       "class": "security"
@@ -1017,7 +1017,7 @@
        {
         "id": "stig_juniper_ex_switches_ndm-JUEX-NM-000370_stmt",
         "name": "statement",
-        "prose": "The Juniper device must be configured to only allow authorized administrators to view or change the device configuration, system files, and other files stored either in the device or on removable media (such as a flash d"
+        "prose": "The Juniper device must be configured to only allow authorized administrators to view or change the device configuration, system files, and other files stored either in the device or on removable media (such as a flash drive)."
        }
       ],
       "class": "security"

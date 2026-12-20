@@ -8,6 +8,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed — Juniper STIGs: what the rules cannot read
+
+- **A value of a kind the rules cannot read leaves every rule Open and names the path.** An SNMP community, a root password
+  hash or a BGP neighbor in the wrong container could hide its finding. The table of readable kinds is now derived from the
+  rules by the generator, which stops when it meets a reader it cannot classify. A value no rule reads does not matter.
+- **Deactivated or empty statements no longer count as configured** (filter terms, IDP actions, DDoS protection, NTP keys,
+  classifiers, route filters), and a clear-text MD5 key stored under its id is found.
+- **`class-of-service interfaces` is read as `display json` prints it**; that form gave false findings.
+- **Rule titles are complete.** 43 titles in seven modules were cut at 220 characters.
+- **Not readable:** the output of `export-format json verbose`. Every rule stays Open.
+- **The modules evaluate faster, and their tests take seconds instead of minutes on OPA 1.10.0.** The exhaustive damage
+  sweeps run in `scripts/tests/test_juniper_shapes.py`.
+
 ### Changed — read first: a control nobody assessed is not counted as passed
 
 - **The verdict was right and the score was not.** With no usable facts, 112 of 1,136 report entry points said "not

@@ -3051,20 +3051,6 @@
                }
               }
              },
-             "mac-table-size": {
-              "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-              "type": "object",
-              "properties": {
-               "limit": {
-                "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
-                "type": "number",
-                "x-type-source": "fixture",
-                "examples": [
-                 1000
-                ]
-               }
-              }
-             },
              "vpls-id": {
               "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
               "type": "number",
@@ -4539,8 +4525,6 @@
   "config[\"routing-instances\"].instance[].protocols.vpls",
   "config[\"routing-instances\"].instance[].protocols.vpls[\"interface-mac-limit\"]",
   "config[\"routing-instances\"].instance[].protocols.vpls[\"interface-mac-limit\"].limit",
-  "config[\"routing-instances\"].instance[].protocols.vpls[\"mac-table-size\"]",
-  "config[\"routing-instances\"].instance[].protocols.vpls[\"mac-table-size\"].limit",
   "config[\"routing-instances\"].instance[].protocols.vpls[\"vpls-id\"]",
   "config[\"routing-instances\"].instance[].protocols[\"igmp-snooping\"]",
   "config[\"routing-instances\"].instance[].protocols[\"igmp-snooping\"].vlan",
