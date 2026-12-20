@@ -243,7 +243,7 @@ _ident_ok(v) if {
 # rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
 # string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
 # them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
-_value_list_keys := {"address", "authentication-order", "code-point", "code-points", "destination-address", "destination-prefix-list", "dscp", "export", "group-policy", "icmp-type", "import", "import-rib", "infinity", "interface", "list", "member", "neighbor", "neighbor-policy", "next-hop", "prefix", "prefix-list", "prefix-list-item", "protocol", "protocol-version", "rip", "route-filter", "rp-register-policy", "source-address", "source-address-filter", "source-prefix-list", "traffic-type", "trusted-key", "ttl-except"}
+_value_list_keys := {"address", "as-path", "authentication-order", "code-point", "code-points", "destination-address", "destination-prefix-list", "dscp", "export", "group-policy", "icmp-type", "import", "import-rib", "infinity", "input", "input-list", "interface", "list", "local", "member", "neighbor", "neighbor-policy", "next-hop", "prefix", "prefix-list", "prefix-list-item", "protocol", "protocol-version", "rip", "route-filter", "rp-register-policy", "source-address", "source-address-filter", "source-prefix-list", "traffic-type", "trusted-key", "ttl-except"}
 
 _unreadable_paths contains _cfg_path(p, i) if {
 	is_object(input.config)

@@ -216,7 +216,7 @@ _ident_ok(v) if {
 # rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
 # string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
 # them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
-_value_list_keys := {"authentication-order", "destination-address", "member", "proposals", "protocol-version", "source-address", "trusted-key"}
+_value_list_keys := {"authentication-order", "destination-address", "input-list", "member", "proposals", "protocol-version", "source-address", "trusted-key"}
 
 _unreadable_paths contains _cfg_path(p, i) if {
 	is_object(input.config)

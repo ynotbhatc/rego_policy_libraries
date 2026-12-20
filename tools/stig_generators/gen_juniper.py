@@ -89,12 +89,28 @@ VALUE_LIST_HELPERS = ("_rt_items", "_rt_addrs", "_rt_excepts", "_rt_eff_items", 
 VALUE_LIST_EXTRA = ("trusted-key", "authentication-order", "member", "source-address", "destination-address")
 
 
+def value_list_helpers(core_text):
+    """VALUE_LIST_HELPERS and every function of the module that hands its own `path` (or `k`) argument on to one of them,
+    directly or through another: derived, so a new wrapper cannot be forgotten."""
+    funcs = {}
+    for m in re.finditer(r"^(_\w+)\(([^)\n]*)\)(.*?)(?=^\S|\Z)", core_text, re.M | re.S):
+        funcs.setdefault(m[1], []).append(([x.strip() for x in m[2].split(",")], m[3]))
+    found = set(VALUE_LIST_HELPERS)
+    while True:
+        new = {f for f, defs in funcs.items() if f not in found for params, body in defs
+               if any(re.search(re.escape(h) + r"\([^\n]*\b" + re.escape(x) + r"\b", body)
+                      for h in found for x in params if x in ("path", "k", "key", "p"))}
+        if not new:
+            return sorted(found)
+        found |= new
+
+
 def value_list_keys(core_text):
     """The keys the rules read as lists of values: the LAST key of every literal path given to a list helper, and a
     literal key given alone (_rt_addrs(t, "source-address")). Keys that only lead to another key (family, inet, bgp,
     protocols ...) are containers, not value lists: a valueless statement ([null]) is valid under them."""
     keys = set(VALUE_LIST_EXTRA)
-    for h in VALUE_LIST_HELPERS:
+    for h in value_list_helpers(core_text):
         for m in re.finditer(re.escape(h) + r"\(([^\n]*)", core_text):
             args = m.group(1)
             for br in re.findall(r"\[([^\]]*)\]", args):
