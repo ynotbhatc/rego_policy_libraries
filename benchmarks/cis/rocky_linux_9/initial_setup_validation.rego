@@ -235,6 +235,15 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 	e.current_value != null
 ]
 
+# A row without a parameter name may be the row of any parameter, so the list is then no evidence for one of them and no
+# other field stands in for it.
+sysctl_rows_readable if object.get(input, ["sysctl_parameters", "analysis"], null) == null
+
+sysctl_rows_readable if {
+	is_array(input.sysctl_parameters.analysis)
+	every e in input.sysctl_parameters.analysis { text_collected(e.parameter) }
+}
+
 # CURRENT.pol: a global hash/sign line, or a scoped one outside the legacy-interop scopes, that enables SHA1
 sha1_legacy_scope(k) if regex.match(`(?i)^(hash|sign)@(rpm|dnssec|smime|pkcs12)`, k)
 

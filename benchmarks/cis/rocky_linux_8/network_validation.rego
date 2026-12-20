@@ -235,6 +235,15 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 	e.current_value != null
 ]
 
+# A row without a parameter name may be the row of any parameter, so the list is then no evidence for one of them and no
+# other field stands in for it.
+sysctl_rows_readable if object.get(input, ["sysctl_parameters", "analysis"], null) == null
+
+sysctl_rows_readable if {
+	is_array(input.sysctl_parameters.analysis)
+	every e in input.sysctl_parameters.analysis { text_collected(e.parameter) }
+}
+
 virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
 
 # The interfaces decide whether a zone is in scope, so every zone must report them as a list of names; an empty list
@@ -498,6 +507,7 @@ violations contains "3.2.6: not met — tipc kernel module must be blocked from 
 default e_3_3_1_1 := false
 
 e_3_3_1_1 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.ip_forward")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.ip_forward"] != null
 }
@@ -522,6 +532,7 @@ violations contains "3.3.1.1: not met — net.ipv4.ip_forward must be explicitly
 default e_3_3_1_2 := false
 
 e_3_3_1_2 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.forwarding")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.forwarding"] != null
 }
@@ -546,6 +557,7 @@ violations contains "3.3.1.2: not met — net.ipv4.conf.all.forwarding must be e
 default e_3_3_1_3 := false
 
 e_3_3_1_3 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.default.forwarding")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.default.forwarding"] != null
 }
@@ -570,6 +582,7 @@ violations contains "3.3.1.3: not met — net.ipv4.conf.default.forwarding must 
 default e_3_3_1_4 := false
 
 e_3_3_1_4 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.send_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.send_redirects"] != null
 }
@@ -594,6 +607,7 @@ violations contains "3.3.1.4: not met — net.ipv4.conf.all.send_redirects must 
 default e_3_3_1_5 := false
 
 e_3_3_1_5 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.default.send_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.default.send_redirects"] != null
 }
@@ -618,6 +632,7 @@ violations contains "3.3.1.5: not met — net.ipv4.conf.default.send_redirects m
 default e_3_3_1_6 := false
 
 e_3_3_1_6 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.icmp_ignore_bogus_error_responses")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.icmp_ignore_bogus_error_responses"] != null
 }
@@ -642,6 +657,7 @@ violations contains "3.3.1.6: not met — net.ipv4.icmp_ignore_bogus_error_respo
 default e_3_3_1_7 := false
 
 e_3_3_1_7 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.icmp_echo_ignore_broadcasts")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.icmp_echo_ignore_broadcasts"] != null
 }
@@ -666,6 +682,7 @@ violations contains "3.3.1.7: not met — net.ipv4.icmp_echo_ignore_broadcasts m
 default e_3_3_1_8 := false
 
 e_3_3_1_8 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.accept_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.accept_redirects"] != null
 }
@@ -690,6 +707,7 @@ violations contains "3.3.1.8: not met — net.ipv4.conf.all.accept_redirects mus
 default e_3_3_1_9 := false
 
 e_3_3_1_9 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.default.accept_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.default.accept_redirects"] != null
 }
@@ -714,6 +732,7 @@ violations contains "3.3.1.9: not met — net.ipv4.conf.default.accept_redirects
 default e_3_3_1_10 := false
 
 e_3_3_1_10 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.secure_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.secure_redirects"] != null
 }
@@ -738,6 +757,7 @@ violations contains "3.3.1.10: not met — net.ipv4.conf.all.secure_redirects mu
 default e_3_3_1_11 := false
 
 e_3_3_1_11 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.default.secure_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.default.secure_redirects"] != null
 }
@@ -762,6 +782,7 @@ violations contains "3.3.1.11: not met — net.ipv4.conf.default.secure_redirect
 default e_3_3_1_12 := false
 
 e_3_3_1_12 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.rp_filter")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.rp_filter"] != null
 }
@@ -786,6 +807,7 @@ violations contains "3.3.1.12: not met — net.ipv4.conf.all.rp_filter must be e
 default e_3_3_1_13 := false
 
 e_3_3_1_13 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.default.rp_filter")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.default.rp_filter"] != null
 }
@@ -810,6 +832,7 @@ violations contains "3.3.1.13: not met — net.ipv4.conf.default.rp_filter must 
 default e_3_3_1_14 := false
 
 e_3_3_1_14 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.accept_source_route")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.accept_source_route"] != null
 }
@@ -834,6 +857,7 @@ violations contains "3.3.1.14: not met — net.ipv4.conf.all.accept_source_route
 default e_3_3_1_15 := false
 
 e_3_3_1_15 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.default.accept_source_route")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.default.accept_source_route"] != null
 }
@@ -858,6 +882,7 @@ violations contains "3.3.1.15: not met — net.ipv4.conf.default.accept_source_r
 default e_3_3_1_16 := false
 
 e_3_3_1_16 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.all.log_martians")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.all.log_martians"] != null
 }
@@ -882,6 +907,7 @@ violations contains "3.3.1.16: not met — net.ipv4.conf.all.log_martians must b
 default e_3_3_1_17 := false
 
 e_3_3_1_17 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.conf.default.log_martians")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.conf.default.log_martians"] != null
 }
@@ -906,6 +932,7 @@ violations contains "3.3.1.17: not met — net.ipv4.conf.default.log_martians mu
 default e_3_3_1_18 := false
 
 e_3_3_1_18 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv4.tcp_syncookies")) > 0
 	input.sysctl_parameters.persisted["net.ipv4.tcp_syncookies"] != null
 }
@@ -930,6 +957,7 @@ violations contains "3.3.1.18: not met — net.ipv4.tcp_syncookies must be expli
 default e_3_3_2_1 := false
 
 e_3_3_2_1 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv6.conf.all.forwarding")) > 0
 	input.sysctl_parameters.persisted["net.ipv6.conf.all.forwarding"] != null
 }
@@ -962,6 +990,7 @@ violations contains "3.3.2.1: not met — net.ipv6.conf.all.forwarding must be e
 default e_3_3_2_2 := false
 
 e_3_3_2_2 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv6.conf.default.forwarding")) > 0
 	input.sysctl_parameters.persisted["net.ipv6.conf.default.forwarding"] != null
 }
@@ -994,6 +1023,7 @@ violations contains "3.3.2.2: not met — net.ipv6.conf.default.forwarding must 
 default e_3_3_2_3 := false
 
 e_3_3_2_3 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv6.conf.all.accept_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv6.conf.all.accept_redirects"] != null
 }
@@ -1026,6 +1056,7 @@ violations contains "3.3.2.3: not met — net.ipv6.conf.all.accept_redirects mus
 default e_3_3_2_4 := false
 
 e_3_3_2_4 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv6.conf.default.accept_redirects")) > 0
 	input.sysctl_parameters.persisted["net.ipv6.conf.default.accept_redirects"] != null
 }
@@ -1058,6 +1089,7 @@ violations contains "3.3.2.4: not met — net.ipv6.conf.default.accept_redirects
 default e_3_3_2_5 := false
 
 e_3_3_2_5 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv6.conf.all.accept_source_route")) > 0
 	input.sysctl_parameters.persisted["net.ipv6.conf.all.accept_source_route"] != null
 }
@@ -1090,6 +1122,7 @@ violations contains "3.3.2.5: not met — net.ipv6.conf.all.accept_source_route 
 default e_3_3_2_6 := false
 
 e_3_3_2_6 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv6.conf.default.accept_source_route")) > 0
 	input.sysctl_parameters.persisted["net.ipv6.conf.default.accept_source_route"] != null
 }
@@ -1122,6 +1155,7 @@ violations contains "3.3.2.6: not met — net.ipv6.conf.default.accept_source_ro
 default e_3_3_2_7 := false
 
 e_3_3_2_7 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv6.conf.all.accept_ra")) > 0
 	input.sysctl_parameters.persisted["net.ipv6.conf.all.accept_ra"] != null
 }
@@ -1154,6 +1188,7 @@ violations contains "3.3.2.7: not met — net.ipv6.conf.all.accept_ra must be ex
 default e_3_3_2_8 := false
 
 e_3_3_2_8 if {
+	sysctl_rows_readable
 	count(sysctl_running("net.ipv6.conf.default.accept_ra")) > 0
 	input.sysctl_parameters.persisted["net.ipv6.conf.default.accept_ra"] != null
 }

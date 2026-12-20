@@ -541,16 +541,16 @@ put("4.5.4", "hashing algorithm is SHA-512", all_of(_lu, rh("5.4.1.4", "hashing 
 put("4.6.1.1", "expiration is 365 days", rh("5.4.1.1", "password expiration"))
 # min_days in each user_group.shadow_entries record is new (the rhel_9 shape has max/warn/inactive)
 put("4.6.1.2", "minimum days between password changes", R.shadow_rule(
-    ["pam", "pass_min_days"], ['v >= 1'], 'num(u.min_days) >= 1', 1, 0, {"min_days": 1}))
+    ["pam", "pass_min_days"], ['v >= 1'], 'fnum(u.min_days) >= 1', 1, 0, {"min_days": 1}))
 put("4.6.1.3", "warning days is 7", rh("5.4.1.3", "warning days"))
 put("4.6.1.4", "inactive password lock is 30", R.shadow_rule(
-    ["pam", "inactive_days"], ['v >= 0', 'v <= 30'], 'num(u.inactive) >= 0; num(u.inactive) <= 30', 30, 45, {"inactive": 30}))
+    ["pam", "inactive_days"], ['v >= 0', 'v <= 30'], 'fnum(u.inactive) >= 0; fnum(u.inactive) <= 30', 30, 45, {"inactive": 30}))
 put("4.6.1.5", "last password change date", rh("5.4.1.6", "last password change"))
 put("4.6.2", "system accounts are secured", all_of(rh("5.4.2.7", "valid login shell"), rh("5.4.2.8", "are locked")))
 L["4.6.2"].hollow_ok = True
 put("4.6.3", "shell timeout", rh("5.4.3.2", "shell timeout"))
 put("4.6.4", "root account is GID 0", custom(
-    [f'{PA}root_gid != null'], [[f'num({PA}root_gid) == 0']], "pam.root_gid",
+    [f'is_number({PA}root_gid)'], [[f'fnum({PA}root_gid) == 0']], "pam.root_gid",
     {"pam": {"root_gid": 0}}, {"pam": {"root_gid": 10}}, reads=[["pam", "root_gid"]]))
 put("4.6.5", "default user umask", rh("5.4.3.4", "default user umask"))
 put("4.6.6", "root password is set", attest("root_password_set"))

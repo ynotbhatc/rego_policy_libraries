@@ -6,28 +6,32 @@ import data.cis_rhel9.acceptance_r3.l2 as good
 
 # Evidence a check cannot read: rows that are not objects or lack the field the check selects on, lists that are not
 # lists, a unit entry without a state. Such a row used to drop out of the check without a finding. Each case is the
-# only thing wrong with the module's all-pass host.
+# only thing wrong with the module's all-pass host, cut down to the facts the section reads.
 
-put(path, value) := json.patch(good, [{"op": "add", "path": path, "value": value}])
+put(facts, path, value) := json.patch(facts, [{"op": "add", "path": path, "value": value}])
 
 failed(vs, id) if {
 	some v in vs
 	startswith(v, sprintf("%s: ", [id]))
 }
 
+file_facts := json.filter(good, ["attest/suid_sgid_files_reviewed", "critical_files", "sticky_bit", "ungrouped_files", "unowned_files", "world_writable"])
+
 # a row without a file name may be the row of any of the files 7.1.1 to 7.1.10 read
 test_critical_file_rows if {
 	every row in [null, "/etc/passwd", {}, {"file": null, "exists": true}, {"file": " ", "exists": true}] {
-		vs := data.cis_rhel9.file_permissions.violations with input as put("/critical_files/analysis/-", row)
+		vs := data.cis_rhel9.file_permissions.violations with input as put(file_facts, "/critical_files/analysis/-", row)
 		count([v | some v in vs; contains(v, ": evidence missing — critical_files.analysis[")]) == 10
 		failed(vs, "7.1.1")
 		failed(vs, "7.1.10")
 	}
 }
 
+service_facts := json.filter(good, ["attest/listening_services_approved", "chronyd", "gui", "mta", "packages/autofs", "packages/avahi", "packages/bind", "packages/cockpit-ws", "packages/cups", "packages/cyrus-imapd", "packages/dhcp-server", "packages/dnsmasq", "packages/dovecot", "packages/ftp", "packages/httpd", "packages/net-snmp", "packages/nfs-utils", "packages/nginx", "packages/openldap-clients", "packages/rpcbind", "packages/rsync-daemon", "packages/samba", "packages/squid", "packages/telnet", "packages/telnet-server", "packages/tftp", "packages/tftp-server", "packages/vsftpd", "packages/xorg-x11-server-Xwayland", "packages/xorg-x11-server-common"])
+
 # Postfix prints inet_interfaces on every host it is installed on; elsewhere the listener list answers alone
 test_mta_interfaces if {
-	postfix := put("/packages/postfix", true)
+	postfix := put(service_facts, "/packages/postfix", true)
 	data.cis_rhel9.services.compliant with input as postfix
 	every bad in [null, ["all"], 25, true, ""] {
 		vs := data.cis_rhel9.services.violations with input as json.patch(postfix, [{"op": "add", "path": "/mta/inet_interfaces", "value": bad}])
@@ -35,34 +39,52 @@ test_mta_interfaces if {
 	}
 	vs := data.cis_rhel9.services.violations with input as json.remove(postfix, ["/mta/inet_interfaces"])
 	failed(vs, "2.1.19")
-	every other in [json.remove(good, ["/packages/postfix"]), put("/packages/postfix", false)] {
+	every other in [json.remove(service_facts, ["/packages/postfix"]), put(service_facts, "/packages/postfix", false)] {
 		data.cis_rhel9.services.compliant with input as json.remove(other, ["/mta/inet_interfaces"])
 		unreadable := data.cis_rhel9.services.violations with input as json.patch(other, [{"op": "add", "path": "/mta/inet_interfaces", "value": ["all"]}])
 		failed(unreadable, "2.1.19")
 	}
 }
 
+sysctl_doc(rows) := {"sysctl_parameters": {"analysis": rows, "persisted": {"kernel.yama.ptrace_scope": "1"}}}
+
+# a row without a parameter name may be the row of the parameter, so no other entry or field answers for it
+test_unnamed_sysctl_rows if {
+	run := {"parameter": "kernel.yama.ptrace_scope", "current_value": "1"}
+	read := data.cis_rhel9.boot_security.violations with input as sysctl_doc([run])
+	not failed(read, "1.5.7")
+	every bad in [null, "kernel.yama.ptrace_scope", {}, {"parameter": null, "current_value": "0"}, {"current_value": "0"}] {
+		vs := data.cis_rhel9.boot_security.violations with input as sysctl_doc([run, bad])
+		some v in vs
+		startswith(v, "1.5.7: evidence missing")
+	}
+}
+
+zone_facts := json.filter(good, ["attest/firewalld_default_zone_drop", "attest/firewalld_loopback_source_traffic_configured", "attest/firewalld_loopback_traffic_configured", "attest/firewalld_services_ports_reviewed", "attest/ipv6_status_identified", "disabled_network_modules", "firewall", "packages/bluez", "packages/firewalld", "packages/iptables-services", "packages/ufw", "services/firewalld.service", "services/nftables.service", "sysctl_parameters", "wireless_interfaces"])
+
 # the interfaces decide whether a zone is in scope
 test_firewalld_zone_interfaces if {
-	zone := good.firewall.zones[0]
+	zone := zone_facts.firewall.zones[0]
 	every bad in [null, "eth0", {"0": "eth0"}, [null], [""], ["eth0", {}]] {
-		vs := data.cis_rhel9.network.violations with input as put("/firewall/zones/-", object.union(zone, {"interfaces": bad}))
+		vs := data.cis_rhel9.network.violations with input as put(zone_facts, "/firewall/zones/-", object.union(zone, {"interfaces": bad}))
 		some v in vs
 		startswith(v, "4.1.4: evidence missing")
 	}
 	every row in [null, "public", {}, object.remove(object.union(zone, {"target": "ACCEPT", "permanent_target": "ACCEPT"}), ["interfaces"])] {
-		vs := data.cis_rhel9.network.violations with input as put("/firewall/zones/-", row)
+		vs := data.cis_rhel9.network.violations with input as put(zone_facts, "/firewall/zones/-", row)
 		failed(vs, "4.1.4")
 	}
 
 	# a zone bound to sources only has no interface
-	data.cis_rhel9.network.compliant with input as put("/firewall/zones/-", object.union(zone, {"interfaces": []}))
+	data.cis_rhel9.network.compliant with input as put(zone_facts, "/firewall/zones/-", object.union(zone, {"interfaces": []}))
 }
+
+log_facts := json.filter(good, ["attest/journald_file_access_reviewed", "attest/journald_rotation_reviewed", "attest/logrotate_reviewed", "attest/rsyslog_logging_rules_reviewed", "attest/rsyslog_remote_host_configured", "attest/rsyslog_tls_ca_configured", "attest/rsyslog_tls_client_cert_configured", "journald", "log_file_permissions", "packages/rsyslog-gnutls", "packages/rsyslog-openssl", "rsyslog", "services/systemd-journal-remote.service", "services/systemd-journal-remote.socket"])
 
 test_log_file_rows if {
 	root_file := {"actual_mode": "0600", "actual_owner": "root", "actual_group": "root"}
 	every bad in [root_file, object.union(root_file, {"file": null}), object.union(root_file, {"file": ""}), null, "/var/log/messages"] {
-		vs := data.cis_rhel9.logging.violations with input as put("/log_file_permissions/analysis/-", bad)
+		vs := data.cis_rhel9.logging.violations with input as put(log_facts, "/log_file_permissions/analysis/-", bad)
 		failed(vs, "6.1.3.1")
 	}
 }

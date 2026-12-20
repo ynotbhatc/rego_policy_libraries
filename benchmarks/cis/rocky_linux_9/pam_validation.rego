@@ -235,6 +235,15 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 	e.current_value != null
 ]
 
+# A row without a parameter name may be the row of any parameter, so the list is then no evidence for one of them and no
+# other field stands in for it.
+sysctl_rows_readable if object.get(input, ["sysctl_parameters", "analysis"], null) == null
+
+sysctl_rows_readable if {
+	is_array(input.sysctl_parameters.analysis)
+	every e in input.sysctl_parameters.analysis { text_collected(e.parameter) }
+}
+
 # the mapper's pam.system_auth carries every collected PAM file under "=== <name> ===" headers;
 # system-auth is the part under its own header (the whole text when there are no headers)
 pam_system_auth_text := t if {

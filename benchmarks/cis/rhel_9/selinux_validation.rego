@@ -235,6 +235,15 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 	e.current_value != null
 ]
 
+# A row without a parameter name may be the row of any parameter, so the list is then no evidence for one of them and no
+# other field stands in for it.
+sysctl_rows_readable if object.get(input, ["sysctl_parameters", "analysis"], null) == null
+
+sysctl_rows_readable if {
+	is_array(input.sysctl_parameters.analysis)
+	every e in input.sysctl_parameters.analysis { text_collected(e.parameter) }
+}
+
 # configured mode (/etc/selinux/config SELINUX=): selinux.config_mode, else the mapper's ansible_selinux
 # helper rule: `not is_string(input.missing)` is undefined and never fires
 selinux_own_config_mode if is_string(input.selinux.config_mode)

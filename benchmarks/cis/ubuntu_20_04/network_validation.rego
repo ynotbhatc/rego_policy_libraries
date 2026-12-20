@@ -177,9 +177,8 @@ ipv6_violations contains msg if {
 	msg := sprintf("CIS 3.2.9: IPv6 router advertisements accepted on %s (rogue router risk)", [object.get(param, "parameter", "not collected")])
 }
 
-# CIS 3.3.2: Wireless interfaces on servers
+# CIS 3.3.2: Wireless interfaces on servers (a listed interface is a finding whatever the summary says)
 network_interface_violations contains msg if {
-	input.wireless_interfaces.has_wireless == true
 	some iface in input.wireless_interfaces.interfaces
 	msg := sprintf("CIS 3.3.2: Wireless interface detected on server: %s", [iface])
 }

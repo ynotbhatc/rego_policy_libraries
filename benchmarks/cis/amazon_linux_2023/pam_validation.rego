@@ -235,6 +235,15 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 	e.current_value != null
 ]
 
+# A row without a parameter name may be the row of any parameter, so the list is then no evidence for one of them and no
+# other field stands in for it.
+sysctl_rows_readable if object.get(input, ["sysctl_parameters", "analysis"], null) == null
+
+sysctl_rows_readable if {
+	is_array(input.sysctl_parameters.analysis)
+	every e in input.sysctl_parameters.analysis { text_collected(e.parameter) }
+}
+
 # ── helpers of the RHEL 9 checks reused here (pam) ──
 # the mapper's pam.system_auth carries every collected PAM file under "=== <name> ===" headers;
 # system-auth is the part under its own header (the whole text when there are no headers)
@@ -531,7 +540,7 @@ default p_4_6_1_2 := false
 p_4_6_1_2 if {
 	v := fnum(input.pam.pass_min_days)
 	v >= 1
-	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { num(u.min_days) >= 1 }
+	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { fnum(u.min_days) >= 1 }
 }
 
 violations contains "4.6.1.2: evidence missing — pam.pass_min_days/user_group.shadow_entries not collected" if not e_4_6_1_2
@@ -584,7 +593,7 @@ p_4_6_1_4 if {
 	v := fnum(input.pam.inactive_days)
 	v >= 0
 	v <= 30
-	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { num(u.inactive) >= 0; num(u.inactive) <= 30}
+	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { fnum(u.inactive) >= 0; fnum(u.inactive) <= 30}
 }
 
 violations contains "4.6.1.4: evidence missing — pam.inactive_days/user_group.shadow_entries not collected" if not e_4_6_1_4
@@ -669,13 +678,13 @@ violations contains "4.6.3: not met — default user shell timeout must be 900 s
 default e_4_6_4 := false
 
 e_4_6_4 if {
-	input.pam.root_gid != null
+	is_number(input.pam.root_gid)
 }
 
 default p_4_6_4 := false
 
 p_4_6_4 if {
-	num(input.pam.root_gid) == 0
+	fnum(input.pam.root_gid) == 0
 }
 
 violations contains "4.6.4: evidence missing — pam.root_gid not collected" if not e_4_6_4

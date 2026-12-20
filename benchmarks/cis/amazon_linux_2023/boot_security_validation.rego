@@ -235,6 +235,15 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 	e.current_value != null
 ]
 
+# A row without a parameter name may be the row of any parameter, so the list is then no evidence for one of them and no
+# other field stands in for it.
+sysctl_rows_readable if object.get(input, ["sysctl_parameters", "analysis"], null) == null
+
+sysctl_rows_readable if {
+	is_array(input.sysctl_parameters.analysis)
+	every e in input.sysctl_parameters.analysis { text_collected(e.parameter) }
+}
+
 # ── helpers of the RHEL 9 checks reused here (boot_security) ──
 # helper rules: `not is_boolean(input.missing)` is undefined and never fires
 rescue_auth_required_collected if is_boolean(input.boot_security.rescue_auth_required)
@@ -391,11 +400,13 @@ violations contains "1.4.1: not met — owner, group, and mode of bootloader con
 default e_1_5_1 := false
 
 e_1_5_1 if {
+	sysctl_rows_readable
 	count(sysctl_running("kernel.randomize_va_space")) > 0
 	input.sysctl_parameters.persisted["kernel.randomize_va_space"] != null
 }
 
 e_1_5_1 if {
+	sysctl_rows_readable
 	input.boot_security.aslr_value != null
 	input.sysctl_parameters.persisted["kernel.randomize_va_space"] != null
 }
@@ -426,6 +437,7 @@ violations contains "1.5.1: not met — address space layout randomization (ASLR
 default e_1_5_2 := false
 
 e_1_5_2 if {
+	sysctl_rows_readable
 	count(sysctl_running("kernel.yama.ptrace_scope")) > 0
 	input.sysctl_parameters.persisted["kernel.yama.ptrace_scope"] != null
 }

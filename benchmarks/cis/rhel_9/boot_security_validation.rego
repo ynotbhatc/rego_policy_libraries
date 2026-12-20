@@ -235,6 +235,15 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 	e.current_value != null
 ]
 
+# A row without a parameter name may be the row of any parameter, so the list is then no evidence for one of them and no
+# other field stands in for it.
+sysctl_rows_readable if object.get(input, ["sysctl_parameters", "analysis"], null) == null
+
+sysctl_rows_readable if {
+	is_array(input.sysctl_parameters.analysis)
+	every e in input.sysctl_parameters.analysis { text_collected(e.parameter) }
+}
+
 # helper rules: `not is_boolean(input.missing)` is undefined and never fires
 rescue_auth_required_collected if is_boolean(input.boot_security.rescue_auth_required)
 
@@ -437,6 +446,7 @@ violations contains "1.4.5: not met — systemd ability to spawn an interactive 
 default e_1_5_1 := false
 
 e_1_5_1 if {
+	sysctl_rows_readable
 	count(sysctl_running("fs.protected_hardlinks")) > 0
 	input.sysctl_parameters.persisted["fs.protected_hardlinks"] != null
 }
@@ -461,6 +471,7 @@ violations contains "1.5.1: not met — fs.protected_hardlinks must be explicitl
 default e_1_5_2 := false
 
 e_1_5_2 if {
+	sysctl_rows_readable
 	count(sysctl_running("fs.protected_symlinks")) > 0
 	input.sysctl_parameters.persisted["fs.protected_symlinks"] != null
 }
@@ -485,11 +496,13 @@ violations contains "1.5.2: not met — fs.protected_symlinks must be explicitly
 default e_1_5_3 := false
 
 e_1_5_3 if {
+	sysctl_rows_readable
 	count(sysctl_running("fs.suid_dumpable")) > 0
 	input.sysctl_parameters.persisted["fs.suid_dumpable"] != null
 }
 
 e_1_5_3 if {
+	sysctl_rows_readable
 	input.boot_security.core_dumps_disabled_sysctl != null
 	input.sysctl_parameters.persisted["fs.suid_dumpable"] != null
 }
@@ -520,11 +533,13 @@ violations contains "1.5.3: not met — fs.suid_dumpable must be explicitly conf
 default e_1_5_4 := false
 
 e_1_5_4 if {
+	sysctl_rows_readable
 	count(sysctl_running("kernel.dmesg_restrict")) > 0
 	input.sysctl_parameters.persisted["kernel.dmesg_restrict"] != null
 }
 
 e_1_5_4 if {
+	sysctl_rows_readable
 	input.boot_security.kernel_dmesg_restrict != null
 	input.sysctl_parameters.persisted["kernel.dmesg_restrict"] != null
 }
@@ -555,11 +570,13 @@ violations contains "1.5.4: not met — kernel.dmesg_restrict must be explicitly
 default e_1_5_5 := false
 
 e_1_5_5 if {
+	sysctl_rows_readable
 	count(sysctl_running("kernel.kptr_restrict")) > 0
 	input.sysctl_parameters.persisted["kernel.kptr_restrict"] != null
 }
 
 e_1_5_5 if {
+	sysctl_rows_readable
 	input.boot_security.kernel_kptr_restrict != null
 	input.sysctl_parameters.persisted["kernel.kptr_restrict"] != null
 }
@@ -590,11 +607,13 @@ violations contains "1.5.5: not met — kernel.kptr_restrict must be explicitly 
 default e_1_5_6 := false
 
 e_1_5_6 if {
+	sysctl_rows_readable
 	count(sysctl_running("kernel.randomize_va_space")) > 0
 	input.sysctl_parameters.persisted["kernel.randomize_va_space"] != null
 }
 
 e_1_5_6 if {
+	sysctl_rows_readable
 	input.boot_security.aslr_value != null
 	input.sysctl_parameters.persisted["kernel.randomize_va_space"] != null
 }
@@ -625,6 +644,7 @@ violations contains "1.5.6: not met — kernel.randomize_va_space must be explic
 default e_1_5_7 := false
 
 e_1_5_7 if {
+	sysctl_rows_readable
 	count(sysctl_running("kernel.yama.ptrace_scope")) > 0
 	input.sysctl_parameters.persisted["kernel.yama.ptrace_scope"] != null
 }

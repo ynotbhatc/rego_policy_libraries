@@ -1145,7 +1145,8 @@ for rid, pkg in [("5.3.1.1", "libpam-runtime"), ("5.3.1.2", "libpam-modules"), (
                  ("5.3.1.4", "cracklib-runtime")]:
     pk = ref(["packages", pkg])
     put(rid, "latest version of " + ("pam" if pkg == "libpam-runtime" else pkg), custom(
-        [f'is_boolean({pk})', 'is_array(input.pending_updates)'],
+        [f'is_boolean({pk})', 'is_array(input.pending_updates)',
+         'every p in input.pending_updates { text_collected(p) }'],
         [[f'{pk} == true', f'not {json.dumps(pkg)} in input.pending_updates']], f"packages.{pkg}/pending_updates",
         {"packages": {pkg: True}, "pending_updates": ["vim"]}, {"packages": {pkg: True}, "pending_updates": [pkg]},
         reads=[["packages", pkg], ["pending_updates"]]))

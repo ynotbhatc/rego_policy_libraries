@@ -262,6 +262,7 @@ default e_5_3_1_1 := false
 e_5_3_1_1 if {
 	is_boolean(input.packages.pam)
 	is_array(input.pending_updates)
+	every p in input.pending_updates { text_collected(p) }
 }
 
 default p_5_3_1_1 := false

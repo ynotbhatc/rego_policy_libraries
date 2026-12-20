@@ -335,6 +335,7 @@ default e_5_3_1_1 := false
 e_5_3_1_1 if {
 	is_boolean(input.packages["libpam-runtime"])
 	is_array(input.pending_updates)
+	every p in input.pending_updates { text_collected(p) }
 }
 
 default p_5_3_1_1 := false
@@ -358,6 +359,7 @@ default e_5_3_1_2 := false
 e_5_3_1_2 if {
 	is_boolean(input.packages["libpam-modules"])
 	is_array(input.pending_updates)
+	every p in input.pending_updates { text_collected(p) }
 }
 
 default p_5_3_1_2 := false
@@ -381,6 +383,7 @@ default e_5_3_1_3 := false
 e_5_3_1_3 if {
 	is_boolean(input.packages["libpam-pwquality"])
 	is_array(input.pending_updates)
+	every p in input.pending_updates { text_collected(p) }
 }
 
 default p_5_3_1_3 := false

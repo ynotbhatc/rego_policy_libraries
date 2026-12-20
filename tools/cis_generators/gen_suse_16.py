@@ -1051,7 +1051,8 @@ L["5.1.24"].passes = [['vals := [p[1] | some p in sshd_pairs; p[0] == "listenadd
 
 # 5.3 PAM (SUSE: pam-config managed /etc/pam.d/common-*; pwquality and faillock vendor files in /usr)
 L["5.3.1.1"] = custom(
-    ['is_boolean(input.packages.pam)', 'is_array(input.pending_updates)'],
+    ['is_boolean(input.packages.pam)', 'is_array(input.pending_updates)',
+     'every p in input.pending_updates { text_collected(p) }'],
     [['input.packages.pam == true', 'not "pam" in input.pending_updates']], "packages.pam/pending_updates",
     {"packages": {"pam": True}, "pending_updates": ["vim"]}, {"packages": {"pam": True}, "pending_updates": ["pam"]},
     reads=[["packages", "pam"], ["pending_updates"]])

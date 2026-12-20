@@ -275,12 +275,12 @@ def sysctl(param, allowed, ipv6=False, alias=None):
     per = ref([SP, "persisted", param])
     run_ok = f'every v in sysctl_running({p}) {{ v in {vals} }}'
     per_ok = f'sprintf("%v", [{per}]) in {vals}'
-    ev_alts = [[f'count(sysctl_running({p})) > 0', f'{per} != null']]
+    ev_alts = [['sysctl_rows_readable', f'count(sysctl_running({p})) > 0', f'{per} != null']]
     passes = [[f'count(sysctl_running({p})) > 0', run_ok, per_ok]]
     reads = [[SP, "analysis"], [SP, "persisted", param]]
     if alias:
         apath, acond = alias
-        ev_alts.append([f'{ref(apath)} != null', f'{per} != null'])
+        ev_alts.append(['sysctl_rows_readable', f'{ref(apath)} != null', f'{per} != null'])
         passes.append([f'count(sysctl_running({p})) == 0', acond, per_ok])
         reads.append(apath)
     run = [{"parameter": param, "current_value": allowed[0]}]
@@ -686,6 +686,15 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 	e.parameter == p
 	e.current_value != null
 ]
+
+# A row without a parameter name may be the row of any parameter, so the list is then no evidence for one of them and no
+# other field stands in for it.
+sysctl_rows_readable if object.get(input, ["sysctl_parameters", "analysis"], null) == null
+
+sysctl_rows_readable if {
+	is_array(input.sysctl_parameters.analysis)
+	every e in input.sysctl_parameters.analysis { text_collected(e.parameter) }
+}
 '''
 
 
