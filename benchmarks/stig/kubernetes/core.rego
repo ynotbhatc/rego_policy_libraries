@@ -3795,99 +3795,472 @@ status_r_cntr_k8_003340 := "Not_a_Finding" if r_cntr_k8_003340
 
 status_r_cntr_k8_003340 := "Open" if not r_cntr_k8_003340
 
-findings := [
-	finding_r_cntr_k8_000150,
-	finding_r_cntr_k8_000160,
-	finding_r_cntr_k8_000170,
-	finding_r_cntr_k8_000180,
-	finding_r_cntr_k8_000190,
-	finding_r_cntr_k8_000220,
-	finding_r_cntr_k8_000270,
-	finding_r_cntr_k8_000290,
-	finding_r_cntr_k8_000300,
-	finding_r_cntr_k8_000310,
-	finding_r_cntr_k8_000330,
-	finding_r_cntr_k8_000350,
-	finding_r_cntr_k8_000360,
-	finding_r_cntr_k8_000370,
-	finding_r_cntr_k8_000380,
-	finding_r_cntr_k8_000400,
-	finding_r_cntr_k8_000410,
-	finding_r_cntr_k8_000420,
-	finding_r_cntr_k8_000430,
-	finding_r_cntr_k8_000440,
-	finding_r_cntr_k8_000450,
-	finding_r_cntr_k8_000460,
-	finding_r_cntr_k8_000470,
-	finding_r_cntr_k8_000610,
-	finding_r_cntr_k8_000700,
-	finding_r_cntr_k8_000850,
-	finding_r_cntr_k8_000860,
-	finding_r_cntr_k8_000880,
-	finding_r_cntr_k8_000890,
-	finding_r_cntr_k8_000900,
-	finding_r_cntr_k8_000910,
-	finding_r_cntr_k8_000920,
-	finding_r_cntr_k8_000930,
-	finding_r_cntr_k8_000940,
-	finding_r_cntr_k8_000950,
-	finding_r_cntr_k8_000960,
-	finding_r_cntr_k8_001160,
-	finding_r_cntr_k8_001161,
-	finding_r_cntr_k8_001162,
-	finding_r_cntr_k8_001163,
-	finding_r_cntr_k8_001300,
-	finding_r_cntr_k8_001360,
-	finding_r_cntr_k8_001400,
-	finding_r_cntr_k8_001410,
-	finding_r_cntr_k8_001420,
-	finding_r_cntr_k8_001430,
-	finding_r_cntr_k8_001440,
-	finding_r_cntr_k8_001450,
-	finding_r_cntr_k8_001460,
-	finding_r_cntr_k8_001470,
-	finding_r_cntr_k8_001480,
-	finding_r_cntr_k8_001490,
-	finding_r_cntr_k8_001500,
-	finding_r_cntr_k8_001510,
-	finding_r_cntr_k8_001520,
-	finding_r_cntr_k8_001530,
-	finding_r_cntr_k8_001540,
-	finding_r_cntr_k8_001550,
-	finding_r_cntr_k8_001620,
-	finding_r_cntr_k8_002000,
-	finding_r_cntr_k8_002001,
-	finding_r_cntr_k8_002010,
-	finding_r_cntr_k8_002011,
-	finding_r_cntr_k8_002600,
-	finding_r_cntr_k8_002620,
-	finding_r_cntr_k8_002630,
-	finding_r_cntr_k8_002640,
-	finding_r_cntr_k8_002700,
-	finding_r_cntr_k8_002720,
-	finding_r_cntr_k8_003110,
-	finding_r_cntr_k8_003120,
-	finding_r_cntr_k8_003130,
-	finding_r_cntr_k8_003140,
-	finding_r_cntr_k8_003150,
-	finding_r_cntr_k8_003160,
-	finding_r_cntr_k8_003170,
-	finding_r_cntr_k8_003180,
-	finding_r_cntr_k8_003190,
-	finding_r_cntr_k8_003200,
-	finding_r_cntr_k8_003210,
-	finding_r_cntr_k8_003220,
-	finding_r_cntr_k8_003230,
-	finding_r_cntr_k8_003240,
-	finding_r_cntr_k8_003260,
-	finding_r_cntr_k8_003270,
-	finding_r_cntr_k8_003280,
-	finding_r_cntr_k8_003290,
-	finding_r_cntr_k8_003300,
-	finding_r_cntr_k8_003310,
-	finding_r_cntr_k8_003320,
-	finding_r_cntr_k8_003330,
-	finding_r_cntr_k8_003340,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "api_server" if {
+	v := input.api_server
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "api_server.audit_policy.rules" if {
+	v := input.api_server.audit_policy.rules
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "api_server.audit_policy.rules[]" if {
+	some v1 in input.api_server.audit_policy.rules
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "api_server.audit_policy.rules[]" if {
+	some v1 in input.api_server.audit_policy.rules
+	count(v1) == 0
+}
+
+_unreadable contains "api_server.encryption_config.resources[]" if {
+	some v1 in input.api_server.encryption_config.resources
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "api_server.encryption_config.resources[].providers" if {
+	some v1 in input.api_server.encryption_config.resources
+	not "providers" in object.keys(v1)
+}
+
+_unreadable contains "api_server.encryption_config.resources[].providers[]" if {
+	some v1 in input.api_server.encryption_config.resources
+	some v2 in v1.providers
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "api_server.encryption_config.resources[].providers[]" if {
+	some v1 in input.api_server.encryption_config.resources
+	some v2 in v1.providers
+	trim_space(v2) == ""
+}
+
+_unreadable contains "api_server.encryption_config.resources[].resources" if {
+	some v1 in input.api_server.encryption_config.resources
+	v := v1.resources
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "api_server.encryption_config.resources[].resources" if {
+	some v1 in input.api_server.encryption_config.resources
+	not "resources" in object.keys(v1)
+}
+
+_unreadable contains "api_server.encryption_config.resources[].resources[]" if {
+	some v1 in input.api_server.encryption_config.resources
+	some v2 in v1.resources
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "api_server.encryption_config.resources[].resources[]" if {
+	some v1 in input.api_server.encryption_config.resources
+	some v2 in v1.resources
+	trim_space(v2) == ""
+}
+
+_unreadable contains "api_server.flags" if {
+	v := input.api_server.flags
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "api_server.flags" if {
+	count(input.api_server.flags) == 0
+}
+
+_unreadable contains "api_server.flags[]" if {
+	some v1 in input.api_server.flags
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "api_server.flags[]" if {
+	some v1 in input.api_server.flags
+	trim_space(v1) == ""
+}
+
+_unreadable contains "api_server.flags[][]" if {
+	some v1 in input.api_server.flags
+	some v2 in v1
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "api_server.flags[][]" if {
+	some v1 in input.api_server.flags
+	some v2 in v1
+	trim_space(v2) == ""
+}
+
+_unreadable contains "cluster" if {
+	v := input.cluster
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "cluster.images[]" if {
+	some v1 in input.cluster.images
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "cluster.images[]" if {
+	some v1 in input.cluster.images
+	trim_space(v1) == ""
+}
+
+_unreadable contains "cluster.version" if {
+	v := input.cluster.version
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "cluster.version[]" if {
+	some v1 in input.cluster.version
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "cluster.version[]" if {
+	some v1 in input.cluster.version
+	trim_space(v1) == ""
+}
+
+_unreadable contains "controller_manager" if {
+	v := input.controller_manager
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "controller_manager.flags" if {
+	v := input.controller_manager.flags
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "controller_manager.flags[]" if {
+	some v1 in input.controller_manager.flags
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "controller_manager.flags[]" if {
+	some v1 in input.controller_manager.flags
+	trim_space(v1) == ""
+}
+
+_unreadable contains "etcd.flags[]" if {
+	some v1 in input.etcd.flags
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "etcd.flags[]" if {
+	some v1 in input.etcd.flags
+	trim_space(v1) == ""
+}
+
+_unreadable contains "files.control_plane_confs[].path" if {
+	some v1 in input.files.control_plane_confs
+	v := v1.path
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "files.control_plane_confs[].path" if {
+	some v1 in input.files.control_plane_confs
+	not "path" in object.keys(v1)
+}
+
+_unreadable contains "files.kubelet_config_yaml[].path" if {
+	some v1 in input.files.kubelet_config_yaml
+	v := v1.path
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "files.kubelet_config_yaml[].path" if {
+	some v1 in input.files.kubelet_config_yaml
+	not "path" in object.keys(v1)
+}
+
+_unreadable contains "files.kubelet_kubeconfig[].path" if {
+	some v1 in input.files.kubelet_kubeconfig
+	v := v1.path
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "files.kubelet_kubeconfig[].path" if {
+	some v1 in input.files.kubelet_kubeconfig
+	not "path" in object.keys(v1)
+}
+
+_unreadable contains "files.manifests[].path" if {
+	some v1 in input.files.manifests
+	v := v1.path
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "files.manifests[].path" if {
+	some v1 in input.files.manifests
+	not "path" in object.keys(v1)
+}
+
+_unreadable contains "files.pki[]" if {
+	some v1 in input.files.pki
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "files.pki[].path" if {
+	some v1 in input.files.pki
+	not "path" in object.keys(v1)
+}
+
+_unreadable contains "kubectl.client_versions" if {
+	v := input.kubectl.client_versions
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "kubelet" if {
+	v := input.kubelet
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "kubelet.config" if {
+	v := input.kubelet.config
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "kubelet.config" if {
+	count(input.kubelet.config) == 0
+}
+
+_unreadable contains "kubelet.config.authentication" if {
+	v := input.kubelet.config.authentication
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "kubelet.config.authentication.anonymous" if {
+	v := input.kubelet.config.authentication.anonymous
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "kubelet.config.authentication.anonymous" if {
+	not "anonymous" in object.keys(input.kubelet.config.authentication)
+}
+
+_unreadable contains "kubelet.config.authentication.anonymous.enabled" if {
+	v := input.kubelet.config.authentication.anonymous.enabled
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "kubelet.config.authentication.anonymous.enabled" if {
+	not "enabled" in object.keys(input.kubelet.config.authentication.anonymous)
+}
+
+_unreadable contains "kubelet.config.featureGates" if {
+	v := input.kubelet.config.featureGates
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "kubelet.config.featureGates" if {
+	count(input.kubelet.config.featureGates) == 0
+}
+
+_unreadable contains "kubelet.config.featureGates.DynamicAuditing" if {
+	v := input.kubelet.config.featureGates.DynamicAuditing
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "kubelet.config.staticPodPath" if {
+	v := input.kubelet.config.staticPodPath
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "kubelet.flags" if {
+	v := input.kubelet.flags
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "kubelet.flags" if {
+	count(input.kubelet.flags) == 0
+}
+
+_unreadable contains "kubelet.flags[]" if {
+	some v1 in input.kubelet.flags
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "kubelet.flags[]" if {
+	some v1 in input.kubelet.flags
+	trim_space(v1) == ""
+}
+
+_unreadable contains "scheduler" if {
+	v := input.scheduler
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "scheduler.flags" if {
+	v := input.scheduler.flags
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "scheduler.flags[]" if {
+	some v1 in input.scheduler.flags
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "scheduler.flags[]" if {
+	some v1 in input.scheduler.flags
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"api_server": {"CNTR-K8-000170", "CNTR-K8-000270", "CNTR-K8-000350", "CNTR-K8-000360", "CNTR-K8-000450", "CNTR-K8-000460", "CNTR-K8-000470", "CNTR-K8-000610", "CNTR-K8-000700", "CNTR-K8-001162", "CNTR-K8-001400", "CNTR-K8-001410", "CNTR-K8-001440", "CNTR-K8-001510", "CNTR-K8-001520", "CNTR-K8-001530", "CNTR-K8-002000", "CNTR-K8-002001", "CNTR-K8-002011", "CNTR-K8-002600", "CNTR-K8-002620", "CNTR-K8-002630", "CNTR-K8-002640", "CNTR-K8-003280", "CNTR-K8-003290", "CNTR-K8-003300", "CNTR-K8-003310", "CNTR-K8-003320"},
+	"api_server.audit_policy.rules": {"CNTR-K8-000700", "CNTR-K8-003280"},
+	"api_server.audit_policy.rules[]": {"CNTR-K8-000700", "CNTR-K8-003280"},
+	"api_server.encryption_config.resources[]": {"CNTR-K8-001162"},
+	"api_server.encryption_config.resources[].providers": {"CNTR-K8-001162"},
+	"api_server.encryption_config.resources[].providers[]": {"CNTR-K8-001162"},
+	"api_server.encryption_config.resources[].resources": {"CNTR-K8-001162"},
+	"api_server.encryption_config.resources[].resources[]": {"CNTR-K8-001162"},
+	"api_server.flags": {"CNTR-K8-000170", "CNTR-K8-000270", "CNTR-K8-000350", "CNTR-K8-000360", "CNTR-K8-000450", "CNTR-K8-000460", "CNTR-K8-000470", "CNTR-K8-000610", "CNTR-K8-000700", "CNTR-K8-001162", "CNTR-K8-001400", "CNTR-K8-001410", "CNTR-K8-001440", "CNTR-K8-001510", "CNTR-K8-001520", "CNTR-K8-001530", "CNTR-K8-002000", "CNTR-K8-002001", "CNTR-K8-002011", "CNTR-K8-002600", "CNTR-K8-002620", "CNTR-K8-002630", "CNTR-K8-002640", "CNTR-K8-003280", "CNTR-K8-003290", "CNTR-K8-003300", "CNTR-K8-003310", "CNTR-K8-003320"},
+	"api_server.flags[]": {"CNTR-K8-000170", "CNTR-K8-000270", "CNTR-K8-000350", "CNTR-K8-000360", "CNTR-K8-000450", "CNTR-K8-000460", "CNTR-K8-000470", "CNTR-K8-000610", "CNTR-K8-000700", "CNTR-K8-001162", "CNTR-K8-001400", "CNTR-K8-001410", "CNTR-K8-001440", "CNTR-K8-001510", "CNTR-K8-001520", "CNTR-K8-001530", "CNTR-K8-002000", "CNTR-K8-002001", "CNTR-K8-002011", "CNTR-K8-002600", "CNTR-K8-002620", "CNTR-K8-002630", "CNTR-K8-002640", "CNTR-K8-003280", "CNTR-K8-003290", "CNTR-K8-003300", "CNTR-K8-003310", "CNTR-K8-003320"},
+	"api_server.flags[][]": {"CNTR-K8-000170", "CNTR-K8-000270", "CNTR-K8-000350", "CNTR-K8-000360", "CNTR-K8-000450", "CNTR-K8-000460", "CNTR-K8-000470", "CNTR-K8-000610", "CNTR-K8-000700", "CNTR-K8-001162", "CNTR-K8-001400", "CNTR-K8-001410", "CNTR-K8-001440", "CNTR-K8-001510", "CNTR-K8-001520", "CNTR-K8-001530", "CNTR-K8-002000", "CNTR-K8-002001", "CNTR-K8-002011", "CNTR-K8-002600", "CNTR-K8-002620", "CNTR-K8-002630", "CNTR-K8-002640", "CNTR-K8-003280", "CNTR-K8-003290", "CNTR-K8-003300", "CNTR-K8-003310", "CNTR-K8-003320"},
+	"cluster": {"CNTR-K8-000290", "CNTR-K8-000420", "CNTR-K8-000460", "CNTR-K8-002000", "CNTR-K8-002001", "CNTR-K8-002010", "CNTR-K8-002700", "CNTR-K8-002720"},
+	"cluster.images": {"CNTR-K8-002700"},
+	"cluster.images[]": {"CNTR-K8-002700"},
+	"cluster.version": {"CNTR-K8-000460", "CNTR-K8-002000", "CNTR-K8-002001", "CNTR-K8-002010", "CNTR-K8-002720"},
+	"cluster.version[]": {"CNTR-K8-000460", "CNTR-K8-002000", "CNTR-K8-002001", "CNTR-K8-002010", "CNTR-K8-002720"},
+	"controller_manager": {"CNTR-K8-000150", "CNTR-K8-000220", "CNTR-K8-000310", "CNTR-K8-000460", "CNTR-K8-000910", "CNTR-K8-001430", "CNTR-K8-002001"},
+	"controller_manager.flags": {"CNTR-K8-000150", "CNTR-K8-000220", "CNTR-K8-000310", "CNTR-K8-000460", "CNTR-K8-000910", "CNTR-K8-001430", "CNTR-K8-002001"},
+	"controller_manager.flags[]": {"CNTR-K8-000150", "CNTR-K8-000220", "CNTR-K8-000310", "CNTR-K8-000460", "CNTR-K8-000910", "CNTR-K8-001430", "CNTR-K8-002001"},
+	"etcd.flags[]": {"CNTR-K8-000180", "CNTR-K8-000190", "CNTR-K8-001450", "CNTR-K8-001480", "CNTR-K8-001490", "CNTR-K8-001500", "CNTR-K8-001540", "CNTR-K8-001550"},
+	"files.control_plane_confs[].path": {"CNTR-K8-003130", "CNTR-K8-003270"},
+	"files.kubelet_config_yaml[].path": {"CNTR-K8-003230", "CNTR-K8-003240"},
+	"files.kubelet_kubeconfig[].path": {"CNTR-K8-003190", "CNTR-K8-003200"},
+	"files.manifests[].path": {"CNTR-K8-000860", "CNTR-K8-000900", "CNTR-K8-003110"},
+	"files.pki[]": {"CNTR-K8-003180", "CNTR-K8-003330", "CNTR-K8-003340"},
+	"files.pki[].path": {"CNTR-K8-003180", "CNTR-K8-003330", "CNTR-K8-003340"},
+	"kubectl.client_versions": {"CNTR-K8-000430", "CNTR-K8-002720"},
+	"kubelet": {"CNTR-K8-000330", "CNTR-K8-000370", "CNTR-K8-000380", "CNTR-K8-000440", "CNTR-K8-000450", "CNTR-K8-000460", "CNTR-K8-000850", "CNTR-K8-001300", "CNTR-K8-001420", "CNTR-K8-001460", "CNTR-K8-001470", "CNTR-K8-001620", "CNTR-K8-002001", "CNTR-K8-003160", "CNTR-K8-003170"},
+	"kubelet.config": {"CNTR-K8-000330", "CNTR-K8-000370", "CNTR-K8-000380", "CNTR-K8-000440", "CNTR-K8-000450", "CNTR-K8-000460", "CNTR-K8-001300", "CNTR-K8-001420", "CNTR-K8-001460", "CNTR-K8-001470", "CNTR-K8-001620", "CNTR-K8-002001"},
+	"kubelet.config.authentication": {"CNTR-K8-000370", "CNTR-K8-001420"},
+	"kubelet.config.authentication.anonymous": {"CNTR-K8-000370"},
+	"kubelet.config.authentication.anonymous.enabled": {"CNTR-K8-000370"},
+	"kubelet.config.featureGates": {"CNTR-K8-000450", "CNTR-K8-000460", "CNTR-K8-002001"},
+	"kubelet.config.featureGates.DynamicAuditing": {"CNTR-K8-000450"},
+	"kubelet.config.staticPodPath": {"CNTR-K8-000440"},
+	"kubelet.flags": {"CNTR-K8-000330", "CNTR-K8-000370", "CNTR-K8-000380", "CNTR-K8-000440", "CNTR-K8-000450", "CNTR-K8-000460", "CNTR-K8-000850", "CNTR-K8-001300", "CNTR-K8-001420", "CNTR-K8-001460", "CNTR-K8-001470", "CNTR-K8-001620", "CNTR-K8-002001", "CNTR-K8-003160", "CNTR-K8-003170"},
+	"kubelet.flags[]": {"CNTR-K8-000330", "CNTR-K8-000370", "CNTR-K8-000380", "CNTR-K8-000440", "CNTR-K8-000450", "CNTR-K8-000460", "CNTR-K8-000850", "CNTR-K8-001300", "CNTR-K8-001420", "CNTR-K8-001460", "CNTR-K8-001470", "CNTR-K8-001620", "CNTR-K8-002001", "CNTR-K8-003160", "CNTR-K8-003170"},
+	"scheduler": {"CNTR-K8-000160", "CNTR-K8-000300", "CNTR-K8-000460", "CNTR-K8-002001"},
+	"scheduler.flags": {"CNTR-K8-000160", "CNTR-K8-000300", "CNTR-K8-000460", "CNTR-K8-002001"},
+	"scheduler.flags[]": {"CNTR-K8-000160", "CNTR-K8-000300", "CNTR-K8-000460", "CNTR-K8-002001"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_cntr_k8_000150,
+		finding_r_cntr_k8_000160,
+		finding_r_cntr_k8_000170,
+		finding_r_cntr_k8_000180,
+		finding_r_cntr_k8_000190,
+		finding_r_cntr_k8_000220,
+		finding_r_cntr_k8_000270,
+		finding_r_cntr_k8_000290,
+		finding_r_cntr_k8_000300,
+		finding_r_cntr_k8_000310,
+		finding_r_cntr_k8_000330,
+		finding_r_cntr_k8_000350,
+		finding_r_cntr_k8_000360,
+		finding_r_cntr_k8_000370,
+		finding_r_cntr_k8_000380,
+		finding_r_cntr_k8_000400,
+		finding_r_cntr_k8_000410,
+		finding_r_cntr_k8_000420,
+		finding_r_cntr_k8_000430,
+		finding_r_cntr_k8_000440,
+		finding_r_cntr_k8_000450,
+		finding_r_cntr_k8_000460,
+		finding_r_cntr_k8_000470,
+		finding_r_cntr_k8_000610,
+		finding_r_cntr_k8_000700,
+		finding_r_cntr_k8_000850,
+		finding_r_cntr_k8_000860,
+		finding_r_cntr_k8_000880,
+		finding_r_cntr_k8_000890,
+		finding_r_cntr_k8_000900,
+		finding_r_cntr_k8_000910,
+		finding_r_cntr_k8_000920,
+		finding_r_cntr_k8_000930,
+		finding_r_cntr_k8_000940,
+		finding_r_cntr_k8_000950,
+		finding_r_cntr_k8_000960,
+		finding_r_cntr_k8_001160,
+		finding_r_cntr_k8_001161,
+		finding_r_cntr_k8_001162,
+		finding_r_cntr_k8_001163,
+		finding_r_cntr_k8_001300,
+		finding_r_cntr_k8_001360,
+		finding_r_cntr_k8_001400,
+		finding_r_cntr_k8_001410,
+		finding_r_cntr_k8_001420,
+		finding_r_cntr_k8_001430,
+		finding_r_cntr_k8_001440,
+		finding_r_cntr_k8_001450,
+		finding_r_cntr_k8_001460,
+		finding_r_cntr_k8_001470,
+		finding_r_cntr_k8_001480,
+		finding_r_cntr_k8_001490,
+		finding_r_cntr_k8_001500,
+		finding_r_cntr_k8_001510,
+		finding_r_cntr_k8_001520,
+		finding_r_cntr_k8_001530,
+		finding_r_cntr_k8_001540,
+		finding_r_cntr_k8_001550,
+		finding_r_cntr_k8_001620,
+		finding_r_cntr_k8_002000,
+		finding_r_cntr_k8_002001,
+		finding_r_cntr_k8_002010,
+		finding_r_cntr_k8_002011,
+		finding_r_cntr_k8_002600,
+		finding_r_cntr_k8_002620,
+		finding_r_cntr_k8_002630,
+		finding_r_cntr_k8_002640,
+		finding_r_cntr_k8_002700,
+		finding_r_cntr_k8_002720,
+		finding_r_cntr_k8_003110,
+		finding_r_cntr_k8_003120,
+		finding_r_cntr_k8_003130,
+		finding_r_cntr_k8_003140,
+		finding_r_cntr_k8_003150,
+		finding_r_cntr_k8_003160,
+		finding_r_cntr_k8_003170,
+		finding_r_cntr_k8_003180,
+		finding_r_cntr_k8_003190,
+		finding_r_cntr_k8_003200,
+		finding_r_cntr_k8_003210,
+		finding_r_cntr_k8_003220,
+		finding_r_cntr_k8_003230,
+		finding_r_cntr_k8_003240,
+		finding_r_cntr_k8_003260,
+		finding_r_cntr_k8_003270,
+		finding_r_cntr_k8_003280,
+		finding_r_cntr_k8_003290,
+		finding_r_cntr_k8_003300,
+		finding_r_cntr_k8_003310,
+		finding_r_cntr_k8_003320,
+		finding_r_cntr_k8_003330,
+		finding_r_cntr_k8_003340,
+	]
 ]
 
 default compliant := false

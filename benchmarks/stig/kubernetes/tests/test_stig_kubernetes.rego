@@ -8,17 +8,21 @@ import data.stig.kubernetes
 # collected evidence) one evidence-missing test per rule, plus empty-input fail-closed tests.
 
 green_fixture := {
-	"controller_manager": {"flags": {
-		"tls-min-version": "VersionTLS12",
-		"use-service-account-credentials": "true",
-		"bind-address": "127.0.0.1",
-		"profiling": "false",
-		"root-ca-file": "/etc/kubernetes/pki/ca.crt",
-	}},
-	"scheduler": {"flags": {
-		"tls-min-version": "VersionTLS12",
-		"bind-address": "127.0.0.1",
-	}},
+	"controller_manager": {
+		"flags": {
+			"tls-min-version": "VersionTLS12",
+			"use-service-account-credentials": "true",
+			"bind-address": "127.0.0.1",
+			"profiling": "false",
+			"root-ca-file": "/etc/kubernetes/pki/ca.crt",
+		},
+	},
+	"scheduler": {
+		"flags": {
+			"tls-min-version": "VersionTLS12",
+			"bind-address": "127.0.0.1",
+		},
+	},
 	"api_server": {
 		"flags": {
 			"tls-min-version": "VersionTLS12",
@@ -47,29 +51,43 @@ green_fixture := {
 		"audit_policy": {
 			"apiVersion": "audit.k8s.io/v1",
 			"kind": "Policy",
-			"rules": [{"level": "RequestResponse"}],
-		},
-		"encryption_config": {"resources": [{
-			"resources": ["secrets"],
-			"providers": [
-				"aescbc",
-				"identity",
+			"rules": [
+				{
+					"level": "RequestResponse",
+				},
 			],
-		}]},
+		},
+		"encryption_config": {
+			"resources": [
+				{
+					"resources": [
+						"secrets",
+					],
+					"providers": [
+						"aescbc",
+						"identity",
+					],
+				},
+			],
+		},
 	},
-	"etcd": {"flags": {
-		"auto-tls": "false",
-		"peer-auto-tls": "false",
-		"client-cert-auth": "true",
-		"peer-client-cert-auth": "true",
-		"key-file": "/etc/kubernetes/pki/etcd/server.key",
-		"cert-file": "/etc/kubernetes/pki/etcd/server.crt",
-		"peer-cert-file": "/etc/kubernetes/pki/etcd/peer.crt",
-		"peer-key-file": "/etc/kubernetes/pki/etcd/peer.key",
-	}},
+	"etcd": {
+		"flags": {
+			"auto-tls": "false",
+			"peer-auto-tls": "false",
+			"client-cert-auth": "true",
+			"peer-client-cert-auth": "true",
+			"key-file": "/etc/kubernetes/pki/etcd/server.key",
+			"cert-file": "/etc/kubernetes/pki/etcd/server.crt",
+			"peer-cert-file": "/etc/kubernetes/pki/etcd/peer.crt",
+			"peer-key-file": "/etc/kubernetes/pki/etcd/peer.key",
+		},
+	},
 	"cluster": {
 		"namespace_resources": {
-			"default": ["service/kubernetes"],
+			"default": [
+				"service/kubernetes",
+			],
 			"kube-public": [],
 			"kube-node-lease": [],
 		},
@@ -90,26 +108,40 @@ green_fixture := {
 		"images": "ok",
 	},
 	"kubelet": {
-		"flags": {"config": "/var/lib/kubelet/config.yaml"},
+		"flags": {
+			"config": "/var/lib/kubelet/config.yaml",
+		},
 		"config": {
 			"readOnlyPort": 0,
 			"authentication": {
-				"anonymous": {"enabled": false},
-				"x509": {"clientCAFile": "/etc/kubernetes/pki/ca.crt"},
+				"anonymous": {
+					"enabled": false,
+				},
+				"x509": {
+					"clientCAFile": "/etc/kubernetes/pki/ca.crt",
+				},
 			},
-			"authorization": {"mode": "Webhook"},
+			"authorization": {
+				"mode": "Webhook",
+			},
 			"streamingConnectionIdleTimeout": "5m0s",
 			"tlsPrivateKeyFile": "/var/lib/kubelet/pki/kubelet.key",
 			"tlsCertFile": "/var/lib/kubelet/pki/kubelet.crt",
 			"protectKernelDefaults": true,
 		},
 	},
-	"worker_nodes": [{
-		"name": "worker-1",
-		"sshd_active": false,
-		"sshd_enabled": false,
-	}],
-	"kubectl": {"client_versions": ["v1.30.2"]},
+	"worker_nodes": [
+		{
+			"name": "worker-1",
+			"sshd_active": false,
+			"sshd_enabled": false,
+		},
+	],
+	"kubectl": {
+		"client_versions": [
+			"v1.30.2",
+		],
+	},
 	"files": {
 		"manifests": [
 			{
@@ -137,18 +169,22 @@ green_fixture := {
 				"group": "root",
 			},
 		],
-		"kubelet_config_file": [{
-			"path": "/var/lib/kubelet/config.yaml",
-			"mode": "0600",
-			"owner": "root",
-			"group": "root",
-		}],
-		"etcd_data": [{
-			"path": "/var/lib/etcd/member",
-			"mode": "0600",
-			"owner": "etcd",
-			"group": "etcd",
-		}],
+		"kubelet_config_file": [
+			{
+				"path": "/var/lib/kubelet/config.yaml",
+				"mode": "0600",
+				"owner": "root",
+				"group": "root",
+			},
+		],
+		"etcd_data": [
+			{
+				"path": "/var/lib/etcd/member",
+				"mode": "0600",
+				"owner": "etcd",
+				"group": "etcd",
+			},
+		],
 		"control_plane_confs": [
 			{
 				"path": "/etc/kubernetes/admin.conf",
@@ -175,18 +211,22 @@ green_fixture := {
 				"group": "root",
 			},
 		],
-		"kube_proxy_kubeconfig": [{
-			"path": "/var/lib/kube-proxy/kubeconfig.conf",
-			"mode": "0600",
-			"owner": "root",
-			"group": "root",
-		}],
-		"kubelet_client_ca": [{
-			"path": "/etc/kubernetes/pki/ca.crt",
-			"mode": "0600",
-			"owner": "root",
-			"group": "root",
-		}],
+		"kube_proxy_kubeconfig": [
+			{
+				"path": "/var/lib/kube-proxy/kubeconfig.conf",
+				"mode": "0600",
+				"owner": "root",
+				"group": "root",
+			},
+		],
+		"kubelet_client_ca": [
+			{
+				"path": "/etc/kubernetes/pki/ca.crt",
+				"mode": "0600",
+				"owner": "root",
+				"group": "root",
+			},
+		],
 		"pki": [
 			{
 				"path": "/etc/kubernetes/pki/ca.crt",
@@ -227,12 +267,14 @@ green_fixture := {
 				"group": "root",
 			},
 		],
-		"kubeadm_conf": [{
-			"path": "/etc/systemd/system/kubelet.service.d/10-kubeadm.conf",
-			"mode": "0600",
-			"owner": "root",
-			"group": "root",
-		}],
+		"kubeadm_conf": [
+			{
+				"path": "/etc/systemd/system/kubelet.service.d/10-kubeadm.conf",
+				"mode": "0600",
+				"owner": "root",
+				"group": "root",
+			},
+		],
 		"kubelet_config_yaml": [
 			{
 				"path": "/var/lib/kubelet/config.yaml",
@@ -258,9 +300,17 @@ green_fixture := {
 		"no_user_pods_in_system_namespaces": true,
 		"pod_security_admission_least_privilege": true,
 	},
-	"workloads": {"user_pod_host_ports": [30080]},
-	"secrets": {"env_var_usage_count": 0},
-	"kube_proxy": {"running": true},
+	"workloads": {
+		"user_pod_host_ports": [
+			30080,
+		],
+	},
+	"secrets": {
+		"env_var_usage_count": 0,
+	},
+	"kube_proxy": {
+		"running": true,
+	},
 }
 
 test_report_wellformed_on_empty_input if {

@@ -86,6 +86,7 @@ _collected(path) if {
 	v != null
 	_entries_filled(v)
 	_not_hollow(v)
+	not _holds_unreadable(path)
 }
 
 # a non-empty object holds at least one value that is not null
@@ -164,6 +165,70 @@ _timespan_min(s) := m if {
 	m := ((to_number(parts[0]) * 60) + to_number(parts[1])) + (to_number(parts[2]) / 60)
 }
 
+# evidence that was collected and cannot be read (a text where the contract has an entry, an entry without its
+# name, text where it has a list) counts as not collected: every rule that lists the fact, or a part of it, is Open
+_holds_unreadable(path) if {
+	some u in _unreadable
+	n := min([count(path), count(u)])
+	array.slice(path, 0, n) == array.slice(u, 0, n)
+}
+
+_not_a_list(path) if {
+	v := object.get(input, path, null)
+	v != null
+	not is_array(v)
+}
+
+# an entry is an object with a text under <key> (a helper, because `not _nonempty(x.key)` is undefined, not true,
+# when x is no object or has no such key)
+_has_text(x, key) if _nonempty(x[key])
+
+# lists of names: a list, and every member a text that is not blank
+_bad_name_list(path) if _not_a_list(path)
+
+_bad_name_list(path) if {
+	some n in object.get(input, path, [])
+	not _nonempty(n)
+}
+
+# a zone: an object with its name, the record types it holds and the IPv6 addresses its AAAA records carry
+_unreadable contains ["dns", "zones"] if _not_a_list(["dns", "zones"])
+
+_unreadable contains ["dns", "zones", i] if {
+	some i, z in input.dns.zones
+	not _zone_ok(z)
+}
+
+_zone_ok(z) if {
+	_nonempty(z.name)
+	is_array(z.rr_types)
+	every t in z.rr_types {
+		_nonempty(t)
+	}
+	is_array(z.aaaa_addresses)
+	every a in z.aaaa_addresses {
+		is_string(a)
+		contains(a, ":")
+	}
+}
+
+_unreadable contains ["network", "adapters"] if _not_a_list(["network", "adapters"])
+
+_unreadable contains ["network", "adapters", i] if {
+	some i, a in input.network.adapters
+	not _adapter_ok(a)
+}
+
+_adapter_ok(a) if {
+	_nonempty(a.name)
+	every k in ["ip_addresses", "gateways"] {
+		is_array(a[k])
+		every x in a[k] {
+			_nonempty(x)
+		}
+	}
+}
+
 # ── DNS helpers ────────────────────────────────────────────────────────────────────────────────
 # zones in scope: not auto-created, not the TrustAnchors zone
 _in_scope(z) if {
@@ -180,6 +245,7 @@ _file(z) if {
 _zones_ran if {
 	is_array(input.dns.zones)
 	input.collection_status.zones == "ok"
+	not _holds_unreadable(["dns", "zones"])
 }
 
 # the server hosts only Active Directory-integrated zones (the N/A clause of most DNSSEC checks)

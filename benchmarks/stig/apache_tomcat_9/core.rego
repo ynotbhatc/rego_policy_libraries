@@ -83,7 +83,6 @@ _collected(path) if {
 	v != null
 	_entries_filled(v)
 	_not_hollow(v)
-	not _holds_unreadable(path)
 }
 
 # a non-empty object holds at least one value that is not null
@@ -170,70 +169,6 @@ _nologin_shell(s) if s in {"/sbin/nologin", "/usr/sbin/nologin", "/bin/false", "
 _as_list(x) := x if is_array(x)
 
 _as_list(x) := [x] if not is_array(x)
-
-# evidence that was collected and cannot be read (a text where the contract has an entry, an entry without its
-# name, text where it has a list) counts as not collected: every rule that lists the fact, or a part of it, is Open
-_holds_unreadable(path) if {
-	some u in _unreadable
-	n := min([count(path), count(u)])
-	array.slice(path, 0, n) == array.slice(u, 0, n)
-}
-
-_not_a_list(path) if {
-	v := object.get(input, path, null)
-	v != null
-	not is_array(v)
-}
-
-# lists of names: a list, and every member a text that is not blank
-_bad_name_list(path) if _not_a_list(path)
-
-_bad_name_list(path) if {
-	some n in object.get(input, path, [])
-	not _nonempty(n)
-}
-
-# the parsed XML files: {path of the tree: tree}
-_xml_trees := object.union_n([
-	{["tomcat", k]: t |
-		some k in ["server_xml", "web_xml", "context_xml", "manager_context_xml", "manager_web_xml"]
-		t := input.tomcat[k]
-		t != null
-	},
-	{["tomcat", k, app]: t |
-		some k in ["app_context_xmls", "app_web_xmls"]
-		some app, t in input.tomcat[k]
-		t != null
-	},
-])
-
-# an element of a parsed tree: its tag, its attributes (an object) and its children (a list), as the contract says
-_xml_node_ok(n) if {
-	is_object(n)
-	_nonempty(n.tag)
-	is_object(n.attrs)
-	is_array(n.children)
-}
-
-_bad_xml(t) if not _xml_node_ok(t)
-
-_bad_xml(t) if {
-	walk(t, [at, children])
-	at[count(at) - 1] == "children"
-	is_array(children)
-	some c in children
-	not _xml_node_ok(c)
-}
-
-_unreadable contains path if {
-	some path, t in _xml_trees
-	_bad_xml(t)
-}
-
-_unreadable contains path if {
-	some path in [["tomcat", "webapps"], ["tomcat", "process_args"], ["tomcat", "unit_jvm_options"]]
-	_bad_name_list(path)
-}
 
 # ── Tomcat helpers ──────────────────────────────────────────────────────────────────────────────
 # every element with <tag> anywhere in a parsed XML tree
@@ -3145,86 +3080,423 @@ finding_r_tcat_as_001731 := {
 	"detail": detail_r_tcat_as_001731,
 }
 
-findings := [
-	finding_r_tcat_as_000010,
-	finding_r_tcat_as_000030,
-	finding_r_tcat_as_000050,
-	finding_r_tcat_as_000060,
-	finding_r_tcat_as_000070,
-	finding_r_tcat_as_000080,
-	finding_r_tcat_as_000090,
-	finding_r_tcat_as_000100,
-	finding_r_tcat_as_000170,
-	finding_r_tcat_as_000180,
-	finding_r_tcat_as_000240,
-	finding_r_tcat_as_000250,
-	finding_r_tcat_as_000260,
-	finding_r_tcat_as_000270,
-	finding_r_tcat_as_000360,
-	finding_r_tcat_as_000361,
-	finding_r_tcat_as_000370,
-	finding_r_tcat_as_000371,
-	finding_r_tcat_as_000380,
-	finding_r_tcat_as_000390,
-	finding_r_tcat_as_000450,
-	finding_r_tcat_as_000470,
-	finding_r_tcat_as_000490,
-	finding_r_tcat_as_000500,
-	finding_r_tcat_as_000510,
-	finding_r_tcat_as_000520,
-	finding_r_tcat_as_000530,
-	finding_r_tcat_as_000540,
-	finding_r_tcat_as_000550,
-	finding_r_tcat_as_000560,
-	finding_r_tcat_as_000570,
-	finding_r_tcat_as_000580,
-	finding_r_tcat_as_000590,
-	finding_r_tcat_as_000600,
-	finding_r_tcat_as_000610,
-	finding_r_tcat_as_000630,
-	finding_r_tcat_as_000690,
-	finding_r_tcat_as_000700,
-	finding_r_tcat_as_000710,
-	finding_r_tcat_as_000750,
-	finding_r_tcat_as_000780,
-	finding_r_tcat_as_000790,
-	finding_r_tcat_as_000800,
-	finding_r_tcat_as_000820,
-	finding_r_tcat_as_000860,
-	finding_r_tcat_as_000920,
-	finding_r_tcat_as_000930,
-	finding_r_tcat_as_000940,
-	finding_r_tcat_as_000970,
-	finding_r_tcat_as_001020,
-	finding_r_tcat_as_001030,
-	finding_r_tcat_as_001040,
-	finding_r_tcat_as_001050,
-	finding_r_tcat_as_001060,
-	finding_r_tcat_as_001080,
-	finding_r_tcat_as_001200,
-	finding_r_tcat_as_001220,
-	finding_r_tcat_as_001250,
-	finding_r_tcat_as_001260,
-	finding_r_tcat_as_001270,
-	finding_r_tcat_as_001280,
-	finding_r_tcat_as_001320,
-	finding_r_tcat_as_001430,
-	finding_r_tcat_as_001460,
-	finding_r_tcat_as_001470,
-	finding_r_tcat_as_001560,
-	finding_r_tcat_as_001590,
-	finding_r_tcat_as_001591,
-	finding_r_tcat_as_001592,
-	finding_r_tcat_as_001640,
-	finding_r_tcat_as_001660,
-	finding_r_tcat_as_001670,
-	finding_r_tcat_as_001680,
-	finding_r_tcat_as_001690,
-	finding_r_tcat_as_001700,
-	finding_r_tcat_as_001710,
-	finding_r_tcat_as_001720,
-	finding_r_tcat_as_001730,
-	finding_r_tcat_as_001731,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "collection_status" if {
+	v := input.collection_status
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "collection_status.webapps" if {
+	v := input.collection_status.webapps
+	not type_name(v) in {"string"}
+}
+
+_unreadable contains "host.audit_rules" if {
+	v := input.host.audit_rules
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "host.audit_rules[]" if {
+	some v1 in input.host.audit_rules
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "host.audit_rules[]" if {
+	some v1 in input.host.audit_rules
+	trim_space(v1) == ""
+}
+
+_unreadable contains "host.getent_passwd[]" if {
+	some v1 in input.host.getent_passwd
+	not type_name(v1) in {"array"}
+}
+
+_unreadable contains "host.getent_passwd[][]" if {
+	some v1 in input.host.getent_passwd
+	some v2 in v1
+	not type_name(v2) in {"string"}
+}
+
+_unreadable contains "host.getent_passwd[][]" if {
+	some v1 in input.host.getent_passwd
+	some v2 in v1
+	trim_space(v2) == ""
+}
+
+_unreadable contains "org_policy.proxied_addresses[]" if {
+	some v1 in input.org_policy.proxied_addresses
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "org_policy.proxied_addresses[]" if {
+	some v1 in input.org_policy.proxied_addresses
+	trim_space(v1) == ""
+}
+
+_unreadable contains "tomcat" if {
+	v := input.tomcat
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "tomcat.app_context_xmls[]" if {
+	some v1 in input.tomcat.app_context_xmls
+	walk(v1, [at, x])
+	_element_place(at)
+	not _element_ok_tomcat_app_context_xmls(x)
+}
+
+# an element of a parsed file: the root, or a member of a list
+_element_place([])
+
+_element_place(at) if is_number(at[count(at) - 1])
+
+_element_ok_tomcat_app_context_xmls(x) if {
+	type_name(x.attrs) == "object"
+	every y in x.attrs { type_name(y) in {"string"} }
+	type_name(x.children) == "array"
+	type_name(x.tag) == "string"
+	trim_space(x.tag) != ""
+	type_name(x.text) == "string"
+	trim_space(x.text) != ""
+}
+
+_unreadable contains "tomcat.app_context_xmls[]" if {
+	some v1 in input.tomcat.app_context_xmls
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "tomcat.app_web_xmls[]" if {
+	some v1 in input.tomcat.app_web_xmls
+	walk(v1, [at, x])
+	_element_place(at)
+	not _element_ok_tomcat_app_web_xmls(x)
+}
+
+_element_ok_tomcat_app_web_xmls(x) if {
+	type_name(x.attrs) == "object"
+	every y in x.attrs { type_name(y) in {"string"} }
+	type_name(x.children) == "array"
+	type_name(x.tag) == "string"
+	trim_space(x.tag) != ""
+	type_name(x.text) == "string"
+}
+
+_unreadable contains "tomcat.app_web_xmls[]" if {
+	some v1 in input.tomcat.app_web_xmls
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "tomcat.catalina_home" if {
+	trim_space(input.tomcat.catalina_home) == ""
+}
+
+_unreadable contains "tomcat.catalina_properties" if {
+	count(input.tomcat.catalina_properties) == 0
+}
+
+_unreadable contains "tomcat.catalina_properties[\"org.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH\"]" if {
+	v := input.tomcat.catalina_properties["org.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH"]
+	not type_name(v) in {"boolean", "string"}
+}
+
+_unreadable contains "tomcat.catalina_properties[\"org.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH\"]" if {
+	trim_space(input.tomcat.catalina_properties["org.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH"]) == ""
+}
+
+_unreadable contains "tomcat.context_xml" if {
+	walk(input.tomcat.context_xml, [at, x])
+	_element_place(at)
+	not _element_ok_tomcat_context_xml(x)
+}
+
+_element_ok_tomcat_context_xml(x) if {
+	type_name(x.attrs) == "object"
+	every y in x.attrs { type_name(y) in {"string"} }
+	type_name(x.children) == "array"
+	type_name(x.tag) == "string"
+	trim_space(x.tag) != ""
+	type_name(x.text) == "string"
+}
+
+_unreadable contains "tomcat.context_xml" if {
+	v := input.tomcat.context_xml
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "tomcat.manager_context_xml" if {
+	walk(input.tomcat.manager_context_xml, [at, x])
+	_element_place(at)
+	not _element_ok_tomcat_manager_context_xml(x)
+}
+
+_element_ok_tomcat_manager_context_xml(x) if {
+	type_name(x.attrs) == "object"
+	every y in x.attrs { type_name(y) in {"string"} }
+	type_name(x.children) == "array"
+	type_name(x.tag) == "string"
+	trim_space(x.tag) != ""
+	type_name(x.text) == "string"
+}
+
+_unreadable contains "tomcat.manager_context_xml" if {
+	v := input.tomcat.manager_context_xml
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "tomcat.manager_web_xml" if {
+	walk(input.tomcat.manager_web_xml, [at, x])
+	_element_place(at)
+	not _element_ok_tomcat_manager_web_xml(x)
+}
+
+_element_ok_tomcat_manager_web_xml(x) if {
+	type_name(x.attrs) == "object"
+	type_name(x.children) == "array"
+	type_name(x.tag) == "string"
+	trim_space(x.tag) != ""
+	type_name(x.text) == "string"
+}
+
+_unreadable contains "tomcat.manager_web_xml" if {
+	v := input.tomcat.manager_web_xml
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "tomcat.process_args[]" if {
+	some v1 in input.tomcat.process_args
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "tomcat.process_args[]" if {
+	some v1 in input.tomcat.process_args
+	trim_space(v1) == ""
+}
+
+_unreadable contains "tomcat.security_manager_enabled" if {
+	v := input.tomcat.security_manager_enabled
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "tomcat.server_xml" if {
+	walk(input.tomcat.server_xml, [at, x])
+	_element_place(at)
+	not _element_ok_tomcat_server_xml(x)
+}
+
+_element_ok_tomcat_server_xml(x) if {
+	type_name(x.attrs) == "object"
+	every y in x.attrs { type_name(y) in {"string"} }
+	type_name(x.children) == "array"
+	type_name(x.tag) == "string"
+	trim_space(x.tag) != ""
+	type_name(x.text) == "string"
+}
+
+_unreadable contains "tomcat.server_xml" if {
+	v := input.tomcat.server_xml
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "tomcat.server_xml.attrs[]" if {
+	some v1 in input.tomcat.server_xml.attrs
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "tomcat.server_xml.attrs[]" if {
+	some v1 in input.tomcat.server_xml.attrs
+	trim_space(v1) == ""
+}
+
+_unreadable contains "tomcat.truststore_issuers" if {
+	v := input.tomcat.truststore_issuers
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "tomcat.truststore_issuers[]" if {
+	some v1 in input.tomcat.truststore_issuers
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "tomcat.truststore_issuers[]" if {
+	some v1 in input.tomcat.truststore_issuers
+	trim_space(v1) == ""
+}
+
+_unreadable contains "tomcat.unit_jvm_options[]" if {
+	some v1 in input.tomcat.unit_jvm_options
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "tomcat.unit_jvm_options[]" if {
+	some v1 in input.tomcat.unit_jvm_options
+	trim_space(v1) == ""
+}
+
+_unreadable contains "tomcat.web_xml" if {
+	walk(input.tomcat.web_xml, [at, x])
+	_element_place(at)
+	not _element_ok_tomcat_web_xml(x)
+}
+
+_element_ok_tomcat_web_xml(x) if {
+	type_name(x.attrs) == "object"
+	type_name(x.children) == "array"
+	type_name(x.tag) == "string"
+	trim_space(x.tag) != ""
+	type_name(x.text) == "string"
+}
+
+_unreadable contains "tomcat.web_xml" if {
+	v := input.tomcat.web_xml
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "tomcat.webapps" if {
+	v := input.tomcat.webapps
+	not type_name(v) in {"array"}
+}
+
+_unreadable contains "tomcat.webapps[]" if {
+	some v1 in input.tomcat.webapps
+	not type_name(v1) in {"string"}
+}
+
+_unreadable contains "tomcat.webapps[]" if {
+	some v1 in input.tomcat.webapps
+	trim_space(v1) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"collection_status": {"TCAT-AS-000010", "TCAT-AS-000361", "TCAT-AS-000370", "TCAT-AS-000380", "TCAT-AS-000560", "TCAT-AS-000580", "TCAT-AS-000600", "TCAT-AS-000790", "TCAT-AS-000930", "TCAT-AS-000970", "TCAT-AS-001320", "TCAT-AS-001590", "TCAT-AS-001591", "TCAT-AS-001592"},
+	"collection_status.webapps": {"TCAT-AS-000010", "TCAT-AS-000560", "TCAT-AS-000580", "TCAT-AS-000600", "TCAT-AS-000790", "TCAT-AS-000930", "TCAT-AS-000970", "TCAT-AS-001320"},
+	"host.audit_rules": {"TCAT-AS-001590", "TCAT-AS-001591", "TCAT-AS-001592"},
+	"host.audit_rules[]": {"TCAT-AS-001590", "TCAT-AS-001591", "TCAT-AS-001592"},
+	"host.getent_passwd[]": {"TCAT-AS-001050", "TCAT-AS-001060"},
+	"host.getent_passwd[][]": {"TCAT-AS-001050", "TCAT-AS-001060"},
+	"org_policy.proxied_addresses": {"TCAT-AS-000800"},
+	"org_policy.proxied_addresses[]": {"TCAT-AS-000800"},
+	"tomcat": {"TCAT-AS-000010", "TCAT-AS-000030", "TCAT-AS-000050", "TCAT-AS-000060", "TCAT-AS-000070", "TCAT-AS-000080", "TCAT-AS-000090", "TCAT-AS-000100", "TCAT-AS-000170", "TCAT-AS-000180", "TCAT-AS-000240", "TCAT-AS-000250", "TCAT-AS-000260", "TCAT-AS-000270", "TCAT-AS-000360", "TCAT-AS-000361", "TCAT-AS-000370", "TCAT-AS-000371", "TCAT-AS-000380", "TCAT-AS-000390", "TCAT-AS-000450", "TCAT-AS-000470", "TCAT-AS-000490", "TCAT-AS-000510", "TCAT-AS-000520", "TCAT-AS-000530", "TCAT-AS-000540", "TCAT-AS-000550", "TCAT-AS-000560", "TCAT-AS-000570", "TCAT-AS-000580", "TCAT-AS-000590", "TCAT-AS-000600", "TCAT-AS-000610", "TCAT-AS-000630", "TCAT-AS-000690", "TCAT-AS-000700", "TCAT-AS-000710", "TCAT-AS-000750", "TCAT-AS-000780", "TCAT-AS-000790", "TCAT-AS-000800", "TCAT-AS-000820", "TCAT-AS-000860", "TCAT-AS-000920", "TCAT-AS-000930", "TCAT-AS-000940", "TCAT-AS-000970", "TCAT-AS-001020", "TCAT-AS-001030", "TCAT-AS-001040", "TCAT-AS-001060", "TCAT-AS-001080", "TCAT-AS-001200", "TCAT-AS-001220", "TCAT-AS-001250", "TCAT-AS-001260", "TCAT-AS-001270", "TCAT-AS-001280", "TCAT-AS-001320", "TCAT-AS-001430", "TCAT-AS-001460", "TCAT-AS-001470", "TCAT-AS-001560", "TCAT-AS-001590", "TCAT-AS-001591", "TCAT-AS-001592", "TCAT-AS-001640", "TCAT-AS-001660", "TCAT-AS-001670", "TCAT-AS-001680", "TCAT-AS-001690", "TCAT-AS-001730"},
+	"tomcat.app_context_xmls[]": {"TCAT-AS-000590"},
+	"tomcat.app_web_xmls[]": {"TCAT-AS-000470"},
+	"tomcat.catalina_home": {"TCAT-AS-000710", "TCAT-AS-001590", "TCAT-AS-001592"},
+	"tomcat.catalina_properties": {"TCAT-AS-001680"},
+	"tomcat.catalina_properties[\"org.apache.catalina.connector.CoyoteAdapter.ALLOW_BACKSLASH\"]": {"TCAT-AS-001680"},
+	"tomcat.context_xml": {"TCAT-AS-000590"},
+	"tomcat.manager_context_xml": {"TCAT-AS-000010", "TCAT-AS-000790", "TCAT-AS-001020"},
+	"tomcat.manager_web_xml": {"TCAT-AS-000970", "TCAT-AS-001320"},
+	"tomcat.process_args": {"TCAT-AS-000610", "TCAT-AS-000630", "TCAT-AS-000780", "TCAT-AS-000820", "TCAT-AS-001660", "TCAT-AS-001670", "TCAT-AS-001680", "TCAT-AS-001690"},
+	"tomcat.process_args[]": {"TCAT-AS-000610", "TCAT-AS-000630", "TCAT-AS-000780", "TCAT-AS-000820", "TCAT-AS-001660", "TCAT-AS-001670", "TCAT-AS-001680", "TCAT-AS-001690"},
+	"tomcat.security_manager_enabled": {"TCAT-AS-000530"},
+	"tomcat.server_xml": {"TCAT-AS-000050", "TCAT-AS-000100", "TCAT-AS-000170", "TCAT-AS-000180", "TCAT-AS-000240", "TCAT-AS-000250", "TCAT-AS-000260", "TCAT-AS-000270", "TCAT-AS-000470", "TCAT-AS-000490", "TCAT-AS-000530", "TCAT-AS-000540", "TCAT-AS-000550", "TCAT-AS-000600", "TCAT-AS-000690", "TCAT-AS-000750", "TCAT-AS-000800", "TCAT-AS-000860", "TCAT-AS-000920", "TCAT-AS-000940", "TCAT-AS-001020", "TCAT-AS-001030", "TCAT-AS-001040", "TCAT-AS-001080", "TCAT-AS-001460", "TCAT-AS-001560", "TCAT-AS-001730"},
+	"tomcat.server_xml.attrs[]": {"TCAT-AS-000050", "TCAT-AS-000100", "TCAT-AS-000170", "TCAT-AS-000180", "TCAT-AS-000240", "TCAT-AS-000250", "TCAT-AS-000260", "TCAT-AS-000270", "TCAT-AS-000470", "TCAT-AS-000490", "TCAT-AS-000530", "TCAT-AS-000540", "TCAT-AS-000550", "TCAT-AS-000600", "TCAT-AS-000690", "TCAT-AS-000750", "TCAT-AS-000800", "TCAT-AS-000860", "TCAT-AS-000920", "TCAT-AS-000940", "TCAT-AS-001020", "TCAT-AS-001030", "TCAT-AS-001040", "TCAT-AS-001080", "TCAT-AS-001460", "TCAT-AS-001560", "TCAT-AS-001730"},
+	"tomcat.truststore_issuers": {"TCAT-AS-000700", "TCAT-AS-001430", "TCAT-AS-001640"},
+	"tomcat.truststore_issuers[]": {"TCAT-AS-000700", "TCAT-AS-001430", "TCAT-AS-001640"},
+	"tomcat.unit_jvm_options": {"TCAT-AS-000610", "TCAT-AS-000630", "TCAT-AS-000780", "TCAT-AS-000820", "TCAT-AS-001660", "TCAT-AS-001670", "TCAT-AS-001680", "TCAT-AS-001690"},
+	"tomcat.unit_jvm_options[]": {"TCAT-AS-000610", "TCAT-AS-000630", "TCAT-AS-000780", "TCAT-AS-000820", "TCAT-AS-001660", "TCAT-AS-001670", "TCAT-AS-001680", "TCAT-AS-001690"},
+	"tomcat.web_xml": {"TCAT-AS-000030", "TCAT-AS-000070", "TCAT-AS-000080", "TCAT-AS-000090", "TCAT-AS-000510", "TCAT-AS-000520", "TCAT-AS-000970"},
+	"tomcat.webapps": {"TCAT-AS-000010", "TCAT-AS-000560", "TCAT-AS-000580", "TCAT-AS-000600", "TCAT-AS-000790", "TCAT-AS-000930", "TCAT-AS-000970", "TCAT-AS-001320"},
+	"tomcat.webapps[]": {"TCAT-AS-000010", "TCAT-AS-000560", "TCAT-AS-000580", "TCAT-AS-000600", "TCAT-AS-000790", "TCAT-AS-000930", "TCAT-AS-000970", "TCAT-AS-001320"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_r_tcat_as_000010,
+		finding_r_tcat_as_000030,
+		finding_r_tcat_as_000050,
+		finding_r_tcat_as_000060,
+		finding_r_tcat_as_000070,
+		finding_r_tcat_as_000080,
+		finding_r_tcat_as_000090,
+		finding_r_tcat_as_000100,
+		finding_r_tcat_as_000170,
+		finding_r_tcat_as_000180,
+		finding_r_tcat_as_000240,
+		finding_r_tcat_as_000250,
+		finding_r_tcat_as_000260,
+		finding_r_tcat_as_000270,
+		finding_r_tcat_as_000360,
+		finding_r_tcat_as_000361,
+		finding_r_tcat_as_000370,
+		finding_r_tcat_as_000371,
+		finding_r_tcat_as_000380,
+		finding_r_tcat_as_000390,
+		finding_r_tcat_as_000450,
+		finding_r_tcat_as_000470,
+		finding_r_tcat_as_000490,
+		finding_r_tcat_as_000500,
+		finding_r_tcat_as_000510,
+		finding_r_tcat_as_000520,
+		finding_r_tcat_as_000530,
+		finding_r_tcat_as_000540,
+		finding_r_tcat_as_000550,
+		finding_r_tcat_as_000560,
+		finding_r_tcat_as_000570,
+		finding_r_tcat_as_000580,
+		finding_r_tcat_as_000590,
+		finding_r_tcat_as_000600,
+		finding_r_tcat_as_000610,
+		finding_r_tcat_as_000630,
+		finding_r_tcat_as_000690,
+		finding_r_tcat_as_000700,
+		finding_r_tcat_as_000710,
+		finding_r_tcat_as_000750,
+		finding_r_tcat_as_000780,
+		finding_r_tcat_as_000790,
+		finding_r_tcat_as_000800,
+		finding_r_tcat_as_000820,
+		finding_r_tcat_as_000860,
+		finding_r_tcat_as_000920,
+		finding_r_tcat_as_000930,
+		finding_r_tcat_as_000940,
+		finding_r_tcat_as_000970,
+		finding_r_tcat_as_001020,
+		finding_r_tcat_as_001030,
+		finding_r_tcat_as_001040,
+		finding_r_tcat_as_001050,
+		finding_r_tcat_as_001060,
+		finding_r_tcat_as_001080,
+		finding_r_tcat_as_001200,
+		finding_r_tcat_as_001220,
+		finding_r_tcat_as_001250,
+		finding_r_tcat_as_001260,
+		finding_r_tcat_as_001270,
+		finding_r_tcat_as_001280,
+		finding_r_tcat_as_001320,
+		finding_r_tcat_as_001430,
+		finding_r_tcat_as_001460,
+		finding_r_tcat_as_001470,
+		finding_r_tcat_as_001560,
+		finding_r_tcat_as_001590,
+		finding_r_tcat_as_001591,
+		finding_r_tcat_as_001592,
+		finding_r_tcat_as_001640,
+		finding_r_tcat_as_001660,
+		finding_r_tcat_as_001670,
+		finding_r_tcat_as_001680,
+		finding_r_tcat_as_001690,
+		finding_r_tcat_as_001700,
+		finding_r_tcat_as_001710,
+		finding_r_tcat_as_001720,
+		finding_r_tcat_as_001730,
+		finding_r_tcat_as_001731,
+	]
 ]
 
 default compliant := false
