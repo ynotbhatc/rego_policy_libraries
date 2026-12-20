@@ -84,6 +84,9 @@ total_criteria := count(_all)
 
 criteria_met := count([id | some id; c := _all[id]; c.met])
 
+# A criterion is failed unless it is attested true (a missing attestation is a gap), so passed + failed = total.
+failed_controls := total_criteria - criteria_met
+
 # Coverage per maturity stage present in the model.
 maturity_by_stage[stage] := {"total": total, "met": met} if {
 	some stage in {c.stage | some c in _all}
@@ -108,6 +111,8 @@ compliance_report := {
 	"total_criteria": total_criteria,
 	"total_controls": total_criteria, # same number under the name every consumer reads (#324)
 	"criteria_met": criteria_met,
+	"failed_controls": failed_controls,
+	"passed_controls": criteria_met,
 	"maturity_by_stage": maturity_by_stage,
 	"pillars": pillars,
 	"violations": all_violations,

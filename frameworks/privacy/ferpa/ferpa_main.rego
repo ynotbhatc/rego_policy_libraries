@@ -364,16 +364,29 @@ default entity_name := "unknown"
 
 entity_name := input.entity_name
 
+# ── Control counts ───────────────────────────────────────────────────────────
+# Each of the 32 controls is one rule that yields exactly one distinct finding
+# when the control is not met, which includes missing or mistyped evidence. A
+# control counts as passed only when its fact was collected and met, so on empty
+# input passed is 0 and failed is the total.
+
+_total_controls := 32
+
+failed_controls := min([_total_controls, count(violations)])
+
+passed_controls := _total_controls - failed_controls
+
 compliance_report := {
 	"framework": "FERPA (Family Educational Rights and Privacy Act)",
 	"version": "34 CFR Part 99 (20 U.S.C. § 1232g)",
 	"entity_name": entity_name,
 	"assessed_at": assessment_date,
 	"compliant": compliant,
-	"total_controls": 32,
+	"total_controls": _total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
-	"failed_controls": min([32, count(violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"area_summary": area_summary,
 	"scope_note": "Program-level assessment of an educational agency/institution's FERPA obligations. Inputs are attestation/GRC facts, not device facts; a caller must wire an authoritative source (GRC export or attestation intake) before treating results as evidence.",
 }

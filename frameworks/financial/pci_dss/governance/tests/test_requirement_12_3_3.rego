@@ -139,7 +139,7 @@ test_12_3_3_stale_review_is_a_fail_in_the_main_report if {
 	r.failing_checks == ["cryptographic_suites_reviewed"]
 	report := data.pci_dss.main.compliance_report with input as fx
 	report.compliant == false
-	report.total_controls == 12
+	report.total_controls == 14
 }
 
 test_12_3_3_empty_inventory_is_a_fail_in_the_main_report if {

@@ -198,12 +198,22 @@ component_reports[c] := r if {
 	}
 }
 
+# A finding that names no control (unknown id, input-contract error, fail-closed line) still makes the report non-compliant, so at
+# least one control is then failed and passed is what remains.
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count({id | some id; _ = tasks[id]; not _true(id)}), _failed_floor])
+
+passed_controls := count(tasks) - failed_controls
+
 compliance_report := {
 	"framework": "NIST SP 800-39",
 	"standard": "NIST SP 800-39 — Managing Information Security Risk: Organization, Mission, and Information System View (March 2011), Chapter 3 tasks",
 	"source": source,
 	"compliant": compliant,
 	"total_controls": count(tasks),
+	"passed_controls": passed_controls,
+	"failed_controls": failed_controls,
 	"standard_total": 12, # TASK 1-1 .. TASK 4-2 printed in Chapter 3 and Appendix E
 	"tasks_satisfied": count({id | some id; _ = tasks[id]; _true(id)}),
 	"tiers": ["Tier 1 - Organization", "Tier 2 - Mission / Business Processes", "Tier 3 - Information Systems"],

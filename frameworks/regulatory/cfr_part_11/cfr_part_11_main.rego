@@ -456,6 +456,40 @@ not_applicable contains "21 CFR 11.300(c) and (e) (tokens, cards and other devic
 	not _id_codes_na
 }
 
+# Controls are the 50 checks (one violation rule each, every message distinct, so count(violations) is the number of
+# failed checks). A check in a section declared not applicable is neither passed nor failed: the in_use fact is the
+# boolean false and the rules below do not run. The scope declarations themselves are checks that pass once the fact
+# is a boolean.
+_total_checks := 50
+
+# Checks not evaluated by section: 11.30 two, 11.200(a) five (a)(1)..(a)(3), 11.200(b) one; 11.300 seven when the
+# identification-code scope is false (devices declaration, (a), (b), (d) twice, (c), (e)), two when only the
+# devices scope is false.
+default _na_open_checks := 0
+
+_na_open_checks := 2 if _open_systems_na
+
+default _na_non_biometric_checks := 0
+
+_na_non_biometric_checks := 5 if _non_biometric_na
+
+default _na_biometric_checks := 0
+
+_na_biometric_checks := 1 if _biometric_na
+
+default _na_id_checks := 0
+
+_na_id_checks := 2 if {
+	_id_devices_na
+	not _id_codes_na
+}
+
+_na_id_checks := 7 if _id_codes_na
+
+not_applicable_controls := ((_na_open_checks + _na_non_biometric_checks) + _na_biometric_checks) + _na_id_checks
+
+passed_controls := (_total_checks - count(violations)) - not_applicable_controls
+
 compliance_report := {
 	"framework": "FDA 21 CFR Part 11",
 	"title": "Electronic Records; Electronic Signatures",
@@ -465,10 +499,12 @@ compliance_report := {
 	"system_name": system_name,
 	"assessed_at": assessed_at,
 	"compliant": compliant,
-	"total_controls": 50,
+	"total_controls": _total_checks,
 	"violations": violations,
 	"violation_count": count(violations),
 	"failed_controls": count(violations),
+	"passed_controls": passed_controls,
+	"not_applicable_controls": not_applicable_controls,
 	"not_applicable": not_applicable,
 	"advisories": advisories,
 	"section_summary": {

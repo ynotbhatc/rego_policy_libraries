@@ -15,15 +15,17 @@ test_report_meets_product_contract_on_empty_input if {
 }
 
 # On empty input the module already reports every control open; the bridge
-# appends one FAIL-CLOSED finding so the reason is recorded, and never lets
-# total_controls fall below the violation count.
+# appends one FAIL-CLOSED finding so the reason is recorded; every control is failed.
 test_empty_input_fails_closed_with_a_finding if {
 	up := data.ami.headend.security.violations with input as {}
 	r := m.compliance_report with input as {}
 	r.facts_supplied == false
 	r.violation_count == count(up) + 1
 	r.violations[count(up)].control == "FAIL-CLOSED"
-	r.total_controls >= r.violation_count
+
+	# Controls are counted per control id, not per finding: the extra finding is not a control.
+	r.failed_controls == r.total_controls
+	r.passed_controls == 0
 }
 
 test_facts_without_findings_do_not_add_the_fail_closed_finding if {

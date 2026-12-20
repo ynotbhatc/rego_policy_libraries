@@ -59,19 +59,56 @@ default _upstream := {}
 
 _upstream := _t.compliance_report
 
-# HEADEND-API-1..5, HEADEND-DB-1..6, HEADEND-AUD-1..4, HEADEND-NET-1..3,
-# HEADEND-PATCH-1. Keep in step with the module. Never fewer controls than
-# findings: the store derives passed = total - failed.
-_declared_controls := 19
+# HEADEND-API-1..5, HEADEND-DB-1..6, HEADEND-AUD-1..4, HEADEND-NET-1..3, HEADEND-PATCH-1: keep in step with the module.
+# Controls are counted per control id, not per finding: one control can carry several findings (the id is the
+# text before the first colon), and the no-facts finding stands for none of them. With no facts supplied nothing
+# was assessed, so every control is failed and none passed.
+_control_ids := {
+	"HEADEND-API-1",
+	"HEADEND-API-2",
+	"HEADEND-API-3",
+	"HEADEND-API-4",
+	"HEADEND-API-5",
+	"HEADEND-DB-1",
+	"HEADEND-DB-2",
+	"HEADEND-DB-3",
+	"HEADEND-DB-4",
+	"HEADEND-DB-5",
+	"HEADEND-DB-6",
+	"HEADEND-AUD-1",
+	"HEADEND-AUD-2",
+	"HEADEND-AUD-3",
+	"HEADEND-AUD-4",
+	"HEADEND-NET-1",
+	"HEADEND-NET-2",
+	"HEADEND-NET-3",
+	"HEADEND-PATCH-1",
+}
 
-total_controls := max([_declared_controls, count(_violations)])
+_finding_ids contains id if {
+	some v in _target_violations
+	is_string(v)
+	id := split(v, ":")[0]
+	id in _control_ids
+}
+
+_failed_ids := _control_ids if not _facts_supplied
+
+_failed_ids := _finding_ids if _facts_supplied
+
+total_controls := count(_control_ids)
+
+failed_controls := count(_failed_ids)
+
+passed_controls := total_controls - failed_controls
 
 compliance_report := object.union(_upstream, {
 	"framework_key": "ami_headend",
 	"compliant": _compliant,
 	"violations": _violations,
 	"violation_count": count(_violations),
-	"failed_controls": min([total_controls, count(_violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"total_controls": total_controls,
 	"facts_supplied": _facts_supplied,
 })

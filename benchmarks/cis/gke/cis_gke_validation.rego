@@ -378,14 +378,26 @@ section_summary := {
 
 # ── Compliance Report ────────────────────────────────────────────────────────
 
+# ── Control counts ───────────────────────────────────────────────────────────
+# Each of the 40 controls is one rule on one fact and yields one distinct finding
+# when it is not met, which includes missing or mistyped evidence (only the
+# boolean true meets a control). On empty input passed is 0 and failed is the total.
+
+_total_controls := 40
+
+failed_controls := min([_total_controls, count(violations)])
+
+passed_controls := _total_controls - failed_controls
+
 compliance_report := {
 	"framework": "CIS Google GKE Benchmark",
 	"version": "v1.9.0",
 	"compliant": compliant,
-	"total_controls": 40,
+	"total_controls": _total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
 	"evidence_problems": evidence_problems,
-	"failed_controls": min([40, count(violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"section_summary": section_summary,
 }

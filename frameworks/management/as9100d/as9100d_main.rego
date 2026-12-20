@@ -220,6 +220,24 @@ clauses[rep.clause] := r if {
 
 _sum(field) := sum([rep[field] | some _, rep in _reports])
 
+# Rows of each clause module (the `items` of its package; the clause-module tests pin these). A clause module
+# missing from the store cannot be evaluated: its rows count as total and as failed, never as passed.
+_family_rows := {"context": 5, "leadership": 5, "planning": 5, "support": 13, "operation": 31, "performance": 8, "improvement": 4}
+
+_unloaded_rows := sum([_family_rows[f] | some f in _families; not f in _loaded])
+
+# Controls are the rows. Each clause module counts its own passed rows and fails the rest; one row can carry several
+# violations (a fact row lists every gap), so the failed count is the module's failed rows, not count(violations).
+total_controls := _sum("total") + _unloaded_rows
+
+# A finding that names no clause row (unknown clause id, input-contract error, as_of that does not parse) still makes the report
+# non-compliant, so at least one control is then failed and passed is what remains.
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([_sum("failed") + _unloaded_rows, _failed_floor])
+
+passed_controls := total_controls - failed_controls
+
 default _as_of := "evaluation clock"
 
 _as_of := input.as9100d.as_of
@@ -241,7 +259,8 @@ compliance_report := {
 	"clauses": clauses,
 	"compliant": compliant,
 	"violation_count": count(violations),
-	"failed_controls": min([max([_sum("total"), count(violations)]), count(violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"violations": violations,
-	"total_controls": max([_sum("total"), count(violations)]),
+	"total_controls": total_controls,
 }

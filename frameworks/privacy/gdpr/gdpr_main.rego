@@ -108,6 +108,7 @@ default compliance_report := {
 	"violations": [{"control": "FAIL-CLOSED", "title": "no report produced for gdpr; this is not a passing result"}],
 	"violation_count": 1,
 	"failed_controls": 1,
+	"passed_controls": 0,
 	"total_controls": 1,
 }
 
@@ -158,6 +159,7 @@ compliance_report := object.union(report, {
 	"violations": _module_violations,
 	"violation_count": count(_module_violations),
 	"failed_controls": count(_module_violations),
+	"passed_controls": _declared_controls - count(_module_violations),
 	"evidence_missing": evidence_missing,
 	"total_controls": _declared_controls,
 })

@@ -261,6 +261,7 @@ default compliance_report := {
 	"violations": [{"control": "FAIL-CLOSED", "title": "no report produced for pci_dss; this is not a passing result"}],
 	"violation_count": 1,
 	"failed_controls": 1,
+	"passed_controls": 0,
 	"total_controls": 1,
 }
 
@@ -627,11 +628,22 @@ compliance_report := object.union(pci_dss_detailed_findings, {
 	"requirement_results": requirement_results,
 	"requirement_result_counts": requirement_result_counts,
 	"violation_count": count(_all_violations),
-	"failed_controls": min([_declared_controls, count(_all_violations)]),
+	"failed_controls": count(_failed_unit_ids),
+	"passed_controls": count(_passed_unit_ids),
 	"total_controls": _declared_controls,
 })
 
-_declared_controls := 12
+# The units this aggregator decides on: the twelve requirements plus the two gates (CDE scope, program management)
+# that overall_pci_dss_compliant also reads. A unit fails when it has a finding (one finding per unit, evidence
+# missing included) and passes only when its own result says so; failed + passed = total.
+_declared_controls := count(_pci_requirements) + count(_scope_program_specs)
+
+_failed_unit_ids := {v.control | some v in _all_violations}
+
+_passed_unit_ids := {r.id | some r in requirement_results; r.status == "pass"} | {id |
+	some id, spec in _scope_program_specs
+	spec.passed == true
+}
 
 default _entrypoint_compliant := false
 

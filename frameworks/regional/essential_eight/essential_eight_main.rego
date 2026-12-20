@@ -79,6 +79,9 @@ total_requirements := count(_all)
 
 requirements_met := count([id | some id; c := _all[id]; c.met])
 
+# A requirement is failed unless it is attested true (a missing attestation is a gap), so passed + failed = total.
+failed_controls := total_requirements - requirements_met
+
 # Coverage per maturity level.
 maturity_by_level[lvl] := {"total": total, "met": met} if {
 	some lvl in {c.level | some c in _all}
@@ -119,6 +122,8 @@ compliance_report := {
 	"total_requirements": total_requirements,
 	"total_controls": total_requirements, # same number under the name every consumer reads (#324)
 	"requirements_met": requirements_met,
+	"failed_controls": failed_controls,
+	"passed_controls": requirements_met,
 	"overall_maturity_level": overall_maturity_level,
 	"maturity_by_level": maturity_by_level,
 	"strategy_maturity_level": strategy_maturity_level,

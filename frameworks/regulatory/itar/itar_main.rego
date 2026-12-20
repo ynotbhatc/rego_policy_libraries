@@ -263,15 +263,28 @@ default entity_name := "unknown"
 
 entity_name := input.entity_name
 
+# ── Control counts ───────────────────────────────────────────────────────────
+# Each of the 17 controls is one rule that yields exactly one distinct finding
+# when the control is not met, which includes missing or mistyped evidence. A
+# control counts as passed only when its fact was collected and met, so on empty
+# input passed is 0 and failed is the total.
+
+_total_controls := 17
+
+failed_controls := min([_total_controls, count(violations)])
+
+passed_controls := _total_controls - failed_controls
+
 compliance_report := {
 	"framework": "ITAR Technical Data Safeguarding",
 	"regulation": "22 CFR Parts 120-130 (assessable data-safeguarding slice)",
 	"entity_name": entity_name,
 	"assessed_at": assessment_date,
 	"compliant": compliant,
-	"total_controls": 17,
+	"total_controls": _total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
-	"failed_controls": min([17, count(violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"scope_note": "Covers the assessable data-safeguarding slice of ITAR. Licensing decisions, TAA/MLA agreements, and jurisdiction rulings are legal process outside technical assessment. Pair with NIST SP 800-171 for technical control depth on the same systems.",
 }

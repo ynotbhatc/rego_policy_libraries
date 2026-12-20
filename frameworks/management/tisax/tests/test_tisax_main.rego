@@ -318,7 +318,8 @@ test_unknown_attestation_key_blocks_compliance if {
 	inp := _with_attestation("3.1.2", _signed)
 	r := data.tisax.main.compliance_report with input as inp
 	r.compliant == false
-	r.failed_controls == 0
+	r.failed_controls == 1 # no control is named, but a non-compliant report fails at least one
+	r.passed_controls == r.total_controls - 1
 	some v in r.violations
 	contains(v, "\"3.1.2\" is not an active ISA2027.1 control number")
 }

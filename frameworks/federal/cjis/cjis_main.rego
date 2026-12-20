@@ -124,6 +124,8 @@ compliance_report := {
 	"total_requirements": total_requirements,
 	"total_controls": total_requirements, # same number under the name every consumer reads (#324)
 	"requirements_met": requirements_met,
+	"failed_controls": total_requirements - requirements_met,
+	"passed_controls": requirements_met,
 	"policy_areas": policy_areas,
 	"violations": all_violations,
 	"violation_count": count(all_violations),

@@ -299,6 +299,21 @@ _domain_controls := [
 	cyber_resilience_sovereignty.report.controls,
 ]
 
+# A domain can be not compliant without a finding (a missing or malformed fact the domain does not name). The report is then
+# not compliant, so it must carry a finding and a failed control: one finding that names the domains.
+_unattributed_findings := [{
+	"control": "DS-DOMAIN-NOT-COMPLIANT",
+	"severity": "high",
+	"title": sprintf("domains not compliant without a finding: %v", [sort([n | some n, d in report.domains; d.compliant != true])]),
+}] if {
+	not _entrypoint_compliant
+	count(all_violations) == 0
+}
+
+default _unattributed_findings := []
+
+_report_violations := array.concat(all_violations, _unattributed_findings)
+
 _control_ids := {split(id, "_")[0] |
 	some controls in _domain_controls
 	some id, _ in controls
@@ -309,7 +324,7 @@ _unmet_control_ids := {split(id, "_")[0] |
 	some id, ok in controls
 	ok != true
 } | {v.control |
-	some v in all_violations
+	some v in _report_violations
 	v.control in _control_ids
 }
 
@@ -324,8 +339,8 @@ else := max([_failed, 1])
 compliance_report := object.union(report, {
 	"framework_key": "digital_sovereignty",
 	"compliant": _entrypoint_compliant,
-	"violations": all_violations,
-	"violation_count": count(all_violations),
+	"violations": _report_violations,
+	"violation_count": count(_report_violations),
 	"failed_controls": failed_controls,
 	"passed_controls": total_controls - failed_controls,
 	"total_controls": total_controls,

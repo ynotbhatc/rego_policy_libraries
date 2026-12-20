@@ -49,6 +49,7 @@ all_required_events_logged if {
 audit_capacity_managed if {
 	input.audit.storage.capacity_monitoring_enabled == true
 	is_number(input.audit.storage.alert_threshold_percent)
+	input.audit.storage.alert_threshold_percent > 0
 	input.audit.storage.alert_threshold_percent <= 80
 	input.audit.storage.auto_archive_enabled == true
 }

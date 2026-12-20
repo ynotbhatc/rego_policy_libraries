@@ -2529,6 +2529,15 @@ legacy_fact_checks := object.union_n([gv.legacy, id_.legacy, pr.legacy, de.legac
 
 total_controls := count(subcategories)
 
+# Control counts: a control is a Subcategory and passes only when `_satisfied` holds (attested true or no fact
+# violation, and no benchmark gap). A finding that names no Subcategory (unknown or withdrawn id, unattributed fact
+# violation, crosswalk not loaded) still makes the report non-compliant, so at least one control is then failed.
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count({sid | some sid, _ in subcategories; not _satisfied(sid)}), _failed_floor])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := object.union(_report, _bench_report_part)
 
 _report := {
@@ -2538,6 +2547,8 @@ _report := {
 	"assessed_at": assessed_at,
 	"compliant": compliant,
 	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"standard_total": 106, # current subcategories in the CPRT CSF_2_0_0 export (185 subcategory elements, 79 withdrawn)
 	"subcategories_satisfied": count({sid | some sid; _ = subcategories[sid]; _satisfied(sid)}),
 	"basis_counts": {

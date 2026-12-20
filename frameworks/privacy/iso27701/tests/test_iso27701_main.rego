@@ -460,7 +460,8 @@ test_missing_role_is_a_finding_and_never_compliant if {
 	r.role_valid == false
 	r.role_assessed == "both"
 	r.total_controls == 108
-	r.failed_controls == 0
+	r.failed_controls == 1 # the role finding names no control, but a non-compliant report fails at least one
+	r.passed_controls == r.total_controls - 1
 	some v in r.violations
 	contains(v, "input.iso27701.role is missing")
 }

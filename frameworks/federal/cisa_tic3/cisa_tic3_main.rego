@@ -300,15 +300,29 @@ group_reports[g] := r if {
 	}
 }
 
+# Control counts of the report contract: a capability in scope is met only when attested true; PEP groups the input leaves out
+# of scope are not applicable (counted in neither). A report that is not compliant has at least one failed control, also when
+# only an input-contract finding is open.
+_n_attested := count({id | some id; _ = applicable[id]; _true(id)})
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+_failed := max([count(applicable) - _n_attested, _at_least])
+
 compliance_report := {
 	"framework": "CISA Trusted Internet Connections (TIC) 3.0",
 	"standard": "TIC 3.0 Core Guidance Volume 3: Security Capabilities Catalog, Version 3.3 (September 2026)",
 	"source": source,
 	"compliant": compliant,
 	"total_controls": count(capabilities),
+	"failed_controls": _failed,
+	"passed_controls": count(applicable) - _failed,
+	"not_applicable_controls": count(capabilities) - count(applicable),
 	"pep_groups_in_scope": sort([g | some g in pep_scope]),
 	"capabilities_evaluated": count(applicable),
-	"capabilities_attested": count({id | some id; _ = applicable[id]; _true(id)}),
+	"capabilities_attested": _n_attested,
 	"groups": group_reports,
 	"violation_count": count(violations),
 	"violations": violations,

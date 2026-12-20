@@ -49,7 +49,7 @@ _bench_input := object.union(_low, {"findings": [{"stig_id": "R-1", "status": "N
 # in the pull request, this keeps the sets from growing unnoticed.
 _adapter_keys := {
 	"framework", "regulation", "baseline", "impact_level", "impact_level_normalized", "assessed_at", "compliant",
-	"violations", "violation_count", "failed_controls", "failed_control_ids", "total_controls",
+	"violations", "violation_count", "failed_controls", "passed_controls", "failed_control_ids", "total_controls",
 	"controls_evaluated", "baseline_size", "kev_assessed", "kev_note", "baseline_sizes", "coverage_note",
 	"area_summary",
 }
@@ -262,7 +262,8 @@ test_only_unmapped_rules_is_a_fail_closed_finding if {
 	r.benchmark_evidence.unmapped_rules == ["R-1", "R-9"]
 	r.benchmark_evidence.satisfied == []
 	r.benchmark_evidence.baseline_controls_reached == 0
-	r.failed_controls == 0
+	r.failed_controls == 1 # the fail-closed line names no control, but a non-compliant report fails at least one
+	r.passed_controls == r.total_controls - 1
 	every x in r.control_results {
 		x.benchmark.status == "not_evaluated"
 	}
