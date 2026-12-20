@@ -307,3 +307,12 @@ test_no_team_fails_team_parts if {
 		mutation_right(r, {"R1_supporting_team_trained", "R3_1_plan_communicated"})
 	}
 }
+
+# The same input with every date moved to keep its distance from today. The tests above pin the clock; the bad-input
+# harness and the schema generator evaluate with the real one, and there `all_pass` stops passing once its dates are too old.
+all_pass_dated_from_today := json.patch(all_pass, [{"op": "replace", "path": path, "value": moved} |
+	[path, value] := walk(all_pass)
+	is_string(value)
+	regex.match(`^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$`, value)
+	moved := time.format([time.parse_rfc3339_ns(value) + (time.now_ns() - now), "UTC", "2006-01-02T15:04:05Z07:00"])
+])

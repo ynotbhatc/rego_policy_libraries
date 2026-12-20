@@ -287,3 +287,12 @@ test_removable_media_violation_alone_is_r2 if {
 	v.requirement == "R2"
 	contains(v.description, "Section 5.3")
 }
+
+# The same input with every date moved to keep its distance from today. The tests above pin the clock; the bad-input
+# harness and the schema generator evaluate with the real one, and there `good` stops passing once its dates are too old.
+good_dated_from_today := json.patch(good, [{"op": "replace", "path": path, "value": moved} |
+	[path, value] := walk(good)
+	is_string(value)
+	regex.match(`^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$`, value)
+	moved := time.format([time.parse_rfc3339_ns(value) + (time.now_ns() - now), "UTC", "2006-01-02T15:04:05Z07:00"])
+])

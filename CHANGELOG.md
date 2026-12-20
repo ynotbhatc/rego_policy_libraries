@@ -8,6 +8,44 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: a control nobody assessed is not counted as passed
+
+- **The verdict was right and the score was not.** With no usable facts, 112 of 1,136 report entry points said "not
+  compliant" and still counted controls as passed: `hipaa` 123 of 246, CIS Debian 11 64 of 163, CIS Ubuntu 20.04 53 of 163,
+  `cra` 52 of 194, CIS Google Cloud 45 of 93. A control now passes only on evidence. **Scores stored before this
+  release can be too high where facts were missing; scores from complete facts do not move for this reason.**
+- **Findings that stand for a section** (CIS Debian 11 and Ubuntu 20.04, "CIS 3.x: ...") count as one failed control
+  each, in the failed count and in the total. The totals of the two reports change from 163 to about 158 to 164. Read
+  their list of findings beside the percentage: one section can hold many settings.
+- **Every framework report has `total_controls`, `failed_controls` and `passed_controls`**, which add up with the controls
+  that are not applicable. Failed counts controls, not findings. Some totals change: `pci_dss` 14 (12
+  requirements and 2 gates), `digital_sovereignty` 142, `ami_headend` 19, `ami_nist_ir7628` 32. `cis_m365_v7` has no
+  `compliant`, by design.
+- **Not applicable needs a fact that says so.** EU AI Act: without a risk tier all five modules are failed, where four were
+  "not applicable". HIPAA: a gate that is not declared no longer takes its rows out.
+
+### Fixed — values that passed without being what the rule needs
+
+- **Terraform provider gate (`provider_change`):** a create, update or replace without `planned_state` was allowed, because no
+  rule had an attribute to judge. It is denied. Callers must send the planned state with every write.
+- **`true` and null in place of a number** no longer pass: CIS 5.4.1.6 on Debian, Ubuntu and SUSE, STIG RHEL 8
+  `ClientAliveInterval`, and others the harness now tries.
+- **CIS OCI 2.1 and 2.3:** a port range with one bound missing covers every port; it covered none, so an open rule passed.
+- **STIG AlmaLinux 9 ALMA-09-009920 (CAT I):** `repo_gpgcheck` set to `no`, `off` or `False` was not found. Send the
+  setting for every repository, null when it is not set.
+- **Juniper STIGs:** a configuration with an entry that cannot be read leaves every rule Open and names the path.
+- **NERC CIP-005 to CIP-013:** a system or vendor with no impact rating is judged as in scope.
+- **NIST SP 800-53 AC-7 and AU-11:** an organization-defined period that is text, zero or negative is a finding; it was ignored.
+- **AMI:** session, token, patch and storage limits need a value above zero (patch limits: zero or more).
+- CIS Azure 5.4 and 7.2.2, CIS OPNsense rules without an action, CIS MCP Server 7.2.2, CIS VyOS SSH settings, CIS RHEL 9 1.4.5.
+
+### Added
+
+- **`make test-module MODULE=<directory>`** tests one module with the packages it reads. Twenty-two modules fail under a plain
+  `opa test <directory>` because their tests read another package.
+- **The bad-input harness** checks that a document without evidence counts no control as passed, and tries `true` and null for
+  every number.
+
 ### Changed — read first: policies that passed on missing or unfinished evidence, and the SAP baseline
 
 Found while writing a passing test input for every framework that had none. Each change has tests.

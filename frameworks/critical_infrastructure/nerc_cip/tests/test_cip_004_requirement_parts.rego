@@ -348,3 +348,12 @@ test_person_with_neither_access_level_nor_status_fails if {
 	doc := set_leaf(set_leaf(all_pass, "/personnel/1/employment_status", "<absent>"), "/personnel/1/access_revocation", "<absent>")
 	rep(doc).compliant == false
 }
+
+# The same input with every date moved to keep its distance from today. The tests above pin the clock; the bad-input
+# harness and the schema generator evaluate with the real one, and there `all_pass` stops passing once its dates are too old.
+all_pass_dated_from_today := json.patch(all_pass, [{"op": "replace", "path": path, "value": moved} |
+	[path, value] := walk(all_pass)
+	is_string(value)
+	regex.match(`^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$`, value)
+	moved := time.format([time.parse_rfc3339_ns(value) + (time.now_ns() - now), "UTC", "2006-01-02T15:04:05Z07:00"])
+])
