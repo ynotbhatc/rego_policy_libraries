@@ -90,14 +90,24 @@ VALUE_LIST_EXTRA = ("trusted-key", "authentication-order", "member", "source-add
 
 
 def value_list_keys(core_text):
+    """The keys the rules read as lists of values: the LAST key of every literal path given to a list helper, and a
+    literal key given alone (_rt_addrs(t, "source-address")). Keys that only lead to another key (family, inet, bgp,
+    protocols ...) are containers, not value lists: a valueless statement ([null]) is valid under them."""
     keys = set(VALUE_LIST_EXTRA)
     for h in VALUE_LIST_HELPERS:
         for m in re.finditer(re.escape(h) + r"\(([^\n]*)", core_text):
-            keys |= {k for k in re.findall(r'"([^"]+)"', m.group(1)) if re.fullmatch(r"[a-z][a-z0-9_-]+", k)}
+            args = m.group(1)
+            for br in re.findall(r"\[([^\]]*)\]", args):
+                lit = re.findall(r'"([^"]+)"|(\w+)', br)
+                if lit and lit[-1][0]:                      # the last element is a literal key
+                    keys.add(lit[-1][0])
+            keys |= {k for k in re.findall(r',\s*"([^"]+)"\s*\)', args)}
+    keys = {k for k in keys if re.fullmatch(r"[a-z][a-z0-9_-]+", k)}
     return ", ".join(json.dumps(k) for k in sorted(keys))
 
 
-UNREADABLE_TEST = r'''package stig.{key}_unreadable_config_test
+UNREADABLE_PARTS = 64
+_UT_HEAD = r'''package stig.{key}_unreadable_config_test
 
 import data.stig.{key}_test.green_fixture
 import rego.v1
@@ -169,21 +179,32 @@ _value_places contains p if {{
 
 _value_cases contains [p, d] if {{
 	some p in _value_places
-	some d in [[null], [{{"x": 1}}], [true], [""]]
+	some d in [[{{"x": 1}}], [true], [""]]
+}}
+
+# [null] alone is a valueless statement where the same word is a statement of its own (data.stig.{key}.core._flag_null)
+_value_cases contains [p, [null]] if {{
+	some p in _value_places
+	not data.stig.{key}.core._flag_null(p, [null], null)
 }}
 
 _value_cases contains [p, array.concat(object.get(green_fixture.config, p, []), [d])] if {{
 	some p in _value_places
-	some d in [null, {{}}, {{"x": 1}}, true, ""]
+	some d in [{{}}, {{"x": 1}}, true, ""]
+}}
+
+_value_cases contains [p, array.concat(object.get(green_fixture.config, p, []), [null])] if {{
+	some p in _value_places
+	count(object.get(green_fixture.config, p, [])) > 0
 }}
 
 _sorted := sort([c | some c in _cases])
 
-_part(r) := {{c | some i, c in _sorted; i % 32 == r}}
+_part(r) := {{c | some i, c in _sorted; i % 64 == r}}
 
 _vsorted := sort([c | some c in _value_cases])
 
-_vpart(r) := {{c | some i, c in _vsorted; i % 32 == r}}
+_vpart(r) := {{c | some i, c in _vsorted; i % 64 == r}}
 
 test_green_fixture_is_readable if {{
 	data.stig.{key}.core._config_readable with input as green_fixture
@@ -192,6 +213,37 @@ test_green_fixture_is_readable if {{
 # a valueless statement is [null] in Junos JSON and stays readable
 test_valueless_statement_is_readable if {{
 	data.stig.{key}.core._config_readable with input as object.union(green_fixture, {{"config": {{"valueless-statement": [null]}}}})
+}}
+
+# Valid Junos JSON, written in the documented forms, stays readable and changes no rule status: attribute objects
+# (every key that starts with "@", with protect / comment / active / inactive, and "@key": [null, {{"inactive": true}}]
+# for one value of a list), a valueless statement ([null]) under container keys (family inet6;, bgp;, ospf;, vpls;,
+# spt-threshold infinity;, source-nat interface;) and a list under the key name
+_valid_shapes := {{
+	"config": {{
+		"@": {{"protect": true, "comment": "/* operator note */", "active": true}},
+		"@zz-leaf": [null, {{"inactive": true}}],
+		"zz-leaf": ["one", "two"],
+		"zz-attrs": {{"@": {{"junos-configuration-metadata:active": true}}, "@host-name": {{"comment": "/* x */", "inactive": true}}}},
+		"zz-containers": {{
+			"family": {{"inet": [null], "inet6": [null], "multicast": [null], "vpls": [null]}},
+			"protocols": {{"bgp": [null], "ospf": [null], "ospf3": [null], "isis": [null], "rip": [null]}},
+			"spt-threshold": {{"infinity": [null]}},
+		}},
+		"zz-nat": {{"rule-set": [{{"name": "trust-untrust", "rule": [{{"name": "r1", "then": {{"source-nat": {{"interface": [null]}}}}}}]}}]}},
+		"zz-routing": {{"transport-class": {{"auto-create": [null], "name": [{{"name": "gold", "color": 4000}}]}}}},
+	}},
+}}
+
+_statuses(inp) := {{f.stig_id: f.status | some f in data.stig.{key}.core.findings with input as inp}}
+
+test_valid_junos_shapes_are_readable if {{
+	inp := object.union(green_fixture, _valid_shapes)
+	data.stig.{key}.core._config_readable with input as inp
+}}
+
+test_valid_junos_shapes_change_no_rule_status if {{
+	_statuses(object.union(green_fixture, _valid_shapes)) == _statuses(green_fixture)
 }}
 
 test_config_that_is_not_an_object_leaves_no_rule_passed if {{
@@ -212,774 +264,25 @@ test_config_that_is_null_or_absent_leaves_no_rule_passed if {{
 	}}
 }}
 
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_0 if {{
-	count(_cases) > 0
-	every c in _part(0) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_1 if {{
-	count(_cases) > 0
-	every c in _part(1) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_2 if {{
-	count(_cases) > 0
-	every c in _part(2) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_3 if {{
-	count(_cases) > 0
-	every c in _part(3) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_4 if {{
-	count(_cases) > 0
-	every c in _part(4) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_5 if {{
-	count(_cases) > 0
-	every c in _part(5) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_6 if {{
-	count(_cases) > 0
-	every c in _part(6) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_7 if {{
-	count(_cases) > 0
-	every c in _part(7) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_8 if {{
-	count(_cases) > 0
-	every c in _part(8) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_9 if {{
-	count(_cases) > 0
-	every c in _part(9) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_10 if {{
-	count(_cases) > 0
-	every c in _part(10) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_11 if {{
-	count(_cases) > 0
-	every c in _part(11) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_12 if {{
-	count(_cases) > 0
-	every c in _part(12) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_13 if {{
-	count(_cases) > 0
-	every c in _part(13) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_14 if {{
-	count(_cases) > 0
-	every c in _part(14) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_15 if {{
-	count(_cases) > 0
-	every c in _part(15) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_16 if {{
-	count(_cases) > 0
-	every c in _part(16) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_17 if {{
-	count(_cases) > 0
-	every c in _part(17) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_18 if {{
-	count(_cases) > 0
-	every c in _part(18) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_19 if {{
-	count(_cases) > 0
-	every c in _part(19) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_20 if {{
-	count(_cases) > 0
-	every c in _part(20) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_21 if {{
-	count(_cases) > 0
-	every c in _part(21) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_22 if {{
-	count(_cases) > 0
-	every c in _part(22) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_23 if {{
-	count(_cases) > 0
-	every c in _part(23) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_24 if {{
-	count(_cases) > 0
-	every c in _part(24) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_25 if {{
-	count(_cases) > 0
-	every c in _part(25) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_26 if {{
-	count(_cases) > 0
-	every c in _part(26) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_27 if {{
-	count(_cases) > 0
-	every c in _part(27) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_28 if {{
-	count(_cases) > 0
-	every c in _part(28) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_29 if {{
-	count(_cases) > 0
-	every c in _part(29) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_30 if {{
-	count(_cases) > 0
-	every c in _part(30) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_damage_leaves_no_rule_passed_or_not_applicable_part_31 if {{
-	count(_cases) > 0
-	every c in _part(31) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_0 if {{
-	count(_value_cases) > 0
-	every c in _vpart(0) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_1 if {{
-	count(_value_cases) > 0
-	every c in _vpart(1) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_2 if {{
-	count(_value_cases) > 0
-	every c in _vpart(2) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_3 if {{
-	count(_value_cases) > 0
-	every c in _vpart(3) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_4 if {{
-	count(_value_cases) > 0
-	every c in _vpart(4) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_5 if {{
-	count(_value_cases) > 0
-	every c in _vpart(5) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_6 if {{
-	count(_value_cases) > 0
-	every c in _vpart(6) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_7 if {{
-	count(_value_cases) > 0
-	every c in _vpart(7) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_8 if {{
-	count(_value_cases) > 0
-	every c in _vpart(8) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_9 if {{
-	count(_value_cases) > 0
-	every c in _vpart(9) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_10 if {{
-	count(_value_cases) > 0
-	every c in _vpart(10) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_11 if {{
-	count(_value_cases) > 0
-	every c in _vpart(11) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_12 if {{
-	count(_value_cases) > 0
-	every c in _vpart(12) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_13 if {{
-	count(_value_cases) > 0
-	every c in _vpart(13) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_14 if {{
-	count(_value_cases) > 0
-	every c in _vpart(14) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_15 if {{
-	count(_value_cases) > 0
-	every c in _vpart(15) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_16 if {{
-	count(_value_cases) > 0
-	every c in _vpart(16) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_17 if {{
-	count(_value_cases) > 0
-	every c in _vpart(17) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_18 if {{
-	count(_value_cases) > 0
-	every c in _vpart(18) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_19 if {{
-	count(_value_cases) > 0
-	every c in _vpart(19) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_20 if {{
-	count(_value_cases) > 0
-	every c in _vpart(20) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_21 if {{
-	count(_value_cases) > 0
-	every c in _vpart(21) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_22 if {{
-	count(_value_cases) > 0
-	every c in _vpart(22) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_23 if {{
-	count(_value_cases) > 0
-	every c in _vpart(23) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_24 if {{
-	count(_value_cases) > 0
-	every c in _vpart(24) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_25 if {{
-	count(_value_cases) > 0
-	every c in _vpart(25) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_26 if {{
-	count(_value_cases) > 0
-	every c in _vpart(26) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_27 if {{
-	count(_value_cases) > 0
-	every c in _vpart(27) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_28 if {{
-	count(_value_cases) > 0
-	every c in _vpart(28) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_29 if {{
-	count(_value_cases) > 0
-	every c in _vpart(29) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_30 if {{
-	count(_value_cases) > 0
-	every c in _vpart(30) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
-
-# every 32nd damaged document of the sorted list per test (a test runs five seconds at most)
-test_value_lists_with_unreadable_entries_leave_no_rule_passed_part_31 if {{
-	count(_value_cases) > 0
-	every c in _vpart(31) {{
-		inp := _damaged(c[0], c[1])
-		fs := data.stig.{key}.core.findings with input as inp
-		count([f | some f in fs; f.status != "Open"]) == 0
-		data.stig.{key}.compliance_report.compliant == false with input as inp
-		every f in fs {{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}
-	}}
-}}
 '''
+_UT_PART = r'''
+# every 64th damaged document of the sorted list per test (a test runs five seconds at most)
+test_{name}_part_{r} if {{{{
+	count({coll}) > 0
+	every c in {fn}({r}) {{{{
+		inp := _damaged(c[0], c[1])
+		fs := data.stig.{{key}}.core.findings with input as inp
+		count([f | some f in fs; f.status != "Open"]) == 0
+		data.stig.{{key}}.compliance_report.compliant == false with input as inp
+		every f in fs {{{{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}}}
+	}}}}
+}}}}
+'''
+UNREADABLE_TEST = _UT_HEAD + "".join(
+    _UT_PART.format(name=n, coll=c, fn=f, r=r)
+    for n, c, f in (("damage_leaves_no_rule_passed_or_not_applicable", "_cases", "_part"),
+                    ("value_lists_with_unreadable_entries_leave_no_rule_passed", "_value_cases", "_vpart"))
+    for r in range(UNREADABLE_PARTS))
 
 
 def platforms():
