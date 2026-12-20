@@ -203,7 +203,7 @@ _task_step(i, step) if {
 }
 
 _task_step(i, step) if {
-	i > 0
+	i != 0
 	i % 2 == 0
 	step in _block_keys
 }

@@ -77,7 +77,7 @@ _plan_without_changes if {
 
 _planned_resources if {
 	# root_module and, inside it, child_modules; an output may be called "resources" too
-	walk(_input.planned_values.root_module, [path, resources])
+	[path, resources] := walk(_input.planned_values.root_module)
 	path[count(path) - 1] == "resources"
 	count(resources) > 0
 }
@@ -145,7 +145,7 @@ _actions_ok(change) if {
 # Terraform writes booleans in after_unknown. A leaf of another type was read as "known", which hid the value.
 violations contains msg if {
 	some i, change in _changes
-	walk(change.change.after_unknown, [path, leaf])
+	[path, leaf] := walk(change.change.after_unknown)
 	count(path) > 0
 	not type_name(leaf) in {"boolean", "object", "array"}
 	msg := sprintf("SENTINEL-TF-000: Malformed plan: resource_changes[%d] has a change.after_unknown that holds a %v where true or false belongs", [i, type_name(leaf)])
@@ -293,7 +293,7 @@ _after_unknown(change) := u if {
 
 # The value itself, or any value inside it, is unknown at plan time.
 _unknown_within(u) if {
-	walk(u, [_, leaf])
+	[_, leaf] := walk(u)
 	leaf == true
 }
 
@@ -445,12 +445,12 @@ violations contains msg if {
 	not approved_regions[region]
 	msg := sprintf(
 		"SENTINEL-TF-003: Resource '%v' uses unapproved region '%v' (allowed: %v)",
-		[change.address, _shown(change, "region", region), concat(", ", approved_regions)],
+		[change.address, _shown(change, "region"), concat(", ", approved_regions)],
 	)
 }
 
 # A value the plan flags as sensitive is in clear text in `after`: it is judged, and not repeated in a message.
-_shown(change, attr, _) := "(sensitive value)" if {
+_shown(change, attr) := "(sensitive value)" if {
 	_unknown_within(object.get(change.change, ["after_sensitive", attr], false))
 } else := object.get(change.change.after, attr, null)
 
@@ -490,7 +490,7 @@ violations contains msg if {
 violations contains msg if {
 	some change in _s3_acl_changes
 	some attr in ["access_control_policy", "grant"]
-	walk(object.get(change.change.after, attr, null), [path, uri])
+	[path, uri] := walk(object.get(change.change.after, attr, null))
 	path[count(path) - 1] == "uri"
 	uri in _public_grantee_uris
 	msg := sprintf("SENTINEL-TF-004: S3 '%v' grants access to %v", [change.address, uri])
@@ -506,7 +506,7 @@ violations contains msg if {
 _config := _config_rows
 
 _config_rows[address] contains r if {
-	walk(_input.configuration.root_module, [path, r])
+	[path, r] := walk(_input.configuration.root_module)
 	n := count(path)
 	n % 3 == 2
 	path[n - 2] == "resources"
@@ -589,7 +589,7 @@ _variable_nodes(expression, module) := nodes if {
 
 # Every variable as [node, where its value comes from]: "known", "other", or the set of variables it is passed from.
 _variables contains [node, source] if {
-	walk(_input.configuration.root_module, [path, module])
+	[path, module] := walk(_input.configuration.root_module)
 	_module_path(path)
 	some name, declared in module.variables
 	node := concat("", [_module_prefix(path), "var.", name])
@@ -667,7 +667,7 @@ _grant_visible(change, _) if _argument_set(change, "grant")
 _grantee_unknown(u) if u == true
 
 _grantee_unknown(u) if {
-	walk(u, [path, true])
+	[path, true] = walk(u)
 	last := path[count(path) - 1]
 	_grantee_key(last)
 }
@@ -764,7 +764,7 @@ _sets_a_value(expression) if {
 # after_unknown has the structure of after (internals/json-format); one of another shape hides what is unknown.
 _unreadable contains [c.address, sprintf("change.after_unknown has %s at %v where change.after has %s", [type_name(marks), concat(".", [sprintf("%v", [step]) | some step in path]), type_name(value)])] if {
 	some c in _judged
-	walk(_after_unknown(c), [path, marks])
+	[path, marks] := walk(_after_unknown(c))
 	count(path) > 0
 	type_name(marks) in {"array", "object"}
 	value := object.get(c.change.after, path, null)
@@ -774,7 +774,7 @@ _unreadable contains [c.address, sprintf("change.after_unknown has %s at %v wher
 
 _unreadable contains [c.address, sprintf("change.after_unknown marks %d entries at %v where change.after has %d", [count(marks), concat(".", [sprintf("%v", [step]) | some step in path]), count(value)])] if {
 	some c in _judged
-	walk(_after_unknown(c), [path, marks])
+	[path, marks] := walk(_after_unknown(c))
 	is_array(marks)
 	value := object.get(c.change.after, path, null)
 	is_array(value)
@@ -894,7 +894,7 @@ _unreadable contains [c.address, sprintf("has a %s that does not say whom it adm
 	some c in _judged
 	c.type in {"aws_s3_bucket", "aws_s3_bucket_acl"}
 	some attr in ["access_control_policy", "grant"]
-	walk(object.get(c.change.after, attr, null), [path, block])
+	[path, block] := walk(object.get(c.change.after, attr, null))
 	_admits_unknown_party(attr, path, block)
 	not _unknown_within(object.get(_after_unknown(c), array.concat([attr], path), false))
 }
