@@ -97,15 +97,32 @@ compliant if {
 	count(violations) == 0
 }
 
-exempt_components := [c |
-	some c in object.get(facts, ["access_control", "identification_authentication", "components_exempt_from_reset"], [])
-	is_object(c)
+# The entries of an evidence list. An entry that is not an object (null, a text) becomes one without facts, so each
+# requirement on the entries finds its fact missing and names the entry, instead of the entry being skipped.
+_entries(path) := [_entry(i, e) | some i, e in object.get(facts, path, [])]
+
+_entry(i, e) := e if {
+	is_object(e)
+} else := {"id": label, "name": label, "description": label} if {
+	label := sprintf("<entry %v: not an object, got %s>", [i, type_name(e)])
+}
+
+exempt_components := _entries(["access_control", "identification_authentication", "components_exempt_from_reset"])
+
+shared_accounts := _entries(["access_control", "shared_accounts", "accounts"])
+
+# The lists themselves: absent, null, a text or an object is evidence that was not collected, [] says there are none.
+_required_lists := [
+	[["access_control", "identification_authentication", "components_exempt_from_reset"], "III.C.1.b"],
+	[["access_control", "shared_accounts", "accounts"], "III.C.4"],
 ]
 
-shared_accounts := [a |
-	some a in object.get(facts, ["access_control", "shared_accounts", "accounts"], [])
-	is_object(a)
-]
+violations contains msg if {
+	some [path, paragraph] in _required_lists
+	value := object.get(facts, path, null)
+	not is_array(value)
+	msg := sprintf("TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none", [paragraph, concat(".", path), type_name(value)])
+}
 
 # ── III.C — Access control measures exist ────────────────────────────────────
 

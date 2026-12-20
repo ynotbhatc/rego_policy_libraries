@@ -93,10 +93,17 @@ primary_list := [c |
 	is_object(c)
 ]
 
-alternate_list := [c |
-	some c in object.get(facts, ["cybersecurity_coordinator", "alternates"], [])
-	is_object(c)
-]
+# The entries of an evidence list. An entry that is not an object (null, a text) becomes one without facts, so each
+# requirement on the entries finds its fact missing and names the entry, instead of the entry being skipped.
+_entries(path) := [_entry(i, e) | some i, e in object.get(facts, path, [])]
+
+_entry(i, e) := e if {
+	is_object(e)
+} else := {"id": label, "name": label, "description": label} if {
+	label := sprintf("<entry %v: not an object, got %s>", [i, type_name(e)])
+}
+
+alternate_list := _entries(["cybersecurity_coordinator", "alternates"])
 
 all_coordinators := array.concat(primary_list, alternate_list)
 
@@ -107,9 +114,17 @@ coordinator_name(c) := name if {
 # A coordinator counts as a trusted-traveler member only with a non-empty
 # program AND a non-empty identifier — a program name alone proves nothing.
 has_trusted_traveler_membership(c) if {
-	object.get(c, "trusted_traveler_program", "") != ""
-	object.get(c, "known_traveler_number", "") != ""
+	_stated(object.get(c, "trusted_traveler_program", null))
+	_stated(object.get(c, "known_traveler_number", null))
 }
+
+# A name, a title, a phone number: a text that is not blank, or a number. null is neither "" nor a value.
+_stated(value) if {
+	is_string(value)
+	trim_space(value) != ""
+}
+
+_stated(value) if is_number(value)
 
 us_citizen_clearance_eligible_present if {
 	some c in all_coordinators
@@ -185,14 +200,14 @@ violations contains msg if {
 violations contains msg if {
 	some c in all_coordinators
 	some field in ["name", "title", "phone", "email"]
-	object.get(c, field, "") == ""
+	not _stated(object.get(c, field, null))
 	msg := sprintf("TSA SD Pipeline-2021-01G II.B.1.d: Cybersecurity Coordinator '%s' is missing required submission field '%s'", [coordinator_name(c), field])
 }
 
 violations contains msg if {
 	some c in all_coordinators
 	not object.get(c, "us_citizen", null) == true
-	object.get(c, "known_traveler_number", "") == ""
+	not _stated(object.get(c, "known_traveler_number", null))
 	finding := sprintf("TSA SD Pipeline-2021-01G II.B.1.d: Non-U.S. citizen Cybersecurity Coordinator '%s' has no NEXUS PASS ID (Known Traveler Number) or other applicable program number on file with TSA", [coordinator_name(c)])
 	msg := concat("", [finding, _ev_item(c, "us_citizen")])
 }
@@ -267,8 +282,8 @@ _required_numbers := [
 violations contains msg if {
 	some [path, paragraph] in _required_numbers
 	value := object.get(facts, path, null)
-	not is_number(value)
-	msg := sprintf("TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked", [paragraph, concat(".", path), type_name(value)])
+	not _measured(value)
+	msg := sprintf("TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked", [paragraph, concat(".", path), _got(value)])
 }
 
 violations contains msg if {
@@ -288,6 +303,16 @@ violations contains msg if {
 # absent, null or not a boolean fails its check, and the finding names the
 # evidence problem.
 # ---------------------------------------------------------------------------
+
+# A measurement: a number, and not a negative one.
+_measured(value) if {
+	is_number(value)
+	value >= 0
+}
+
+_got(value) := sprintf("%v", [value]) if {
+	is_number(value)
+} else := type_name(value)
 
 _evidence_note(value, name) := "" if {
 	is_boolean(value)

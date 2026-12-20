@@ -37,7 +37,7 @@ test_high_is_judged_under_either_key if {
 		doc := _fixtures[section]
 		every key in ["impact_categorization", "impact_level"] {
 			r := _report(section, _rated(doc, {key: "high"}))
-			r.compliant == true
+			r.compliant == (section == "cip_005") # the low rated systems of the other fixtures have no records
 			r.not_applicable_controls == 0
 		}
 	}
