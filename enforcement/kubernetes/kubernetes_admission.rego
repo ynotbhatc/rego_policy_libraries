@@ -39,6 +39,18 @@ package kubernetes.admission
 #
 # OPA endpoint: POST http://localhost:8181/v1/data/kubernetes/admission
 # Input: Kubernetes admission review request (AdmissionReview v1)
+#   request.kind.kind, request.object   required (a DELETE carries no object)
+#   request.namespace                   a missing one is judged as a production namespace
+#   request.operation                   "DELETE" is the only value with a meaning here
+#   policy.production_namespaces, policy.approved_registries, policy.require_image_digest   optional
+#
+# Every kind of the built-in API that carries a pod spec is judged by every workload rule: Pod, the controllers, Job,
+# CronJob (whose pod spec is one level deeper) and PodTemplate. Init and ephemeral containers are judged like the
+# main ones, except that an ephemeral container has no resources and no probes: the API does not allow them there.
+# A custom resource that embeds a pod spec is not judged; the Pods its controller creates are.
+#
+# The report counts the rules of control_catalog: total = passed + failed + not applicable. A rule is not applicable
+# when it does not cover the kind or the namespace of the request.
 
 import rego.v1
 
@@ -105,10 +117,7 @@ resource_name := object.get(resource_object, ["metadata", "name"], "unnamed")
 # =============================================================================
 
 # Every kind that carries a pod template (ReplicaSet / ReplicationController included)
-workload_kinds := {"Pod", "Deployment", "DaemonSet", "StatefulSet", "ReplicaSet", "ReplicationController", "Job", "CronJob"}
-
-# Long-running pod-template kinds
-long_running_kinds := {"Pod", "Deployment", "DaemonSet", "StatefulSet", "ReplicaSet", "ReplicationController"}
+workload_kinds := {"Pod", "Deployment", "DaemonSet", "StatefulSet", "ReplicaSet", "ReplicationController", "Job", "CronJob", "PodTemplate"}
 
 pod_spec := resource_object.spec if {
 	resource_kind == "Pod"
@@ -117,6 +126,13 @@ pod_spec := resource_object.spec if {
 pod_spec := resource_object.spec.template.spec if {
 	resource_kind in {"Deployment", "DaemonSet", "StatefulSet", "ReplicaSet", "ReplicationController", "Job"}
 }
+
+pod_spec := resource_object.template.spec if {
+	resource_kind == "PodTemplate"
+}
+
+# The containers that can state resources (an ephemeral container cannot)
+_sized_containers := array.concat(_container_list("containers"), _container_list("initContainers"))
 
 # Main, init and ephemeral containers are all subject to the security checks
 all_containers := array.concat(
@@ -212,25 +228,25 @@ pod_spec := resource_object.spec.jobTemplate.spec.template.spec if {
 
 violations contains sprintf("Resources: Container '%s' in %s '%s' has no CPU limit — resource limits required for cluster stability", [_name(container), resource_kind, resource_name]) if {
 	resource_kind in workload_kinds
-	some container in all_containers
+	some container in _sized_containers
 	not _quantity(object.get(container, ["resources", "limits", "cpu"], null))
 }
 
 violations contains sprintf("Resources: Container '%s' in %s '%s' has no memory limit — memory limits required to prevent OOM evictions", [_name(container), resource_kind, resource_name]) if {
 	resource_kind in workload_kinds
-	some container in all_containers
+	some container in _sized_containers
 	not _quantity(object.get(container, ["resources", "limits", "memory"], null))
 }
 
 violations contains sprintf("Resources: Container '%s' in %s '%s' has no CPU request — requests required for scheduler accuracy", [_name(container), resource_kind, resource_name]) if {
 	resource_kind in workload_kinds
-	some container in all_containers
+	some container in _sized_containers
 	not _quantity(object.get(container, ["resources", "requests", "cpu"], null))
 }
 
 violations contains sprintf("Resources: Container '%s' in %s '%s' has no memory request", [_name(container), resource_kind, resource_name]) if {
 	resource_kind in workload_kinds
-	some container in all_containers
+	some container in _sized_containers
 	not _quantity(object.get(container, ["resources", "requests", "memory"], null))
 }
 
@@ -331,13 +347,15 @@ is_latest_tag(image) if endswith(image, ":latest")
 # no image, or an image that is not a string, has no pinned tag
 is_latest_tag(image) if not is_string(image)
 
+# the tag follows the last "/": the ":" of registry:5000/app is a port
 is_latest_tag(image) if {
-	not contains(image, ":")
+	segments := split(image, "/")
+	not contains(segments[count(segments) - 1], ":")
 	not contains(image, "@")
 }
 
 violations contains sprintf("ImageTag: Container '%s' in %s '%s' uses mutable tag without digest — use image@sha256:<digest> in production", [_name(container), resource_kind, resource_name]) if {
-	resource_kind in long_running_kinds
+	resource_kind in workload_kinds
 	is_production_namespace(namespace)
 	object.get(_input, ["policy", "require_image_digest"], false)
 	some container in all_containers
@@ -375,17 +393,17 @@ violations contains sprintf("Security: Container '%s' in %s '%s' is privileged �
 }
 
 violations contains sprintf("Security: %s '%s' shares host PID namespace — hostPID: true is not permitted", [resource_kind, resource_name]) if {
-	resource_kind in long_running_kinds
+	resource_kind in workload_kinds
 	_on(object.get(pod_spec, "hostPID", null))
 }
 
 violations contains sprintf("Security: %s '%s' shares host IPC namespace — hostIPC: true is not permitted", [resource_kind, resource_name]) if {
-	resource_kind in long_running_kinds
+	resource_kind in workload_kinds
 	_on(object.get(pod_spec, "hostIPC", null))
 }
 
 violations contains sprintf("Security: %s '%s' shares host network namespace — hostNetwork: true is not permitted", [resource_kind, resource_name]) if {
-	resource_kind in long_running_kinds
+	resource_kind in workload_kinds
 	not namespace in system_namespaces
 	_on(object.get(pod_spec, "hostNetwork", null))
 }
@@ -401,7 +419,7 @@ violations contains sprintf("Security: Container '%s' in %s '%s' allows privileg
 }
 
 violations contains sprintf("Security: Container '%s' in %s '%s' does not set readOnlyRootFilesystem: true — use ephemeral volumes for writes", [_name(container), resource_kind, resource_name]) if {
-	resource_kind in long_running_kinds
+	resource_kind in workload_kinds
 	is_production_namespace(namespace)
 	some container in all_containers
 	not object.get(container, ["securityContext", "readOnlyRootFilesystem"], null) == true
@@ -411,12 +429,19 @@ violations contains sprintf("Security: Container '%s' in %s '%s' does not set re
 violations contains sprintf("Security: Container '%s' in %s '%s' runs as root (runAsNonRoot not set or false)", [_name(container), resource_kind, resource_name]) if {
 	resource_kind in workload_kinds
 	some container in all_containers
-	not object.get(pod_spec, ["securityContext", "runAsNonRoot"], null) == true
-	not object.get(container, ["securityContext", "runAsNonRoot"], null) == true
+	not _runs_as_non_root(container)
+}
+
+# A value in the container takes precedence over the pod's, so runAsNonRoot: false there undoes the pod's true.
+_runs_as_non_root(container) if object.get(container, ["securityContext", "runAsNonRoot"], null) == true
+
+_runs_as_non_root(container) if {
+	object.get(container, ["securityContext", "runAsNonRoot"], null) == null
+	object.get(pod_spec, ["securityContext", "runAsNonRoot"], null) == true
 }
 
 violations contains sprintf("Security: Container '%s' drops no capabilities — add 'drop: [\"ALL\"]' to securityContext", [_name(container)]) if {
-	resource_kind in long_running_kinds
+	resource_kind in workload_kinds
 	is_production_namespace(namespace)
 	some container in all_containers
 	not drops_all_capabilities(container)
@@ -433,19 +458,19 @@ drops_all_capabilities(container) if {
 # =============================================================================
 
 violations contains sprintf("ServiceAccount: %s '%s' uses default service account — create a dedicated service account with minimal RBAC", [resource_kind, resource_name]) if {
-	resource_kind in long_running_kinds
+	resource_kind in workload_kinds
 	is_production_namespace(namespace)
 	not _nonempty_string(object.get(pod_spec, "serviceAccountName", null))
 }
 
 violations contains sprintf("ServiceAccount: %s '%s' uses default service account — create a dedicated service account", [resource_kind, resource_name]) if {
-	resource_kind in long_running_kinds
+	resource_kind in workload_kinds
 	is_production_namespace(namespace)
 	pod_spec.serviceAccountName == "default"
 }
 
 violations contains sprintf("ServiceAccount: %s '%s' auto-mounts service account token — set automountServiceAccountToken: false if API access not needed", [resource_kind, resource_name]) if {
-	resource_kind in long_running_kinds
+	resource_kind in workload_kinds
 	is_production_namespace(namespace)
 
 	# unset mounts the token (the Kubernetes default), so only the boolean false passes
@@ -538,6 +563,109 @@ default _is_production := false
 
 _is_production if is_production_namespace(namespace)
 
+# -----------------------------------------------------------------------------
+# Control counts. One row per rule: the kinds it covers, where it applies, and the text that marks its findings.
+# -----------------------------------------------------------------------------
+_production := "production"
+
+_labelled_kinds := {"Deployment", "DaemonSet", "StatefulSet"}
+
+control_catalog := {
+	"review": {"kinds": "*", "marks": ["AdmissionReview:"]},
+	"cpu_limit": {"kinds": workload_kinds, "marks": ["Resources:", "has no CPU limit"]},
+	"memory_limit": {"kinds": workload_kinds, "marks": ["Resources:", "has no memory limit"]},
+	"cpu_request": {"kinds": workload_kinds, "marks": ["Resources:", "has no CPU request"]},
+	"memory_request": {"kinds": workload_kinds, "marks": ["Resources:", "has no memory request"]},
+	"registry": {"kinds": workload_kinds, "marks": ["Registry:"]},
+	"image_tag": {"kinds": workload_kinds, "scope": _production, "marks": ["ImageTag:", "'latest' tag"]},
+	"image_digest": {"kinds": workload_kinds, "scope": "digest", "marks": ["ImageTag:", "without digest"]},
+	"labels": {"kinds": _labelled_kinds, "marks": ["Labels:", "in namespace"]},
+	"template_labels": {"kinds": _labelled_kinds, "marks": ["Labels:", "pod template"]},
+	"privileged": {"kinds": workload_kinds, "marks": ["Security:", "is privileged"]},
+	"host_pid": {"kinds": workload_kinds, "marks": ["Security:", "hostPID"]},
+	"host_ipc": {"kinds": workload_kinds, "marks": ["Security:", "hostIPC"]},
+	"host_network": {"kinds": workload_kinds, "scope": "not system", "marks": ["Security:", "hostNetwork"]},
+	"privilege_escalation": {"kinds": workload_kinds, "marks": ["Security:", "allows privilege escalation"]},
+	"read_only_root": {"kinds": workload_kinds, "scope": _production, "marks": ["Security:", "readOnlyRootFilesystem"]},
+	"run_as_non_root": {"kinds": workload_kinds, "marks": ["Security:", "runs as root"]},
+	"capabilities": {"kinds": workload_kinds, "scope": _production, "marks": ["Security:", "drops no capabilities"]},
+	"service_account": {"kinds": workload_kinds, "scope": _production, "marks": ["ServiceAccount:", "default service account"]},
+	"token_mount": {"kinds": workload_kinds, "scope": _production, "marks": ["ServiceAccount:", "auto-mounts"]},
+	"readiness_probe": {"kinds": {"Deployment"}, "marks": ["Probes:", "has no readinessProbe"]},
+	"liveness_probe": {"kinds": {"Deployment"}, "scope": _production, "marks": ["Probes:", "has no livenessProbe"]},
+	"node_port": {"kinds": {"Service"}, "scope": _production, "marks": ["Service:", "uses NodePort"]},
+	"service_selector": {"kinds": {"Service"}, "marks": ["Service:", "has no selector"]},
+	"ingress_tls": {"kinds": {"Ingress"}, "scope": _production, "marks": ["Ingress:", "no TLS"]},
+	"ingress_class": {"kinds": {"Ingress"}, "marks": ["Ingress:", "ingressClassName"]},
+}
+
+_scope_applies(rule) if not "scope" in object.keys(rule)
+
+_scope_applies(rule) if {
+	rule.scope == _production
+	_is_production
+}
+
+_scope_applies(rule) if {
+	rule.scope == "digest"
+	_is_production
+	object.get(_input, ["policy", "require_image_digest"], false)
+}
+
+_scope_applies(rule) if {
+	rule.scope == "not system"
+	not namespace in system_namespaces
+}
+
+_kind_applies(rule) if rule.kinds == "*"
+
+_kind_applies(rule) if resource_kind in rule.kinds
+
+# a finding belongs to the rule whose prefix it starts with and whose mark it holds
+_failed_rules contains id if {
+	some id, rule in control_catalog
+	some v in violations
+	startswith(v, rule.marks[0])
+	every mark in rule.marks {
+		contains(v, mark)
+	}
+}
+
+# A DELETE has no object to judge: only the review rule applies.
+_applicable_rules contains id if {
+	some id, rule in control_catalog
+	not is_delete
+	_kind_applies(rule)
+	_scope_applies(rule)
+}
+
+_applicable_rules contains "review"
+
+_applicable_rules contains id if some id in _failed_rules
+
+# A review whose request or pod spec cannot be read was judged by no rule: every control is failed, none is passed.
+_unreadable if {
+	some v in violations
+	contains(v, "request cannot be evaluated")
+}
+
+total_controls := count(control_catalog)
+
+failed_controls := total_controls if {
+	_unreadable
+} else := max([count(_failed_rules), _at_least])
+
+# a report that is not compliant has at least one failed control
+_at_least := 0 if {
+	compliant
+} else := 1
+
+not_applicable_controls := 0 if {
+	_unreadable
+} else := total_controls - count(_applicable_rules)
+
+passed_controls := (total_controls - failed_controls) - not_applicable_controls
+
 compliance_report := {
 	"framework": "Kubernetes Admission Control",
 	"standard": "kubernetes.admission",
@@ -550,4 +678,8 @@ compliance_report := {
 	"violation_count": count(violations),
 	"violations": [v | some v in violations],
 	"violations_by_category": violations_by_category,
+	"total_controls": total_controls,
+	"passed_controls": passed_controls,
+	"failed_controls": failed_controls,
+	"not_applicable_controls": not_applicable_controls,
 }

@@ -42,9 +42,15 @@ import rego.v1
 # Input shape:
 #   input.manifest              - Kubernetes manifest (parsed YAML/JSON)
 #   input.kind                  - resource kind (Deployment, Pod, StatefulSet, etc.)
+#                                 (a manifest that states another kind is malformed)
 #   input.namespace             - target namespace
 #   input.existing_policies[]   - existing NetworkPolicies in namespace
 #   input.policy.additional_kinds - optional list of strings: extra kinds (custom resources) recognised but not judged
+#
+# Containers: the init and ephemeral containers of a pod run with the same access as the main ones and are judged by
+# every container rule, except that an ephemeral container has no resource limits (the API does not allow them) and
+# that only main containers have probes. The pod's securityContext supplies runAsNonRoot and runAsUser where a
+# container does not set them.
 # =============================================================================
 
 # ReplicaSet and ReplicationController carry a pod template and are judged like the controllers that normally
@@ -57,11 +63,12 @@ default _input := {}
 
 _input := input if is_object(input)
 
-workload_kinds := {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "ReplicationController", "Job", "CronJob", "Pod"}
+workload_kinds := {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "ReplicationController", "Job", "CronJob", "Pod", "PodTemplate"}
 
 # Pod spec location differs by kind:
 #   Pod      -> spec
 #   CronJob  -> spec.jobTemplate.spec.template.spec
+#   PodTemplate -> template.spec
 #   others   -> spec.template.spec
 pod_spec := _input.manifest.spec if {
 	_input.kind == "Pod"
@@ -71,13 +78,34 @@ pod_spec := _input.manifest.spec.jobTemplate.spec.template.spec if {
 	_input.kind == "CronJob"
 }
 
+pod_spec := _input.manifest.template.spec if {
+	_input.kind == "PodTemplate"
+}
+
 pod_spec := _input.manifest.spec.template.spec if {
 	_input.kind in workload_kinds
-	not input.kind in {"Pod", "CronJob"}
+	not input.kind in {"Pod", "CronJob", "PodTemplate"}
 }
 
 # Extract containers from any workload kind
 containers := pod_spec.containers
+
+# a container list as the pod spec states it; one that is missing, null or not a list reads as empty here, and
+# _containers_readable reports a list that cannot be read
+_container_list(field) := list if {
+	list := object.get(pod_spec, field, null)
+	is_array(list)
+} else := []
+
+_sized_containers := array.concat(_container_list("containers"), _container_list("initContainers"))
+
+all_containers := array.concat(_sized_containers, _container_list("ephemeralContainers"))
+
+# The value that takes effect: the container's own, else the pod's.
+_effective(container, setting) := own if {
+	own := object.get(container, ["securityContext", setting], null)
+	own != null
+} else := object.get(pod_spec, ["securityContext", setting], null)
 
 # A name for messages. A finding must never disappear because the object it names has no name.
 _name(o) := n if {
@@ -137,7 +165,7 @@ judged_kinds := workload_kinds | {"Namespace", "ClusterRole", "ClusterRoleBindin
 # one with input.policy.additional_kinds.
 builtin_kinds := {
 	# core
-	"ComponentStatus", "Endpoints", "Event", "LimitRange", "Node", "PersistentVolume", "PodTemplate",
+	"ComponentStatus", "Endpoints", "Event", "LimitRange", "Node", "PersistentVolume",
 	"ResourceQuota",
 	# apps
 	"ControllerRevision",
@@ -226,9 +254,26 @@ violation_k8s_000 contains msg if {
 _containers_readable if {
 	is_array(containers)
 	count(containers) > 0
-	every c in containers {
+	every field in ["containers", "initContainers", "ephemeralContainers"] {
+		_list_of_objects(object.get(pod_spec, field, null))
+	}
+}
+
+_list_of_objects(list) if is_null(list)
+
+_list_of_objects(list) if {
+	is_array(list)
+	every c in list {
 		is_object(c)
 	}
+}
+
+# The manifest says what it is; judged as another kind, its pod spec would be looked for in the wrong place.
+violation_k8s_000 contains msg if {
+	kind := object.get(_input, ["manifest", "kind"], null)
+	kind != null
+	kind != object.get(_input, "kind", null)
+	msg := sprintf("SENTINEL-K8S-000: Malformed input: input.kind is %v and the manifest's own kind is %v.", [json.marshal(object.get(_input, "kind", null)), json.marshal(kind)])
 }
 
 # ---------------------------------------------------------------------------
@@ -236,7 +281,7 @@ _containers_readable if {
 # ---------------------------------------------------------------------------
 
 violation_k8s_001 contains msg if {
-	some container in containers
+	some container in all_containers
 	_on(object.get(container, ["securityContext", "privileged"], null))
 	msg := sprintf(
 		"SENTINEL-K8S-001: Container '%v' runs as privileged. Privileged containers have full host access and are not permitted.",
@@ -249,8 +294,8 @@ violation_k8s_001 contains msg if {
 # ---------------------------------------------------------------------------
 
 violation_k8s_002 contains msg if {
-	some container in containers
-	container.securityContext.runAsUser == 0
+	some container in all_containers
+	_effective(container, "runAsUser") == 0
 	msg := sprintf(
 		"SENTINEL-K8S-002: Container '%v' runs as root (UID 0). Containers must run as non-root users.",
 		[_name(container)],
@@ -259,8 +304,8 @@ violation_k8s_002 contains msg if {
 
 # runAsNonRoot of another type ("true", 1) is not a statement that the container runs as non-root
 violation_k8s_002 contains msg if {
-	some container in containers
-	flag := object.get(container, ["securityContext", "runAsNonRoot"], null)
+	some container in all_containers
+	flag := _effective(container, "runAsNonRoot")
 	flag != null
 	not is_boolean(flag)
 	msg := sprintf(
@@ -271,8 +316,8 @@ violation_k8s_002 contains msg if {
 
 # runAsUser of another type ("0", "1000", true) is not a non-root UID
 violation_k8s_002 contains msg if {
-	some container in containers
-	uid := object.get(container, ["securityContext", "runAsUser"], null)
+	some container in all_containers
+	uid := _effective(container, "runAsUser")
 	uid != null
 	not is_number(uid)
 	msg := sprintf(
@@ -282,9 +327,9 @@ violation_k8s_002 contains msg if {
 }
 
 violation_k8s_002 contains msg if {
-	some container in containers
-	not container.securityContext.runAsNonRoot == true
-	not is_number(object.get(container, ["securityContext", "runAsUser"], null))
+	some container in all_containers
+	not _effective(container, "runAsNonRoot") == true
+	not is_number(_effective(container, "runAsUser"))
 	msg := sprintf(
 		"SENTINEL-K8S-002: Container '%v' does not set runAsNonRoot or runAsUser. Explicitly set runAsNonRoot: true.",
 		[_name(container)],
@@ -296,7 +341,7 @@ violation_k8s_002 contains msg if {
 # ---------------------------------------------------------------------------
 
 violation_k8s_003 contains msg if {
-	some container in containers
+	some container in all_containers
 	not container.securityContext.readOnlyRootFilesystem == true
 	msg := sprintf(
 		"SENTINEL-K8S-003: Container '%v' does not set readOnlyRootFilesystem: true. Read-only root filesystem prevents runtime modification.",
@@ -309,7 +354,7 @@ violation_k8s_003 contains msg if {
 # ---------------------------------------------------------------------------
 
 violation_k8s_004 contains msg if {
-	some container in containers
+	some container in _sized_containers
 	not _quantity(object.get(container, ["resources", "limits", "cpu"], null))
 	msg := sprintf(
 		"SENTINEL-K8S-004: Container '%v' has no CPU limit. CPU limits prevent noisy-neighbor issues and resource exhaustion.",
@@ -318,7 +363,7 @@ violation_k8s_004 contains msg if {
 }
 
 violation_k8s_004 contains msg if {
-	some container in containers
+	some container in _sized_containers
 	not _quantity(object.get(container, ["resources", "limits", "memory"], null))
 	msg := sprintf(
 		"SENTINEL-K8S-004: Container '%v' has no memory limit. Memory limits prevent OOM conditions from affecting other workloads.",
@@ -327,7 +372,7 @@ violation_k8s_004 contains msg if {
 }
 
 violation_k8s_004 contains msg if {
-	some container in containers
+	some container in _sized_containers
 	not _quantity(object.get(container, ["resources", "requests", "cpu"], null))
 	msg := sprintf(
 		"SENTINEL-K8S-004: Container '%v' has no CPU request. Resource requests are required for proper scheduler decisions.",
@@ -372,13 +417,13 @@ violation_k8s_006 contains msg if {
 # ---------------------------------------------------------------------------
 
 violation_k8s_007 contains msg if {
-	some container in containers
+	some container in all_containers
 	not _nonempty_string(object.get(container, "image", null))
 	msg := sprintf("SENTINEL-K8S-007: Container '%v' has no image. Specify an image with an explicit version tag.", [_name(container)])
 }
 
 violation_k8s_007 contains msg if {
-	some container in containers
+	some container in all_containers
 	endswith(container.image, ":latest")
 	msg := sprintf(
 		"SENTINEL-K8S-007: Container '%v' uses image tag ':latest' (%v). Specify an immutable tag or digest for reproducible deployments.",
@@ -387,8 +432,9 @@ violation_k8s_007 contains msg if {
 }
 
 violation_k8s_007 contains msg if {
-	some container in containers
-	not contains(container.image, ":")
+	some container in all_containers
+	segments := split(container.image, "/")
+	not contains(segments[count(segments) - 1], ":") # the ":" of registry:5000/app is a port
 	msg := sprintf(
 		"SENTINEL-K8S-007: Container '%v' image '%v' has no tag. Specify an explicit version tag.",
 		[_name(container), object.get(container, "image", null)],
@@ -424,7 +470,7 @@ violation_k8s_008 contains msg if {
 # ---------------------------------------------------------------------------
 
 violation_k8s_009 contains msg if {
-	some container in containers
+	some container in all_containers
 	not container.securityContext.allowPrivilegeEscalation == false
 	msg := sprintf(
 		"SENTINEL-K8S-009: Container '%v' does not set allowPrivilegeEscalation: false. Set this explicitly to prevent privilege escalation.",
@@ -472,7 +518,7 @@ violation_k8s_011 contains msg if {
 secret_patterns := {"password", "secret", "key", "token", "api_key", "apikey", "passwd", "credential"}
 
 violation_k8s_012 contains msg if {
-	some container in containers
+	some container in all_containers
 	some env in container.env
 	lower_name := lower(env.name)
 	some pattern in secret_patterns
@@ -503,7 +549,7 @@ violation_k8s_013 contains msg if {
 # ---------------------------------------------------------------------------
 
 violation_k8s_014 contains msg if {
-	_input.kind in {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "ReplicationController"}
+	_input.kind in workload_kinds
 	not pod_spec.automountServiceAccountToken == false
 	msg := sprintf(
 		"SENTINEL-K8S-014: %v '%v' does not set automountServiceAccountToken: false. Disable auto-mounting of service account tokens unless required.",

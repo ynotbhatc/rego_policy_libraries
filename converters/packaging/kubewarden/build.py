@@ -71,7 +71,7 @@ POLICIES = [
      "rules": None},
     {"name": "k8s-aac-admission", "dir": "enforcement/kubernetes", "files": ["kubernetes_admission.rego"], "entry": "policy/main",
      "violations": 'data.kubernetes.admission.violations', "passthrough": True,
-     "rules": [{"apiGroups": ["", "apps", "batch"], "apiVersions": ["v1"], "resources": ["pods", "deployments", "statefulsets", "daemonsets", "jobs", "cronjobs", "services", "namespaces"], "operations": ["CREATE", "UPDATE"]}]},
+     "rules": [{"apiGroups": ["", "apps", "batch", "networking.k8s.io"], "apiVersions": ["v1"], "resources": ["pods", "pods/ephemeralcontainers", "deployments", "statefulsets", "daemonsets", "replicasets", "replicationcontrollers", "podtemplates", "jobs", "cronjobs", "services", "ingresses", "namespaces"], "operations": ["CREATE", "UPDATE"]}]},
 ]
 POLICIES[1]["rules"] = POLICIES[0]["rules"]
 
