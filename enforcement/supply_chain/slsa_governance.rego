@@ -453,7 +453,7 @@ violations contains sprintf("Dependencies: %s@%s CVE %s has no numeric CVSS scor
 violations contains sprintf("Dependencies: %s@%s has critical CVE %s with no exemption", [_slsa_name(dep), _slsa_version(dep), _slsa_cve(vuln)]) if {
 	some dep in _slsa_packages
 	some vuln in dep.vulnerabilities
-	lower(vuln.severity) == "critical"
+	lower(trim_space(vuln.severity)) == "critical"
 	not vuln_exempt(vuln)
 }
 

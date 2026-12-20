@@ -8,7 +8,7 @@ import rego.v1
 import data.sentinel.terraform as gate
 import data.sentinel_terraform.main
 
-# a plan the gate allows: one tagged instance in an approved region, one closed security group
+# a plan the gate allows, with every kind of resource it reads: tagged, in an approved region, nothing open but https
 good_plan := {
 	"resource_changes": [
 		{
@@ -22,6 +22,27 @@ good_plan := {
 			"change": {"actions": ["create"], "after": {
 				"tags": {"Environment": "prod", "Owner": "platform", "CostCenter": "cc-1"},
 				"ingress": [{"protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_blocks": ["10.0.0.0/8"]}],
+			}},
+		},
+		{
+			"address": "aws_s3_bucket.logs",
+			"type": "aws_s3_bucket",
+			"change": {"actions": ["create"], "after": {"acl": "private", "region": "us-east-1", "tags": {"Environment": "prod", "Owner": "platform", "CostCenter": "cc-1"}}},
+		},
+		{
+			"address": "aws_security_group_rule.https",
+			"type": "aws_security_group_rule",
+			"change": {"actions": ["create"], "after": {
+				"type": "ingress", "protocol": "tcp", "from_port": 443, "to_port": 443,
+				"cidr_blocks": ["0.0.0.0/0"], "region": "us-east-1", "tags": {"Environment": "prod", "Owner": "platform", "CostCenter": "cc-1"},
+			}},
+		},
+		{
+			"address": "aws_vpc_security_group_ingress_rule.https",
+			"type": "aws_vpc_security_group_ingress_rule",
+			"change": {"actions": ["update"], "after": {
+				"ip_protocol": "tcp", "from_port": 443, "to_port": 443,
+				"cidr_ipv6": "::/0", "region": "us-east-1", "tags": {"Environment": "prod", "Owner": "platform", "CostCenter": "cc-1"},
 			}},
 		},
 	],

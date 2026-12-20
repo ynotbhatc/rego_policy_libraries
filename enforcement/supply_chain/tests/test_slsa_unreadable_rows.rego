@@ -57,7 +57,7 @@ test_finding_without_an_id_name_or_severity_is_kept if {
 }
 
 test_severity_is_read_in_any_case if {
-	every severity in ["critical", "CRITICAL", "Critical"] {
+	every severity in ["critical", "CRITICAL", " Critical "] {
 		_denied(_set("/dependencies/packages", [{"name": "lib", "version": "1.0.0", "vulnerabilities": [{"cve_id": "CVE-2026-0001", "cvss_score": 6.9, "severity": severity}]}]), "critical CVE")
 	}
 }
