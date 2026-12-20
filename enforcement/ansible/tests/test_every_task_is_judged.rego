@@ -50,10 +50,10 @@ test_secret_is_denied_wherever_it_is if {
 }
 
 test_every_spelling_of_all_hosts_is_denied if {
-	every hosts in ["all", "ALL", "*", ["all"], ["web", "all"], "web,all", "web:all", true, "{{ target | default('all') }}", "{{ target | d(\"all\") }}", ["web,all"], "{{ target }}:all", "all[0:]", "all[:]", "*[0:-1]", "~.*", "~^.+$", ["web", "all[0:]"], "~(.*)", "**", "{{ target or 'all' }}", "{{ x if y else 'all' }}", "{{ 'all' if y else x }}", "{{ 'all' }}", "{{ groups['all'] }}", "{{ x }},{{ y | d('*') }}", "{{ groups.all }}", "{{ groups['all'] | list }}", "{{ groups['all'] | sort | join(',') }}", "{{ (groups['all']) }}", "{{- groups.get('all') -}}", "{{ target | default(groups['all']) }}", "{{ target | default(groups['all'] | unique) | list }}", "{{ groups['all'] if y else 'web' }}", "{{ x or groups['all'] }}", "{{ groups['web'] + groups['all'] }}", "{{ groups['all'] + ['x'] }}", "{{ groups['all'][0:] }}"] {
+	every hosts in ["all", "ALL", "*", ["all"], ["web", "all"], "web,all", "web:all", true, "{{ target | default('all') }}", "{{ target | d(\"all\") }}", ["web,all"], "{{ target }}:all", "all[0:]", "all[:]", "*[0:-1]", "~.*", "~^.+$", ["web", "all[0:]"], "~(.*)", "**", "{{ target or 'all' }}", "{{ x if y else 'all' }}", "{{ 'all' if y else x }}", "{{ 'all' }}", "{{ groups['all'] }}", "{{ x }},{{ y | d('*') }}", "{{ groups.all }}", "{{ groups['all'] | list }}", "{{ groups['all'] | sort | join(',') }}", "{{ (groups['all']) }}", "{{- groups.get('all') -}}", "{{ target | default(groups['all']) }}", "{{ target | default(groups['all'] | unique) | list }}", "{{ groups['all'] if y else 'web' }}", "{{ x or groups['all'] }}", "{{ groups['web'] + groups['all'] }}", "{{ groups['all'] + ['x'] }}", "{{ groups['all'][0:] }}", "{{ x | ternary('all','web') }}", "{{ x | ternary('web', 'all') }}", "{{ x | ternary(groups['all'], groups['web']) }}", "{{ groups['all'] | difference([]) }}", "{{ groups['all'] | difference( [] ) | list }}", "{{ groups['all'] | intersect(groups['all']) }}"] {
 		_ids({"plays": [{"name": "p", "hosts": hosts}]}) == {"SENTINEL-ANS-002"}
 	}
-	every hosts in ["webservers", ["web", "db"], "all:&production", "all:!db", "*.example.com", "small", "{{ target }}", "{{ target | default('web') }}", "{{ target | d('web') }}", "all[0]", "all[0:5]", "all[1:]", "web[0:]", "~web.*", "~.*:!db", "{{ x | d('all') }}:!db", "{{ x or 'all' }}:&web", "{{ target or 'web' }}", "{{ grid('all') }}", "{{ groups['web'] }}", "{{ x if y == 'all' else 'web' }}", "~(web|db)", "{{ groups['all'] | first }}", "{{ groups['all'][0] }}", "{{ groups['all'] | difference(groups['db']) }}", "{{ groups['all'] | sort | first }}", "{{ (groups['all']) | random }}", "{{ groups['all'][0:5] }}", "{{ groups.all.0 }}", "{{ groups['all'] | select('match', 'web') | list }}", "{{ target | default(groups['all'] | first) }}", "{{ 'web' if 'x' in groups['all'] else 'db' }}", "{{ groups['allweb'] }}"] {
+	every hosts in ["webservers", ["web", "db"], "all:&production", "all:!db", "*.example.com", "small", "{{ target }}", "{{ target | default('web') }}", "{{ target | d('web') }}", "all[0]", "all[0:5]", "all[1:]", "web[0:]", "~web.*", "~.*:!db", "{{ x | d('all') }}:!db", "{{ x or 'all' }}:&web", "{{ target or 'web' }}", "{{ grid('all') }}", "{{ groups['web'] }}", "{{ x if y == 'all' else 'web' }}", "~(web|db)", "{{ groups['all'] | first }}", "{{ groups['all'][0] }}", "{{ groups['all'] | difference(groups['db']) }}", "{{ groups['all'] | sort | first }}", "{{ (groups['all']) | random }}", "{{ groups['all'][0:5] }}", "{{ groups.all.0 }}", "{{ groups['all'] | select('match', 'web') | list }}", "{{ target | default(groups['all'] | first) }}", "{{ 'web' if 'x' in groups['all'] else 'db' }}", "{{ groups['allweb'] }}", "{{ x | ternary('db','web') }}", "{{ (x == 'all') | ternary('db', 'web') }}", "{{ groups['all'] | intersect(groups['web']) }}", "{{ groups['web'] | intersect(groups['all']) }}"] {
 		_ids({"plays": [{"name": "p", "hosts": hosts}]}) == set()
 	}
 }
@@ -123,9 +123,18 @@ test_tags_that_are_no_tags if {
 		_ids(_play({"tasks": [{"name": "t", "tags": tags}]})) == {"SENTINEL-ANS-004"}
 		_ids(_play({"tags": tags, "tasks": [{"name": "t"}]})) == {"SENTINEL-ANS-004"}
 	}
-	every tags in [7, true, {"a": 1}, [null], [{}]] {
+	every tags in [7, {"a": 1}, [null], [{}]] {
 		"SENTINEL-ANS-000" in _ids(_play({"tasks": [{"name": "t", "tags": tags}]}))
 		"SENTINEL-ANS-000" in _ids(_play({"tags": tags, "tasks": [{"name": "t"}]}))
+	}
+
+	# `tags: [on]`: YAML made a boolean of it
+	every tags in [true, [true], ["web", false]] {
+		_ids(_play({"tasks": [{"name": "t", "tags": tags}]})) == {"SENTINEL-ANS-004"}
+		found := sentinel.violations with input as _play({"tags": tags, "tasks": [{"name": "t"}]})
+		count(found) == 1
+		some v in found
+		contains(v, "write the tag in quotes")
 	}
 	_ids(_play({"tasks": [{"name": "t", "block": null}]})) == {"SENTINEL-ANS-004"}
 }

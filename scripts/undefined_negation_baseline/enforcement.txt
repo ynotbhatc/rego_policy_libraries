@@ -12,6 +12,9 @@ enforcement/terraform/sentinel_terraform.rego	_change_problem	neg-call	not is_ob
 enforcement/terraform/sentinel_terraform.rego	covers_port	cmp	rule.from_port <= port
 enforcement/terraform/sentinel_terraform.rego	covers_port	cmp	rule.to_port >= port
 
+# reason: a change without a type is a finding of its own (AAC-TF-000, _change_problems "has no type"), so the plan is denied whatever the tag rule does with it
+enforcement/terraform/terraform_plan_validation.rego	_type_without_tags	neg-call	not startswith(c.type, "google_")
+
 # reason: Terraform plan semantics: the plan carries only configured attributes; an unset one has the provider's default (RDS publicly_accessible false) or a subnet-derived value that a plan cannot show; the rule reports an explicit true / the explicit statement only
 enforcement/terraform/terraform_plan_validation.rego	findings	get-default	object.get(_after(c), "associate_public_ip_address", false) == true
 enforcement/terraform/terraform_plan_validation.rego	findings	get-default	object.get(_after(c), "publicly_accessible", false) == true

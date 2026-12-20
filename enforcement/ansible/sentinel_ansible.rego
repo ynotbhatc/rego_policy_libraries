@@ -127,14 +127,36 @@ _bad_task_vars(play) if {
 	_set_and_not(task, "vars", {"object"})
 } else := false
 
-# one tag, text with commas between tags, or a list of them (a number in a list is a tag too)
+# one tag, text with commas between tags, or a list of them (a number in a list is a tag too). A boolean is a tag that
+# YAML changed; SENTINEL-ANS-004 reports it.
 _bad_tags(tags) if {
-	not type_name(tags) in {"null", "string", "array"}
+	not type_name(tags) in {"null", "string", "array", "boolean"}
 } else if {
 	is_array(tags)
 	some tag in tags
-	not type_name(tag) in {"string", "number"}
+	not type_name(tag) in {"string", "number", "boolean"}
 } else := false
+
+_boolean_tag(tags) := tags if is_boolean(tags)
+
+_boolean_tag(tags) := tag if {
+	is_array(tags)
+	tag := [t | some t in tags; is_boolean(t)][0]
+}
+
+# a play, and every task of it, as [what it is, its tags]
+_tagged_items(play) := {[sprintf("Play '%v'", [object.get(play, "name", "(unnamed)")]), play.tags]} | {[sprintf("Task '%v' in play '%v'", [object.get(task, "name", "(unnamed task)"), object.get(play, "name", "(unnamed)")]), task.tags] |
+	some [_, _, task] in _tasks(play)
+	is_object(task)
+}
+
+violations contains msg if {
+	some play in _input.plays
+	is_object(play)
+	some [item, tags] in _tagged_items(object.union({"tags": null}, play))
+	tag := _boolean_tag(tags)
+	msg := sprintf("SENTINEL-ANS-004: %v has the tag %v: YAML reads on, off, yes, no, true and false without quotes as a boolean — write the tag in quotes", [item, tag])
+}
 
 # Ansible refuses a play without hosts. Only an import_playbook entry has none. `hosts: true` is how some parsers read
 # "all"; SENTINEL-ANS-002 reports it.
@@ -250,7 +272,7 @@ _patterns(text) := split(replace(regex.replace(plain, `(all|ALL|\*)\[0?:(-1)?\]`
 	plain := regex.replace(regex.replace(text, _template_of_every_host, "all"), `\{\{.*?\}\}`, "TEMPLATE")
 }
 
-# {{ x | default('all') }}, {{ x | d('all') }}, {{ x or 'all' }}, {{ x if y else 'all' }}, {{ 'all' if y else x }}, and
+# {{ x | default('all') }}, {{ x | d('all') }}, {{ x or 'all' }}, {{ x if y else 'all' }}, {{ 'all' if y else x }}, {{ x | ternary('all', 'web') }}, and
 # the same with groups['all'] in place of 'all'. groups['all'] is a list: it is every host as it stands, or behind
 # filters that keep every element (_whole). An index or any other filter, groups['all'][0], groups['all'] | first,
 # groups['all'] | difference(...), takes some of them.
@@ -258,15 +280,15 @@ _template_of_every_host := concat("", [
 	`(?i)\{\{-?(?:`,
 	_before, `['"](?:all|\*)['"]`, _rest,
 	`|`, _before, `groups\s*(?:\.\s*all\b|\[\s*['"]all['"]\s*\]|\.get\(\s*['"]all['"]\s*\))`, _whole, `(?:\s*\)`, _whole, `)*`,
-	`\s*(?:-|(?:\+|(?:if|else|or)\b)`, _rest, `)?)\}\}`,
+	`\s*(?:-|(?:[+,]|(?:if|else|or)\b)`, _rest, `)?)\}\}`,
 ])
 
 _rest := `(?:[^}]|\}[^}])*`
 
 # the start of the template, or what makes the next value its result
-_before := `(?:(?:[^}]|\}[^}])*?(?:\bor|\belse|\+|\b(?:default|d|union)\s*\())?[\s(]*`
+_before := `(?:(?:[^}]|\}[^}])*?(?:\bor|\belse|\+|\b(?:default|d|union)\s*\(|\bternary\s*\((?:[^(),]*,)?))?[\s(]*`
 
-_whole := `(?:\s*\[0?:\])?(?:\s*\|\s*(?:list|unique|sort|reverse|shuffle|flatten|map|join|string|default|d)\b(?:\s*\([^()]*\))?)*`
+_whole := `(?:\s*\[0?:\])?(?:\s*\|\s*(?:list|unique|sort|reverse|shuffle|flatten|map|join|string|default|d)\b(?:\s*\([^()]*\))?|\s*\|\s*(?:symmetric_)?difference\s*\(\s*\[\s*\]\s*\)|\s*\|\s*intersect\s*\(\s*groups\s*(?:\.\s*all|\[\s*['"]all['"]\s*\])\s*\))*`
 
 # "all", "*" and the regular expression "~.*" are every host; an exclusion (!) or intersection (&) beside them is an explicit limit
 _pattern_is_all(patterns) if {
@@ -365,6 +387,8 @@ _some_tag(tags) if {
 _tag_list(tags) := split(tags, ",") if is_string(tags)
 
 _tag_list(tags) := tags if is_array(tags)
+
+_tag_list(tags) := [tags] if is_boolean(tags)
 
 # =============================================================================
 # ALLOW / RESULT

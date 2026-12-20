@@ -38,7 +38,10 @@
 #                    Without `config` nobody can tell, and it is denied; so is a rule with no source at all in it.
 #                    Optional, and an object when present. It stands in for a planned value only when unknown_paths
 #                    lists that value. An attribute it sets that planned_state lost is denied, and where the two state
-#                    different values the open one is judged.
+#                    different values the open one is judged. Text that Ansible would convert to the planned value
+#                    ("yes" for true) is read as that value.
+#   options          ignore_changes: an attribute named there that the plan leaves as it is in prior_state is not
+#                    compared with config
 #
 # What a null or absent argument means (documentation of the providers, registry.terraform.io):
 #   allowed   acl, grant of aws_s3_bucket: private. ingress, security_rule: no inline rule. disabled: false, and
@@ -354,9 +357,67 @@ _listed_unknown(attr) if {
 # The same resource as the author wrote it. Where the two halves of the document contradict each other, the rules judge
 # both: either half is enough to deny.
 _written := object.union(
-	{k: v | some k, v in _config; v != null},
-	{k: v | some k, v in _effective; object.get(_config, k, null) == null},
+	{k: _converted(k, v) | some k, v in _config; v != null; not _ignored(k)},
+	{k: v | some k, v in _effective; _not_written(k)},
 )
+
+_not_written(attr) if object.get(_config, attr, null) == null
+
+_not_written(attr) if _ignored(attr)
+
+# options.ignore_changes: paths (or "all") that the module copies from the prior state before it plans (§3.1). The value
+# stays what it is, so config says nothing about it; the one that stays is judged from planned_state.
+_ignored(attr) if {
+	input.action in {"update", "replace"}
+	some path in input.options.ignore_changes
+	is_string(path)
+	_covers(_dotted(path), attr)
+	object.get(_planned, attr, null) == object.get(_prior, attr, null)
+}
+
+_covers("all", _)
+
+_covers(path, attr) if split(path, ".")[0] == attr
+
+# A playbook writes "yes" for true and "10.0.0.0/8" for a list of one. The module sends config after the conversion to
+# the provider's types; text that Ansible would convert to the very value planned_state shows is read as that value, and
+# any other text stays a value the rule cannot read.
+_converted(attr, v) := w if {
+	w := _ansible_value(v, _argument_kind(attr))
+	_same(w, object.get(_planned, attr, null))
+} else := [_converted_block(attr, block) | some block in _blocks(v)] if {
+	attr in object.keys(_judged_parts)
+	_is_kind(v, "blocks")
+} else := v
+
+_converted_block(attr, block) := object.union(block, {part: w |
+	some part, kind in _judged_parts[attr]
+	w := _ansible_value(block[part], kind)
+	some planned in _blocks(object.get(_planned, attr, null))
+	_same(w, planned[part])
+})
+
+_argument_kind(attr) := "boolean" if {
+	attr in public_access_block_flags
+} else := kind if {
+	some by_type in governing_attributes
+	kind := by_type[_type][attr]
+}
+
+# the spellings of ansible.module_utils.parsing.convert_bool, and of a list written as text
+_ansible_value(v, "boolean") if lower(sprintf("%v", [v])) in {"y", "yes", "on", "1", "true", "t", "1.0"}
+
+_ansible_value(v, "boolean") := false if lower(sprintf("%v", [v])) in {"n", "no", "off", "0", "false", "f", "0.0"}
+
+_ansible_value(v, "strings") := [trim_space(x) | some x in split(v, ",")] if is_string(v)
+
+_same(a, b) if a == b
+
+_same(a, b) if {
+	is_array(a)
+	is_array(b)
+	{x | some x in a} == {x | some x in b}
+}
 
 _views := {_effective, _written}
 
@@ -450,7 +511,9 @@ _visible(v) if v != sensitive_marker
 # A null or absent attribute that is none of these is the provider default and is judged by the rule.
 # ---------------------------------------------------------------------------
 
-_unknown_paths := {regex.replace(p, `\[["']?([^\]"']*)["']?\]`, ".$1") |
+_dotted(path) := regex.replace(path, `\[["']?([^\]"']*)["']?\]`, ".$1")
+
+_unknown_paths := {_dotted(p) |
 	some p in object.get(input, "unknown_paths", [])
 	is_string(p)
 }
@@ -481,11 +544,15 @@ _block_source_arguments := {
 }
 
 # self: false, an empty list and blank text name nobody
-_names_a_source(value) if value == true
+_names_a_source("self", value) if _ansible_value(value, "boolean") == true
 
-_names_a_source(value) if _nonblank(value)
+_names_a_source(argument, value) if {
+	argument != "self"
+	_nonblank(value)
+}
 
-_names_a_source(value) if {
+_names_a_source(argument, value) if {
+	argument != "self"
 	is_array(value)
 	some x in value
 	_nonblank(x)
@@ -494,7 +561,7 @@ _names_a_source(value) if {
 _source_missing(attr) if {
 	arguments := _source_arguments[_type]
 	attr in arguments
-	count({a | some a in arguments; _names_a_source(object.get(input.config, a, null))}) == 0
+	count({a | some a in arguments; _names_a_source(a, object.get(input.config, a, null))}) == 0
 }
 
 _unknown(attr) if {
@@ -718,6 +785,7 @@ deny contains reason if {
 	not _empty(object.get(_config, attr, null))
 	object.get(_planned, attr, null) in {null, "", [], {}}
 	not _listed_unknown(attr)
+	not _ignored(attr)
 	reason := sprintf("%s: %s %s cannot evaluate: %s is set in config and missing from planned_state", [id, _type, _address, attr])
 }
 
@@ -730,7 +798,7 @@ deny contains reason if {
 	"PC-003" in applicable_rules
 	not _not_an_ingress
 	arguments := _source_arguments[_type]
-	count({a | some a in arguments; some view in _views; _names_a_source(view[a])}) == 0
+	count({a | some a in arguments; some view in _views; _names_a_source(a, view[a])}) == 0
 	count({a | some a in arguments; _source_unknown(a)}) == 0
 	reason := sprintf("PC-003: %s %s cannot evaluate: the rule names no source (one of %s)", [_type, _address, concat(", ", sort([a | some a in arguments]))])
 }
@@ -744,11 +812,10 @@ deny contains reason if {
 	"PC-003" in applicable_rules
 	some attr, arguments in _block_source_arguments
 	governing_attributes["PC-003"][_type][attr]
-	some blocks in _stated(attr)
-	some i, block in _blocks(blocks)
+	some i, block in _blocks(_attr(attr))
 	is_object(block)
 	not _block_admits_nobody(attr, block)
-	count({a | some a in arguments; _names_a_source(block[a])}) == 0
+	count({a | some a in arguments; _names_a_source(a, block[a])}) == 0
 	count({a | some a in arguments; some index in [sprintf("%v", [i]), "*"]; _listed_unknown(concat(".", [attr, index, a]))}) == 0
 	reason := sprintf("PC-003: %s %s cannot evaluate: %s.%d names no source", [_type, _address, attr, i])
 }
@@ -761,6 +828,29 @@ _source_unknown(attr) if {
 }
 
 _block_admits_nobody("security_rule", block) if _azure_no_exposure(block)
+
+# planned_state shows every list of an ingress block. All of them there and empty (cidr_blocks: [] from a variable) admit
+# nobody: "If nothing is specified, traffic will be blocked" (hashicorp/aws, aws_security_group).
+_block_admits_nobody("ingress", block) if {
+	every field in ["cidr_blocks", "ipv6_cidr_blocks", "prefix_list_ids", "security_groups"] {
+		block[field] == []
+	}
+}
+
+# METADATA
+# scope: rule
+# title: "PC-003: an empty block in config states nothing"
+# custom:
+#   resource_types: [aws_security_group, aws_default_security_group, azurerm_network_security_group]
+deny contains reason if {
+	"PC-003" in applicable_rules
+	some attr, _ in _block_source_arguments
+	governing_attributes["PC-003"][_type][attr]
+	not _ignored(attr)
+	some i, block in _blocks(object.get(_config, attr, null))
+	block == {}
+	reason := sprintf("PC-003: %s %s cannot evaluate: %s.%d of config is empty", [_type, _address, attr, i])
+}
 
 # METADATA
 # scope: rule

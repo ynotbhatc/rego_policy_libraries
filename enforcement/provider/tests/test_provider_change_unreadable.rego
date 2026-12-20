@@ -313,7 +313,7 @@ test_contradicting_halves_are_denied if {
 test_unreadable_value_in_config_is_denied if {
 	row := {"cidr_blocks": ["10.0.0.0/8"]}
 	doc := _create("aws_security_group", {"ingress": [row]})
-	every bad in ["x", [null], [{}], [{"cidr_blocks": "10.0.0.0/8"}], [{"cidr_blocks": [""]}], [{"cidr_blocks": ["10.0.0.0/8"], "self": "no"}]] {
+	every bad in ["x", [null], [{}], [{"cidr_blocks": "10.9.0.0/16"}], [{"cidr_blocks": [""]}], [{"cidr_blocks": ["10.0.0.0/8"], "self": "no"}]] {
 		_denied(object.union(doc, {"config": {"ingress": bad}}), "cannot evaluate")
 	}
 	every ok in [{}, {"name": "x"}, {"ingress": null}, {"ingress": [row]}] {
@@ -345,7 +345,11 @@ test_row_of_a_group_names_its_source if {
 	every source in [{"security_groups": ["sg-1"]}, {"self": true}, {"prefix_list_ids": ["pl-1"]}] {
 		_allowed(_create("aws_security_group", {"ingress": [object.union({"from_port": 22, "cidr_blocks": null}, source)]}))
 	}
-	every row in [{}, {"from_port": 22}, {"cidr_blocks": [], "self": false}] {
+	empty := {"cidr_blocks": [], "ipv6_cidr_blocks": [], "prefix_list_ids": [], "security_groups": [], "self": false}
+	every config in [null, {"ingress": [{"from_port": 22, "cidr_blocks": []}]}] {
+		_allowed(object.union(_create("aws_security_group", {"ingress": [empty]}), {"config": config}))
+	}
+	every row in [{}, {"from_port": 22}, {"cidr_blocks": [], "self": false}, object.union(empty, {"cidr_blocks": null}), object.remove(empty, ["ipv6_cidr_blocks"])] {
 		_denied(_create("aws_security_group", {"ingress": [row]}), "ingress.0 names no source")
 	}
 	_denied(_create("azurerm_network_security_group", {"security_rule": [_azure({}), {}]}), "security_rule.1 names no source")
@@ -392,4 +396,53 @@ test_no_input_document_is_denied if {
 		main.decision.allow == false with input as bad
 		main.compliance_report.compliant == false with input as bad
 	}
+}
+
+# ── options.ignore_changes: the value that is there stays ────────────────────
+_kept(type, stays, config, paths) := _doc(type, "update", {
+	"planned_state": object.union({"tags": _tags}, stays), "prior_state": object.union({"tags": _tags}, stays),
+	"config": object.union({"tags": _tags}, config), "options": {"ignore_changes": paths},
+})
+
+test_ignored_change_is_not_lost_evidence if {
+	rule := {"ingress": [{"cidr_blocks": ["10.0.0.0/8"]}]}
+	every paths in [["ingress"], ["all"], ["name", "ingress[0].cidr_blocks"]] {
+		_allowed(_kept("aws_security_group", {"ingress": []}, rule, paths))
+	}
+	_allowed(_kept("aws_s3_bucket", {"acl": null}, {"acl": "private"}, ["acl"]))
+	_allowed(_kept("aws_s3_bucket", {"acl": "private"}, {"acl": "public-read"}, ["acl"]))
+
+	# not ignored, not what was there, or nothing was there
+	every paths in [[], ["name"], ["ingress_x"], null, "ingress", [7]] {
+		_denied(_kept("aws_security_group", {"ingress": []}, rule, paths), "missing from planned_state")
+	}
+	doc := _kept("aws_security_group", {"ingress": []}, rule, ["ingress"])
+	_denied(object.union(doc, {"prior_state": rule}), "missing from planned_state")
+	_denied(object.union(doc, {"action": "create"}), "missing from planned_state")
+
+	# what stays is judged
+	_denied(_kept("aws_s3_bucket", {"acl": "public-read"}, {"acl": "private"}, ["acl"]), "grants public access")
+}
+
+# ── config in the spelling of a playbook ─────────────────────────────────────
+test_ansible_text_that_means_the_planned_value_is_read if {
+	flags := {"block_public_acls", "block_public_policy", "ignore_public_acls", "restrict_public_buckets"}
+	block := _create("aws_s3_bucket_public_access_block", {f: true | some f in flags})
+	every text in ["true", "True", "yes", "on", "1", 1, "y", "t"] {
+		_allowed(object.union(block, {"config": {f: text | some f in flags}}))
+	}
+	every text in ["false", "no", 0, "maybe", ""] {
+		_denied(object.union(block, {"config": {f: text | some f in flags}}), "is false or not set")
+	}
+	group := _create("aws_security_group", {"ingress": [{"cidr_blocks": ["10.0.0.0/8", "10.1.0.0/16"], "self": true}]})
+	every row in [{"cidr_blocks": "10.1.0.0/16, 10.0.0.0/8"}, {"self": "yes"}, {"self": "True", "cidr_blocks": ["10.0.0.0/8", "10.1.0.0/16"]}] {
+		_allowed(object.union(group, {"config": {"ingress": [row]}}))
+		_allowed(object.union(group, {"config": {"ingress": row}}))
+	}
+	every row in [{"cidr_blocks": "10.2.0.0/16"}, {"self": "no"}, {"self": "maybe"}, {"cidr_blocks": ""}] {
+		_denied(object.union(group, {"config": {"ingress": [row]}}), "has a type the rule cannot read")
+	}
+	rule := _create("aws_security_group_rule", {"type": "ingress", "cidr_blocks": ["10.0.0.0/8"]})
+	_allowed(object.union(rule, {"config": {"type": "ingress", "cidr_blocks": "10.0.0.0/8"}}))
+	_denied(object.union(rule, {"config": {"type": "ingress", "cidr_blocks": "0.0.0.0/0"}}), "from the whole internet")
 }

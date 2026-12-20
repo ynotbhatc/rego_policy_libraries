@@ -75,7 +75,16 @@ set, so an unknown attribute that is absent or `null` there, and of which `plann
 nothing either, was set by nobody and is judged as the provider default. The gate denies when
 `config` is missing or empty, when `planned_state` shows part of the attribute, and when a
 stand-alone rule has no source argument at all in `config`: then the document lost what the author
-wrote. `self: false`, an empty list and blank text name no source.
+wrote. `self: false`, an empty list and blank text name no source. An ingress block inside a group
+whose source lists are all in `planned_state` and empty is allowed: the AWS provider documents that it
+admits nobody.
+
+**Ignored changes.** An attribute in `options.ignore_changes` (or `all`) that `planned_state` shows as
+`prior_state` does is not compared with `config`; the value that stays is judged.
+
+**Spelling.** `config` is sent after the conversion to the provider's types. Text that Ansible would
+convert to the value `planned_state` shows (`"yes"` for `true`, `"10.0.0.0/8"` for a list of one) is
+read as that value; any other text where the rule needs a boolean or a list is denied.
 
 ## Output: the decision
 

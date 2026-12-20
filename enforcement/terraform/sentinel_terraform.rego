@@ -71,12 +71,13 @@ violations contains "SENTINEL-TF-000: Malformed plan: input.resource_changes is 
 _plan_without_changes if {
 	is_string(_input.format_version)
 	is_string(_input.terraform_version)
-	is_object(_input.planned_values)
+	is_object(_input.planned_values.root_module)
 	not _planned_resources
 }
 
 _planned_resources if {
-	walk(_input.planned_values, [path, resources])
+	# root_module and, inside it, child_modules; an output may be called "resources" too
+	walk(_input.planned_values.root_module, [path, resources])
 	path[count(path) - 1] == "resources"
 	count(resources) > 0
 }
@@ -175,6 +176,45 @@ tag_present(change, tag) if {
 	item.value != null
 }
 
+tag_present(change, tag) if {
+	startswith(change.type, "google_")
+	_google_label_present(change.change.after, tag)
+}
+
+tag_present(change, tag) if {
+	startswith(change.type, "azurerm_")
+	_azure_tag_present(change.change.after, tag)
+}
+
+# Google resources have labels instead (their `tags` are network tags). A label key has no capitals, so a required tag
+# is compared without case, "_" and "-": CostCenter is costcenter, cost_center or cost-center.
+_google_label_fields := {"labels", "effective_labels", "terraform_labels", "resource_labels"}
+
+_google_label_maps(state) := {[field, object.get(state, field, null)] |
+	some field in _google_label_fields
+	field in object.keys(state)
+} | {[block, object.get(item, field, null)] |
+	some block, field in {"settings": "user_labels", "node_config": "resource_labels"}
+	some item in _as_list(object.get(state, block, null))
+	field in object.keys(item)
+}
+
+_google_label_present(state, tag) if {
+	some [_, labels] in _google_label_maps(state)
+	some key, value in labels
+	is_string(value)
+	_plain(key) == _plain(tag)
+}
+
+_plain(name) := replace(replace(lower(name), "_", ""), "-", "")
+
+# Azure reads a tag name without regard to case
+_azure_tag_present(state, tag) if {
+	some key, value in object.get(state, "tags", {})
+	is_string(value)
+	lower(key) == lower(tag)
+}
+
 # The changes the rules below judge. A delete, a `removed` block (forget) and a resource the plan leaves as it is
 # (no-op) propose nothing; what a no-op resource looks like is for the scan of the running account.
 _judged contains change if {
@@ -195,7 +235,17 @@ _type_without_tags(change) if {
 	is_string(_input.format_version)
 	is_object(change.change.after)
 	is_object(change.change.after_unknown)
+	not startswith(change.type, "google_")
 	count({"tags", "tags_all", "labels", "tag"} & (object.keys(change.change.after) | object.keys(change.change.after_unknown))) == 0
+}
+
+_type_without_tags(change) if {
+	startswith(change.type, "google_")
+	is_string(_input.format_version)
+	is_object(change.change.after)
+	is_object(change.change.after_unknown)
+	count(_google_label_maps(change.change.after)) == 0
+	count(_google_label_fields & object.keys(change.change.after_unknown)) == 0
 }
 
 violations contains msg if {
@@ -382,10 +432,13 @@ violations contains msg if {
 # APPROVED REGIONS ONLY
 # =============================================================================
 
+# AWS region names: only aws_ resources are compared with them. The region of a google_ and the location of an azurerm_
+# resource are not judged.
 approved_regions := {"us-east-1", "us-east-2", "us-west-2", "eu-west-1"}
 
 violations contains msg if {
 	some change in _judged
+	startswith(change.type, "aws_")
 	region := object.get(change.change.after, "region", "")
 	region != ""
 	region != null
@@ -625,6 +678,7 @@ _grantee_key(key) if is_number(key)
 
 _unknown_judged contains [change.address, "SENTINEL-TF-003", "region"] if {
 	some change in _judged
+	startswith(change.type, "aws_")
 	_unknown_within(object.get(_after_unknown(change), "region", null))
 	not _argument_unset(change, "region")
 }
@@ -686,8 +740,17 @@ _unreadable contains [c.address, sprintf("%s is set in the configuration and mis
 	some attr in _judged_arguments
 	object.get(c.change.after, attr, null) in {null, "", [], {}}
 	not _unknown_within(object.get(_after_unknown(c), attr, null))
+	not _left_as_it_is(c, attr)
 	some row in _config[_config_address(c.address)]
 	_sets_a_value(_expression(row, attr))
+}
+
+# lifecycle { ignore_changes }: an update leaves the value that is there, whatever the configuration says. The plan does
+# not show the lifecycle block, but it shows the same value before and after. (A replacement applies the configuration.)
+_left_as_it_is(c, attr) if {
+	c.change.actions == ["update"]
+	is_object(c.change.before)
+	object.get(c.change.before, attr, null) == object.get(c.change.after, attr, null)
 }
 
 # a constant, or a block that is written out
@@ -725,7 +788,7 @@ _unreadable contains [c.address, "has expressions in the configuration that are 
 	not is_object(object.get(row, "expressions", {}))
 }
 
-# Every source an ingress rule can name. A rule that names none lost it: AWS takes no such rule.
+# Every source an ingress rule can name. A rule that names none lost it.
 _source_fields := {"cidr_blocks", "ipv6_cidr_blocks", "prefix_list_ids", "security_groups", "source_security_group_id", "cidr_ipv4", "cidr_ipv6", "prefix_list_id", "referenced_security_group_id"}
 
 _names_a_source(rule, _) if {
@@ -743,10 +806,35 @@ _names_a_source(_, unknown) if {
 }
 
 _unreadable contains [address, "has an ingress rule without any source (no CIDR, security group, prefix list or self)"] if {
-	some [address, _, rule, unknown] in _ingress_rules
+	some [address, label, rule, unknown] in _ingress_rules
 	is_object(rule)
 	not _names_a_source(rule, unknown)
+	not _admits_nobody(label, rule)
 }
+
+# An inline block that Terraform wrote shows every list. All of them there and empty (cidr_blocks = var.cidrs, with [])
+# admit nobody: "If nothing is specified, traffic will be blocked" (hashicorp/aws, aws_security_group).
+_admits_nobody("Security group", rule) if {
+	every field in ["cidr_blocks", "ipv6_cidr_blocks", "prefix_list_ids", "security_groups"] {
+		rule[field] == []
+	}
+}
+
+# aws_security_group_rule computes source_security_group_id, so an unknown one is no source when the configuration shows
+# that the author set none of the sources that are unknown.
+_unreadable contains [c.address, "has an ingress rule without any source: what is unknown is computed by the provider"] if {
+	some c in _judged
+	c.type == "aws_security_group_rule"
+	object.get(c.change.after, "type", "") != "egress"
+	not _names_a_source(c.change.after, {})
+	every field in ["cidr_blocks", "ipv6_cidr_blocks", "prefix_list_ids", "self", "source_security_group_id"] {
+		_source_not_coming(c, field)
+	}
+}
+
+_source_not_coming(c, field) if not _unknown_within(object.get(_after_unknown(c), field, null))
+
+_source_not_coming(c, field) if _argument_unset(c, field)
 
 _unreadable contains [address, sprintf("has an ingress rule whose %s is missing", [field])] if {
 	some [address, _, rule, unknown] in _ingress_rules
@@ -835,7 +923,20 @@ _nonblank(v) if {
 # Read when the plan shows it as a constant or a root variable; a region from the environment is in no plan, and no
 # finding can name it. The provider's region says nothing about a global type: in a plan of provider 6 that is one
 # without the argument, beside resources that have it; otherwise the types below.
-_global_type(c) if regex.match(`^aws_(iam|route53|cloudfront|organizations|waf|globalaccelerator|shield|budgets|ce|account|networkmanager)_`, c.type)
+# The provider documents these services and resources as global ("Enhanced Region Support", Non-region-aware resources).
+# ECR Public is not on that list; its API exists in us-east-1 and us-west-2 only and its registry is public worldwide.
+_global_services := `^aws_(account|arcregionswitch|billing|bcmdataexports|budgets|cloudfront|cloudfrontkeyvaluestore|ce|costoptimizationhub|cur|ecrpublic|globalaccelerator|iam|rolesanywhere|invoicing|networkmanager|organizations|pricing|route53|route53domains|route53recoverycontrolconfig|route53recoveryreadiness|savingsplans|shield|notifications|notificationscontacts|waf)_`
+
+_global_resources := {
+	"aws_backup_global_settings", "aws_chimesdkvoice_global_settings",
+	"aws_cloudtrail_organization_delegated_admin_account", "aws_dx_gateway", "aws_fms_admin_account",
+	"aws_vpc_ipam_organization_admin_account", "aws_ram_sharing_with_organization",
+	"aws_s3_account_public_access_block", "aws_servicecatalog_organizations_access",
+}
+
+_global_type(c) if regex.match(_global_services, c.type)
+
+_global_type(c) if c.type in _global_resources
 
 _global_type(c) if {
 	not "region" in object.keys(c.change.after)

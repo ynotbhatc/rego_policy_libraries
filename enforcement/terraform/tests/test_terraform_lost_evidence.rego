@@ -61,6 +61,10 @@ test_plan_without_resource_changes if {
 		_ids(object.union(object.remove(_no_changes, [key]), {key: null})) == _unreadable
 	}
 
+	# an output may be called "resources"
+	_ids(json.patch(_no_changes, [{"op": "add", "path": "/planned_values/outputs", "value": {"resources": {"value": ["a"]}, "o": {"value": {"resources": ["a"]}}}}])) == _clean
+	_ids(object.union(object.remove(_no_changes, ["planned_values"]), {"planned_values": {"outputs": {}}})) == _unreadable
+
 	# planned_values shows what the list should have
 	_ids(object.union(_no_changes, {"planned_values": _planned})) == _unreadable
 	_ids(object.union(_no_changes, {"planned_values": _planned, "resource_changes": []})) == _unreadable
@@ -82,6 +86,14 @@ test_ingress_rule_names_a_source if {
 	}
 	_ids(_group(object.remove(_no_source, ["security_groups"]), {"security_groups": true})) == _clean
 	_ids(_group(_no_source, {})) == _unreadable
+
+	# every list there and empty: the rule admits nobody
+	_ids(_group(object.union(_rule, {"cidr_blocks": []}), {})) == _clean
+	every field in ["cidr_blocks", "ipv6_cidr_blocks", "prefix_list_ids", "security_groups"] {
+		empty := object.union(_rule, {"cidr_blocks": []})
+		_ids(_group(object.remove(empty, [field]), {})) == _unreadable
+		_ids(_group(object.union(empty, {field: null}), {})) == _unreadable
+	}
 	_ids(_group(object.remove(_rule, ["cidr_blocks"]), {})) == _unreadable
 	every bad in ["false", "true", 1] {
 		_ids(_group(object.union(_rule, {"self": bad}), {})) == _unreadable
@@ -118,7 +130,12 @@ test_stand_alone_rules if {
 	old := {"type": "ingress", "protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_blocks": null, "self": false}
 	_ids(_plan("aws_security_group_rule", old, {}, {})) == _unreadable
 	_ids(_plan("aws_security_group_rule", object.union(old, {"source_security_group_id": "sg-1"}), {}, {})) == _clean
-	_ids(_plan("aws_security_group_rule", old, {"source_security_group_id": true}, {})) == _clean
+	computed := {"source_security_group_id": true}
+	_ids(_plan("aws_security_group_rule", old, computed, {"source_security_group_id": {"references": ["aws_security_group.a.id"]}})) == _clean
+	_ids(object.remove(_plan("aws_security_group_rule", old, computed, {}), ["configuration"])) == _clean
+
+	# the provider computes it beside a CIDR that was lost
+	_ids(_plan("aws_security_group_rule", old, computed, {"cidr_blocks": {"references": ["var.cidrs"]}})) == _unreadable
 }
 
 # ── marks, configuration and values that do not agree ────────────────────────
@@ -154,6 +171,27 @@ test_expressions_of_another_shape_are_denied if {
 	_ids(json.remove(doc, ["/configuration/root_module/resources/0/expressions"])) == _clean
 }
 
+_update(before, after, actions) := json.patch(
+	_plan("aws_s3_bucket", after, {}, {"acl": {"constant_value": "private"}}),
+	[
+		{"op": "add", "path": "/resource_changes/0/change/before", "value": before},
+		{"op": "replace", "path": "/resource_changes/0/change/actions", "value": actions},
+		{"op": "add", "path": "/resource_changes/0/change/after/server_side_encryption_configuration", "value": [{"rule": [{}]}]},
+	],
+)
+
+# lifecycle { ignore_changes = [acl] }: the update leaves what is there
+test_update_that_leaves_a_value_lost_nothing if {
+	_ids(_update({"acl": null}, {"acl": null}, ["update"])) == _clean
+	_ids(_update({}, {}, ["update"])) == _clean
+	_ids(_update({"acl": "private"}, {"acl": null}, ["update"])) == _unreadable
+	_ids(_update(null, {"acl": null}, ["create"])) == _unreadable
+	_ids(_update({"acl": null}, {"acl": null}, ["delete", "create"])) == _unreadable
+
+	# what stays in place is judged
+	_ids(_update({"acl": "public-read"}, {"acl": "public-read"}, ["update"])) == [{"AAC-TF-002"}, {"SENTINEL-TF-004"}]
+}
+
 # ── buckets ──────────────────────────────────────────────────────────────────
 test_bucket_acl_states_whom_it_admits if {
 	acl := "aws_s3_bucket_acl"
@@ -180,11 +218,50 @@ test_region_of_the_provider_is_judged_when_the_resource_has_none if {
 	_ids(_in_region("aws_ebs_volume", {"constant_value": "ap-south-1"})) == found
 	_ids(_in_region("aws_ebs_volume", {"references": ["var.region"]})) == found
 	_ids(_in_region("aws_ebs_volume", {"constant_value": "us-east-1"})) == _clean
-	_ids(_in_region("aws_iam_role", {"constant_value": "ap-south-1"})) == _clean
+	every type in ["aws_iam_role", "aws_ecrpublic_repository", "aws_route53recoverycontrolconfig_cluster", "aws_s3_account_public_access_block", "aws_dx_gateway", "google_compute_network", "azurerm_managed_disk"] {
+		_ids(_in_region(type, {"constant_value": "ap-south-1"})) == _clean
+	}
+	_ids(_in_region("aws_wafregional_web_acl", {"constant_value": "ap-south-1"})) == found
 	stated := json.patch(_in_region("aws_ebs_volume", {"constant_value": "ap-south-1"}), [{"op": "add", "path": "/resource_changes/0/change/after/region", "value": "us-east-1"}])
 	_ids(stated) == _clean
 
 	# provider 6 writes region on every regional resource: beside one, a type without the argument is global
 	other := {"address": "t.y", "type": "aws_example", "change": {"actions": ["create"], "after": {"tags": _tags, "region": "us-east-1"}}}
 	_ids(json.patch(_in_region("aws_example_global", {"constant_value": "ap-south-1"}), [{"op": "add", "path": "/resource_changes/-", "value": other}])) == _clean
+}
+
+# ── other providers ──────────────────────────────────────────────────────────
+_other(type, after) := json.patch(_plan(type, after, {}, {}), [{"op": "replace", "path": "/resource_changes/0/change/after", "value": after}])
+
+_labels := {"environment": "prod", "owner": "platform", "cost_center": "cc-1"}
+
+_untagged := [{"AAC-TF-010"}, {"SENTINEL-TF-001"}]
+
+test_google_resources_are_judged_by_their_labels if {
+	every after in [
+		{"labels": _labels, "tags": ["web"], "region": "europe-west1"},
+		{"labels": null, "effective_labels": _labels},
+		{"labels": {"costcenter": "c", "owner": "o"}, "terraform_labels": {"environment": "prod"}},
+		{"resource_labels": object.union(object.remove(_labels, ["cost_center"]), {"cost-center": "c"})},
+		{"settings": [{"tier": "x", "user_labels": _labels}]},
+		{"node_config": [{"resource_labels": _labels}]},
+		{"name": "a type without labels", "region": "europe-west1", "tags": ["web"]},
+	] {
+		_ids(_other("google_example", after)) == _clean
+	}
+	every after in [{"labels": null}, {"labels": {"owner": "o"}}, {"labels": object.union(_labels, {"owner": null})}, {"settings": [{"user_labels": null}]}, {"labels": null, "tags": ["environment", "owner", "cost_center"]}] {
+		_ids(_other("google_example", after)) == _untagged
+	}
+	_ids(_other("google_example", {"labels": {"environments": "x", "owner": "o", "cost_center": "c"}})) == _untagged
+}
+
+test_azure_tag_names_have_no_case if {
+	_ids(_other("azurerm_example", {"location": "westeurope", "tags": {"environment": "p", "OWNER": "o", "costCenter": "c"}})) == _clean
+	_ids(_other("azurerm_example", {"location": "westeurope", "tags": _tags})) == _clean
+	_ids(_other("azurerm_example", {"location": "westeurope", "tags": {"cost_center": "c", "owner": "o", "environment": "p"}})) == _untagged
+	_ids(_other("azurerm_example", {"location": "westeurope", "tags": null})) == _untagged
+
+	# an AWS tag is written as the rule writes it
+	_ids(_other("aws_example", {"region": "us-east-1", "tags": {"environment": "p", "owner": "o", "costcenter": "c"}})) == _untagged
+	_ids(_other("aws_example", {"region": "europe-west1", "tags": _tags})) == [{"AAC-TF-011"}, {"SENTINEL-TF-003"}]
 }

@@ -131,6 +131,18 @@ severity and the resource.
 
 Neither gate reads an environment name, and neither restricts which resource types may be used.
 
+**Which providers are judged.** The tag rule reads three providers by their own conventions, and any other resource that
+has a `tags` argument as AWS. The other rules read AWS resources only: the region or location, the firewall rules and the
+storage of a Google or Azure resource are not judged by these two gates.
+
+| | AWS (`aws_`) | Azure (`azurerm_`) | Google (`google_`) |
+|---|---|---|---|
+| Required tags | `tags`, `tags_all`, `tag` blocks; exact case | `tags`; any case | `labels`, `effective_labels`, `terraform_labels`, `resource_labels`, `settings.user_labels`, `node_config.resource_labels`; without case, `_` and `-` (`CostCenter` is `costcenter`, `cost_center` or `cost-center`). Network `tags` are not tags |
+| Region | `region`, or the region of the provider configuration; types the provider documents as global have none | not judged (`location`) | not judged |
+| Ingress, S3, EBS, RDS, EC2, IAM rules | judged | not judged | not judged |
+
+The provider change gate judges ingress of all three; see its [README](provider/README.md).
+
 **Values Terraform does not know yet.** A plan leaves them out of `after` and marks them in `after_unknown`. When a rule
 needs one, the gate denies and names the attribute. An argument that nobody set is marked the same way when the provider
 computes it (the `acl` of a new bucket, the `ingress` of a new security group). The plan's `configuration` shows that
@@ -140,8 +152,9 @@ nobody set it, so send the whole plan document; without `configuration` the gate
 private, a group without `ingress` has no inline rule, a volume without `encrypted` is not encrypted. An argument without
 a default that is missing makes the plan unreadable: the source, protocol or ports of an ingress rule, or both `acl` and
 `access_control_policy` of an `aws_s3_bucket_acl`. So does an argument that `configuration` sets and the plan does not
-show. A plan without `resource_changes` is accepted only as Terraform writes it when nothing changes: with
-`format_version`, `terraform_version` and a `planned_values` without resources.
+show, except on an update that leaves the value as it is (`lifecycle { ignore_changes }`); the value that stays is judged.
+An ingress block whose source lists are all there and empty admits nobody and is allowed. A plan without `resource_changes` is accepted only as Terraform writes it when nothing changes: with
+`format_version`, `terraform_version` and a `planned_values.root_module` without resources.
 
 **Regions.** A resource without a `region` is judged by the region of its provider configuration, when the plan shows it as
 a constant or a root variable. A region taken from the environment (`AWS_REGION`) is not in the plan and has no finding.
