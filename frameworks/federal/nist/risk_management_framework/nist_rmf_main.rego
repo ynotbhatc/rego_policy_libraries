@@ -771,7 +771,17 @@ violations contains msg if {
 	msg := sprintf("NIST SP 800-37 Rev 2 RMF Input Contract: unknown task id %v — ids are printed task ids such as P-1, C-2, M-7", [id])
 }
 
+# a task whose gate is not declared true or false can be neither judged applicable nor not applicable: the "gate
+# undeclared" finding names it (P-4, P-6), so it is counted as failed, never as passed
+_gate_undeclared(id) if {
+	g := tasks[id].gate
+	g != ""
+	not _gate_declared(g)
+}
+
 _status(id) := "not_applicable" if not _applicable(id)
+
+else := "not_satisfied" if _gate_undeclared(id)
 
 else := "satisfied" if _satisfied(id)
 

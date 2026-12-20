@@ -284,11 +284,26 @@ default compliance_report := {
 # violation rules between them; the total never drops below the finding count.
 _declared_controls := 140
 
-total_controls := max([_declared_controls, count(all_violations)])
+total_controls := max([_declared_controls, count(_report_violations)])
+
+# A domain can be not compliant without a finding (a missing or malformed fact the domain does not name). The report is then
+# not compliant, so it must carry a finding and a failed control: one finding that names the domains.
+_unattributed_findings := [{
+	"control": "DS-DOMAIN-NOT-COMPLIANT",
+	"severity": "high",
+	"title": sprintf("domains not compliant without a finding: %v", [sort([n | some n, d in report.domains; d.compliant != true])]),
+}] if {
+	not _entrypoint_compliant
+	count(all_violations) == 0
+}
+
+default _unattributed_findings := []
+
+_report_violations := array.concat(all_violations, _unattributed_findings)
 
 # Controls not met: the distinct control ids the findings cite (one control can have several findings).
 # With no input document nothing was assessed: every control fails and none passes.
-_failed_ids := {c | some v in all_violations; c := v.control}
+_failed_ids := {c | some v in _report_violations; c := v.control}
 
 _nothing_assessed if not is_object(input)
 
@@ -303,8 +318,8 @@ passed_controls := total_controls - failed_controls
 compliance_report := object.union(report, {
 	"framework_key": "digital_sovereignty",
 	"compliant": _entrypoint_compliant,
-	"violations": all_violations,
-	"violation_count": count(all_violations),
+	"violations": _report_violations,
+	"violation_count": count(_report_violations),
 	"failed_controls": failed_controls,
 	"passed_controls": passed_controls,
 	"total_controls": total_controls,

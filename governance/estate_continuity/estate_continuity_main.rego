@@ -401,7 +401,10 @@ _failed_row(r) if r.finding
 
 _failed_row(r) if r.name in duplicate_names
 
-failed_controls := count([1 | some r in host_results; _failed_row(r)])
+# A finding that belongs to no host row (no hosts supplied, hosts not an array) still fails one control.
+failed_controls := max([count([1 | some r in host_results; _failed_row(r)]), min([1, count(violation)])])
+
+total_controls := max([count(hosts), failed_controls])
 
 passed_controls := count([1 | some r in host_results; not _failed_row(r); r.state in {"active", "late"}])
 
@@ -413,7 +416,7 @@ compliance_report := {
 	"framework": "estate_continuity",
 	"name": "Estate continuity — every expected asset is evaluated, explained or retired",
 	"version": "1.0.0",
-	"total_controls": count(hosts),
+	"total_controls": total_controls,
 	"failed_controls": failed_controls,
 	"passed_controls": passed_controls,
 	"not_applicable_controls": not_applicable_controls,
