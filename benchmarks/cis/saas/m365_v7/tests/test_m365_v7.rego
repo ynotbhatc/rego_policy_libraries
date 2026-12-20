@@ -1401,7 +1401,7 @@ test_5_1_5_3_enabled_restriction_satisfies_the_control if {
 	# Changed 2026-12-07: one enabled application restriction used to satisfy the
 	# control; the policy must be enabled and the service principal list must
 	# carry the restriction too.
-	rule := {"restrictionType": "passwordAddition", "state": "enabled"}
+	rule := {"restrictionType": "passwordAddition", "state": "enabled", "restrictForAppsCreatedAfterDateTime": null}
 	r := entra.compliance_report with input as entra_input({"app_management": {"is_enabled": true, "password_credentials": [rule], "service_principal_restrictions": {"password_credentials": [rule]}}})
 	every v in r.violations { not _cites(v, "5.1.5.3") }
 }
