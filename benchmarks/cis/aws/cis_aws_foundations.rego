@@ -1806,7 +1806,7 @@ _unread contains [id, problem[0], problem[1]] if {
 	some [k, ids, path, type, required] in _row_fields
 	some i, row in input[k]
 	is_object(row)
-	problem := _problem(sprintf("%s[%d].%s", [k, i, concat(".", path)]), type, object.get(row, path, _absent), required)
+	problem := _why_unread(sprintf("%s[%d].%s", [k, i, concat(".", path)]), type, object.get(row, path, _absent), required)
 	some id in ids
 }
 
@@ -1815,7 +1815,7 @@ _unread contains [id, problem[0], problem[1]] if {
 	some i, row in input[k]
 	some j, entry in row[list]
 	is_object(entry)
-	problem := _problem(sprintf("%s[%d].%s[%d].%s", [k, i, list, j, field]), type, object.get(entry, field, _absent), required)
+	problem := _why_unread(sprintf("%s[%d].%s[%d].%s", [k, i, list, j, field]), type, object.get(entry, field, _absent), required)
 	some id in ids
 }
 
@@ -1829,7 +1829,7 @@ _readers[k] contains id if {
 _unread contains [id, problem[0], problem[1]] if {
 	some k, ids in _readers
 	some i, row in input[k]
-	problem := _problem(sprintf("%s[%d]", [k, i]), _row_type(k), row, true)
+	problem := _why_unread(sprintf("%s[%d]", [k, i]), _row_type(k), row, true)
 	some id in ids
 }
 
@@ -1839,7 +1839,7 @@ _unread contains [id, problem[0], problem[1]] if {
 	some j, e in acl.Entries
 	not has_str(e, "CidrBlock")
 	not has_str(e, "Ipv6CidrBlock")
-	problem := _problem(sprintf("network_acls[%d].Entries[%d].CidrBlock (or Ipv6CidrBlock)", [i, j]), "address range", _absent, true)
+	problem := _why_unread(sprintf("network_acls[%d].Entries[%d].CidrBlock (or Ipv6CidrBlock)", [i, j]), "address range", _absent, true)
 	some id in ["6.2"]
 }
 
@@ -1847,14 +1847,14 @@ _unread contains [id, problem[0], problem[1]] if {
 	some i, acl in input.network_acls
 	some j, e in acl.Entries
 	proto_norm(e.Protocol) in {"6", "17"}
-	problem := _problem(sprintf("network_acls[%d].Entries[%d].PortRange", [i, j]), "object", object.get(e, "PortRange", _absent), true)
+	problem := _why_unread(sprintf("network_acls[%d].Entries[%d].PortRange", [i, j]), "object", object.get(e, "PortRange", _absent), true)
 	some id in ["6.2"]
 }
 
 # [recommendation, "missing" or "invalid", what]: the values themselves stay out of the set, they can be whole documents
-_problem(label, _, value, true) := ["missing", sprintf("input.%s not collected", [label])] if value == _absent
+_why_unread(label, _, value, true) := ["missing", sprintf("input.%s not collected", [label])] if value == _absent
 
-_problem(label, type, value, _) := ["invalid", sprintf("input.%s cannot be read as %s (got %s)", [label, _type_text[type], type_name(value)])] if {
+_why_unread(label, type, value, _) := ["invalid", sprintf("input.%s cannot be read as %s (got %s)", [label, _type_text[type], type_name(value)])] if {
 	value != _absent
 	not readable(type, value)
 }

@@ -395,7 +395,7 @@ _label(inventory, i) := sprintf("%s[%d]", [inventory, i]) if not inventory in _o
 _unread contains [id, problem] if {
 	some [inventory, ids, path, type, required] in _row_fields
 	some i, row in _inventory_rows(inventory)
-	problem := _problem(sprintf("%s.%s", [_label(inventory, i), concat(".", path)]), type, object.get(row, path, _absent), required)
+	problem := _why_unread(sprintf("%s.%s", [_label(inventory, i), concat(".", path)]), type, object.get(row, path, _absent), required)
 	some id in ids
 }
 
@@ -404,13 +404,13 @@ _unread contains [id, problem] if {
 	some i, row in _inventory_rows(inventory)
 	some j, entry in object.get(row, list, [])
 	is_object(entry)
-	problem := _problem(sprintf("%s.%s[%d].%s", [_label(inventory, i), concat(".", list), j, field]), type, object.get(entry, field, _absent), required)
+	problem := _why_unread(sprintf("%s.%s[%d].%s", [_label(inventory, i), concat(".", list), j, field]), type, object.get(entry, field, _absent), required)
 	some id in ids
 }
 
-_problem(label, _, value, true) := sprintf("evidence missing — %s not collected", [label]) if value == _absent
+_why_unread(label, _, value, true) := sprintf("evidence missing — %s not collected", [label]) if value == _absent
 
-_problem(label, type, value, _) := sprintf("evidence invalid — %s is not readable as %s (got %s)", [label, _type_text[type], type_name(value)]) if {
+_why_unread(label, type, value, _) := sprintf("evidence invalid — %s is not readable as %s (got %s)", [label, _type_text[type], type_name(value)]) if {
 	value != _absent
 	not _readable(type, value)
 }

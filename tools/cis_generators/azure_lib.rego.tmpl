@@ -965,7 +965,7 @@ _readers[k] contains id if {
 _unread contains [id, problem[0], problem[1]] if {
 	some k, ids in _readers
 	some i, row in input[k]
-	problem := _problem(sprintf("%s[%d]", [k, i]), _row_type(k), row, true)
+	problem := _why_unread(sprintf("%s[%d]", [k, i]), _row_type(k), row, true)
 	some id in ids
 }
 
@@ -973,7 +973,7 @@ _unread contains [id, problem[0], problem[1]] if {
 	some [k, ids, field, type, required] in _row_fields
 	some i, row in input[k]
 	is_object(row)
-	problem := _problem(sprintf("%s[%d].%s", [k, i, field]), type, _prop(row, field), required)
+	problem := _why_unread(sprintf("%s[%d].%s", [k, i, field]), type, _prop(row, field), required)
 	some id in ids
 }
 
@@ -982,14 +982,14 @@ _unread contains [id, problem[0], problem[1]] if {
 	some i, row in input[k]
 	some j, entry in p(row, list)
 	is_object(entry)
-	problem := _problem(sprintf("%s[%d].%s[%d].%s", [k, i, list, j, field]), type, _prop(entry, field), false)
+	problem := _why_unread(sprintf("%s[%d].%s[%d].%s", [k, i, list, j, field]), type, _prop(entry, field), false)
 	some id in ids
 }
 
 # [recommendation, "missing" or "invalid", what]: the values themselves stay out of the set, they can be whole documents
-_problem(label, _, value, true) := ["missing", sprintf("input.%s not collected", [label])] if value == _absent
+_why_unread(label, _, value, true) := ["missing", sprintf("input.%s not collected", [label])] if value == _absent
 
-_problem(label, type, value, _) := ["invalid", sprintf("input.%s cannot be read as %s (got %s)", [label, _type_text[type], type_name(value)])] if {
+_why_unread(label, type, value, _) := ["invalid", sprintf("input.%s cannot be read as %s (got %s)", [label, _type_text[type], type_name(value)])] if {
 	value != _absent
 	not readable(type, value)
 }
