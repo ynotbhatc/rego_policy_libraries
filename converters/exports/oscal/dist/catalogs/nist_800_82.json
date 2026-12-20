@@ -916,6 +916,39 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "nist_800_82-nist_800_82.main-1",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego (package nist_800_82.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nist_800_82.main#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nist_800_82.main#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nist_800_82.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#03c06fa2-f761-5123-80d6-aefdefc57bd8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nist_800_82-nist_800_82.main-1_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego (package nist_800_82.main); see the rule body."
+       }
+      ],
+      "class": "ot"
      }
     ]
    }

@@ -6,14 +6,14 @@
 #   source: iec
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 44
+#     checks: 46
 #     cited: 18
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package iec_62443.fr2
 
 import rego.v1

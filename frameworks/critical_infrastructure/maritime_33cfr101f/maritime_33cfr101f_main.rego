@@ -80,15 +80,12 @@
 #   coverage:
 #     checks: 108
 #     cited: 107
-#     expected: 105
-#     found: 108
-#     scope: directory
-#     density: over
-#     basis: declared-total
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package maritime_33cfr101f.main
 
 import rego.v1

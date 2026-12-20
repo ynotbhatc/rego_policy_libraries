@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 27896,
+ "controls": 27912,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -21,7 +21,7 @@
   {
    "framework": "ami",
    "file": "catalogs/ami.json",
-   "controls": 53,
+   "controls": 54,
    "modules": 9,
    "uuid": "d4291011-19a5-530a-b4af-34b161a78a84"
   },
@@ -161,7 +161,7 @@
   {
    "framework": "cis_debian_11",
    "file": "catalogs/cis_debian_11.json",
-   "controls": 223,
+   "controls": 227,
    "modules": 15,
    "uuid": "45fbe989-eb4a-52e9-98a7-e9f808148d62"
   },
@@ -252,7 +252,7 @@
   {
    "framework": "cis_network_devices",
    "file": "catalogs/cis_network_devices.json",
-   "controls": 323,
+   "controls": 327,
    "modules": 9,
    "uuid": "a38a22f9-3cd8-543c-ac99-7ad38d1428ae"
   },
@@ -266,7 +266,7 @@
   {
    "framework": "cis_oci",
    "file": "catalogs/cis_oci.json",
-   "controls": 63,
+   "controls": 65,
    "modules": 1,
    "uuid": "d4b637ea-566f-53b1-b11b-67cb59e8b0d4"
   },
@@ -378,7 +378,7 @@
   {
    "framework": "cis_ubuntu_20_04",
    "file": "catalogs/cis_ubuntu_20_04.json",
-   "controls": 224,
+   "controls": 226,
    "modules": 15,
    "uuid": "63b8915f-1bc7-557d-9f61-082361c537d3"
   },
@@ -574,7 +574,7 @@
   {
    "framework": "digital_sovereignty",
    "file": "catalogs/digital_sovereignty.json",
-   "controls": 300,
+   "controls": 301,
    "modules": 12,
    "uuid": "214bd105-e256-548b-960d-afb841ab918e"
   },
@@ -616,7 +616,7 @@
   {
    "framework": "enforcement_dockerfile",
    "file": "catalogs/enforcement_dockerfile.json",
-   "controls": 12,
+   "controls": 13,
    "modules": 1,
    "uuid": "3282467c-d6ec-57e0-bb4e-1ba6778e4de8"
   },
@@ -924,7 +924,7 @@
   {
    "framework": "nist_800_82",
    "file": "catalogs/nist_800_82.json",
-   "controls": 24,
+   "controls": 25,
    "modules": 1,
    "uuid": "a63818d4-9e46-5257-b45e-684694ded502"
   },

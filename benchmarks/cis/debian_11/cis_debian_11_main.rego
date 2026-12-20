@@ -8,11 +8,8 @@
 #   coverage:
 #     checks: 0
 #     cited: 0
-#     expected: 163
-#     found: 442
-#     scope: directory
-#     density: over
-#     basis: declared-total
+#     density: orchestrator
+#     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self

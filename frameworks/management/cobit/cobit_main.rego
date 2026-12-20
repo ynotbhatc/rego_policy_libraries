@@ -8,15 +8,12 @@
 #   coverage:
 #     checks: 18
 #     cited: 18
-#     expected: 18
-#     found: 18
-#     scope: directory
-#     density: full
-#     basis: declared-total
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cobit.main
 
 import rego.v1

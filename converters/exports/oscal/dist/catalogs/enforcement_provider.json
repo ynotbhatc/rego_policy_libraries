@@ -114,6 +114,11 @@
         "id": "enforcement_provider-PC-000_obj.4",
         "name": "assessment-objective",
         "prose": "malformed input — resource_type must be a non-empty string"
+       },
+       {
+        "id": "enforcement_provider-PC-000_obj.5",
+        "name": "assessment-objective",
+        "prose": "malformed input — planned_state must be a non-empty object for a create, update or replace; without it no attribute can be judged"
        }
       ],
       "class": "enforcement"

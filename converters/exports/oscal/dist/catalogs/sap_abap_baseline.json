@@ -4408,6 +4408,11 @@
         "id": "sap_abap_baseline-RFCGW-A_a-secinfo.2_stmt",
         "name": "statement",
         "prose": "RFC gateway ACL: secinfo file entries not fully generic (RFC Gateway hardening) (%d fully generic permit line(s): %v)"
+       },
+       {
+        "id": "sap_abap_baseline-RFCGW-A_a-secinfo.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "RFC gateway ACL: secinfo file entries not judged (the gw/sec_info file was not collected, so its entries could not be read)"
        }
       ],
       "class": "security"
@@ -4474,6 +4479,11 @@
         "id": "sap_abap_baseline-RFCGW-A_a-reginfo.2_stmt",
         "name": "statement",
         "prose": "RFC gateway ACL: reginfo file entries not fully generic (RFC Gateway hardening) (%d fully generic permit line(s): %v)"
+       },
+       {
+        "id": "sap_abap_baseline-RFCGW-A_a-reginfo.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "RFC gateway ACL: reginfo file entries not judged (the gw/reg_info file was not collected, so its entries could not be read)"
        }
       ],
       "class": "security"
@@ -4540,6 +4550,11 @@
         "id": "sap_abap_baseline-RFCGW-A_h-prxinfo.2_stmt",
         "name": "statement",
         "prose": "RFC gateway ACL: prxyinfo file entries not fully generic (RFC Gateway hardening) (%d fully generic permit line(s): %v)"
+       },
+       {
+        "id": "sap_abap_baseline-RFCGW-A_h-prxinfo.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "RFC gateway ACL: prxyinfo file entries not judged (the gw/prxy_info file was not collected, so its entries could not be read)"
        }
       ],
       "class": "security"

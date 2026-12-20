@@ -4699,6 +4699,39 @@
        }
       ],
       "class": "compliance"
+     },
+     {
+      "id": "digital_sovereignty-DS-DOMAIN-NOT-COMPLIANT",
+      "title": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/digital_sovereignty_main.rego (package digital_sovereignty.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "DS-DOMAIN-NOT-COMPLIANT"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "DS-DOMAIN-NOT-COMPLIANT"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "digital_sovereignty.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#74fcbf80-571f-510a-8fe0-9a9c247b9437",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "digital_sovereignty-DS-DOMAIN-NOT-COMPLIANT_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/sovereignty/digital_sovereignty/digital_sovereignty_main.rego (package digital_sovereignty.main); see the rule body."
+       }
+      ],
+      "class": "compliance"
      }
     ]
    },

@@ -3981,7 +3981,7 @@
    ]
   },
   "fstab": {
-   "description": "RHEL-09-231065: NFS entries of /etc/fstab (grep nfs /etc/fstab) must carry nodev; no NFS entry is Not Applicable. Read by RHEL-09-231065, RHEL-09-231070, RHEL-09-231075.",
+   "description": "RHEL-09-231065: NFS entries of /etc/fstab (grep nfs /etc/fstab) must carry nodev; no NFS entry is Not Applicable. Read by RHEL-09-231065, RHEL-09-231070, RHEL-09-231075. Accepted: any non-null value (presence).",
    "type": "array",
    "items": {
     "type": "object",
@@ -4024,6 +4024,7 @@
      }
     }
    },
+   "x-accepted": "any non-null value (presence)",
    "x-read-by": [
     "RHEL-09-231065",
     "RHEL-09-231070",
@@ -6638,11 +6639,7 @@
    "type": "object",
    "properties": {
     "password-auth": {
-     "description": "RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive). Read by RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 and 5 more.",
-     "type": "array",
-     "items": {
-      "type": "string"
-     },
+     "description": "RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive). Read by RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 and 5 more. Accepted: any non-null value (presence).",
      "examples": [
       [
        "auth required pam_env.so",
@@ -6650,6 +6647,7 @@
        "auth sufficient pam_unix.so"
       ]
      ],
+     "x-accepted": "any non-null value (presence)",
      "x-read-by": [
       "RHEL-09-431020",
       "RHEL-09-432035",
@@ -6726,11 +6724,7 @@
      ]
     },
     "system-auth": {
-     "description": "RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive). Read by RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 and 5 more.",
-     "type": "array",
-     "items": {
-      "type": "string"
-     },
+     "description": "RHEL-09-611025: uncommented lines of /etc/pam.d/system-auth and /etc/pam.d/password-auth carrying nullok (case-insensitive). Read by RHEL-09-431020, RHEL-09-432035, RHEL-09-611025, RHEL-09-611030, RHEL-09-611035 and 5 more. Accepted: any non-null value (presence).",
      "examples": [
       [
        "auth required pam_env.so",
@@ -6738,6 +6732,7 @@
        "auth sufficient pam_unix.so"
       ]
      ],
+     "x-accepted": "any non-null value (presence)",
      "x-read-by": [
       "RHEL-09-431020",
       "RHEL-09-432035",

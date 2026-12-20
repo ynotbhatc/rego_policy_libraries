@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [container]
 #   coverage:
-#     checks: 19
-#     cited: 12
+#     checks: 20
+#     cited: 13
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package sentinel.dockerfile
 
 import rego.v1

@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [network, opnsense]
 #   coverage:
-#     checks: 64
+#     checks: 66
 #     cited: 31
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis_opnsense
 
 # CIS OPNsense Benchmark v1.0.0: all 29 recommendations. Every one is in the "Profile 1" sheet;

@@ -34,10 +34,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **STIG AlmaLinux 9 ALMA-09-009920 (CAT I):** `repo_gpgcheck` set to `no`, `off` or `False` was not found. Send the
   setting for every repository, null when it is not set.
 - **Juniper STIGs:** a configuration with an entry that cannot be read leaves every rule Open and names the path.
-- **NERC CIP-005 to CIP-013:** a system or vendor with no impact rating is judged as in scope.
+- **NERC CIP-005 to CIP-013:** a system or vendor that is not rated `low` is judged as in scope, also when the rating is
+  missing. It was skipped. CIP-006 R1.2 needs the access level of every person.
 - **NIST SP 800-53 AC-7 and AU-11:** an organization-defined period that is text, zero or negative is a finding; it was ignored.
 - **AMI:** session, token, patch and storage limits need a value above zero (patch limits: zero or more).
+- **CIS 5.4.1.6 (RHEL, Rocky, Amazon, Debian, Ubuntu, SUSE):** a null last-change field means password aging is off and
+  is not a finding; the key must be sent.
+- **CIS FortiGate 4.5.x:** an application entry without `action` is read with FortiOS' default, block.
 - CIS Azure 5.4 and 7.2.2, CIS OPNsense rules without an action, CIS MCP Server 7.2.2, CIS VyOS SSH settings, CIS RHEL 9 1.4.5.
+
+- **Exports:** no control id is gone. The numbered ids of generic evidence messages in `cis_oci`, `cis_opnsense` and `cis_vyos`
+  (`cis_oci.main#4` and later) moved by one or two places. The check count is 34,586.
 
 ### Added
 

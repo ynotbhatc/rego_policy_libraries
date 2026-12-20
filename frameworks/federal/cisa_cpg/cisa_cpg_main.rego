@@ -8,15 +8,12 @@
 #   coverage:
 #     checks: 35
 #     cited: 25
-#     expected: 34
-#     found: 35
-#     scope: directory
-#     density: over
-#     basis: declared-total
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cisa_cpg.main
 
 import rego.v1

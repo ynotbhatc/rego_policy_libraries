@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [network]
 #   coverage:
-#     checks: 35
+#     checks: 37
 #     cited: 26
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_vyos
 
 # CIS VyOS Router Hardening Benchmark v1.0.0

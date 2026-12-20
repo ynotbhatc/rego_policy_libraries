@@ -895,7 +895,7 @@
      },
      {
       "id": "cis_databases-CIS-2.2.5",
-      "title": "REMOTE_LISTENER is set to '%s' (should be empty for security)",
+      "title": "evidence invalid — REMOTE_LISTENER is not a string (got %s)",
       "props": [
        {
         "name": "label",
@@ -921,6 +921,11 @@
        {
         "id": "cis_databases-CIS-2.2.5_stmt",
         "name": "statement",
+        "prose": "evidence invalid — REMOTE_LISTENER is not a string (got %s)"
+       },
+       {
+        "id": "cis_databases-CIS-2.2.5_obj.1",
+        "name": "assessment-objective",
         "prose": "REMOTE_LISTENER is set to '%s' (should be empty for security)"
        }
       ],

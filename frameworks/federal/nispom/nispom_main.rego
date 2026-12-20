@@ -168,15 +168,12 @@
 #   coverage:
 #     checks: 603
 #     cited: 601
-#     expected: 599
-#     found: 603
-#     scope: directory
-#     density: over
-#     basis: declared-total
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package nispom.main
 
 import rego.v1

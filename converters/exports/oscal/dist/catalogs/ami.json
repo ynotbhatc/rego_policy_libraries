@@ -97,6 +97,39 @@
        }
       ],
       "class": "ot"
+     },
+     {
+      "id": "ami-ami.device.compliance-2",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/ami/device_compliance/ami_device_compliance.rego (package ami.device.compliance); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "ami.device.compliance#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "ami.device.compliance#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "ami.device.compliance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cc3423af-137f-52ae-b7ff-f5bf62435a04",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ami-ami.device.compliance-2_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/ami/device_compliance/ami_device_compliance.rego (package ami.device.compliance); see the rule body."
+       }
+      ],
+      "class": "ot"
      }
     ]
    },

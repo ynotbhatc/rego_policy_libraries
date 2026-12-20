@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 32
+#     checks: 38
 #     cited: 11
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_ubuntu_20_04.services
 
 # CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 2.1.x, 2.2.x, 2.3.x: Service Configuration

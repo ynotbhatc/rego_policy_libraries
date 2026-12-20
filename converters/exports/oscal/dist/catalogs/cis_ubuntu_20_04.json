@@ -673,6 +673,11 @@
         "id": "cis_ubuntu_20_04-CIS-4.1.2.2_obj.3",
         "name": "assessment-objective",
         "prose": "max_log_file_action not configured in auditd.conf (the default rotates logs away), should be keep_logs"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-4.1.2.2_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence missing — auditd.config not collected"
        }
       ],
       "class": "security"
@@ -777,6 +782,11 @@
         "id": "cis_ubuntu_20_04-CIS-4.1.3.21_stmt",
         "name": "statement",
         "prose": "Audit configuration not set to immutable (missing '-e 2')"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-4.1.3.21_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — auditd.active_rules not collected"
        }
       ],
       "class": "security"
@@ -815,6 +825,11 @@
         "id": "cis_ubuntu_20_04-CIS-4.1.4.2_obj.1",
         "name": "assessment-objective",
         "prose": "Audit log group not root or adm (group: %s)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-4.1.4.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — auditd.log_permissions not collected"
        }
       ],
       "class": "security"
@@ -1059,7 +1074,17 @@
        {
         "id": "cis_ubuntu_20_04-CIS-1.3.2_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence missing — aide.installed not collected"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.3.2_obj.2",
+        "name": "assessment-objective",
         "prose": "AIDE is not configured to run on a schedule (cron job missing)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.3.2_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.aide_installed not collected"
        }
       ],
       "class": "security"
@@ -2633,6 +2658,11 @@
         "id": "cis_ubuntu_20_04-CIS-6.1.6_stmt",
         "name": "statement",
         "prose": "/etc/shadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-6.1.6_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — critical_files.analysis not collected"
        }
       ],
       "class": "security"
@@ -2666,6 +2696,11 @@
         "id": "cis_ubuntu_20_04-CIS-6.1.8_stmt",
         "name": "statement",
         "prose": "/etc/gshadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-6.1.8_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — critical_files.analysis not collected"
        }
       ],
       "class": "security"
@@ -2699,6 +2734,11 @@
         "id": "cis_ubuntu_20_04-CIS-6.1.2_stmt",
         "name": "statement",
         "prose": "/etc/passwd has incorrect permissions (mode: %s, expected: 0644)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-6.1.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — critical_files.analysis not collected"
        }
       ],
       "class": "security"
@@ -2732,6 +2772,11 @@
         "id": "cis_ubuntu_20_04-CIS-6.1.4_stmt",
         "name": "statement",
         "prose": "/etc/group has incorrect permissions (mode: %s, expected: 0644)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-6.1.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — critical_files.analysis not collected"
        }
       ],
       "class": "security"
@@ -3827,6 +3872,16 @@
         "id": "cis_ubuntu_20_04-CIS-1.8.2_stmt",
         "name": "statement",
         "prose": "GDM login banner is not configured"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.8.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gdm_installed not collected"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.8.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gui_required not collected"
        }
       ],
       "class": "security"
@@ -3860,6 +3915,16 @@
         "id": "cis_ubuntu_20_04-CIS-1.8.3_stmt",
         "name": "statement",
         "prose": "GDM automatic screen lock is not enabled"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.8.3_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gdm_installed not collected"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.8.3_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gui_required not collected"
        }
       ],
       "class": "security"
@@ -3928,6 +3993,16 @@
         "id": "cis_ubuntu_20_04-CIS-1.8.4_obj.7",
         "name": "assessment-objective",
         "prose": "evidence missing — initial_setup.gdm_idle_delay not collected"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.8.4_obj.8",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gdm_installed not collected"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-1.8.4_obj.9",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gui_required not collected"
        }
       ],
       "class": "security"
@@ -4025,6 +4100,39 @@
       "parts": [
        {
         "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-6_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-7",
+      "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_ubuntu_20_04.initial_setup#7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_ubuntu_20_04.initial_setup#7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_ubuntu_20_04.initial_setup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#287d097b-2eb5-5b82-afe3-97f1807d68d8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-7_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego (package cis_ubuntu_20_04.initial_setup); see the rule body."
        }
@@ -4236,6 +4344,21 @@
         "id": "cis_ubuntu_20_04-CIS-4.2.1.2_obj.1",
         "name": "assessment-objective",
         "prose": "rsyslog service is not enabled"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-4.2.1.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — rsyslog.installed not collected"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-4.2.1.2_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — rsyslog.service_active not collected"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-4.2.1.2_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence missing — rsyslog.service_enabled not collected"
        }
       ],
       "class": "security"
@@ -4967,6 +5090,11 @@
         "id": "cis_ubuntu_20_04-CIS-3.2.8_stmt",
         "name": "statement",
         "prose": "TCP SYN cookies not enabled (vulnerable to SYN flood attacks)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-3.2.8_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5000,6 +5128,11 @@
         "id": "cis_ubuntu_20_04-CIS-3.2.7_stmt",
         "name": "statement",
         "prose": "Reverse path filtering not enabled (vulnerable to IP spoofing)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-3.2.7_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5033,6 +5166,11 @@
         "id": "cis_ubuntu_20_04-CIS-3.2.4_stmt",
         "name": "statement",
         "prose": "Martian packet logging not enabled (won't detect spoofing attempts)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-3.2.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5066,6 +5204,11 @@
         "id": "cis_ubuntu_20_04-CIS-3.2.5_stmt",
         "name": "statement",
         "prose": "Broadcast ICMP not ignored (vulnerable to Smurf attacks)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-3.2.5_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5104,6 +5247,11 @@
         "id": "cis_ubuntu_20_04-CIS-3.1.2_obj.1",
         "name": "assessment-objective",
         "prose": "Sending ICMP redirects enabled on default interface"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-3.1.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5137,6 +5285,11 @@
         "id": "cis_ubuntu_20_04-CIS-3.2.1_stmt",
         "name": "statement",
         "prose": "Source routed packets accepted on %s (firewall bypass risk)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-3.2.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5170,6 +5323,11 @@
         "id": "cis_ubuntu_20_04-CIS-3.2.2_stmt",
         "name": "statement",
         "prose": "ICMP redirects accepted on %s (man-in-the-middle risk)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-3.2.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5203,6 +5361,11 @@
         "id": "cis_ubuntu_20_04-CIS-3.2.3_stmt",
         "name": "statement",
         "prose": "Secure ICMP redirects accepted on %s"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-3.2.3_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5279,6 +5442,11 @@
         "id": "cis_ubuntu_20_04-CIS-3.2.9_stmt",
         "name": "statement",
         "prose": "IPv6 router advertisements accepted on %s (rogue router risk)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-3.2.9_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5317,6 +5485,11 @@
         "id": "cis_ubuntu_20_04-CIS-3.5.1.1_obj.1",
         "name": "assessment-objective",
         "prose": "evidence missing — firewall.default_incoming %s"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-3.5.1.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — firewall.type not collected"
        }
       ],
       "class": "security"
@@ -5615,6 +5788,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.4.1.1_obj.2",
         "name": "assessment-objective",
         "prose": "Password minimum length (minlen) not configured in pwquality.conf"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.4.1.1_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — pam.pwquality_conf_raw not collected"
        }
       ],
       "class": "security"
@@ -5658,6 +5836,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.4.1.2_obj.2",
         "name": "assessment-objective",
         "prose": "pwquality %s is not a whole number (%s)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.4.1.2_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — pam.pwquality_conf_raw not collected"
        }
       ],
       "class": "security"
@@ -6550,6 +6733,16 @@
         "id": "cis_ubuntu_20_04-CIS-2.3.4_obj.1",
         "name": "assessment-objective",
         "prose": "telnet client is installed (CRITICAL: cleartext protocol)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-2.3.4_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — unnecessary_services.analysis not collected"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-2.3.4_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — client_packages.analysis not collected"
        }
       ],
       "class": "security"
@@ -6583,6 +6776,11 @@
         "id": "cis_ubuntu_20_04-CIS-2.2.2_stmt",
         "name": "statement",
         "prose": "Avahi server is active (WARNING: broadcasts system information)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-2.2.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — unnecessary_services.analysis not collected"
        }
       ],
       "class": "security"
@@ -6616,6 +6814,11 @@
         "id": "cis_ubuntu_20_04-CIS-2.2.4_stmt",
         "name": "statement",
         "prose": "CUPS print server is active (should be disabled on non-print servers)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-2.2.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — unnecessary_services.analysis not collected"
        }
       ],
       "class": "security"
@@ -6725,6 +6928,11 @@
         "id": "cis_ubuntu_20_04-CIS-2.3.2_stmt",
         "name": "statement",
         "prose": "rsh client is installed (CRITICAL: cleartext protocol)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-2.3.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — client_packages.analysis not collected"
        }
       ],
       "class": "security"
@@ -6758,6 +6966,11 @@
         "id": "cis_ubuntu_20_04-CIS-2.3.1_stmt",
         "name": "statement",
         "prose": "NIS client (nis) is installed (CRITICAL: legacy authentication)"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-2.3.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — client_packages.analysis not collected"
        }
       ],
       "class": "security"
@@ -7190,6 +7403,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.4_stmt",
         "name": "statement",
         "prose": "SSH access is not limited via AllowUsers/AllowGroups/DenyUsers/DenyGroups"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7223,6 +7441,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.5_stmt",
         "name": "statement",
         "prose": "SSH LogLevel is not set to VERBOSE or INFO"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.5_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7256,13 +7479,18 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.7_stmt",
         "name": "statement",
         "prose": "SSH root login is not disabled"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.7_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_ubuntu_20_04-CIS-5.2.6",
-      "title": "SSH UsePAM is disabled",
+      "title": "evidence missing — ssh.sshd_config_raw not collected",
       "props": [
        {
         "name": "label",
@@ -7288,6 +7516,11 @@
        {
         "id": "cis_ubuntu_20_04-CIS-5.2.6_stmt",
         "name": "statement",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.6_obj.1",
+        "name": "assessment-objective",
         "prose": "SSH UsePAM is disabled"
        }
       ],
@@ -7322,6 +7555,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.8_stmt",
         "name": "statement",
         "prose": "SSH HostbasedAuthentication is enabled"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.8_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7355,6 +7593,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.9_stmt",
         "name": "statement",
         "prose": "SSH PermitEmptyPasswords is enabled"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.9_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7388,6 +7631,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.10_stmt",
         "name": "statement",
         "prose": "SSH PermitUserEnvironment is enabled"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.10_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7421,6 +7669,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.11_stmt",
         "name": "statement",
         "prose": "SSH IgnoreRhosts is disabled"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.11_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7454,6 +7707,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.12_stmt",
         "name": "statement",
         "prose": "SSH X11Forwarding is enabled"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.12_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7487,6 +7745,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.13_stmt",
         "name": "statement",
         "prose": "SSH AllowTcpForwarding is enabled"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.13_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7530,6 +7793,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.14_obj.2",
         "name": "assessment-objective",
         "prose": "SSH Banner is %s, should be the path of a banner file"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.14_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7606,6 +7874,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.15_obj.2",
         "name": "assessment-objective",
         "prose": "SSH MaxAuthTries is not configured (sshd default is 6), should be 4 or less"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.15_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7649,6 +7922,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.16_obj.2",
         "name": "assessment-objective",
         "prose": "SSH MaxStartups is %s, should be 10:30:60 or more restrictive"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.16_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7687,6 +7965,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.17_obj.1",
         "name": "assessment-objective",
         "prose": "SSH MaxSessions is %s, should be 10 or less"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.17_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7735,6 +8018,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.18_obj.3",
         "name": "assessment-objective",
         "prose": "SSH LoginGraceTime is not configured (sshd default is 120 seconds), should be 60 or less"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.18_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7793,6 +8081,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.19_obj.5",
         "name": "assessment-objective",
         "prose": "SSH ClientAliveCountMax is %s (0 never ends an unresponsive session), should be greater than 0"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.19_obj.6",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7826,6 +8119,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.20_stmt",
         "name": "statement",
         "prose": "SSH configuration contains weak cipher: %s"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.20_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7859,6 +8157,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.21_stmt",
         "name": "statement",
         "prose": "SSH configuration contains weak MAC algorithm: %s"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.21_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7892,6 +8195,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.2.22_stmt",
         "name": "statement",
         "prose": "SSH configuration contains weak key exchange algorithm: %s"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.2.22_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -8190,6 +8498,11 @@
         "id": "cis_ubuntu_20_04-CIS-5.3.6_obj.2",
         "name": "assessment-objective",
         "prose": "evidence missing — sudo.timestamp_timeout is not a number"
+       },
+       {
+        "id": "cis_ubuntu_20_04-CIS-5.3.6_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sudo.installed not collected"
        }
       ],
       "class": "security"
@@ -8342,6 +8655,39 @@
         "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.sudo-2_stmt",
         "name": "statement",
         "prose": "CIS %s: evidence missing — sudo.%s not collected"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.sudo-3",
+      "title": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/sudo_validation.rego (package cis_ubuntu_20_04.sudo); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_ubuntu_20_04.sudo#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_ubuntu_20_04.sudo#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_ubuntu_20_04.sudo"
+       }
+      ],
+      "links": [
+       {
+        "href": "#07fa28a2-964a-5ec5-bda9-68ba4ca0379f",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_ubuntu_20_04-cis_ubuntu_20_04.sudo-3_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/sudo_validation.rego (package cis_ubuntu_20_04.sudo); see the rule body."
        }
       ],
       "class": "security"

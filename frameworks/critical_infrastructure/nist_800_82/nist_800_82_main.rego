@@ -6,17 +6,17 @@
 #   source: nist
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 36
+#     checks: 37
 #     cited: 24
 #     expected: 35
-#     found: 36
+#     found: 37
 #     scope: directory
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package nist_800_82.main
 
 import rego.v1

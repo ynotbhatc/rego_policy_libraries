@@ -68,15 +68,12 @@
 #   coverage:
 #     checks: 144
 #     cited: 140
-#     expected: 137
-#     found: 144
-#     scope: directory
-#     density: over
-#     basis: declared-total
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package nist.sp800_172.main
 
 import rego.v1
