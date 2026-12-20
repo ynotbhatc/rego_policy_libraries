@@ -8,6 +8,32 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: the enforcement gates deny what they cannot read
+
+- **Terraform gates** (`enforcement.terraform.plan`, `sentinel.terraform`):
+  - They judge an IAM `Statement` written as one object, the statements of `data.aws_iam_policy_document`, IPv6 and split
+    address ranges, `aws_vpc_security_group_ingress_rule`, and public bucket ACLs and grants. All of these were allowed.
+  - A judged value that is unknown at plan time is denied. An argument nobody set, or made only of variables, constants and
+    defaults, counts as unset. **Newly denied:** an IAM policy built with `jsonencode` around an ARN that does not exist
+    yet; the message names two ways to write it.
+  - Separate S3 encryption resources, `default_tags`, portless protocols, `removed` blocks and no-op resources are accepted.
+  - `advisory_notes` lists each policy judged by its data document: a plan does not show a function wrapped around it.
+- **Provider gate 1.1.0** (`provider_change`): delete and replace need `prior_state`. Masked, mistyped or missing governing
+  values are denied. An unknown attribute that neither `config` nor `planned_state` holds is the provider default. Public
+  grants on the bucket are found.
+- **Dockerfile gate:** keywords are read in any case, with stages, flags, ONBUILD and variables. `from evil:latest` passed.
+- **Dockerfile and CI/CD gates:** a download that reaches an interpreter is denied, whatever calls the interpreter. One that
+  is read as data is allowed; any `RUN` with "curl" in it was denied before.
+- **Kubernetes gates:** Job, CronJob, PodTemplate, and init and ephemeral containers are judged. The admission report has
+  `total_controls`, `passed_controls`, `failed_controls` and `not_applicable_controls`.
+- **CI/CD gate:** reusable workflows must be pinned, and `${{ matrix.* }}` images are resolved. **Newly reported:** a
+  production job whose environment has a `url`, when `_metadata.environments` names no reviewers; a `url` switched the rule off.
+- **Ansible gates:** blocks, handlers, and pre and post tasks are read, and every pattern that gives all hosts is found. An
+  unknown `sentinel_environment` is production.
+- **AAP gate:** `extra_vars` sent as YAML text is read, and text that cannot be read is refused.
+- **SLSA gate:** a package without `vulnerabilities` is reported. Send an empty list when none is known.
+- **`enforcement/README.md`:** every command was run, and the rule lists match the gates.
+
 ### Changed — read first: a control nobody assessed is not counted as passed
 
 - **The verdict was right and the score was not.** With no usable facts, 112 of 1,136 report entry points said "not
