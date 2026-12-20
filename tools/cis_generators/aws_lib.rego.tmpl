@@ -362,14 +362,22 @@ admin_policy(p) if {
 
 policy_doc_ok(p) if is_object(doc(p.DefaultVersionDocument))
 
-support_role_attached if count(input.support_policy_entities.PolicyRoles) > 0
+# A list entry counts as a role only when it names one (list-entities-for-policy and list-instance-profiles return
+# role objects): [""] or ["x"] is not a role.
+names_a_role(roles) if {
+	is_array(roles)
+	some r in roles
+	nonempty(r.RoleName)
+}
+
+support_role_attached if names_a_role(input.support_policy_entities.PolicyRoles)
 
 live(i) if lower(object.get(object.get(i, "State", {}), "Name", "")) != "terminated"
 
 profile_has_role(arn) if {
 	some p in input.iam_instance_profiles
 	p.Arn == arn
-	count(p.Roles) > 0
+	names_a_role(p.Roles)
 }
 
 region_has_active_analyzer(r) if {
@@ -600,8 +608,14 @@ endpoint_policy_restricted(e) if {
 }
 
 job_vpc_ok(j) if {
-	count(j.vpcConfig.subnetIds) > 0
-	count(j.vpcConfig.securityGroupIds) > 0
+	names(j.vpcConfig.subnetIds)
+	names(j.vpcConfig.securityGroupIds)
+}
+
+# A list that holds at least one name, and nothing that is not a name.
+names(v) if {
+	readable("texts", v)
+	count(v) > 0
 }
 
 explicit_tables(s) := [t |
@@ -668,8 +682,8 @@ private_bedrock_rule(n) if {
 }
 
 model_vpc_ok(m) if {
-	count(m.VpcConfig.SecurityGroupIds) > 0
-	count(m.VpcConfig.Subnets) > 0
+	names(m.VpcConfig.SecurityGroupIds)
+	names(m.VpcConfig.Subnets)
 }
 
 pw_min_length_ok if {
@@ -733,4 +747,237 @@ _messages contains sprintf("%s: %s — evidence invalid — input.%s%s must be a
 	path[count(path) - 1] == property
 	not is_null(value)
 	type_name(value) != type
+}
+
+# ── readable rows ─────────────────────────────────────────────────────────────────────
+# A row or a nested entry the checks cannot read is a finding, never skipped: the checks above iterate what they can
+# read, so a null, a text or an empty object in a list would otherwise leave no trace. A field the AWS API leaves out
+# (an IPv6 entry has no CidrBlock, a protocol -1 entry has no PortRange) may be absent; a field it always returns is
+# required.
+_absent := "\u0000absent"
+
+# Inventories that list names; every other list holds one object per resource.
+_name_lists := {"bedrock_regions", "bedrock_resource_types_in_use", "bedrock_modalities_in_use"}
+
+_row_type(k) := "text" if k in _name_lists
+
+_row_type(k) := "record" if not k in _name_lists
+
+# [inventory, recommendations, path in the row, type, always returned]
+_row_fields := [
+	["regions", ["2.18", "4.3", "5.16", "6.1.1"], ["RegionName"], "text", true],
+	["credential_report", ["2.10"], ["mfa_active"], "flag", true],
+	["iam_policies", ["2.14"], ["DefaultVersionDocument"], "identity policy", false],
+	["iam_roles", ["7.1.5"], ["AssumeRolePolicyDocument"], "trust policy", false],
+	["route_tables", ["7.5.2"], ["Routes"], "routes", true],
+	["route_tables", ["7.5.2"], ["Associations"], "records", true],
+	["bedrock_endpoint_requirements", ["7.5.1"], ["vpc_id"], "text", true],
+	["bedrock_endpoint_requirements", ["7.5.1"], ["service_name"], "text", true],
+	["vpc_endpoints", ["7.5.1"], ["PolicyDocument"], "endpoint policy", false],
+	["cloudtrail_trails", ["4.8", "4.9", "7.4.1"], ["event_selectors", "AdvancedEventSelectors"], "advanced selectors", false],
+]
+
+# [inventory, recommendations, list in the row, field of its entries, type, always returned]
+_entry_fields := [
+	["security_groups", ["6.1.2", "6.3"], "IpPermissions", "IpRanges", "IPv4 ranges", true],
+	["security_groups", ["6.1.2", "6.4"], "IpPermissions", "Ipv6Ranges", "IPv6 ranges", true],
+	["network_acls", ["6.2"], "Entries", "RuleAction", "allow or deny", true],
+	["network_acls", ["6.2"], "Entries", "Protocol", "protocol", true],
+	["network_acls", ["6.2"], "Entries", "CidrBlock", "address range", false],
+]
+
+_judged contains [ids, sprintf("%s[%d].%s", [k, i, concat(".", path)]), object.get(row, path, _absent), type, required] if {
+	some [k, ids, path, type, required] in _row_fields
+	some i, row in input[k]
+	is_object(row)
+}
+
+_judged contains [ids, sprintf("%s[%d].%s[%d].%s", [k, i, list, j, field]), object.get(entry, field, _absent), type, required] if {
+	some [k, ids, list, field, type, required] in _entry_fields
+	some i, row in input[k]
+	some j, entry in row[list]
+	is_object(entry)
+}
+
+_judged contains [[id], sprintf("%s[%d]", [k, i]), row, _row_type(k), true] if {
+	some id, keys in evidence
+	some k in keys
+	not k in _object_keys
+	some i, row in input[k]
+}
+
+# The entries whose own source or destination is what a check compares.
+_judged contains [["6.2"], sprintf("network_acls[%d].Entries[%d].CidrBlock (or Ipv6CidrBlock)", [i, j]), _absent, "address range", true] if {
+	some i, acl in input.network_acls
+	some j, e in acl.Entries
+	not has_str(e, "CidrBlock")
+	not has_str(e, "Ipv6CidrBlock")
+}
+
+_judged contains [["6.2"], sprintf("network_acls[%d].Entries[%d].PortRange", [i, j]), object.get(e, "PortRange", _absent), "object", true] if {
+	some i, acl in input.network_acls
+	some j, e in acl.Entries
+	proto_norm(e.Protocol) in {"6", "17"}
+}
+
+_messages contains sprintf("%s: evidence missing — input.%s not collected", [id, label]) if {
+	some [ids, label, value, _, true] in _judged
+	value == _absent
+	some id in ids
+	_in_scope(id)
+}
+
+_messages contains sprintf("%s: %s — evidence invalid — input.%s cannot be read as %s (got %s)", [id, recommendations[id].title, label, _type_text[type], type_name(value)]) if {
+	some [ids, label, value, type, _] in _judged
+	value != _absent
+	not readable(type, value)
+	some id in ids
+	_in_scope(id)
+}
+
+_type_text := {
+	"text": "a name", "texts": "a list of names", "flag": "true or false", "object": "an object",
+	"record": "a resource object", "records": "a list of objects", "identity policy": "a policy document",
+	"trust policy": "a policy document", "endpoint policy": "a policy document", "routes": "a list of routes with a destination and a target",
+	"advanced selectors": "a list of selectors with named fields", "IPv4 ranges": "a list of IPv4 ranges",
+	"IPv6 ranges": "a list of IPv6 ranges", "allow or deny": "allow or deny", "protocol": "a protocol number",
+	"address range": "an address range",
+}
+
+readable("text", v) if nonempty(v)
+
+readable("texts", v) if {
+	is_array(v)
+	every x in v {
+		nonempty(x)
+	}
+}
+
+readable("flag", v) if credential_flag_valid(v)
+
+readable("object", v) if is_object(v)
+
+readable("record", v) if _record(v)
+
+readable("records", v) if {
+	is_array(v)
+	every x in v {
+		_record(x)
+	}
+}
+
+readable("identity policy", v) if _policy_readable(v, {"Resource", "NotResource"})
+
+readable("trust policy", v) if _policy_readable(v, {"Principal", "NotPrincipal"})
+
+readable("endpoint policy", v) if {
+	_policy_readable(v, {"Principal", "NotPrincipal"})
+	_policy_readable(v, {"Resource", "NotResource"})
+}
+
+readable("routes", v) if {
+	is_array(v)
+	count(v) > 0
+	every r in v {
+		some destination in ["DestinationCidrBlock", "DestinationIpv6CidrBlock", "DestinationPrefixListId"]
+		has_str(r, destination)
+		_route_target(r)
+	}
+}
+
+readable("advanced selectors", v) if {
+	is_array(v)
+	every sel in v {
+		is_array(sel.FieldSelectors)
+		every fs in sel.FieldSelectors {
+			nonempty(fs.Field)
+		}
+	}
+}
+
+readable("IPv4 ranges", v) if {
+	is_array(v)
+	every r in v {
+		_address_range(r.CidrIp)
+	}
+}
+
+readable("IPv6 ranges", v) if {
+	is_array(v)
+	every r in v {
+		_address_range(r.CidrIpv6)
+	}
+}
+
+readable("allow or deny", v) if lower(v) in {"allow", "deny"}
+
+readable("protocol", v) if ec2_protocol_known(v)
+
+readable("address range", v) if _address_range(v)
+
+_address_range(v) if {
+	is_string(v)
+	net.cidr_is_valid(v)
+}
+
+_record(x) if {
+	is_object(x)
+	some v in x
+	v != null
+}
+
+# Where a route sends its traffic; the API returns the one target field that applies.
+_route_target(r) if {
+	some k, v in r
+	not startswith(k, "Destination")
+	not k in {"Origin", "State"}
+	nonempty(v)
+}
+
+# IAM JSON policy grammar (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html): Statement is
+# one statement or a list; each has an Effect, an Action or NotAction, and the block the policy type calls for. An action,
+# a resource or a principal is one text or a list of texts. A statement outside that grammar cannot be shown to grant
+# nothing.
+_policy_readable(d, blocks) if {
+	object.get(doc(d), "Statement", null) != null
+	count(statements(d)) > 0
+	every s in statements(d) {
+		_statement_readable(s, blocks)
+	}
+}
+
+# A document that is not one at all is reported by the recommendation that reads it.
+_policy_readable(d, _) if not doc(d)
+
+_statement_readable(s, blocks) if {
+	lower(s.Effect) in {"allow", "deny"}
+	some a in ["Action", "NotAction"]
+	_values(s[a], `^(\*|[^:\s]+:\S+)$`)
+	some b in blocks
+	_block_readable(b, s[b])
+}
+
+_block_readable(b, v) if {
+	b in {"Resource", "NotResource"}
+	_values(v, `\S`)
+}
+
+_block_readable(b, "*") if b in {"Principal", "NotPrincipal"}
+
+_block_readable(b, v) if {
+	b in {"Principal", "NotPrincipal"}
+	is_object(v)
+	count(v) > 0
+	every who in v {
+		_values(who, `\S`)
+	}
+}
+
+_values(v, pattern) if {
+	xs := as_list(v)
+	count(xs) > 0
+	every x in xs {
+		is_string(x)
+		regex.match(pattern, x)
+	}
 }
