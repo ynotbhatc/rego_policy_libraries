@@ -620,6 +620,21 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
+# R1 Part 1.1 is for high and medium impact, R1 Part 1.2 and R2 for low impact BES Cyber Systems "if any". When the
+# collected inventory shows the class is absent the requirement was not assessed: it is not applicable, not passed.
+_not_applicable contains "R1_1_high_medium_policy_areas_covered" if high_medium_systems_absent
+
+_not_applicable contains k if {
+	low_impact_systems_absent
+	some k in [
+		"R1_2_low_impact_policy_areas_covered", "R2_low_impact_plan", "R2_low_impact_plan_reviewed",
+		"R2_s5_transient_asset_policy", "R2_s5_transient_asset_controls", "R2_s5_removable_media_controls",
+		"R2_s6_vendor_remote_access",
+	]
+}
+
+not_applicable_controls := count([k | some k, ok in _scored_requirements; ok == true; k in _not_applicable])
+
 _requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
 
 default failed_controls := 0
@@ -639,5 +654,6 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })

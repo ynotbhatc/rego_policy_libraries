@@ -101,3 +101,14 @@ test_senior_manager_is_named if {
 		}
 	}
 }
+
+# CIP-003 is the mirror: R1 Part 1.1 is for high and medium, R1 Part 1.2 and R2 for low impact systems, if any.
+test_cip_003_class_that_is_absent_is_not_applicable if {
+	fx := data.nerc_cip.cip_003_test.good
+	every rating, n in {"high": 7, "low": 1} {
+		r := _report("cip_003", object.union(fx, {"bes_cyber_systems": [{"system_id": "S1", "impact_level": rating}]}))
+		r.compliant == true
+		r.not_applicable_controls == n
+		_adds_up(r)
+	}
+}
