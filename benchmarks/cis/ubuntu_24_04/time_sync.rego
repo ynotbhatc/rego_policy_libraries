@@ -98,9 +98,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -224,21 +228,38 @@ valid_shells := {s |
 	not regex.match(`/nologin$`, s)
 }
 
-time_unit_reported if unit_reported("systemd-timesyncd.service")
+time_units := {"systemd-timesyncd.service", "chrony.service"}
 
-time_unit_reported if unit_reported("chrony.service")
+# at least one of the two daemons is reported, and no entry of the two is unreadable
+time_unit_reported if {
+	some u in time_units
+	unit_reported(u)
+	every t in time_units { time_unit_readable(t) }
+}
+
+time_unit_readable(u) if unit_reported(u)
+
+# no entry at all: service_facts lists the .service units of the host, so a daemon without one is not installed
+time_unit_readable(u) if not u in object.keys(input.services)
+
+# An entry that cannot be read (null, text, no state) does not show that the daemon is out of use.
+time_unit_out_of_use(u) if {
+	services_collected
+	time_unit_readable(u)
+	not unit_on(u)
+}
 
 # exactly one of the two daemons enabled or active (collected unit state)
 timesyncd_only if {
 	services_collected
 	unit_on("systemd-timesyncd.service")
-	not unit_on("chrony.service")
+	time_unit_out_of_use("chrony.service")
 }
 
 chrony_only if {
 	services_collected
 	unit_on("chrony.service")
-	not unit_on("systemd-timesyncd.service")
+	time_unit_out_of_use("systemd-timesyncd.service")
 }
 
 # 2.3.1.1 (Automated; Level 1 - Server, Level 1 - Workstation)

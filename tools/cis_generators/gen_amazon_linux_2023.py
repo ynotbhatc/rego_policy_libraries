@@ -1218,6 +1218,7 @@ compliant_sections := count([name | some name, s in section_compliance; s.compli
 default compliance_percentage := 0
 
 compliance_percentage := (compliant_sections * 100) / total_sections if {{
+	is_number(total_sections)
 	total_sections > 0
 	not _percentage_withheld
 }}
@@ -1226,6 +1227,7 @@ compliance_percentage := (compliant_sections * 100) / total_sections if {{
 # no recommendation stands: PROFILE NOT SELECTED) there is no true percentage to report, so the figure is null and
 # compliance_percentage_reason says why. It is never 100 beside compliant == false and never a rounded-down figure.
 compliance_percentage := null if {{
+	is_number(total_sections)
 	total_sections > 0
 	_percentage_withheld
 }}
@@ -1372,13 +1374,29 @@ default _profile_msgs := []
 
 _profile_msgs := bench.profile_violations
 
-default _total_controls := 0
+default _applicable := 0
 
-_total_controls := count(bench.applicable_ids)
+_applicable := count(bench.applicable_ids)
 
 default _failing := 0
 
 _failing := count(bench.failing_ids)
+
+# A finding that cites no recommendation (PROFILE NOT SELECTED) can stand when no recommendation failed. It then
+# counts as one failed control beside the recommendations, so a report that is not compliant never says 0 failed.
+default _standing := 0
+
+_standing := 1 if {{
+	_facts_supplied
+	is_number(_applicable)
+	_applicable > 0
+	_failing == 0
+	not _compliant
+}}
+
+default _total_controls := 0
+
+_total_controls := _applicable + _standing
 
 _violations := array.concat(_bench_violations, array.concat([_no_facts_msg], _profile_msgs)) if not _facts_supplied
 
@@ -1387,7 +1405,7 @@ _violations := array.concat(_bench_violations, array.concat(_not_assessed_msgs, 
 # No facts => every control is unverified, which counts as failed, not passed.
 _failed := _total_controls if not _facts_supplied
 
-_failed := min([_total_controls, _failing]) if _facts_supplied
+_failed := min([_total_controls, _failing + _standing]) if _facts_supplied
 
 # Clamp: more failures than known controls must not yield a negative count.
 _passed := max([0, _total_controls - _failed])
@@ -1395,23 +1413,20 @@ _passed := max([0, _total_controls - _failed])
 default _percentage := 0
 
 _percentage := round((_passed * 100000) / _total_controls) / 1000 if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	not _percentage_withheld
 }}
 
-# 100 means compliant. Every recommendation in scope passed but the report is not compliant (a finding that cites
-# no recommendation stands: PROFILE NOT SELECTED): passed + failed == total stays true, and the percentage is null
-# with a stated reason instead of 100 beside compliant == false.
+# Every recommendation in scope passed but the report is not compliant (a finding that cites no recommendation
+# stands: PROFILE NOT SELECTED): the percentage is null with a stated reason, since no profile was assessed.
 _percentage := null if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	_percentage_withheld
 }}
 
-_percentage_withheld if {{
-	_total_controls > 0
-	not _compliant
-	_passed == _total_controls
-}}
+_percentage_withheld if _standing == 1
 
 # The reasons are fields of the report only when a percentage is withheld, so a normal report keeps its shape.
 default _reason_fields := {{}}

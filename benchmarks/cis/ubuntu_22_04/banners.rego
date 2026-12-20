@@ -98,9 +98,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -231,12 +235,14 @@ default e_1_6_1 := false
 e_1_6_1 if {
 	input.initial_setup.motd_exists == false
 	is_array(input.initial_setup.motd_extra_files)
+	every f in input.initial_setup.motd_extra_files { text_collected(f.path) }
 }
 
 e_1_6_1 if {
 	input.initial_setup.motd_exists == true
 	is_string(input.initial_setup.motd_content)
 	is_array(input.initial_setup.motd_extra_files)
+	every f in input.initial_setup.motd_extra_files { text_collected(f.path) }
 }
 
 default p_1_6_1 := false

@@ -242,6 +242,7 @@ default e_7_1_1 := false
 e_7_1_1 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_1 := false
@@ -279,6 +280,7 @@ default e_7_1_2 := false
 e_7_1_2 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_2 := false
@@ -316,6 +318,7 @@ default e_7_1_3 := false
 e_7_1_3 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_3 := false
@@ -353,6 +356,7 @@ default e_7_1_4 := false
 e_7_1_4 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_4 := false
@@ -390,6 +394,7 @@ default e_7_1_5 := false
 e_7_1_5 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_5 := false
@@ -427,6 +432,7 @@ default e_7_1_6 := false
 e_7_1_6 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_6 := false
@@ -464,6 +470,7 @@ default e_7_1_7 := false
 e_7_1_7 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_7 := false
@@ -501,6 +508,7 @@ default e_7_1_8 := false
 e_7_1_8 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_8 := false
@@ -538,6 +546,7 @@ default e_7_1_9 := false
 e_7_1_9 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shells"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shells"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_9 := false
@@ -575,8 +584,10 @@ default e_7_1_10 := false
 e_7_1_10 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/security/opasswd"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/security/opasswd"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/security/opasswd.old"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/security/opasswd.old"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_7_1_10 := false

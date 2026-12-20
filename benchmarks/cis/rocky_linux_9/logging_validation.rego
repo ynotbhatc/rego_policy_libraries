@@ -749,7 +749,7 @@ default e_6_1_3_1 := false
 e_6_1_3_1 if {
 	is_array(input.log_file_permissions.analysis)
 	count(input.log_file_permissions.analysis) > 0
-	every f in input.log_file_permissions.analysis { log_owner_facts_ok(f) }
+	every f in input.log_file_permissions.analysis { text_collected(f.file); log_owner_facts_ok(f)}
 }
 
 default p_6_1_3_1 := false

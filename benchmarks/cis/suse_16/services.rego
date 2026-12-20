@@ -98,9 +98,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -224,8 +228,21 @@ valid_shells := {s |
 	not regex.match(`/nologin$`, s)
 }
 
+# Postfix prints inet_interfaces on every host it is installed on (postconf), so the value is optional only where
+# Postfix is not shown to be installed: the listener list alone then answers the check.
+mta_interfaces_reported if is_string(input.mta.inet_interfaces)
+
+mta_interfaces_reported if not input.packages.postfix == true
+
 # postfix inet_interfaces (when collected): "all" or a non-loopback value listens off-host
 mta_interfaces_open if regex.match(`\ball\b`, lower(input.mta.inet_interfaces))
+
+# sent but not a string (a number, a boolean, a list): unreadable, so not proof of loopback-only
+mta_interfaces_open if {
+	v := object.get(input, ["mta", "inet_interfaces"], null)
+	v != null
+	not is_string(v)
+}
 
 # Every token must be loopback: a list such as "localhost, 192.0.2.10" listens off-host, and
 # 0.0.0.0 is the wildcard address (all interfaces), not loopback.
@@ -922,6 +939,7 @@ default e_2_1_21 := false
 
 e_2_1_21 if {
 	is_array(input.mta.non_loopback_listeners)
+	mta_interfaces_reported
 }
 
 default p_2_1_21 := false

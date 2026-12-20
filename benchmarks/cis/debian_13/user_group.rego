@@ -98,9 +98,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -224,6 +228,27 @@ valid_shells := {s |
 	not regex.match(`/nologin$`, s)
 }
 
+# An account is judged on password_empty. A collector that sends the state `passwd -S` prints instead (has_password
+# for P, locked for L) answers the same question: one of the two true means there is no empty password, both false
+# is NP, an account without one. A row with neither form was not read.
+password_state_known(u) if is_boolean(u.password_empty)
+
+password_state_known(u) if password_set(u)
+
+password_state_known(u) if {
+	object.get(u, "password_empty", null) == null
+	is_boolean(u.has_password)
+	is_boolean(u.locked)
+}
+
+password_set(u) if u.password_empty == false
+
+password_set(u) if {
+	object.get(u, "password_empty", null) == null
+	some state in ["has_password", "locked"]
+	u[state] == true
+}
+
 dotdir_max(b) := "0700" if b == ".ssh"
 
 else := "0750"
@@ -275,12 +300,13 @@ default e_7_2_2 := false
 e_7_2_2 if {
 	is_array(input.user_group.shadow_entries)
 	count(input.user_group.shadow_entries) > 0
+	every u in input.user_group.shadow_entries { password_state_known(u) }
 }
 
 default p_7_2_2 := false
 
 p_7_2_2 if {
-	count([u | some u in input.user_group.shadow_entries; u.password_empty != false]) == 0
+	every u in input.user_group.shadow_entries { password_set(u) }
 }
 
 violations contains "7.2.2: evidence missing — user_group.shadow_entries not collected" if not e_7_2_2

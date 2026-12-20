@@ -117,10 +117,10 @@ test_compliant_fixture_without_a_recognised_profile_is_not_compliant_0 if {
 	count(r.violations) == 1
 	startswith(r.violations[0], "PROFILE NOT SELECTED: ")
 
-	# no recommendation failed and passed + failed == total, so the percentage is withheld (null) with a
-	# reason: 100 means compliant and is never shown beside compliant == false
-	r.failed_controls == 0
-	r.passed_controls == r.total_controls
+	# no recommendation failed: the profile finding is the one failed control, beside the recommendations, and the
+	# percentage is withheld (null) with a reason, since no profile was assessed
+	r.failed_controls == 1
+	r.passed_controls == r.total_controls - 1
 	r.passed_controls + r.failed_controls == r.total_controls
 	r.compliance_percentage == null
 	r.section_compliance_percentage == null
@@ -135,10 +135,10 @@ test_compliant_fixture_without_a_recognised_profile_is_not_compliant_1 if {
 	count(r.violations) == 1
 	startswith(r.violations[0], "PROFILE NOT SELECTED: ")
 
-	# no recommendation failed and passed + failed == total, so the percentage is withheld (null) with a
-	# reason: 100 means compliant and is never shown beside compliant == false
-	r.failed_controls == 0
-	r.passed_controls == r.total_controls
+	# no recommendation failed: the profile finding is the one failed control, beside the recommendations, and the
+	# percentage is withheld (null) with a reason, since no profile was assessed
+	r.failed_controls == 1
+	r.passed_controls == r.total_controls - 1
 	r.passed_controls + r.failed_controls == r.total_controls
 	r.compliance_percentage == null
 	r.section_compliance_percentage == null
@@ -153,10 +153,10 @@ test_compliant_fixture_without_a_recognised_profile_is_not_compliant_2 if {
 	count(r.violations) == 1
 	startswith(r.violations[0], "PROFILE NOT SELECTED: ")
 
-	# no recommendation failed and passed + failed == total, so the percentage is withheld (null) with a
-	# reason: 100 means compliant and is never shown beside compliant == false
-	r.failed_controls == 0
-	r.passed_controls == r.total_controls
+	# no recommendation failed: the profile finding is the one failed control, beside the recommendations, and the
+	# percentage is withheld (null) with a reason, since no profile was assessed
+	r.failed_controls == 1
+	r.passed_controls == r.total_controls - 1
 	r.passed_controls + r.failed_controls == r.total_controls
 	r.compliance_percentage == null
 	r.section_compliance_percentage == null

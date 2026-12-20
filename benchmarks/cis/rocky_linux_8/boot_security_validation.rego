@@ -243,8 +243,12 @@ emergency_auth_required_collected if is_boolean(input.boot_security.emergency_au
 kernel_args_collected if {
 	is_array(input.boot_security.kernel_args)
 	count(input.boot_security.kernel_args) > 0
-	every a in input.boot_security.kernel_args { is_string(a) }
+	every a in input.boot_security.kernel_args { text_collected(a) }
 }
+
+# The GRUB configuration stands in only when the boot entries were not sent at all (absent or null). A list that was
+# sent and cannot be read is no reason to look elsewhere.
+kernel_args_absent if object.get(input, ["boot_security", "kernel_args"], null) == null
 
 grub_max(p) := "0700" if startswith(p, "/boot/efi/")
 

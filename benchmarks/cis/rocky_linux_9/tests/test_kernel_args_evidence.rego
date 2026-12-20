@@ -3,8 +3,9 @@ package cis_rocky_linux_9.boot_security.kernel_args_evidence_test
 import data.cis_rocky_linux_9.boot_security as boot
 import rego.v1
 
-# 1.4.5: kernel_args that are empty or hold a non-string never pass by themselves and never hide a grub_config finding;
-# the evidence rule and the pass rule accept the same shapes (kernel_args_collected).
+# 1.4.5: the GRUB configuration answers only when kernel_args was not sent at all (absent or null). A kernel_args value
+# that was sent and cannot be read (empty, a wrong container, an entry that is not text) is missing evidence, whatever
+# the GRUB configuration says.
 
 _bad_grub := "GRUB_CMDLINE_LINUX=\"ro systemd.confirm_spawn=1\""
 
@@ -15,28 +16,31 @@ _has_145(vs) if {
 	startswith(v, "1.4.5:")
 }
 
-_not_met(vs) if {
-	some v in vs
-	startswith(v, "1.4.5: not met")
-}
-
-test_empty_kernel_args_do_not_hide_grub_finding if {
-	vs := boot.violations with input as {"boot_security": {"kernel_args": []}, "bootloader": {"grub_config": _bad_grub}}
-	_not_met(vs)
-}
-
-test_null_kernel_arg_does_not_hide_grub_finding if {
-	vs := boot.violations with input as {"boot_security": {"kernel_args": [null]}, "bootloader": {"grub_config": _bad_grub}}
-	_not_met(vs)
-}
-
-test_malformed_kernel_args_fall_through_to_clean_grub if {
-	vs := boot.violations with input as {"boot_security": {"kernel_args": [null]}, "bootloader": {"grub_config": _good_grub}}
-	not _has_145(vs)
-}
-
-test_malformed_kernel_args_alone_are_missing_evidence if {
-	vs := boot.violations with input as {"boot_security": {"kernel_args": [null]}}
+_missing(vs) if {
 	some v in vs
 	startswith(v, "1.4.5: evidence missing")
+}
+
+test_unreadable_kernel_args_are_missing_evidence if {
+	every grub in [_good_grub, _bad_grub] {
+		every args in [[], [null], [""], ["ro quiet", null], ["ro quiet", " "], "ro quiet", {"0": "ro quiet"}, 1, false] {
+			vs := boot.violations with input as {"boot_security": {"kernel_args": args}, "bootloader": {"grub_config": grub}}
+			_missing(vs)
+		}
+	}
+}
+
+test_grub_config_answers_when_kernel_args_were_not_sent if {
+	every sent in [{}, {"kernel_args": null}] {
+		good := boot.violations with input as {"boot_security": sent, "bootloader": {"grub_config": _good_grub}}
+		not _has_145(good)
+		bad := boot.violations with input as {"boot_security": sent, "bootloader": {"grub_config": _bad_grub}}
+		some v in bad
+		startswith(v, "1.4.5: not met")
+	}
+}
+
+test_unreadable_kernel_args_alone_are_missing_evidence if {
+	vs := boot.violations with input as {"boot_security": {"kernel_args": [null]}}
+	_missing(vs)
 }

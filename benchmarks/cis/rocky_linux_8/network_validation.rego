@@ -237,8 +237,15 @@ sysctl_running(p) := [sprintf("%v", [e.current_value]) |
 
 virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
 
+# The interfaces decide whether a zone is in scope, so every zone must report them as a list of names; an empty list
+# is an answer (an active zone can be bound to sources only).
+zone_interfaces_reported(z) if {
+	is_array(z.interfaces)
+	every i in z.interfaces { text_collected(i) }
+}
+
 # a zone serving only loopback/virtual interfaces is out of scope
-loopback_zone(z) if every i in object.get(z, "interfaces", []) { virtual_iface(i) }
+loopback_zone(z) if every i in z.interfaces { virtual_iface(i) }
 
 zone_target_ok(z) if loopback_zone(z)
 
@@ -1260,6 +1267,7 @@ default e_4_1_4 := false
 e_4_1_4 if {
 	is_array(input.firewall.zones)
 	count(input.firewall.zones) > 0
+	every z in input.firewall.zones { zone_interfaces_reported(z) }
 }
 
 default p_4_1_4 := false

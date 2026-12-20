@@ -330,7 +330,9 @@ def crit(path, mx, groups, optional=False):
     ent = f'[f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == {p}]'
     ok = (f'every f in {ent} {{ f.exists == true; mode_within(f.actual_mode, {json.dumps(mx)}); '
           f'f.actual_owner == "root"; f.actual_group in {json.dumps(groups)} }}')
-    ev = [f'count({ent}) > 0', f'every f in {ent} {{ is_boolean(f.exists) }}']
+    # a row without a readable file name may be the row of this file: the list as a whole is then no evidence
+    ev = [f'count({ent}) > 0', f'every f in {ent} {{ is_boolean(f.exists) }}',
+          'every f in input.critical_files.analysis { text_collected(f.file) }']
     passes = [[f'count({ent}) > 0', ok]]
     if optional:
         passes.append([f'count({ent}) > 0', f'every f in {ent} {{ f.exists == false }}'])
@@ -458,9 +460,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -894,7 +900,7 @@ for rid, kw, units_by_pkg in [
     put(rid, kw, not_in_use(units_by_pkg))
 put("2.1.21", "X window server", pkg_absent(["xserver-common"]))
 put("2.1.22", "mail transfer agents", custom(
-    ['is_array(input.mta.non_loopback_listeners)'],
+    ['is_array(input.mta.non_loopback_listeners)', 'mta_interfaces_reported'],
     [['count(input.mta.non_loopback_listeners) == 0', 'not mta_interfaces_open']],
     "mta.non_loopback_listeners",
     {"mta": {"non_loopback_listeners": [], "inet_interfaces": "loopback-only"}},
@@ -1643,8 +1649,8 @@ put("7.1.13", "SUID and SGID", attest("suid_sgid_files_reviewed"))
 put("7.2.1", "shadowed passwords", custom([f'is_string({ref(PW)})', 'count(passwd_rows) > 0'],
     [['count([f | some f in passwd_rows; f[1] != "x"]) == 0']],
     dotted(PW), nest(PW, PASSWD), nest(PW, PASSWD + "\nbob::1001:1000::/home/bob:/bin/bash"), reads=[PW]))
-put("7.2.2", "password fields are not empty", custom([f'is_array({ref(SH)})', f'count({ref(SH)}) > 0'],
-    [[f'count([u | some u in {ref(SH)}; u.password_empty != false]) == 0']], dotted(SH),
+put("7.2.2", "password fields are not empty", custom([f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ password_state_known(u) }}'],
+    [[f'every u in {ref(SH)} {{ password_set(u) }}']], dotted(SH),
     nest(SH, [{"user": "root", "password_empty": False}]), nest(SH, [{"user": "bob", "password_empty": True}]), reads=[SH]))
 put("7.2.3", "all groups in /etc/passwd", custom(
     [f'is_string({ref(PW)})', f'is_string({ref(GR)})', 'count(passwd_rows) > 0', 'count(group_rows) > 0'],
@@ -1729,26 +1735,56 @@ core_hard_limits := [m[1] |
 ]
 ''',
     "time_sync": r'''
-time_unit_reported if unit_reported("systemd-timesyncd.service")
+time_units := {"systemd-timesyncd.service", "chrony.service"}
 
-time_unit_reported if unit_reported("chrony.service")
+# at least one of the two daemons is reported, and no entry of the two is unreadable
+time_unit_reported if {
+	some u in time_units
+	unit_reported(u)
+	every t in time_units { time_unit_readable(t) }
+}
+
+time_unit_readable(u) if unit_reported(u)
+
+# no entry at all: service_facts lists the .service units of the host, so a daemon without one is not installed
+time_unit_readable(u) if not u in object.keys(input.services)
+
+# An entry that cannot be read (null, text, no state) does not show that the daemon is out of use.
+time_unit_out_of_use(u) if {
+	services_collected
+	time_unit_readable(u)
+	not unit_on(u)
+}
 
 # exactly one of the two daemons enabled or active (collected unit state)
 timesyncd_only if {
 	services_collected
 	unit_on("systemd-timesyncd.service")
-	not unit_on("chrony.service")
+	time_unit_out_of_use("chrony.service")
 }
 
 chrony_only if {
 	services_collected
 	unit_on("chrony.service")
-	not unit_on("systemd-timesyncd.service")
+	time_unit_out_of_use("systemd-timesyncd.service")
 }
 ''',
     "services": r'''
+# Postfix prints inet_interfaces on every host it is installed on (postconf), so the value is optional only where
+# Postfix is not shown to be installed: the listener list alone then answers the check.
+mta_interfaces_reported if is_string(input.mta.inet_interfaces)
+
+mta_interfaces_reported if not input.packages.postfix == true
+
 # postfix inet_interfaces (when collected): "all" or a non-loopback value listens off-host
 mta_interfaces_open if regex.match(`\ball\b`, lower(input.mta.inet_interfaces))
+
+# sent but not a string (a number, a boolean, a list): unreadable, so not proof of loopback-only
+mta_interfaces_open if {
+	v := object.get(input, ["mta", "inet_interfaces"], null)
+	v != null
+	not is_string(v)
+}
 
 # Every token must be loopback: a list such as "localhost, 192.0.2.10" listens off-host, and
 # 0.0.0.0 is the wildcard address (all interfaces), not loopback.
@@ -1856,7 +1892,14 @@ pam_has_arg(l, k) if regex.match(concat("", [`\s`, k, `(=|\s|$)`]), l)
 faillock_arg_out_of_range(k, lo, hi) if {
 	some l in faillock_auth_lines
 	pam_has_arg(l, k)
-	not in_range(pam_arg_num(l, k), lo, hi)
+	not pam_arg_in_range(l, k, lo, hi)
+}
+
+# An argument given without a number (`deny` instead of `deny=5`) is out of range: pam_arg_num has no value
+# for it, and `not in_range(pam_arg_num(...))` would be undefined, not true, and let the line pass.
+pam_arg_in_range(l, k, lo, hi) if {
+	n := pam_arg_num(l, k)
+	in_range(n, lo, hi)
 }
 
 in_range(n, lo, hi) if {
@@ -1871,6 +1914,7 @@ unlock_ok(v) if num(v) >= 900
 faillock_unlock_arg_short if {
 	some l in faillock_auth_lines
 	n := pam_arg_num(l, "unlock_time")
+	is_number(n)
 	n > 0
 	n < 900
 }
@@ -2168,6 +2212,27 @@ aide_opts_ok(s) if {
 }
 ''',
     "user_group": r'''
+# An account is judged on password_empty. A collector that sends the state `passwd -S` prints instead (has_password
+# for P, locked for L) answers the same question: one of the two true means there is no empty password, both false
+# is NP, an account without one. A row with neither form was not read.
+password_state_known(u) if is_boolean(u.password_empty)
+
+password_state_known(u) if password_set(u)
+
+password_state_known(u) if {
+	object.get(u, "password_empty", null) == null
+	is_boolean(u.has_password)
+	is_boolean(u.locked)
+}
+
+password_set(u) if u.password_empty == false
+
+password_set(u) if {
+	object.get(u, "password_empty", null) == null
+	some state in ["has_password", "locked"]
+	u[state] == true
+}
+
 dotdir_max(b) := "0700" if b == ".ssh" else := "0750"
 
 dotdir_ok(d) if {
@@ -2782,13 +2847,29 @@ default _profile_msgs := []
 
 _profile_msgs := bench.profile_violations
 
-default _total_controls := 0
+default _applicable := 0
 
-_total_controls := count(bench.applicable_ids)
+_applicable := count(bench.applicable_ids)
 
 default _failing := 0
 
 _failing := count(bench.failing_ids)
+
+# A finding that cites no recommendation (PROFILE NOT SELECTED) can stand when no recommendation failed. It then
+# counts as one failed control beside the recommendations, so a report that is not compliant never says 0 failed.
+default _standing := 0
+
+_standing := 1 if {{
+	_facts_supplied
+	is_number(_applicable)
+	_applicable > 0
+	_failing == 0
+	not _compliant
+}}
+
+default _total_controls := 0
+
+_total_controls := _applicable + _standing
 
 _violations := array.concat(_bench_violations, array.concat([_no_facts_msg], _profile_msgs)) if not _facts_supplied
 
@@ -2797,30 +2878,27 @@ _violations := array.concat(_bench_violations, array.concat(_not_assessed_msgs, 
 # No facts => every control is unverified, which counts as failed, not passed.
 _failed := _total_controls if not _facts_supplied
 
-_failed := min([_total_controls, _failing]) if _facts_supplied
+_failed := min([_total_controls, _failing + _standing]) if _facts_supplied
 
 _passed := max([0, _total_controls - _failed])
 
 default _percentage := 0
 
 _percentage := round((_passed * 100000) / _total_controls) / 1000 if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	not _percentage_withheld
 }}
 
-# 100 means compliant. Every recommendation in scope passed but the report is not compliant (a finding that cites
-# no recommendation stands: PROFILE NOT SELECTED): passed + failed == total stays true, and the percentage is null
-# with a stated reason instead of 100 beside compliant == false.
+# Every recommendation in scope passed but the report is not compliant (a finding that cites no recommendation
+# stands: PROFILE NOT SELECTED): the percentage is null with a stated reason, since no profile was assessed.
 _percentage := null if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	_percentage_withheld
 }}
 
-_percentage_withheld if {{
-	_total_controls > 0
-	not _compliant
-	_passed == _total_controls
-}}
+_percentage_withheld if _standing == 1
 
 # The reasons are fields of the report only when a percentage is withheld, so a normal report keeps its shape.
 default _reason_fields := {{}}

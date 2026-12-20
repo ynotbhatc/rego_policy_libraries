@@ -438,7 +438,9 @@ def crit(path, mx, groups, optional=False):
     ent = f'[f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == {p}]'
     ok = (f'every f in {ent} {{ f.exists == true; mode_within(f.actual_mode, {json.dumps(mx)}); '
           f'f.actual_owner == "root"; f.actual_group in {json.dumps(groups)} }}')
-    ev = [f'count({ent}) > 0', f'every f in {ent} {{ is_boolean(f.exists) }}']
+    # a row without a readable file name may be the row of this file: the list as a whole is then no evidence
+    ev = [f'count({ent}) > 0', f'every f in {ent} {{ is_boolean(f.exists) }}',
+          'every f in input.critical_files.analysis { text_collected(f.file) }']
     passes = [[f'count({ent}) > 0', ok]]
     if optional:
         passes.append([f'count({ent}) > 0', f'every f in {ent} {{ f.exists == false }}'])
@@ -834,12 +836,12 @@ GRUB = ["bootloader", "grub_config"]    # v2.0.0 mapper field: /etc/default/grub
 put("1.4.5", "interactive boot", custom(
     None,
     [['kernel_args_collected', f'count([a | some a in {ref(KA)}; contains(a, "systemd.confirm_spawn")]) == 0'],
-     ['not kernel_args_collected', f'not regex_in_text({ref(GRUB)}, `systemd\\.confirm_spawn`)']],
+     ['kernel_args_absent', f'not regex_in_text({ref(GRUB)}, `systemd\\.confirm_spawn`)']],
     "boot_security.kernel_args (or bootloader.grub_config)",
     {"boot_security": {"kernel_args": ["ro crashkernel=1G audit=1"]}},
     {"boot_security": {"kernel_args": ["ro systemd.confirm_spawn=1"]}}, {"boot_security": {"aide_installed": True}},
     reads=[KA, GRUB],
-    ev_alts=[['kernel_args_collected'], [f'text_collected({ref(GRUB)})']]))
+    ev_alts=[['kernel_args_collected'], ['kernel_args_absent', f'text_collected({ref(GRUB)})']]))
 
 # ── 1.5 process hardening ──
 put("1.5.1", "fs.protected_hardlinks", sysctl("fs.protected_hardlinks", ["1"]))
@@ -998,7 +1000,7 @@ put("2.1.19", "mail transfer agents", custom(
     {"mta": {"has_mta": True, "non_loopback_listeners": ["0.0.0.0:25"], "inet_interfaces": "all"}},
     {"mta": {"has_mta": True}},
     reads=[["mta", "has_mta"], ["mta", "non_loopback_listeners"], ["mta", "inet_interfaces"]],
-    ev_alts=[['input.mta.has_mta == false'], ['mta_flag_readable', 'is_array(input.mta.non_loopback_listeners)']]))
+    ev_alts=[['input.mta.has_mta == false'], ['mta_flag_readable', 'is_array(input.mta.non_loopback_listeners)', 'mta_interfaces_reported']]))
 put("2.1.20", "graphical user interface", custom(
     None,
     [['input.gui.environment_installed == false'],
@@ -1133,7 +1135,7 @@ _z = [{"name": "public", "interfaces": ["eth0"], "target": "default", "permanent
       {"name": "trusted", "interfaces": ["lo"], "target": "ACCEPT", "permanent_target": "ACCEPT",
        "icmp_block_inversion": False, "icmp_blocks": []}]
 put("4.1.4", "active zone target", custom(
-    [f'is_array({FW}zones)', f'count({FW}zones) > 0'],
+    [f'is_array({FW}zones)', f'count({FW}zones) > 0', f'every z in {FW}zones {{ zone_interfaces_reported(z) }}'],
     [[f'count([z | some z in {FW}zones; not loopback_zone(z)]) > 0', f'every z in {FW}zones {{ zone_target_ok(z) }}']],
     "firewall.zones", {"firewall": {"zones": _z}},
     {"firewall": {"zones": [dict(_z[0], target="ACCEPT", permanent_target="ACCEPT")]}}, reads=[["firewall", "zones"]]))
@@ -1566,7 +1568,7 @@ put("6.1.2.14", "logrotate", attest("logrotate_reviewed"))
 # without them that entry is evidence missing, never a pass.
 LF = ["log_file_permissions", "analysis"]
 put("6.1.3.1", "access to all logfiles", custom(
-    [f'is_array({ref(LF)})', f'count({ref(LF)}) > 0', f'every f in {ref(LF)} {{ log_owner_facts_ok(f) }}'],
+    [f'is_array({ref(LF)})', f'count({ref(LF)}) > 0', f'every f in {ref(LF)} {{ text_collected(f.file); log_owner_facts_ok(f) }}'],
     [[f'every f in {ref(LF)} {{ log_file_ok(f) }}']], dotted(LF),
     nest(LF, [{"file": "/var/log/messages", "actual_mode": "0600", "actual_owner": "root", "actual_group": "root"},
               {"file": "/var/log/wtmp", "actual_mode": "0664", "actual_owner": "root", "actual_group": "utmp"},
@@ -1880,8 +1882,12 @@ emergency_auth_required_collected if is_boolean(input.boot_security.emergency_au
 kernel_args_collected if {
 	is_array(input.boot_security.kernel_args)
 	count(input.boot_security.kernel_args) > 0
-	every a in input.boot_security.kernel_args { is_string(a) }
+	every a in input.boot_security.kernel_args { text_collected(a) }
 }
+
+# The GRUB configuration stands in only when the boot entries were not sent at all (absent or null). A list that was
+# sent and cannot be read is no reason to look elsewhere.
+kernel_args_absent if object.get(input, ["boot_security", "kernel_args"], null) == null
 
 grub_max(p) := "0700" if startswith(p, "/boot/efi/")
 
@@ -1918,6 +1924,12 @@ mta_flag_readable if object.get(input, ["mta", "has_mta"], null) == null
 
 mta_flag_readable if is_boolean(input.mta.has_mta)
 
+# Postfix prints inet_interfaces on every host it is installed on (postconf), so the value is optional only where
+# Postfix is not shown to be installed: the listener list alone then answers the check.
+mta_interfaces_reported if is_string(input.mta.inet_interfaces)
+
+mta_interfaces_reported if not input.packages.postfix == true
+
 # postfix inet_interfaces (when collected): "all" or a non-loopback value listens off-host
 mta_interfaces_open if regex.match(`\ball\b`, lower(input.mta.inet_interfaces))
 
@@ -1941,8 +1953,15 @@ mta_interfaces_open if {
     "network": r'''
 virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
 
+# The interfaces decide whether a zone is in scope, so every zone must report them as a list of names; an empty list
+# is an answer (an active zone can be bound to sources only).
+zone_interfaces_reported(z) if {
+	is_array(z.interfaces)
+	every i in z.interfaces { text_collected(i) }
+}
+
 # a zone serving only loopback/virtual interfaces is out of scope
-loopback_zone(z) if every i in object.get(z, "interfaces", []) { virtual_iface(i) }
+loopback_zone(z) if every i in z.interfaces { virtual_iface(i) }
 
 zone_target_ok(z) if loopback_zone(z)
 
@@ -3227,6 +3246,7 @@ compliant_sections := count([name | some name, s in section_compliance; s.compli
 default compliance_percentage := 0
 
 compliance_percentage := (compliant_sections * 100) / total_sections if {{
+	is_number(total_sections)
 	total_sections > 0
 	not _percentage_withheld
 }}
@@ -3235,6 +3255,7 @@ compliance_percentage := (compliant_sections * 100) / total_sections if {{
 # no recommendation stands: PROFILE NOT SELECTED) there is no true percentage to report, so the figure is null and
 # compliance_percentage_reason says why. It is never 100 beside compliant == false and never a rounded-down figure.
 compliance_percentage := null if {{
+	is_number(total_sections)
 	total_sections > 0
 	_percentage_withheld
 }}
@@ -3444,7 +3465,8 @@ def emit_main(recs):
 #
 # 3. compliance_percentage is passed_controls / total_controls, and 100 means compliant. When every recommendation
 #    in scope passed but a finding that cites no recommendation stands (PROFILE NOT SELECTED) the report is not
-#    compliant, passed + failed == total_controls still holds, and compliance_percentage (and
+#    compliant: that finding counts as one failed control beside the recommendations (total_controls is then one
+#    more than their number, passed + failed == total_controls still holds), and compliance_percentage (and
 #    section_compliance_percentage) is null with compliance_percentage_reason (section_compliance_percentage_reason)
 #    stating why. 100 never appears beside compliant == false.
 #
@@ -3507,13 +3529,29 @@ default _profile_msgs := []
 
 _profile_msgs := bench.profile_violations
 
-default _total_controls := 0
+default _applicable := 0
 
-_total_controls := count(bench.applicable_ids)
+_applicable := count(bench.applicable_ids)
 
 default _failing := 0
 
 _failing := count(bench.failing_ids)
+
+# A finding that cites no recommendation (PROFILE NOT SELECTED) can stand when no recommendation failed. It then
+# counts as one failed control beside the recommendations, so a report that is not compliant never says 0 failed.
+default _standing := 0
+
+_standing := 1 if {{
+	_facts_supplied
+	is_number(_applicable)
+	_applicable > 0
+	_failing == 0
+	not _compliant
+}}
+
+default _total_controls := 0
+
+_total_controls := _applicable + _standing
 
 _violations := array.concat(_bench_violations, array.concat([_no_facts_msg], _profile_msgs)) if not _facts_supplied
 
@@ -3522,7 +3560,7 @@ _violations := array.concat(_bench_violations, array.concat(_not_assessed_msgs, 
 # No facts => every control is unverified, which counts as failed, not passed.
 _failed := _total_controls if not _facts_supplied
 
-_failed := min([_total_controls, _failing]) if _facts_supplied
+_failed := min([_total_controls, _failing + _standing]) if _facts_supplied
 
 # Clamp: more failures than known controls must not yield a negative count.
 _passed := max([0, _total_controls - _failed])
@@ -3530,23 +3568,20 @@ _passed := max([0, _total_controls - _failed])
 default _percentage := 0
 
 _percentage := round((_passed * 100000) / _total_controls) / 1000 if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	not _percentage_withheld
 }}
 
-# 100 means compliant. Every recommendation in scope passed but the report is not compliant (a finding that cites
-# no recommendation stands: PROFILE NOT SELECTED): passed + failed == total stays true, and the percentage is null
-# with a stated reason instead of 100 beside compliant == false.
+# Every recommendation in scope passed but the report is not compliant (a finding that cites no recommendation
+# stands: PROFILE NOT SELECTED): the percentage is null with a stated reason, since no profile was assessed.
 _percentage := null if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	_percentage_withheld
 }}
 
-_percentage_withheld if {{
-	_total_controls > 0
-	not _compliant
-	_passed == _total_controls
-}}
+_percentage_withheld if _standing == 1
 
 # The reasons are fields of the report only when a percentage is withheld, so a normal report keeps its shape.
 default _reason_fields := {{}}
@@ -3815,9 +3850,9 @@ def emit_control_results_tests(recs, by_mod):
               "{\"op\": \"replace\", \"path\": \"/profile\", \"value\": \"level_2_server\"}] {",
               f"\t\tr := {m} with input as json.patch(fixture_compliant, [op])", "\t\tr.compliant == false",
               "\t\tcount(r.violations) == 1", "\t\tstartswith(r.violations[0], \"PROFILE NOT SELECTED: \")",
-              "\t\t# no recommendation failed and passed + failed == total, so the percentage is withheld (null) with a",
-              "\t\t# reason: 100 means compliant and is never shown beside compliant == false",
-              "\t\tr.failed_controls == 0", "\t\tr.passed_controls == r.total_controls",
+              "\t\t# no recommendation failed: the profile finding is the one failed control, beside the recommendations,",
+              "\t\t# and the percentage is withheld (null) with a reason, since no profile was assessed",
+              f"\t\tr.failed_controls == 1", f"\t\tr.passed_controls == {len(ids)}",
               "\t\tr.passed_controls + r.failed_controls == r.total_controls",
               "\t\tr.compliance_percentage == null", "\t\tr.section_compliance_percentage == null",
               "\t\tstartswith(r.compliance_percentage_reason, \"no profile selected\")",

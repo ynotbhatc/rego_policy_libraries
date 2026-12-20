@@ -205,7 +205,7 @@ put("5.1.24", "ListenAddress", custom(
 OSV = ["ssh", "openssh_version"]
 _kex = "curve25519-sha256,sntrup761x25519-sha512@openssh.com"
 put("5.1.23", "post-quantum", custom(
-    ['ssh_collected', 'sshd_first("kexalgorithms")', 'openssh_ver[0] >= 0'],
+    ['ssh_collected', 'sshd_first("kexalgorithms")', 'is_number(openssh_ver[0])', 'openssh_ver[0] >= 0'],
     [['kex_has("sntrup761x25519-sha512")', 'not openssh_ge_9_9'],
      ['kex_has("sntrup761x25519-sha512")', 'kex_has("mlkem768x25519-sha256")']],
     "ssh.sshd_config_raw (effective kexalgorithms)/ssh.openssh_version",
@@ -230,7 +230,7 @@ SDT = ["sudo", "default_timestamp_timeout"]
 put("5.2.6", "timestamp_timeout", custom(
     None,
     [['count(sudo_timeouts) > 0', 'every t in sudo_timeouts { t >= 0; t <= 15 }'],
-     ['count(sudo_timeouts) == 0', f'{ref(SDT)} >= 0', f'{ref(SDT)} <= 15']],
+     ['count(sudo_timeouts) == 0', f'is_number({ref(SDT)})', f'{ref(SDT)} >= 0', f'{ref(SDT)} <= 15']],
     "sudo.sudoers_content/sudo.default_timestamp_timeout",
     nest(SU, "Defaults env_reset, timestamp_timeout=15"), nest(SU, "Defaults timestamp_timeout=-1"), {},
     reads=[SU, SDT],
@@ -360,6 +360,7 @@ openssh_ge_9_9 if openssh_ver[0] > 9
 
 openssh_ge_9_9 if {
 	openssh_ver[0] == 9
+	is_number(openssh_ver[1])
 	openssh_ver[1] >= 9
 }
 

@@ -166,8 +166,10 @@ _s = put("1.6.1", "/etc/motd is configured", custom(
     {"initial_setup": {"motd_exists": True, "motd_content": "Authorized uses only.",
                        "motd_extra_files": [{"path": "/etc/motd.d/10-site", "content": "Welcome to Ubuntu 22.04 LTS"}]}},
     {}, reads=[MEX, MCT, MXF],
-    ev_alts=[[f'{ref(MEX)} == false', f'is_array({ref(MXF)})'],
-             [f'{ref(MEX)} == true', f'is_string({ref(MCT)})', f'is_array({ref(MXF)})']]))
+    # the files are selected by path, so a row without one cannot be left out
+    ev_alts=[[f'{ref(MEX)} == false', f'is_array({ref(MXF)})', f'every f in {ref(MXF)} {{ text_collected(f.path) }}'],
+             [f'{ref(MEX)} == true', f'is_string({ref(MCT)})', f'is_array({ref(MXF)})',
+              f'every f in {ref(MXF)} {{ text_collected(f.path) }}']]))
 _s.hollow_ok = True   # an empty banner and an empty file list are real values
 
 # 1.7 GDM. As in 24.04, a host without GDM (initial_setup.gdm_installed false) passes 1.7.2-1.7.11. The 22.04
@@ -455,17 +457,6 @@ EXTRA = dict(u24.EXTRA)
 EXTRA["process_hardening"] = base.EXTRA["process_hardening"]   # 1.5.4 core_hard_limits
 
 
-def _guard(text, old, new):
-    """a numeric comparison of a shared helper, re-emitted here with its is_number guard"""
-    if text.count(old) != 1:
-        raise SystemExit(f"shared helper changed: {old!r} not found once")
-    return text.replace(old, new)
-
-
-EXTRA["pam"] = _guard(EXTRA["pam"], "\tn := pam_arg_num(l, \"unlock_time\")\n\tn > 0\n",
-                      "\tn := pam_arg_num(l, \"unlock_time\")\n\tis_number(n)\n\tn > 0\n")
-EXTRA["ssh"] = _guard(EXTRA["ssh"], "\topenssh_version[0] == 9\n\topenssh_version[1] >= 9\n",
-                      "\topenssh_version[0] == 9\n\tis_number(openssh_version[1])\n\topenssh_version[1] >= 9\n")
 EXTRA["gdm"] = r'''
 # a dconf lock entry for the key: "/org/gnome/desktop/screensaver/lock-delay", or the bare key name
 # (a value written after "=" is ignored)

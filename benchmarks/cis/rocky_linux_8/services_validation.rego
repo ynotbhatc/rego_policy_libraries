@@ -241,6 +241,12 @@ mta_flag_readable if object.get(input, ["mta", "has_mta"], null) == null
 
 mta_flag_readable if is_boolean(input.mta.has_mta)
 
+# Postfix prints inet_interfaces on every host it is installed on (postconf), so the value is optional only where
+# Postfix is not shown to be installed: the listener list alone then answers the check.
+mta_interfaces_reported if is_string(input.mta.inet_interfaces)
+
+mta_interfaces_reported if not input.packages.postfix == true
+
 # postfix inet_interfaces (when collected): "all" or a non-loopback value listens off-host
 mta_interfaces_open if regex.match(`\ball\b`, lower(input.mta.inet_interfaces))
 
@@ -1067,6 +1073,7 @@ e_2_1_23 if {
 e_2_1_23 if {
 	mta_flag_readable
 	is_array(input.mta.non_loopback_listeners)
+	mta_interfaces_reported
 }
 
 default p_2_1_23 := false

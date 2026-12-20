@@ -143,7 +143,7 @@ put24("4.1.5", "routed default", custom(
 # ssh.openssh_version is the version string of `sshd -V` ("9.6", "9.6p1", "OpenSSH_9.6p1").
 _kex = "port 22\nkexalgorithms {}"
 put24("5.1.23", "post-quantum", custom(
-    ['ssh_collected', 'sshd_first("kexalgorithms")', 'openssh_version[0] >= 0'],
+    ['ssh_collected', 'sshd_first("kexalgorithms")', 'is_number(openssh_version[0])', 'openssh_version[0] >= 0'],
     [['kex_offered("sntrup761x25519-sha512")', 'not openssh_at_least_9_9'],
      ['kex_offered("sntrup761x25519-sha512")', 'kex_offered("mlkem768x25519-sha256")']],
     "ssh.sshd_config_raw (effective kexalgorithms)/ssh.openssh_version",
@@ -182,7 +182,7 @@ DTT = ["sudo", "default_timestamp_timeout"]
 put24("5.2.6", "timestamp_timeout", custom(
     None,
     [['count(sudo_timeouts) > 0', 'every t in sudo_timeouts { t >= 0; t <= 15 }'],
-     ['count(sudo_timeouts) == 0', f'{ref(DTT)} >= 0', f'{ref(DTT)} <= 15']],
+     ['count(sudo_timeouts) == 0', f'is_number({ref(DTT)})', f'{ref(DTT)} >= 0', f'{ref(DTT)} <= 15']],
     "sudo.sudoers_content/sudo.default_timestamp_timeout",
     nest(SU, "Defaults env_reset, timestamp_timeout=15"), nest(SU, "Defaults timestamp_timeout=-1"),
     nest(SU, "Defaults use_pty"), reads=[SU, DTT],
@@ -320,6 +320,7 @@ openssh_at_least_9_9 if openssh_version[0] > 9
 
 openssh_at_least_9_9 if {
 	openssh_version[0] == 9
+	is_number(openssh_version[1])
 	openssh_version[1] >= 9
 }
 

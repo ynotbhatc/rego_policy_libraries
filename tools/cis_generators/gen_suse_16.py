@@ -318,7 +318,9 @@ def crit(path, mx, groups, optional=False):
     ent = f'[f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == {p}]'
     ok = (f'every f in {ent} {{ f.exists == true; mode_within(f.actual_mode, {json.dumps(mx)}); '
           f'f.actual_owner == "root"; f.actual_group in {json.dumps(groups)} }}')
-    ev = [f'count({ent}) > 0', f'every f in {ent} {{ is_boolean(f.exists) }}']
+    # a row without a readable file name may be the row of this file: the list as a whole is then no evidence
+    ev = [f'count({ent}) > 0', f'every f in {ent} {{ is_boolean(f.exists) }}',
+          'every f in input.critical_files.analysis { text_collected(f.file) }']
     passes = [[f'count({ent}) > 0', ok]]
     if optional:
         passes.append([f'count({ent}) > 0', f'every f in {ent} {{ f.exists == false }}'])
@@ -446,9 +448,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -813,7 +819,7 @@ for rid, units_by_pkg in [
     L[rid] = not_in_use(units_by_pkg)
 L["2.1.20"] = pkg_absent(["xwayland"])
 L["2.1.21"] = custom(
-    ['is_array(input.mta.non_loopback_listeners)'],
+    ['is_array(input.mta.non_loopback_listeners)', 'mta_interfaces_reported'],
     [['count(input.mta.non_loopback_listeners) == 0', 'not mta_interfaces_open']],
     "mta.non_loopback_listeners",
     {"mta": {"non_loopback_listeners": [], "inet_interfaces": "localhost"}},
@@ -931,7 +937,8 @@ L["4.1.2"] = custom(['is_string(input.firewalld.backend)'], [['lower(input.firew
                     reads=[["firewalld", "backend"]])
 L["4.1.3"] = unit_running("firewalld.service")
 L["4.1.4"] = custom(
-    ['is_array(input.firewalld.zones)', 'count(input.firewalld.zones) > 0'],
+    ['is_array(input.firewalld.zones)', 'count(input.firewalld.zones) > 0',
+     'every z in input.firewalld.zones { zone_interfaces_reported(z) }'],
     [['every z in input.firewalld.zones { zone_target_ok(z) }']], "firewalld.zones",
     {"firewalld": {"zones": [{"name": "public", "interfaces": ["eth0"], "target": "default", "permanent_target": "default"},
                              {"name": "trusted", "interfaces": ["lo"], "target": "ACCEPT", "permanent_target": "ACCEPT"}]}},
@@ -1437,8 +1444,8 @@ L["7.1.13"] = attest("suid_sgid_files_reviewed")
 # 7.2 local users and groups
 L["7.2.1"] = custom([f'is_string({ref(PW)})', 'count(passwd_rows) > 0'], [['count([f | some f in passwd_rows; f[1] != "x"]) == 0']],
                     dotted(PW), nest(PW, PASSWD), nest(PW, PASSWD + "\nbob::1001:100::/home/bob:/bin/bash"), reads=[PW])
-L["7.2.2"] = custom([f'is_array({ref(SH)})', f'count({ref(SH)}) > 0'],
-                    [[f'count([u | some u in {ref(SH)}; u.password_empty != false]) == 0']], dotted(SH),
+L["7.2.2"] = custom([f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ password_state_known(u) }}'],
+                    [[f'every u in {ref(SH)} {{ password_set(u) }}']], dotted(SH),
                     nest(SH, [{"user": "root", "password_empty": False}]), nest(SH, [{"user": "bob", "password_empty": True}]),
                     reads=[SH])
 L["7.2.3"] = custom([f'is_string({ref(PW)})', f'is_string({ref(GR)})', 'count(passwd_rows) > 0', 'count(group_rows) > 0'],
@@ -1515,8 +1522,21 @@ pam_motd_ok(l) if {
 }
 ''',
     "services": r'''
+# Postfix prints inet_interfaces on every host it is installed on (postconf), so the value is optional only where
+# Postfix is not shown to be installed: the listener list alone then answers the check.
+mta_interfaces_reported if is_string(input.mta.inet_interfaces)
+
+mta_interfaces_reported if not input.packages.postfix == true
+
 # postfix inet_interfaces (when collected): "all" or a non-loopback value listens off-host
 mta_interfaces_open if regex.match(`\ball\b`, lower(input.mta.inet_interfaces))
+
+# sent but not a string (a number, a boolean, a list): unreadable, so not proof of loopback-only
+mta_interfaces_open if {
+	v := object.get(input, ["mta", "inet_interfaces"], null)
+	v != null
+	not is_string(v)
+}
 
 # Every token must be loopback: a list such as "localhost, 192.0.2.10" listens off-host, and
 # 0.0.0.0 is the wildcard address (all interfaces), not loopback.
@@ -1531,8 +1551,15 @@ mta_interfaces_open if {
     "firewall": r'''
 virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
 
+# The interfaces decide whether a zone is in scope, so every zone must report them as a list of names; an empty list
+# is an answer (an active zone can be bound to sources only).
+zone_interfaces_reported(z) if {
+	is_array(z.interfaces)
+	every i in z.interfaces { text_collected(i) }
+}
+
 # zones serving only loopback/virtual interfaces are out of scope
-zone_target_ok(z) if every i in object.get(z, "interfaces", []) { virtual_iface(i) }
+zone_target_ok(z) if every i in z.interfaces { virtual_iface(i) }
 
 zone_target_ok(z) if {
 	some i in z.interfaces
@@ -1563,6 +1590,7 @@ openssh_needs_mlkem if openssh_ver[0] > 9
 
 openssh_needs_mlkem if {
 	openssh_ver[0] == 9
+	is_number(openssh_ver[1])
 	openssh_ver[1] >= 9
 }
 ''',
@@ -1863,6 +1891,27 @@ aide_opts_ok(s) if {
 }
 ''',
     "user_group": r'''
+# An account is judged on password_empty. A collector that sends the state `passwd -S` prints instead (has_password
+# for P, locked for L) answers the same question: one of the two true means there is no empty password, both false
+# is NP, an account without one. A row with neither form was not read.
+password_state_known(u) if is_boolean(u.password_empty)
+
+password_state_known(u) if password_set(u)
+
+password_state_known(u) if {
+	object.get(u, "password_empty", null) == null
+	is_boolean(u.has_password)
+	is_boolean(u.locked)
+}
+
+password_set(u) if u.password_empty == false
+
+password_set(u) if {
+	object.get(u, "password_empty", null) == null
+	some state in ["has_password", "locked"]
+	u[state] == true
+}
+
 dot_max(b) := "0600" if b in {".netrc", ".bash_history"} else := "0644"
 
 dotfile_ok(d) if {
@@ -2404,13 +2453,29 @@ default _profile_msgs := []
 
 _profile_msgs := bench.profile_violations
 
-default _total_controls := 0
+default _applicable := 0
 
-_total_controls := count(bench.applicable_ids)
+_applicable := count(bench.applicable_ids)
 
 default _failing := 0
 
 _failing := count(bench.failing_ids)
+
+# A finding that cites no recommendation (PROFILE NOT SELECTED) can stand when no recommendation failed. It then
+# counts as one failed control beside the recommendations, so a report that is not compliant never says 0 failed.
+default _standing := 0
+
+_standing := 1 if {{
+	_facts_supplied
+	is_number(_applicable)
+	_applicable > 0
+	_failing == 0
+	not _compliant
+}}
+
+default _total_controls := 0
+
+_total_controls := _applicable + _standing
 
 _violations := array.concat(_bench_violations, array.concat([_no_facts_msg], _profile_msgs)) if not _facts_supplied
 
@@ -2419,30 +2484,27 @@ _violations := array.concat(_bench_violations, array.concat(_not_assessed_msgs, 
 # No facts => every control is unverified, which counts as failed, not passed.
 _failed := _total_controls if not _facts_supplied
 
-_failed := min([_total_controls, _failing]) if _facts_supplied
+_failed := min([_total_controls, _failing + _standing]) if _facts_supplied
 
 _passed := max([0, _total_controls - _failed])
 
 default _percentage := 0
 
 _percentage := round((_passed * 100000) / _total_controls) / 1000 if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	not _percentage_withheld
 }}
 
-# 100 means compliant. Every recommendation in scope passed but the report is not compliant (a finding that cites
-# no recommendation stands: PROFILE NOT SELECTED): passed + failed == total stays true, and the percentage is null
-# with a stated reason instead of 100 beside compliant == false.
+# Every recommendation in scope passed but the report is not compliant (a finding that cites no recommendation
+# stands: PROFILE NOT SELECTED): the percentage is null with a stated reason, since no profile was assessed.
 _percentage := null if {{
+	is_number(_total_controls)
 	_total_controls > 0
 	_percentage_withheld
 }}
 
-_percentage_withheld if {{
-	_total_controls > 0
-	not _compliant
-	_passed == _total_controls
-}}
+_percentage_withheld if _standing == 1
 
 # The reasons are fields of the report only when a percentage is withheld, so a normal report keeps its shape.
 default _reason_fields := {{}}

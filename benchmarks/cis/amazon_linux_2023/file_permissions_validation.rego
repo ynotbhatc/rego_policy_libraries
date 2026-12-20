@@ -97,6 +97,15 @@ conf_last(text, key_re) := vs[count(vs) - 1] if {
 
 num(v) := to_number(trim_space(sprintf("%v", [v]))) if regex.match(`^\s*-?[0-9]+\s*$`, sprintf("%v", [v]))
 
+# a numeric fact the collector reports as its own field (a count, a number of days or seconds): a JSON number
+# only. num() above is for numbers parsed out of collected text (a config line, an sshd value); a string in a
+# numeric field is not evidence, so "365" or "900" there never passes. These facts are whole numbers; a fraction
+# (30.5 days) is not a value the source can hold, so it is not evidence either.
+fnum(v) := v if {
+	is_number(v)
+	v == floor(v)
+}
+
 # ── packages / services ──
 services_collected if {
 	is_object(input.services)
@@ -115,9 +124,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -229,6 +242,7 @@ default e_6_1_1 := false
 e_6_1_1 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_6_1_1 := false
@@ -266,6 +280,7 @@ default e_6_1_2 := false
 e_6_1_2 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_6_1_2 := false
@@ -303,6 +318,7 @@ default e_6_1_3 := false
 e_6_1_3 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/passwd-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_6_1_3 := false
@@ -340,6 +356,7 @@ default e_6_1_4 := false
 e_6_1_4 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_6_1_4 := false
@@ -377,6 +394,7 @@ default e_6_1_5 := false
 e_6_1_5 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/group-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_6_1_5 := false
@@ -414,6 +432,7 @@ default e_6_1_6 := false
 e_6_1_6 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_6_1_6 := false
@@ -451,6 +470,7 @@ default e_6_1_7 := false
 e_6_1_7 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/shadow-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_6_1_7 := false
@@ -488,6 +508,7 @@ default e_6_1_8 := false
 e_6_1_8 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_6_1_8 := false
@@ -525,6 +546,7 @@ default e_6_1_9 := false
 e_6_1_9 if {
 	count([f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow-"]) > 0
 	every f in [f | some f in object.get(input, ["critical_files", "analysis"], []); f.file == "/etc/gshadow-"] { is_boolean(f.exists) }
+	every f in input.critical_files.analysis { text_collected(f.file) }
 }
 
 default p_6_1_9 := false
@@ -572,7 +594,7 @@ default e_6_1_11 := false
 e_6_1_11 if {
 	is_array(input.world_writable.files)
 	is_array(input.sticky_bit.world_writable_without_sticky)
-	not input.world_writable.truncated == true
+	object.get(input.world_writable, "truncated", false) == false
 }
 
 e_6_1_11 if {
@@ -616,8 +638,8 @@ default e_6_1_12 := false
 e_6_1_12 if {
 	is_array(input.unowned_files.files)
 	is_array(input.ungrouped_files.files)
-	not input.unowned_files.truncated == true
-	not input.ungrouped_files.truncated == true
+	object.get(input.unowned_files, "truncated", false) == false
+	object.get(input.ungrouped_files, "truncated", false) == false
 }
 
 e_6_1_12 if {

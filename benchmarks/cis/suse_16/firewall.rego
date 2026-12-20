@@ -98,9 +98,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -226,8 +230,15 @@ valid_shells := {s |
 
 virtual_iface(i) if regex.match(`^(lo|virbr.*|docker.*|veth.*|br-.*|podman.*|cni.*)$`, i)
 
+# The interfaces decide whether a zone is in scope, so every zone must report them as a list of names; an empty list
+# is an answer (an active zone can be bound to sources only).
+zone_interfaces_reported(z) if {
+	is_array(z.interfaces)
+	every i in z.interfaces { text_collected(i) }
+}
+
 # zones serving only loopback/virtual interfaces are out of scope
-zone_target_ok(z) if every i in object.get(z, "interfaces", []) { virtual_iface(i) }
+zone_target_ok(z) if every i in z.interfaces { virtual_iface(i) }
 
 zone_target_ok(z) if {
 	some i in z.interfaces
@@ -306,6 +317,7 @@ default e_4_1_4 := false
 e_4_1_4 if {
 	is_array(input.firewalld.zones)
 	count(input.firewalld.zones) > 0
+	every z in input.firewalld.zones { zone_interfaces_reported(z) }
 }
 
 default p_4_1_4 := false

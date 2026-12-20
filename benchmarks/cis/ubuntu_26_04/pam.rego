@@ -98,9 +98,13 @@ unit_set_reported(p, us) if {
 	every u in us { unit_reported(u) }
 }
 
+# reported: both halves of the unit's entry are strings. "Not running" is read from state, so a unit whose
+# state is missing, null or not a string has not been shown to be inactive.
 unit_reported(u) if {
 	is_string(input.services[u].status)
 	input.services[u].status != ""
+	is_string(input.services[u].state)
+	input.services[u].state != ""
 }
 
 unit_set_off(p, _) if input.packages[p] == false
@@ -255,7 +259,14 @@ pam_has_arg(l, k) if regex.match(concat("", [`\s`, k, `(=|\s|$)`]), l)
 faillock_arg_out_of_range(k, lo, hi) if {
 	some l in faillock_auth_lines
 	pam_has_arg(l, k)
-	not in_range(pam_arg_num(l, k), lo, hi)
+	not pam_arg_in_range(l, k, lo, hi)
+}
+
+# An argument given without a number (`deny` instead of `deny=5`) is out of range: pam_arg_num has no value
+# for it, and `not in_range(pam_arg_num(...))` would be undefined, not true, and let the line pass.
+pam_arg_in_range(l, k, lo, hi) if {
+	n := pam_arg_num(l, k)
+	in_range(n, lo, hi)
 }
 
 in_range(n, lo, hi) if {
