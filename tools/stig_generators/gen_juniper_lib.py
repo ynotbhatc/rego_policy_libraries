@@ -324,8 +324,53 @@ _unreadable_member(k, v) if {
 
 _unreadable_member(k, v) if {
 	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
-	not is_array(v)
 	not _ident_ok(v)
+	not _named_list(k, v)
+}
+
+# `name` is also the keyword of a few named lists (routing-options transport-class name): a list of objects, each named
+_named_list("name", v) if {
+	is_array(v)
+	count(v) > 0
+	every e in v { _ident_ok(e.name) }
+}
+
+# What an attribute object says about activation decides whether the statement counts, so it must be readable: `inactive`
+# a boolean, `active` true. The same holds for the per-value form ("@key": [null, {"inactive": true}]); the rules read a
+# list of values whole, so under a key they read one switched-off value leaves the list unreadable for them.
+_unreadable_paths contains _cfg_path(p, k) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	is_object(x)
+	not _in_attr(p)
+	some k, v in x
+	startswith(k, "@")
+	not _attribute_ok(k, v)
+}
+
+_attribute_ok(_, v) if _markers_ok(v)
+
+_attribute_ok(k, v) if {
+	is_array(v)
+	every e in v { _value_marker_ok(k, e) }
+}
+
+_markers_ok(v) if {
+	is_object(v)
+	is_boolean(object.get(v, "inactive", false))
+	object.get(v, "active", true) == true
+}
+
+_value_marker_ok(_, e) if e == null
+
+_value_marker_ok(k, e) if {
+	_markers_ok(e)
+	not _switched_off_value(k, e)
+}
+
+_switched_off_value(k, e) if {
+	e.inactive == true
+	substring(k, 1, -1) in _value_list_keys
 }
 
 _unreadable_member("key", v) if {

@@ -128,6 +128,16 @@ _valid_shapes := {
 
 _statuses(inp) := {f.stig_id: f.status | some f in data.stig.juniper_ex_switches_ndm.core.findings with input as inp}
 
+test_unreadable_markers_and_list_identifiers_leave_the_configuration_unreadable if {
+	every damage in [
+		{"@": null}, {"@": "inactive"}, {"@": {"inactive": "true"}}, {"@": {"inactive": null}}, {"@": {"active": false}},
+		{"@zz": [null, {"inactive": 1}]}, {"vlan-id": [10]}, {"name": ["a"]}, {"name": []},
+	] {
+		inp := object.union(green_fixture, {"config": {"zz-probe": damage}})
+		not data.stig.juniper_ex_switches_ndm.core._config_readable with input as inp
+	}
+}
+
 test_valid_junos_shapes_are_readable if {
 	inp := object.union(green_fixture, _valid_shapes)
 	data.stig.juniper_ex_switches_ndm.core._config_readable with input as inp
