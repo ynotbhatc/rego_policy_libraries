@@ -54,14 +54,41 @@ _ev_cfg := object.union(_ev_defaults, _override) if {
 	is_object(_override)
 } else := _ev_defaults
 
-# extra_vars may arrive as an object or as a JSON string.
+# extra_vars may arrive as an object or as text. A controller accepts YAML or JSON there; YAML reads both.
 _extra_vars := ev if {
 	is_object(input.extra_vars)
 	ev := input.extra_vars
 } else := ev if {
 	is_string(input.extra_vars)
-	ev := json.unmarshal(input.extra_vars)
+	yaml.is_valid(input.extra_vars)
+	ev := yaml.unmarshal(input.extra_vars)
+	is_object(ev)
 } else := {}
+
+# Absent, null, empty text and the bare YAML document marker hold no variables. Anything else that did not give an
+# object was judged by no rule here, so both controls refuse it.
+_ev_unreadable := msg if {
+	ev := object.get(input, "extra_vars", null)
+	ev != null
+	not is_object(ev)
+	not _ev_text_readable(ev)
+	msg := sprintf("extra_vars cannot be read: expected an object, or text that is a YAML or JSON mapping (got %s).", [type_name(ev)])
+}
+
+_ev_text_readable(ev) if {
+	is_string(ev)
+	trim_space(ev) in {"", "---"}
+}
+
+_ev_text_readable(ev) if {
+	is_string(ev)
+	yaml.is_valid(ev)
+	is_object(yaml.unmarshal(ev))
+}
+
+_ev_violations contains _ev_unreadable
+
+_tev_violations contains _ev_unreadable
 
 _ev_keys := {lower(k) | some k, _ in _extra_vars}
 

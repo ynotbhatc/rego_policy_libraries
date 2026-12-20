@@ -336,27 +336,51 @@ violations contains "SBOM: SBOM contains no components (empty bill of materials)
 	count(object.get(_input, ["sbom", "components"], [])) == 0
 }
 
+# a fact that is stated as text: null, "" and any other type state nothing
+_slsa_text(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+_slsa_name(o) := o.name if {
+	_slsa_text(o.name)
+} else := "<unnamed>"
+
+violations contains sprintf("SBOM: evidence invalid - input.sbom.components is not an array of objects (got %s)", [_slsa_rows_problem(rows)]) if {
+	_slsa_true(["sbom", "present"])
+	rows := object.get(_input, ["sbom", "components"], null)
+	rows != null
+}
+
+# what is wrong with a list whose rows must be objects; undefined when nothing is
+_slsa_rows_problem(rows) := type_name(rows) if {
+	not is_array(rows)
+} else := sprintf("a row that is %s", [type_name(bad[0])]) if {
+	bad := [r | some r in rows; not is_object(r)]
+	count(bad) > 0
+}
+
 violations contains "SBOM: SBOM missing required field 'document_namespace'" if {
 	_slsa_true(["sbom", "present"])
-	not input.sbom.document_namespace
+	not _slsa_text(object.get(_input, ["sbom", "document_namespace"], null))
 }
 
 violations contains "SBOM: SBOM missing required field 'creation_timestamp'" if {
 	_slsa_true(["sbom", "present"])
-	not input.sbom.creation_timestamp
+	not _slsa_text(object.get(_input, ["sbom", "creation_timestamp"], null))
 }
 
 violations contains "SBOM: SBOM components are missing PURL (Package URL) identifiers" if {
 	_slsa_true(["sbom", "present"])
 	some component in input.sbom.components
-	not component.purl
+	not _slsa_text(object.get(component, "purl", null))
 }
 
 violations contains "SBOM: SBOM components missing license declarations" if {
 	_slsa_true(["sbom", "present"])
 	some component in input.sbom.components
-	not component.license_declared
-	not component.license_concluded
+	not _slsa_text(object.get(component, "license_declared", null))
+	not _slsa_text(object.get(component, "license_concluded", null))
 }
 
 # =============================================================================
@@ -378,6 +402,18 @@ violations contains "Dependencies: evidence missing - input.dependencies.package
 
 # The dependency list, or nothing when it is absent or not an array (a value of another type is reported above).
 _slsa_packages := input.dependencies.packages if is_array(input.dependencies.packages)
+
+violations contains sprintf("Dependencies: evidence invalid - input.dependencies.packages holds %s; it was not judged", [_slsa_rows_problem(_slsa_packages)])
+
+violations contains sprintf("Dependencies: evidence missing - %s has no version (pin to exact version)", [_slsa_name(dep)]) if {
+	some dep in _slsa_packages
+	is_object(dep)
+	not is_string(object.get(dep, "version", null))
+}
+
+violations contains sprintf("Dependencies: evidence invalid - the vulnerabilities of %s are not an array of objects (got %s)", [_slsa_name(dep), _slsa_rows_problem(dep.vulnerabilities)]) if {
+	some dep in _slsa_packages
+}
 
 is_floating_version(version) if version == "latest"
 is_floating_version(version) if version == "*"
@@ -407,7 +443,7 @@ violations contains sprintf("Dependencies: %s@%s CVE %s has no numeric CVSS scor
 violations contains sprintf("Dependencies: %s@%s has critical CVE %s with no exemption", [dep.name, dep.version, vuln.cve_id]) if {
 	some dep in _slsa_packages
 	some vuln in dep.vulnerabilities
-	vuln.severity == "critical"
+	lower(vuln.severity) == "critical"
 	not vuln_exempt(vuln)
 }
 
@@ -435,11 +471,11 @@ violations contains sprintf("License: %s uses %s (strong copyleft — legal revi
 	not dep.license_exemption_approved == true
 }
 
-violations contains sprintf("License: %s has no license declaration (unknown license risk)", [dep.name]) if {
+violations contains sprintf("License: %s has no license declaration (unknown license risk)", [_slsa_name(dep)]) if {
 	_slsa_true(["policy", "enforce_license_compliance"])
 	some dep in input.sbom.components
-	not dep.license_concluded
-	not dep.license_declared
+	not _slsa_text(object.get(dep, "license_concluded", null))
+	not _slsa_text(object.get(dep, "license_declared", null))
 }
 
 # =============================================================================
