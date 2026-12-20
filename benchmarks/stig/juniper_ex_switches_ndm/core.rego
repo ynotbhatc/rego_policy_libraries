@@ -80,123 +80,73 @@ _unreadable_paths contains "config" if {
 _unreadable_paths contains _cfg_path(p) if {
 	some [p, pattern, x] in _read_values
 	not _readable_at(pattern, x)
-	not _valueless(p, x)
 }
 
-# the null of a [null] is judged with its list: the statement is a "flag"
-_valueless(p, null) if object.get(input.config, array.slice(p, 0, count(p) - 1), null) == [null]
+# Every value at a path the rules read, as [path, pattern, value]: found by going down from the configuration one level at
+# a time (_level_1, _level_2 ...), only where _read_shapes has the next step. A pattern is the steps joined with "/", with
+# 0 for any entry of a list and "*" for any key.
+_level_1 := [[[key], key, v] |
+	is_object(input.config)
+	some key, v in input.config
+	_read_shapes[key]
+]
 
-# every value at a path the rules read. A path in the notation of _read_shapes: the steps joined with "/", 0 for any entry
-# of a list
-_read_values := array.concat(
+_below(level) := array.concat(
 	array.concat(
-		[[p, pattern, x] |
-			is_object(input.config)
-			walk(input.config, [p, x])
-			pattern := concat("/", _steps(p))
+		[[array.concat(p, [key]), pattern, v] |
+			some [p, parent, x] in level
+			is_object(x)
+			some key, v in x
+			pattern := concat("/", [parent, key])
 			_read_shapes[pattern]
 		],
-		[[p, pattern, x] |
-			is_object(input.config)
-			some top in {any_key.parent[0] | some any_key in _any_key_parents}
-			walk(input.config[top], [below, x])
-			p := array.concat([top], below)
-			some pattern in _any_key_patterns(_steps(p))
+		[[array.concat(p, [i]), pattern, v] |
+			some [p, parent, x] in level
+			is_array(x)
+			x != [null]
+			pattern := concat("/", [parent, "0"])
 			_read_shapes[pattern]
+			some i, v in x
 		],
 	),
-	[[p, pattern, x] |
-		is_object(input.config)
-		count(_any_depth_keys) > 0
-		walk(input.config, [q, o])
-		is_object(o)
-		some key in _any_depth_keys
-		walk(o[key], [r, x])
-		pattern := concat("/", array.concat(["**", key], _steps(r)))
-		_read_shapes[pattern]
-		p := array.concat(q, array.concat([key], r))
+	[[array.concat(p, [key]), pattern, v] |
+		some [p, parent, x] in level
+		some step, except in _any_key_steps[parent]
+		is_object(x)
+		some key, v in x
+		not startswith(key, "@")
+		not key in except
+		pattern := concat("/", [parent, step])
 	],
 )
 
-_steps(p) := [s | some k in p; s := _step(k)]
-
-_step(s) := s if is_string(s)
-
-_step(s) := "0" if is_number(s)
-
-_patterns(p) := {x | some x in (({concat("/", _steps(p))} | _any_key_patterns(_steps(p))) | _any_depth_patterns(p)); _read_shapes[x]}
-
-# "*" in a pattern: the rules read every key of that object (not its "@" attributes)
-_any_key_patterns(steps) := {x |
-	some any_key in _any_key_parents
-	n := count(any_key.parent)
-	steps[n - 1] == any_key.parent[n - 1]
-	count(steps) > n
-	every i, want in any_key.parent { _same_step(want, steps[i]) }
-	_same_step(any_key.step, steps[n])
-	not steps[n] in any_key.except
-	x := concat("/", array.concat(array.concat(any_key.parent, [any_key.step]), array.slice(steps, n + 1, count(steps))))
-}
-
-_same_step(want, step) if want == step
-
-_same_step(want, step) if {
-	startswith(want, "*")
-	not startswith(step, "@")
-}
-
-# "**" in a pattern: the rules read that key at any depth
-_any_depth_patterns(p) := {x |
-	some i, k in p
-	k in _any_depth_keys
-	x := concat("/", array.concat(["**"], _steps(array.slice(p, i, count(p)))))
-}
-
-# the kind of a value; null, false and "" have none and are never readable
-_kind(x) := "flag" if x == [null]
-
-_kind(x) := "list" if {
-	is_array(x)
-	x != [null]
-	count(x) > 0
-}
-
-_kind(x) := "empty list" if x == []
-
-_kind(x) := "object" if {
-	is_object(x)
-	count(x) > 0
-}
-
-_kind(x) := "empty object" if x == {}
-
-_kind(x) := "string" if {
-	is_string(x)
-	x != ""
-}
-
-_kind(x) := "number" if is_number(x)
-
-_kind(x) := "true" if x == true
-
+# the usual case first: a value of a kind the rules read, with its identifier where they need one
 _readable_at(pattern, x) if {
-	_kind(x) in _read_shapes[pattern]
+	not x in _special_values
+	type_name(x) in _read_shapes[pattern]
 	not _unnamed(pattern, x)
 	not _empty_row(pattern, x)
 }
 
+_readable_at(pattern, x) if _special_kinds[json.marshal(x)] in _read_shapes[pattern]
+
+# Values whose type does not say what they are: [null] is Junos' statement without a value, {} and [] hold nothing, and the
+# simplified form writes a statement without a value as true. Null, false and "" are never readable.
+_special_values := {null, false, true, "", [null], [], {}}
+
+_special_kinds := {"[null]": "flag", "[]": "empty array", "{}": "empty object", "true": "true"}
+
 # an entry the rules find by its identifier (name; list_name or address where the rules read those) must carry one
 _unnamed(pattern, x) if {
-	is_object(x)
 	ids := _entry_identifiers[pattern]
+	is_object(x)
 	count([k | some k in ids; _ident_ok(object.get(x, k, null))]) == 0
 }
 
 # an entry of a list says something besides its "@" attributes
 _empty_row(pattern, x) if {
-	is_object(x)
+	object.keys(x) == {"@"}
 	endswith(pattern, "/0")
-	count([k | some k, _ in x; not startswith(k, "@")]) == 0
 }
 
 _ident_ok(v) if {
@@ -210,31 +160,38 @@ _ident_ok(v) if is_number(v)
 # activation decides whether a statement counts, so at a path the rules read it must be readable: `inactive` a boolean,
 # `active` true. A list of values has one entry per value ("@key": [null, {"comment": "..."}]); the
 # rules read such a list whole, so one switched-off value leaves it unreadable for them.
-_unreadable_paths contains _cfg_path(p) if {
-	some [p, k, v] in _attribute_values
-	some pattern in _patterns(_marked(p, k))
-	not _attribute_ok(pattern, k, v)
-}
-
-_attribute_values := [[p, k, v] |
-	is_object(input.config)
-	walk(input.config, [q, x])
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, pattern, x] in _read_containers
 	is_object(x)
 	some k, v in x
 	startswith(k, "@")
-	p := array.concat(q, [k])
-]
+	some marked in _marked(pattern, k)
+	not _attribute_ok(marked, k, v)
+}
 
-# the statement an attribute object belongs to
-_marked(p, "@") := array.slice(p, 0, count(p) - 1)
+_read_containers := array.concat([[[], "", input.config]], _read_values)
 
-_marked(p, k) := array.concat(array.slice(p, 0, count(p) - 1), [substring(k, 1, -1)]) if k != "@"
+# the pattern of the statement an attribute object belongs to
+_marked(pattern, "@") := {pattern} if pattern != ""
+
+_marked("", k) := {key | key := substring(k, 1, -1); _read_shapes[key]} if k != "@"
+
+_marked(pattern, k) := {x |
+	some step in _steps_for(pattern, substring(k, 1, -1))
+	x := concat("/", [pattern, step])
+	_read_shapes[x]
+} if {
+	k != "@"
+	pattern != ""
+}
+
+_steps_for(pattern, key) := {key} | {step | some step, except in _any_key_steps[pattern]; not key in except}
 
 _attribute_ok(_, _, v) if _markers_ok(v)
 
 _attribute_ok(pattern, k, v) if {
 	k != "@"
-	"list" in _read_shapes[pattern]
+	"array" in _read_shapes[pattern]
 	is_array(v)
 	every e in v { _value_marker_ok(e) }
 }
@@ -273,13 +230,13 @@ _cfg_path(p) := concat(".", [sprintf("%v", [s]) | some s in p])
 # derived from the rules of this module: path -> the kinds of value its readers handle
 _read_shapes := {
 	"chassis": {"empty object", "flag", "object"},
-	"chassis/disk-partition": {"empty list", "list"},
+	"chassis/disk-partition": {"empty array", "array"},
 	"chassis/disk-partition/0": {"object"},
-	"chassis/disk-partition/0/level": {"empty list", "list"},
+	"chassis/disk-partition/0/level": {"empty array", "array"},
 	"chassis/disk-partition/0/level/0": {"object"},
 	"chassis/disk-partition/0/level/0/free-space": {"empty object", "flag", "object"},
 	"chassis/disk-partition/0/level/0/free-space/*/0": {"number", "object", "string"},
-	"chassis/disk-partition/0/level/0/free-space/*": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"chassis/disk-partition/0/level/0/free-space/*": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"chassis/disk-partition/0/level/0/free-space/*!percent": {"number", "string"},
 	"chassis/disk-partition/0/level/0/free-space/percent": {"empty object", "flag", "object", "true"},
 	"chassis/disk-partition/0/level/0/name": {"number", "string"},
@@ -287,21 +244,21 @@ _read_shapes := {
 	"firewall": {"empty object", "flag", "object"},
 	"firewall/family": {"empty object", "flag", "object"},
 	"firewall/family/inet": {"empty object", "flag", "object"},
-	"firewall/family/inet/filter": {"empty list", "list"},
+	"firewall/family/inet/filter": {"empty array", "array"},
 	"firewall/family/inet/filter/0": {"object"},
 	"firewall/family/inet/filter/0/name": {"number", "string"},
 	"firewall/family/inet6": {"empty object", "flag", "object"},
-	"firewall/family/inet6/filter": {"empty list", "list"},
+	"firewall/family/inet6/filter": {"empty array", "array"},
 	"firewall/family/inet6/filter/0": {"object"},
 	"firewall/family/inet6/filter/0/name": {"number", "string"},
-	"firewall/filter": {"empty list", "list"},
+	"firewall/filter": {"empty array", "array"},
 	"firewall/filter/0": {"object"},
 	"firewall/filter/0/name": {"number", "string"},
 	"interfaces": {"empty object", "flag", "object"},
-	"interfaces/interface": {"empty list", "list"},
+	"interfaces/interface": {"empty array", "array"},
 	"interfaces/interface/0": {"object"},
 	"interfaces/interface/0/name": {"number", "string"},
-	"interfaces/interface/0/unit": {"empty list", "list"},
+	"interfaces/interface/0/unit": {"empty array", "array"},
 	"interfaces/interface/0/unit/0": {"object"},
 	"interfaces/interface/0/unit/0/name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family": {"empty object", "flag", "object"},
@@ -309,26 +266,26 @@ _read_shapes := {
 	"interfaces/interface/0/unit/0/family/inet/filter": {"empty object", "flag", "object"},
 	"interfaces/interface/0/unit/0/family/inet/filter/input": {"empty object", "flag", "object", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/input/filter-name": {"string"},
-	"interfaces/interface/0/unit/0/family/inet/filter/input-list": {"empty list", "list", "string"},
+	"interfaces/interface/0/unit/0/family/inet/filter/input-list": {"empty array", "array", "string"},
 	"interfaces/interface/0/unit/0/family/inet/filter/input-list/0": {"string"},
 	"interfaces/interface/0/unit/0/family/inet6": {"empty object", "flag", "object"},
 	"interfaces/interface/0/unit/0/family/inet6/filter": {"empty object", "flag", "object"},
 	"interfaces/interface/0/unit/0/family/inet6/filter/input": {"empty object", "flag", "object", "string"},
 	"interfaces/interface/0/unit/0/family/inet6/filter/input/filter-name": {"string"},
-	"interfaces/interface/0/unit/0/family/inet6/filter/input-list": {"empty list", "list", "string"},
+	"interfaces/interface/0/unit/0/family/inet6/filter/input-list": {"empty array", "array", "string"},
 	"interfaces/interface/0/unit/0/family/inet6/filter/input-list/0": {"string"},
 	"snmp": {"empty object", "flag", "object"},
-	"snmp/community": {"empty list", "list"},
+	"snmp/community": {"empty array", "array"},
 	"snmp/community/0": {"object"},
 	"snmp/community/0/name": {"number", "string"},
 	"snmp/health-monitor": {"empty object", "flag", "object"},
 	"snmp/health-monitor/falling-threshold": {"number", "string"},
 	"snmp/health-monitor/rising-threshold": {"number", "string"},
-	"snmp/trap-group": {"empty list", "list"},
+	"snmp/trap-group": {"empty array", "array"},
 	"snmp/trap-group/0": {"object"},
 	"snmp/trap-group/0/name": {"number", "string"},
 	"snmp/v3": {"empty object", "flag", "object"},
-	"snmp/v3/target-parameters": {"empty list", "list"},
+	"snmp/v3/target-parameters": {"empty array", "array"},
 	"snmp/v3/target-parameters/0": {"object"},
 	"snmp/v3/target-parameters/0/name": {"number", "string"},
 	"snmp/v3/target-parameters/0/parameters": {"empty object", "flag", "object"},
@@ -336,36 +293,36 @@ _read_shapes := {
 	"snmp/v3/target-parameters/0/parameters/security-level": {"string"},
 	"snmp/v3/usm": {"empty object", "flag", "object"},
 	"snmp/v3/usm/local-engine": {"empty object", "flag", "object"},
-	"snmp/v3/usm/local-engine/user": {"empty list", "list"},
+	"snmp/v3/usm/local-engine/user": {"empty array", "array"},
 	"snmp/v3/usm/local-engine/user/0": {"object"},
 	"snmp/v3/usm/local-engine/user/0/name": {"number", "string"},
 	"snmp/v3/usm/local-engine/user/0/authentication-md5/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-md5": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-md5": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-none/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-none": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-none": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-sha/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-sha": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-sha224/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-sha224": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha224": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-sha256/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-sha256": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha256": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-sha384/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-sha384": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha384": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"snmp/v3/usm/local-engine/user/0/authentication-sha512/0": {"number", "object", "string"},
-	"snmp/v3/usm/local-engine/user/0/authentication-sha512": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/local-engine/user/0/authentication-sha512": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"snmp/v3/usm/remote-engine/0": {"number", "object", "string"},
-	"snmp/v3/usm/remote-engine": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"snmp/v3/usm/remote-engine": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system": {"empty object", "flag", "object"},
 	"system/archival": {"empty object", "flag", "object"},
 	"system/archival/configuration": {"empty object", "flag", "object"},
-	"system/archival/configuration/archive-sites": {"empty list", "list"},
+	"system/archival/configuration/archive-sites": {"empty array", "array"},
 	"system/archival/configuration/archive-sites/0": {"object"},
 	"system/archival/configuration/archive-sites/0/name": {"number", "string"},
 	"system/archival/configuration/transfer-on-commit": {"empty object", "flag", "object", "true"},
-	"system/authentication-order": {"empty list", "list", "string"},
+	"system/authentication-order": {"empty array", "array", "string"},
 	"system/authentication-order/0": {"string"},
 	"system/login": {"empty object", "flag", "object"},
-	"system/login/class": {"empty list", "list"},
+	"system/login/class": {"empty array", "array"},
 	"system/login/class/0": {"object"},
 	"system/login/class/0/idle-timeout": {"number", "string"},
 	"system/login/class/0/name": {"number", "string"},
@@ -381,28 +338,28 @@ _read_shapes := {
 	"system/login/retry-options": {"empty object", "flag", "object"},
 	"system/login/retry-options/lockout-period": {"number", "string"},
 	"system/login/retry-options/tries-before-disconnect": {"number", "string"},
-	"system/login/user": {"empty list", "list"},
+	"system/login/user": {"empty array", "array"},
 	"system/login/user/0": {"object"},
 	"system/login/user/0/name": {"number", "string"},
 	"system/login/user/0/authentication": {"empty object", "flag", "object"},
 	"system/login/user/0/authentication/encrypted-password": {"string"},
 	"system/login/user/0/authentication/plain-text-password/0": {"number", "object", "string"},
-	"system/login/user/0/authentication/plain-text-password": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/login/user/0/authentication/plain-text-password": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/login/user/0/authentication/plain-text-password-value/0": {"number", "object", "string"},
-	"system/login/user/0/authentication/plain-text-password-value": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/login/user/0/authentication/plain-text-password-value": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/login/user/0/class": {"string"},
 	"system/ntp": {"empty object", "flag", "object"},
-	"system/ntp/authentication-key": {"empty list", "list"},
+	"system/ntp/authentication-key": {"empty array", "array"},
 	"system/ntp/authentication-key/0": {"object"},
 	"system/ntp/authentication-key/0/name": {"number", "string"},
 	"system/ntp/authentication-key/0/type": {"string"},
-	"system/ntp/server": {"empty list", "list"},
+	"system/ntp/server": {"empty array", "array"},
 	"system/ntp/server/0": {"object"},
 	"system/ntp/server/0/name": {"number", "string"},
 	"system/ntp/server/0/key": {"number", "string"},
-	"system/ntp/trusted-key": {"empty list", "list"},
+	"system/ntp/trusted-key": {"empty array", "array"},
 	"system/ntp/trusted-key/0": {"number", "string"},
-	"system/radius-server": {"empty list", "list"},
+	"system/radius-server": {"empty array", "array"},
 	"system/radius-server/0": {"object"},
 	"system/radius-server/0/name": {"number", "string"},
 	"system/rng": {"empty object", "flag", "object"},
@@ -410,72 +367,72 @@ _read_shapes := {
 	"system/root-authentication": {"empty object", "flag", "object"},
 	"system/root-authentication/encrypted-password": {"string"},
 	"system/root-authentication/plain-text-password/0": {"number", "object", "string"},
-	"system/root-authentication/plain-text-password": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/root-authentication/plain-text-password": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/root-authentication/plain-text-password-value/0": {"number", "object", "string"},
-	"system/root-authentication/plain-text-password-value": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/root-authentication/plain-text-password-value": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services": {"empty object", "flag", "object"},
 	"system/services/finger/0": {"number", "object", "string"},
-	"system/services/finger": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/finger": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/ftp/0": {"number", "object", "string"},
-	"system/services/ftp": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/ftp": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/netconf": {"empty object", "flag", "object"},
 	"system/services/netconf/ssh": {"empty object", "flag", "object"},
 	"system/services/netconf/ssh/connection-limit": {"number", "string"},
 	"system/services/netconf/ssh/rate-limit": {"number", "string"},
 	"system/services/rlogin/0": {"number", "object", "string"},
-	"system/services/rlogin": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/rlogin": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/rsh/0": {"number", "object", "string"},
-	"system/services/rsh": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/rsh": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/ssh": {"empty object", "flag", "object"},
-	"system/services/ssh/ciphers": {"empty list", "list", "string"},
+	"system/services/ssh/ciphers": {"empty array", "array", "string"},
 	"system/services/ssh/ciphers/0": {"string"},
 	"system/services/ssh/connection-limit": {"number", "string"},
-	"system/services/ssh/key-exchange": {"empty list", "list", "string"},
+	"system/services/ssh/key-exchange": {"empty array", "array", "string"},
 	"system/services/ssh/key-exchange/0": {"string"},
-	"system/services/ssh/macs": {"empty list", "list", "string"},
+	"system/services/ssh/macs": {"empty array", "array", "string"},
 	"system/services/ssh/macs/0": {"string"},
-	"system/services/ssh/protocol-version": {"empty list", "list", "string"},
+	"system/services/ssh/protocol-version": {"empty array", "array", "string"},
 	"system/services/ssh/protocol-version/0": {"string"},
 	"system/services/ssh/rate-limit": {"number", "string"},
 	"system/services/ssh/root-login": {"string"},
 	"system/services/telnet/0": {"number", "object", "string"},
-	"system/services/telnet": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/telnet": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/tftp-server/0": {"number", "object", "string"},
-	"system/services/tftp-server": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/tftp-server": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/web-management": {"empty object", "flag", "object"},
 	"system/services/web-management/http/0": {"number", "object", "string"},
-	"system/services/web-management/http": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/web-management/http": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/xnm-clear-text/0": {"number", "object", "string"},
-	"system/services/xnm-clear-text": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/xnm-clear-text": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/syslog": {"empty object", "flag", "object"},
 	"system/syslog/archive": {"empty object", "flag", "object"},
 	"system/syslog/archive/no-world-readable": {"empty object", "flag", "object", "true"},
-	"system/syslog/file": {"empty list", "list"},
+	"system/syslog/file": {"empty array", "array"},
 	"system/syslog/file/0": {"object"},
 	"system/syslog/file/0/name": {"number", "string"},
 	"system/syslog/file/0/archive": {"empty object", "flag", "object"},
 	"system/syslog/file/0/archive/world-readable/0": {"number", "object", "string"},
-	"system/syslog/file/0/archive/world-readable": {"empty object", "flag", "list", "number", "object", "string", "true"},
-	"system/syslog/file/0/contents": {"empty list", "list"},
+	"system/syslog/file/0/archive/world-readable": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/syslog/file/0/contents": {"empty array", "array"},
 	"system/syslog/file/0/contents/0": {"object"},
 	"system/syslog/file/0/contents/0/any": {"empty object", "flag", "object", "true"},
 	"system/syslog/file/0/contents/0/info": {"empty object", "flag", "object", "true"},
 	"system/syslog/file/0/contents/0/name": {"number", "string"},
 	"system/syslog/file/0/structured-data/0": {"number", "object", "string"},
-	"system/syslog/file/0/structured-data": {"empty object", "flag", "list", "number", "object", "string", "true"},
-	"system/syslog/host": {"empty list", "list"},
+	"system/syslog/file/0/structured-data": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"system/syslog/host": {"empty array", "array"},
 	"system/syslog/host/0": {"object"},
-	"system/syslog/host/0/contents": {"empty list", "list"},
+	"system/syslog/host/0/contents": {"empty array", "array"},
 	"system/syslog/host/0/contents/0": {"object"},
 	"system/syslog/host/0/contents/0/any": {"empty object", "flag", "object", "true"},
 	"system/syslog/host/0/contents/0/info": {"empty object", "flag", "object", "true"},
 	"system/syslog/host/0/contents/0/name": {"number", "string"},
 	"system/syslog/host/0/name": {"number", "string"},
 	"system/syslog/host/0/structured-data/0": {"number", "object", "string"},
-	"system/syslog/host/0/structured-data": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/syslog/host/0/structured-data": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/syslog/time-format": {"empty object", "flag", "object"},
 	"system/syslog/time-format/year": {"empty object", "flag", "object", "true"},
-	"system/tacplus-server": {"empty list", "list"},
+	"system/tacplus-server": {"empty array", "array"},
 	"system/tacplus-server/0": {"object"},
 	"system/tacplus-server/0/name": {"number", "string"},
 	"system/time-zone": {"string"},
@@ -496,10 +453,30 @@ _entry_identifiers := {
 	"system/syslog/host/0/contents/0": ["name"],
 }
 
-# objects the rules read under every key, and the keys they read at any depth
-_any_key_parents := [{"parent": ["chassis", "disk-partition", "0", "level", "0", "free-space"], "step": "*!percent", "except": ["percent"]}, {"parent": ["chassis", "disk-partition", "0", "level", "0", "free-space"], "step": "*", "except": []}]
+# objects the rules read under every key: pattern -> {step: the keys it leaves out}
+_any_key_steps := {
+	"chassis/disk-partition/0/level/0/free-space": {"*": [], "*!percent": ["percent"]},
+}
 
-_any_depth_keys := set()
+_level_2 := _below(_level_1)
+
+_level_3 := _below(_level_2)
+
+_level_4 := _below(_level_3)
+
+_level_5 := _below(_level_4)
+
+_level_6 := _below(_level_5)
+
+_level_7 := _below(_level_6)
+
+_level_8 := _below(_level_7)
+
+_level_9 := _below(_level_8)
+
+_level_10 := _below(_level_9)
+
+_read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _level_5, _level_6, _level_7, _level_8, _level_9, _level_10]; some x in level]
 
 _cfg := input.config if is_object(input.config)
 

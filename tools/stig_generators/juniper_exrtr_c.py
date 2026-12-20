@@ -54,26 +54,42 @@ _ex_md5_key_vals := [v |
 	walk(_cfg, [_, o])
 	is_object(o)
 	some e in _ex_md5_entries(object.get(o, ["md5"], []))
-	some v in _ex_md5_key(_ex_key_text(object.get(e, ["key"], [])))
+	some v in _ex_md5_text(e)
 ]
+
+_ex_md5_text(e) := _ex_md5_key(_ex_key_text(object.get(e, ["key"], []))) if is_object(e)
+
+_ex_md5_text(e) := [""] if not is_object(e)
 
 # an md5 entry without a key to judge (also one object with an entry per key id) counts as a key that is not encrypted
 _ex_md5_key(texts) := texts if count(texts) > 0
 
 _ex_md5_key(texts) := [""] if count(texts) == 0
 
-# a key is text; authentication-key is also the keyword of a named list (system ntp), whose entries are other statements
+# a key is text; authentication-key is also the keyword of a named list (system ntp), whose entries are other statements.
+# These readers see every value under these keys, so they judge every kind: what is not text counts as a key that is not
+# encrypted ("")
 _ex_key_text(v) := [v] if is_string(v)
 
 _ex_key_text(v) := [t | some x in v; some t in _ex_key_entry(x)] if is_array(v)
+
+_ex_key_text(v) := [""] if {
+	not is_string(v)
+	not is_array(v)
+}
 
 _ex_key_entry(x) := [x] if is_string(x)
 
 _ex_key_entry(x) := [] if is_object(x)
 
+_ex_key_entry(x) := [""] if {
+	not is_string(x)
+	not is_object(x)
+}
+
 _ex_md5_entries(v) := v if is_array(v)
 
-_ex_md5_entries(v) := [v] if is_object(v)
+_ex_md5_entries(v) := [v] if not is_array(v)
 
 _ex_keys_encrypted if {
 	every v in array.concat(_ex_key_vals, _ex_md5_key_vals) {

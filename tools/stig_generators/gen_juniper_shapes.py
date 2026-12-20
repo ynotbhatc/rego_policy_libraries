@@ -20,8 +20,8 @@ definition of a primitive (PRIMITIVES), and on a path whose readers have no kind
 
 Kinds: object; list; flag ([null], Junos' valueless statement, readable wherever an object is); string (not empty);
 number; true. Null, false, "" and a list inside a list are never readable at a path a rule reads.
-Path patterns: object keys, ROW (0) for any element of a list, "*" for any key of an object, and a leading "**" for "at any
-depth" (a reader that walks the tree).
+Path patterns: object keys, ROW (0) for any element of a list and "*" for any key of an object. A reader that walks the tree
+(a leading "**", "at any depth") has no path to list: it must itself give a result for every kind, which is checked here.
 """
 import itertools
 import json
@@ -634,8 +634,12 @@ class Analysis:
             rows = [k for k in ROW_KEYS if self.identifier(path + (k,), needs)] if path[-1] == ROW or path + (ROW,) in needs or kinds & SCALAR else []
             if rows:
                 kinds = kinds - {"flag", "empty object"}
-            if path != (DEEP,):
-                out[path] = (sorted(kinds), rows)
+            if path[0] == DEEP:                          # no table covers "any depth": the reader must judge every kind itself
+                lacks = (OBJ | SCALAR if path[-1] == ROW else ALL - {"flag"}) - kinds
+                if path != (DEEP,) and path[-1] not in ROW_KEYS and lacks:
+                    raise Unclassified(f"gen_juniper_shapes: the reader of {show(path)} passes over {sorted(lacks)}")
+                continue
+            out[path] = (sorted(kinds), rows)
             if path[-1] == ROW and "object" in kinds and path + ("name",) not in needs:
                 out[path + ("name",)] = (sorted(SCALAR), [])   # no rule reads it, but it says which entry was read
         return out
@@ -664,21 +668,23 @@ MARK = "# __READ_SHAPES__"
 def emit(shapes):
     """the Rego tables of the gate"""
     text = lambda p: json.dumps("/".join(str(s) for s in p))
-    steps = lambda p: json.dumps([str(s) for s in p])
     out = ["# derived from the rules of this module: path -> the kinds of value its readers handle", "_read_shapes := {"]
-    out += [f"\t{text(p)}: {{{', '.join(json.dumps(k) for k in kinds)}}}," for p, (kinds, _) in shapes.items()]
+    array = lambda k: k.replace("list", "array")         # the gate compares with type_name()
+    out += [f"\t{text(p)}: {{{', '.join(json.dumps(array(k)) for k in kinds)}}}," for p, (kinds, _) in shapes.items()]
     out += ["}", "", "# entries that the rules find by an identifier: path -> the keys that can carry it", "_entry_identifiers := {"]
     out += [f"\t{text(p)}: {json.dumps(rows)}," for p, (_, rows) in shapes.items() if rows]
-    parents = set()
+    parents = {}
     for p in shapes:
-        parents |= {p[:i + 1] for i, s in enumerate(p) if wild(s)}
-    if any(wild(p[-2]) for p in parents):                # the gate looks up the last step of a parent literally
-        raise Unclassified("gen_juniper_shapes: every key of every key of one object")
-    depths = sorted({p[1] for p in shapes if p[0] == DEEP})
-    out += ["}", "", "# objects the rules read under every key, and the keys they read at any depth",
-            "_any_key_parents := [" + ", ".join(
-                f'{{"parent": {steps(p[:-1])}, "step": {json.dumps(p[-1])}, "except": {json.dumps(p[-1].split("!")[1:])}}}'
-                for p in sorted(parents, key=str)) + "]", "", "_any_depth_keys := " + ("{" + json.dumps(depths)[1:-1] + "}" if depths else "set()")]
+        for i, s in enumerate(p):
+            if wild(s):
+                parents.setdefault(p[:i], {})[s] = s.split("!")[1:]
+    out += ["}", "", "# objects the rules read under every key: pattern -> {step: the keys it leaves out}", "_any_key_steps := {"]
+    out += [f"\t{text(p)}: {json.dumps(steps)}," for p, steps in sorted(parents.items(), key=str)]
+    depth = max((len(p) for p in shapes), default=1)
+    out += ["}", ""]
+    for n in range(2, depth + 1):
+        out += [f"_level_{n} := _below(_level_{n - 1})", ""]
+    out += ["_read_values := [x | some level in [" + ", ".join(f"_level_{n}" for n in range(1, depth + 1)) + "]; some x in level]"]
     return "\n".join(out)
 
 

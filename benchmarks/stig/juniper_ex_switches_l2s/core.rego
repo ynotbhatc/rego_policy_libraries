@@ -93,123 +93,73 @@ _unreadable_paths contains "config" if {
 _unreadable_paths contains _cfg_path(p) if {
 	some [p, pattern, x] in _read_values
 	not _readable_at(pattern, x)
-	not _valueless(p, x)
 }
 
-# the null of a [null] is judged with its list: the statement is a "flag"
-_valueless(p, null) if object.get(input.config, array.slice(p, 0, count(p) - 1), null) == [null]
+# Every value at a path the rules read, as [path, pattern, value]: found by going down from the configuration one level at
+# a time (_level_1, _level_2 ...), only where _read_shapes has the next step. A pattern is the steps joined with "/", with
+# 0 for any entry of a list and "*" for any key.
+_level_1 := [[[key], key, v] |
+	is_object(input.config)
+	some key, v in input.config
+	_read_shapes[key]
+]
 
-# every value at a path the rules read. A path in the notation of _read_shapes: the steps joined with "/", 0 for any entry
-# of a list
-_read_values := array.concat(
+_below(level) := array.concat(
 	array.concat(
-		[[p, pattern, x] |
-			is_object(input.config)
-			walk(input.config, [p, x])
-			pattern := concat("/", _steps(p))
+		[[array.concat(p, [key]), pattern, v] |
+			some [p, parent, x] in level
+			is_object(x)
+			some key, v in x
+			pattern := concat("/", [parent, key])
 			_read_shapes[pattern]
 		],
-		[[p, pattern, x] |
-			is_object(input.config)
-			some top in {any_key.parent[0] | some any_key in _any_key_parents}
-			walk(input.config[top], [below, x])
-			p := array.concat([top], below)
-			some pattern in _any_key_patterns(_steps(p))
+		[[array.concat(p, [i]), pattern, v] |
+			some [p, parent, x] in level
+			is_array(x)
+			x != [null]
+			pattern := concat("/", [parent, "0"])
 			_read_shapes[pattern]
+			some i, v in x
 		],
 	),
-	[[p, pattern, x] |
-		is_object(input.config)
-		count(_any_depth_keys) > 0
-		walk(input.config, [q, o])
-		is_object(o)
-		some key in _any_depth_keys
-		walk(o[key], [r, x])
-		pattern := concat("/", array.concat(["**", key], _steps(r)))
-		_read_shapes[pattern]
-		p := array.concat(q, array.concat([key], r))
+	[[array.concat(p, [key]), pattern, v] |
+		some [p, parent, x] in level
+		some step, except in _any_key_steps[parent]
+		is_object(x)
+		some key, v in x
+		not startswith(key, "@")
+		not key in except
+		pattern := concat("/", [parent, step])
 	],
 )
 
-_steps(p) := [s | some k in p; s := _step(k)]
-
-_step(s) := s if is_string(s)
-
-_step(s) := "0" if is_number(s)
-
-_patterns(p) := {x | some x in (({concat("/", _steps(p))} | _any_key_patterns(_steps(p))) | _any_depth_patterns(p)); _read_shapes[x]}
-
-# "*" in a pattern: the rules read every key of that object (not its "@" attributes)
-_any_key_patterns(steps) := {x |
-	some any_key in _any_key_parents
-	n := count(any_key.parent)
-	steps[n - 1] == any_key.parent[n - 1]
-	count(steps) > n
-	every i, want in any_key.parent { _same_step(want, steps[i]) }
-	_same_step(any_key.step, steps[n])
-	not steps[n] in any_key.except
-	x := concat("/", array.concat(array.concat(any_key.parent, [any_key.step]), array.slice(steps, n + 1, count(steps))))
-}
-
-_same_step(want, step) if want == step
-
-_same_step(want, step) if {
-	startswith(want, "*")
-	not startswith(step, "@")
-}
-
-# "**" in a pattern: the rules read that key at any depth
-_any_depth_patterns(p) := {x |
-	some i, k in p
-	k in _any_depth_keys
-	x := concat("/", array.concat(["**"], _steps(array.slice(p, i, count(p)))))
-}
-
-# the kind of a value; null, false and "" have none and are never readable
-_kind(x) := "flag" if x == [null]
-
-_kind(x) := "list" if {
-	is_array(x)
-	x != [null]
-	count(x) > 0
-}
-
-_kind(x) := "empty list" if x == []
-
-_kind(x) := "object" if {
-	is_object(x)
-	count(x) > 0
-}
-
-_kind(x) := "empty object" if x == {}
-
-_kind(x) := "string" if {
-	is_string(x)
-	x != ""
-}
-
-_kind(x) := "number" if is_number(x)
-
-_kind(x) := "true" if x == true
-
+# the usual case first: a value of a kind the rules read, with its identifier where they need one
 _readable_at(pattern, x) if {
-	_kind(x) in _read_shapes[pattern]
+	not x in _special_values
+	type_name(x) in _read_shapes[pattern]
 	not _unnamed(pattern, x)
 	not _empty_row(pattern, x)
 }
 
+_readable_at(pattern, x) if _special_kinds[json.marshal(x)] in _read_shapes[pattern]
+
+# Values whose type does not say what they are: [null] is Junos' statement without a value, {} and [] hold nothing, and the
+# simplified form writes a statement without a value as true. Null, false and "" are never readable.
+_special_values := {null, false, true, "", [null], [], {}}
+
+_special_kinds := {"[null]": "flag", "[]": "empty array", "{}": "empty object", "true": "true"}
+
 # an entry the rules find by its identifier (name; list_name or address where the rules read those) must carry one
 _unnamed(pattern, x) if {
-	is_object(x)
 	ids := _entry_identifiers[pattern]
+	is_object(x)
 	count([k | some k in ids; _ident_ok(object.get(x, k, null))]) == 0
 }
 
 # an entry of a list says something besides its "@" attributes
 _empty_row(pattern, x) if {
-	is_object(x)
+	object.keys(x) == {"@"}
 	endswith(pattern, "/0")
-	count([k | some k, _ in x; not startswith(k, "@")]) == 0
 }
 
 _ident_ok(v) if {
@@ -223,31 +173,38 @@ _ident_ok(v) if is_number(v)
 # activation decides whether a statement counts, so at a path the rules read it must be readable: `inactive` a boolean,
 # `active` true. A list of values has one entry per value ("@key": [null, {"comment": "..."}]); the
 # rules read such a list whole, so one switched-off value leaves it unreadable for them.
-_unreadable_paths contains _cfg_path(p) if {
-	some [p, k, v] in _attribute_values
-	some pattern in _patterns(_marked(p, k))
-	not _attribute_ok(pattern, k, v)
-}
-
-_attribute_values := [[p, k, v] |
-	is_object(input.config)
-	walk(input.config, [q, x])
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, pattern, x] in _read_containers
 	is_object(x)
 	some k, v in x
 	startswith(k, "@")
-	p := array.concat(q, [k])
-]
+	some marked in _marked(pattern, k)
+	not _attribute_ok(marked, k, v)
+}
 
-# the statement an attribute object belongs to
-_marked(p, "@") := array.slice(p, 0, count(p) - 1)
+_read_containers := array.concat([[[], "", input.config]], _read_values)
 
-_marked(p, k) := array.concat(array.slice(p, 0, count(p) - 1), [substring(k, 1, -1)]) if k != "@"
+# the pattern of the statement an attribute object belongs to
+_marked(pattern, "@") := {pattern} if pattern != ""
+
+_marked("", k) := {key | key := substring(k, 1, -1); _read_shapes[key]} if k != "@"
+
+_marked(pattern, k) := {x |
+	some step in _steps_for(pattern, substring(k, 1, -1))
+	x := concat("/", [pattern, step])
+	_read_shapes[x]
+} if {
+	k != "@"
+	pattern != ""
+}
+
+_steps_for(pattern, key) := {key} | {step | some step, except in _any_key_steps[pattern]; not key in except}
 
 _attribute_ok(_, _, v) if _markers_ok(v)
 
 _attribute_ok(pattern, k, v) if {
 	k != "@"
-	"list" in _read_shapes[pattern]
+	"array" in _read_shapes[pattern]
 	is_array(v)
 	every e in v { _value_marker_ok(e) }
 }
@@ -286,70 +243,70 @@ _cfg_path(p) := concat(".", [sprintf("%v", [s]) | some s in p])
 # derived from the rules of this module: path -> the kinds of value its readers handle
 _read_shapes := {
 	"access": {"empty object", "flag", "object"},
-	"access/profile": {"empty list", "list"},
+	"access/profile": {"empty array", "array"},
 	"access/profile/0": {"object"},
 	"access/profile/0/name": {"number", "string"},
 	"access/profile/0/radius": {"empty object", "flag", "object"},
-	"access/profile/0/radius/authentication-server": {"empty list", "list", "string"},
+	"access/profile/0/radius/authentication-server": {"empty array", "array", "string"},
 	"access/profile/0/radius/authentication-server/0": {"string"},
-	"access/profile/0/radius-server": {"empty list", "list"},
+	"access/profile/0/radius-server": {"empty array", "array"},
 	"access/profile/0/radius-server/0": {"object"},
 	"access/profile/0/radius-server/0/name": {"number", "string"},
-	"access/radius-server": {"empty list", "list"},
+	"access/radius-server": {"empty array", "array"},
 	"access/radius-server/0": {"object"},
 	"access/radius-server/0/name": {"number", "string"},
 	"class-of-service": {"empty object", "flag", "object"},
-	"class-of-service/interfaces": {"empty list", "empty object", "list", "object"},
+	"class-of-service/interfaces": {"empty array", "empty object", "array", "object"},
 	"class-of-service/interfaces/0": {"object"},
 	"class-of-service/interfaces/0/name": {"number", "string"},
 	"class-of-service/interfaces/0/scheduler-map": {"string"},
-	"class-of-service/interfaces/interface": {"empty list", "list"},
+	"class-of-service/interfaces/interface": {"empty array", "array"},
 	"class-of-service/interfaces/interface/0": {"object"},
 	"class-of-service/interfaces/interface/0/name": {"number", "string"},
 	"class-of-service/interfaces/interface/0/scheduler-map": {"string"},
-	"class-of-service/scheduler-maps": {"empty list", "list"},
+	"class-of-service/scheduler-maps": {"empty array", "array"},
 	"class-of-service/scheduler-maps/0": {"object"},
 	"class-of-service/scheduler-maps/0/name": {"number", "string"},
-	"class-of-service/schedulers": {"empty list", "list"},
+	"class-of-service/schedulers": {"empty array", "array"},
 	"class-of-service/schedulers/0": {"object"},
 	"class-of-service/schedulers/0/name": {"number", "string"},
 	"forwarding-options": {"empty object", "flag", "object"},
-	"forwarding-options/analyzer": {"empty list", "list"},
+	"forwarding-options/analyzer": {"empty array", "array"},
 	"forwarding-options/analyzer/0": {"object"},
 	"forwarding-options/analyzer/0/name": {"number", "string"},
 	"forwarding-options/analyzer/0/input": {"empty object", "flag", "object"},
 	"forwarding-options/analyzer/0/input/egress": {"empty object", "flag", "object"},
 	"forwarding-options/analyzer/0/input/egress/interface/0": {"number", "object", "string"},
-	"forwarding-options/analyzer/0/input/egress/interface": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"forwarding-options/analyzer/0/input/egress/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"forwarding-options/analyzer/0/input/ingress": {"empty object", "flag", "object"},
 	"forwarding-options/analyzer/0/input/ingress/interface/0": {"number", "object", "string"},
-	"forwarding-options/analyzer/0/input/ingress/interface": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"forwarding-options/analyzer/0/input/ingress/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"forwarding-options/analyzer/0/output": {"empty object", "flag", "object"},
 	"forwarding-options/analyzer/0/output/interface/0": {"number", "object", "string"},
-	"forwarding-options/analyzer/0/output/interface": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"forwarding-options/analyzer/0/output/interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"forwarding-options/analyzer/0/output/vlan/0": {"number", "object", "string"},
-	"forwarding-options/analyzer/0/output/vlan": {"empty object", "flag", "list", "number", "object", "string", "true"},
-	"forwarding-options/storm-control-profiles": {"empty list", "list"},
+	"forwarding-options/analyzer/0/output/vlan": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"forwarding-options/storm-control-profiles": {"empty array", "array"},
 	"forwarding-options/storm-control-profiles/0": {"object"},
 	"forwarding-options/storm-control-profiles/0/all": {"empty object", "flag", "object"},
 	"forwarding-options/storm-control-profiles/0/all/bandwidth-level": {"number", "string"},
 	"forwarding-options/storm-control-profiles/0/all/bandwidth-percentage": {"number", "string"},
 	"forwarding-options/storm-control-profiles/0/all/no-broadcast/0": {"number", "object", "string"},
-	"forwarding-options/storm-control-profiles/0/all/no-broadcast": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"forwarding-options/storm-control-profiles/0/all/no-broadcast": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"forwarding-options/storm-control-profiles/0/name": {"number", "string"},
 	"interfaces": {"empty object", "flag", "object"},
-	"interfaces/interface": {"empty list", "list"},
+	"interfaces/interface": {"empty array", "array"},
 	"interfaces/interface/0": {"object"},
 	"interfaces/interface/0/disable": {"empty object", "flag", "object", "true"},
 	"interfaces/interface/0/ether-options": {"empty object", "flag", "object"},
 	"interfaces/interface/0/ether-options/802.3ad": {"empty object", "flag", "object", "string"},
 	"interfaces/interface/0/ether-options/802.3ad/bundle": {"string"},
-	"interfaces/interface/0/member": {"empty list", "list"},
+	"interfaces/interface/0/member": {"empty array", "array"},
 	"interfaces/interface/0/member/0": {"object"},
 	"interfaces/interface/0/member/0/name": {"number", "string"},
 	"interfaces/interface/0/name": {"number", "string"},
 	"interfaces/interface/0/native-vlan-id": {"number", "string"},
-	"interfaces/interface/0/unit": {"empty list", "list"},
+	"interfaces/interface/0/unit": {"empty array", "array"},
 	"interfaces/interface/0/unit/0": {"object"},
 	"interfaces/interface/0/unit/0/name": {"number", "string"},
 	"interfaces/interface/0/unit/0/family": {"empty object", "flag", "object"},
@@ -358,20 +315,20 @@ _read_shapes := {
 	"interfaces/interface/0/unit/0/family/ethernet-switching/port-mode": {"string"},
 	"interfaces/interface/0/unit/0/family/ethernet-switching/storm-control": {"string"},
 	"interfaces/interface/0/unit/0/family/ethernet-switching/vlan": {"empty object", "flag", "object"},
-	"interfaces/interface/0/unit/0/family/ethernet-switching/vlan/members": {"empty list", "list", "number", "string"},
+	"interfaces/interface/0/unit/0/family/ethernet-switching/vlan/members": {"empty array", "array", "number", "string"},
 	"interfaces/interface/0/unit/0/family/ethernet-switching/vlan/members/0": {"number", "string"},
-	"interfaces/interface-range": {"empty list", "list"},
+	"interfaces/interface-range": {"empty array", "array"},
 	"interfaces/interface-range/0": {"object"},
 	"interfaces/interface-range/0/disable": {"empty object", "flag", "object", "true"},
 	"interfaces/interface-range/0/ether-options": {"empty object", "flag", "object"},
 	"interfaces/interface-range/0/ether-options/802.3ad": {"empty object", "flag", "object", "string"},
 	"interfaces/interface-range/0/ether-options/802.3ad/bundle": {"string"},
-	"interfaces/interface-range/0/member": {"empty list", "list"},
+	"interfaces/interface-range/0/member": {"empty array", "array"},
 	"interfaces/interface-range/0/member/0": {"object"},
 	"interfaces/interface-range/0/member/0/name": {"number", "string"},
 	"interfaces/interface-range/0/name": {"number", "string"},
 	"interfaces/interface-range/0/native-vlan-id": {"number", "string"},
-	"interfaces/interface-range/0/unit": {"empty list", "list"},
+	"interfaces/interface-range/0/unit": {"empty array", "array"},
 	"interfaces/interface-range/0/unit/0": {"object"},
 	"interfaces/interface-range/0/unit/0/name": {"number", "string"},
 	"interfaces/interface-range/0/unit/0/family": {"empty object", "flag", "object"},
@@ -380,116 +337,116 @@ _read_shapes := {
 	"interfaces/interface-range/0/unit/0/family/ethernet-switching/port-mode": {"string"},
 	"interfaces/interface-range/0/unit/0/family/ethernet-switching/storm-control": {"string"},
 	"interfaces/interface-range/0/unit/0/family/ethernet-switching/vlan": {"empty object", "flag", "object"},
-	"interfaces/interface-range/0/unit/0/family/ethernet-switching/vlan/members": {"empty list", "list", "number", "string"},
+	"interfaces/interface-range/0/unit/0/family/ethernet-switching/vlan/members": {"empty array", "array", "number", "string"},
 	"interfaces/interface-range/0/unit/0/family/ethernet-switching/vlan/members/0": {"number", "string"},
 	"protocols": {"empty object", "flag", "object"},
 	"protocols/dot1x": {"empty object", "flag", "object"},
 	"protocols/dot1x/authenticator": {"empty object", "flag", "object"},
 	"protocols/dot1x/authenticator/authentication-profile-name": {"string"},
-	"protocols/dot1x/authenticator/interface": {"empty list", "list"},
+	"protocols/dot1x/authenticator/interface": {"empty array", "array"},
 	"protocols/dot1x/authenticator/interface/0": {"object"},
 	"protocols/dot1x/authenticator/interface/0/name": {"number", "string"},
-	"protocols/dot1x/authenticator/static": {"empty list", "list"},
+	"protocols/dot1x/authenticator/static": {"empty array", "array"},
 	"protocols/dot1x/authenticator/static/0": {"object"},
 	"protocols/dot1x/authenticator/static/0/name": {"number", "string"},
 	"protocols/dot1x/authenticator/static/0/interface": {"string"},
 	"protocols/igmp-snooping": {"empty object", "flag", "object"},
-	"protocols/igmp-snooping/vlan": {"empty list", "list"},
+	"protocols/igmp-snooping/vlan": {"empty array", "array"},
 	"protocols/igmp-snooping/vlan/0": {"object"},
 	"protocols/igmp-snooping/vlan/0/name": {"number", "string"},
 	"protocols/mld-snooping": {"empty object", "flag", "object"},
-	"protocols/mld-snooping/vlan": {"empty list", "list"},
+	"protocols/mld-snooping/vlan": {"empty array", "array"},
 	"protocols/mld-snooping/vlan/0": {"object"},
 	"protocols/mld-snooping/vlan/0/name": {"number", "string"},
 	"protocols/mstp": {"empty object", "flag", "object"},
 	"protocols/mstp/bpdu-block-on-edge": {"empty object", "flag", "object", "true"},
-	"protocols/mstp/interface": {"empty list", "list"},
+	"protocols/mstp/interface": {"empty array", "array"},
 	"protocols/mstp/interface/0": {"object"},
 	"protocols/mstp/interface/0/bpdu-timeout-action": {"empty object", "flag", "object"},
 	"protocols/mstp/interface/0/bpdu-timeout-action/block/0": {"number", "object", "string"},
-	"protocols/mstp/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/mstp/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/mstp/interface/0/edge/0": {"number", "object", "string"},
-	"protocols/mstp/interface/0/edge": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/mstp/interface/0/edge": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/mstp/interface/0/name": {"number", "string"},
 	"protocols/mstp/interface/0/no-root-port/0": {"number", "object", "string"},
-	"protocols/mstp/interface/0/no-root-port": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/mstp/interface/0/no-root-port": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/mvrp/0": {"number", "object", "string"},
-	"protocols/mvrp": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/mvrp": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/oam": {"empty object", "flag", "object"},
 	"protocols/oam/ethernet": {"empty object", "flag", "object"},
 	"protocols/oam/ethernet/link-fault-management": {"empty object", "flag", "object"},
-	"protocols/oam/ethernet/link-fault-management/interface": {"empty list", "list"},
+	"protocols/oam/ethernet/link-fault-management/interface": {"empty array", "array"},
 	"protocols/oam/ethernet/link-fault-management/interface/0": {"object"},
 	"protocols/oam/ethernet/link-fault-management/interface/0/name": {"number", "string"},
 	"protocols/rstp": {"empty object", "flag", "object"},
 	"protocols/rstp/bpdu-block-on-edge": {"empty object", "flag", "object", "true"},
-	"protocols/rstp/interface": {"empty list", "list"},
+	"protocols/rstp/interface": {"empty array", "array"},
 	"protocols/rstp/interface/0": {"object"},
 	"protocols/rstp/interface/0/bpdu-timeout-action": {"empty object", "flag", "object"},
 	"protocols/rstp/interface/0/bpdu-timeout-action/block/0": {"number", "object", "string"},
-	"protocols/rstp/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/rstp/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/rstp/interface/0/edge/0": {"number", "object", "string"},
-	"protocols/rstp/interface/0/edge": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/rstp/interface/0/edge": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/rstp/interface/0/name": {"number", "string"},
 	"protocols/rstp/interface/0/no-root-port/0": {"number", "object", "string"},
-	"protocols/rstp/interface/0/no-root-port": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/rstp/interface/0/no-root-port": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/vstp": {"empty object", "flag", "object"},
 	"protocols/vstp/bpdu-block-on-edge": {"empty object", "flag", "object", "true"},
-	"protocols/vstp/interface": {"empty list", "list"},
+	"protocols/vstp/interface": {"empty array", "array"},
 	"protocols/vstp/interface/0": {"object"},
 	"protocols/vstp/interface/0/bpdu-timeout-action": {"empty object", "flag", "object"},
 	"protocols/vstp/interface/0/bpdu-timeout-action/block/0": {"number", "object", "string"},
-	"protocols/vstp/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/vstp/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/vstp/interface/0/edge/0": {"number", "object", "string"},
-	"protocols/vstp/interface/0/edge": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/vstp/interface/0/edge": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/vstp/interface/0/name": {"number", "string"},
 	"protocols/vstp/interface/0/no-root-port/0": {"number", "object", "string"},
-	"protocols/vstp/interface/0/no-root-port": {"empty object", "flag", "list", "number", "object", "string", "true"},
-	"protocols/vstp/vlan": {"empty list", "list"},
+	"protocols/vstp/interface/0/no-root-port": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"protocols/vstp/vlan": {"empty array", "array"},
 	"protocols/vstp/vlan/0": {"object"},
 	"protocols/vstp/vlan/0/name": {"number", "string"},
-	"protocols/vstp/vlan/0/interface": {"empty list", "list"},
+	"protocols/vstp/vlan/0/interface": {"empty array", "array"},
 	"protocols/vstp/vlan/0/interface/0": {"object"},
 	"protocols/vstp/vlan/0/interface/0/bpdu-timeout-action": {"empty object", "flag", "object"},
 	"protocols/vstp/vlan/0/interface/0/bpdu-timeout-action/block/0": {"number", "object", "string"},
-	"protocols/vstp/vlan/0/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/vstp/vlan/0/interface/0/bpdu-timeout-action/block": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/vstp/vlan/0/interface/0/edge/0": {"number", "object", "string"},
-	"protocols/vstp/vlan/0/interface/0/edge": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/vstp/vlan/0/interface/0/edge": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"protocols/vstp/vlan/0/interface/0/name": {"number", "string"},
 	"protocols/vstp/vlan/0/interface/0/no-root-port/0": {"number", "object", "string"},
-	"protocols/vstp/vlan/0/interface/0/no-root-port": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"protocols/vstp/vlan/0/interface/0/no-root-port": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system": {"empty object", "flag", "object"},
 	"system/services": {"empty object", "flag", "object"},
 	"system/services/finger/0": {"number", "object", "string"},
-	"system/services/finger": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/finger": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/ftp/0": {"number", "object", "string"},
-	"system/services/ftp": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/ftp": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/rest": {"empty object", "flag", "object"},
 	"system/services/rest/http/0": {"number", "object", "string"},
-	"system/services/rest/http": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/rest/http": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/rlogin/0": {"number", "object", "string"},
-	"system/services/rlogin": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/rlogin": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/telnet/0": {"number", "object", "string"},
-	"system/services/telnet": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/telnet": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/tftp/0": {"number", "object", "string"},
-	"system/services/tftp": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/tftp": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/tftp-server/0": {"number", "object", "string"},
-	"system/services/tftp-server": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/tftp-server": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/web-management/0": {"number", "object", "string"},
-	"system/services/web-management": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/web-management": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"system/services/xnm-clear-text/0": {"number", "object", "string"},
-	"system/services/xnm-clear-text": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"system/services/xnm-clear-text": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"vlans": {"empty object", "flag", "object"},
-	"vlans/vlan": {"empty list", "list"},
+	"vlans/vlan": {"empty array", "array"},
 	"vlans/vlan/0": {"object"},
 	"vlans/vlan/0/forwarding-options": {"empty object", "flag", "object"},
 	"vlans/vlan/0/forwarding-options/dhcp-security": {"empty object", "flag", "object"},
 	"vlans/vlan/0/forwarding-options/dhcp-security/arp-inspection/0": {"number", "object", "string"},
-	"vlans/vlan/0/forwarding-options/dhcp-security/arp-inspection": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"vlans/vlan/0/forwarding-options/dhcp-security/arp-inspection": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"vlans/vlan/0/forwarding-options/dhcp-security/ip-source-guard/0": {"number", "object", "string"},
-	"vlans/vlan/0/forwarding-options/dhcp-security/ip-source-guard": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"vlans/vlan/0/forwarding-options/dhcp-security/ip-source-guard": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"vlans/vlan/0/l3-interface/0": {"number", "object", "string"},
-	"vlans/vlan/0/l3-interface": {"empty object", "flag", "list", "number", "object", "string", "true"},
+	"vlans/vlan/0/l3-interface": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"vlans/vlan/0/name": {"number", "string"},
 	"vlans/vlan/0/vlan-id": {"number", "string"},
 }
@@ -513,10 +470,28 @@ _entry_identifiers := {
 	"vlans/vlan/0": ["name"],
 }
 
-# objects the rules read under every key, and the keys they read at any depth
-_any_key_parents := []
+# objects the rules read under every key: pattern -> {step: the keys it leaves out}
+_any_key_steps := {}
 
-_any_depth_keys := set()
+_level_2 := _below(_level_1)
+
+_level_3 := _below(_level_2)
+
+_level_4 := _below(_level_3)
+
+_level_5 := _below(_level_4)
+
+_level_6 := _below(_level_5)
+
+_level_7 := _below(_level_6)
+
+_level_8 := _below(_level_7)
+
+_level_9 := _below(_level_8)
+
+_level_10 := _below(_level_9)
+
+_read_values := [x | some level in [_level_1, _level_2, _level_3, _level_4, _level_5, _level_6, _level_7, _level_8, _level_9, _level_10]; some x in level]
 
 _cfg := input.config if is_object(input.config)
 

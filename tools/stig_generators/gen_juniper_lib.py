@@ -307,121 +307,73 @@ _unreadable_paths contains "config" if {
 _unreadable_paths contains _cfg_path(p) if {
 	some [p, pattern, x] in _read_values
 	not _readable_at(pattern, x)
-	not _valueless(p, x)
 }
 
-# the null of a [null] is judged with its list: the statement is a "flag"
-_valueless(p, null) if object.get(input.config, array.slice(p, 0, count(p) - 1), null) == [null]
+# Every value at a path the rules read, as [path, pattern, value]: found by going down from the configuration one level at
+# a time (_level_1, _level_2 ...), only where _read_shapes has the next step. A pattern is the steps joined with "/", with
+# 0 for any entry of a list and "*" for any key.
+_level_1 := [[[key], key, v] |
+	is_object(input.config)
+	some key, v in input.config
+	_read_shapes[key]
+]
 
-# every value at a path the rules read. A path in the notation of _read_shapes: the steps joined with "/", 0 for any entry
-# of a list
-_read_values := array.concat(array.concat(
-	[[p, pattern, x] |
-		is_object(input.config)
-		walk(input.config, [p, x])
-		pattern := concat("/", _steps(p))
-		_read_shapes[pattern]
-	],
-	[[p, pattern, x] |
-		is_object(input.config)
-		some top in {any_key.parent[0] | some any_key in _any_key_parents}
-		walk(input.config[top], [below, x])
-		p := array.concat([top], below)
-		some pattern in _any_key_patterns(_steps(p))
-		_read_shapes[pattern]
-	],
-), [[p, pattern, x] |
-		is_object(input.config)
-		count(_any_depth_keys) > 0
-		walk(input.config, [q, o])
-		is_object(o)
-		some key in _any_depth_keys
-		walk(o[key], [r, x])
-		pattern := concat("/", array.concat(["**", key], _steps(r)))
-		_read_shapes[pattern]
-		p := array.concat(q, array.concat([key], r))
+_below(level) := array.concat(
+	array.concat(
+		[[array.concat(p, [key]), pattern, v] |
+			some [p, parent, x] in level
+			is_object(x)
+			some key, v in x
+			pattern := concat("/", [parent, key])
+			_read_shapes[pattern]
+		],
+		[[array.concat(p, [i]), pattern, v] |
+			some [p, parent, x] in level
+			is_array(x)
+			x != [null]
+			pattern := concat("/", [parent, "0"])
+			_read_shapes[pattern]
+			some i, v in x
+		],
+	),
+	[[array.concat(p, [key]), pattern, v] |
+		some [p, parent, x] in level
+		some step, except in _any_key_steps[parent]
+		is_object(x)
+		some key, v in x
+		not startswith(key, "@")
+		not key in except
+		pattern := concat("/", [parent, step])
 	],
 )
 
-_steps(p) := [s | some k in p; s := _step(k)]
-
-_step(s) := s if is_string(s)
-
-_step(s) := "0" if is_number(s)
-
-_patterns(p) := {x | some x in {concat("/", _steps(p))} | _any_key_patterns(_steps(p)) | _any_depth_patterns(p); _read_shapes[x]}
-
-# "*" in a pattern: the rules read every key of that object (not its "@" attributes)
-_any_key_patterns(steps) := {x |
-	some any_key in _any_key_parents
-	n := count(any_key.parent)
-	steps[n - 1] == any_key.parent[n - 1]
-	count(steps) > n
-	every i, want in any_key.parent { _same_step(want, steps[i]) }
-	_same_step(any_key.step, steps[n])
-	not steps[n] in any_key["except"]
-	x := concat("/", array.concat(array.concat(any_key.parent, [any_key.step]), array.slice(steps, n + 1, count(steps))))
-}
-
-_same_step(want, step) if want == step
-
-_same_step(want, step) if {
-	startswith(want, "*")
-	not startswith(step, "@")
-}
-
-# "**" in a pattern: the rules read that key at any depth
-_any_depth_patterns(p) := {x |
-	some i, k in p
-	k in _any_depth_keys
-	x := concat("/", array.concat(["**"], _steps(array.slice(p, i, count(p)))))
-}
-
-# the kind of a value; null, false and "" have none and are never readable
-_kind(x) := "flag" if x == [null]
-
-_kind(x) := "list" if {
-	is_array(x)
-	x != [null]
-	count(x) > 0
-}
-
-_kind(x) := "empty list" if x == []
-
-_kind(x) := "object" if {
-	is_object(x)
-	count(x) > 0
-}
-
-_kind(x) := "empty object" if x == {}
-
-_kind(x) := "string" if {
-	is_string(x)
-	x != ""
-}
-
-_kind(x) := "number" if is_number(x)
-
-_kind(x) := "true" if x == true
-
+# the usual case first: a value of a kind the rules read, with its identifier where they need one
 _readable_at(pattern, x) if {
-	_kind(x) in _read_shapes[pattern]
+	not x in _special_values
+	type_name(x) in _read_shapes[pattern]
 	not _unnamed(pattern, x)
 	not _empty_row(pattern, x)
 }
 
+_readable_at(pattern, x) if _special_kinds[json.marshal(x)] in _read_shapes[pattern]
+
+# Values whose type does not say what they are: [null] is Junos' statement without a value, {} and [] hold nothing, and the
+# simplified form writes a statement without a value as true. Null, false and "" are never readable.
+_special_values := {null, false, true, "", [null], [], {}}
+
+_special_kinds := {"[null]": "flag", "[]": "empty array", "{}": "empty object", "true": "true"}
+
 # an entry the rules find by its identifier (name; list_name or address where the rules read those) must carry one
 _unnamed(pattern, x) if {
-	is_object(x)
 	ids := _entry_identifiers[pattern]
+	is_object(x)
 	count([k | some k in ids; _ident_ok(object.get(x, k, null))]) == 0
 }
 
 # an entry of a list says something besides its "@" attributes
 _empty_row(pattern, x) if {
-	is_object(x)
+	object.keys(x) == {"@"}
 	endswith(pattern, "/0")
-	count([k | some k, _ in x; not startswith(k, "@")]) == 0
 }
 
 _ident_ok(v) if {
@@ -435,31 +387,38 @@ _ident_ok(v) if is_number(v)
 # activation decides whether a statement counts, so at a path the rules read it must be readable: `inactive` a boolean,
 # `active` true. A list of values has one entry per value ("@key": [null, {"comment": "..."}]); the
 # rules read such a list whole, so one switched-off value leaves it unreadable for them.
-_unreadable_paths contains _cfg_path(p) if {
-	some [p, k, v] in _attribute_values
-	some pattern in _patterns(_marked(p, k))
-	not _attribute_ok(pattern, k, v)
-}
-
-_attribute_values := [[p, k, v] |
-	is_object(input.config)
-	walk(input.config, [q, x])
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, pattern, x] in _read_containers
 	is_object(x)
 	some k, v in x
 	startswith(k, "@")
-	p := array.concat(q, [k])
-]
+	some marked in _marked(pattern, k)
+	not _attribute_ok(marked, k, v)
+}
 
-# the statement an attribute object belongs to
-_marked(p, "@") := array.slice(p, 0, count(p) - 1)
+_read_containers := array.concat([[[], "", input.config]], _read_values)
 
-_marked(p, k) := array.concat(array.slice(p, 0, count(p) - 1), [substring(k, 1, -1)]) if k != "@"
+# the pattern of the statement an attribute object belongs to
+_marked(pattern, "@") := {pattern} if pattern != ""
+
+_marked("", k) := {key | key := substring(k, 1, -1); _read_shapes[key]} if k != "@"
+
+_marked(pattern, k) := {x |
+	some step in _steps_for(pattern, substring(k, 1, -1))
+	x := concat("/", [pattern, step])
+	_read_shapes[x]
+} if {
+	k != "@"
+	pattern != ""
+}
+
+_steps_for(pattern, key) := {key} | {step | some step, except in _any_key_steps[pattern]; not key in except}
 
 _attribute_ok(_, _, v) if _markers_ok(v)
 
 _attribute_ok(pattern, k, v) if {
 	k != "@"
-	"list" in _read_shapes[pattern]
+	"array" in _read_shapes[pattern]
 	is_array(v)
 	every e in v { _value_marker_ok(e) }
 }
