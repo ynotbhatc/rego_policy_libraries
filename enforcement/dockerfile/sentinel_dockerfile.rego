@@ -51,7 +51,8 @@ import rego.v1
 #   - the instructions must be in file order: the image is what the last build stage makes, so USER and HEALTHCHECK
 #     are read from that stage and from the stages it is built FROM; the last one of each takes effect
 #   - the instruction inside ONBUILD is judged for what it must not do (RUN, ENV, ARG, ADD, COPY, EXPOSE, USER)
-#   - $NAME and ${NAME} in FROM, USER and EXPOSE are replaced by the ARG / ENV value given in the file. One with no
+#   - $NAME, ${NAME} and ${NAME:-default} in FROM, USER, EXPOSE and ADD are replaced by the ARG / ENV value given in
+#     the file, or by the default. One with no
 #     value in the file comes from --build-arg or from the base image: the rule cannot see it and reports that.
 #
 # SENTINEL-DF-008 is listed and has no rule yet.
@@ -119,6 +120,12 @@ _resolved(text) := {d |
 # one variable filled in, per value the file gives it; the text itself when there is none to fill in
 _filled_once(text) := {text} if {
 	not contains(text, "$")
+} else := {replace(text, m[0], value) |
+	# ${NAME:-default}: the value the file gives, else the default
+	some m in array.slice(regex.find_all_string_submatch_n(`\$\{([A-Za-z_][A-Za-z0-9_]*):?-([^{}]*)\}`, text, 1), 0, 1)
+	some value in _value_or_default(m[1], m[2])
+} if {
+	regex.match(`\$\{[A-Za-z_][A-Za-z0-9_]*:?-[^{}]*\}`, text)
 } else := {v |
 	some name, values in _variables
 	_mentions(text, name)
@@ -128,6 +135,17 @@ _filled_once(text) := {text} if {
 	some name, _ in _variables
 	_mentions(text, name)
 } else := {text}
+
+_value_or_default(name, fallback) := {trim(fallback, `"'`)} if {
+	not name in object.keys(_variables)
+} else := {value |
+	some written in _variables[name]
+	value := _first_stated(written, fallback)
+}
+
+_first_stated(written, fallback) := written if {
+	written != ""
+} else := trim(fallback, `"'`)
 
 _mentions(text, name) if regex.match(sprintf(`\$(\{%s\}|%s([^A-Za-z0-9_]|$))`, [name, name]), text)
 
@@ -267,7 +285,7 @@ _user_part(value) := lower(trim(split(value, ":")[0], ` "'`))
 
 _root_user(value) if _user_part(value) in {"root", ""}
 
-_root_user(value) if regex.match(`^0+$`, _user_part(value))
+_root_user(value) if regex.match(`^\+?0+(x0+)?$`, _user_part(value))
 
 # ---------------------------------------------------------------------------
 # SENTINEL-DF-003 — No hardcoded secrets in RUN, ENV, ARG, COPY
@@ -314,15 +332,36 @@ violation_df_003 contains msg if {
 
 # A source whose content is pinned with --checksum (a sha256 for a URL, a commit for a Git repository) is accepted.
 violation_df_004 contains msg if {
-	some add_instr in add_instructions
-	not regex.match(`(^|\s)--checksum=(sha256:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})(\s|$)`, add_instr.value)
-	some word in _words(add_instr.value)
-	src := trim(word, `[]",'`)
+	some [_, src] in _unpinned_sources
 	regex.match(`(?i)^([a-z][a-z0-9+.-]*://|git@)`, src)
 	msg := sprintf(
 		"SENTINEL-DF-004: ADD instruction fetches from URL '%v'. Use COPY for local files. If you need to fetch from a URL, pin the content with ADD --checksum, or use RUN curl/wget and verify a checksum.",
 		[src],
 	)
+}
+
+# a source that starts with a variable may be a URL; inside a path it cannot be
+violation_df_004 contains msg if {
+	some [written, src] in _unpinned_sources
+	startswith(src, "$")
+	msg := sprintf(
+		"SENTINEL-DF-004: ADD '%v' starts with a variable that has no value in this Dockerfile, so it cannot be shown to be a local file. Use COPY for local files, or give the variable a value with ARG.",
+		[written],
+	)
+}
+
+# [source as written, source with the file's variables filled in] of every ADD without a checksum. The last word is
+# the destination.
+_unpinned_sources contains [written, src] if {
+	some add_instr in add_instructions
+	not regex.match(`(^|\s)--checksum=(sha256:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})(\s|$)`, add_instr.value)
+	words := [w |
+		some word in split(replace(concat(" ", _words(add_instr.value)), ",", " "), " ")
+		w := trim(word, `[]"'`)
+		w != ""
+	]
+	some written in array.slice(words, 0, max([1, count(words) - 1]))
+	some src in _resolved(written)
 }
 
 # ---------------------------------------------------------------------------
@@ -415,7 +454,7 @@ violation_df_010 contains msg if {
 	# EXPOSE takes several space-separated tokens, each "port", "port/proto"
 	# or "start-end"; the lowest port of a range is the one that matters.
 	some written in _words(expose_instr.value)
-	some token in _resolved(written)
+	some token in _resolved(trim(written, `"'`))
 	regex.match(`^[0-9]+`, token)
 	port := to_number(regex.find_n(`^[0-9]+`, token, 1)[0])
 	port < 1024
@@ -492,18 +531,67 @@ violation_df_012 contains msg if {
 # SENTINEL-DF-013 — No curl|bash pipe installs
 # ---------------------------------------------------------------------------
 
-# An interpreter that executes what it reads, optionally through sudo, env or a path.
-_interpreter := `(?:(?:sudo|env|exec)\s+(?:-\S+\s+)*)*(?:\S*/)?(?:(?:ba|z|k|da|a|fi)?sh|python[0-9.]*|perl|ruby|node)\b`
+# A download that is executed. The script is read twice: as written, and with every quoted text replaced by one word, so
+# that a ; or | inside a quoted URL does not end the command. Backslash-newline joins lines.
+_executes_download(script) if {
+	some text in _script_readings(script)
+	some pattern in _download_execution_patterns
+	regex.match(pattern, text)
+}
 
-# curl ... | bash, also through a filter in between (curl | tee x | sh); "||" is not a pipe
-_pipes_download_to_shell(script) if regex.match(sprintf(`\b(?:curl|wget)\b[^|;\n]*(?:\|&?[^|;\n]+)*\|&?\s*%s`, [_interpreter]), script)
+_script_readings(script) := {joined, regex.replace(joined, `'[^']*'|"(?:[^"\\]|\\.)*"`, "QUOTED")} if {
+	joined := regex.replace(script, `\\[ \t]*\r?\n`, " ")
+}
 
-# bash <(curl ...), sh -c "$(wget ...)", eval `curl ...`
-_pipes_download_to_shell(script) if regex.match("\\b(?:(?:ba|z|k|da|a|fi)?sh|eval|source)\\b[^|;\n]*(?:<\\(|\\$\\(|`)\\s*(?:curl|wget)\\b", script)
+# What may stand between the pipe and the interpreter: an opening bracket, VAR=value, and commands that run another
+# command, with their options (sudo -u root, timeout 60, nice -n 5).
+_run_prefix := `[({]?[ \t]*(?:(?:[A-Za-z_][A-Za-z0-9_]*=\S*|(?:\S*/)?(?:sudo|doas|env|exec|command|nohup|setsid|time|nice|ionice|stdbuf|timeout)(?:[ \t]+(?:-[ugCpU][ \t]+[A-Za-z0-9_.@#/%:-]+|-s[ \t]+[A-Z][A-Z0-9]*|--(?:user|group|signal|chdir)[ \t]+\S+|-\S+|[0-9][0-9.]*[smhd]?|[A-Za-z_][A-Za-z0-9_]*=\S*))*)[ \t]+)*(?:\S*/)?`
+
+_shell := `(?:ba|z|k|da|a|fi|c|tc)?sh`
+
+# the end of a word; of a command
+_word_end := "(?:$|[\\s;&|<>(){}\"'`])"
+
+_command_end := "[ \\t]*(?:$|[\\n;&|<>(){}\"'`#]|[0-9]>)"
+
+# An interpreter that runs its standard input. A shell always may; the others do so without a script: no -c, -m or -e,
+# and no file name. (curl ... | python3 -m json.tool, | perl -pe ... read the download as data.)
+_stdin_interpreters := [
+	concat("", [_shell, _word_end]),
+	concat("", [`python[0-9.]*(?:[ \t]+(?:-[WX][ \t]+\S+|-[A-Zabd-ln-z]+))*`, _reads_stdin]),
+	concat("", [`(?:perl|ruby)[0-9.]*(?:[ \t]+-[A-DF-Za-df-mo-z0-9]+)*`, _reads_stdin]),
+	concat("", [`node(?:[ \t]+--input-type=\S+)?`, _reads_stdin]),
+	concat("", [`php[0-9.]*(?:[ \t]+-[qnd]\S*)*`, _reads_stdin]),
+	concat("", [`(?:source|\.)[ \t]+/dev/stdin`, _word_end]),
+]
+
+# nothing more, "-" or "--", or the name of standard input
+_reads_stdin := concat("", ["(?:", _command_end, `|[ \t]+(?:--?|/dev/stdin)`, _word_end, ")"])
+
+_download := `(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+|sudo\s+)*(?:\S*/)?(?:curl|wget)\b`
+
+_command_start := "(?:^|[\\s;&|(){}\"'`])"
+
+_any_interpreter := `(?:\S*/)?(?:(?:ba|z|k|da|a|fi|c|tc)?sh|python[0-9.]*|perl|ruby|node|php)`
+
+_download_execution_patterns := array.concat(
+	# curl ... | bash, also through a filter in between (curl | tee x | sh); "||" is not a pipe
+	[concat("", [`\b(?:curl|wget)\b[^|;\n]*(?:\|&?[^|;\n]+)*\|&?[ \t]*`, _run_prefix, "(?:", interpreter, ")"]) | some interpreter in _stdin_interpreters],
+	[
+		# bash <(curl ...), source <(curl ...)
+		concat("", [_command_start, "(?:", _any_interpreter, `|source|\.)(?:[ \t]+-\S+)*[ \t]+<\([ \t]*`, _download]),
+		# bash -c "$(curl ...)", python3 -c "$(curl ...)"
+		concat("", [_command_start, _any_interpreter, `(?:[ \t]+-\S+)*[ \t]+-[A-Za-z]*[ceEr][ \t]+["']?(?:\$\(|`, "`", `)[ \t]*`, _download]),
+		# bash <<< "$(curl ...)"
+		concat("", [_command_start, _any_interpreter, `(?:[ \t]+-\S*)*[ \t]*<<<[ \t]*["']?(?:\$\(|`, "`", `)[ \t]*`, _download]),
+		# eval "$(curl ...)"
+		concat("", [_command_start, `eval[ \t]+["']?(?:\$\(|`, "`", `)[ \t]*`, _download]),
+	],
+)
 
 violation_df_013 contains msg if {
 	some run_instr in run_instructions
-	_pipes_download_to_shell(run_instr.value)
+	_executes_download(run_instr.value)
 	msg := "SENTINEL-DF-013: Unsafe pipe-to-shell install detected in RUN instruction. Never pipe curl/wget output directly to a shell. Download, verify checksum, then execute."
 }
 

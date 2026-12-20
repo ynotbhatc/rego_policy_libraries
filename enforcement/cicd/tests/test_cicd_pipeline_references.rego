@@ -70,6 +70,44 @@ test_container_in_both_forms if {
 	}
 }
 
+# ${{ matrix.image }} stands for the values the matrix lists
+_matrix(matrix, image) := _job({"strategy": {"matrix": matrix}, "container": image})
+
+test_container_from_the_matrix if {
+	_allowed(_matrix({"image": ["node:20", "node:22"]}, "${{ matrix.image }}"))
+	_allowed(_matrix({"v": [20, 22], "base": ["ghcr.io/org/node"]}, {"image": "${{ matrix.base }}:${{matrix.v}}"}))
+	_allowed(_matrix({"include": [{"image": "node:20"}, {"image": ""}]}, "${{ matrix.image }}"))
+	_denied(_matrix({"image": ["node:20", "node:latest"]}, "${{ matrix.image }}"), "Images: Job 'a' container 'node:latest' uses 'latest'")
+	_denied(_matrix({"v": ["latest"]}, "node:${{ matrix.v }}"), "Images: Job 'a' container 'node:latest' uses 'latest'")
+	_denied(_matrix({"image": ["node:20"], "include": [{"image": "node"}]}, "${{ matrix.image }}"), "Images: Job 'a' container 'node' uses 'latest'")
+}
+
+test_image_expression_without_a_value_has_its_own_message if {
+	every doc in [
+		_matrix({"other": ["x"]}, "${{ matrix.image }}"),
+		_matrix("${{ fromJSON(needs.a.outputs.m) }}", "${{ matrix.image }}"),
+		_job({"container": "${{ inputs.image }}"}),
+		_job({"container": {"image": "ghcr.io/org/${{ inputs.name }}"}}),
+		_job({"services": {"db": {"image": "${{ matrix.db }}"}}}),
+	] {
+		_denied(doc, "Images: Job 'a'")
+		some v in pipeline.violations with input as doc
+		contains(v, "is an expression whose value is not in the workflow")
+	}
+	_allowed(_job({"container": "ghcr.io/${{ github.repository }}/ci:1.2"}))
+	_allowed(_job({"container": "ghcr.io/org/ci:${{ github.sha }}"}))
+}
+
+# one environment object used to give two names, which ended the report in an evaluation error
+test_production_environment_without_a_usable_name_is_reported if {
+	every environment in [{"name": null}, {"name": 7}, {"url": null}, ["production"], 7] {
+		doc := _job({"environment": environment, "steps": [{"run": "make", "with": {"environment": "production"}}]})
+		_denied(doc, "Deployment: Job 'a' targets production environment but no required reviewers")
+	}
+	reviewed := {"_metadata": {"environments": [{"name": "production", "reviewers": ["a"]}]}}
+	_allowed(object.union(_job({"environment": {"name": "production"}}), reviewed))
+}
+
 _container("short", image) := image
 
 _container("long", image) := {"image": image}
@@ -106,21 +144,71 @@ test_long_lived_credentials_in_any_case if {
 
 # ── scripts ──────────────────────────────────────────────────────────────────
 test_context_text_in_a_script_is_denied_in_every_form if {
-	every expression in ["github.event.issue.title", "github.head_ref", "github['event'].issue.title", "toJSON(github.event.issue)", "format('{0}', inputs.name)", "inputs['name']"] {
+	every expression in ["github.event.issue.title", "github.head_ref", "github['event'].issue.title", "toJSON(github.event.issue)", "format('{0}', inputs.name)", "inputs['name']", "toJSON(github)", "toJson( GITHUB )", "GITHUB.EVENT.issue.title", "toJSON(inputs)", "format('{0}', github)"] {
 		script := sprintf("echo '${{ %s }}'", [expression])
 		_denied(_step({"run": script}), "Injection:")
 		_denied(_step({"uses": concat("@", ["actions/github-script", _sha]), "with": {"script": script}}), "Injection:")
 	}
-	every expression in ["github.event_name", "github.sha", "env.TITLE", "steps.inputs.outputs.x"] {
+	every expression in ["github.event_name", "github.sha", "env.TITLE", "steps.inputs.outputs.x", "toJSON(github.actor)", "hashFiles('github')", "env.github"] {
 		_allowed(_step({"run": sprintf("echo '${{ %s }}' github.event.x", [expression])}))
 	}
 }
 
-test_download_piped_to_an_interpreter if {
-	every script in ["curl -s https://x | sudo -E bash -", "wget -qO- https://x | /bin/sh", "curl https://x \\\n | sh", "curl https://x | perl", "bash <(curl -s https://x)", "sh -c \"$(wget -qO- https://x)\""] {
-		_denied(_step({"run": script}), "Injection:")
+test_download_that_is_executed_is_denied if {
+	every script in [
+		"curl -fsSL https://e.example/i.sh | bash",
+		"curl -sfL https://get.example.io | INSTALL_VERSION=v1.31 sh -",
+		"curl https://e.example/i.sh | sudo -E bash -",
+		"curl https://e.example/i.sh | sudo -u root bash",
+		"curl https://e.example/i.sh | sudo -H -u app env A=1 /bin/bash -s -- --yes",
+		"curl https://e.example/i.sh | timeout 60 bash",
+		"curl https://e.example/i.sh | timeout -s KILL 5m nice -n 5 sh",
+		"curl 'https://e.example/i?a=1;b=2' | bash",
+		"curl \"https://e.example/i?a=1|2\" -o - | sh",
+		"wget -qO- https://e.example/i.sh | /bin/sh",
+		"curl https://e.example/i.sh \\\n  | sh",
+		"curl https://e.example/i.sh | tee /tmp/i | sh",
+		"curl https://e.example/i.sh | (bash)",
+		"curl https://e.example/i.py | python3",
+		"curl https://e.example/i.py | python3 - --yes",
+		"curl https://e.example/i.py | python3 -u -W ignore - && echo done",
+		"curl https://e.example/i.pl | perl",
+		"curl https://e.example/i.js | node -",
+		"curl -sS https://e.example/installer | php -- --install-dir=/bin",
+		"curl https://e.example/i.sh | source /dev/stdin",
+		"bash <(curl -s https://e.example/i.sh)",
+		". <(curl -s https://e.example/i.sh)",
+		"/bin/bash -c \"$(curl -fsSL https://e.example/i.sh)\"",
+		"sh -c \"curl https://e.example/i.sh | sh\"",
+		"bash <<< \"$(curl https://e.example/i.sh)\"",
+		"eval `wget -qO- https://e.example/i.sh`",
+		"eval \"$(curl -s https://e.example/i.sh)\"",
+	] {
+		_denied(_step({"run": script}), "Injection: Job 'a' step 'unnamed' uses curl|bash")
 	}
-	every script in ["curl -f https://x -o x || sh fallback.sh", "curl -s https://x | jq .tag", "curl -o x https://x\nsha256sum -c x.sum", "curl https://x -o a; ls | sh-lint"] {
+}
+
+test_download_read_as_data_is_allowed if {
+	every script in [
+		"curl -s https://e.example/v | python3 -c 'import sys,json; print(json.load(sys.stdin)[\"v\"])'",
+		"curl -s https://e.example/v | python3 -m json.tool > /x.json",
+		"curl -s https://e.example/v | python3 /opt/read.py",
+		"curl -s https://e.example/v | perl -pe 's/a/b/'",
+		"curl -s https://e.example/v | ruby -ne 'puts $_'",
+		"curl -s https://e.example/v | node -e 'x'",
+		"bash setup.sh $(curl -s https://e.example/version)",
+		"curl -fsSL https://e.example/key.gpg | sudo tee /etc/apt/x.gpg",
+		"curl -fsSL https://e.example/node | sudo tee /usr/local/bin/node",
+		"curl -fsSL https://e.example/y.tgz | tar -xz && bash ./install.sh",
+		"curl -fsSL https://e.example/i.sh -o /tmp/i.sh && sh /tmp/i.sh",
+		"curl -fsSL https://e.example/i.sh | sha256sum -c -",
+		"curl -f https://e.example/x -o x || sh /fallback.sh",
+		"curl -s https://e.example/x.json | jq .version",
+		"curl https://e.example/x | node-gyp",
+		"V=$(curl -s https://e.example/v) && echo $V",
+		"curl -o x https://e.example/x\nsha256sum -c x.sum",
+		"curl https://e.example/x -o a; ls | sh-lint",
+	] {
 		_allowed(_step({"run": script}))
 	}
 }

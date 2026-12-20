@@ -79,6 +79,9 @@ test_variables_in_from_are_filled_in if {
 	_ids(_with_args(["TAG=latest"], "ubi9:${TAG}")) == {"SENTINEL-DF-011"}
 	_ids(_with_args(["TAG"], "ubi9:${TAG}")) == {"SENTINEL-DF-011"}
 	_ids(_with_args([], "ubi9:${TAG:-latest}")) == {"SENTINEL-DF-011"}
+	_ids(_with_args(["TAG=latest"], "ubi9:${TAG:-9.5}")) == {"SENTINEL-DF-011"}
+	_allowed(_with_args([], "ubi9:${TAG:-9.5}"))
+	_allowed(_with_args(["TAG=", "REGISTRY"], "${REGISTRY:-registry.example.com:5000}/ubi9:${TAG:-9.5}"))
 }
 
 # ── stages ───────────────────────────────────────────────────────────────────
@@ -104,12 +107,13 @@ test_last_user_and_healthcheck_take_effect if {
 }
 
 test_user_that_is_root_or_unknown_is_denied if {
-	every user in ["00", "0:1001", "\"root\"", "$APP_UID", "${APP_USER:-app}"] {
+	every user in ["00", "0:1001", "\"root\"", "$APP_UID", "${APP_USER:-root}", "+0", "0x0"] {
 		_ids(_file([["USER", user]])) == {"SENTINEL-DF-002"}
 	}
 	_ids(_file([["ENV", "APP_UID=0"], ["USER", "$APP_UID"]])) == {"SENTINEL-DF-002"}
 	_allowed(_file([["ENV", "APP_UID=1001"], ["USER", "${APP_UID}:0"]]))
 	_allowed(_file([["ENV", "APP_UID 1001"], ["USER", "$APP_UID"]]))
+	_allowed(_file([["USER", "${APP_USER:-app}"]]))
 }
 
 # ── ONBUILD, ADD, COPY, EXPOSE ───────────────────────────────────────────────
@@ -128,6 +132,10 @@ test_add_from_a_remote_source if {
 		_ids(_file([["ADD", value]])) == {"SENTINEL-DF-004"}
 	}
 	_allowed(_file([["ADD", "httpd.conf /etc/"]]))
+	_allowed(_file([["ADD", "dist/${NAME}.tar.gz $APP_HOME/"]]))
+	_ids(_file([["ARG", "URL=https://e.example/x"], ["ADD", "$URL /x"]])) == {"SENTINEL-DF-004"}
+	_ids(_file([["ARG", "URL"], ["ADD", "--chown=1 ${URL}/a /x"]])) == {"SENTINEL-DF-004"}
+	_allowed(_file([["ARG", "JAR=build/app.jar"], ["ADD", "${JAR} /app.jar"]]))
 	_allowed(_file([["ADD", "--checksum=sha256:24454f830cdb571e2c4ad15481119c43b3cafd48dd869a9b2945d1036d1dc68d https://e.example/x /x"]]))
 }
 
@@ -144,24 +152,71 @@ test_setuid_modes if {
 test_exposed_port_from_a_variable if {
 	_ids(_file([["ENV", "PORT=80"], ["EXPOSE", "8080 ${PORT}/tcp"]])) == {"SENTINEL-DF-010"}
 	_allowed(_file([["ENV", "PORT=8080"], ["EXPOSE", "$PORT"]]))
+	_allowed(_file([["EXPOSE", "${PORT:-8080}"]]))
+	_ids(_file([["EXPOSE", "\"80\""]])) == {"SENTINEL-DF-010"}
 	_ids(_file([["EXPOSE", "$PORT"]])) == {"SENTINEL-DF-010"}
 }
 
 # ── RUN ──────────────────────────────────────────────────────────────────────
-test_download_piped_to_an_interpreter_is_denied if {
+test_download_that_is_executed_is_denied if {
 	every script in [
 		"curl -fsSL https://e.example/i.sh | bash",
+		"curl -sfL https://get.example.io | INSTALL_VERSION=v1.31 sh -",
 		"curl https://e.example/i.sh | sudo -E bash -",
+		"curl https://e.example/i.sh | sudo -u root bash",
+		"curl https://e.example/i.sh | sudo -H -u app env A=1 /bin/bash -s -- --yes",
+		"curl https://e.example/i.sh | timeout 60 bash",
+		"curl https://e.example/i.sh | timeout -s KILL 5m nice -n 5 sh",
+		"curl 'https://e.example/i?a=1;b=2' | bash",
+		"curl \"https://e.example/i?a=1|2\" -o - | sh",
 		"wget -qO- https://e.example/i.sh | /bin/sh",
 		"curl https://e.example/i.sh \\\n  | sh",
-		"curl https://e.example/i.py | python3 -",
 		"curl https://e.example/i.sh | tee /tmp/i | sh",
+		"curl https://e.example/i.sh | (bash)",
+		"curl https://e.example/i.py | python3",
+		"curl https://e.example/i.py | python3 - --yes",
+		"curl https://e.example/i.py | python3 -u -W ignore - && echo done",
+		"curl https://e.example/i.pl | perl",
+		"curl https://e.example/i.js | node -",
+		"curl -sS https://e.example/installer | php -- --install-dir=/bin",
+		"curl https://e.example/i.sh | source /dev/stdin",
 		"bash <(curl -s https://e.example/i.sh)",
-		"sh -c \"$(curl -fsSL https://e.example/i.sh)\"",
+		". <(curl -s https://e.example/i.sh)",
+		"/bin/bash -c \"$(curl -fsSL https://e.example/i.sh)\"",
+		"sh -c \"curl https://e.example/i.sh | sh\"",
+		"bash <<< \"$(curl https://e.example/i.sh)\"",
 		"eval `wget -qO- https://e.example/i.sh`",
+		"eval \"$(curl -s https://e.example/i.sh)\"",
 	] {
-		_ids(_file([["RUN", script]])) == {"SENTINEL-DF-013"}
+		count(df.violation_df_013) == 1 with input as _doc([["RUN", script]])
 	}
+	_ids(_file([["RUN", "curl -sfL https://get.example.io | INSTALL_VERSION=v1 sh -"]])) == {"SENTINEL-DF-013"}
+	_ids(_file([["RUN", "[\"/bin/sh\",\"-c\",\"curl https://e.example | bash\"]"]])) == {"SENTINEL-DF-013"}
+	_ids(_file([["RUN", "<<EOF\ncurl https://e.example | bash\nEOF"]])) == {"SENTINEL-DF-013"}
+}
+
+test_download_read_as_data_is_allowed if {
+	every script in [
+		"curl -s https://e.example/v | python3 -c 'import sys,json; print(json.load(sys.stdin)[\"v\"])'",
+		"curl -s https://e.example/v | python3 -m json.tool > /x.json",
+		"curl -s https://e.example/v | python3 /opt/read.py",
+		"curl -s https://e.example/v | perl -pe 's/a/b/'",
+		"curl -s https://e.example/v | ruby -ne 'puts $_'",
+		"curl -s https://e.example/v | node -e 'x'",
+		"bash setup.sh $(curl -s https://e.example/version)",
+		"curl -fsSL https://e.example/key.gpg | sudo tee /etc/apt/x.gpg",
+		"curl -fsSL https://e.example/node | sudo tee /usr/local/bin/node",
+		"curl -fsSL https://e.example/y.tgz | tar -xz && bash ./install.sh",
+		"curl -fsSL https://e.example/i.sh -o /tmp/i.sh && sh /tmp/i.sh",
+		"curl -fsSL https://e.example/i.sh | sha256sum -c -",
+		"curl -f https://e.example/x -o x || sh /fallback.sh",
+		"curl -s https://e.example/x.json | jq .version",
+		"curl https://e.example/x | node-gyp",
+		"V=$(curl -s https://e.example/v) && echo $V",
+	] {
+		count(df.violation_df_013) == 0 with input as _doc([["RUN", script]])
+	}
+	_allowed(_file([["RUN", "curl -s https://e.example/v | python3 -m json.tool"]]))
 }
 
 # The unescaped | in the old patterns made every RUN that holds "curl" or "sh" a finding.

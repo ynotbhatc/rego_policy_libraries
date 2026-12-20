@@ -307,23 +307,66 @@ violations contains sprintf("Injection: Job '%s' step '%s' uses curl|bash/wget|s
 	some step in job.steps
 	step_name := object.get(step, "name", "unnamed")
 	step.run
-	dangerous_pipe_pattern(step.run)
+	_executes_download(step.run)
 }
 
-# An interpreter that executes what it reads, optionally through sudo, env or a path.
-_interpreter := `(?:(?:sudo|env|exec)\s+(?:-\S+\s+)*)*(?:\S*/)?(?:(?:ba|z|k|da|a|fi)?sh|python[0-9.]*|perl|ruby|node)\b`
+# A download that is executed. The script is read twice: as written, and with every quoted text replaced by one word, so
+# that a ; or | inside a quoted URL does not end the command. Backslash-newline joins lines.
+_executes_download(script) if {
+	some text in _script_readings(script)
+	some pattern in _download_execution_patterns
+	regex.match(pattern, text)
+}
 
-# curl ... | bash, also through a filter in between (curl | tee x | sh); "||" is not a pipe
-dangerous_pipe_pattern(script) if {
+_script_readings(script) := {joined, regex.replace(joined, `'[^']*'|"(?:[^"\\]|\\.)*"`, "QUOTED")} if {
 	joined := regex.replace(script, `\\[ \t]*\r?\n`, " ")
-	regex.match(sprintf(`\b(?:curl|wget)\b[^|;\n]*(?:\|&?[^|;\n]+)*\|&?\s*%s`, [_interpreter]), joined)
 }
 
-# bash <(curl ...), sh -c "$(wget ...)", eval `curl ...`
-dangerous_pipe_pattern(script) if {
-	joined := regex.replace(script, `\\[ \t]*\r?\n`, " ")
-	regex.match("\\b(?:(?:ba|z|k|da|a|fi)?sh|eval|source)\\b[^|;\n]*(?:<\\(|\\$\\(|`)\\s*(?:curl|wget)\\b", joined)
-}
+# What may stand between the pipe and the interpreter: an opening bracket, VAR=value, and commands that run another
+# command, with their options (sudo -u root, timeout 60, nice -n 5).
+_run_prefix := `[({]?[ \t]*(?:(?:[A-Za-z_][A-Za-z0-9_]*=\S*|(?:\S*/)?(?:sudo|doas|env|exec|command|nohup|setsid|time|nice|ionice|stdbuf|timeout)(?:[ \t]+(?:-[ugCpU][ \t]+[A-Za-z0-9_.@#/%:-]+|-s[ \t]+[A-Z][A-Z0-9]*|--(?:user|group|signal|chdir)[ \t]+\S+|-\S+|[0-9][0-9.]*[smhd]?|[A-Za-z_][A-Za-z0-9_]*=\S*))*)[ \t]+)*(?:\S*/)?`
+
+_shell := `(?:ba|z|k|da|a|fi|c|tc)?sh`
+
+# the end of a word; of a command
+_word_end := "(?:$|[\\s;&|<>(){}\"'`])"
+
+_command_end := "[ \\t]*(?:$|[\\n;&|<>(){}\"'`#]|[0-9]>)"
+
+# An interpreter that runs its standard input. A shell always may; the others do so without a script: no -c, -m or -e,
+# and no file name. (curl ... | python3 -m json.tool, | perl -pe ... read the download as data.)
+_stdin_interpreters := [
+	concat("", [_shell, _word_end]),
+	concat("", [`python[0-9.]*(?:[ \t]+(?:-[WX][ \t]+\S+|-[A-Zabd-ln-z]+))*`, _reads_stdin]),
+	concat("", [`(?:perl|ruby)[0-9.]*(?:[ \t]+-[A-DF-Za-df-mo-z0-9]+)*`, _reads_stdin]),
+	concat("", [`node(?:[ \t]+--input-type=\S+)?`, _reads_stdin]),
+	concat("", [`php[0-9.]*(?:[ \t]+-[qnd]\S*)*`, _reads_stdin]),
+	concat("", [`(?:source|\.)[ \t]+/dev/stdin`, _word_end]),
+]
+
+# nothing more, "-" or "--", or the name of standard input
+_reads_stdin := concat("", ["(?:", _command_end, `|[ \t]+(?:--?|/dev/stdin)`, _word_end, ")"])
+
+_download := `(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+|sudo\s+)*(?:\S*/)?(?:curl|wget)\b`
+
+_command_start := "(?:^|[\\s;&|(){}\"'`])"
+
+_any_interpreter := `(?:\S*/)?(?:(?:ba|z|k|da|a|fi|c|tc)?sh|python[0-9.]*|perl|ruby|node|php)`
+
+_download_execution_patterns := array.concat(
+	# curl ... | bash, also through a filter in between (curl | tee x | sh); "||" is not a pipe
+	[concat("", [`\b(?:curl|wget)\b[^|;\n]*(?:\|&?[^|;\n]+)*\|&?[ \t]*`, _run_prefix, "(?:", interpreter, ")"]) | some interpreter in _stdin_interpreters],
+	[
+		# bash <(curl ...), source <(curl ...)
+		concat("", [_command_start, "(?:", _any_interpreter, `|source|\.)(?:[ \t]+-\S+)*[ \t]+<\([ \t]*`, _download]),
+		# bash -c "$(curl ...)", python3 -c "$(curl ...)"
+		concat("", [_command_start, _any_interpreter, `(?:[ \t]+-\S+)*[ \t]+-[A-Za-z]*[ceEr][ \t]+["']?(?:\$\(|`, "`", `)[ \t]*`, _download]),
+		# bash <<< "$(curl ...)"
+		concat("", [_command_start, _any_interpreter, `(?:[ \t]+-\S*)*[ \t]*<<<[ \t]*["']?(?:\$\(|`, "`", `)[ \t]*`, _download]),
+		# eval "$(curl ...)"
+		concat("", [_command_start, `eval[ \t]+["']?(?:\$\(|`, "`", `)[ \t]*`, _download]),
+	],
+)
 
 violations contains sprintf("Injection: Job '%s' step '%s' interpolates GitHub context expression into shell run — use env var to avoid script injection", [job_name, step_name]) if {
 	some job_name, job in input.jobs
@@ -331,9 +374,17 @@ violations contains sprintf("Injection: Job '%s' step '%s' interpolates GitHub c
 	step_name := object.get(step, "name", "unnamed")
 	some script in _scripts(step)
 
-	# anywhere in the expression, in dot or index form; github.event_name is set by GitHub and is no free text
-	regex.match(`\$\{\{(?:(?:[^}]|\}[^}])*?[^.\w])?(github\s*\.\s*(event|head_ref|base_ref)\b|github\s*\[|inputs\s*[.\[])`, script)
+	some pattern in _untrusted_context
+	regex.match(pattern, script)
 }
+
+# Text that an outsider can write, anywhere in an expression: a part of github.event, the branch names of a pull request,
+# an input, or the whole github / inputs object (toJSON(github)). Names are not case-sensitive and may be indexed.
+# github.event_name is set by GitHub and is no free text.
+_untrusted_context := [
+	`(?i)\$\{\{(?:(?:[^}]|\}[^}])*?[^.\w])?(?:github\s*\.\s*(?:event|head_ref|base_ref)\b|github\s*\[|inputs\s*[.\[])`,
+	`(?i)\$\{\{(?:(?:[^}]|\}[^}])*?[^.\w])?(?:github|inputs)\s*[),}]`,
+]
 
 # the text a step executes: `run`, and the `script` input of actions/github-script
 _scripts(step) := {script |
@@ -384,27 +435,17 @@ violations contains sprintf("Deployment: Job '%s' targets production environment
 	some job_name, job in input.jobs
 	is_production_deployment(job)
 	job.environment
-	not job.environment.url
+	object.get(job, ["environment", "url"], null) == null
 	not has_required_reviewers(environment_name(job))
 }
 
-# The environment a job targets: `environment: name` or `environment: {name: ...}`.
-environment_name(job) := job.environment if is_string(job.environment)
-
-environment_name(job) := job.environment.name if is_object(job.environment)
-
-# An environment that names nothing (an object without a name, or a value that is neither string nor object) has
-# no reviewers on record. environment_name would be undefined for it, and `not has_required_reviewers(...)` then
-# drops the job from the finding. "" matches no environment, so the job is reported.
-environment_name(job) := "" if {
-	is_object(object.get(job, "environment", null))
-	object.get(job, ["environment", "name"], null) == null
-}
-
-environment_name(job) := "" if {
-	not is_string(object.get(job, "environment", null))
-	not is_object(object.get(job, "environment", null))
-}
+# The environment a job targets: `environment: name` or `environment: {name: ...}`. One that names nothing (an object
+# without a name, or another type) has no reviewers on record: "" matches no environment, so the job is reported.
+environment_name(job) := job.environment if {
+	is_string(job.environment)
+} else := job.environment.name if {
+	is_string(job.environment.name)
+} else := ""
 
 is_production_deployment(job) if {
 	env_name := lower(object.get(job, ["environment", "name"], object.get(job, "environment", "")))
@@ -491,8 +532,54 @@ _job_images contains [job_name, "action", substring(step.uses, count("docker://"
 }
 
 violations contains sprintf("Images: Job '%s' %s '%s' uses 'latest' tag — pin to digest for reproducibility", [job_name, label, image]) if {
-	some [job_name, label, image] in _job_images
+	some [job_name, label, written] in _job_images
+	some image in _image_values(job_name, written)
+	not _image_unknown(image)
 	is_latest_image(image)
+}
+
+violations contains sprintf("Images: Job '%s' %s '%s' is an expression whose value is not in the workflow — its tag cannot be judged; name the image, or list the values in strategy.matrix", [job_name, label, written]) if {
+	some [job_name, label, written] in _job_images
+	some image in _image_values(job_name, written)
+	_image_unknown(image)
+}
+
+# Every image an image text stands for: ${{ matrix.<name> }} is replaced by the values the job's matrix lists for it.
+# "" (a matrix row without a container) is no image.
+_image_values(job_name, written) := {image |
+	some once in _matrix_filled(job_name, written)
+	some image in _matrix_filled(job_name, once)
+	image != ""
+}
+
+_matrix_reference := `\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}`
+
+_matrix_filled(job_name, text) := {replace(text, m[0], sprintf("%v", [value])) |
+	some m in regex.find_all_string_submatch_n(_matrix_reference, text, 1)
+	some value in _matrix_values(job_name, m[1])
+} if {
+	found := regex.find_all_string_submatch_n(_matrix_reference, text, 1)
+	count(_matrix_values(job_name, found[0][1])) > 0
+} else := {text}
+
+# from matrix.<name> and from the rows of matrix.include
+_matrix_values(job_name, name) := {value |
+	matrix := _jobs[job_name].strategy.matrix
+	some value in array.concat(
+		_array_or_empty(object.get(matrix, name, null)),
+		[row[name] | some row in _array_or_empty(object.get(matrix, "include", null))],
+	)
+}
+
+_array_or_empty(v) := v if {
+	is_array(v)
+} else := []
+
+# an expression is left where the name or the missing tag would be: after a tag or digest that is written out it does
+# not matter, and an expression inside the tag (app:${{ github.sha }}) is read as a tag
+_image_unknown(image) if {
+	contains(image, "${{")
+	is_latest_image(regex.replace(image, `\$\{\{.*?\}\}`, "X"))
 }
 
 violations contains sprintf("Evidence: job '%s' has a container that names no image (a string, or a mapping with image) — its image was not evaluated", [job_name]) if {
@@ -517,15 +604,29 @@ is_latest_image(image) if {
 }
 
 violations contains sprintf("Images: Job '%s' service '%s' uses 'latest' tag — pin to digest", [job_name, svc_name]) if {
-	some job_name, job in input.jobs
+	some [job_name, svc_name, written] in _service_images
+	some image in _image_values(job_name, written)
+	not _image_unknown(image)
+	is_latest_image(image)
+}
+
+violations contains sprintf("Images: Job '%s' service '%s' is an expression whose value is not in the workflow — its tag cannot be judged; name the image, or list the values in strategy.matrix", [job_name, svc_name]) if {
+	some [job_name, svc_name, written] in _service_images
+	some image in _image_values(job_name, written)
+	_image_unknown(image)
+}
+
+_service_images contains [job_name, svc_name, svc.image] if {
+	some job_name, job in _jobs
 	some svc_name, svc in object.get(job, "services", {})
-	is_latest_image(object.get(svc, "image", ""))
-	object.get(svc, "image", "") != ""
+	is_string(svc.image)
+	svc.image != ""
 }
 
 violations contains sprintf("Images: Job '%s' %s image '%s' is from unapproved registry", [job_name, label, image]) if {
 	input._metadata.environment == "production"
-	some [job_name, label, image] in _job_images
+	some [job_name, label, written] in _job_images
+	some image in _image_values(job_name, written)
 	not approved_registry(image)
 }
 
