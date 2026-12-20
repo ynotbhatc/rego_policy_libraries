@@ -129,3 +129,78 @@ test_long_message_trailer_at_end_still_found if {
 	}
 	d.approved
 }
+
+# Until 2026-08-29 the approver set carried example.com placeholders, and any of them approved a protected path.
+test_placeholder_approver_is_rejected if {
+	every who in ["john.doe@example.com", "security-team@example.com"] {
+		not git_approval.approved with input as {
+			"commit_message": sprintf("Update policies\n\nApproved-By: %s", [who]),
+			"changed_files": _protected,
+		}
+	}
+}
+
+test_protected_change_with_the_trailer_is_approved if {
+	git_approval.approved with input as {
+		"commit_message": "Update policies\n\nApproved-By: ynotbha@aisle-five.com",
+		"changed_files": ["policies/cis_rhel9/test.rego"],
+	}
+}
+
+test_protected_change_without_a_trailer_needs_approval if {
+	d := git_approval.decision with input as {"commit_message": "x", "changed_files": ["policies/a.rego", "README.md"]}
+	d.requires_approval
+	d.affected_protected_paths == ["policies/a.rego"]
+	contains(d.message, "policies/a.rego")
+}
+
+# Without a readable list nothing is known about what changed (rubric regrade 2026-12-20, H1: all were approved).
+_unreadable_lists := [
+	null, [], {}, "policies/a.rego", true, 1, {"a": "README.md"},
+	[null], [""], [1], [["README.md"]], [{"filename": "policies/a.rego"}],
+	["./policies/a.rego"], ["/policies/a.rego"], ["docs/../policies/a.rego"], ["docs//a.md"], [" policies/a.rego"],
+	["\"policies/caf\\303\\251.rego\""], ["policies\\a.rego"],
+	["README.md", null], ["README.md", "./policies/a.rego"],
+]
+
+test_unreadable_list_needs_approval if {
+	every files in _unreadable_lists {
+		d := git_approval.decision with input as {"commit_message": "docs: tweak", "changed_files": files}
+		d.approved == false
+		d.requires_approval == true
+		contains(d.message, "cannot be read")
+	}
+}
+
+test_missing_list_and_missing_input_need_approval if {
+	every doc in [{}, {"commit_message": "docs: tweak"}, {"pr_number": 1}, null, [], "x"] {
+		d := git_approval.decision with input as doc
+		d.approved == false
+		d.requires_approval == true
+	}
+}
+
+test_unreadable_commit_message_is_no_approval if {
+	every msg in [null, 1, true, [], {}, ["Approved-By: ynotbha@aisle-five.com"]] {
+		not git_approval.approved with input as {"commit_message": msg, "changed_files": _protected}
+	}
+}
+
+test_the_trailer_approves_an_unreadable_list if {
+	d := git_approval.decision with input as {"commit_message": "x\n\nApproved-By: ynotbha@aisle-five.com", "changed_files": null}
+	d.approved
+	d.requires_approval == false
+}
+
+# git lists a submodule update as the directory, without a slash.
+test_submodule_update_is_protected if {
+	d := git_approval.decision with input as {"commit_message": "bump policies", "changed_files": ["policies"]}
+	d.requires_approval
+	d.affected_protected_paths == ["policies"]
+}
+
+test_ordinary_paths_need_no_approval if {
+	every f in ["README.md", "docs/a b.md", "policies.md", "policies_old/a.rego", "docs/policies/a.md", ".github/CODEOWNERS", "a..b/c", ".gitignore", "docs/café.md"] {
+		git_approval.approved with input as {"commit_message": "x", "changed_files": [f]}
+	}
+}
