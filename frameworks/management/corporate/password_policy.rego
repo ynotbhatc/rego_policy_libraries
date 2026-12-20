@@ -119,6 +119,9 @@ character_class_present(password, "special") if {
 history_requirements_met if {
 	is_string(input.password.value_hash)
 	is_array(input.user.password_history)
+	every entry in input.user.password_history {
+		is_string(entry.hash) # an entry without its hash could be the candidate
+	}
 	not password_in_history
 }
 
@@ -239,7 +242,9 @@ common_passwords := {
 # Service Account Specific Rules
 # Corporate Policy: "Service accounts have additional restrictions"
 service_account_compliant if {
-	input.user.role != "service_account"
+	# the role must be stated: null, or a boolean written as text, does not say that the account is no service account
+	is_string(input.user.role)
+	not lower(trim_space(input.user.role)) in {"service_account", "", "true", "false", "yes", "no", "null"}
 }
 
 service_account_compliant if {

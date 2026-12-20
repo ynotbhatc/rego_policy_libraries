@@ -281,8 +281,16 @@ all_systems_have_backup_schedule if {
 	count(input.systems) > 0
 	count([system |
 		system := input.systems[_]
-		not system.backup_config.schedule
+		not _schedule_stated(system)
 	]) == 0
+}
+
+# a text (cron expression, name of the schedule) or an object that describes it; null, "" and {} are no schedule
+_schedule_stated(system) if _text(system.backup_config.schedule)
+
+_schedule_stated(system) if {
+	some entry in system.backup_config.schedule
+	entry != null
 }
 
 backup_frequencies_meet_requirements if {
@@ -315,6 +323,8 @@ backup_frequency_adequate(system) if {
 
 backup_windows_appropriate if {
 	every system in input.systems {
+		is_number(system.backup_config.backup_window.duration_hours)
+		system.backup_config.backup_window.duration_hours > 0
 		system.backup_config.backup_window.duration_hours <= maximum_backup_window(system)
 	}
 }
@@ -361,6 +371,9 @@ retention_periods_meet_requirements if {
 # passed on the 3-year operational minimum). data_types must have been reported.
 retention_period_adequate(system) if {
 	is_array(system.data_types)
+	every data_type in system.data_types {
+		_text(data_type) # an unreadable type could be one with a longer period
+	}
 
 	# a string sorts above every number in OPA: "1" or "n/a" passed as 7 years or more until 2026-12-16
 	is_number(system.backup_config.retention_policy.years)
@@ -443,7 +456,10 @@ restore_test_success_rates_adequate if {
 }
 
 success_rate_adequate(system) if {
+	# a percentage: text and lists sort above every number in OPA
+	is_number(system.backup_config.test_success_rate)
 	system.backup_config.test_success_rate >= minimum_success_rate(system)
+	system.backup_config.test_success_rate <= 100
 }
 
 minimum_success_rate(system) := 98 if {
@@ -479,15 +495,20 @@ recovery_procedures_compliant if {
 rto_objectives_defined if {
 	violations := [system |
 		system := input.systems[_]
-		not is_number(object.get(system, ["recovery_config", "rto_hours"], null))
+		not _hours(object.get(system, ["recovery_config", "rto_hours"], null))
 	]
 	count(violations) == 0
+}
+
+_hours(v) if {
+	is_number(v)
+	v >= 0
 }
 
 rpo_objectives_defined if {
 	violations := [system |
 		system := input.systems[_]
-		not is_number(object.get(system, ["recovery_config", "rpo_hours"], null))
+		not _hours(object.get(system, ["recovery_config", "rpo_hours"], null))
 	]
 	count(violations) == 0
 }
@@ -550,6 +571,10 @@ backup_access_controls_implemented if {
 adequate_backup_access_controls(system) if {
 	system.backup_config.access_controls.rbac_enabled == true
 	system.backup_config.access_controls.mfa_required == true
+	is_array(system.backup_config.access_controls.authorized_users)
+	every user in system.backup_config.access_controls.authorized_users {
+		not user in {null, ""}
+	}
 	count(system.backup_config.access_controls.authorized_users) <= max_backup_admins(system)
 }
 
@@ -604,6 +629,7 @@ geographic_separation_adequate if {
 }
 
 adequate_geographic_separation(system) if {
+	is_number(system.backup_config.offsite.distance_km)
 	system.backup_config.offsite.distance_km >= minimum_separation_distance(system)
 }
 

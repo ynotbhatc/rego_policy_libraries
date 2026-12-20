@@ -138,7 +138,7 @@ _user_row_gaps contains {"row": k, "field": sprintf("roles[%v].name", [i]), "rea
 	some k, row in input.users
 	_rows(row.roles)
 	some i, role in row.roles
-	not _text(object.get(role, "name", null))
+	not _text(_get(role, "name", null))
 }
 
 _system_field_ok(keyed, row, "id") if _row_id_ok(keyed, row)
@@ -387,7 +387,18 @@ role_definitions_documented if {
 }
 
 role_definition_exists(role_name) if {
-	input.role_definitions[role_name]
+	_defined(input.role_definitions[role_name])
+	_get(input.role_definitions[role_name], "documented", true) == true
+}
+
+# the definition itself: null, "" and {} define nothing
+_defined(v) if _stated(v)
+
+_defined(v) if v == true
+
+_defined(v) if {
+	some entry in v
+	entry != null
 }
 
 role_assignments_justified if {
@@ -405,12 +416,12 @@ role_assignments_justified if {
 
 # regal ignore:argument-always-wildcard
 role_assignment_justified(_, role) if {
-	role.business_justification
-	role.approved_by
-	role.approval_date
+	_stated(role.business_justification)
+	_stated(role.approved_by)
 
 	# Calculate days since approval using nanosecond timestamps
 	approval_age_days := (time.now_ns() - date_ns(role.approval_date)) / (((24 * 60) * 60) * 1000000000)
+	approval_age_days >= 0 # an approval dated in the future has not been given
 	approval_age_days <= max_approval_age_days(role.risk_level)
 }
 
@@ -434,7 +445,7 @@ privileged_accounts_identified if {
 	unclassified_privileged := [user |
 		user = input.users[_]
 		user_has_privileged_access(user)
-		not user.privileged_account_classification
+		not _stated(_get(user, "privileged_account_classification", null))
 	]
 	count(unclassified_privileged) == 0
 }
@@ -467,18 +478,25 @@ privileged_controls_adequate(user) if {
 	user.session_recording == true
 	user.access_approval_workflow == true
 	is_number(user.privileged_access_review_frequency)
+	user.privileged_access_review_frequency > 0 # 0 or less: no review
 	user.privileged_access_review_frequency <= 30 # 30 days
 	user.just_in_time_access == true
 }
 
 privileged_sessions_monitored if {
 	# All privileged sessions must be monitored and recorded
+	# a session that names no user could be a privileged one, so it is judged too
 	violations := [session |
 		session = input.active_sessions[_]
-		session_is_privileged(session)
+		not session_is_unprivileged(session)
 		not session_monitoring_adequate(session)
 	]
 	count(violations) == 0
+}
+
+session_is_unprivileged(session) if {
+	_stated(session.user_id)
+	not session_is_privileged(session)
 }
 
 session_is_privileged(session) if {
@@ -501,9 +519,9 @@ emergency_access_controlled if {
 }
 
 emergency_access_valid(access) if {
-	access.incident_number
-	access.business_justification
-	access.approver
+	_stated(access.incident_number)
+	_stated(access.business_justification)
+	_stated(access.approver)
 	access.time_limited == true
 	access.monitoring_enabled == true
 	emergency_access_not_expired(access)
@@ -559,9 +577,9 @@ financial_process_separation if {
 
 		# a row without a name or participants is still counted (the object was undefined and dropped before)
 		violation = {
-			"process": object.get(process, "name", "<name not collected>"),
+			"process": _get(process, "name", "<name not collected>"),
 			"issue": "inadequate_separation",
-			"participants": object.get(process, "participants", "not collected"),
+			"participants": _get(process, "participants", "not collected"),
 		}
 	]
 	count(financial_sod_violations) == 0
@@ -569,7 +587,7 @@ financial_process_separation if {
 
 financial_process_properly_separated(process) if {
 	# a process row without its participants names nobody to separate: it is not "properly separated"
-	_rows(process.participants)
+	_participants_readable(process)
 
 	# Financial processes need separate people for different roles
 	# Pair user_id with the SAME participant's role (independent wildcards put every
@@ -585,7 +603,17 @@ financial_process_properly_separated(process) if {
 	financial_reviewer_separation_ok(process, preparers, reviewers)
 }
 
+# Who holds which role must be known for every participant: one without a role or an id could be the overlap.
+_participants_readable(process) if {
+	_rows(process.participants)
+	every p in process.participants {
+		_stated(p.user_id)
+		_text(p.role)
+	}
+}
+
 financial_reviewer_separation_ok(process, _, _) if {
+	_text(process.criticality_level)
 	process.criticality_level != "critical"
 }
 
@@ -599,7 +627,7 @@ it_process_separation if {
 		process = input.it_processes[_]
 		not it_process_properly_separated(process)
 		violation = {
-			"process": object.get(process, "name", "<name not collected>"),
+			"process": _get(process, "name", "<name not collected>"),
 			"issue": "inadequate_separation",
 		}
 	]
@@ -607,7 +635,7 @@ it_process_separation if {
 }
 
 it_process_properly_separated(process) if {
-	_rows(process.participants)
+	_participants_readable(process)
 	developers := {p.user_id | some p in process.participants; p.role == "developer"}
 	deployers := {p.user_id | some p in process.participants; p.role == "deployer"}
 	approvers := {p.user_id | some p in process.participants; p.role == "approver"}
@@ -620,6 +648,7 @@ it_process_properly_separated(process) if {
 }
 
 it_deployment_separation_ok(process, _, _) if {
+	_text(process.environment)
 	process.environment != "production"
 }
 
@@ -648,11 +677,13 @@ approval_workflow_properly_configured(workflow) if {
 }
 
 workflow_approval_count_valid(workflow) if {
+	_text(workflow.risk_level)
 	workflow.risk_level != "high"
 }
 
 workflow_approval_count_valid(workflow) if {
-	count(workflow.required_approvers) >= 2
+	is_array(workflow.required_approvers)
+	count([a | some a in workflow.required_approvers; _defined(a)]) >= 2
 }
 
 # Account Lifecycle Management
@@ -704,6 +735,7 @@ account_review_overdue(user) if {
 
 account_review_current(user) if {
 	days_since_review := (time.now_ns() - date_ns(user.last_access_review)) / (((24 * 60) * 60) * 1000000000)
+	days_since_review >= 0
 	days_since_review <= review_frequency_days(user)
 }
 
@@ -754,7 +786,7 @@ orphaned_accounts_managed if {
 }
 
 account_is_orphaned(user) if {
-	not user.manager_id
+	not _stated(_get(user, "manager_id", null))
 }
 
 account_is_orphaned(user) if {
@@ -806,6 +838,8 @@ suspicious_activity_alerting if {
 	# Suspicious access patterns must trigger alerts
 	every alert_rule in input.access_monitoring.alert_rules {
 		alert_rule.enabled == true
+		is_number(alert_rule.response_time_minutes)
+		alert_rule.response_time_minutes >= 0
 		alert_rule.response_time_minutes <= alert_response_time(alert_rule.severity)
 	}
 }
@@ -871,7 +905,7 @@ mfa_backup_methods_configured if {
 
 _has_backup_mfa_method(user) if {
 	is_array(user.mfa_methods)
-	count(user.mfa_methods) >= 2
+	count([m | some m in user.mfa_methods; _defined(m)]) >= 2
 }
 
 mfa_policy_enforced if {
@@ -1095,3 +1129,15 @@ access_control_metadata := {
 	"review_frequency": "quarterly",
 	"exception_approval_required": true,
 }
+
+# A fact that states something: a text that is not blank, or a number. A bare reference (`role.approved_by`) is true for
+# null, 0 and "", so it is no test for a value.
+_stated(v) if _text(v)
+
+_stated(v) if is_number(v)
+
+# The value of a key, or the fallback when the row is not an object: object.get(null, ...) is an error, which dropped
+# the finding about the row.
+_get(row, key, fallback) := object.get(row, key, fallback) if {
+	is_object(row)
+} else := fallback

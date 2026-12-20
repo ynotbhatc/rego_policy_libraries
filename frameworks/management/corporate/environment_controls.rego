@@ -189,7 +189,7 @@ network_separation_adequate if {
 	# existential: one differing VLAN per environment was enough.)
 	environments := ["development", "qa", "production"]
 	every env in environments {
-		input.environments[env].network.vlan_id
+		_vlan(input.environments[env].network.vlan_id)
 	}
 	shared := [[env, other_env] |
 		some env in environments
@@ -199,6 +199,15 @@ network_separation_adequate if {
 	]
 	count(shared) == 0
 }
+
+# an 802.1Q VLAN id, or the name of the segment
+_vlan(v) if {
+	is_number(v)
+	v >= 1
+	v <= 4094
+}
+
+_vlan(v) if _text(v)
 
 infrastructure_separation_adequate if {
 	# Verify production uses dedicated infrastructure
@@ -292,7 +301,7 @@ data_flow_permitted(flow) if {
 	flow.destination_environment == "production"
 	flow.flow_type == "application_deployment"
 	flow.approval_status == "approved"
-	flow.change_control_number
+	_stated(flow.change_control_number)
 }
 
 data_flow_permitted(flow) if {
@@ -330,9 +339,10 @@ data_flow_approval_required if {
 
 flow_approval_adequate(flow) if {
 	flow.approval_status == "approved"
-	flow.approved_by
-	flow.approval_date
+	_stated(flow.approved_by)
+	is_number(flow.approval_date)
 	approval_age_days := (time.now_ns() - flow.approval_date) / (((24 * 60) * 60) * 1000000000)
+	approval_age_days >= 0 # an approval dated in the future has not been given
 	approval_age_days <= max_approval_age_days(flow)
 }
 
@@ -361,13 +371,12 @@ role_based_access_enforced if {
 	violations := [violation |
 		some k, user in input.users
 		env := ["development", "qa", "production"][_]
-		user_env_access := user.environment_access[env]
-		user_env_access # User has access to this environment
+		user_env_access := user.environment_access[env] # the user has access to this environment
 		not role_appropriate_for_environment(user, env)
 		violation := {
 			"user_id": _row_name(input.users, k, user),
 			"environment": env,
-			"current_roles": object.get(user_env_access, "roles", "not collected"),
+			"current_roles": _get(user_env_access, "roles", "not collected"),
 			"issue": "inappropriate_role_for_environment",
 		}
 	]
@@ -377,7 +386,7 @@ role_based_access_enforced if {
 role_appropriate_for_environment(user, "production") if {
 	# Production access requires specific authorization
 	user.environment_access.production.authorized == true
-	user.environment_access.production.business_justification
+	_stated(user.environment_access.production.business_justification)
 	every role in user.environment_access.production.roles {
 		role in allowed_production_roles
 	}
@@ -388,6 +397,18 @@ role_appropriate_for_environment(user, env) if {
 
 	# Development and QA have more flexible access but still controlled
 	user.environment_access[env].authorized == true
+	_roles_readable(user.environment_access[env])
+}
+
+# The roles, when stated, are a list of names: the privileged and segregation checks select by name, so an unreadable
+# one would not be judged.
+_roles_readable(access) if not "roles" in object.keys(access)
+
+_roles_readable(access) if {
+	is_array(access.roles)
+	every role in access.roles {
+		_text(role)
+	}
 }
 
 allowed_production_roles := {
@@ -441,6 +462,8 @@ privileged_access_controls_adequate(user, env, _) if {
 	user_access.mfa_enabled == true
 	user_access.session_recording == true
 	user_access.approval_workflow == true
+	is_number(user_access.access_review_frequency)
+	user_access.access_review_frequency > 0
 	user_access.access_review_frequency <= privileged_review_frequency(env)
 }
 
@@ -463,11 +486,10 @@ temporary_access_managed if {
 }
 
 temporary_access_valid(access) if {
-	access.expiration_date
 	expiration_ns := time.parse_rfc3339_ns(access.expiration_date)
 	expiration_ns > time.now_ns()
-	access.business_justification
-	access.approver
+	_stated(access.business_justification)
+	_stated(access.approver)
 }
 
 # Deployment Controls
@@ -479,7 +501,12 @@ deployment_controls_compliant if {
 	deployment_authorization_required
 }
 
+# The deployments: a list (or an object keyed by id), [] when there were none. Absent or null is not "none".
+_deployments_collected if _rows(input.deployments)
+
 change_control_enforced if {
+	_deployments_collected
+
 	# All production deployments have change control tickets
 	violations := [deployment |
 		deployment := input.deployments[_]
@@ -490,8 +517,8 @@ change_control_enforced if {
 }
 
 change_control_adequate(deployment) if {
-	deployment.change_control.ticket_number
-	deployment.change_control.approver
+	_stated(deployment.change_control.ticket_number)
+	_stated(deployment.change_control.approver)
 	deployment.change_control.risk_assessment == "completed"
 	deployment.change_control.rollback_plan == "approved"
 }
@@ -507,6 +534,8 @@ automated_deployment_pipelines if {
 }
 
 rollback_procedures_available if {
+	_deployments_collected
+
 	# All deployments have tested rollback procedures
 	violations := [deployment |
 		deployment := input.deployments[_]
@@ -519,6 +548,8 @@ rollback_procedure_adequate(deployment) if {
 	deployment.rollback.procedure_documented == true
 	deployment.rollback.tested == true
 	deployment.rollback.automated == true
+	is_number(deployment.rollback.rto_minutes)
+	deployment.rollback.rto_minutes >= 0
 	deployment.rollback.rto_minutes <= max_rollback_time(deployment.target_environment)
 }
 
@@ -527,6 +558,8 @@ max_rollback_time("qa") := 60 # 60 minutes
 max_rollback_time("development") := 120 # 120 minutes
 
 deployment_authorization_required if {
+	_deployments_collected
+
 	# Deployment authorization based on environment
 	violations := [deployment |
 		deployment := input.deployments[_]
@@ -816,3 +849,15 @@ environment_control_metadata := {
 	"review_frequency": "semi_annual",
 	"exception_approval_required": true,
 }
+
+# A fact that states something: a text that is not blank, or a number. A bare reference (`role.approved_by`) is true for
+# null, 0 and "", so it is no test for a value.
+_stated(v) if _text(v)
+
+_stated(v) if is_number(v)
+
+# The value of a key, or the fallback when the row is not an object: object.get(null, ...) is an error, which dropped
+# the finding about the row.
+_get(row, key, fallback) := object.get(row, key, fallback) if {
+	is_object(row)
+} else := fallback
