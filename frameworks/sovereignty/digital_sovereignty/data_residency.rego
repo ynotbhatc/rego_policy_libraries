@@ -69,9 +69,17 @@ _list(name) := v if {
 	is_array(v)
 } else := []
 
-approved := _list("approved_jurisdictions")
+# An approved jurisdiction or region is a name: null, a boolean, a number or "" in the list is no jurisdiction, and
+# [null] approved would otherwise accept a row whose country is null.
+_named(name) := [x |
+	some x in _list(name)
+	is_string(x)
+	not lower(trim_space(x)) in {"", "true", "false", "yes", "null"} # "no" stays: NO is Norway
+]
 
-approved_regions := _list("approved_cloud_regions")
+approved := ev.approved_jurisdictions
+
+approved_regions := _named("approved_cloud_regions")
 
 resources := _list("cloud_resources")
 
@@ -157,7 +165,12 @@ sovereign_data_not_in_public_cloud if {
 # A backup/DR entry is in scope when it belongs to a regulated resource OR when
 # its resource_id matches no known resource at all (orphan or mistyped id): an
 # entry that cannot be tied to a resource is not assumed to be harmless.
-known_resource_ids := {r.resource_id | some r in resources; r.resource_id}
+# (a resource whose id is null, a boolean or "" is not a known id: a backup that names null is an orphan)
+known_resource_ids := {r.resource_id |
+	some r in resources
+	is_string(r.resource_id)
+	not lower(trim_space(r.resource_id)) in {"", "true", "false", "yes", "no", "null"}
+}
 
 regulated_target(entry) if {
 	some r in resources

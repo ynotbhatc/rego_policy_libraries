@@ -497,11 +497,26 @@ violations contains "IEC 62443 SR 1.13 (IAC): evidence missing — input.ics_sys
 }
 
 violations contains "IEC 62443 SR 1.8 (IAC): evidence missing — input.authentication not collected, so this requirement cannot be verified" if {
-	not input.authentication
+	not _authentication_collected
 }
 
 violations contains "IEC 62443 SR 1.9 (IAC): evidence missing — input.authentication not collected, so this requirement cannot be verified" if {
-	not input.authentication
+	not _authentication_collected
+}
+
+# input.authentication is evidence when it is an object that holds at least one value: null, or an object whose every
+# field is null, is not collected.
+default _authentication_collected := false
+
+_authentication_collected if {
+	is_object(object.get(_input, "authentication", null))
+	some leaf in [x |
+		[_, x] := walk(_input.authentication)
+		not is_object(x)
+		not is_array(x)
+		x != null
+	]
+	leaf != null
 }
 
 compliant if count(violations) == 0

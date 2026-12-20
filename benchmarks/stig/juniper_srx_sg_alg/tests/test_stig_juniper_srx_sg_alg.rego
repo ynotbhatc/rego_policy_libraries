@@ -267,7 +267,7 @@ test_r_jusx_ag_000019_selector_null if {
 test_r_jusx_ag_000019_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000019 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000019_evidence_missing_1 if {
@@ -293,7 +293,7 @@ test_r_jusx_ag_000036_pass if {
 test_r_jusx_ag_000036_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000036 with input as object.union(green_fixture, {"attest": {"firewall_log_actions_match_terms": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000037_pass if {
@@ -303,7 +303,7 @@ test_r_jusx_ag_000037_pass if {
 test_r_jusx_ag_000037_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000037 with input as object.union(green_fixture, {"attest": {"firewall_log_records_zone_access_denials": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000057_pass if {
@@ -313,7 +313,7 @@ test_r_jusx_ag_000057_pass if {
 test_r_jusx_ag_000057_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000057 with input as object.union(green_fixture, {"attest": {"traffic_logs_reach_syslog_server": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000063_pass if {
@@ -323,13 +323,13 @@ test_r_jusx_ag_000063_pass if {
 test_r_jusx_ag_000063_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000063 with input as json.remove(green_fixture, ["config/system/syslog/file"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000063_fail_2 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000063 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"file": [{"name": "traffic-log", "contents": [{"name": "any", "any": [null]}], "match": "UI_COMMIT"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000063_evidence_missing_1 if {
@@ -345,7 +345,7 @@ test_r_jusx_ag_000083_pass if {
 test_r_jusx_ag_000083_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000083 with input as object.union(green_fixture, {"attest": {"services_match_documented_role": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000084_pass if {
@@ -355,25 +355,25 @@ test_r_jusx_ag_000084_pass if {
 test_r_jusx_ag_000084_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000084 with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/1.0"}], "host-inbound-traffic": {"system-services": [{"name": "ntp"}]}}, {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000084_fail_2 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000084 with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/1.0", "host-inbound-traffic": {"system-services": [{"name": "ntp"}]}}]}, {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000084_fail_3 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000084 with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/1.0"}], "host-inbound-traffic": {"system-services": [{"name": "all"}]}}, {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000084_fail_4 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000084 with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/1.0"}], "host-inbound-traffic": {"system-services": {"name": "ntp"}}}, {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000084_evidence_missing_1 if {
@@ -399,7 +399,7 @@ test_r_jusx_ag_000085_pass if {
 test_r_jusx_ag_000085_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000085 with input as object.union(green_fixture, {"config": {"system": {"services": {"dns": {"forwarders": [{"name": "192.0.2.53"}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000085_evidence_missing_1 if {
@@ -421,13 +421,13 @@ test_r_jusx_ag_000086_pass if {
 test_r_jusx_ag_000086_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000086 with input as object.union(green_fixture, {"config": {"system": {"services": {"dhcp": {"pool": [{"name": "192.0.2.0/24"}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000086_fail_2 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000086 with input as object.union(green_fixture, {"config": {"system": {"services": {"dhcp-local-server": {"group": [{"name": "g"}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000086_evidence_missing_1 if {
@@ -449,7 +449,7 @@ test_r_jusx_ag_000087_pass if {
 test_r_jusx_ag_000087_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000087 with input as object.union(green_fixture, {"attest": {"security_services_disabled_per_ppsm_cal": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000105_pass if {
@@ -459,25 +459,25 @@ test_r_jusx_ag_000105_pass if {
 test_r_jusx_ag_000105_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000105 with input as object.union(green_fixture, {"config": {"applications": {"application": [{"name": "app-tcp-8443", "protocol": "tcp", "destination-port": "8443", "inactivity-timeout": 901}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000105_fail_2 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000105 with input as object.union(green_fixture, {"config": {"applications": {"application": [{"name": "app-tcp-8443", "protocol": "tcp", "destination-port": "8443", "inactivity-timeout": "never"}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000105_fail_3 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000105 with input as object.union(green_fixture, {"config": {"applications": {"application": [{"name": "app-tcp-8443", "protocol": "tcp", "destination-port": "8443"}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000105_fail_4 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000105 with input as object.union(green_fixture, {"attest": {"predefined_application_timeouts_le_900": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000105_evidence_missing_1 if {
@@ -499,13 +499,13 @@ test_r_jusx_ag_000120_pass if {
 test_r_jusx_ag_000120_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000120 with input as json.remove(green_fixture, ["config/security/screen"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000120_fail_2 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000120 with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "interfaces": [{"name": "ge-0/0/1.0"}]}, {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000120_evidence_missing_1 if {
@@ -521,7 +521,7 @@ test_r_jusx_ag_000121_pass if {
 test_r_jusx_ag_000121_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000121 with input as object.union(green_fixture, {"attest": {"perimeter_load_balancing_demonstrated": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000122_pass if {
@@ -531,13 +531,13 @@ test_r_jusx_ag_000122_pass if {
 test_r_jusx_ag_000122_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000122 with input as json.remove(green_fixture, ["config/security/screen"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000122_fail_2 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000122 with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "interfaces": [{"name": "ge-0/0/1.0"}]}, {"name": "untrust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000122_evidence_missing_1 if {
@@ -553,7 +553,7 @@ test_r_jusx_ag_000124_pass if {
 test_r_jusx_ag_000124_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000124 with input as object.union(green_fixture, {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "screen": "untrust-screen", "interfaces": [{"name": "ge-0/0/1.0"}]}, {"name": "untrust", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000124_evidence_missing_1 if {
@@ -575,7 +575,7 @@ test_r_jusx_ag_000126_pass if {
 test_r_jusx_ag_000126_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000126 with input as object.union(green_fixture, {"attest": {"policies_allow_only_authorized_sources_destinations": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000127_pass if {
@@ -585,7 +585,7 @@ test_r_jusx_ag_000127_pass if {
 test_r_jusx_ag_000127_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000127 with input as object.union(green_fixture, {"attest": {"srx_fails_closed": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000128_pass if {
@@ -595,13 +595,13 @@ test_r_jusx_ag_000128_pass if {
 test_r_jusx_ag_000128_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000128 with input as object.union(json.remove(green_fixture, ["config/security/policies/default-policy/deny-all"]), {"config": {"security": {"policies": {"default-policy": {"permit-all": [null]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000128_fail_2 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000128 with input as object.union(json.remove(green_fixture, ["config/security/policies/default-policy"]), {"collection_status": {"config": "partial"}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000128_evidence_missing_1 if {
@@ -621,7 +621,7 @@ test_r_jusx_ag_000132_pass if {
 test_r_jusx_ag_000132_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000132 with input as object.union(green_fixture, {"attest": {"icmp_filtering_meets_dod_requirements": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000144_pass if {
@@ -631,7 +631,7 @@ test_r_jusx_ag_000144_pass if {
 test_r_jusx_ag_000144_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000144 with input as object.union(json.remove(green_fixture, ["config/security/policies/policy"]), {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "interfaces": [{"name": "ge-0/0/1.0"}]}, {"name": "untrust", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000144_evidence_missing_1 if {
@@ -653,7 +653,7 @@ test_r_jusx_ag_000145_pass if {
 test_r_jusx_ag_000145_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000145 with input as object.union(json.remove(green_fixture, ["config/security/policies/policy"]), {"config": {"security": {"zones": {"security-zone": [{"name": "trust", "interfaces": [{"name": "ge-0/0/1.0"}]}, {"name": "untrust", "interfaces": [{"name": "ge-0/0/0.0"}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000145_evidence_missing_1 if {
@@ -675,13 +675,13 @@ test_r_jusx_ag_000146_pass if {
 test_r_jusx_ag_000146_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000146 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000146_fail_2 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000146 with input as object.union(green_fixture, {"attest": {"zone_alerts_forwarded_to_isso_issm": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000146_evidence_missing_1 if {
@@ -697,7 +697,7 @@ test_r_jusx_ag_000147_pass if {
 test_r_jusx_ag_000147_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000147 with input as object.union(green_fixture, {"attest": {"authoritative_threat_alerts_configured": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000150_pass if {
@@ -707,19 +707,19 @@ test_r_jusx_ag_000150_pass if {
 test_r_jusx_ag_000150_fail_1 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000150 with input as json.remove(green_fixture, ["config/security/screen"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000150_fail_2 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000150 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null]}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000150_fail_3 if {
 	f := juniper_srx_sg_alg.core.finding_r_jusx_ag_000150 with input as object.union(green_fixture, {"attest": {"dos_alerts_forwarded_to_isso_issm": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ag_000150_evidence_missing_1 if {

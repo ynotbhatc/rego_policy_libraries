@@ -770,12 +770,26 @@ objective_rollup[o] := s if {
 	}
 }
 
+# Control counts: a control is an implementation approach. An approach whose technique is not selected is not
+# applicable: it is in neither passed nor failed. A finding that names no approach (unknown id, bad scope) still
+# makes the report non-compliant, so at least one control is then counted as failed.
+not_applicable_controls := count({id | some id, _ in approaches; not _in_scope(id)})
+
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count({id | some id, _ in approaches; _in_scope(id); not _true(id)}), _failed_floor])
+
+passed_controls := (count(approaches) - not_applicable_controls) - failed_controls
+
 compliance_report := {
 	"framework": "NIST SP 800-160 Vol. 2 Rev. 1",
 	"standard": "NIST SP 800-160 Vol. 2 Rev. 1 — Developing Cyber-Resilient Systems: A Systems Security Engineering Approach (December 2021)",
 	"source": source,
 	"compliant": compliant,
 	"total_controls": count(approaches),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
+	"not_applicable_controls": not_applicable_controls,
 	"standard_total": 50, # implementation approaches in Table D-4
 	"approaches_in_scope": count({id | some id; _ = approaches[id]; _in_scope(id)}),
 	"approaches_attested": count({id | some id; _ = approaches[id]; _in_scope(id); _true(id)}),

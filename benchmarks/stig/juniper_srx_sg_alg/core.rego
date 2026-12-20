@@ -49,6 +49,240 @@ import rego.v1
 # evidence present: the value exists at the path (an explicit null counts as not collected)
 _collected(path) if object.get(input, path, null) != null
 
+# ── readability of input.config: one document-level gate. Every status below depends on it, so an unreadable
+# configuration leaves no rule Not_a_Finding or Not_Applicable, absence rules and Not_Applicable clauses included.
+# Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
+# boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
+# a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
+_config_readable if {
+	is_object(input.config)
+	count(_unreadable_paths) == 0
+}
+
+# a config that is present but is not an object (a string, a list) is itself unreadable; an absent or null config is
+# "evidence missing" in every rule
+_unreadable_paths contains "config" if {
+	c := object.get(input, "config", null)
+	c != null
+	not is_object(c)
+}
+
+_unreadable_paths contains _cfg_path(p, k) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	not _in_attr(p)
+	is_object(x)
+	some k, v in x
+	not startswith(k, "@")
+	_unreadable_member(k, v)
+}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	not _in_attr(p)
+	is_array(x)
+	some i, v in x
+	_unreadable_element(x, v)
+}
+
+# Junos attribute objects: every key that starts with "@" ("@", "@name", "@host-name") and everything under it
+# (protect, comment, active, inactive, "@key": [null, {"inactive": true}] for one value of a list) is not configuration
+_in_attr(p) if {
+	some s in p
+	is_string(s)
+	startswith(s, "@")
+}
+
+_unreadable_member(_, v) if v == null
+
+_unreadable_member(k, v) if {
+	is_boolean(v)
+	not k in {"inactive", "active"}
+}
+
+_unreadable_member(k, v) if {
+	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
+	not _ident_ok(v)
+	not _named_list(k, v)
+}
+
+# `name` is also the keyword of a few named lists (routing-options transport-class name): a list of objects, each named
+_named_list("name", v) if {
+	is_array(v)
+	count(v) > 0
+	every e in v { _ident_ok(e.name) }
+}
+
+# What an attribute object says about activation decides whether the statement counts, so it must be readable: `inactive`
+# a boolean, `active` true. The same holds for the per-value form ("@key": [null, {"inactive": true}]); the rules read a
+# list of values whole, so under a key they read one switched-off value leaves the list unreadable for them.
+_unreadable_paths contains _cfg_path(p, k) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	is_object(x)
+	not _in_attr(p)
+	some k, v in x
+	startswith(k, "@")
+	not _attribute_ok(k, v)
+}
+
+_attribute_ok(_, v) if _markers_ok(v)
+
+_attribute_ok(k, v) if {
+	is_array(v)
+	every e in v { _value_marker_ok(k, e) }
+}
+
+_markers_ok(v) if {
+	is_object(v)
+	is_boolean(object.get(v, "inactive", false))
+	every k, w in v { _marker_readable(k, w) }
+}
+
+# a marker can carry a module prefix ("junos-configuration-metadata:active"): `active` is true in any form, and a prefixed
+# `inactive: true` is not the form the rules know, so it leaves the configuration unreadable
+_marker_readable(k, _) if not regex.match(`(^|:)(active|inactive)$`, k)
+
+_marker_readable(k, w) if {
+	regex.match(`(^|:)active$`, k)
+	w == true
+}
+
+_marker_readable("inactive", w) if is_boolean(w)
+
+_marker_readable(k, w) if {
+	endswith(k, ":inactive")
+	w == false
+}
+
+_value_marker_ok(_, e) if e == null
+
+_value_marker_ok(k, e) if {
+	_markers_ok(e)
+	not _switched_off_value(k, e)
+}
+
+_switched_off_value(k, e) if {
+	e.inactive == true
+	substring(k, 1, -1) in _value_list_keys
+}
+
+_unreadable_member("key", v) if {
+	not is_array(v)
+	not is_object(v)
+	not _ident_ok(v)
+}
+
+_unreadable_member("key", v) if v == {}
+
+_unreadable_member("key", v) if v == []
+
+_unreadable_element(x, v) if {
+	v == null
+	count(x) != 1
+}
+
+_unreadable_element(_, v) if is_boolean(v)
+
+_unreadable_element(_, v) if v == ""
+
+_unreadable_element(_, v) if {
+	is_object(v)
+	not _cfg_has_value(v)
+}
+
+_unreadable_element(x, v) if {
+	v != null
+	not is_object(v)
+	some w in x
+	is_object(w)
+}
+
+_ident_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
+# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
+# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
+# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
+_value_list_keys := {"authentication-order", "destination-address", "input-list", "match-strings", "member", "protocol-version", "source-address", "source-identity", "trusted-key"}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	count(p) > 0
+	not _in_attr(p)
+	p[count(p) - 1] in _value_list_keys
+	is_array(x)
+	some i, v in x
+	not _value_ok(v)
+	not _flag_null(p, x, v)
+}
+
+# [null] as the whole value is Junos' valueless statement. Under a key the rules read as a list of values it is damage,
+# except where the same word is also a statement of its own: `infinity` (spt-threshold infinity), the `interface` of
+# source-nat (`source-nat interface;`) and a protocol under `protocols` (`protocols { rip; }`)
+_flag_null_keys := {"infinity"}
+
+_flag_null_parents := {"source-nat", "protocols", "family"}
+
+_flag_null(p, x, v) if {
+	v == null
+	count(x) == 1
+	p[count(p) - 1] in _flag_null_keys
+}
+
+_flag_null(p, x, v) if {
+	v == null
+	count(x) == 1
+	_parent_key(p) in _flag_null_parents
+}
+
+_parent_key(p) := ks[count(ks) - 1] if {
+	ks := [s | some s in array.slice(p, 0, count(p) - 1); is_string(s)]
+	count(ks) > 0
+}
+
+_value_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+_value_ok(v) if is_number(v)
+
+_value_ok(v) if {
+	is_object(v)
+	_ident_ok(object.get(v, "name", null))
+}
+
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "list_name", null))
+}
+
+# route-filter and source-address-filter entries carry their prefix as "address"
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "address", null))
+}
+
+_ident_ok(v) if is_number(v)
+
+# an object has a leaf that is not null
+_cfg_has_value(v) if {
+	walk(v, [_, y])
+	not is_object(y)
+	not is_array(y)
+	y != null
+}
+
+_cfg_path(p, k) := concat(".", array.concat([sprintf("%v", [s]) | some s in p], [sprintf("%v", [k])]))
+
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)
@@ -537,13 +771,20 @@ na_r_jusx_ag_000019 if {
 	input.declared.user_role_firewall_used == false
 }
 
-status_r_jusx_ag_000019 := "Not_Applicable" if na_r_jusx_ag_000019
+status_r_jusx_ag_000019 := "Open" if not _config_readable
+
+else := "Not_Applicable" if na_r_jusx_ag_000019
 
 else := "Not_a_Finding" if r_jusx_ag_000019
 
 else := "Open"
 
-detail_r_jusx_ag_000019 := "JUSX-AG-000019: Not_Applicable — declared.user_role_firewall_used is false (user-based firewall policies not used)" if na_r_jusx_ag_000019
+detail_r_jusx_ag_000019 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000019", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000019: Not_Applicable — declared.user_role_firewall_used is false (user-based firewall policies not used)" if na_r_jusx_ag_000019
 
 else := "JUSX-AG-000019: Not_a_Finding" if r_jusx_ag_000019
 
@@ -571,11 +812,18 @@ r_jusx_ag_000036 if {
 	input.attest.firewall_log_actions_match_terms == true
 }
 
-status_r_jusx_ag_000036 := "Not_a_Finding" if r_jusx_ag_000036
+status_r_jusx_ag_000036 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000036
 
 else := "Open"
 
-detail_r_jusx_ag_000036 := "JUSX-AG-000036: Not_a_Finding" if r_jusx_ag_000036
+detail_r_jusx_ag_000036 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000036", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000036: Not_a_Finding" if r_jusx_ag_000036
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000036", concat(", ", missing_r_jusx_ag_000036)]) if count(missing_r_jusx_ag_000036) > 0
 
@@ -601,11 +849,18 @@ r_jusx_ag_000037 if {
 	input.attest.firewall_log_records_zone_access_denials == true
 }
 
-status_r_jusx_ag_000037 := "Not_a_Finding" if r_jusx_ag_000037
+status_r_jusx_ag_000037 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000037
 
 else := "Open"
 
-detail_r_jusx_ag_000037 := "JUSX-AG-000037: Not_a_Finding" if r_jusx_ag_000037
+detail_r_jusx_ag_000037 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000037", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000037: Not_a_Finding" if r_jusx_ag_000037
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000037", concat(", ", missing_r_jusx_ag_000037)]) if count(missing_r_jusx_ag_000037) > 0
 
@@ -631,11 +886,18 @@ r_jusx_ag_000057 if {
 	input.attest.traffic_logs_reach_syslog_server == true
 }
 
-status_r_jusx_ag_000057 := "Not_a_Finding" if r_jusx_ag_000057
+status_r_jusx_ag_000057 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000057
 
 else := "Open"
 
-detail_r_jusx_ag_000057 := "JUSX-AG-000057: Not_a_Finding" if r_jusx_ag_000057
+detail_r_jusx_ag_000057 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000057", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000057: Not_a_Finding" if r_jusx_ag_000057
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000057", concat(", ", missing_r_jusx_ag_000057)]) if count(missing_r_jusx_ag_000057) > 0
 
@@ -662,11 +924,18 @@ r_jusx_ag_000063 if {
 	_rt_flow_file
 }
 
-status_r_jusx_ag_000063 := "Not_a_Finding" if r_jusx_ag_000063
+status_r_jusx_ag_000063 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000063
 
 else := "Open"
 
-detail_r_jusx_ag_000063 := "JUSX-AG-000063: Not_a_Finding" if r_jusx_ag_000063
+detail_r_jusx_ag_000063 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000063", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000063: Not_a_Finding" if r_jusx_ag_000063
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000063", concat(", ", missing_r_jusx_ag_000063)]) if count(missing_r_jusx_ag_000063) > 0
 
@@ -692,11 +961,18 @@ r_jusx_ag_000083 if {
 	input.attest.services_match_documented_role == true
 }
 
-status_r_jusx_ag_000083 := "Not_a_Finding" if r_jusx_ag_000083
+status_r_jusx_ag_000083 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000083
 
 else := "Open"
 
-detail_r_jusx_ag_000083 := "JUSX-AG-000083: Not_a_Finding" if r_jusx_ag_000083
+detail_r_jusx_ag_000083 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000083", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000083: Not_a_Finding" if r_jusx_ag_000083
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000083", concat(", ", missing_r_jusx_ag_000083)]) if count(missing_r_jusx_ag_000083) > 0
 
@@ -725,11 +1001,18 @@ r_jusx_ag_000084 if {
 	not _zone_offers("ntp")
 }
 
-status_r_jusx_ag_000084 := "Not_a_Finding" if r_jusx_ag_000084
+status_r_jusx_ag_000084 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000084
 
 else := "Open"
 
-detail_r_jusx_ag_000084 := "JUSX-AG-000084: Not_a_Finding" if r_jusx_ag_000084
+detail_r_jusx_ag_000084 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000084", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000084: Not_a_Finding" if r_jusx_ag_000084
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000084", concat(", ", missing_r_jusx_ag_000084)]) if count(missing_r_jusx_ag_000084) > 0
 
@@ -757,11 +1040,18 @@ r_jusx_ag_000085 if {
 	not _set(["system", "services", "dns"])
 }
 
-status_r_jusx_ag_000085 := "Not_a_Finding" if r_jusx_ag_000085
+status_r_jusx_ag_000085 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000085
 
 else := "Open"
 
-detail_r_jusx_ag_000085 := "JUSX-AG-000085: Not_a_Finding" if r_jusx_ag_000085
+detail_r_jusx_ag_000085 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000085", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000085: Not_a_Finding" if r_jusx_ag_000085
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000085", concat(", ", missing_r_jusx_ag_000085)]) if count(missing_r_jusx_ag_000085) > 0
 
@@ -790,11 +1080,18 @@ r_jusx_ag_000086 if {
 	not _set(["system", "services", "dhcp-local-server"])
 }
 
-status_r_jusx_ag_000086 := "Not_a_Finding" if r_jusx_ag_000086
+status_r_jusx_ag_000086 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000086
 
 else := "Open"
 
-detail_r_jusx_ag_000086 := "JUSX-AG-000086: Not_a_Finding" if r_jusx_ag_000086
+detail_r_jusx_ag_000086 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000086", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000086: Not_a_Finding" if r_jusx_ag_000086
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000086", concat(", ", missing_r_jusx_ag_000086)]) if count(missing_r_jusx_ag_000086) > 0
 
@@ -820,11 +1117,18 @@ r_jusx_ag_000087 if {
 	input.attest.security_services_disabled_per_ppsm_cal == true
 }
 
-status_r_jusx_ag_000087 := "Not_a_Finding" if r_jusx_ag_000087
+status_r_jusx_ag_000087 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000087
 
 else := "Open"
 
-detail_r_jusx_ag_000087 := "JUSX-AG-000087: Not_a_Finding" if r_jusx_ag_000087
+detail_r_jusx_ag_000087 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000087", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000087: Not_a_Finding" if r_jusx_ag_000087
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000087", concat(", ", missing_r_jusx_ag_000087)]) if count(missing_r_jusx_ag_000087) > 0
 
@@ -853,11 +1157,18 @@ r_jusx_ag_000105 if {
 	input.attest.predefined_application_timeouts_le_900 == true
 }
 
-status_r_jusx_ag_000105 := "Not_a_Finding" if r_jusx_ag_000105
+status_r_jusx_ag_000105 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000105
 
 else := "Open"
 
-detail_r_jusx_ag_000105 := "JUSX-AG-000105: Not_a_Finding" if r_jusx_ag_000105
+detail_r_jusx_ag_000105 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000105", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000105: Not_a_Finding" if r_jusx_ag_000105
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000105", concat(", ", missing_r_jusx_ag_000105)]) if count(missing_r_jusx_ag_000105) > 0
 
@@ -888,11 +1199,18 @@ r_jusx_ag_000120 if {
 	}
 }
 
-status_r_jusx_ag_000120 := "Not_a_Finding" if r_jusx_ag_000120
+status_r_jusx_ag_000120 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000120
 
 else := "Open"
 
-detail_r_jusx_ag_000120 := "JUSX-AG-000120: Not_a_Finding" if r_jusx_ag_000120
+detail_r_jusx_ag_000120 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000120", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000120: Not_a_Finding" if r_jusx_ag_000120
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000120", concat(", ", missing_r_jusx_ag_000120)]) if count(missing_r_jusx_ag_000120) > 0
 
@@ -918,11 +1236,18 @@ r_jusx_ag_000121 if {
 	input.attest.perimeter_load_balancing_demonstrated == true
 }
 
-status_r_jusx_ag_000121 := "Not_a_Finding" if r_jusx_ag_000121
+status_r_jusx_ag_000121 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000121
 
 else := "Open"
 
-detail_r_jusx_ag_000121 := "JUSX-AG-000121: Not_a_Finding" if r_jusx_ag_000121
+detail_r_jusx_ag_000121 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000121", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000121: Not_a_Finding" if r_jusx_ag_000121
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000121", concat(", ", missing_r_jusx_ag_000121)]) if count(missing_r_jusx_ag_000121) > 0
 
@@ -953,11 +1278,18 @@ r_jusx_ag_000122 if {
 	}
 }
 
-status_r_jusx_ag_000122 := "Not_a_Finding" if r_jusx_ag_000122
+status_r_jusx_ag_000122 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000122
 
 else := "Open"
 
-detail_r_jusx_ag_000122 := "JUSX-AG-000122: Not_a_Finding" if r_jusx_ag_000122
+detail_r_jusx_ag_000122 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000122", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000122: Not_a_Finding" if r_jusx_ag_000122
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000122", concat(", ", missing_r_jusx_ag_000122)]) if count(missing_r_jusx_ag_000122) > 0
 
@@ -987,11 +1319,18 @@ r_jusx_ag_000124 if {
 	}
 }
 
-status_r_jusx_ag_000124 := "Not_a_Finding" if r_jusx_ag_000124
+status_r_jusx_ag_000124 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000124
 
 else := "Open"
 
-detail_r_jusx_ag_000124 := "JUSX-AG-000124: Not_a_Finding" if r_jusx_ag_000124
+detail_r_jusx_ag_000124 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000124", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000124: Not_a_Finding" if r_jusx_ag_000124
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000124", concat(", ", missing_r_jusx_ag_000124)]) if count(missing_r_jusx_ag_000124) > 0
 
@@ -1017,11 +1356,18 @@ r_jusx_ag_000126 if {
 	input.attest.policies_allow_only_authorized_sources_destinations == true
 }
 
-status_r_jusx_ag_000126 := "Not_a_Finding" if r_jusx_ag_000126
+status_r_jusx_ag_000126 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000126
 
 else := "Open"
 
-detail_r_jusx_ag_000126 := "JUSX-AG-000126: Not_a_Finding" if r_jusx_ag_000126
+detail_r_jusx_ag_000126 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000126", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000126: Not_a_Finding" if r_jusx_ag_000126
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000126", concat(", ", missing_r_jusx_ag_000126)]) if count(missing_r_jusx_ag_000126) > 0
 
@@ -1047,11 +1393,18 @@ r_jusx_ag_000127 if {
 	input.attest.srx_fails_closed == true
 }
 
-status_r_jusx_ag_000127 := "Not_a_Finding" if r_jusx_ag_000127
+status_r_jusx_ag_000127 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000127
 
 else := "Open"
 
-detail_r_jusx_ag_000127 := "JUSX-AG-000127: Not_a_Finding" if r_jusx_ag_000127
+detail_r_jusx_ag_000127 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000127", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000127: Not_a_Finding" if r_jusx_ag_000127
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000127", concat(", ", missing_r_jusx_ag_000127)]) if count(missing_r_jusx_ag_000127) > 0
 
@@ -1084,11 +1437,18 @@ r_jusx_ag_000128 if {
 	not _set(["security", "policies", "default-policy"])
 }
 
-status_r_jusx_ag_000128 := "Not_a_Finding" if r_jusx_ag_000128
+status_r_jusx_ag_000128 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000128
 
 else := "Open"
 
-detail_r_jusx_ag_000128 := "JUSX-AG-000128: Not_a_Finding" if r_jusx_ag_000128
+detail_r_jusx_ag_000128 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000128", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000128: Not_a_Finding" if r_jusx_ag_000128
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000128", concat(", ", missing_r_jusx_ag_000128)]) if count(missing_r_jusx_ag_000128) > 0
 
@@ -1114,11 +1474,18 @@ r_jusx_ag_000132 if {
 	input.attest.icmp_filtering_meets_dod_requirements == true
 }
 
-status_r_jusx_ag_000132 := "Not_a_Finding" if r_jusx_ag_000132
+status_r_jusx_ag_000132 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000132
 
 else := "Open"
 
-detail_r_jusx_ag_000132 := "JUSX-AG-000132: Not_a_Finding" if r_jusx_ag_000132
+detail_r_jusx_ag_000132 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000132", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000132: Not_a_Finding" if r_jusx_ag_000132
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000132", concat(", ", missing_r_jusx_ag_000132)]) if count(missing_r_jusx_ag_000132) > 0
 
@@ -1148,11 +1515,18 @@ r_jusx_ag_000144 if {
 	}
 }
 
-status_r_jusx_ag_000144 := "Not_a_Finding" if r_jusx_ag_000144
+status_r_jusx_ag_000144 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000144
 
 else := "Open"
 
-detail_r_jusx_ag_000144 := "JUSX-AG-000144: Not_a_Finding" if r_jusx_ag_000144
+detail_r_jusx_ag_000144 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000144", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000144: Not_a_Finding" if r_jusx_ag_000144
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000144", concat(", ", missing_r_jusx_ag_000144)]) if count(missing_r_jusx_ag_000144) > 0
 
@@ -1182,11 +1556,18 @@ r_jusx_ag_000145 if {
 	}
 }
 
-status_r_jusx_ag_000145 := "Not_a_Finding" if r_jusx_ag_000145
+status_r_jusx_ag_000145 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000145
 
 else := "Open"
 
-detail_r_jusx_ag_000145 := "JUSX-AG-000145: Not_a_Finding" if r_jusx_ag_000145
+detail_r_jusx_ag_000145 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000145", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000145: Not_a_Finding" if r_jusx_ag_000145
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000145", concat(", ", missing_r_jusx_ag_000145)]) if count(missing_r_jusx_ag_000145) > 0
 
@@ -1217,11 +1598,18 @@ r_jusx_ag_000146 if {
 	input.attest.zone_alerts_forwarded_to_isso_issm == true
 }
 
-status_r_jusx_ag_000146 := "Not_a_Finding" if r_jusx_ag_000146
+status_r_jusx_ag_000146 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000146
 
 else := "Open"
 
-detail_r_jusx_ag_000146 := "JUSX-AG-000146: Not_a_Finding" if r_jusx_ag_000146
+detail_r_jusx_ag_000146 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000146", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000146: Not_a_Finding" if r_jusx_ag_000146
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000146", concat(", ", missing_r_jusx_ag_000146)]) if count(missing_r_jusx_ag_000146) > 0
 
@@ -1247,11 +1635,18 @@ r_jusx_ag_000147 if {
 	input.attest.authoritative_threat_alerts_configured == true
 }
 
-status_r_jusx_ag_000147 := "Not_a_Finding" if r_jusx_ag_000147
+status_r_jusx_ag_000147 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000147
 
 else := "Open"
 
-detail_r_jusx_ag_000147 := "JUSX-AG-000147: Not_a_Finding" if r_jusx_ag_000147
+detail_r_jusx_ag_000147 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000147", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000147: Not_a_Finding" if r_jusx_ag_000147
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000147", concat(", ", missing_r_jusx_ag_000147)]) if count(missing_r_jusx_ag_000147) > 0
 
@@ -1285,11 +1680,18 @@ r_jusx_ag_000150 if {
 	input.attest.dos_alerts_forwarded_to_isso_issm == true
 }
 
-status_r_jusx_ag_000150 := "Not_a_Finding" if r_jusx_ag_000150
+status_r_jusx_ag_000150 := "Open" if not _config_readable
+
+else := "Not_a_Finding" if r_jusx_ag_000150
 
 else := "Open"
 
-detail_r_jusx_ag_000150 := "JUSX-AG-000150: Not_a_Finding" if r_jusx_ag_000150
+detail_r_jusx_ag_000150 := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["JUSX-AG-000150", concat(", ", sort([x | some x in _unreadable_paths]))]) if {
+	not _config_readable
+	_collected(["config"])
+}
+
+else := "JUSX-AG-000150: Not_a_Finding" if r_jusx_ag_000150
 
 else := sprintf("%s: evidence missing — %s not collected", ["JUSX-AG-000150", concat(", ", missing_r_jusx_ag_000150)]) if count(missing_r_jusx_ag_000150) > 0
 

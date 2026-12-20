@@ -481,7 +481,9 @@ F("7.2.1", "http2", [AGW],
   rm(f"/{AGW}/0/enableHttp2"))
 F("7.2.2", "tlsv1_2", [AGW],
   [("application gateway %v uses an SSL policy that allows TLS below 1.2", ["nm(x)"],
-    [each(AGW), "some pol in gateway_ssl_policies(x)", "weak_ssl_policy(pol)"])],
+    [each(AGW), "some pol in gateway_ssl_policies(x)", "weak_ssl_policy(pol)"]),
+   ("application gateway %v: its SSL policy (minProtocolVersion or policyName) was not collected", ["nm(x)"],
+    [each(AGW), "not gateway_policy_collected(x)"])],
   add(f"/{AGW}/0/sslProfiles/0/sslPolicy", {"policyType": "Predefined", "policyName": "AppGwSslPolicy20170401"}))
 F("7.2.3", "tlsv1_3", [AGW],
   [("application gateway %v: the gateway or an SSL profile with its own policy does not set a minimum of TLS 1.3", ["nm(x)"],

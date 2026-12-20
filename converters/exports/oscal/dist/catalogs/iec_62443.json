@@ -1969,6 +1969,11 @@
         "id": "iec_62443-IEC-62443-SR-2.7-UC_stmt",
         "name": "statement",
         "prose": "evidence missing — input.ics_systems not collected, so this requirement cannot be verified"
+       },
+       {
+        "id": "iec_62443-IEC-62443-SR-2.7-UC_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
@@ -2002,6 +2007,11 @@
         "id": "iec_62443-IEC-62443-SR-2.12-UC_stmt",
         "name": "statement",
         "prose": "evidence missing — input.ics_systems not collected, so this requirement cannot be verified"
+       },
+       {
+        "id": "iec_62443-IEC-62443-SR-2.12-UC_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"
@@ -3561,6 +3571,11 @@
        {
         "id": "iec_62443-IEC-62443-SR-5.3-RDF_obj.3",
         "name": "assessment-objective",
+        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
+       },
+       {
+        "id": "iec_62443-IEC-62443-SR-5.3-RDF_obj.4",
+        "name": "assessment-objective",
         "prose": "zone '%v' does not state general_purpose_comms_unrestricted as true or false, so the requirement cannot be decided.%s"
        }
       ],
@@ -4637,6 +4652,11 @@
         "id": "iec_62443-IEC-62443-SR-7.5-RA_obj.2",
         "name": "assessment-objective",
         "prose": "evidence missing — input.ics_systems not collected, so this requirement cannot be verified"
+       },
+       {
+        "id": "iec_62443-IEC-62443-SR-7.5-RA_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated"
        }
       ],
       "class": "ot"

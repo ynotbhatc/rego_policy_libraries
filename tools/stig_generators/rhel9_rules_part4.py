@@ -36,14 +36,23 @@ SUDOERS_HELPER = r'''
 # input.sudoers.lines: [{file, line}], the uncommented lines of /etc/sudoers and /etc/sudoers.d/*
 _p4_sudoers := [e | some e in input.sudoers.lines; is_string(e.line); is_string(e.file)]
 
-_p4_sudoers_collected if is_array(input.sudoers.lines)
+_p4_sudoers_collected if {
+	is_array(input.sudoers.lines)
+	every e in input.sudoers.lines {
+		is_string(e.line)
+		is_string(e.file)
+	}
+}
 
 # the sudoers entries whose line matches a (case-insensitive) pattern, as the check's grep -i returns them
 _p4_sudoers_matching(pattern) := [e | some e in _p4_sudoers; regex.match(pattern, e.line)]'''
 
 PAM_HELPER = r'''
 # input.pam_d[<file>]: the uncommented lines of /etc/pam.d/<file>, in file order
-_p4_pam(file) := [l | some l in input.pam_d[file]; is_string(l)] if is_array(input.pam_d[file])
+_p4_pam(file) := [l | some l in input.pam_d[file]] if {
+	is_array(input.pam_d[file])
+	every l in input.pam_d[file] { is_string(l) }
+}
 
 # a pam_faillock.so preauth line stands before every pam_unix.so line of the file
 _p4_faillock_preauth_first(file) if {
@@ -483,7 +492,7 @@ R("configuration_management", "RHEL-09-431020", "faillock_dir_selinux_type", [("
           "SELinux not enforcing a targeted policy, or pam_faillock not configured, is Not Applicable",
   na=[['g := _kw(["selinux", "getenforce"])', 'g != "enforcing"'],
       ['p := _str(["selinux", "policy"])', 'p != "targeted"'],
-      ['every f in {"system-auth", "password-auth"} {\n\tlines := _p4_pam(f)\n\tcount([l | some l in lines; contains(l, "pam_faillock.so")]) == 0\n}']],
+      ['every f in {"system-auth", "password-auth"} {\n\t_collected(["pam_d", f])\n\tlines := _p4_pam(f)\n\tcount([l | some l in lines; contains(l, "pam_faillock.so")]) == 0\n}']],
   na_expect="SELinux is not enforcing a targeted policy, or pam_faillock is not configured in system-auth / password-auth",
   na_cases=[{"faillock_dir": {"selinux_type": None}, "selinux": {"getenforce": "Permissive"}},
             {"faillock_dir": {"selinux_type": "var_log_t"}, "selinux": {"policy": "mls"}},

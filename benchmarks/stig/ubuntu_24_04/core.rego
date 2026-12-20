@@ -28,6 +28,9 @@ import rego.v1
 default r_ubtu_24_100030 := false
 
 r_ubtu_24_100030 if {
+	is_array(input.packages)
+	count(input.packages) > 0
+	every n in input.packages { is_string(n) }
 	not "telnet" in input.packages
 }
 
@@ -46,6 +49,9 @@ status_r_ubtu_24_100030 := "Open" if not r_ubtu_24_100030
 default r_ubtu_24_100040 := false
 
 r_ubtu_24_100040 if {
+	is_array(input.packages)
+	count(input.packages) > 0
+	every n in input.packages { is_string(n) }
 	not "rsh-server" in input.packages
 }
 

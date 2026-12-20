@@ -57,6 +57,16 @@ _compliant if {
 
 default _upstream := {}
 
+_total_controls := object.get(_upstream, "total_controls", 0)
+
+# A finding that names no control (the FAIL-CLOSED line, a gap outside the evaluated set) still makes the report
+# non-compliant, so at least one control is then failed (when there is one to fail).
+default _failed_floor := 0
+
+_failed_floor := min([1, _total_controls]) if not _compliant
+
+_failed_controls := max([min([_total_controls, object.get(_upstream, "failed_controls", _total_controls)]), _failed_floor])
+
 _upstream := _t.compliance_report
 
 compliance_report := object.union(_upstream, {
@@ -65,7 +75,8 @@ compliance_report := object.union(_upstream, {
 	"violations": _violations,
 	"violation_count": count(_violations),
 	# distinct failed control ids from the orchestrator (one finding per id), never the raw finding count
-	"failed_controls": min([object.get(_upstream, "total_controls", 0), object.get(_upstream, "failed_controls", object.get(_upstream, "total_controls", 0))]),
+	"failed_controls": _failed_controls,
+	"passed_controls": _total_controls - _failed_controls,
 	"facts_supplied": _facts_supplied,
 })
 

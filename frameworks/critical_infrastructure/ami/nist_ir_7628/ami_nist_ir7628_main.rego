@@ -59,19 +59,69 @@ default _upstream := {}
 
 _upstream := _t.compliance_assessment
 
-# SG.AC (6), SG.AU (5), SG.IA (4), SG.SC (6), SG.CM (5), SG.IR (6) controls
-# across the six family modules. Keep in step with the modules. Never fewer
-# controls than findings: the store derives passed = total - failed.
-_declared_controls := 32
+# SG.AC (6), SG.AU (5), SG.IA (4), SG.SC (6), SG.CM (5), SG.IR (6) controls across the six family modules: keep in step with the modules.
+# Controls are counted per control id, not per finding: one control can carry several findings (the id is the
+# text before the first colon), and the no-facts finding stands for none of them. With no facts supplied nothing
+# was assessed, so every control is failed and none passed.
+_control_ids := {
+	"SG.AC-1",
+	"SG.AC-2",
+	"SG.AC-3",
+	"SG.AC-6",
+	"SG.AC-11",
+	"SG.AC-17",
+	"SG.AU-2",
+	"SG.AU-4",
+	"SG.AU-5",
+	"SG.AU-9",
+	"SG.AU-11",
+	"SG.IA-3",
+	"SG.IA-5",
+	"SG.IA-7",
+	"SG.IA-8",
+	"SG.SC-1",
+	"SG.SC-4",
+	"SG.SC-8",
+	"SG.SC-12",
+	"SG.SC-17",
+	"SG.SC-28",
+	"SG.CM-2",
+	"SG.CM-3",
+	"SG.CM-6",
+	"SG.CM-7",
+	"SG.CM-8",
+	"SG.IR-1",
+	"SG.IR-2",
+	"SG.IR-3",
+	"SG.IR-4",
+	"SG.IR-6",
+	"SG.IR-8",
+}
 
-total_controls := max([_declared_controls, count(_violations)])
+_finding_ids contains id if {
+	some v in _target_violations
+	is_string(v)
+	id := split(v, ":")[0]
+	id in _control_ids
+}
+
+_failed_ids := _control_ids if not _facts_supplied
+
+_failed_ids := _finding_ids if _facts_supplied
+
+total_controls := count(_control_ids)
+
+failed_controls := count(_failed_ids)
+
+passed_controls := total_controls - failed_controls
 
 compliance_report := object.union(_upstream, {
 	"framework_key": "ami_nist_ir7628",
 	"compliant": _compliant,
 	"violations": _violations,
 	"violation_count": count(_violations),
-	"failed_controls": min([total_controls, count(_violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"total_controls": total_controls,
 	"facts_supplied": _facts_supplied,
 })

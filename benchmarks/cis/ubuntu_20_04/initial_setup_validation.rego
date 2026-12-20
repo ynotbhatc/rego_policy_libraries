@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 44
+#     checks: 52
 #     cited: 20
 #     density: sized
 #     basis: size
@@ -426,6 +426,52 @@ violations contains msg if {
 
 violations contains msg if {
 	msg := flag_evidence("CIS 1.8.1", ["initial_setup", "gdm_installed"])
+}
+
+# Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
+# (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
+control_facts_violations contains "CIS 1.3.2: evidence missing — initial_setup.aide_installed not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "aide_installed"], null))
+}
+
+control_facts_violations contains "CIS 1.8.2: evidence missing — initial_setup.gdm_installed not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "gdm_installed"], null))
+}
+
+control_facts_violations contains "CIS 1.8.2: evidence missing — initial_setup.gui_required not collected" if {
+	object.get(input_doc, ["initial_setup", "gdm_installed"], null) == true
+	_unusable(object.get(input_doc, ["initial_setup", "gui_required"], null))
+}
+
+control_facts_violations contains "CIS 1.8.3: evidence missing — initial_setup.gdm_installed not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "gdm_installed"], null))
+}
+
+control_facts_violations contains "CIS 1.8.3: evidence missing — initial_setup.gui_required not collected" if {
+	object.get(input_doc, ["initial_setup", "gdm_installed"], null) == true
+	_unusable(object.get(input_doc, ["initial_setup", "gui_required"], null))
+}
+
+control_facts_violations contains "CIS 1.8.4: evidence missing — initial_setup.gdm_installed not collected" if {
+	_unusable(object.get(input_doc, ["initial_setup", "gdm_installed"], null))
+}
+
+control_facts_violations contains "CIS 1.8.4: evidence missing — initial_setup.gui_required not collected" if {
+	object.get(input_doc, ["initial_setup", "gdm_installed"], null) == true
+	_unusable(object.get(input_doc, ["initial_setup", "gui_required"], null))
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+_unusable(v) if is_null(v)
+
+_unusable(v) if {
+	[_, x] := walk(v)
+	is_null(x)
+}
+
+violations contains msg if {
+	some msg in control_facts_violations
 }
 
 report := {

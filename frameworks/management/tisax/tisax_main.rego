@@ -489,6 +489,14 @@ default assessment_date := "unknown"
 
 assessment_date := input.assessment_date
 
+# A finding that names no control (an unknown attestation key, an input-contract error) still makes the report non-compliant, so at
+# least one control is then failed and passed is what remains. With nothing applicable there is no control to fail.
+_failed_floor := min([1, count(violations), count(applicable)])
+
+failed_controls := max([count(failed_control_ids), _failed_floor])
+
+passed_controls := count(applicable) - failed_controls
+
 compliance_report := {
 	"framework": "TISAX (Trusted Information Security Assessment Exchange)",
 	"framework_key": "tisax",
@@ -507,7 +515,8 @@ compliance_report := {
 	"not_assessed": not_assessed,
 	"compliant": compliant,
 	"total_controls": count(applicable),
-	"failed_controls": count(failed_control_ids),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"failed_control_ids": failed_control_ids,
 	"control_results": control_results,
 	"control_result_counts": control_result_counts,

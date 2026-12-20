@@ -6,17 +6,17 @@
 #   source: nist
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 36
+#     checks: 37
 #     cited: 24
 #     expected: 35
-#     found: 36
+#     found: 37
 #     scope: directory
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package nist_800_82.main
 
 import rego.v1
@@ -347,6 +347,21 @@ default sector := "unknown"
 
 sector := input.sector
 
+# ── Control counts ───────────────────────────────────────────────────────────
+# 35 controls: each is one rule that yields one distinct finding when it is not
+# met, which includes missing or mistyped evidence. The target_impact profile
+# error is not a control and is left out of the per-control count, but it still makes the
+# report non-compliant, so then at least one control is failed. A control counts as passed
+# only when its fact was collected and true, so on empty input passed is 0.
+
+_total_controls := 35
+
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count(violations - _profile_violations), _failed_floor])
+
+passed_controls := _total_controls - failed_controls
+
 compliance_report := {
 	"framework": "NIST Special Publication 800-82 Rev 3",
 	"title": "Guide to Operational Technology (OT) Security",
@@ -356,10 +371,11 @@ compliance_report := {
 	"sector": sector,
 	"assessed_at": assessment_date,
 	"compliant": compliant,
-	"total_controls": 35,
+	"total_controls": _total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
-	"failed_controls": min([35, count(violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"ot_overlay": {
 		"source": "NIST SP 800-82 Rev. 3, Appendix F, Table 22 (Control baselines)",
 		"target_impact": target_impact,
@@ -395,11 +411,14 @@ default target_impact_defaulted := true
 
 target_impact_defaulted := false if input.nist_800_82.target_impact in _impacts
 
-violations contains msg if {
+# A profile-selection error, not a control finding: it is in violations but never counts as a failed control.
+_profile_violations contains msg if {
 	v := input.nist_800_82.target_impact
-	not v in _impacts
+	count({v} & _impacts) == 0
 	msg := sprintf("NIST 800-82 Appendix F: unrecognized input.nist_800_82.target_impact %v, must be low, moderate or high (evaluated at high)", [v])
 }
+
+violations contains msg if some msg in _profile_violations
 
 # ── OT overlay table (Appendix F, Table 22) ───────────────────────────────────
 #

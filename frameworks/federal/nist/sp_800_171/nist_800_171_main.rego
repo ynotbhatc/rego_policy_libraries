@@ -2272,6 +2272,15 @@ family_reports[f] := r if {
 
 _n_satisfied := count({id | some id; _ = requirements[id]; _satisfied(id)})
 
+# Control counts of the report contract: a requirement is failed when it is not satisfied (missing evidence
+# included); a report that is not compliant has at least one failed control, also when only an input-contract
+# finding is open (passed + failed = total_controls).
+_failed_at_least := 0 if {
+	compliant
+} else := 1
+
+_failed_controls := min([count(requirements), max([count(requirements) - _n_satisfied, _failed_at_least])])
+
 compliance_report := object.union(_report, _bench_report_part)
 
 _report := {
@@ -2300,6 +2309,7 @@ _report := {
 	"superseded_rev2_checks": superseded_rev2_checks,
 	"retired_rev2_input_findings": sort(retired_rev2_input_findings),
 	"violation_count": count(violations),
-	"failed_controls": count({id | some id, _ in requirements; not _satisfied(id)}),
+	"failed_controls": _failed_controls,
+	"passed_controls": count(requirements) - _failed_controls,
 	"violations": violations,
 }

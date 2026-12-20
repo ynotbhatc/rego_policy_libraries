@@ -6,6 +6,11 @@ on:
     tags: ['v*']
   workflow_dispatch:
 
+# One publish at a time per ref, in order: two overlapping runs let the older commit end up as :latest.
+concurrency:
+  group: publish-ghcr-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
   packages: write   # required for ghcr.io push

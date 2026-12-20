@@ -791,18 +791,43 @@ default compliance_report := {
 	"violations": [{"control": "FAIL-CLOSED", "title": "no report produced for fisma; this is not a passing result"}],
 	"violation_count": 1,
 	"failed_controls": 1,
+	"passed_controls": 0,
 	"total_controls": 1,
 }
 
-# The product reads violations, violation_count and total_controls: the seven RMF steps are the units this
-# assessment decides on; the total never drops below the finding count.
-total_controls := max([7, count(fisma_violations)])
+# The product reads violations, violation_count and total_controls: the seven RMF steps are the controls this
+# assessment decides on. total_controls is 7 (it was max(7, count(findings)), which counted findings as controls);
+# failed_controls counts the steps not met (a step fails when its evidence is missing too); a report that is not
+# compliant has at least one failed control, also when only the input.org_defined finding is open.
+total_controls := 7
+
+_steps_met := count([s |
+	some s in [
+		rmf_step_1_prepare_compliant,
+		rmf_step_2_categorize_compliant,
+		rmf_step_3_select_compliant,
+		rmf_step_4_implement_compliant,
+		rmf_step_5_assess_compliant,
+		rmf_step_6_authorize_compliant,
+		rmf_step_7_monitor_compliant,
+	]
+	s == true
+])
+
+_failed_at_least := 0 if {
+	_entrypoint_compliant
+} else := 1
+
+failed_controls := max([total_controls - _steps_met, _failed_at_least])
+
+passed_controls := total_controls - failed_controls
 
 compliance_report := object.union(fisma_assessment, {
 	"framework_key": "fisma",
 	"compliant": _entrypoint_compliant,
 	"violation_count": count(fisma_violations),
-	"failed_controls": min([total_controls, count(fisma_violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"total_controls": total_controls,
 })
 

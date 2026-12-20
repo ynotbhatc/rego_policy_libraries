@@ -169,6 +169,17 @@ default _config_collected := false
 _config_collected if {
 	is_object(input.apache.directives)
 	count(input.apache.directives) > 0
+	every k, vs in input.apache.directives {
+		is_string(k)
+		_directive_value_ok(vs)
+	}
+}
+
+_directive_value_ok(vs) if is_string(vs)
+
+_directive_value_ok(vs) if {
+	is_array(vs)
+	every v in vs { is_string(v) }
 }
 
 default _modules_collected := false
@@ -176,6 +187,7 @@ default _modules_collected := false
 _modules_collected if {
 	is_array(input.apache.modules)
 	count(input.apache.modules) > 0
+	every m in input.apache.modules { is_string(m) }
 }
 
 default _dirs_collected := false
@@ -183,6 +195,7 @@ default _dirs_collected := false
 _dirs_collected if {
 	is_array(input.apache.directories)
 	count(input.apache.directories) > 0
+	every x in input.apache.directories { is_string(x.path) }
 }
 
 # ── directives ───────────────────────────────────────────────────────────────
@@ -2752,6 +2765,8 @@ default e_11_4 := false
 e_11_4 if {
 	is_array(input.apache.selinux.enabled_httpd_booleans)
 	is_array(input.apache.selinux.approved_httpd_booleans)
+	every b in input.apache.selinux.enabled_httpd_booleans { is_string(b) }
+	every b in input.apache.selinux.approved_httpd_booleans { is_string(b) }
 }
 
 _v_selinux contains "11.4: evidence missing — apache.selinux.{enabled_httpd_booleans,approved_httpd_booleans} not collected" if {

@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [database, oracle]
 #   coverage:
-#     checks: 41
+#     checks: 42
 #     cited: 29
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package cis_oracle.database_parameters
 
 # CIS Oracle Database 19c Benchmark - Section 2.2
@@ -175,6 +175,13 @@ parameter_violations contains violation if {
 # =============================================================================
 # CIS 2.2.5 - REMOTE_LISTENER
 # =============================================================================
+
+# an empty REMOTE_LISTENER is the empty string: null is a value that was not read, not an empty parameter
+parameter_violations contains violation if {
+	"REMOTE_LISTENER" in object.keys(_parameters)
+	not is_string(_parameters.REMOTE_LISTENER)
+	violation := sprintf("CIS 2.2.5: evidence invalid — REMOTE_LISTENER is not a string (got %s)", [json.marshal(_parameters.REMOTE_LISTENER)])
+}
 
 parameter_violations contains violation if {
 	input.parameters.REMOTE_LISTENER != ""

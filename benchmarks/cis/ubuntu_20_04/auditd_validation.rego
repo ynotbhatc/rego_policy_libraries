@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 31
+#     checks: 34
 #     cited: 14
 #     density: sized
 #     basis: size
@@ -42,10 +42,12 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat([v | some v in service_violations], [v | some v in config_violations]),
 	array.concat([v | some v in rules_violations], [v | some v in permission_violations]),
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 # Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
 # A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
@@ -376,6 +378,29 @@ permission_violations contains msg if {
 	some key, ctl in log_permission_fields
 	is_null(object.get(input.auditd.log_permissions, key, null))
 	msg := sprintf("CIS %s: evidence missing — auditd.log_permissions.%s not collected", [ctl, key])
+}
+
+# Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
+# (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
+control_facts_violations contains "CIS 4.1.2.2: evidence missing — auditd.config not collected" if {
+	_unusable(object.get(input_doc, ["auditd", "config"], null))
+}
+
+control_facts_violations contains "CIS 4.1.3.21: evidence missing — auditd.active_rules not collected" if {
+	_unusable(object.get(input_doc, ["auditd", "active_rules"], null))
+}
+
+control_facts_violations contains "CIS 4.1.4.2: evidence missing — auditd.log_permissions not collected" if {
+	_unusable(object.get(input_doc, ["auditd", "log_permissions"], null))
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+_unusable(v) if is_null(v)
+
+_unusable(v) if {
+	[_, x] := walk(v)
+	is_null(x)
 }
 
 report := {

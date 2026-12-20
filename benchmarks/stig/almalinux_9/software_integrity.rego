@@ -31,7 +31,42 @@ default compliant := false
 # =============================================================================
 
 # evidence present: the value exists at the path (an explicit null counts as not collected)
-_collected(path) if object.get(input, path, null) != null
+_collected(path) if {
+	v := object.get(input, path, null)
+	v != null
+	_entries_filled(v)
+	_not_hollow(v)
+}
+
+# a non-empty object holds at least one value that is not null
+_not_hollow(v) if not is_object(v)
+
+_not_hollow(v) if count(v) == 0
+
+_not_hollow(v) if {
+	is_object(v)
+	walk(v, [_, x])
+	not is_object(x)
+	not is_array(x)
+	x != null
+}
+
+# a list holds no entry without a value: an entry whose every leaf is null (or that is empty) is a slot that was never filled
+_entries_filled(v) if not _has_empty_entry(v)
+
+_has_empty_entry(v) if {
+	walk(v, [p, x])
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _has_leaf(x)
+}
+
+_has_leaf(x) if {
+	walk(x, [_, y])
+	not is_object(y)
+	not is_array(y)
+	y != null
+}
 
 # the value at path as a trimmed string: a string as given, an integer number in decimal
 _str(path) := trim_space(v) if {
@@ -143,6 +178,15 @@ _alma_sysctl_all(key, want) if {
 		sprintf("%v", [v]) == want
 	}
 }
+
+# a repository's own repo_gpgcheck: unset (the collector sends null, and the global value applies) or one of dnf's
+# spellings of yes. Anything else ("0", "no", "off", "False", false, an unreadable value) turns the check off or is no
+# evidence that it is on; a row without the key was not read for it, which is not the same as unset
+_repo_gpgcheck_on(r) if r.repo_gpgcheck == null
+
+_repo_gpgcheck_on(r) if lower(_str_val(r.repo_gpgcheck)) in {"1", "yes", "true", "on"}
+
+_repo_gpgcheck_on(r) if r.repo_gpgcheck == true
 
 # a fingerprint as gpg prints it, spaces removed, upper case
 _alma_fpr(s) := upper(replace(s, " ", "")) if is_string(s)
@@ -366,7 +410,7 @@ alma_repo_gpgcheck if {
 	_str(["dnf_config", "repo_gpgcheck"]) == "1"
 	repos := input.yum_repos
 	is_array(repos)
-	count([r | some r in repos; _str_val(object.get(r, "repo_gpgcheck", null)) == "0"]) == 0
+	count([r | some r in repos; not _repo_gpgcheck_on(r)]) == 0
 }
 
 alma_repo_gpgcheck if {

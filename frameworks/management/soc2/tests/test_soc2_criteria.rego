@@ -198,7 +198,8 @@ test_unknown_attestation_key_blocks_compliance if {
 	inp := json.patch(fx.fixture, [{"op": "add", "path": "/soc2/attestations/CC10.1", "value": {"attested": true, "by": "x", "date": "2026-11-01"}}])
 	r := main.compliance_report with input as inp
 	r.compliant == false
-	r.failed_controls == 0
+	r.failed_controls == 1 # the key names no criterion, but a non-compliant report fails at least one
+	r.passed_controls == r.total_controls - 1
 	"SOC 2 input: attestation key \"CC10.1\" is not a SOC 2 criterion evaluated here" in r.violations
 }
 

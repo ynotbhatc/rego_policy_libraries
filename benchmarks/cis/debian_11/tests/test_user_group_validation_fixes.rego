@@ -21,7 +21,7 @@ test_empty_input_not_compliant if {
 }
 
 test_each_missing_fact_violates if {
-	some k in data.cis_debian_11.user_group.required_facts
+	some k, _ in data.cis_debian_11.user_group.required_evidence
 	i := object.union(object.remove(good, ["user_group"]), {"user_group": object.remove(good.user_group, [k])})
 	not data.cis_debian_11.user_group.compliant with input as i
 }

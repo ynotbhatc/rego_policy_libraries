@@ -615,6 +615,11 @@
         "id": "cis_debian_11-CIS-4.1.2.2_obj.3",
         "name": "assessment-objective",
         "prose": "max_log_file_action not configured in auditd.conf (the default rotates logs away), should be keep_logs"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.1.2.2_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence missing — auditd.config not collected"
        }
       ],
       "class": "security"
@@ -719,6 +724,11 @@
         "id": "cis_debian_11-CIS-4.1.3.21_stmt",
         "name": "statement",
         "prose": "Audit configuration not set to immutable (missing '-e 2')"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.1.3.21_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — auditd.active_rules not collected"
        }
       ],
       "class": "security"
@@ -800,6 +810,11 @@
         "id": "cis_debian_11-CIS-4.1.4.2_obj.1",
         "name": "assessment-objective",
         "prose": "Audit log group not root or adm (group: %s)"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.1.4.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — auditd.log_permissions not collected"
        }
       ],
       "class": "security"
@@ -1044,7 +1059,17 @@
        {
         "id": "cis_debian_11-CIS-1.3.2_obj.1",
         "name": "assessment-objective",
+        "prose": "evidence missing — aide.installed not collected"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.3.2_obj.2",
+        "name": "assessment-objective",
         "prose": "AIDE is not configured to run on a schedule (cron job missing)"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.3.2_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.aide_installed not collected"
        }
       ],
       "class": "security"
@@ -2391,6 +2416,11 @@
         "id": "cis_debian_11-CIS-6.1.6_stmt",
         "name": "statement",
         "prose": "/etc/shadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)"
+       },
+       {
+        "id": "cis_debian_11-CIS-6.1.6_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — critical_files.analysis not collected"
        }
       ],
       "class": "security"
@@ -2424,6 +2454,11 @@
         "id": "cis_debian_11-CIS-6.1.8_stmt",
         "name": "statement",
         "prose": "/etc/gshadow has insecure permissions (mode: %s, expected: 0640 or more restrictive)"
+       },
+       {
+        "id": "cis_debian_11-CIS-6.1.8_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — critical_files.analysis not collected"
        }
       ],
       "class": "security"
@@ -2457,6 +2492,11 @@
         "id": "cis_debian_11-CIS-6.1.2_stmt",
         "name": "statement",
         "prose": "/etc/passwd has incorrect permissions (mode: %s, expected: 0644)"
+       },
+       {
+        "id": "cis_debian_11-CIS-6.1.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — critical_files.analysis not collected"
        }
       ],
       "class": "security"
@@ -2490,6 +2530,11 @@
         "id": "cis_debian_11-CIS-6.1.4_stmt",
         "name": "statement",
         "prose": "/etc/group has incorrect permissions (mode: %s, expected: 0644)"
+       },
+       {
+        "id": "cis_debian_11-CIS-6.1.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — critical_files.analysis not collected"
        }
       ],
       "class": "security"
@@ -3480,6 +3525,16 @@
         "id": "cis_debian_11-CIS-1.8.4_obj.7",
         "name": "assessment-objective",
         "prose": "evidence missing — initial_setup.gdm_idle_delay is not a number"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.8.4_obj.8",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gdm_installed not collected"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.8.4_obj.9",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gui_required not collected"
        }
       ],
       "class": "security"
@@ -3546,6 +3601,11 @@
         "id": "cis_debian_11-CIS-1.2.1_stmt",
         "name": "statement",
         "prose": "No apt package repositories are enabled"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.2.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.enabled_repos not collected"
        }
       ],
       "class": "security"
@@ -3579,6 +3639,11 @@
         "id": "cis_debian_11-CIS-1.2.2_stmt",
         "name": "statement",
         "prose": "No GPG keys configured for apt package verification"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.2.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gpg_keys not collected"
        }
       ],
       "class": "security"
@@ -3756,6 +3821,11 @@
         "id": "cis_debian_11-CIS-1.7.4_stmt",
         "name": "statement",
         "prose": "/etc/motd owned by %s, should be root"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.7.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.motd_owner not collected"
        }
       ],
       "class": "security"
@@ -3789,6 +3859,11 @@
         "id": "cis_debian_11-CIS-1.7.5_stmt",
         "name": "statement",
         "prose": "/etc/issue owned by %s, should be root"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.7.5_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.issue_owner not collected"
        }
       ],
       "class": "security"
@@ -3822,6 +3897,11 @@
         "id": "cis_debian_11-CIS-1.7.6_stmt",
         "name": "statement",
         "prose": "/etc/issue.net owned by %s, should be root"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.7.6_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.issue_net_owner not collected"
        }
       ],
       "class": "security"
@@ -3888,6 +3968,16 @@
         "id": "cis_debian_11-CIS-1.8.2_stmt",
         "name": "statement",
         "prose": "GDM login banner is not configured"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.8.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gdm_installed not collected"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.8.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gui_required not collected"
        }
       ],
       "class": "security"
@@ -3921,6 +4011,16 @@
         "id": "cis_debian_11-CIS-1.8.3_stmt",
         "name": "statement",
         "prose": "GDM automatic screen lock is not enabled"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.8.3_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gdm_installed not collected"
+       },
+       {
+        "id": "cis_debian_11-CIS-1.8.3_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — initial_setup.gui_required not collected"
        }
       ],
       "class": "security"
@@ -4018,6 +4118,39 @@
       "parts": [
        {
         "id": "cis_debian_11-cis_debian_11.initial_setup-4_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/debian_11/initial_setup_validation.rego (package cis_debian_11.initial_setup); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_debian_11-cis_debian_11.initial_setup-5",
+      "title": "Implemented by a Rego rule in benchmarks/cis/debian_11/initial_setup_validation.rego (package cis_debian_11.initial_setup); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_debian_11.initial_setup#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_debian_11.initial_setup#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_debian_11.initial_setup"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e5790021-66de-56db-98c6-2068fe468b05",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_debian_11-cis_debian_11.initial_setup-5_stmt",
         "name": "statement",
         "prose": "Implemented by a Rego rule in benchmarks/cis/debian_11/initial_setup_validation.rego (package cis_debian_11.initial_setup); see the rule body."
        }
@@ -4234,6 +4367,21 @@
         "id": "cis_debian_11-CIS-4.2.1.2_obj.1",
         "name": "assessment-objective",
         "prose": "rsyslog service is not enabled"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.2.1.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — rsyslog.installed not collected"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.2.1.2_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — rsyslog.service_active not collected"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.2.1.2_obj.4",
+        "name": "assessment-objective",
+        "prose": "evidence missing — rsyslog.service_enabled not collected"
        }
       ],
       "class": "security"
@@ -4267,6 +4415,11 @@
         "id": "cis_debian_11-CIS-4.2.1.3_stmt",
         "name": "statement",
         "prose": "journald not configured to forward to rsyslog (ForwardToSyslog: %s)"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.2.1.3_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — journald.forward_to_syslog not collected"
        }
       ],
       "class": "security"
@@ -4348,6 +4501,11 @@
         "id": "cis_debian_11-CIS-4.2.1.5_obj.2",
         "name": "assessment-objective",
         "prose": "evidence missing — rsyslog.logging_rules_count is not a number"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.2.1.5_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — rsyslog.logging_rules_count not collected"
        }
       ],
       "class": "security"
@@ -4414,6 +4572,11 @@
         "id": "cis_debian_11-CIS-4.2.2.1_stmt",
         "name": "statement",
         "prose": "journald compression not enabled (Compress: %s)"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.2.2.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — journald.compress_enabled not collected"
        }
       ],
       "class": "security"
@@ -4447,6 +4610,11 @@
         "id": "cis_debian_11-CIS-4.2.2.2_stmt",
         "name": "statement",
         "prose": "journald not configured for persistent storage (Storage: %s)"
+       },
+       {
+        "id": "cis_debian_11-CIS-4.2.2.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — journald.storage_mode not collected"
        }
       ],
       "class": "security"
@@ -4975,6 +5143,11 @@
         "id": "cis_debian_11-CIS-3.2.8_stmt",
         "name": "statement",
         "prose": "TCP SYN cookies not enabled (vulnerable to SYN flood attacks)"
+       },
+       {
+        "id": "cis_debian_11-CIS-3.2.8_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5008,6 +5181,11 @@
         "id": "cis_debian_11-CIS-3.2.7_stmt",
         "name": "statement",
         "prose": "Reverse path filtering not enabled (vulnerable to IP spoofing)"
+       },
+       {
+        "id": "cis_debian_11-CIS-3.2.7_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5041,6 +5219,11 @@
         "id": "cis_debian_11-CIS-3.2.4_stmt",
         "name": "statement",
         "prose": "Martian packet logging not enabled (won't detect spoofing attempts)"
+       },
+       {
+        "id": "cis_debian_11-CIS-3.2.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5074,6 +5257,11 @@
         "id": "cis_debian_11-CIS-3.2.5_stmt",
         "name": "statement",
         "prose": "Broadcast ICMP not ignored (vulnerable to Smurf attacks)"
+       },
+       {
+        "id": "cis_debian_11-CIS-3.2.5_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5112,6 +5300,11 @@
         "id": "cis_debian_11-CIS-3.1.2_obj.1",
         "name": "assessment-objective",
         "prose": "Sending ICMP redirects enabled on default interface"
+       },
+       {
+        "id": "cis_debian_11-CIS-3.1.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5145,6 +5338,11 @@
         "id": "cis_debian_11-CIS-3.2.1_stmt",
         "name": "statement",
         "prose": "Source routed packets accepted on %s (firewall bypass risk)"
+       },
+       {
+        "id": "cis_debian_11-CIS-3.2.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5178,6 +5376,11 @@
         "id": "cis_debian_11-CIS-3.2.2_stmt",
         "name": "statement",
         "prose": "ICMP redirects accepted on %s (man-in-the-middle risk)"
+       },
+       {
+        "id": "cis_debian_11-CIS-3.2.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5211,6 +5414,11 @@
         "id": "cis_debian_11-CIS-3.2.3_stmt",
         "name": "statement",
         "prose": "Secure ICMP redirects accepted on %s"
+       },
+       {
+        "id": "cis_debian_11-CIS-3.2.3_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5244,6 +5452,11 @@
         "id": "cis_debian_11-CIS-3.2.9_stmt",
         "name": "statement",
         "prose": "IPv6 router advertisements accepted on %s (rogue router risk)"
+       },
+       {
+        "id": "cis_debian_11-CIS-3.2.9_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sysctl_parameters.analysis not collected"
        }
       ],
       "class": "security"
@@ -5282,6 +5495,11 @@
         "id": "cis_debian_11-CIS-3.5.1.1_obj.1",
         "name": "assessment-objective",
         "prose": "evidence missing — firewall.default_incoming %s"
+       },
+       {
+        "id": "cis_debian_11-CIS-3.5.1.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — firewall.type not collected"
        }
       ],
       "class": "security"
@@ -6500,6 +6718,16 @@
         "id": "cis_debian_11-CIS-2.3.4_obj.1",
         "name": "assessment-objective",
         "prose": "telnet client is installed (CRITICAL: cleartext protocol)"
+       },
+       {
+        "id": "cis_debian_11-CIS-2.3.4_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — unnecessary_services.analysis not collected"
+       },
+       {
+        "id": "cis_debian_11-CIS-2.3.4_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — client_packages.analysis not collected"
        }
       ],
       "class": "security"
@@ -6533,6 +6761,11 @@
         "id": "cis_debian_11-CIS-2.2.2_stmt",
         "name": "statement",
         "prose": "Avahi server is active (WARNING: broadcasts system information)"
+       },
+       {
+        "id": "cis_debian_11-CIS-2.2.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — unnecessary_services.analysis not collected"
        }
       ],
       "class": "security"
@@ -6566,6 +6799,11 @@
         "id": "cis_debian_11-CIS-2.2.4_stmt",
         "name": "statement",
         "prose": "CUPS print server is active (should be disabled on non-print servers)"
+       },
+       {
+        "id": "cis_debian_11-CIS-2.2.4_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — unnecessary_services.analysis not collected"
        }
       ],
       "class": "security"
@@ -6675,6 +6913,11 @@
         "id": "cis_debian_11-CIS-2.3.2_stmt",
         "name": "statement",
         "prose": "rsh client is installed (CRITICAL: cleartext protocol)"
+       },
+       {
+        "id": "cis_debian_11-CIS-2.3.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — client_packages.analysis not collected"
        }
       ],
       "class": "security"
@@ -6708,6 +6951,11 @@
         "id": "cis_debian_11-CIS-2.3.1_stmt",
         "name": "statement",
         "prose": "NIS client (nis) is installed (CRITICAL: legacy authentication)"
+       },
+       {
+        "id": "cis_debian_11-CIS-2.3.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — client_packages.analysis not collected"
        }
       ],
       "class": "security"
@@ -7179,7 +7427,7 @@
      },
      {
       "id": "cis_debian_11-CIS-5.2.6",
-      "title": "SSH UsePAM is disabled",
+      "title": "evidence missing — ssh.sshd_config_raw not collected",
       "props": [
        {
         "name": "label",
@@ -7205,6 +7453,11 @@
        {
         "id": "cis_debian_11-CIS-5.2.6_stmt",
         "name": "statement",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.6_obj.1",
+        "name": "assessment-objective",
         "prose": "SSH UsePAM is disabled"
        }
       ],
@@ -7272,6 +7525,11 @@
         "id": "cis_debian_11-CIS-5.2.8_stmt",
         "name": "statement",
         "prose": "SSH HostbasedAuthentication is enabled"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.8_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7305,6 +7563,11 @@
         "id": "cis_debian_11-CIS-5.2.9_stmt",
         "name": "statement",
         "prose": "SSH PermitEmptyPasswords is enabled"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.9_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7338,6 +7601,11 @@
         "id": "cis_debian_11-CIS-5.2.10_stmt",
         "name": "statement",
         "prose": "SSH PermitUserEnvironment is enabled"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.10_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7371,6 +7639,11 @@
         "id": "cis_debian_11-CIS-5.2.11_stmt",
         "name": "statement",
         "prose": "SSH IgnoreRhosts is disabled"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.11_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7404,6 +7677,11 @@
         "id": "cis_debian_11-CIS-5.2.12_stmt",
         "name": "statement",
         "prose": "SSH X11Forwarding is enabled"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.12_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7437,6 +7715,11 @@
         "id": "cis_debian_11-CIS-5.2.13_stmt",
         "name": "statement",
         "prose": "SSH AllowTcpForwarding is enabled"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.13_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7604,6 +7887,11 @@
         "id": "cis_debian_11-CIS-5.2.17_obj.1",
         "name": "assessment-objective",
         "prose": "SSH MaxSessions is %s, should be 10 or less"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.17_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7743,6 +8031,11 @@
         "id": "cis_debian_11-CIS-5.2.20_stmt",
         "name": "statement",
         "prose": "SSH configuration contains weak cipher: %s"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.20_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7776,6 +8069,11 @@
         "id": "cis_debian_11-CIS-5.2.21_stmt",
         "name": "statement",
         "prose": "SSH configuration contains weak MAC algorithm: %s"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.21_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -7809,6 +8107,11 @@
         "id": "cis_debian_11-CIS-5.2.22_stmt",
         "name": "statement",
         "prose": "SSH configuration contains weak key exchange algorithm: %s"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.2.22_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — ssh.sshd_config_raw not collected"
        }
       ],
       "class": "security"
@@ -8140,6 +8443,11 @@
         "id": "cis_debian_11-CIS-5.3.6_obj.2",
         "name": "assessment-objective",
         "prose": "evidence missing — sudo.timestamp_timeout is not a number"
+       },
+       {
+        "id": "cis_debian_11-CIS-5.3.6_obj.3",
+        "name": "assessment-objective",
+        "prose": "evidence missing — sudo.installed not collected"
        }
       ],
       "class": "security"
@@ -8290,6 +8598,72 @@
        }
       ],
       "class": "security"
+     },
+     {
+      "id": "cis_debian_11-cis_debian_11.sudo-3",
+      "title": "CIS %s: evidence missing — sudo.%s not collected",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_debian_11.sudo#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_debian_11.sudo#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_debian_11.sudo"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0ff2052e-5bdc-59ad-b13c-c9be324623e8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_debian_11-cis_debian_11.sudo-3_stmt",
+        "name": "statement",
+        "prose": "CIS %s: evidence missing — sudo.%s not collected"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_debian_11-cis_debian_11.sudo-4",
+      "title": "Implemented by a Rego rule in benchmarks/cis/debian_11/sudo_validation.rego (package cis_debian_11.sudo); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_debian_11.sudo#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_debian_11.sudo#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_debian_11.sudo"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0ff2052e-5bdc-59ad-b13c-c9be324623e8",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_debian_11-cis_debian_11.sudo-4_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/debian_11/sudo_validation.rego (package cis_debian_11.sudo); see the rule body."
+       }
+      ],
+      "class": "security"
      }
     ]
    },
@@ -8316,16 +8690,16 @@
     ],
     "controls": [
      {
-      "id": "cis_debian_11-CIS-6.2",
-      "title": "evidence missing — user_group.%s not collected",
+      "id": "cis_debian_11-cis_debian_11.user_group-1",
+      "title": "CIS %s: evidence missing — user_group.%s not collected",
       "props": [
        {
         "name": "label",
-        "value": "CIS 6.2"
+        "value": "cis_debian_11.user_group#1"
        },
        {
         "name": "alt-identifier",
-        "value": "CIS 6.2"
+        "value": "cis_debian_11.user_group#1"
        },
        {
         "name": "rego-package",
@@ -8341,24 +8715,9 @@
       ],
       "parts": [
        {
-        "id": "cis_debian_11-CIS-6.2_stmt",
+        "id": "cis_debian_11-cis_debian_11.user_group-1_stmt",
         "name": "statement",
-        "prose": "evidence missing — user_group.%s not collected"
-       },
-       {
-        "id": "cis_debian_11-CIS-6.2_obj.1",
-        "name": "assessment-objective",
-        "prose": "Legacy '+' entry found in /etc/passwd"
-       },
-       {
-        "id": "cis_debian_11-CIS-6.2_obj.2",
-        "name": "assessment-objective",
-        "prose": "Legacy '+' entry found in /etc/shadow"
-       },
-       {
-        "id": "cis_debian_11-CIS-6.2_obj.3",
-        "name": "assessment-objective",
-        "prose": "Legacy '+' entry found in /etc/group"
+        "prose": "CIS %s: evidence missing — user_group.%s not collected"
        }
       ],
       "class": "security"
@@ -8917,6 +9276,49 @@
         "id": "cis_debian_11-CIS-6.2.16_stmt",
         "name": "statement",
         "prose": "User %s has group/world writable dot file: %s (mode: %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_debian_11-CIS-6.2",
+      "title": "Legacy '+' entry found in /etc/passwd",
+      "props": [
+       {
+        "name": "label",
+        "value": "CIS 6.2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CIS 6.2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_debian_11.user_group"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cbdc79cd-29da-5ac3-ba9f-26e4e93a4865",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_debian_11-CIS-6.2_stmt",
+        "name": "statement",
+        "prose": "Legacy '+' entry found in /etc/passwd"
+       },
+       {
+        "id": "cis_debian_11-CIS-6.2_obj.1",
+        "name": "assessment-objective",
+        "prose": "Legacy '+' entry found in /etc/shadow"
+       },
+       {
+        "id": "cis_debian_11-CIS-6.2_obj.2",
+        "name": "assessment-objective",
+        "prose": "Legacy '+' entry found in /etc/group"
        }
       ],
       "class": "security"

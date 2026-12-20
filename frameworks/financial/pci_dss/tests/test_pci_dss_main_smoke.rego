@@ -35,7 +35,7 @@ test_report_names_v4_0_1 if {
 	r := data.pci_dss.main.compliance_report with input as {}
 	r.standard == "PCI DSS v4.0.1"
 	r.compliant == false
-	r.total_controls == 12
+	r.total_controls == 14
 	r.failed_controls <= r.total_controls
 }
 

@@ -115,6 +115,18 @@ shall_violation_count := sum([r.shall_violation_count | some r in product_report
 
 should_violation_count := sum([r.should_violation_count | some r in product_reports])
 
+# The controls are the baseline policies. A finding names its policy ("SCuBA MS.AAD.1.1v1 (SHALL): ..."; a missing
+# or invalid fact is a finding under the same id), so the failed set is the set of ids the findings name, never the
+# finding count. A policy passes only when it is among the policies evaluated and no finding names it; an
+# unbalanced accounting leaves nothing counted as passed beyond what the modules evaluate.
+failed_policy_ids := {id |
+	some v in all_violations
+	some m in regex.find_all_string_submatch_n(`^SCuBA (MS\.[A-Z0-9]+\.[0-9]+\.[0-9]+v[0-9]+)`, v, 1)
+	id := m[1]
+}
+
+passed_policy_count := max([0, policies_evaluated - count(failed_policy_ids)])
+
 default compliant := false
 
 compliant if {
@@ -167,7 +179,9 @@ compliance_report := {
 	"accounting_balanced": accounting_balanced,
 	"violations": all_violations,
 	"violation_count": count(all_violations),
-	"failed_controls": min([BASELINE_TOTAL_POLICIES, count(all_violations)]),
+	"failed_controls": count(failed_policy_ids),
+	"passed_controls": passed_policy_count,
+	"failed_policy_ids": sort(failed_policy_ids),
 	"shall_violation_count": shall_violation_count,
 	"should_violation_count": should_violation_count,
 	"product_summary": product_summary,

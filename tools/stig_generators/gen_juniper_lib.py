@@ -270,6 +270,240 @@ HELPERS = r'''
 # evidence present: the value exists at the path (an explicit null counts as not collected)
 _collected(path) if object.get(input, path, null) != null
 
+# ── readability of input.config: one document-level gate. Every status below depends on it, so an unreadable
+# configuration leaves no rule Not_a_Finding or Not_Applicable, absence rules and Not_Applicable clauses included.
+# Unreadable: a null, or a boolean (outside the "@": {"inactive": ...} marker), where an object holds a value; a null,
+# boolean or empty object inside a list ([null] as the whole list is Junos' valueless statement and stays readable);
+# a name / vlan-id / native-vlan-id / list_name / key that is not a non-empty string or a number.
+_config_readable if {
+	is_object(input.config)
+	count(_unreadable_paths) == 0
+}
+
+# a config that is present but is not an object (a string, a list) is itself unreadable; an absent or null config is
+# "evidence missing" in every rule
+_unreadable_paths contains "config" if {
+	c := object.get(input, "config", null)
+	c != null
+	not is_object(c)
+}
+
+_unreadable_paths contains _cfg_path(p, k) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	not _in_attr(p)
+	is_object(x)
+	some k, v in x
+	not startswith(k, "@")
+	_unreadable_member(k, v)
+}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	not _in_attr(p)
+	is_array(x)
+	some i, v in x
+	_unreadable_element(x, v)
+}
+
+# Junos attribute objects: every key that starts with "@" ("@", "@name", "@host-name") and everything under it
+# (protect, comment, active, inactive, "@key": [null, {"inactive": true}] for one value of a list) is not configuration
+_in_attr(p) if {
+	some s in p
+	is_string(s)
+	startswith(s, "@")
+}
+
+_unreadable_member(_, v) if v == null
+
+_unreadable_member(k, v) if {
+	is_boolean(v)
+	not k in {"inactive", "active"}
+}
+
+_unreadable_member(k, v) if {
+	k in {"name", "vlan-id", "native-vlan-id", "list_name"}
+	not _ident_ok(v)
+	not _named_list(k, v)
+}
+
+# `name` is also the keyword of a few named lists (routing-options transport-class name): a list of objects, each named
+_named_list("name", v) if {
+	is_array(v)
+	count(v) > 0
+	every e in v { _ident_ok(e.name) }
+}
+
+# What an attribute object says about activation decides whether the statement counts, so it must be readable: `inactive`
+# a boolean, `active` true. The same holds for the per-value form ("@key": [null, {"inactive": true}]); the rules read a
+# list of values whole, so under a key they read one switched-off value leaves the list unreadable for them.
+_unreadable_paths contains _cfg_path(p, k) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	is_object(x)
+	not _in_attr(p)
+	some k, v in x
+	startswith(k, "@")
+	not _attribute_ok(k, v)
+}
+
+_attribute_ok(_, v) if _markers_ok(v)
+
+_attribute_ok(k, v) if {
+	is_array(v)
+	every e in v { _value_marker_ok(k, e) }
+}
+
+_markers_ok(v) if {
+	is_object(v)
+	is_boolean(object.get(v, "inactive", false))
+	every k, w in v { _marker_readable(k, w) }
+}
+
+# a marker can carry a module prefix ("junos-configuration-metadata:active"): `active` is true in any form, and a prefixed
+# `inactive: true` is not the form the rules know, so it leaves the configuration unreadable
+_marker_readable(k, _) if not regex.match(`(^|:)(active|inactive)$`, k)
+
+_marker_readable(k, w) if {
+	regex.match(`(^|:)active$`, k)
+	w == true
+}
+
+_marker_readable("inactive", w) if is_boolean(w)
+
+_marker_readable(k, w) if {
+	endswith(k, ":inactive")
+	w == false
+}
+
+_value_marker_ok(_, e) if e == null
+
+_value_marker_ok(k, e) if {
+	_markers_ok(e)
+	not _switched_off_value(k, e)
+}
+
+_switched_off_value(k, e) if {
+	e.inactive == true
+	substring(k, 1, -1) in _value_list_keys
+}
+
+_unreadable_member("key", v) if {
+	not is_array(v)
+	not is_object(v)
+	not _ident_ok(v)
+}
+
+_unreadable_member("key", v) if v == {}
+
+_unreadable_member("key", v) if v == []
+
+_unreadable_element(x, v) if {
+	v == null
+	count(x) != 1
+}
+
+_unreadable_element(_, v) if is_boolean(v)
+
+_unreadable_element(_, v) if v == ""
+
+_unreadable_element(_, v) if {
+	is_object(v)
+	not _cfg_has_value(v)
+}
+
+_unreadable_element(x, v) if {
+	v != null
+	not is_object(v)
+	some w in x
+	is_object(w)
+}
+
+_ident_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+# lists that hold VALUES (addresses, prefix lists, protocols, ports, policies, next hops, members, keys: the keys the
+# rules read through the list helpers; computed from the module's own rules at generation): a null, a boolean, an empty
+# string or an empty object in them is unreadable ([null] is a valueless statement only elsewhere), and an object in
+# them needs a name (a string or a number, not empty; list_name where the rules read it) beside the "@" marker
+_value_list_keys := {__VALUE_LIST_KEYS__}
+
+_unreadable_paths contains _cfg_path(p, i) if {
+	is_object(input.config)
+	walk(input.config, [p, x])
+	count(p) > 0
+	not _in_attr(p)
+	p[count(p) - 1] in _value_list_keys
+	is_array(x)
+	some i, v in x
+	not _value_ok(v)
+	not _flag_null(p, x, v)
+}
+
+# [null] as the whole value is Junos' valueless statement. Under a key the rules read as a list of values it is damage,
+# except where the same word is also a statement of its own: `infinity` (spt-threshold infinity), the `interface` of
+# source-nat (`source-nat interface;`) and a protocol under `protocols` (`protocols { rip; }`)
+_flag_null_keys := {"infinity"}
+
+_flag_null_parents := {"source-nat", "protocols", "family"}
+
+_flag_null(p, x, v) if {
+	v == null
+	count(x) == 1
+	p[count(p) - 1] in _flag_null_keys
+}
+
+_flag_null(p, x, v) if {
+	v == null
+	count(x) == 1
+	_parent_key(p) in _flag_null_parents
+}
+
+_parent_key(p) := ks[count(ks) - 1] if {
+	ks := [s | some s in array.slice(p, 0, count(p) - 1); is_string(s)]
+	count(ks) > 0
+}
+
+_value_ok(v) if {
+	is_string(v)
+	v != ""
+}
+
+_value_ok(v) if is_number(v)
+
+_value_ok(v) if {
+	is_object(v)
+	_ident_ok(object.get(v, "name", null))
+}
+
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "list_name", null))
+}
+
+# route-filter and source-address-filter entries carry their prefix as "address"
+_value_ok(v) if {
+	is_object(v)
+	not "name" in object.keys(v)
+	_ident_ok(object.get(v, "address", null))
+}
+
+_ident_ok(v) if is_number(v)
+
+# an object has a leaf that is not null
+_cfg_has_value(v) if {
+	walk(v, [_, y])
+	not is_object(y)
+	not is_array(y)
+	y != null
+}
+
+_cfg_path(p, k) := concat(".", array.concat([sprintf("%v", [s]) | some s in p], [sprintf("%v", [k])]))
+
 _cfg := input.config if is_object(input.config)
 
 # the collector fetched the whole configuration tree (needed wherever absence is what passes)

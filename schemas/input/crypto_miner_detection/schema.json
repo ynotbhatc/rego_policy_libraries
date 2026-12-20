@@ -30,7 +30,10 @@
       ]
      }
     }
-   }
+   },
+   "examples": [
+    []
+   ]
   },
   "installed_packages": {
    "description": "Read in crypto_miner_detection.rego.",
@@ -49,7 +52,10 @@
       ]
      }
     }
-   }
+   },
+   "examples": [
+    []
+   ]
   },
   "network_connections": {
    "description": "Read in crypto_miner_detection.rego.",
@@ -84,7 +90,10 @@
       ]
      }
     }
-   }
+   },
+   "examples": [
+    []
+   ]
   },
   "running_processes": {
    "description": "Read in crypto_miner_detection.rego.",
@@ -135,7 +144,10 @@
       ]
      }
     }
-   }
+   },
+   "examples": [
+    []
+   ]
   },
   "suspicious_files": {
    "description": "Read in crypto_miner_detection.rego.",
@@ -173,7 +185,10 @@
       ]
      }
     }
-   }
+   },
+   "examples": [
+    []
+   ]
   }
  },
  "additionalProperties": true,

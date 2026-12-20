@@ -178,7 +178,26 @@ _obj(name) := o if {
 	is_object(o)
 }
 
-_collected(name) if _obj(name)
+_collected(name) if {
+	_obj(name)
+	every m in _arg_maps(name) { _args_ok(m) }
+}
+
+# the argument maps of a collected component: each flag holds a list of strings, never null or a list of nulls
+_arg_maps(name) := [m |
+	some path in [["apiServerArguments"], ["extendedArguments"], ["spec", "observedConfig", "apiServerArguments"]]
+	m := object.get(_obj(name), path, null)
+	m != null
+]
+
+_args_ok(m) if {
+	is_object(m)
+	every k, v in m {
+		is_string(k)
+		is_array(v)
+		every x in v { is_string(x) }
+	}
+}
 
 # Argument maps become component flags, and the flag parser treats "_" and "-" alike, so argument names are
 # normalised ("--a_b" == "a-b"). _named_list reads <name> from such a map as a list of strings: [] when no key
@@ -378,7 +397,10 @@ _etcd_members_collected if {
 	ms := input.etcd.members
 	is_array(ms)
 	count(ms) > 0
-	every m in ms { is_object(m.flags) }
+	every m in ms {
+		is_object(m.flags)
+		every v in m.flags { _flag_value_ok(v) }
+	}
 }
 
 # etcd flag names are normalised with _norm ("--a_b" == "a-b"); a value is read only when exactly one key matches
@@ -404,13 +426,22 @@ _m_not_true(m, name) if _bool(_mfl(m, name)) == "false"
 
 _m_is(m, name, v) if trim_space(_mfl(m, name)) == v
 
+_flag_value_ok(v) if is_string(v)
+
+_flag_value_ok(v) if is_boolean(v)
+
+_flag_value_ok(v) if is_number(v)
+
 default _kubelet_nodes_collected := false
 
 _kubelet_nodes_collected if {
 	ns := input.kubelet.nodes
 	is_array(ns)
 	count(ns) > 0
-	every n in ns { is_object(n.config) }
+	every n in ns {
+		is_string(n.name)
+		is_object(n.config)
+	}
 }
 
 # streamingConnectionIdleTimeout: absent or null keeps the 4h default; 0 disables the timeout

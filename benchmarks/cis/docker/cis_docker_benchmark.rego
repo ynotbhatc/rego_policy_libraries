@@ -279,15 +279,33 @@ _daemon_collected if is_object(input.docker.daemon)
 
 default _networks_collected := false
 
-_networks_collected if is_array(input.docker.networks)
+_networks_collected if {
+	is_array(input.docker.networks)
+	every n in input.docker.networks {
+		_nonempty(n.Name)
+		is_string(n.Driver)
+	}
+}
 
 default _containers_collected := false
 
-_containers_collected if is_array(input.docker.containers)
+_containers_collected if {
+	is_array(input.docker.containers)
+	every c in input.docker.containers {
+		is_object(c)
+		_nonempty(c.Id)
+	}
+}
 
 default _images_collected := false
 
-_images_collected if is_array(input.docker.images)
+_images_collected if {
+	is_array(input.docker.images)
+	every i in input.docker.images {
+		is_object(i)
+		_nonempty(i.Id)
+	}
+}
 
 # ── small helpers ────────────────────────────────────────────────────────────
 _nonempty(s) if {
@@ -625,6 +643,8 @@ default e_1_1_2 := false
 e_1_1_2 if {
 	is_array(input.docker.docker_group.members)
 	is_array(input.docker.docker_group.approved_members)
+	every m in input.docker.docker_group.members { is_string(m) }
+	every m in input.docker.docker_group.approved_members { is_string(m) }
 }
 
 _v_host_configuration contains "1.1.2: evidence missing — docker.docker_group.{members,approved_members} not collected" if {
@@ -1257,7 +1277,13 @@ _v_daemon_configuration contains "2.8: a daemon listening on TCP must verify cli
 default r_2_9 := false
 
 r_2_9 if {
+	is_object(_d("default-ulimits", null))
 	count(_d("default-ulimits", {})) > 0
+	every n, u in _d("default-ulimits", {}) {
+		is_string(n)
+		is_number(u.Soft)
+		is_number(u.Hard)
+	}
 }
 
 r_2_9 if {
@@ -5192,6 +5218,16 @@ findings := [{
 	"remediation": "Apply the CIS Docker Benchmark v1.9.0 recommendation named in each violation; collect the missing facts where a violation reports evidence missing",
 }]
 
+# With no profile level sent nothing is known to be in scope: the recommendations were evaluated at Level 2 but none
+# counts as passed, so a report that is not compliant never states zero failed controls (PROFILE NOT SELECTED). A level
+# that was sent and is wrong already fails every Level 2 recommendation with its own finding.
+_failed_count := count(_applicable_ids) if {
+	_level_defaulted
+	not _level_invalid
+}
+
+else := count(_failed_ids)
+
 compliance_report := {
 	"benchmark": "CIS Docker Benchmark v1.9.0",
 	"version": "v1.9.0",
@@ -5201,8 +5237,8 @@ compliance_report := {
 	"standard_total_source": "CIS Docker Benchmark v1.9.0, recommendations counted from the CIS workbook",
 	"profile": {"level": _level, "level_defaulted": _level_defaulted, "mac_frameworks": sort([m | some m in _mac])},
 	"swarm_profile": swarm_profile,
-	"failed_controls": count(_failed_ids),
-	"passed_controls": count(_applicable_ids) - count(_failed_ids),
+	"failed_controls": _failed_count,
+	"passed_controls": count(_applicable_ids) - _failed_count,
 	"level_1": {"total": count(_level_ids(1)), "failed": count(_level_ids(1) & _failed_ids)},
 	"level_2": {"total": count(_level_ids(2)), "failed": count(_level_ids(2) & _failed_ids)},
 	"swarm": {"total": count(_swarm_ids), "failed": count(_swarm_ids & _failed_ids)},

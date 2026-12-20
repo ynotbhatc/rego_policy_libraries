@@ -270,3 +270,10 @@ test_admin_policy_without_a_numeric_attachment_count_fails_2_14 if {
 	unattached := _report with input as json.patch(_green, [admin, {"op": "add", "path": "/iam_policies/0/AttachmentCount", "value": 0}])
 	count([v | some v in unattached.violations; startswith(v, "2.14: ")]) == 0
 }
+
+# 2.5: AccountPasswordPresent == 0 clears a root user that has no password; a null count never does.
+test_root_without_mfa_and_a_null_password_count_fails_2_5 if {
+	inp := json.patch(_green, [{"op": "add", "path": "/account_summary/AccountMFAEnabled", "value": 0}, {"op": "add", "path": "/account_summary/AccountPasswordPresent", "value": null}])
+	some v in _report.violations with input as inp
+	startswith(v, "2.5:")
+}

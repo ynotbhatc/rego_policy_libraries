@@ -151,9 +151,24 @@ kmod_unavailable(e) if {
 }
 
 # ── mounts ──
+# the mount table was collected: a non-empty list of rows, each with a mount point (an absolute path) and its options.
+# Ansible leaves out mounts whose device is not a path, so the root row is not required.
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
 	count(input.ansible_facts.ansible_mounts) > 0
+	every m in input.ansible_facts.ansible_mounts { _mount_row_ok(m) }
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_string(m.options)
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_array(m.options)
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -213,7 +228,11 @@ rescue_auth_required_collected if is_boolean(input.boot_security.rescue_auth_req
 
 emergency_auth_required_collected if is_boolean(input.boot_security.emergency_auth_required)
 
-kernel_args_collected if is_array(input.boot_security.kernel_args)
+kernel_args_collected if {
+	is_array(input.boot_security.kernel_args)
+	count(input.boot_security.kernel_args) > 0
+	every a in input.boot_security.kernel_args { is_string(a) }
+}
 
 grub_max(p) := "0700" if startswith(p, "/boot/efi/")
 

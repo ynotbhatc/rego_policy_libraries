@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 38
+#     checks: 48
 #     cited: 16
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_debian_11.network
 
 # DERIVED from CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 — applied to Debian 11 (provenance: see README) - Sections 3.1/3.2/3.3: Network Configuration
@@ -36,10 +36,12 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat([v | some v in sysctl_violations], [v | some v in ip_forwarding_violations]),
 	array.concat([v | some v in ipv6_violations], [v | some v in network_interface_violations]),
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 has_key(obj, k) if {
 	_ = obj[k]
@@ -310,10 +312,17 @@ optional_counts := [
 	["CIS 3.3.2", ["wireless_interfaces", "count"]],
 ]
 
+# a fact that is present in the input document, whatever it holds (null included): an optional fact that is sent
+# must be what it says it is
+fact_sent(path) if {
+	parent := object.get(input_doc, array.slice(path, 0, count(path) - 1), {})
+	_ = parent[path[count(path) - 1]]
+}
+
 count_violations contains msg if {
 	some [prefix, path] in optional_counts
+	fact_sent(path)
 	v := object.get(input_doc, path, null)
-	not is_null(v)
 	not is_number(v)
 	msg := sprintf("%s: evidence missing — %s is not a number (got %s)", [prefix, concat(".", path), type_name(v)])
 }
@@ -364,6 +373,57 @@ network_interface_violations contains msg if {
 network_interface_violations contains msg if {
 	input.firewall.type == "ufw"
 	msg := sprintf("CIS 3.5.1.1: evidence missing — firewall.default_incoming %s", [text_problem(input.firewall, "default_incoming")])
+}
+
+# Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
+# (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
+control_facts_violations contains "CIS 3.1.2: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.1: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.2: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.3: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.4: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.5: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.7: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.8: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.2.9: evidence missing — sysctl_parameters.analysis not collected" if {
+	_unusable(object.get(input_doc, ["sysctl_parameters", "analysis"], null))
+}
+
+control_facts_violations contains "CIS 3.5.1.1: evidence missing — firewall.type not collected" if {
+	_unusable(object.get(input_doc, ["firewall", "type"], null))
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+_unusable(v) if is_null(v)
+
+_unusable(v) if {
+	[_, x] := walk(v)
+	is_null(x)
 }
 
 report := {

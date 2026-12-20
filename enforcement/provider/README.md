@@ -33,7 +33,7 @@ test fixture. The fields this package reads are marked.
   "action": "update",                               // read: create | update | replace | delete | no-op
   "requires_replace": ["bucket"],
   "prior_state": {...},                             // read: tags of the resource as it exists (PC-004); null on create
-  "planned_state": {...},                           // read: what the provider will apply; null on delete
+  "planned_state": {...},                           // read: what the provider will apply; required for create, update and replace; null on delete
   "config": {...},                                  // read: stands in for planned values that are still unknown
   "changes": [{"path": "acl", "before": "private", "after": "public-read", "unknown": false}],
   "unknown_paths": ["arn"],

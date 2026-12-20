@@ -119,6 +119,11 @@ _au11_missing contains "input.au_controls.retention_period_days" if not is_numbe
 
 _au11_missing contains "input.au_controls.odp.retention_period_days (organization-defined period)" if not is_number(_au11_odp)
 
+_au11_missing contains "input.au_controls.odp.retention_period_days (an organization-defined period above zero)" if {
+	is_number(_au11_odp)
+	_au11_odp <= 0
+}
+
 violation contains msg if {
 	count(_au11_missing) > 0
 	msg := sprintf("NIST AU-11: evidence missing — %s not collected", [concat(", ", sort(_au11_missing))])

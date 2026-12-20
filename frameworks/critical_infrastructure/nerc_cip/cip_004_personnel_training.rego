@@ -90,6 +90,34 @@ personnel_roster_present if {
 	count(input.personnel) > 0
 }
 
+# The per-person checks below pick people by access level (or by employment status). A person whose level is
+# missing or null is picked by none of them, so the check would pass over them unseen: the requirement is judged
+# only on a roster where every person states it.
+# a status or level is a word; a yes/no word ("true", "false", "no") is a mistyped fact, not a level
+_word(v) if {
+	is_string(v)
+	not lower(v) in {"", "true", "false", "yes", "no", "null"}
+}
+
+personnel_access_known if {
+	personnel_roster_present
+	every person in input.personnel {
+		_access_stated(person)
+	}
+}
+
+_access_stated(person) if _word(object.get(person, "access_level", null))
+
+# a person who has left holds no access to judge
+_access_stated(person) if object.get(person, "employment_status", null) == "terminated"
+
+personnel_status_known if {
+	personnel_roster_present
+	every person in input.personnel {
+		_word(object.get(person, "employment_status", "active")) # absent reads as active; null is no status
+	}
+}
+
 # CIP-004-7: Personnel & Training
 # Requirement: Minimize the risk against compromise of BES Cyber Systems from
 # personnel who have authorized electronic or authorized unescorted physical
@@ -149,7 +177,7 @@ cyber_security_training_program if {
 # R2.3 - All personnel with access must complete the training at least once
 # every 15 calendar months (earlier releases used 365 days)
 training_completed_for_all_authorized_personnel if {
-	personnel_roster_present
+	personnel_access_known
 	violations := [person |
 		person := input.personnel[_]
 		requires_cybersecurity_training(person)
@@ -189,7 +217,7 @@ training_records_maintained if {
 # the last seven years
 
 personnel_risk_assessments_current if {
-	personnel_roster_present
+	personnel_access_known
 	violations := [person |
 		person := input.personnel[_]
 		requires_risk_assessment(person)
@@ -228,7 +256,7 @@ risk_assessment_complete(person) if {
 
 # PRA must be performed before granting access (except for emergencies)
 pra_before_access_granted if {
-	personnel_roster_present
+	personnel_access_known
 	violations := [person |
 		person := input.personnel[_]
 		requires_risk_assessment(person)
@@ -252,7 +280,7 @@ requires_access_authorization(person) if {
 }
 
 access_authorization_documented if {
-	personnel_roster_present
+	personnel_access_known
 	violations := [person |
 		person := input.personnel[_]
 		requires_access_authorization(person)
@@ -262,7 +290,7 @@ access_authorization_documented if {
 }
 
 access_based_on_need_to_know if {
-	personnel_roster_present
+	personnel_access_known
 	violations := [person |
 		person := input.personnel[_]
 		requires_access_authorization(person)
@@ -278,7 +306,7 @@ access_review_current(person) if {
 }
 
 access_authorization_reviewed if {
-	personnel_roster_present
+	personnel_access_known
 	violations := [person |
 		person := input.personnel[_]
 		requires_access_authorization(person)
@@ -297,7 +325,7 @@ access_authorization_reviewed if {
 # Interactive Remote Access within 24 hours of a termination action
 
 access_revoked_timely_on_termination if {
-	personnel_roster_present
+	personnel_status_known
 	violations := [person |
 		person := input.personnel[_]
 		person.employment_status == "terminated"
@@ -319,7 +347,7 @@ access_revoked_within_24h(person) if {
 # wrong-typed statement is judged (audit 2026-11-28 M5: "true", 1 or an absent flag
 # skipped the check).
 shared_accounts_managed if {
-	personnel_roster_present
+	personnel_status_known
 	violations := [person |
 		person := input.personnel[_]
 		person.employment_status == "terminated"

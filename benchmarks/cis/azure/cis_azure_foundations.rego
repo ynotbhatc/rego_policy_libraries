@@ -1287,9 +1287,21 @@ role_name(r) := n if {
 	is_string(n)
 } else := nm(r)
 
+# A role is collected when its permissions are objects whose actions are strings and its assignable scopes
+# are strings: a list of nulls says nothing about what the role grants or where.
 role_collected(r) if {
 	is_array(p(r, "permissions"))
+	every perm in p(r, "permissions") {
+		is_object(perm)
+		is_array(object.get(perm, "actions", null))
+		every act in perm.actions {
+			is_string(act)
+		}
+	}
 	is_array(p(r, "assignableScopes"))
+	every s in p(r, "assignableScopes") {
+		is_string(s)
+	}
 }
 
 sp_name(x) := n if {
@@ -1710,6 +1722,24 @@ gateway_ssl_policies(g) := array.concat(
 	[pol | pol := p(g, "sslPolicy"); is_object(pol)],
 	[pol | some prof in p(g, "sslProfiles"); pol := p(prof, "sslPolicy"); is_object(pol)],
 )
+
+# The gateway's own SSL policy names a protocol version or a predefined policy. A gateway with no policy values runs the
+# platform default, which the facts do not say, so 7.2.2 cannot judge it.
+gateway_policy_collected(g) if {
+	pol := p(g, "sslPolicy")
+	is_string(object.get(pol, "minProtocolVersion", null))
+}
+
+gateway_policy_collected(g) if {
+	pol := p(g, "sslPolicy")
+	is_string(object.get(pol, "policyName", null))
+}
+
+# the older form of a policy lists the versions it turns off
+gateway_policy_collected(g) if {
+	pol := p(g, "sslPolicy")
+	{"tlsv1_0", "tlsv1_1"} & {lower(v) | some v in pol.disabledSslProtocols} == {"tlsv1_0", "tlsv1_1"}
+}
 
 weak_ssl_policy(pol) if lower(pol.minProtocolVersion) in {"tlsv1_0", "tlsv1_1"}
 
@@ -3210,6 +3240,13 @@ _messages contains sprintf("7.2.2: required value of the SSL Policy's 'Min proto
 	some x in input.application_gateways
 	some pol in gateway_ssl_policies(x)
 	weak_ssl_policy(pol)
+}
+
+_messages contains sprintf("7.2.2: required value of the SSL Policy's 'Min protocol version' is 'TLSv1_2' or Higher on Azure Application Gateway — application gateway %v: its SSL policy (minProtocolVersion or policyName) was not collected", [nm(x)]) if {
+	_in_scope("7.2.2")
+	_ev_7_2_2
+	some x in input.application_gateways
+	not gateway_policy_collected(x)
 }
 
 # 7.2.3 (Automated, Level 2)

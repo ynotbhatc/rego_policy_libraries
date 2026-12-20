@@ -34,13 +34,12 @@ test_empty_input_report_wellformed if {
 	r.profile == "extended"
 }
 
-# On empty input every evaluated check violates except two kinds SAP defines that way: checks marked
-# not_found="positive" (the parameter may be absent) and the ACL-file content checks (.2), whose missing file is
-# reported once, by their .1 sibling.
+# On empty input every evaluated check violates: a parameter that is not found is a positive answer only in a
+# collected fact store, and an ACL file that was not collected leaves its content check (.2) unjudged.
 test_empty_input_compliant_set_is_exactly_the_absent_ok_checks if {
 	r := main.compliance_report with input as {}
 	compliant := {id | some id, s in r.results; s == "compliant"}
-	compliant == {"DISCL-O_h", "PWDPOL-A_j.5a", "PWDPOL-A_l", "RFCGW-A_a secinfo.2", "RFCGW-A_a reginfo.2", "RFCGW-A_h prxinfo.2"}
+	compliant == set()
 	r.violation_count == r.controls_evaluated - count(compliant)
 }
 
@@ -275,7 +274,7 @@ test_gateway_file_missing if {
 	"RFCGW-A_a secinfo.1" in ids
 	"RFCGW-A_a reginfo.1" in ids
 	"RFCGW-A_h prxinfo.1" in ids
-	not "RFCGW-A_a secinfo.2" in ids
+	"RFCGW-A_a secinfo.2" in ids # unjudged, not passed
 }
 
 test_gateway_reginfo_generic_fails if {

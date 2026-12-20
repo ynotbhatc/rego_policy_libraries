@@ -40,9 +40,18 @@ test_fixture_has_no_finding_in_these_sections if {
 	}
 }
 
+# an explicit null last_change is an answer: password aging is off for the account (shadow(5)); a missing key is not
+_aging_off(path, null) if endswith(path, "/last_change")
+
+test_last_change_null_is_aging_off_and_a_missing_key_is_not_read if {
+	p := "/user_group/shadow_entries/0/last_change"
+	findings("pam", json.patch(fx, [{"op": "replace", "path": p, "value": null}])) == 0
+	findings("pam", json.patch(fx, [{"op": "remove", "path": p}])) > 0
+}
+
 test_number_given_as_string_or_other_type_does_not_pass if {
 	every f in number_facts {
-		every bad in [f[2], "abc", "", null, true, [1], to_number(f[2]) + 0.5] {
+		every bad in [b | some b in [f[2], "abc", "", null, true, [1], to_number(f[2]) + 0.5]; not _aging_off(f[1], b)] {
 			findings(f[0], json.patch(fx, [{"op": "replace", "path": f[1], "value": bad}])) > 0
 		}
 	}

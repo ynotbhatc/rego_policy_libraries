@@ -327,6 +327,14 @@ subject_area_reports[code] := r if {
 
 _n_satisfied := count({id | some id; _ = criteria[id]; _attested(id)})
 
+# Control counts of the report contract: a criterion is met only when attested true. A report that is not compliant has at
+# least one failed control, also when only an input-contract finding is open.
+_at_least := 0 if {
+	compliant
+} else := 1
+
+_failed := max([count(criteria) - _n_satisfied, _at_least])
+
 compliance_report := {
 	"framework": "BSI C5:2026",
 	"standard": "BSI Cloud Computing Compliance Criteria Catalogue (C5:2026) — basic criteria, sections 5.1–5.17",
@@ -335,6 +343,8 @@ compliance_report := {
 	"compliant": compliant,
 	"overall_compliant": compliant,
 	"total_controls": count(criteria),
+	"failed_controls": _failed,
+	"passed_controls": count(criteria) - _failed,
 	"standard_total": 168, # C5:2026 §5: 168 criteria in 17 subject areas (measured from the catalogue text)
 	"criteria_total": count(criteria),
 	"criteria_satisfied": _n_satisfied,

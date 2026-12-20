@@ -495,6 +495,39 @@
        }
       ],
       "class": "enforcement"
+     },
+     {
+      "id": "enforcement_dockerfile-SENTINEL-DF-000",
+      "title": "Malformed Dockerfile: input.instructions must be a non-empty list of instructions (each an object whose cmd is a Dockerfile instruction); nothing was evaluated",
+      "props": [
+       {
+        "name": "label",
+        "value": "SENTINEL-DF-000"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "SENTINEL-DF-000"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "sentinel.dockerfile"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7a81cb9a-1bc3-5027-a998-b76d4dac555e",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_dockerfile-SENTINEL-DF-000_stmt",
+        "name": "statement",
+        "prose": "Malformed Dockerfile: input.instructions must be a non-empty list of instructions (each an object whose cmd is a Dockerfile instruction); nothing was evaluated"
+       }
+      ],
+      "class": "enforcement"
      }
     ]
    }

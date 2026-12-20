@@ -588,6 +588,16 @@ process_area_reports[a] := s if {
 	}
 }
 
+# Control counts of the report contract: a practice is met only when attested true. A report that is not compliant has at
+# least one failed control, also when only an input-contract finding is open.
+_n_attested := count({r.id | some r in practice_rows; _true(r.id)})
+
+_at_least := 0 if {
+	compliant
+} else := 1
+
+_failed := max([count(practice_rows) - _n_attested, _at_least])
+
 compliance_report := {
 	"framework": "CERT Resilience Management Model",
 	"standard": "CERT-RMM Version 1.2 (SEI, February 2016) — specific practices of the 26 process areas",
@@ -595,7 +605,9 @@ compliance_report := {
 	"compliant": compliant,
 	"standard_total": 248, # specific practices (XX:SGn.SPm) in the 26 process areas
 	"total_controls": count(practice_rows),
-	"practices_attested": count({r.id | some r in practice_rows; _true(r.id)}),
+	"failed_controls": _failed,
+	"passed_controls": count(practice_rows) - _failed,
+	"practices_attested": _n_attested,
 	"specific_goals_total": count(goals),
 	"specific_goals_achieved": count({g | some g; _ = goals[g]; _goal_achieved(g)}),
 	"process_areas": process_area_reports,

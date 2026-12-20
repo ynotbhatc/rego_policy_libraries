@@ -34,14 +34,14 @@
 #   source: aac
 #   domains: [iac, terraform, cloud, aws, azure, gcp]
 #   coverage:
-#     checks: 26
+#     checks: 27
 #     cited: 7
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package provider_change.main
 
 import rego.v1
@@ -195,6 +195,27 @@ deny contains reason if {
 deny contains reason if {
 	not _resource_type_ok
 	reason := "PC-000: malformed input — resource_type must be a non-empty string"
+}
+
+# A write without its planned state has no attribute the rules could judge: every one of them would read the provider
+# default, and an open ingress rule or a public bucket would pass because the document left it out.
+_is_write if input.action in write_actions
+
+_planned_state_ok if not _is_write
+
+_planned_state_ok if {
+	is_object(input.planned_state)
+	count(input.planned_state) > 0
+}
+
+# METADATA
+# scope: rule
+# title: "PC-000: a create, update or replace must carry planned_state"
+# custom:
+#   resource_types: ["*"]
+deny contains reason if {
+	not _planned_state_ok
+	reason := "PC-000: malformed input — planned_state must be a non-empty object for a create, update or replace; without it no attribute can be judged"
 }
 
 # ---------------------------------------------------------------------------

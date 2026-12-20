@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [cloud, oracle]
 #   coverage:
-#     checks: 63
+#     checks: 66
 #     cited: 54
 #     expected: 54
 #     found: 54
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_oci.main
 
 # CIS Oracle Cloud Infrastructure Foundations Benchmark v3.1 (CIS lists 3.1.1 as current)
@@ -83,8 +83,11 @@ _covers(rule, port) if {
 	rule.port_max >= port
 }
 
-# a rule with no port range covers every port
+# a rule with no port range covers every port, and so does one that lacks either bound: a range read from one bound
+# only cannot be shown to leave the port closed
 _covers(rule, _) if object.get(rule, "port_min", null) == null
+
+_covers(rule, _) if object.get(rule, "port_max", null) == null
 
 # a bound that is not a number cannot be compared, so the rule is read as covering the port
 _covers(rule, _) if {
@@ -434,37 +437,68 @@ violations contains "CIS OCI: FAIL-CLOSED - facts 'input.oci' were not supplied;
 }
 
 # ── evidence: a fact of the wrong type, or a list that was not collected, is a finding ──────────────
-# Each entry is reported under the first recommendation that reads it. A list with nothing in it is sent
+# Each entry is reported under every recommendation that reads it (the Events rules aside: each of their recommendations
+# fails by itself without them). A list with nothing in it is sent
 # as an empty list; a list that is absent or null was not collected, and its recommendations are not met.
 
 _lists := {
-	"iam.users": "1.7", "iam.policies": "1.1", "iam.dynamic_groups": "1.14", "iam.compartments": "6.1",
-	"iam.root_compartment_resources": "6.2", "network.security_lists": "2.1", "network.security_groups": "2.3",
-	"network.subnets": "4.13", "integration_instances": "2.6", "analytics_instances": "2.7",
-	"autonomous_databases": "2.8", "compute.instances": "3.1", "tagging.default_tags": "4.1",
-	"notifications.topics": "4.2", "events.rules": "4.3", "kms.keys": "4.16", "object_storage.buckets": "4.17",
-	"block_storage.volumes": "5.2.1", "block_storage.boot_volumes": "5.2.2", "file_storage.file_systems": "5.3.1",
+	"iam.users": ["1.7", "1.8", "1.9", "1.10", "1.11", "1.12", "1.13", "1.16", "1.17"],
+	"iam.policies": ["1.1", "1.2", "1.3", "1.15"], "iam.dynamic_groups": ["1.14"], "iam.compartments": ["6.1"],
+	"iam.root_compartment_resources": ["6.2"], "network.security_lists": ["2.1", "2.2", "2.5"],
+	"network.security_groups": ["2.3", "2.4"], "network.subnets": ["4.13"], "integration_instances": ["2.6"],
+	"analytics_instances": ["2.7"], "autonomous_databases": ["2.8"], "compute.instances": ["3.1", "3.2", "3.3"],
+	"tagging.default_tags": ["4.1"], "notifications.topics": ["4.2"], "events.rules": ["4.3"], "kms.keys": ["4.16"],
+	"object_storage.buckets": ["4.17", "5.1.1", "5.1.2", "5.1.3"], "block_storage.volumes": ["5.2.1"],
+	"block_storage.boot_volumes": ["5.2.2"], "file_storage.file_systems": ["5.3.1"],
 }
 
 _fact(path) := object.get(input, array.concat(["oci"], split(path, ".")), null)
 
 violations contains sprintf("%s: evidence missing: oci.%s not collected (a list; empty when there are none)", [id, path]) if {
 	input.oci
-	some path, id in _lists
+	some path, ids in _lists
+	some id in ids
 	_fact(path) == null
 }
 
 violations contains sprintf("%s: oci.%s is not a list (got %s)", [id, path, type_name(_fact(path))]) if {
-	some path, id in _lists
+	some path, ids in _lists
+	some id in ids
 	_fact(path) != null
 	not is_array(_fact(path))
+}
+
+# an entry that says nothing (null, a boolean, an object without a value) is no evidence about the resource it stands for
+_entry_readable(item) if {
+	is_object(item)
+	some value in item
+	value != null
+}
+
+_entry_readable(item) if {
+	is_string(item)
+	item != ""
+}
+
+violations contains sprintf("%s: evidence missing: oci.%s[%d] holds no value", [id, path, i]) if {
+	some path, ids in _lists
+	some id in ids
+	is_array(_fact(path))
+	some i, item in _fact(path)
+	not _entry_readable(item)
 }
 
 # fields read from each item of a list: [recommendation, list, field, type, must be present]
 _fields := [
 	["1.7", "iam.users", "console_password", "boolean", true],
 	["2.1", "network.security_lists", "ingress", "array", true],
+	["2.2", "network.security_lists", "ingress", "array", true],
 	["2.3", "network.security_groups", "ingress", "array", true],
+	["2.4", "network.security_groups", "ingress", "array", true],
+	["1.1", "iam.policies", "statements", "array", true],
+	["1.2", "iam.policies", "statements", "array", true],
+	["1.3", "iam.policies", "statements", "array", true],
+	["1.15", "iam.policies", "statements", "array", true],
 	["2.6", "integration_instances", "network_access", "string", true],
 	["2.7", "analytics_instances", "network_access", "string", true],
 	["2.8", "autonomous_databases", "network_access", "string", true],
@@ -493,18 +527,36 @@ violations contains sprintf("%s: evidence missing: oci.%s[%d].%s not collected",
 	object.get(item, field, null) == null
 }
 
+# a policy is judged by its statements: one that is not text cannot be shown to grant nothing
+violations contains sprintf("%s: evidence missing: oci.iam.policies[%d].statements[%d] is not text", [id, i, j]) if {
+	some i, policy in _fact("iam.policies")
+	some j, statement in policy.statements
+	not is_string(statement)
+	some id in _lists["iam.policies"]
+}
+
+# 1.17 counts a user's API keys, so every key must say something
+violations contains sprintf("1.17: evidence missing: oci.iam.users[%d].api_keys[%d] holds no value", [i, j]) if {
+	some i, user in _fact("iam.users")
+	some j, key in user.api_keys
+	not _entry_readable(key)
+}
+
+_has_text(rule, field) if is_string(rule[field])
+
 # An ingress rule is judged by its source and protocol. A rule that lacks either, or carries it as something
 # other than text, cannot be read as "not open to the internet": it is a finding under the recommendation that
-# reads the list (2.1 for security lists, 2.3 for network security groups).
-_ingress_lists := {"network.security_lists": "2.1", "network.security_groups": "2.3"}
+# reads the list (2.1 and 2.2 for security lists, 2.3 and 2.4 for network security groups).
+_ingress_lists := {"network.security_lists": ["2.1", "2.2"], "network.security_groups": ["2.3", "2.4"]}
 
 violations contains sprintf("%s: evidence missing: oci.%s[%d].ingress[%d].%s not collected as text", [id, path, i, j, field]) if {
-	some path, id in _ingress_lists
+	some path, ids in _ingress_lists
+	some id in ids
 	is_array(_fact(path))
 	some i, item in _fact(path)
 	some j, rule in object.get(item, "ingress", [])
 	some field in ["source", "protocol"]
-	not is_string(object.get(rule, field, null))
+	not _has_text(rule, field)
 }
 
 violations contains sprintf("%s: oci.%s[%d].%s is not a %s (got %s)", [id, path, i, field, type, type_name(value)]) if {
@@ -553,9 +605,27 @@ sections := {
 
 level_2 := {"1.15", "3.1", "3.2", "4.13", "4.17", "5.1.2", "5.1.3", "5.2.1", "5.2.2", "5.3.1"}
 
+# Controls not met: the distinct recommendation ids the findings cite (several
+# findings can cite one id). Without input.oci nothing was assessed: all 54 fail.
+_failed_ids contains id if {
+	some v in violations
+	ms := regex.find_all_string_submatch_n(`^([0-9]+(?:\.[0-9]+)+): `, v, 1)
+	id := ms[0][1]
+}
+
+_total_controls := 54
+
+failed_controls := _total_controls if not input.oci
+
+failed_controls := count(_failed_ids) if input.oci
+
+passed_controls := _total_controls - failed_controls
+
 compliance_report := {
 	"benchmark": "CIS Oracle Cloud Infrastructure Foundations Benchmark v3.1",
-	"total_controls": 54,
+	"total_controls": _total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"standard_total": 54,
 	"standard_total_source": "CIS OCI Foundations Benchmark v3.1.0, 54 recommendations (Prowler mapping cis_3.1_oraclecloud.json)",
 	"level_2_recommendations": level_2,

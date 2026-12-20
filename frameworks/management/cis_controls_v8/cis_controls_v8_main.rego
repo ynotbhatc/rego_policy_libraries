@@ -85,6 +85,9 @@ ig_summary(max_ig) := {
 	"compliant": count(ig_gaps(max_ig)) == 0,
 }
 
+# Control counts of the report contract: one safeguard is one control, met only when attested true.
+failed_set := {id | some id in object.keys(all_safeguards); not attested(id)}
+
 default compliant := false
 
 compliant if count(all_violations) == 0
@@ -95,6 +98,8 @@ compliance_report := {
 	"controls_evaluated": count(reports),
 	"total_safeguards": count(all_safeguards),
 	"total_controls": count(all_safeguards), # same number under the name every consumer reads (#324)
+	"failed_controls": count(failed_set),
+	"passed_controls": count(all_safeguards) - count(failed_set),
 	"violations": all_violations,
 	"violation_count": count(all_violations),
 	"implementation_groups": {

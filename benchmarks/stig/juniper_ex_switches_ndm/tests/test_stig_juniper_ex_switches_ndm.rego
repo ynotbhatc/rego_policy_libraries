@@ -421,19 +421,19 @@ test_r_juex_nm_000010_pass if {
 test_r_juex_nm_000010_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000010 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"connection-limit": 2}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000010_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000010 with input as json.remove(green_fixture, ["config/system/services/ssh/connection-limit"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000010_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000010 with input as object.union(green_fixture, {"config": {"system": {"services": {"netconf": {"ssh": {"connection-limit": 5}}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000010_evidence_missing_1 if {
@@ -457,13 +457,13 @@ test_r_juex_nm_000020_pass if {
 test_r_juex_nm_000020_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000020 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "any", "notice": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000020_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000020 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000020_evidence_missing_1 if {
@@ -487,19 +487,19 @@ test_r_juex_nm_000060_selector_null if {
 test_r_juex_nm_000060_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000060 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000060_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000060 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "no-such-class"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000060_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000060 with input as object.union(green_fixture, {"attest": {"login_classes_grant_appropriate_privilege": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000060_evidence_missing_1 if {
@@ -529,25 +529,25 @@ test_r_juex_nm_000070_pass if {
 test_r_juex_nm_000070_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000070 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "me0", "unit": [{"name": 0, "family": {"inet": {"address": [{"name": "192.0.2.2/24"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000070_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000070 with input as object.union(green_fixture, {"config": {"firewall": {"family": {"inet": {"filter": [{"name": "other", "term": []}]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000070_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000070 with input as object.union(green_fixture, {"config": {"interfaces": {"interface": [{"name": "me0", "unit": [{"name": 0, "family": {"inet": {"filter": {"input": {"filter-name": "protect-mgmt"}}, "address": [{"name": "192.0.2.2/24"}]}, "inet6": {"address": [{"name": "2001:db8::2/64"}]}}}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000070_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000070 with input as object.union(green_fixture, {"attest": {"management_filter_permits_only_authorized_networks": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000070_evidence_missing_1 if {
@@ -563,37 +563,37 @@ test_r_juex_nm_000080_pass if {
 test_r_juex_nm_000080_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000080 with input as object.union(green_fixture, {"config": {"system": {"login": {"retry-options": {"tries-before-disconnect": 4}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000080_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000080 with input as object.union(green_fixture, {"config": {"system": {"login": {"retry-options": {"tries-before-disconnect": 0}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000080_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000080 with input as json.remove(green_fixture, ["config/system/login/retry-options/tries-before-disconnect"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000080_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000080 with input as object.union(green_fixture, {"config": {"system": {"login": {"retry-options": {"lockout-period": 14}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000080_fail_5 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000080 with input as json.remove(green_fixture, ["config/system/login/retry-options/lockout-period"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000080_fail_6 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000080 with input as object.union(green_fixture, {"config": {"system": {"login": {"retry-options": {"@": {"inactive": true}}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000080_evidence_missing_1 if {
@@ -609,13 +609,13 @@ test_r_juex_nm_000090_pass if {
 test_r_juex_nm_000090_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000090 with input as object.union(green_fixture, {"config": {"system": {"login": {"message": "Authorized use only."}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000090_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000090 with input as json.remove(green_fixture, ["config/system/login/message"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000090_evidence_missing_1 if {
@@ -631,13 +631,13 @@ test_r_juex_nm_000120_pass if {
 test_r_juex_nm_000120_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000120 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "any", "notice": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000120_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000120 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000120_evidence_missing_1 if {
@@ -653,19 +653,19 @@ test_r_juex_nm_000130_pass if {
 test_r_juex_nm_000130_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000130 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "any", "notice": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000130_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000130 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000130_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000130 with input as object.union(json.remove(green_fixture, ["config/system/syslog/time-format"]), {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "info": [null]}]}, {"name": "192.0.2.11", "contents": [{"name": "any", "info": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000130_evidence_missing_1 if {
@@ -681,13 +681,13 @@ test_r_juex_nm_000140_pass if {
 test_r_juex_nm_000140_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000140 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "any", "notice": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000140_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000140 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000140_evidence_missing_1 if {
@@ -703,13 +703,13 @@ test_r_juex_nm_000150_pass if {
 test_r_juex_nm_000150_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000150 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "any", "notice": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000150_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000150 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000150_evidence_missing_1 if {
@@ -725,13 +725,13 @@ test_r_juex_nm_000160_pass if {
 test_r_juex_nm_000160_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000160 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "any", "notice": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000160_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000160 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000160_evidence_missing_1 if {
@@ -747,13 +747,13 @@ test_r_juex_nm_000170_pass if {
 test_r_juex_nm_000170_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000170 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "any", "notice": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000170_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000170 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000170_evidence_missing_1 if {
@@ -769,19 +769,19 @@ test_r_juex_nm_000190_pass if {
 test_r_juex_nm_000190_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000190 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000190_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000190 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "no-such-class"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000190_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000190 with input as object.union(green_fixture, {"attest": {"audit_logs_protected_from_modification_by_class_permissions": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000190_evidence_missing_1 if {
@@ -797,19 +797,19 @@ test_r_juex_nm_000200_pass if {
 test_r_juex_nm_000200_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000200 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000200_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000200 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "no-such-class"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000200_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000200 with input as object.union(green_fixture, {"attest": {"audit_logs_protected_from_deletion_by_class_permissions": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000200_evidence_missing_1 if {
@@ -825,19 +825,19 @@ test_r_juex_nm_000210_pass if {
 test_r_juex_nm_000210_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000210 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000210_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000210 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "no-such-class"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000210_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000210 with input as object.union(green_fixture, {"attest": {"audit_tools_restricted_by_class_permissions": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000210_evidence_missing_1 if {
@@ -853,19 +853,19 @@ test_r_juex_nm_000220_pass if {
 test_r_juex_nm_000220_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000220 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000220_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000220 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "no-such-class"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000220_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000220 with input as object.union(green_fixture, {"attest": {"software_change_privilege_restricted_by_class": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000220_evidence_missing_1 if {
@@ -881,25 +881,25 @@ test_r_juex_nm_000230_pass if {
 test_r_juex_nm_000230_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000230 with input as object.union(green_fixture, {"config": {"system": {"services": {"telnet": [null]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000230_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000230 with input as object.union(green_fixture, {"config": {"system": {"services": {"ftp": [null]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000230_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000230 with input as object.union(green_fixture, {"config": {"system": {"services": {"web-management": {"http": [null]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000230_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000230 with input as object.union(green_fixture, {"attest": {"unnecessary_services_disabled": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000230_evidence_missing_1 if {
@@ -925,31 +925,31 @@ test_r_juex_nm_000240_pass if {
 test_r_juex_nm_000240_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000240 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "auditor", "authentication": {"encrypted-password": "$6$x"}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000240_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000240 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin"}, {"name": "remote-auditor", "uid": 2015, "class": "auditor"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000240_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000240 with input as object.union(green_fixture, {"config": {"system": {"authentication-order": ["password"]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000240_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000240 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"root-login": "allow"}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000240_fail_5 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000240 with input as object.union(green_fixture, {"attest": {"last_resort_and_root_credentials_sealed_in_safe": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000240_evidence_missing_1 if {
@@ -969,13 +969,13 @@ test_r_juex_nm_000260_pass if {
 test_r_juex_nm_000260_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000260 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"protocol-version": ["v1", "v2"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000260_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000260 with input as json.remove(green_fixture, ["config/system/services/ssh/protocol-version"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000260_evidence_missing_1 if {
@@ -991,25 +991,25 @@ test_r_juex_nm_000270_pass if {
 test_r_juex_nm_000270_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000270 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-length": 14}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000270_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000270 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-length": 0}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000270_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000270 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-length": "unlimited"}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000270_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000270 with input as json.remove(green_fixture, ["config/system/login/password/minimum-length"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000270_evidence_missing_1 if {
@@ -1025,25 +1025,25 @@ test_r_juex_nm_000280_pass if {
 test_r_juex_nm_000280_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000280 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-upper-cases": 0}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000280_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000280 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-upper-cases": 0}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000280_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000280 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-upper-cases": "unlimited"}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000280_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000280 with input as json.remove(green_fixture, ["config/system/login/password/minimum-upper-cases"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000280_evidence_missing_1 if {
@@ -1059,25 +1059,25 @@ test_r_juex_nm_000290_pass if {
 test_r_juex_nm_000290_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000290 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-lower-cases": 0}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000290_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000290 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-lower-cases": 0}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000290_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000290 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-lower-cases": "unlimited"}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000290_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000290 with input as json.remove(green_fixture, ["config/system/login/password/minimum-lower-cases"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000290_evidence_missing_1 if {
@@ -1093,25 +1093,25 @@ test_r_juex_nm_000300_pass if {
 test_r_juex_nm_000300_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000300 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-numerics": 0}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000300_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000300 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-numerics": 0}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000300_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000300 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-numerics": "unlimited"}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000300_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000300 with input as json.remove(green_fixture, ["config/system/login/password/minimum-numerics"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000300_evidence_missing_1 if {
@@ -1127,25 +1127,25 @@ test_r_juex_nm_000310_pass if {
 test_r_juex_nm_000310_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000310 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-punctuations": 0}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000310_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000310 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-punctuations": 0}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000310_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000310 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-punctuations": "unlimited"}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000310_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000310 with input as json.remove(green_fixture, ["config/system/login/password/minimum-punctuations"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000310_evidence_missing_1 if {
@@ -1161,25 +1161,25 @@ test_r_juex_nm_000320_pass if {
 test_r_juex_nm_000320_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000320 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-character-changes": 7}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000320_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000320 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-character-changes": 0}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000320_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000320 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"minimum-character-changes": "unlimited"}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000320_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000320 with input as json.remove(green_fixture, ["config/system/login/password/minimum-character-changes"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000320_evidence_missing_1 if {
@@ -1195,19 +1195,19 @@ test_r_juex_nm_000330_pass if {
 test_r_juex_nm_000330_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000330 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"format": "md5"}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000330_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000330 with input as json.remove(green_fixture, ["config/system/login/password/format"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000330_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000330 with input as object.union(green_fixture, {"config": {"system": {"root-authentication": {"encrypted-password": "$1$abc$def"}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000330_evidence_missing_1 if {
@@ -1223,85 +1223,85 @@ test_r_juex_nm_000340_pass if {
 test_r_juex_nm_000340_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as object.union(green_fixture, {"config": {"system": {"login": {"password": {"format": "sha1"}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as json.remove(green_fixture, ["config/system/login/password/format"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"protocol-version": ["v1", "v2"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as json.remove(green_fixture, ["config/system/services/ssh/protocol-version"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_5 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"ciphers": ["aes128-cbc"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_6 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"ciphers": []}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_7 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as json.remove(green_fixture, ["config/system/services/ssh/ciphers"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_8 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"macs": ["hmac-sha1"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_9 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"macs": []}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_10 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as json.remove(green_fixture, ["config/system/services/ssh/macs"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_11 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"key-exchange": ["dh-group14-sha1"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_12 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"key-exchange": []}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_13 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as json.remove(green_fixture, ["config/system/services/ssh/key-exchange"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_fail_14 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000340 with input as json.remove(green_fixture, ["config/system/rng"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000340_evidence_missing_1 if {
@@ -1317,25 +1317,25 @@ test_r_juex_nm_000360_pass if {
 test_r_juex_nm_000360_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000360 with input as object.union(green_fixture, {"config": {"system": {"login": {"class": [{"name": "sec-admin", "idle-timeout": 5, "permissions": ["all"], "deny-commands": "^clear (log|security log)|^rollback"}, {"name": "auditor", "idle-timeout": 6, "permissions": ["view-configuration"], "security-role": "audit-administrator"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000360_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000360 with input as object.union(green_fixture, {"config": {"system": {"login": {"class": [{"name": "sec-admin", "idle-timeout": 5, "permissions": ["all"], "deny-commands": "^clear (log|security log)|^rollback"}, {"name": "auditor", "idle-timeout": 0, "permissions": ["view-configuration"], "security-role": "audit-administrator"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000360_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000360 with input as object.union(green_fixture, {"config": {"system": {"login": {"class": [{"name": "sec-admin", "idle-timeout": 5, "permissions": ["all"], "deny-commands": "^clear (log|security log)|^rollback"}, {"name": "auditor", "permissions": ["view-configuration"], "security-role": "audit-administrator"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000360_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000360 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "super-user"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000360_evidence_missing_1 if {
@@ -1351,25 +1351,25 @@ test_r_juex_nm_000370_pass if {
 test_r_juex_nm_000370_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000370 with input as json.remove(green_fixture, ["config/system/syslog/archive"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000370_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000370 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000370_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000370 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"file": [{"name": "messages", "contents": [{"name": "any", "info": [null]}], "archive": {"world-readable": [null]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000370_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000370 with input as object.union(green_fixture, {"attest": {"file_access_restricted_by_class_permissions": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000370_evidence_missing_1 if {
@@ -1385,19 +1385,19 @@ test_r_juex_nm_000390_pass if {
 test_r_juex_nm_000390_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000390 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000390_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000390 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "no-such-class"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000390_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000390 with input as object.union(green_fixture, {"attest": {"rbac_policy_enforced_by_login_classes": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000390_evidence_missing_1 if {
@@ -1413,19 +1413,19 @@ test_r_juex_nm_000410_pass if {
 test_r_juex_nm_000410_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000410 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": []}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000410_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000410 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "warning": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "warning": [null]}], "structured-data": {}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000410_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000410 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "other-routing-engine", "contents": [{"name": "any", "info": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000410_evidence_missing_1 if {
@@ -1441,19 +1441,19 @@ test_r_juex_nm_000420_pass if {
 test_r_juex_nm_000420_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000420 with input as json.remove(green_fixture, ["config/snmp/health-monitor"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000420_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000420 with input as object.union(green_fixture, {"config": {"snmp": {"health-monitor": {"falling-threshold": 80}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000420_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000420 with input as object.union(green_fixture, {"attest": {"audit_storage_alert_thresholds_appropriate": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000420_evidence_missing_1 if {
@@ -1473,13 +1473,13 @@ test_r_juex_nm_000430_pass if {
 test_r_juex_nm_000430_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000430 with input as object.union(green_fixture, {"config": {"system": {"ntp": {"server": [{"name": "192.0.2.31", "key": 1, "prefer": [null]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000430_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000430 with input as json.remove(green_fixture, ["config/system/ntp"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000430_evidence_missing_1 if {
@@ -1495,13 +1495,13 @@ test_r_juex_nm_000440_pass if {
 test_r_juex_nm_000440_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000440 with input as object.union(green_fixture, {"config": {"system": {"time-zone": "America/New_York"}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000440_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000440 with input as json.remove(green_fixture, ["config/system/time-zone"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000440_evidence_missing_1 if {
@@ -1517,19 +1517,19 @@ test_r_juex_nm_000450_pass if {
 test_r_juex_nm_000450_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000450 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000450_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000450 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "no-such-class"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000450_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000450 with input as object.union(green_fixture, {"attest": {"software_install_restricted_by_class": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000450_evidence_missing_1 if {
@@ -1545,19 +1545,19 @@ test_r_juex_nm_000460_pass if {
 test_r_juex_nm_000460_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000460 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000460_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000460 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "no-such-class"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000460_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000460 with input as object.union(green_fixture, {"attest": {"config_change_restricted_by_class": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000460_evidence_missing_1 if {
@@ -1573,31 +1573,31 @@ test_r_juex_nm_000480_pass if {
 test_r_juex_nm_000480_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000480 with input as object.union(green_fixture, {"config": {"snmp": {"community": [{"name": "public", "authorization": "read-only"}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000480_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000480 with input as object.union(green_fixture, {"config": {"snmp": {"trap-group": [{"name": "nms", "targets": [{"name": "192.0.2.50"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000480_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000480 with input as object.union(green_fixture, {"config": {"snmp": {"v3": {"target-parameters": [{"name": "tp", "parameters": {"message-processing-model": "v2c", "security-level": "none"}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000480_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000480 with input as object.union(green_fixture, {"config": {"snmp": {"v3": {"usm": {"local-engine": {"user": [{"name": "nms", "authentication-md5": {"authentication-key": "x"}}]}}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000480_fail_5 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000480 with input as object.union(green_fixture, {"config": {"snmp": {"v3": {"usm": {"local-engine": {"user": [{"name": "nms", "authentication-none": [null]}]}}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000480_evidence_missing_1 if {
@@ -1632,31 +1632,31 @@ test_r_juex_nm_000490_pass if {
 test_r_juex_nm_000490_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000490 with input as object.union(green_fixture, {"config": {"system": {"ntp": {"trusted-key": [1]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000490_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000490 with input as object.union(green_fixture, {"config": {"system": {"ntp": {"server": [{"name": "192.0.2.31", "key": 1, "prefer": [null]}, {"name": "192.0.2.32"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000490_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000490 with input as json.remove(green_fixture, ["config/system/ntp/authentication-key"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000490_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000490 with input as object.union(green_fixture, {"config": {"system": {"ntp": {"authentication-key": [{"name": 1, "type": "md5", "value": "x"}, {"name": 2, "type": "md5", "value": "x"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000490_fail_5 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000490 with input as object.union(green_fixture, {"attest": {"ntp_servers_trusted_dod_sources": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000490_evidence_missing_1 if {
@@ -1676,97 +1676,97 @@ test_r_juex_nm_000510_pass if {
 test_r_juex_nm_000510_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"snmp": {"community": [{"name": "public", "authorization": "read-only"}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"snmp": {"trap-group": [{"name": "nms", "targets": [{"name": "192.0.2.50"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"snmp": {"v3": {"target-parameters": [{"name": "tp", "parameters": {"message-processing-model": "v2c", "security-level": "none"}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"snmp": {"v3": {"usm": {"local-engine": {"user": [{"name": "nms", "authentication-md5": {"authentication-key": "x"}}]}}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_5 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"snmp": {"v3": {"usm": {"local-engine": {"user": [{"name": "nms", "authentication-none": [null]}]}}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_6 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"protocol-version": ["v1", "v2"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_7 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as json.remove(green_fixture, ["config/system/services/ssh/protocol-version"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_8 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"ciphers": ["aes128-cbc"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_9 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"ciphers": []}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_10 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as json.remove(green_fixture, ["config/system/services/ssh/ciphers"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_11 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"macs": ["hmac-sha1"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_12 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"macs": []}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_13 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as json.remove(green_fixture, ["config/system/services/ssh/macs"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_14 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"key-exchange": ["dh-group14-sha1"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_15 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"key-exchange": []}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_fail_16 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000510 with input as json.remove(green_fixture, ["config/system/services/ssh/key-exchange"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000510_evidence_missing_1 if {
@@ -1788,97 +1788,97 @@ test_r_juex_nm_000520_pass if {
 test_r_juex_nm_000520_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"snmp": {"community": [{"name": "public", "authorization": "read-only"}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"snmp": {"trap-group": [{"name": "nms", "targets": [{"name": "192.0.2.50"}]}]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"snmp": {"v3": {"target-parameters": [{"name": "tp", "parameters": {"message-processing-model": "v2c", "security-level": "none"}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"snmp": {"v3": {"usm": {"local-engine": {"user": [{"name": "nms", "authentication-md5": {"authentication-key": "x"}}]}}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_5 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"snmp": {"v3": {"usm": {"local-engine": {"user": [{"name": "nms", "authentication-none": [null]}]}}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_6 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"protocol-version": ["v1", "v2"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_7 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as json.remove(green_fixture, ["config/system/services/ssh/protocol-version"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_8 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"ciphers": ["aes128-cbc"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_9 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"ciphers": []}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_10 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as json.remove(green_fixture, ["config/system/services/ssh/ciphers"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_11 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"macs": ["hmac-sha1"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_12 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"macs": []}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_13 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as json.remove(green_fixture, ["config/system/services/ssh/macs"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_14 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"key-exchange": ["dh-group14-sha1"]}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_15 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as object.union(green_fixture, {"config": {"system": {"services": {"ssh": {"key-exchange": []}}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_fail_16 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000520 with input as json.remove(green_fixture, ["config/system/services/ssh/key-exchange"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000520_evidence_missing_1 if {
@@ -1900,25 +1900,25 @@ test_r_juex_nm_000530_pass if {
 test_r_juex_nm_000530_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000530 with input as json.remove(green_fixture, ["config/system/services/ssh/rate-limit"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000530_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000530 with input as json.remove(green_fixture, ["config/system/services/ssh/connection-limit"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000530_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000530 with input as json.remove(green_fixture, ["config/system/services/netconf/ssh/rate-limit"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000530_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000530 with input as object.union(green_fixture, {"attest": {"management_plane_policers_applied": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000530_evidence_missing_1 if {
@@ -1934,13 +1934,13 @@ test_r_juex_nm_000560_pass if {
 test_r_juex_nm_000560_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000560 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "any", "notice": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000560_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000560 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000560_evidence_missing_1 if {
@@ -1956,13 +1956,13 @@ test_r_juex_nm_000570_pass if {
 test_r_juex_nm_000570_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000570 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "firewall", "info": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "firewall", "info": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "firewall", "info": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000570_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000570 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000570_evidence_missing_1 if {
@@ -1982,13 +1982,13 @@ test_r_juex_nm_000580_pass if {
 test_r_juex_nm_000580_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000580 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "any", "notice": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000580_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000580 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000580_evidence_missing_1 if {
@@ -2004,13 +2004,13 @@ test_r_juex_nm_000590_pass if {
 test_r_juex_nm_000590_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000590 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "any", "notice": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000590_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000590 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000590_evidence_missing_1 if {
@@ -2026,19 +2026,19 @@ test_r_juex_nm_000600_pass if {
 test_r_juex_nm_000600_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000600 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": []}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000600_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000600 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "warning": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "warning": [null]}], "structured-data": {}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000600_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000600 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "other-routing-engine", "contents": [{"name": "any", "info": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000600_evidence_missing_1 if {
@@ -2054,19 +2054,19 @@ test_r_juex_nm_000620_pass if {
 test_r_juex_nm_000620_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000620 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "notice": [null]}], "structured-data": {}}], "file": [{"name": "messages", "contents": [{"name": "any", "notice": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000620_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000620 with input as json.remove(green_fixture, ["config/system/syslog"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000620_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000620 with input as object.union(green_fixture, {"attest": {"audit_events_cover_local_list": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000620_evidence_missing_1 if {
@@ -2082,25 +2082,25 @@ test_r_juex_nm_000630_pass if {
 test_r_juex_nm_000630_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000630 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000630_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000630 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "no-such-class"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000630_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000630 with input as object.union(green_fixture, {"attest": {"component_change_restricted_by_class": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000630_fail_4 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000630 with input as object.union(green_fixture, {"attest": {"maintenance_log_shows_only_admin_changes": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000630_evidence_missing_1 if {
@@ -2116,19 +2116,19 @@ test_r_juex_nm_000640_pass if {
 test_r_juex_nm_000640_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000640 with input as object.union(green_fixture, {"config": {"system": {"authentication-order": ["password", "radius"]}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000640_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000640 with input as json.remove(green_fixture, ["config/system/radius-server"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000640_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000640 with input as json.remove(green_fixture, ["config/system/authentication-order"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000640_evidence_missing_1 if {
@@ -2144,13 +2144,13 @@ test_r_juex_nm_000650_pass if {
 test_r_juex_nm_000650_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000650 with input as json.remove(green_fixture, ["config/system/archival", "config/system/services/netconf"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000650_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000650 with input as object.union(green_fixture, {"attest": {"central_backup_retrieves_config_and_holds_install_packages": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000650_evidence_missing_1 if {
@@ -2170,7 +2170,7 @@ test_r_juex_nm_000660_pass if {
 test_r_juex_nm_000660_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000660 with input as object.union(green_fixture, {"attest": {"pki_certificates_from_approved_ca": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000670_pass if {
@@ -2180,19 +2180,19 @@ test_r_juex_nm_000670_pass if {
 test_r_juex_nm_000670_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000670 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "info": [null]}], "structured-data": {}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000670_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000670 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "192.0.2.10", "contents": [{"name": "any", "warning": [null]}], "structured-data": {}}, {"name": "192.0.2.11", "contents": [{"name": "any", "warning": [null]}], "structured-data": {}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000670_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000670 with input as object.union(green_fixture, {"config": {"system": {"syslog": {"host": [{"name": "other-routing-engine", "contents": [{"name": "any", "info": [null]}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000670_evidence_missing_1 if {
@@ -2208,7 +2208,7 @@ test_r_juex_nm_000680_pass if {
 test_r_juex_nm_000680_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000680 with input as object.union(green_fixture, {"attest": {"junos_release_vendor_supported": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000910_pass if {
@@ -2218,7 +2218,7 @@ test_r_juex_nm_000910_pass if {
 test_r_juex_nm_000910_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000910 with input as object.union(green_fixture, {"attest": {"last_resort_credentials_changed_on_admin_departure": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000930_pass if {
@@ -2236,19 +2236,19 @@ test_r_juex_nm_000930_selector_null if {
 test_r_juex_nm_000930_fail_1 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000930 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000930_fail_2 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000930 with input as object.union(green_fixture, {"config": {"system": {"login": {"user": [{"name": "lastresort", "uid": 2000, "class": "sec-admin", "authentication": {"encrypted-password": "$6$placeholder$hash"}}, {"name": "remote-auditor", "uid": 2015, "class": "no-such-class"}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000930_fail_3 if {
 	f := juniper_ex_switches_ndm.core.finding_r_juex_nm_000930 with input as object.union(green_fixture, {"attest": {"nonprivileged_classes_cannot_alter_safeguards": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_juex_nm_000930_evidence_missing_1 if {

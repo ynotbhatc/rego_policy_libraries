@@ -107,6 +107,17 @@ total_requirements := count(_all)
 
 requirements_met := count([id | some id; c := _all[id]; c.met])
 
+# Counts of controls: a requirement is passed only when attested true, otherwise failed (a missing attestation is a
+# gap), so passed + failed = total_controls = total_requirements. Section 4.0 controls with a benchmark gap are not
+# requirements of this module (they are counted in control_result_counts and benchmark_evidence, and make the
+# report non-compliant), so they are not in these three numbers. A finding that names no requirement of this module (a benchmark
+# gap) still makes the report non-compliant, so at least one control is then failed and passed is what remains.
+_failed_floor := min([1, count(all_violations)])
+
+failed_controls := max([total_requirements - requirements_met, _failed_floor])
+
+passed_controls := total_requirements - failed_controls
+
 # Per-area rollup, keyed by area name.
 safeguard_areas[name] := {
 	"section": r.section,
@@ -315,6 +326,8 @@ _report := {
 	"areas_evaluated": count(area_reports),
 	"total_requirements": total_requirements,
 	"total_controls": total_requirements, # same number under the name every consumer reads (#324)
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"requirements_met": requirements_met,
 	"safeguard_areas": safeguard_areas,
 	"violations": all_violations,

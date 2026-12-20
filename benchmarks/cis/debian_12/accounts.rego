@@ -134,9 +134,35 @@ kmod_unavailable(e) if {
 }
 
 # ── mounts ──
+# the mount table was collected: a non-empty list of rows, each with a mount point (an absolute path) and its options.
+# Ansible leaves out mounts whose device is not a path, so the root row is not required.
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
 	count(input.ansible_facts.ansible_mounts) > 0
+	every m in input.ansible_facts.ansible_mounts { _mount_row_ok(m) }
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_string(m.options)
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_array(m.options)
+}
+
+# the last password change of an account is a number, or an explicit null: shadow(5) leaves the field empty when password
+# aging is off, the collector sends that as null, and the benchmark's audit drops it ("never"). A row without the key
+# was not read.
+_shadow_last_change_ok(u) if is_number(u.last_change)
+
+_shadow_last_change_ok(u) if {
+	u.last_change == null
+	some state in ["has_password", "locked"] # a row of nulls says nothing about the account
+	is_boolean(u[state])
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -393,12 +419,13 @@ default e_5_4_1_6 := false
 e_5_4_1_6 if {
 	is_array(input.user_group.shadow_entries)
 	count(input.user_group.shadow_entries) > 0
+	every u in input.user_group.shadow_entries { _shadow_last_change_ok(u) }
 }
 
 default p_5_4_1_6 := false
 
 p_5_4_1_6 if {
-	every u in input.user_group.shadow_entries { u.last_change <= today_days }
+	every u in [u | some u in input.user_group.shadow_entries; is_number(u.last_change)] { u.last_change <= today_days }
 }
 
 violations contains "5.4.1.6: evidence missing — user_group.shadow_entries not collected" if not e_5_4_1_6

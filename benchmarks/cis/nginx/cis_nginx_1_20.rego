@@ -125,6 +125,17 @@ default _config_collected := false
 _config_collected if {
 	is_object(input.nginx.directives)
 	count(input.nginx.directives) > 0
+	every k, vs in input.nginx.directives {
+		is_string(k)
+		_directive_value_ok(vs)
+	}
+}
+
+_directive_value_ok(vs) if is_string(vs)
+
+_directive_value_ok(vs) if {
+	is_array(vs)
+	every v in vs { is_string(v) }
 }
 
 # every occurrence of a directive, as trimmed strings (a lone string counts as one occurrence)

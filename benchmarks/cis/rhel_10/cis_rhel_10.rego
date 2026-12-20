@@ -131,7 +131,29 @@ removable_media_mount(mount_point) if {
 
 package_installed(package_name) if {
 	pkg := input.ansible_facts.ansible_packages[package_name]
-	pkg.version
+	pkg.version != null
+	pkg.version != false
+}
+
+# A leaf that holds a value: an object whose every field is null (a package, an interface, a file that was not
+# really collected) is no evidence.
+_has_value(x) if {
+	walk(x, [_, leaf])
+	not is_object(leaf)
+	not is_array(leaf)
+	leaf != null
+}
+
+# "Not installed" is an answer only when the package list was collected: an absent or all-null list is not one.
+default packages_collected := false
+
+packages_collected if {
+	pkgs := input.ansible_facts.ansible_packages
+	is_object(pkgs)
+	count(pkgs) > 0
+	every _, pkg in pkgs {
+		_has_value(pkg)
+	}
 }
 
 default grub_config_secure := false
@@ -169,10 +191,13 @@ file_permissions_secure(file, expected_owner, expected_group, expected_mode) if 
 services_checks := [{"msg": "UNMAPPED-RHEL10-2.2: mta local only must be explicitly configured", "ok": mta_local_only_configured}]
 
 services_violations := array.concat(
-	[
-	"2.1.1: xinetd must not be present" |
-		package_installed("xinetd")
-	],
+	array.concat(
+		["2.1.1: evidence missing — ansible_facts.ansible_packages not collected" | not packages_collected],
+		[
+		"2.1.1: xinetd must not be present" |
+			package_installed("xinetd")
+		],
+	),
 	[c.msg | some c in services_checks; not c.ok],
 )
 
@@ -206,7 +231,12 @@ network_violations := array.concat(
 
 default interfaces_collected := false
 
-interfaces_collected if is_array(input.ansible_facts.ansible_interfaces)
+interfaces_collected if {
+	is_array(input.ansible_facts.ansible_interfaces)
+	every interface in input.ansible_facts.ansible_interfaces {
+		_has_value(interface)
+	}
+}
 
 ipv6_enabled if {
 	interfaces := input.ansible_facts.ansible_interfaces
@@ -284,10 +314,13 @@ nftables_default_deny_configured if {
 }
 
 # Section 4: Logging and Auditing (Enhanced for RHEL 10)
-logging_violations := [
-"4.1.1.1: auditd must be present" |
-	not package_installed("audit")
-]
+logging_violations := array.concat(
+	["4.1.1.1: evidence missing — ansible_facts.ansible_packages not collected" | not packages_collected],
+	[
+	"4.1.1.1: auditd must be present" |
+		not package_installed("audit")
+	],
+)
 
 audit_rule_exists(rule) if {
 	audit_rules := input.ansible_facts.audit_rules
@@ -462,18 +495,26 @@ system_maintenance_checks := [
 ]
 
 system_maintenance_violations := array.concat(
-	[
-	"6.1.1: Audit system file permissions" |
-		file := input.ansible_facts.system_files[_]
-		not system_file_permissions_correct(file)
-	],
+	array.concat(
+		["6.1.1: evidence missing — ansible_facts.system_files not collected" | not system_files_collected],
+		[
+		"6.1.1: Audit system file permissions" |
+			file := input.ansible_facts.system_files[_]
+			not system_file_permissions_correct(file)
+		],
+	),
 	[c.msg | some c in system_maintenance_checks; not c.ok],
 )
 
 # An absent file list is not evidence that permissions are correct.
 default system_files_collected := false
 
-system_files_collected if is_array(input.ansible_facts.system_files)
+system_files_collected if {
+	is_array(input.ansible_facts.system_files)
+	every file in input.ansible_facts.system_files {
+		_has_value(file)
+	}
+}
 
 system_file_permissions_correct(file) if {
 	file.permissions_correct == true

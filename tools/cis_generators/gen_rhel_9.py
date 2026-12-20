@@ -246,6 +246,11 @@ def mnt_sep(path, extra_tmp=False):
 def mnt_opt(path, opt):
     # The option applies to the partition when it exists; the mount table is the collected fact
     # (the separate-partition recommendation fails on its own when the partition is missing).
+    # Why `not mounted(path)` is safe: mounts_collected needs a non-empty table of well-formed rows, not a "/" row (Ansible
+    # leaves out mounts whose device is not a path, so a ZFS or overlay root has none). A path that has no row is
+    # judged by its own recommendation (1.1.2.x.1, "must be its own filesystem", which is `mounted(path)` and fails
+    # without the row); CIS words the option recommendations for the case that a separate partition exists.
+    # tests/test_unassessed_evidence.rego proves, per distribution, that every such path has that sibling and that it fails.
     passes = [[f'not mounted({json.dumps(path)})'],
               [f'every m in mounts_at({json.dumps(path)}) {{ {json.dumps(opt)} in mount_opts(m) }}']]
     other = {"mount": "/", "fstype": "xfs", "options": "rw"}
@@ -609,9 +614,24 @@ kmod_unavailable(e) if {
 }
 
 # ── mounts ──
+# the mount table was collected: a non-empty list of rows, each with a mount point (an absolute path) and its options.
+# Ansible leaves out mounts whose device is not a path, so the root row is not required.
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
 	count(input.ansible_facts.ansible_mounts) > 0
+	every m in input.ansible_facts.ansible_mounts { _mount_row_ok(m) }
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_string(m.options)
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_array(m.options)
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -813,13 +833,13 @@ KA = ["boot_security", "kernel_args"]   # new: args= of every boot entry (grubby
 GRUB = ["bootloader", "grub_config"]    # v2.0.0 mapper field: /etc/default/grub
 put("1.4.5", "interactive boot", custom(
     None,
-    [[f'is_array({ref(KA)})', f'count([a | some a in {ref(KA)}; contains(a, "systemd.confirm_spawn")]) == 0'],
+    [['kernel_args_collected', f'count([a | some a in {ref(KA)}; contains(a, "systemd.confirm_spawn")]) == 0'],
      ['not kernel_args_collected', f'not regex_in_text({ref(GRUB)}, `systemd\\.confirm_spawn`)']],
     "boot_security.kernel_args (or bootloader.grub_config)",
     {"boot_security": {"kernel_args": ["ro crashkernel=1G audit=1"]}},
     {"boot_security": {"kernel_args": ["ro systemd.confirm_spawn=1"]}}, {"boot_security": {"aide_installed": True}},
     reads=[KA, GRUB],
-    ev_alts=[[f'is_array({ref(KA)})', f'count({ref(KA)}) > 0'], [f'text_collected({ref(GRUB)})']]))
+    ev_alts=[['kernel_args_collected'], [f'text_collected({ref(GRUB)})']]))
 
 # ── 1.5 process hardening ──
 put("1.5.1", "fs.protected_hardlinks", sysctl("fs.protected_hardlinks", ["1"]))
@@ -1412,7 +1432,7 @@ put("5.4.1.5", "inactive password lock", shadow_rule(["pam", "inactive_days"], [
                                                      'fnum(u.inactive) >= 0; fnum(u.inactive) <= 45', 30, -1, {"inactive": 30}))
 put("5.4.1.6", "last password change date", custom(
     [f'is_array({ref(SH)})', f'count({ref(SH)}) > 0', f'every u in {ref(SH)} {{ is_boolean(u.has_password) }}'],
-    [[f'every u in [u | some u in {ref(SH)}; u.has_password == true] {{ fnum(u.last_change) <= today_days }}']], dotted(SH),
+    [[f'every u in [u | some u in {ref(SH)}; u.has_password == true; not object.get(u, "last_change", "absent") == null] {{ fnum(u.last_change) <= today_days }}']], dotted(SH),
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 19000}]),
     nest(SH, [{"user": "alice", "has_password": True, "last_change": 9999999}]), reads=[SH]))
 UG = "input.user_group."
@@ -1857,7 +1877,11 @@ rescue_auth_required_collected if is_boolean(input.boot_security.rescue_auth_req
 
 emergency_auth_required_collected if is_boolean(input.boot_security.emergency_auth_required)
 
-kernel_args_collected if is_array(input.boot_security.kernel_args)
+kernel_args_collected if {
+	is_array(input.boot_security.kernel_args)
+	count(input.boot_security.kernel_args) > 0
+	every a in input.boot_security.kernel_args { is_string(a) }
+}
 
 grub_max(p) := "0700" if startswith(p, "/boot/efi/")
 

@@ -135,3 +135,18 @@ test_empty_input_reports_no_per_fact_noise if {
 		"1.6: checked condition — IAM password policy prevents password reuse",
 	} | {m | some m in main.violations with input as {}; regex.match(`^4\.`, m)})
 }
+
+# A null port range is every port: on an internet rule it opens port 22 and fails 2.1 and 2.3, whichever bound is null.
+test_null_port_range_on_an_internet_rule_is_read_as_open if {
+	every bound in ["port_min", "port_max"] {
+		inp := json.patch(green, [
+			{"op": "replace", "path": "/oci/network/security_lists/1/ingress/0/source", "value": "0.0.0.0/0"},
+			{"op": "replace", "path": "/oci/network/security_groups/0/ingress/0/source", "value": "0.0.0.0/0"},
+			{"op": "replace", "path": sprintf("/oci/network/security_lists/1/ingress/0/%s", [bound]), "value": null},
+			{"op": "replace", "path": sprintf("/oci/network/security_groups/0/ingress/0/%s", [bound]), "value": null},
+		])
+		v := main.violations with input as inp
+		"2.1: checked condition — no security lists allow ingress from 0.0.0.0/0 to port 22" in v
+		"2.3: checked condition — no network security groups allow ingress from 0.0.0.0/0 to port 22" in v
+	}
+}

@@ -515,6 +515,15 @@ T.R("pki_crypto", A("019600"), "alma_tuxcare_nss_tools", [("rpm_qa",)],
     comment="input.rpm_qa: the package list `rpm -qa` prints; the check reads the nss-tools release (dnf list --installed nss-tools)")
 
 KEYS = r'''
+# a repository's own repo_gpgcheck: unset (the collector sends null, and the global value applies) or one of dnf's
+# spellings of yes. Anything else ("0", "no", "off", "False", false, an unreadable value) turns the check off or is no
+# evidence that it is on; a row without the key was not read for it, which is not the same as unset
+_repo_gpgcheck_on(r) if r.repo_gpgcheck == null
+
+_repo_gpgcheck_on(r) if lower(_str_val(r.repo_gpgcheck)) in {"1", "yes", "true", "on"}
+
+_repo_gpgcheck_on(r) if r.repo_gpgcheck == true
+
 # a fingerprint as gpg prints it, spaces removed, upper case
 _alma_fpr(s) := upper(replace(s, " ", "")) if is_string(s)
 
@@ -564,7 +573,7 @@ T.R("software_integrity", A("009700"), "alma_vendor_gpg_keys",
 
 T.R("software_integrity", A("009920"), "alma_repo_gpgcheck", [("dnf_config", "repo_gpgcheck"), ("yum_repos",)],
     [['_str(["dnf_config", "repo_gpgcheck"]) == "1"', "repos := input.yum_repos", "is_array(repos)",
-      'count([r | some r in repos; _str_val(object.get(r, "repo_gpgcheck", null)) == "0"]) == 0']],
+      'count([r | some r in repos; not _repo_gpgcheck_on(r)]) == 0']],
     {"dnf_config": {"repo_gpgcheck": "1"}, "yum_repos": ALMA_YUM},
     [{"dnf_config": {"repo_gpgcheck": "0"}}, {"dnf_config": {"repo_gpgcheck": "True"}},
      {"yum_repos": [{"name": "baseos", "gpgcheck": "1", "repo_gpgcheck": "1"}, {"name": "tuxcare-esu", "gpgcheck": 1, "repo_gpgcheck": 0}]}],
@@ -576,7 +585,7 @@ T.R("software_integrity", A("009920"), "alma_repo_gpgcheck", [("dnf_config", "re
                   '_attested("alma_09_009920_repo_exception_documented")']],
     pass_cases=[{"yum_repos": [{"name": "local", "gpgcheck": "1", "repo_gpgcheck": "0"}],
                  "attest": {"alma_09_009920_repo_exception_documented": True}},
-                {"yum_repos": [{"name": "baseos", "gpgcheck": "1"}]}])
+                {"yum_repos": [{"name": "baseos", "gpgcheck": "1", "repo_gpgcheck": None}]}])
 
 T.R("software_integrity", A("024330"), "alma_security_updates_installed", [("dnf_security_updates",)],
     [["u := input.dnf_security_updates", "is_array(u)", "count(u) == 0"]],

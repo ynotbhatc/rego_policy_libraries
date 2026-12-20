@@ -38,7 +38,28 @@ _contract(r) if {
 	is_number(r.failed_controls)
 	r.failed_controls >= 0
 	r.failed_controls <= r.total_controls
+	is_number(r.passed_controls)
+	r.passed_controls == 0 # on the empty input nothing was assessed, so nothing is passed
+	_accounted(r)
 }
+
+# passed + failed + not applicable (+ controls the module has no check for) == total
+_accounted(r) if {
+	((r.passed_controls + r.failed_controls) + _not_applicable(r)) + object.get(r, "controls_not_checked", 0) == r.total_controls
+}
+
+# KEYS THAT DO NOT MEET THE CONTRACT AS WRITTEN (each with its reason; nothing is skipped silently):
+#   kubernetes (data.kubernetes.main): an internal alias without a report on empty input, not an entrypoint
+#     a customer queries; the CIS Kubernetes report is cis_kubernetes. No test.
+#   csa_ccm: 71 of its 197 controls have no check in the module (controls_not_checked); they are neither
+#     passed nor failed, so _accounted adds controls_not_checked to the sum.
+#   cis_m365_v7: no compliant field by design (a coverage report, not a verdict); its test says so.
+#
+# The not applicable count lives under the module's own name; a module without one has none.
+_not_applicable(r) := n if {
+	n := object.get(r, "not_applicable_controls", object.get(r, "not_applicable", 0))
+	is_number(n)
+} else := 0
 
 _listlike(x) if is_array(x)
 
@@ -1060,4 +1081,1049 @@ test_key_sap_abap_baseline if {
 	r.total_controls > 0
 	r.failed_controls > 0
 	r.passed_controls == r.total_controls - r.failed_controls
+}
+
+test_key_bsi_c5 if {
+	r := data.bsi_c5.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cert_rmm if {
+	r := data.cert_rmm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis__intune_defender_antivirus if {
+	r := data.cis.intune_defender_antivirus.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis__mobile__ios if {
+	r := data.cis.mobile.ios.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis__rhel_10 if {
+	r := data.cis.rhel_10.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis__sql_server_2022 if {
+	r := data.cis.sql_server_2022.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis__sql_server_2025 if {
+	r := data.cis.sql_server_2025.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_controls_v8 if {
+	r := data.cis_controls_v8.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_m365_v7 if {
+	r := data.cis_m365_v7.main.compliance_report with input as {}
+	is_object(r)
+
+	# cis_m365_v7 reports coverage, not a verdict: it has no compliant field by design
+	not "compliant" in object.keys(r)
+	_contract(r)
+}
+
+test_key_cis_oci if {
+	r := data.cis_oci.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_opnsense if {
+	r := data.cis_opnsense.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_palo_alto_panos if {
+	r := data.cis_palo_alto_panos.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_postgresql if {
+	r := data.cis_postgresql.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_postgresql_17 if {
+	r := data.cis_postgresql_17.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_suse16 if {
+	r := data.cis_suse16.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_ubuntu_20_04 if {
+	r := data.cis_ubuntu_20_04.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_ubuntu_22_04 if {
+	r := data.cis_ubuntu_22_04.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_ubuntu_24_04 if {
+	r := data.cis_ubuntu_24_04.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_ubuntu_26_04 if {
+	r := data.cis_ubuntu_26_04.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_windows_10 if {
+	r := data.cis_windows_10.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_windows_11 if {
+	r := data.cis_windows_11.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_windows_server_2016 if {
+	r := data.cis_windows_server_2016.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_windows_server_2019 if {
+	r := data.cis_windows_server_2019.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cis_windows_server_2022 if {
+	r := data.cis_windows_server_2022.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cisa_tic3 if {
+	r := data.cisa_tic3.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cjis if {
+	r := data.cjis.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cms_mars_e if {
+	r := data.cms_mars_e.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_cyber_essentials if {
+	r := data.cyber_essentials.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_essential_eight if {
+	r := data.essential_eight.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_estate_continuity if {
+	r := data.estate_continuity.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_irs_1075 if {
+	r := data.irs_1075.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_maritime_33cfr101f if {
+	r := data.maritime_33cfr101f.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nispom if {
+	r := data.nispom.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist__ai_600_1 if {
+	r := data.nist.ai_600_1.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist__ai_rmf if {
+	r := data.nist.ai_rmf.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist__csf if {
+	r := data.nist.csf.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist__rmf if {
+	r := data.nist.rmf.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist__sp800_160v2 if {
+	r := data.nist.sp800_160v2.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist__sp800_171_r2 if {
+	r := data.nist.sp800_171_r2.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist__sp800_171a if {
+	r := data.nist.sp800_171a.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist__sp800_171a_r2 if {
+	r := data.nist.sp800_171a_r2.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist__sp800_172 if {
+	r := data.nist.sp800_172.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist__sp800_39 if {
+	r := data.nist.sp800_39.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist__sp800_53 if {
+	r := data.nist.sp800_53.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist_privacy_framework if {
+	r := data.nist_privacy_framework.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nist_ssdf if {
+	r := data.nist_ssdf.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_nrc_73_54 if {
+	r := data.nrc_73_54.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_owasp_top10 if {
+	r := data.owasp_top10.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_pqc if {
+	r := data.pqc.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__active_directory_domain if {
+	r := data.stig.active_directory_domain.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__active_directory_forest if {
+	r := data.stig.active_directory_forest.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__almalinux_9 if {
+	r := data.stig.almalinux_9.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__amazon_linux_2023 if {
+	r := data.stig.amazon_linux_2023.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__ansible_automation_controller_as if {
+	r := data.stig.ansible_automation_controller_as.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__ansible_automation_controller_ws if {
+	r := data.stig.ansible_automation_controller_ws.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__apache_2_4_unix if {
+	r := data.stig.apache_2_4_unix.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__apache_tomcat_9 if {
+	r := data.stig.apache_tomcat_9.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__apple_macos_26 if {
+	r := data.stig.apple_macos_26.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__cisco_asa_firewall if {
+	r := data.stig.cisco_asa_firewall.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__cisco_asa_ips if {
+	r := data.stig.cisco_asa_ips.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__cisco_asa_ndm if {
+	r := data.stig.cisco_asa_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__cisco_asa_vpn if {
+	r := data.stig.cisco_asa_vpn.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__cisco_ios_xe_router if {
+	r := data.stig.cisco_ios_xe_router.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__cisco_nx_os_switch_l2s if {
+	r := data.stig.cisco_nx_os_switch_l2s.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__cisco_nx_os_switch_ndm if {
+	r := data.stig.cisco_nx_os_switch_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__cisco_nx_os_switch_rtr if {
+	r := data.stig.cisco_nx_os_switch_rtr.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__f5_big_ip_tmos_alg if {
+	r := data.stig.f5_big_ip_tmos_alg.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__f5_big_ip_tmos_dns if {
+	r := data.stig.f5_big_ip_tmos_dns.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__f5_big_ip_tmos_fw if {
+	r := data.stig.f5_big_ip_tmos_fw.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__f5_big_ip_tmos_ndm if {
+	r := data.stig.f5_big_ip_tmos_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__f5_big_ip_tmos_vpn if {
+	r := data.stig.f5_big_ip_tmos_vpn.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__google_chrome if {
+	r := data.stig.google_chrome.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__iis_10_server if {
+	r := data.stig.iis_10_server.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__iis_10_site if {
+	r := data.stig.iis_10_site.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__jboss_eap_6_3 if {
+	r := data.stig.jboss_eap_6_3.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__juniper_ex_switches_l2s if {
+	r := data.stig.juniper_ex_switches_l2s.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__juniper_ex_switches_ndm if {
+	r := data.stig.juniper_ex_switches_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__juniper_ex_switches_rtr if {
+	r := data.stig.juniper_ex_switches_rtr.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__juniper_router_ndm if {
+	r := data.stig.juniper_router_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__juniper_router_rtr if {
+	r := data.stig.juniper_router_rtr.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__juniper_srx_sg_alg if {
+	r := data.stig.juniper_srx_sg_alg.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__juniper_srx_sg_idps if {
+	r := data.stig.juniper_srx_sg_idps.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__juniper_srx_sg_ndm if {
+	r := data.stig.juniper_srx_sg_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__juniper_srx_sg_vpn if {
+	r := data.stig.juniper_srx_sg_vpn.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__kubernetes if {
+	r := data.stig.kubernetes.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__mariadb_enterprise_10 if {
+	r := data.stig.mariadb_enterprise_10.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__microsoft_edge if {
+	r := data.stig.microsoft_edge.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__mongodb_enterprise_7 if {
+	r := data.stig.mongodb_enterprise_7.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__ms_sql_2016 if {
+	r := data.stig.ms_sql_2016.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__office_365_proplus if {
+	r := data.stig.office_365_proplus.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__openshift_4 if {
+	r := data.stig.openshift_4.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__oracle_database_19c if {
+	r := data.stig.oracle_database_19c.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__oracle_linux_8 if {
+	r := data.stig.oracle_linux_8.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__oracle_linux_9 if {
+	r := data.stig.oracle_linux_9.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__oracle_mysql_8 if {
+	r := data.stig.oracle_mysql_8.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__postgresql_16 if {
+	r := data.stig.postgresql_16.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__rhel_10 if {
+	r := data.stig.rhel_10.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__rhel_8 if {
+	r := data.stig.rhel_8.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__rhel_9 if {
+	r := data.stig.rhel_9.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__rke2 if {
+	r := data.stig.rke2.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__sles_15 if {
+	r := data.stig.sles_15.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__ubuntu_22_04 if {
+	r := data.stig.ubuntu_22_04.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__ubuntu_24_04 if {
+	r := data.stig.ubuntu_24_04.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__vmware_vsphere_8 if {
+	r := data.stig.vmware_vsphere_8.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__windows_11 if {
+	r := data.stig.windows_11.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__windows_server_2016 if {
+	r := data.stig.windows_server_2016.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__windows_server_2019 if {
+	r := data.stig.windows_server_2019.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__windows_server_2022 if {
+	r := data.stig.windows_server_2022.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__windows_server_2025 if {
+	r := data.stig.windows_server_2025.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig__windows_server_dns if {
+	r := data.stig.windows_server_dns.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_active_directory_domain if {
+	r := data.stig_active_directory_domain.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_active_directory_forest if {
+	r := data.stig_active_directory_forest.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_ansible_automation_controller_as if {
+	r := data.stig_ansible_automation_controller_as.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_ansible_automation_controller_ws if {
+	r := data.stig_ansible_automation_controller_ws.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_apache_tomcat_9 if {
+	r := data.stig_apache_tomcat_9.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_apple_macos_26 if {
+	r := data.stig_apple_macos_26.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_cisco_asa_firewall if {
+	r := data.stig_cisco_asa_firewall.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_cisco_asa_ips if {
+	r := data.stig_cisco_asa_ips.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_cisco_asa_ndm if {
+	r := data.stig_cisco_asa_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_cisco_asa_vpn if {
+	r := data.stig_cisco_asa_vpn.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_cisco_nx_os_switch_l2s if {
+	r := data.stig_cisco_nx_os_switch_l2s.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_cisco_nx_os_switch_ndm if {
+	r := data.stig_cisco_nx_os_switch_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_cisco_nx_os_switch_rtr if {
+	r := data.stig_cisco_nx_os_switch_rtr.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_f5_big_ip_tmos_alg if {
+	r := data.stig_f5_big_ip_tmos_alg.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_f5_big_ip_tmos_dns if {
+	r := data.stig_f5_big_ip_tmos_dns.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_f5_big_ip_tmos_fw if {
+	r := data.stig_f5_big_ip_tmos_fw.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_f5_big_ip_tmos_ndm if {
+	r := data.stig_f5_big_ip_tmos_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_f5_big_ip_tmos_vpn if {
+	r := data.stig_f5_big_ip_tmos_vpn.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_google_chrome if {
+	r := data.stig_google_chrome.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_iis_10_server if {
+	r := data.stig_iis_10_server.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_iis_10_site if {
+	r := data.stig_iis_10_site.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_jboss_eap_6_3 if {
+	r := data.stig_jboss_eap_6_3.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_juniper_ex_switches_l2s if {
+	r := data.stig_juniper_ex_switches_l2s.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_juniper_ex_switches_ndm if {
+	r := data.stig_juniper_ex_switches_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_juniper_ex_switches_rtr if {
+	r := data.stig_juniper_ex_switches_rtr.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_juniper_router_ndm if {
+	r := data.stig_juniper_router_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_juniper_router_rtr if {
+	r := data.stig_juniper_router_rtr.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_juniper_srx_sg_alg if {
+	r := data.stig_juniper_srx_sg_alg.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_juniper_srx_sg_idps if {
+	r := data.stig_juniper_srx_sg_idps.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_juniper_srx_sg_ndm if {
+	r := data.stig_juniper_srx_sg_ndm.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_juniper_srx_sg_vpn if {
+	r := data.stig_juniper_srx_sg_vpn.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_mariadb_enterprise_10 if {
+	r := data.stig_mariadb_enterprise_10.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_microsoft_edge if {
+	r := data.stig_microsoft_edge.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_mongodb_enterprise_7 if {
+	r := data.stig_mongodb_enterprise_7.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_office_365_proplus if {
+	r := data.stig_office_365_proplus.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_rke2 if {
+	r := data.stig_rke2.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_stig_windows_server_dns if {
+	r := data.stig_windows_server_dns.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_uk_dpa_2018 if {
+	r := data.uk_dpa_2018.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
+}
+
+test_key_zero_trust if {
+	r := data.zero_trust.main.compliance_report with input as {}
+	is_object(r)
+	r.compliant == false
+	_contract(r)
 }

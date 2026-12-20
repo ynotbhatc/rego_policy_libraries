@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 26
+#     checks: 33
 #     cited: 14
 #     density: sized
 #     basis: size
@@ -36,10 +36,12 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat([v | some v in rsyslog_violations], [v | some v in journald_violations]),
 	[v | some v in log_file_violations],
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 # Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
 # A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
@@ -266,6 +268,45 @@ log_file_violations contains msg if {
 	some i, row in input.log_file_permissions.analysis
 	some key in ["fully_compliant", "exists"]
 	msg := sprintf("CIS 4.2.3: evidence missing — log_file_permissions.analysis[%d].%s %s", [i, key, row_flag_problem(row, key)])
+}
+
+# Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
+# (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
+control_facts_violations contains "CIS 4.2.1.2: evidence missing — rsyslog.installed not collected" if {
+	_unusable(object.get(input_doc, ["rsyslog", "installed"], null))
+}
+
+control_facts_violations contains "CIS 4.2.1.2: evidence missing — rsyslog.service_active not collected" if {
+	_unusable(object.get(input_doc, ["rsyslog", "service_active"], null))
+}
+
+control_facts_violations contains "CIS 4.2.1.2: evidence missing — rsyslog.service_enabled not collected" if {
+	_unusable(object.get(input_doc, ["rsyslog", "service_enabled"], null))
+}
+
+control_facts_violations contains "CIS 4.2.1.3: evidence missing — journald.forward_to_syslog not collected" if {
+	_unusable(object.get(input_doc, ["journald", "forward_to_syslog"], null))
+}
+
+control_facts_violations contains "CIS 4.2.1.5: evidence missing — rsyslog.logging_rules_count not collected" if {
+	_unusable(object.get(input_doc, ["rsyslog", "logging_rules_count"], null))
+}
+
+control_facts_violations contains "CIS 4.2.2.1: evidence missing — journald.compress_enabled not collected" if {
+	_unusable(object.get(input_doc, ["journald", "compress_enabled"], null))
+}
+
+control_facts_violations contains "CIS 4.2.2.2: evidence missing — journald.storage_mode not collected" if {
+	_unusable(object.get(input_doc, ["journald", "storage_mode"], null))
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+_unusable(v) if is_null(v)
+
+_unusable(v) if {
+	[_, x] := walk(v)
+	is_null(x)
 }
 
 report := {

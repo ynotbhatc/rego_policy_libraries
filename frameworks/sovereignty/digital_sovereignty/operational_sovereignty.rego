@@ -23,7 +23,7 @@ import data.digital_sovereignty.evidence as ev
 # `not x.field in list` is undefined when x.field is absent (the reference is hoisted outside the negation), so a
 # row without the field used to drop out of the check. Fields are read with object.get() (absent -> "", never an
 # approved value) and the list defaults to [] when missing, so absence counts against the row (fail closed).
-approved := object.get(input, "approved_jurisdictions", [])
+approved := ev.approved_jurisdictions
 
 # A list section the module iterates must be declared as a list (an empty list when there is none): absent, null or
 # another type is evidence missing, not "no rows" (the section_declared pattern of data_residency).
@@ -536,7 +536,7 @@ report := {
 	"controls": {id: _reported(id) | some id, _ in _predicates},
 	"personnel_summary": {
 		"total_privileged": count([p | p := input.personnel[_]; not object.get(p, "access_level", null) in {"standard", "read_only"}]),
-		"in_jurisdiction": count([p | p := input.personnel[_]; not object.get(p, "access_level", null) in {"standard", "read_only"}; object.get(p, "location_country", "unknown") in input.approved_jurisdictions]),
+		"in_jurisdiction": count([p | p := input.personnel[_]; not object.get(p, "access_level", null) in {"standard", "read_only"}; object.get(p, "location_country", "unknown") in ev.approved_jurisdictions]),
 		"vetted": count([p | p := input.personnel[_]; p.vetting_current == true]),
 	},
 	"violations": violations,

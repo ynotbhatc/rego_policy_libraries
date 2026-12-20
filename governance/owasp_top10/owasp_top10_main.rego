@@ -219,12 +219,22 @@ _attested(id) if _true(id)
 
 else := false
 
+# A finding that names no control (unknown id, input-contract error, fail-closed line) still makes the report non-compliant, so at
+# least one control is then failed and passed is what remains.
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count({id | some id; _ = categories[id]; not _true(id)}), _failed_floor])
+
+passed_controls := count(categories) - failed_controls
+
 compliance_report := {
 	"framework": "OWASP Top 10:2025",
 	"standard": "OWASP Top 10:2025 (web application security risks)",
 	"source": source,
 	"compliant": compliant,
 	"total_controls": count(categories),
+	"passed_controls": passed_controls,
+	"failed_controls": failed_controls,
 	"standard_total": 10, # categories A01:2025 to A10:2025
 	"categories_total": count(categories),
 	"categories_attested": count({id | some id; _ = categories[id]; _true(id)}),

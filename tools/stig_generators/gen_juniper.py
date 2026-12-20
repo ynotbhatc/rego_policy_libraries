@@ -83,6 +83,236 @@ REPO = os.path.join(HERE, "..", "..", "benchmarks", "stig")
 CATS = os.path.join(HERE, "catalogs")
 
 
+# the keys under which the rules read lists of values through the list helpers; the readability gate treats a list
+# under any of them as a list of values. Derived from the generated rules, so it cannot fall behind them.
+VALUE_LIST_HELPERS = ("_rt_items", "_rt_addrs", "_rt_excepts", "_rt_eff_items", "_rt_raw", "_strs_in", "_strs", "_subset_of", "_rt_term_prefixes")
+VALUE_LIST_EXTRA = ("trusted-key", "authentication-order", "member", "source-address", "destination-address")
+
+
+def value_list_helpers(core_text):
+    """VALUE_LIST_HELPERS and every function of the module that hands its own `path` (or `k`) argument on to one of them,
+    directly or through another: derived, so a new wrapper cannot be forgotten."""
+    funcs = {}
+    for m in re.finditer(r"^(_\w+)\(([^)\n]*)\)(.*?)(?=^\S|\Z)", core_text, re.M | re.S):
+        funcs.setdefault(m[1], []).append(([x.strip() for x in m[2].split(",")], m[3]))
+    found = set(VALUE_LIST_HELPERS)
+    while True:
+        new = {f for f, defs in funcs.items() if f not in found for params, body in defs
+               if any(re.search(re.escape(h) + r"\([^\n]*\b" + re.escape(x) + r"\b", body)
+                      for h in found for x in params if x in ("path", "k", "key", "p"))}
+        if not new:
+            return sorted(found)
+        found |= new
+
+
+def value_list_keys(core_text):
+    """The keys the rules read as lists of values: the LAST key of every literal path given to a list helper, and a
+    literal key given alone (_rt_addrs(t, "source-address")). Keys that only lead to another key (family, inet, bgp,
+    protocols ...) are containers, not value lists: a valueless statement ([null]) is valid under them."""
+    keys = set(VALUE_LIST_EXTRA)
+    for h in value_list_helpers(core_text):
+        for m in re.finditer(re.escape(h) + r"\(([^\n]*)", core_text):
+            args = m.group(1)
+            for br in re.findall(r"\[([^\]]*)\]", args):
+                lit = re.findall(r'"([^"]+)"|(\w+)', br)
+                if lit and lit[-1][0]:                      # the last element is a literal key
+                    keys.add(lit[-1][0])
+            keys |= {k for k in re.findall(r',\s*"([^"]+)"\s*\)', args)}
+    keys = {k for k in keys if re.fullmatch(r"[a-z][a-z0-9_-]+", k)}
+    return ", ".join(json.dumps(k) for k in sorted(keys))
+
+
+UNREADABLE_PARTS = 64
+_UT_HEAD = r'''package stig.{key}_unreadable_config_test
+
+import data.stig.{key}_test.green_fixture
+import rego.v1
+
+# One document-level gate (_config_readable in core.rego): damage the green fixture and no rule may be Not_a_Finding or
+# Not_Applicable, the report is not compliant and the detail names the damaged path. Damaged: every identifier and
+# number (null, true, {{}}, ""), every list that holds values ([null], an entry without a name, true, ""), and a config
+# that is a string, a list, a number, true, null or missing. A valueless statement ([null]) stays readable.
+# (A number that is the only member of its list, damaged to null, reads as [null]: only true damages such a place.)
+
+_ident_keys := {{"name", "vlan-id", "native-vlan-id", "list_name", "key"}}
+
+_scalar(v) if {{
+	not is_object(v)
+	not is_array(v)
+}}
+
+_number_places contains p if {{
+	walk(green_fixture.config, [p, v])
+	is_number(v)
+}}
+
+_ident_places contains p if {{
+	walk(green_fixture.config, [p, v])
+	_scalar(v)
+	v != null
+	count(p) > 0
+	p[count(p) - 1] in _ident_keys
+}}
+
+_ident_places contains p if {{
+	walk(green_fixture.config, [p, v])
+	_scalar(v)
+	"trusted-key" in p
+}}
+
+_ptr(p) := concat("/", array.concat(["", "config"], [replace(replace(sprintf("%v", [k]), "~", "~0"), "/", "~1") | some k in p]))
+
+_damaged(p, d) := json.patch(green_fixture, [{{"op": "replace", "path": _ptr(p), "value": d}}])
+
+_sole_in_list(p) if {{
+	is_number(p[count(p) - 1])
+	parent := array.slice(p, 0, count(p) - 1)
+	count(object.get(green_fixture.config, parent, [])) == 1
+}}
+
+_cases contains [p, d] if {{
+	some p in _number_places
+	not _sole_in_list(p)
+	some d in [null, true]
+}}
+
+_cases contains [p, true] if {{
+	some p in _number_places
+	_sole_in_list(p)
+}}
+
+_cases contains [p, d] if {{
+	some p in _ident_places
+	some d in [null, true, {{}}, ""]
+}}
+
+_value_places contains p if {{
+	walk(green_fixture.config, [p, v])
+	count(p) > 0
+	is_array(v)
+	p[count(p) - 1] in data.stig.{key}.core._value_list_keys
+}}
+
+_value_cases contains [p, d] if {{
+	some p in _value_places
+	some d in [[{{"x": 1}}], [true], [""]]
+}}
+
+# [null] alone is a valueless statement where the same word is a statement of its own (data.stig.{key}.core._flag_null)
+_value_cases contains [p, [null]] if {{
+	some p in _value_places
+	not data.stig.{key}.core._flag_null(p, [null], null)
+}}
+
+_value_cases contains [p, array.concat(object.get(green_fixture.config, p, []), [d])] if {{
+	some p in _value_places
+	some d in [{{}}, {{"x": 1}}, true, ""]
+}}
+
+_value_cases contains [p, array.concat(object.get(green_fixture.config, p, []), [null])] if {{
+	some p in _value_places
+	count(object.get(green_fixture.config, p, [])) > 0
+}}
+
+_sorted := sort([c | some c in _cases])
+
+_part(r) := {{c | some i, c in _sorted; i % 64 == r}}
+
+_vsorted := sort([c | some c in _value_cases])
+
+_vpart(r) := {{c | some i, c in _vsorted; i % 64 == r}}
+
+test_green_fixture_is_readable if {{
+	data.stig.{key}.core._config_readable with input as green_fixture
+}}
+
+# a valueless statement is [null] in Junos JSON and stays readable
+test_valueless_statement_is_readable if {{
+	data.stig.{key}.core._config_readable with input as object.union(green_fixture, {{"config": {{"valueless-statement": [null]}}}})
+}}
+
+# Valid Junos JSON, written in the documented forms, stays readable and changes no rule status: attribute objects
+# (every key that starts with "@", with protect / comment / active / inactive, and "@key": [null, {{"inactive": true}}]
+# for one value of a list), a valueless statement ([null]) under container keys (family inet6;, bgp;, ospf;, vpls;,
+# spt-threshold infinity;, source-nat interface;) and a list under the key name
+_valid_shapes := {{
+	"config": {{
+		"@": {{"protect": true, "comment": "/* operator note */", "active": true}},
+		"@zz-leaf": [null, {{"inactive": true}}],
+		"zz-leaf": ["one", "two"],
+		"zz-attrs": {{"@": {{"junos-configuration-metadata:active": true}}, "@host-name": {{"comment": "/* x */", "inactive": true}}}},
+		"zz-containers": {{
+			"family": {{"inet": [null], "inet6": [null], "multicast": [null], "vpls": [null]}},
+			"protocols": {{"bgp": [null], "ospf": [null], "ospf3": [null], "isis": [null], "rip": [null]}},
+			"spt-threshold": {{"infinity": [null]}},
+		}},
+		"zz-nat": {{"rule-set": [{{"name": "trust-untrust", "rule": [{{"name": "r1", "then": {{"source-nat": {{"interface": [null]}}}}}}]}}]}},
+		"zz-routing": {{"transport-class": {{"auto-create": [null], "name": [{{"name": "gold", "color": 4000}}]}}}},
+	}},
+}}
+
+_statuses(inp) := {{f.stig_id: f.status | some f in data.stig.{key}.core.findings with input as inp}}
+
+test_unreadable_markers_and_list_identifiers_leave_the_configuration_unreadable if {{
+	every damage in [
+		{{"@": null}}, {{"@": "inactive"}}, {{"@": {{"inactive": "true"}}}}, {{"@": {{"inactive": null}}}}, {{"@": {{"active": false}}}},
+		{{"@": {{"junos-configuration-metadata:active": false}}}}, {{"@": {{"junos-configuration-metadata:inactive": true}}}},
+		{{"@protocol-version": [{{"inactive": true}}]}}, {{"@authentication-order": [null, {{"inactive": true}}]}},
+		{{"@zz": [null, {{"inactive": 1}}]}}, {{"vlan-id": [10]}}, {{"name": ["a"]}}, {{"name": []}},
+	] {{
+		inp := object.union(green_fixture, {{"config": {{"zz-probe": damage}}}})
+		not data.stig.{key}.core._config_readable with input as inp
+	}}
+}}
+
+test_valid_junos_shapes_are_readable if {{
+	inp := object.union(green_fixture, _valid_shapes)
+	data.stig.{key}.core._config_readable with input as inp
+}}
+
+test_valid_junos_shapes_change_no_rule_status if {{
+	_statuses(object.union(green_fixture, _valid_shapes)) == _statuses(green_fixture)
+}}
+
+test_config_that_is_not_an_object_leaves_no_rule_passed if {{
+	every c in ["x", [], 7, true] {{
+		inp := json.patch(green_fixture, [{{"op": "replace", "path": "/config", "value": c}}])
+		fs := data.stig.{key}.core.findings with input as inp
+		count([f | some f in fs; f.status != "Open"]) == 0
+		data.stig.{key}.compliance_report.compliant == false with input as inp
+		every f in fs {{ contains(f.detail, "config") }}
+	}}
+}}
+
+test_config_that_is_null_or_absent_leaves_no_rule_passed if {{
+	every inp in [json.patch(green_fixture, [{{"op": "replace", "path": "/config", "value": null}}]), json.remove(green_fixture, ["config"])] {{
+		fs := data.stig.{key}.core.findings with input as inp
+		count([f | some f in fs; f.status != "Open"]) == 0
+		data.stig.{key}.compliance_report.compliant == false with input as inp
+	}}
+}}
+
+'''
+_UT_PART = r'''
+# every 64th damaged document of the sorted list per test (a test runs five seconds at most)
+test_{name}_part_{r} if {{{{
+	count({coll}) > 0
+	every c in {fn}({r}) {{{{
+		inp := _damaged(c[0], c[1])
+		fs := data.stig.{{key}}.core.findings with input as inp
+		count([f | some f in fs; f.status != "Open"]) == 0
+		data.stig.{{key}}.compliance_report.compliant == false with input as inp
+		every f in fs {{{{ contains(f.detail, concat(".", [sprintf("%v", [s]) | some s in c[0]])) }}}}
+	}}}}
+}}}}
+'''
+UNREADABLE_TEST = _UT_HEAD + "".join(
+    _UT_PART.format(name=n, coll=c, fn=f, r=r)
+    for n, c, f in (("damage_leaves_no_rule_passed_or_not_applicable", "_cases", "_part"),
+                    ("value_lists_with_unreadable_entries_leave_no_rule_passed", "_value_cases", "_vpart"))
+    for r in range(UNREADABLE_PARTS))
+
+
 def platforms():
     import gen_juniper_ndm as ndm
     out = dict(ndm.PLATFORMS)
@@ -250,10 +480,12 @@ def emit(key, cfg):
                 lines += [f"fna_{i} if {{"] + rego_lines(alt) + ["}", ""]
         fail_word = "not attested" if s["kind"] == "attestation" else "check failed"
         # a Not Applicable clause stated by DISA (on an explicit declaration) decides before the check
-        st, dt = [], []
+        # an unreadable configuration is Open for every rule: no Not_a_Finding / Not_Applicable without a readable tree
+        st = [f'status_{i} := "Open" if not _config_readable']
+        dt = [f'detail_{i} := sprintf("%s: evidence invalid — %s in input.config cannot be read", ["{sid}", concat(", ", sort([x | some x in _unreadable_paths]))]) if {{ not _config_readable; _collected(["config"]) }}']
         if s.get("na"):
-            st.append(f'status_{i} := "Not_Applicable" if na_{i}')
-            dt.append(f'detail_{i} := "{sid}: Not_Applicable — {esc(s["na_expect"])}" if na_{i}')
+            st.append(f'else := "Not_Applicable" if na_{i}')
+            dt.append(f'else := "{sid}: Not_Applicable — {esc(s["na_expect"])}" if na_{i}')
         if s.get("fna"):        # feature absent (library reading; see the module header)
             st.append(("else := " if st else f"status_{i} := ") + f'"Not_Applicable" if fna_{i}')
             dt.append(("else := " if dt else f"detail_{i} := ") + f'"{sid}: Not_Applicable — {esc(s["fna_expect"])}" if fna_{i}')
@@ -283,7 +515,7 @@ def emit(key, cfg):
             raise SystemExit(f"{key}: {sid} has no fail mutation")
         for n, b in enumerate(s["bads"], 1):
             tests += [f"test_{i}_fail_{n} if {{", f"\tf := {m}.finding_{i} with input as {mut_expr(green, b)}",
-                      '\tf.status == "Open"', f'\tcontains(f.detail, "{fail_word}")', "}", ""]
+                      '\tf.status == "Open"', f'\tregex.match("{fail_word}|evidence invalid", f.detail)', "}", ""]
         for n, p in enumerate(s["ev"], 1):
             tests += [f"test_{i}_evidence_missing_{n} if {{",
                       f"\tf := {m}.finding_{i} with input as json.remove(green_fixture, [{json.dumps('/'.join(p))}])",
@@ -315,7 +547,9 @@ def emit(key, cfg):
     lines += [f"\t{f}," for f in finds]
     lines += ["]", "", "default compliant := false", "",
               'compliant if count([f | some f in findings; f.status == "Open"]) == 0']
-    open(os.path.join(outdir, "core.rego"), "w").write("\n".join(lines) + "\n")
+    core_text = "\n".join(lines) + "\n"
+    core_text = core_text.replace("__VALUE_LIST_KEYS__", value_list_keys(core_text))
+    open(os.path.join(outdir, "core.rego"), "w").write(core_text)
 
     o = meta[:1] + [f'# title: "DISA STIG — {esc(bench)} — Master Aggregator"'] + meta[2:] + [
         f"package stig.{pkg}", "",
@@ -407,6 +641,7 @@ def emit(key, cfg):
         t += [f"test_differential_{n:02d}_{rego_ident(sid)} if {{",
               f'\t{pkg}.core.status_{rego_ident(sid)} == "{want}" with input as {mut_expr(green, m)}', "}", ""]
     open(os.path.join(outdir, "tests", f"test_stig_{key}.rego"), "w").write("\n".join(t).rstrip() + "\n")
+    open(os.path.join(outdir, "tests", "test_unreadable_config.rego"), "w").write(UNREADABLE_TEST.format(key=key))
     mmeta = "\n".join(meta[:1] + [f'# title: "Wrapper exposing the {cfg["platform"]} STIG compliance report at the package path"'] + meta[2:])
     open(os.path.join(outdir, f"stig_{key}_main.rego"), "w").write(
         MAIN_TMPL.format(name=cfg["platform"], pkg=pkg, meta=mmeta).replace("gen_k8s.py", "gen_juniper.py")

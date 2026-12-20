@@ -6,14 +6,14 @@
 #   source: nist
 #   domains: [ot, energy, smart-grid]
 #   coverage:
-#     checks: 1
+#     checks: 2
 #     cited: 0
 #     density: section
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package ami.device.compliance
 
 import rego.v1
@@ -39,7 +39,7 @@ version_segment(parts, i) := n if {
 } else := 0
 
 version_tuple(v) := [version_segment(parts, 0), version_segment(parts, 1), version_segment(parts, 2)] if {
-	parts := split(sprintf("%v", [v]), ".")
+	parts := split(trim_prefix(lower(trim_space(sprintf("%v", [v]))), "v"), ".")
 }
 
 firmware_meets_minimum(current_version, minimum_version) if {
@@ -73,7 +73,17 @@ _minimum_firmware_problem := "" if {
 	_standards.minimum_firmware_version != null
 } else := " (evidence missing: device_standards.minimum_firmware_version is not supplied)"
 
+# a firmware version is text or a number: null, a boolean or a list is no version, and so is not "0.0.0"
+_version_value(v) if {
+	is_string(v)
+	regex.match(`^[vV]?[0-9]+(\.[0-9A-Za-z-]+)*`, trim_space(v))
+}
+
+_version_value(v) if is_number(v)
+
 firmware_current(device) if {
+	_version_value(device.firmware.version)
+	_version_value(input.device_standards.minimum_firmware_version)
 	firmware_meets_minimum(device.firmware.version, input.device_standards.minimum_firmware_version)
 }
 
@@ -122,6 +132,10 @@ strong_encryption_only(device) if {
 	# Missing evidence is not a pass: the device must report its algorithms.
 	is_array(device.communications.encryption_algorithms)
 	count(device.communications.encryption_algorithms) > 0
+	every alg in device.communications.encryption_algorithms {
+		is_string(alg)
+		not lower(trim_space(alg)) in {"", "true", "false", "yes", "no", "null", "none"} # a yes/no word is not an algorithm name
+	}
 	device_algorithms := {alg | alg := device.communications.encryption_algorithms[_]}
 	count(device_algorithms & prohibited_algorithms) == 0
 }
@@ -176,14 +190,14 @@ firmware_violation_msgs(device) := msgs if {
 			not firmware_current(device)
 		],
 		array.concat(
-			[sprintf("Device %v: Firmware signature invalid or uses weak algorithm", [device.device_id]) |
+			[sprintf("Device %v: Firmware signature invalid or uses weak algorithm", [_device_id(device)]) |
 				not firmware_signed(device)
 			],
 			array.concat(
-				[sprintf("Device %v: OTA firmware updates not enforced to be signed", [device.device_id]) |
+				[sprintf("Device %v: OTA firmware updates not enforced to be signed", [_device_id(device)]) |
 					not ota_updates_signed(device)
 				],
-				[sprintf("Device %v: Firmware rollback protection not enabled", [device.device_id]) |
+				[sprintf("Device %v: Firmware rollback protection not enabled", [_device_id(device)]) |
 					not rollback_protection_enabled(device)
 				],
 			),
@@ -192,19 +206,19 @@ firmware_violation_msgs(device) := msgs if {
 }
 
 cert_violation_msgs(device) := msgs if {
-	expired_msgs := [sprintf("Device %v: CRITICAL — Device certificate has expired", [device.device_id]) |
+	expired_msgs := [sprintf("Device %v: CRITICAL — Device certificate has expired", [_device_id(device)]) |
 		not cert_not_expired(device)
 	]
 	expiring_msgs := [sprintf(
 		"Device %v: WARNING — Device certificate expires within 30 days (%v)",
-		[device.device_id, device.certificate.expiry_date],
+		[_device_id(device), _reported(device, "certificate", "expiry_date")],
 	) |
 		cert_not_expired(device)
 		not cert_not_expiring_soon(device)
 	]
 	weak_algo_msgs := [sprintf(
 		"Device %v: Certificate uses weak algorithm: %v",
-		[device.device_id, device.certificate.algorithm],
+		[_device_id(device), _reported(device, "certificate", "algorithm")],
 	) |
 		not cert_algorithm_strong(device)
 	]
@@ -214,13 +228,13 @@ cert_violation_msgs(device) := msgs if {
 key_violation_msgs(device) := msgs if {
 	rotation_msgs := [sprintf(
 		"Device %v: Key rotation overdue — last rotation: %v (>90 days ago)",
-		[device.device_id, device.key_management.last_rotation_date],
+		[_device_id(device), _reported(device, "key_management", "last_rotation_date")],
 	) |
 		not key_rotation_current(device)
 	]
 	storage_msgs := [sprintf(
 		"Device %v: Keys not stored in secure hardware (TPM/secure element/HSM)",
-		[device.device_id],
+		[_device_id(device)],
 	) |
 		not keys_in_secure_storage(device)
 	]
@@ -230,19 +244,19 @@ key_violation_msgs(device) := msgs if {
 comms_violation_msgs(device) := msgs if {
 	weak_cipher_msgs := [sprintf(
 		"Device %v: Prohibited encryption algorithms in use",
-		[device.device_id],
+		[_device_id(device)],
 	) |
 		not strong_encryption_only(device)
 	]
 	no_mutual_auth_msgs := [sprintf(
 		"Device %v: Mutual authentication with head-end not enabled",
-		[device.device_id],
+		[_device_id(device)],
 	) |
 		not mutual_auth_enabled(device)
 	]
 	not_encrypted_msgs := [sprintf(
 		"Device %v: Communications not encrypted with approved AES mode",
-		[device.device_id],
+		[_device_id(device)],
 	) |
 		not comms_encrypted(device)
 	]
@@ -252,20 +266,20 @@ comms_violation_msgs(device) := msgs if {
 tamper_violation_msgs(device) := msgs if {
 	tamper_msgs := [sprintf(
 		"Device %v: CRITICAL — Physical tamper detected! Immediate investigation required",
-		[device.device_id],
+		[_device_id(device)],
 	) |
 		tamper_status_word(device) == "tamper_detected"
 	]
-	status_missing_msgs := [sprintf("Device %v: Tamper status not reported%s", [device.device_id, _tamper_status_problem(device)]) |
+	status_missing_msgs := [sprintf("Device %v: Tamper status not reported%s", [_device_id(device), _tamper_status_problem(device)]) |
 		not tamper_status_reported(device)
 	]
 	detection_msgs := [sprintf(
 		"Device %v: Tamper detection hardware not enabled or not operational",
-		[device.device_id],
+		[_device_id(device)],
 	) |
 		not tamper_detection_operational(device)
 	]
-	boot_msgs := [sprintf("Device %v: Secure boot not enabled", [device.device_id]) |
+	boot_msgs := [sprintf("Device %v: Secure boot not enabled", [_device_id(device)]) |
 		not secure_boot_enabled(device)
 	]
 	msgs := array.concat(array.concat(array.concat(tamper_msgs, status_missing_msgs), detection_msgs), boot_msgs)
@@ -281,6 +295,35 @@ _tamper_status_problem(device) := "" if {
 } else := sprintf(" (evidence invalid: security.tamper_status is not a non-empty string (got %s))", [type_name(device.security.tamper_status)])
 
 device_all_violations(device) := msgs if {
+	specific := _specific_violations(device)
+	unmet := [n | some n in _check_names; not _check_ok(device, n)]
+	explained := array.concat(specific, [sprintf("Device %v: check %v is not met (the evidence it reads is missing or unusable)", [_device_id(device), n]) |
+		some n in unmet
+		not _explained(specific, n)
+	])
+	msgs := explained
+}
+
+# The text by which a finding names each check. A check that is not met and has no such finding gets a line of its own.
+_finding_text := {
+	"firmware_current": ["is below minimum required version"], "firmware_signed": ["Firmware signature invalid"],
+	"ota_updates_signed": ["OTA firmware updates"], "rollback_protection": ["rollback protection"],
+	"cert_not_expired": ["certificate has expired"], "cert_not_expiring_soon": ["certificate has expired", "certificate expires within"],
+	"cert_algorithm_strong": ["Certificate uses weak algorithm"], "key_rotation_current": ["Key rotation overdue"],
+	"keys_in_secure_storage": ["Keys not stored in secure hardware"], "strong_encryption_only": ["Prohibited encryption algorithms"],
+	"mutual_auth_enabled": ["Mutual authentication"], "comms_encrypted": ["Communications not encrypted"],
+	"no_tamper_detected": ["Physical tamper detected", "Tamper status not reported"],
+	"tamper_status_reported": ["Tamper status not reported"], "tamper_detection_operational": ["Tamper detection hardware"],
+	"secure_boot_enabled": ["Secure boot not enabled"],
+}
+
+_explained(findings, check) if {
+	some text in _finding_text[check]
+	some finding in findings
+	contains(finding, text)
+}
+
+_specific_violations(device) := msgs if {
 	fw_cm := array.concat(firmware_violation_msgs(device), cert_violation_msgs(device))
 	kv_cv := array.concat(key_violation_msgs(device), comms_violation_msgs(device))
 	first_half := array.concat(fw_cm, kv_cv)
@@ -291,14 +334,43 @@ device_all_violations(device) := msgs if {
 # AGGREGATE VIOLATIONS ACROSS ALL DEVICES
 # =============================================================================
 
-device_violations[device.device_id] := device_all_violations(device) if {
-	device := _device_list[_]
+# One entry per device id. Rows without an id are told apart by their place in the list, and two rows with the same id
+# share an entry: one key with two values is an error that leaves no report at all.
+_device_key(i, device) := sprintf("<no device_id> (entry %d)", [i]) if {
+	object.get(device, "device_id", null) == null
+} else := sprintf("%v", [device.device_id])
+
+_device_findings[key] contains msg if {
+	some i, device in _device_list
+	key := _device_key(i, device)
+	some msg in device_all_violations(device)
 }
 
-all_violations := [msg |
-	device := _device_list[_]
-	msg := device_all_violations(device)[_]
+device_violations[key] := sort(object.get(_device_findings, key, set())) if {
+	some i, device in _device_list
+	key := _device_key(i, device)
+}
+
+# A list entry that is not a device (null, a string) has no findings of its own, so it would pass unseen.
+_malformed_entries := [sprintf("Device list entry %d is not an object (got %s): evidence invalid", [i, type_name(d)]) |
+	some i, d in _device_list
+	not is_object(d)
 ]
+
+_no_device_list := ["No device list was supplied (input.devices is missing, null or empty): no device was assessed, so no check is met"] if count(_device_list) == 0
+
+default _no_device_list := []
+
+all_violations := array.concat(
+	array.concat(
+		[msg |
+			device := _device_list[_]
+			msg := device_all_violations(device)[_]
+		],
+		_malformed_entries,
+	),
+	_no_device_list,
+)
 
 critical_violations := [msg |
 	msg := all_violations[_]
@@ -308,6 +380,62 @@ critical_violations := [msg |
 # =============================================================================
 # AGGREGATE COMPLIANCE
 # =============================================================================
+
+# The device id and the facts a finding quotes, as the device reported them: a field that was not sent reads
+# "<not reported>", never undefined (an undefined argument made the whole finding vanish).
+_device_id(device) := object.get(device, "device_id", "<no device_id>") if is_object(device)
+
+_reported(device, section, key) := object.get(object.get(device, section, {}), key, "<not reported>")
+
+# The 16 checks of a device. A check is passed only when its positive condition holds on the evidence the device
+# reported; a check that has no evidence to read (no device list, a field null or missing) is not passed.
+checks_per_device := 16
+
+_check_names := [
+	"firmware_current", "firmware_signed", "ota_updates_signed", "rollback_protection", "cert_not_expired",
+	"cert_not_expiring_soon", "cert_algorithm_strong", "key_rotation_current", "keys_in_secure_storage",
+	"strong_encryption_only", "mutual_auth_enabled", "comms_encrypted", "no_tamper_detected",
+	"tamper_status_reported", "tamper_detection_operational", "secure_boot_enabled",
+]
+
+_check_ok(device, "firmware_current") if firmware_current(device)
+
+_check_ok(device, "firmware_signed") if firmware_signed(device)
+
+_check_ok(device, "ota_updates_signed") if ota_updates_signed(device)
+
+_check_ok(device, "rollback_protection") if rollback_protection_enabled(device)
+
+_check_ok(device, "cert_not_expired") if cert_not_expired(device)
+
+_check_ok(device, "cert_not_expiring_soon") if {
+	cert_not_expired(device)
+	cert_not_expiring_soon(device)
+}
+
+_check_ok(device, "cert_algorithm_strong") if cert_algorithm_strong(device)
+
+_check_ok(device, "key_rotation_current") if key_rotation_current(device)
+
+_check_ok(device, "keys_in_secure_storage") if keys_in_secure_storage(device)
+
+_check_ok(device, "strong_encryption_only") if strong_encryption_only(device)
+
+_check_ok(device, "mutual_auth_enabled") if mutual_auth_enabled(device)
+
+_check_ok(device, "comms_encrypted") if comms_encrypted(device)
+
+_check_ok(device, "no_tamper_detected") if no_tamper_detected(device)
+
+_check_ok(device, "tamper_status_reported") if tamper_status_reported(device)
+
+_check_ok(device, "tamper_detection_operational") if tamper_detection_operational(device)
+
+_check_ok(device, "secure_boot_enabled") if secure_boot_enabled(device)
+
+device_passed_checks(device) := count([n | some n in _check_names; _check_ok(device, n)])
+
+passed_checks := sum(array.concat([0], [device_passed_checks(device) | some device in _device_list]))
 
 default compliant := false
 
@@ -335,6 +463,8 @@ compliance_report := {
 	"framework": "AMI 2.0 Device Compliance",
 	"standards_applied": ["NIST IR 7628", "ANSI C12.22", "IEC 62351"],
 	"total_devices": total_devices,
+	"checks_per_device": checks_per_device,
+	"passed_checks": passed_checks,
 	"compliant_devices": compliant_devices,
 	"non_compliant_devices": total_devices - compliant_devices,
 	"total_violations": count(all_violations),

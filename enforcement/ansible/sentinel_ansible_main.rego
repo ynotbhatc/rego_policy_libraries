@@ -63,14 +63,40 @@ _upstream := _t.result
 # Never below the finding count, so a fail-closed run cannot report more failures than controls.
 _declared_controls := 5
 
-total_controls := max([_declared_controls, count(_violations)])
+total_controls := _declared_controls
+
+# A gate that could not read its document (SENTINEL-ANS-000) or was given no facts has assessed nothing: every
+# control is failed, none is passed. Otherwise a control is failed once, however many findings it raises.
+_control_id(v) := id if {
+	is_string(v)
+	m := regex.find_all_string_submatch_n(`^SENTINEL-[A-Z0-9]+-[0-9]+`, v, 1)
+	count(m) > 0
+	id := m[0][0]
+}
+
+_control_id(v) := v if not regex.match(`^SENTINEL-[A-Z0-9]+-[0-9]+`, sprintf("%v", [v]))
+
+_unreadable if {
+	some v in _violations
+	startswith(sprintf("%v", [v]), "SENTINEL-ANS-000")
+}
+
+_failed := total_controls if not _facts_supplied
+
+_failed := total_controls if _unreadable
+
+_failed := min([total_controls, count({_control_id(v) | some v in _violations})]) if {
+	_facts_supplied
+	not _unreadable
+}
 
 compliance_report := object.union(_upstream, {
 	"framework_key": "sentinel_ansible",
 	"compliant": _compliant,
 	"violations": _violations,
 	"violation_count": count(_violations),
-	"failed_controls": min([total_controls, count(_violations)]),
+	"failed_controls": _failed,
+	"passed_controls": total_controls - _failed,
 	"total_controls": total_controls,
 	"facts_supplied": _facts_supplied,
 })

@@ -1760,13 +1760,27 @@ _inventory_unusable if not is_array(_inv_raw)
 
 _inventory_unusable if _inv_raw == []
 
+# With no input document at all every rule that reads `input` is undefined and raises no finding, so nothing would
+# be counted as failed. No document is no evidence: every control is failed.
+default _input_supplied := false
+
+_input_supplied if is_object(input)
+
+_failed_control_ids := _controls if not _input_supplied
+
 _failed_control_ids := {f.control | some f in _findings} | {c |
 	_inventory_unusable
 	some c in _controls
 	startswith(c, "data.")
-}
+} if _input_supplied
 
-_failed_controls := count(_failed_control_ids & _controls)
+# A report that is not compliant has at least one failed control (an input-contract finding that cites no
+# evaluated control still counts); passed + failed = total_controls, and passed is 0 on empty input.
+_failed_at_least := 0 if {
+	compliant
+} else := 1
+
+_failed_controls := min([max([_controls_evaluated, 1]), max([count(_failed_control_ids & _controls), _failed_at_least])])
 
 compliance_report := {
 	"framework": "Post-Quantum Cryptography Readiness",
@@ -1789,6 +1803,7 @@ compliance_report := {
 	"controls_evaluated": _controls_evaluated,
 	"total_controls": _controls_evaluated,
 	"failed_controls": _failed_controls,
+	"passed_controls": _controls_evaluated - _failed_controls,
 	"failed_control_ids": sort([c | some c in (_failed_control_ids & _controls)]),
 	"evaluated_control_ids": sort([c | some c in _controls]),
 	"inventory_assets_total": _inventory_total,

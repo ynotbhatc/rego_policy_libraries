@@ -821,6 +821,14 @@ _input_notes contains msg if {
 	msg := sprintf("ISO 27701 input: input.iso27701.org_defined is not an object (got %s); this library's default limits apply", [t])
 }
 
+# A finding that names no control (an unknown attestation key, an input-contract error) still makes the report non-compliant, so at
+# least one control is then failed and passed is what remains. With nothing applicable there is no control to fail.
+_failed_floor := min([1, count(violations), count(applicable)])
+
+failed_controls := max([count(failed_control_ids), _failed_floor])
+
+passed_controls := count(applicable) - failed_controls
+
 compliance_report := {
 	"organization_parameters": organization_parameters,
 	"parameter_notices": parameter_notices,
@@ -846,7 +854,8 @@ compliance_report := {
 	"compliant": overall_compliant,
 	"overall_compliant": overall_compliant,
 	"total_controls": count(applicable),
-	"failed_controls": count(failed_control_ids),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"failed_control_ids": failed_control_ids,
 	"control_results": control_results,
 	"control_result_counts": control_result_counts,

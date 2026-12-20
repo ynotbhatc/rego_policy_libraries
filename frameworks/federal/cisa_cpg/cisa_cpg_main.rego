@@ -8,15 +8,12 @@
 #   coverage:
 #     checks: 35
 #     cited: 25
-#     expected: 34
-#     found: 35
-#     scope: directory
-#     density: over
-#     basis: declared-total
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cisa_cpg.main
 
 import rego.v1
@@ -326,16 +323,70 @@ default entity_name := "unknown"
 
 entity_name := input.entity_name
 
+# Controls are the 34 goals. Findings are not controls: goal 2.A reads two facts and has two findings, and a goal
+# fails when any of its findings is present. The goal id is the third word of the finding ("CISA CPG 2.A (...)").
+# A goal with no evidence is a finding (the evidence rule above), so a goal is passed only when its facts are the
+# boolean true; on empty input every goal fails and none passes.
+_goal_ids := {
+	"1.A",
+	"1.B",
+	"1.C",
+	"1.D",
+	"1.E",
+	"2.A",
+	"2.B",
+	"2.C",
+	"2.D",
+	"2.E",
+	"3.A",
+	"3.B",
+	"3.C",
+	"3.D",
+	"3.E",
+	"3.F",
+	"3.G",
+	"3.H",
+	"3.I",
+	"3.J",
+	"3.K",
+	"3.L",
+	"3.M",
+	"3.N",
+	"3.O",
+	"3.P",
+	"3.Q",
+	"3.R",
+	"3.S",
+	"4.A",
+	"4.B",
+	"5.A",
+	"5.B",
+	"6.A",
+}
+
+_failed_goals contains id if {
+	some v in violations
+	id := split(v, " ")[2]
+	id in _goal_ids
+}
+
+total_controls := count(_goal_ids)
+
+failed_controls := count(_failed_goals)
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "CISA Cross-Sector Cybersecurity Performance Goals",
 	"version": "2.0 (published 2025-12-11)",
 	"entity_name": entity_name,
 	"assessed_at": assessment_date,
 	"compliant": compliant,
-	"total_controls": 34,
+	"total_controls": total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
-	"failed_controls": min([34, count(violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"function_summary": function_summary,
 	"version_mapping_note": "Goal IDs follow CPG 2.0. For assessments recorded against v1.0.1 IDs, consult the v1.0.1-to-2.0 mapping table in the CPG 2.0 report (e.g. old 1.A Asset Inventory = new 2.A; old 2.H MFA = new 3.F).",
 }

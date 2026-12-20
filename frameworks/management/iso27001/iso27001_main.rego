@@ -64,9 +64,25 @@ compliance_report := object.union(_upstream, {
 	"compliant": _compliant,
 	"violations": _violations,
 	"violation_count": count(_violations),
-	"failed_controls": min([object.get(_upstream, "total_controls", count(_violations)), count(_violations)]),
+	"total_controls": _total_controls,
+	"failed_controls": _failed_controls,
+	"passed_controls": _total_controls - _failed_controls,
 	"facts_supplied": _facts_supplied,
 })
+
+# Control counts of the report contract: the controls are the Annex A rows the upstream module decides on
+# (controls_satisfied: fact checks all pass or attested, no benchmark gap); a failed control is one not satisfied,
+# missing evidence included. failed_controls used min(total, count(findings)), which counted findings, not controls.
+# A report that is not compliant has at least one failed control.
+_total_controls := object.get(_upstream, "total_controls", 0)
+
+_open_controls := _total_controls - min([_total_controls, object.get(_upstream, "controls_satisfied", 0)])
+
+_failed_at_least := 0 if {
+	_compliant
+} else := 1
+
+_failed_controls := min([max([_total_controls, 1]), max([_open_controls, _failed_at_least])])
 
 compliant := _compliant
 

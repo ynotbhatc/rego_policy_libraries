@@ -469,13 +469,15 @@ test_level_absent_is_not_selected_and_never_compliant if {
 		r.profile.level == 2
 		r.profile.level_defaulted == true
 		r.compliant == false
-		r.failed_controls == 0
 
-		# every recommendation passed, so passed + failed == total still holds, and the percentage is withheld
-		# (null, with a reason) rather than 100 beside compliant == false
+		# nothing is known to be in scope without a level: no recommendation counts as passed, and a report that is
+		# not compliant states failed controls (it said failed 0, passed 117 of 117 beside compliant == false)
+		r.failed_controls == r.total_controls
+		r.passed_controls == 0
+
+		# the percentage is 0: nothing was passed
 		m := data.cis_docker.main.compliance_report with input as inp
-		m.compliance_percentage == null
-		startswith(m.compliance_percentage_reason, "no profile level selected")
+		m.compliance_percentage == 0
 		m.passed_controls + m.failed_controls == m.total_controls
 		count([v | some v in r.violations; startswith(v, "PROFILE NOT SELECTED: ")]) == 1
 		not main_compliant(inp)

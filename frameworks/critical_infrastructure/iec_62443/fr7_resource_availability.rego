@@ -6,14 +6,14 @@
 #   source: iec
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 36
+#     checks: 37
 #     cited: 12
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package iec_62443.fr7
 
 import rego.v1
@@ -450,6 +450,10 @@ violations contains "IEC 62443 SR 7.7 (RA): evidence missing — input.ics_syste
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
 violations contains "IEC 62443 FR 7 (RA): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
+	not is_number(object.get(_input, "target_sl", null))
+}
+
+violations contains "IEC 62443 SR 7.5 (RA): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
 	not is_number(object.get(_input, "target_sl", null))
 }
 

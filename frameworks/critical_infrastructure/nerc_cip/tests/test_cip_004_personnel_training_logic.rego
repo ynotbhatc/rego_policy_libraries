@@ -11,6 +11,7 @@ now_rfc := time.format([time.now_ns(), "UTC", "2006-01-02T15:04:05Z07:00"])
 person := {
 	"person_id": "p1",
 	"access_level": "authorized_electronic_access",
+	"employment_status": "active",
 	"cyber_security_training": {"initial_completed": true, "last_completion_date": now_rfc, "record_maintained": true},
 	"risk_assessment": {"completed": true, "completion_date": now_rfc, "completed_before_access_granted": true},
 	"access_authorization": {"documented": true, "need_to_know_verified": true, "last_review_date": now_rfc},

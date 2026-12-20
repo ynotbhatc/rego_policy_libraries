@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, debian]
 #   coverage:
-#     checks: 48
+#     checks: 59
 #     cited: 23
 #     density: sized
 #     basis: size
@@ -44,10 +44,12 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat([v | some v in config_violations], [v | some v in crypto_violations]),
 	[v | some v in permission_violations],
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 # Parse a string of octal digits ("644", "0644", "0o644") to an integer; undefined for anything else.
 # A file mode is read from a string only. A JSON number is not read: 644 prints as "644" and would be read as
@@ -476,6 +478,61 @@ permission_violations contains msg if {
 	some i, key in input.ssh[lst]
 	not is_object(key)
 	msg := sprintf("CIS %s: evidence missing — ssh.%s[%d] is not an object (got %s)", [ctl, lst, i, type_name(key)])
+}
+
+# Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
+# (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
+control_facts_violations contains "CIS 5.2.6: evidence missing — ssh.sshd_config_raw not collected" if {
+	_unusable(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
+}
+
+control_facts_violations contains "CIS 5.2.8: evidence missing — ssh.sshd_config_raw not collected" if {
+	_unusable(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
+}
+
+control_facts_violations contains "CIS 5.2.9: evidence missing — ssh.sshd_config_raw not collected" if {
+	_unusable(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
+}
+
+control_facts_violations contains "CIS 5.2.10: evidence missing — ssh.sshd_config_raw not collected" if {
+	_unusable(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
+}
+
+control_facts_violations contains "CIS 5.2.11: evidence missing — ssh.sshd_config_raw not collected" if {
+	_unusable(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
+}
+
+control_facts_violations contains "CIS 5.2.12: evidence missing — ssh.sshd_config_raw not collected" if {
+	_unusable(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
+}
+
+control_facts_violations contains "CIS 5.2.13: evidence missing — ssh.sshd_config_raw not collected" if {
+	_unusable(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
+}
+
+control_facts_violations contains "CIS 5.2.17: evidence missing — ssh.sshd_config_raw not collected" if {
+	_unusable(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
+}
+
+control_facts_violations contains "CIS 5.2.20: evidence missing — ssh.sshd_config_raw not collected" if {
+	_unusable(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
+}
+
+control_facts_violations contains "CIS 5.2.21: evidence missing — ssh.sshd_config_raw not collected" if {
+	_unusable(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
+}
+
+control_facts_violations contains "CIS 5.2.22: evidence missing — ssh.sshd_config_raw not collected" if {
+	_unusable(object.get(input_doc, ["ssh", "sshd_config_raw"], null))
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+_unusable(v) if is_null(v)
+
+_unusable(v) if {
+	[_, x] := walk(v)
+	is_null(x)
 }
 
 report := {

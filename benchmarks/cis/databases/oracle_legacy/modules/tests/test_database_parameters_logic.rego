@@ -76,3 +76,12 @@ test_sec_max_failed_login_attempts_zero_or_negative_fails if {
 		count(sec_max(v)) == 1
 	}
 }
+
+# an empty REMOTE_LISTENER is "", not null: null is a value that was not read, so 2.2.5 is failed, not passed
+test_null_remote_listener_is_not_an_empty_parameter if {
+	inp := json.patch(good_input, [{"op": "replace", "path": "/parameters/REMOTE_LISTENER", "value": null}])
+	r := data.cis_oracle.database_parameters.compliance_report with input as inp
+	r.failed_controls >= 1
+	some v in r.violations
+	startswith(v, "CIS 2.2.5: evidence invalid")
+}

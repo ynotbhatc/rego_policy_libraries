@@ -28,7 +28,42 @@ import rego.v1
 default compliant := false
 
 # a fact the collector supplied (any non-null value)
-_collected(path) if object.get(input, path, null) != null
+_collected(path) if {
+	v := object.get(input, path, null)
+	v != null
+	_entries_filled(v)
+	_not_hollow(v)
+}
+
+# a non-empty object holds at least one value that is not null
+_not_hollow(v) if not is_object(v)
+
+_not_hollow(v) if count(v) == 0
+
+_not_hollow(v) if {
+	is_object(v)
+	walk(v, [_, x])
+	not is_object(x)
+	not is_array(x)
+	x != null
+}
+
+# a list holds no entry without a value: an entry whose every leaf is null (or that is empty) is a slot that was never filled
+_entries_filled(v) if not _has_empty_entry(v)
+
+_has_empty_entry(v) if {
+	walk(v, [p, x])
+	count(p) > 0
+	is_number(p[count(p) - 1])
+	not _has_leaf(x)
+}
+
+_has_leaf(x) if {
+	walk(x, [_, y])
+	not is_object(y)
+	not is_array(y)
+	y != null
+}
 
 # the value at path as a trimmed string; undefined unless it is a string
 _str(path) := trim_space(v) if {
@@ -124,9 +159,12 @@ finding_rhel_08_010290 := {
 	"fix_text": "Set MACs hmac-sha2-512,hmac-sha2-256 in /etc/ssh/sshd_config",
 }
 
+# the value at path is a list (a function, so that a missing input document reads as not collected)
+_list_collected(path) if is_array(object.get(input, path, null))
+
 # RHEL-08-010287 | V-288830 | CAT I - sshd uses the systemwide crypto policy (added in V2R9)
 # the lines of /etc/sysconfig/sshd: a finding only if a CRYPTO_POLICY= line is uncommented
-missing_rhel_08_010287 := [concat(".", p) | some p in [["sshd_sysconfig", "lines"]]; not is_array(object.get(input, p, null))]
+missing_rhel_08_010287 := [concat(".", p) | some p in [["sshd_sysconfig", "lines"]]; not _list_collected(p)]
 
 default sshd_uses_system_crypto_policy := false
 
@@ -189,8 +227,17 @@ finding_rhel_08_010550 := {
 default client_alive := false
 
 client_alive if {
+	_interval_readable(input.ssh_config.ClientAliveInterval)
 	to_number(input.ssh_config.ClientAliveInterval) <= 600
 	to_number(input.ssh_config.ClientAliveInterval) > 0
+}
+
+# a JSON number, or the text of a decimal number as sshd -T prints it; to_number(true) is 1 and to_number(null) is 0
+_interval_readable(v) if is_number(v)
+
+_interval_readable(v) if {
+	is_string(v)
+	regex.match(`^[0-9]+$`, v)
 }
 
 status_rhel_08_010201 := "Not_a_Finding" if client_alive

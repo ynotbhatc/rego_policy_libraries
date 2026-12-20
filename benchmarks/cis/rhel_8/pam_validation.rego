@@ -164,9 +164,24 @@ kmod_unavailable(e) if {
 }
 
 # ── mounts ──
+# the mount table was collected: a non-empty list of rows, each with a mount point (an absolute path) and its options.
+# Ansible leaves out mounts whose device is not a path, so the root row is not required.
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
 	count(input.ansible_facts.ansible_mounts) > 0
+	every m in input.ansible_facts.ansible_mounts { _mount_row_ok(m) }
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_string(m.options)
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_array(m.options)
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -1002,7 +1017,7 @@ e_5_4_1_6 if {
 default p_5_4_1_6 := false
 
 p_5_4_1_6 if {
-	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true] { fnum(u.last_change) <= today_days }
+	every u in [u | some u in input.user_group.shadow_entries; u.has_password == true; not object.get(u, "last_change", "absent") == null] { fnum(u.last_change) <= today_days }
 }
 
 violations contains "5.4.1.6: evidence missing — user_group.shadow_entries not collected" if not e_5_4_1_6

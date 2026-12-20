@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 45
+#     checks: 47
 #     cited: 13
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.6.0
+#     as_of: v2.8.0
 package cis_ubuntu_20_04.pam
 
 # CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Sections 5.4-5.5: PAM and Password Policies
@@ -48,10 +48,12 @@ default input_doc := {}
 
 input_doc := input
 
-violations := array.concat(
+base_violations := array.concat(
 	array.concat([v | some v in pwquality_violations], [v | some v in faillock_violations]),
 	array.concat([v | some v in password_aging_violations], [v | some v in account_violations]),
 )
+
+violations := array.concat(base_violations, [v | some v in control_facts_violations])
 
 # CIS 5.4.1: password creation requirements must be explicitly configured (pwquality)
 
@@ -481,6 +483,25 @@ account_violations contains msg if {
 	some key, ctl in required_lists
 	not is_array(object.get(input_doc, ["pam", key], null))
 	msg := sprintf("CIS %s: evidence missing — pam.%s not collected", [ctl, key])
+}
+
+# Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
+# (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
+control_facts_violations contains "CIS 5.4.1.1: evidence missing — pam.pwquality_conf_raw not collected" if {
+	_unusable(object.get(input_doc, ["pam", "pwquality_conf_raw"], null))
+}
+
+control_facts_violations contains "CIS 5.4.1.2: evidence missing — pam.pwquality_conf_raw not collected" if {
+	_unusable(object.get(input_doc, ["pam", "pwquality_conf_raw"], null))
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+_unusable(v) if is_null(v)
+
+_unusable(v) if {
+	[_, x] := walk(v)
+	is_null(x)
 }
 
 report := {

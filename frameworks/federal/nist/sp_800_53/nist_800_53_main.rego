@@ -252,7 +252,15 @@ failed_control_ids := {id |
 	some id in _finding_ids(v)
 }
 
-failed_controls := count(failed_control_ids & evaluated_controls)
+# A finding that names no evaluated control (a benchmark gap on a control outside this module, a fail-closed line) still
+# makes the report non-compliant, so at least one control is then failed.
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count(failed_control_ids & evaluated_controls), _failed_floor])
+
+# Passed: what is left of the evaluated ids once the failed ones are taken (no finding; every family check is fail-closed, so a
+# missing fact is a finding). passed + failed = total; on empty input passed is 0.
+passed_controls := total_controls - failed_controls
 
 compliant if count(violations) == 0
 
@@ -351,6 +359,7 @@ compliance_report := object.union(
 		"assessed_at": assessed_at,
 		"total_controls": total_controls,
 		"failed_controls": failed_controls,
+		"passed_controls": passed_controls,
 		"failed_control_ids": sort(failed_control_ids),
 		"coverage": {
 			"catalog": "NIST SP 800-53 Rev 5, OSCAL release 5.2.0",

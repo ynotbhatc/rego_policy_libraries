@@ -933,7 +933,7 @@ test_alma_09_009920_pass_2 if {
 }
 
 test_alma_09_009920_pass_3 if {
-	data.stig.almalinux_9.software_integrity.status_alma_09_009920 == "Not_a_Finding" with input as object.union(green_fixture, {"yum_repos": [{"name": "baseos", "gpgcheck": "1"}]})
+	data.stig.almalinux_9.software_integrity.status_alma_09_009920 == "Not_a_Finding" with input as object.union(green_fixture, {"yum_repos": [{"name": "baseos", "gpgcheck": "1", "repo_gpgcheck": null}]})
 }
 
 test_alma_09_024330_pass if {

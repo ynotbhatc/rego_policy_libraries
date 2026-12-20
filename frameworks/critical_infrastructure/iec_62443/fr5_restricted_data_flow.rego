@@ -6,14 +6,14 @@
 #   source: iec
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 24
+#     checks: 25
 #     cited: 5
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package iec_62443.fr5
 
 import rego.v1
@@ -289,6 +289,10 @@ violations contains "IEC 62443 SR 5.3 (RDF): evidence missing — input.network 
 # SL-dependent requirements are gated on target_sl. Without a number they
 # silently never run, so its absence is itself a violation.
 violations contains "IEC 62443 FR 5 (RDF): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
+	not is_number(object.get(_input, "target_sl", null))
+}
+
+violations contains "IEC 62443 SR 5.3 (RDF): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated" if {
 	not is_number(object.get(_input, "target_sl", null))
 }
 

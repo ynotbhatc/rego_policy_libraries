@@ -483,7 +483,10 @@ R("configuration_management", "RHEL-09-231105", "boot_efi_nosuid", [("filesystem
 
 helpers("configuration_management", r'''
 # the NFS entries of /etc/fstab (input.fstab: [{mount_point, fs_type, options}], uncommented entries; fs_type nfs / nfs4)
-_fstab_nfs := [e | some e in input.fstab; is_string(e.fs_type); startswith(lower(e.fs_type), "nfs")]
+_fstab_nfs := [e | some e in input.fstab; startswith(lower(e.fs_type), "nfs")] if {
+	is_array(input.fstab)
+	every e in input.fstab { is_string(e.fs_type) }
+}
 
 # an fstab entry carries the mount option (options: the comma-separated fourth field)
 _fstab_has_opt(e, opt) if {
@@ -510,7 +513,7 @@ for _sid, _name, _opt in (("RHEL-09-231065", "nfs_nodev", "nodev"), ("RHEL-09-23
       f"every NFS entry in /etc/fstab must carry the {_opt} option",
       f"Add {_opt} to the options of every NFS file system in /etc/fstab",
       comment=f"NFS entries of /etc/fstab (grep nfs /etc/fstab) must carry {_opt}; no NFS entry is Not Applicable",
-      na=[["is_array(input.fstab)", "count(_fstab_nfs) == 0"]], na_expect="no NFS mounts are configured in /etc/fstab",
+      na=[['_collected(["fstab"])', "is_array(input.fstab)", "count(_fstab_nfs) == 0"]], na_expect="no NFS mounts are configured in /etc/fstab",
       na_cases=[{"fstab": [FSTAB9[0]]}])
 
 for _sid, _name, _opt in (("RHEL-09-231080", "removable_media_noexec", "noexec"), ("RHEL-09-231085", "removable_media_nodev", "nodev"),

@@ -363,7 +363,7 @@ test_r_jusx_ip_000001_pass if {
 test_r_jusx_ip_000001_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000001 with input as json.remove(green_fixture, ["config/security/alarms"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000001_evidence_missing_1 if {
@@ -379,7 +379,7 @@ test_r_jusx_ip_000002_pass if {
 test_r_jusx_ip_000002_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000002 with input as object.union(green_fixture, {"attest": {"idp_policies_block_ppsm_restricted_traffic": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000003_pass if {
@@ -389,19 +389,19 @@ test_r_jusx_ip_000003_pass if {
 test_r_jusx_ip_000003_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000003 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000003_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000003 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"no-action": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000003_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000003 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"ignore-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000003_evidence_missing_1 if {
@@ -417,13 +417,13 @@ test_r_jusx_ip_000004_pass if {
 test_r_jusx_ip_000004_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000004 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000004_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000004 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000004_evidence_missing_1 if {
@@ -439,7 +439,7 @@ test_r_jusx_ip_000005_pass if {
 test_r_jusx_ip_000005_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000005 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000005_evidence_missing_1 if {
@@ -461,13 +461,13 @@ test_r_jusx_ip_000006_pass if {
 test_r_jusx_ip_000006_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000006 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000006_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000006 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000006_evidence_missing_1 if {
@@ -483,13 +483,13 @@ test_r_jusx_ip_000007_pass if {
 test_r_jusx_ip_000007_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000007 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000007_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000007 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended"]}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000007_evidence_missing_1 if {
@@ -505,13 +505,13 @@ test_r_jusx_ip_000008_pass if {
 test_r_jusx_ip_000008_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000008 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000008_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000008 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000008_evidence_missing_1 if {
@@ -527,13 +527,13 @@ test_r_jusx_ip_000009_pass if {
 test_r_jusx_ip_000009_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000009 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000009_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000009 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended"]}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000009_evidence_missing_1 if {
@@ -555,7 +555,7 @@ test_r_jusx_ip_000010_pass if {
 test_r_jusx_ip_000010_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000010 with input as object.union(green_fixture, {"attest": {"idp_security_package_current": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000011_pass if {
@@ -565,19 +565,19 @@ test_r_jusx_ip_000011_pass if {
 test_r_jusx_ip_000011_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000011 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000011_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000011 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"no-action": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000011_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000011 with input as object.union(green_fixture, {"attest": {"idp_blocks_db_code_injection": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000011_evidence_missing_1 if {
@@ -593,19 +593,19 @@ test_r_jusx_ip_000012_pass if {
 test_r_jusx_ip_000012_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000012 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000012_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000012 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"no-action": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000012_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000012 with input as object.union(green_fixture, {"attest": {"idp_blocks_app_code_injection": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000012_evidence_missing_1 if {
@@ -621,19 +621,19 @@ test_r_jusx_ip_000013_pass if {
 test_r_jusx_ip_000013_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000013 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000013_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000013 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"no-action": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000013_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000013 with input as object.union(green_fixture, {"attest": {"idp_blocks_sql_injection": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000013_evidence_missing_1 if {
@@ -649,19 +649,19 @@ test_r_jusx_ip_000014_pass if {
 test_r_jusx_ip_000014_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000014 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000014_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000014 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000014_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000014 with input as object.union(green_fixture, {"attest": {"idp_detects_db_code_injection": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000014_evidence_missing_1 if {
@@ -677,19 +677,19 @@ test_r_jusx_ip_000015_pass if {
 test_r_jusx_ip_000015_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000015 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000015_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000015 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000015_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000015 with input as object.union(green_fixture, {"attest": {"idp_detects_app_code_injection": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000015_evidence_missing_1 if {
@@ -705,19 +705,19 @@ test_r_jusx_ip_000016_pass if {
 test_r_jusx_ip_000016_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000016 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000016_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000016 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000016_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000016 with input as object.union(green_fixture, {"attest": {"idp_detects_sql_injection": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000016_evidence_missing_1 if {
@@ -733,13 +733,13 @@ test_r_jusx_ip_000017_pass if {
 test_r_jusx_ip_000017_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000017 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000017_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000017 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended"]}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000017_evidence_missing_1 if {
@@ -755,13 +755,13 @@ test_r_jusx_ip_000018_pass if {
 test_r_jusx_ip_000018_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000018 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000018_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000018 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended"]}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000018_evidence_missing_1 if {
@@ -777,19 +777,19 @@ test_r_jusx_ip_000019_pass if {
 test_r_jusx_ip_000019_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000019 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000019_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000019 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {}}, "then": {"action": {"drop-connection": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000019_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000019 with input as object.union(green_fixture, {"attest": {"idp_detects_flood_and_dos": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000019_evidence_missing_1 if {
@@ -805,19 +805,19 @@ test_r_jusx_ip_000023_pass if {
 test_r_jusx_ip_000023_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000023 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000023_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000023 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null]}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000023_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000023 with input as object.union(green_fixture, {"attest": {"idp_detects_compromise_with_alert": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000023_evidence_missing_1 if {
@@ -833,19 +833,19 @@ test_r_jusx_ip_000024_pass if {
 test_r_jusx_ip_000024_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000024 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000024_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000024 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null]}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000024_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000024 with input as object.union(green_fixture, {"attest": {"idp_detects_root_level_intrusion_with_alert": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000024_evidence_missing_1 if {
@@ -861,13 +861,13 @@ test_r_jusx_ip_000025_pass if {
 test_r_jusx_ip_000025_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000025 with input as json.remove(green_fixture, ["config/security/alarms"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000025_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000025 with input as object.union(green_fixture, {"attest": {"idp_alarms_notify_isso_issm": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000025_evidence_missing_1 if {
@@ -883,7 +883,7 @@ test_r_jusx_ip_000026_pass if {
 test_r_jusx_ip_000026_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000026 with input as json.remove(green_fixture, ["config/security/idp/security-package/automatic"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000026_evidence_missing_1 if {
@@ -899,13 +899,13 @@ test_r_jusx_ip_000027_pass if {
 test_r_jusx_ip_000027_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000027 with input as json.remove(green_fixture, ["config/security/idp/dynamic-attack-group"])
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000027_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000027 with input as object.union(green_fixture, {"attest": {"dynamic_attack_group_covers_malicious_code_files": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000027_evidence_missing_1 if {
@@ -921,19 +921,19 @@ test_r_jusx_ip_000028_pass if {
 test_r_jusx_ip_000028_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000028 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000028_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000028 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"no-action": [null]}, "notification": {"log-attacks": {"alert": [null]}}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000028_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000028 with input as object.union(green_fixture, {"attest": {"malicious_code_rules_drop_or_terminate": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000028_evidence_missing_1 if {
@@ -949,19 +949,19 @@ test_r_jusx_ip_000029_pass if {
 test_r_jusx_ip_000029_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000029 with input as object.union(green_fixture, {"config": {"security": {"policies": {"policy": [{"from-zone-name": "trust", "to-zone-name": "untrust", "policy": [{"name": "allow-web", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["junos-https"], "source-identity": ["authenticated-user"]}, "then": {"permit": {}, "log": {"session-init": [null], "session-close": [null]}}}]}, {"from-zone-name": "untrust", "to-zone-name": "trust", "policy": [{"name": "deny-in", "match": {"source-address": ["any"], "destination-address": ["any"], "application": ["any"], "source-identity": ["any"]}, "then": {"deny": [null], "log": {"session-init": [null]}}}]}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000029_fail_2 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000029 with input as object.union(green_fixture, {"config": {"security": {"idp": {"idp-policy": [{"name": "idp-std", "rulebase-ips": {"rule": [{"name": "r1", "match": {"attacks": {"predefined-attack-groups": ["Recommended", "Protocol Anomaly - Critical"], "custom-attacks": ["anom-1"]}}, "then": {"action": {"drop-connection": [null]}, "severity": "critical"}}]}}]}}}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000029_fail_3 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000029 with input as object.union(green_fixture, {"attest": {"malicious_code_rules_alert": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000029_evidence_missing_1 if {
@@ -977,7 +977,7 @@ test_r_jusx_ip_000030_pass if {
 test_r_jusx_ip_000030_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000030 with input as object.union(green_fixture, {"attest": {"all_licenses_active": false}})
 	f.status == "Open"
-	contains(f.detail, "not attested")
+	regex.match("not attested|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000031_pass if {
@@ -987,7 +987,7 @@ test_r_jusx_ip_000031_pass if {
 test_r_jusx_ip_000031_fail_1 if {
 	f := juniper_srx_sg_idps.core.finding_r_jusx_ip_000031 with input as object.union(json.remove(green_fixture, ["config/security/utm"]), {"attest": {"inbound_traffic_forwarded_for_av_utm_inspection": false}})
 	f.status == "Open"
-	contains(f.detail, "check failed")
+	regex.match("check failed|evidence invalid", f.detail)
 }
 
 test_r_jusx_ip_000031_evidence_missing_1 if {

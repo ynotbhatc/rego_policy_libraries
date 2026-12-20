@@ -18,6 +18,14 @@ package nerc_cip.cip_009
 
 import rego.v1
 
+# A system is in scope when it is high or medium impact, and also when its impact categorization is missing or not
+# one of high, medium, low: a row nobody categorized may be in scope, so it is judged and not skipped.
+_in_scope(system) if not _rated_low(system)
+
+# Only the word "low" takes a row out of scope. Asked this way round an absent key counts too: `not system.impact_categorization in [...]`
+# is undefined, not true, when the key is missing, and the row was skipped.
+_rated_low(system) if lower(trim_space(system.impact_categorization)) == "low"
+
 # fail-closed: these booleans are referenced by the report and must be false, not undefined, without facts
 default activation_criteria_tested := false
 
@@ -126,7 +134,7 @@ backup_processes_documented if {
 	bes_inventory_present
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not backup_procedures_adequate(system)
 	]
 	count(violations) == 0
@@ -162,7 +170,7 @@ recovery_plans_documented if {
 	bes_inventory_present
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not recovery_plan_exists(system)
 	]
 	count(violations) == 0
@@ -189,7 +197,7 @@ recovery_plans_current if {
 	# is judged per high/medium system plan, not over every value in the object.
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not recovery_plan_current(object.get(object.get(input, "recovery_plans", {}), object.get(system, "system_id", ""), null))
 	]
 	count(violations) == 0
@@ -240,7 +248,7 @@ recovery_testing_performed if {
 	bes_inventory_present
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not recovery_testing_current(system)
 	]
 	count(violations) == 0
@@ -259,7 +267,7 @@ backup_testing_performed if {
 	bes_inventory_present
 	violations := [system |
 		system := input.bes_cyber_systems[_]
-		system.impact_categorization in ["high", "medium"]
+		_in_scope(system)
 		not backup_test_current(system)
 	]
 	count(violations) == 0
@@ -292,7 +300,7 @@ dated_evidence contains {
 	"value": object.get(input, [e.collection, system.system_id, e.field], null),
 } if {
 	some system in input.bes_cyber_systems
-	system.impact_categorization in ["high", "medium"]
+	_in_scope(system)
 	some e in [
 		{"requirement": "R3", "collection": "recovery_plans", "field": "last_review_date"},
 		{"requirement": "R2.1", "collection": "recovery_testing", "field": "last_test_date"},

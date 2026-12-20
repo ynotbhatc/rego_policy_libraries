@@ -12,7 +12,7 @@ test_source_routing_absent_flagged if has("3.1.6", {})
 
 test_source_routing_empty_ip_flagged if has("3.1.6", {"system": {"ip": {}}})
 
-test_source_routing_disabled_ok if not has("3.1.6", {"system": {"ip": {"disable-source-route": null}}})
+test_source_routing_disabled_ok if not has("3.1.6", {"system": {"ip": {"disable-source-route": {}}}})
 
 test_source_routing_disabled_via_firewall_ok if not has("3.1.6", {"firewall": {"ip-src-route": "disable"}})
 

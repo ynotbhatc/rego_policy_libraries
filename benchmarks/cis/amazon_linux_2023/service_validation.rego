@@ -151,9 +151,24 @@ kmod_unavailable(e) if {
 }
 
 # ── mounts ──
+# the mount table was collected: a non-empty list of rows, each with a mount point (an absolute path) and its options.
+# Ansible leaves out mounts whose device is not a path, so the root row is not required.
 mounts_collected if {
 	is_array(input.ansible_facts.ansible_mounts)
 	count(input.ansible_facts.ansible_mounts) > 0
+	every m in input.ansible_facts.ansible_mounts { _mount_row_ok(m) }
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_string(m.options)
+}
+
+_mount_row_ok(m) if {
+	is_string(m.mount)
+	startswith(m.mount, "/")
+	is_array(m.options)
 }
 
 mounts_at(path) := [m | some m in input.ansible_facts.ansible_mounts; m.mount == path]
@@ -276,8 +291,8 @@ violations contains "2.1.1: not met — time synchronization must be in use" if 
 default e_2_1_2 := false
 
 e_2_1_2 if {
-	input.chronyd.servers_configured != null
-	input.chronyd.pools_configured != null
+	num(input.chronyd.servers_configured) >= 0
+	num(input.chronyd.pools_configured) >= 0
 }
 
 default p_2_1_2 := false

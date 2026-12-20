@@ -422,6 +422,60 @@
     "variant": "decl_bool__core"
    }
   ],
+  "benchmarks/stig/juniper_ex_switches_l2s/core.rego": [
+   {
+    "root": "_marker_readable",
+    "variant": "marker_readable__core"
+   }
+  ],
+  "benchmarks/stig/juniper_ex_switches_ndm/core.rego": [
+   {
+    "root": "_marker_readable",
+    "variant": "marker_readable__core"
+   }
+  ],
+  "benchmarks/stig/juniper_ex_switches_rtr/core.rego": [
+   {
+    "root": "_marker_readable",
+    "variant": "marker_readable__core"
+   }
+  ],
+  "benchmarks/stig/juniper_router_ndm/core.rego": [
+   {
+    "root": "_marker_readable",
+    "variant": "marker_readable__core"
+   }
+  ],
+  "benchmarks/stig/juniper_router_rtr/core.rego": [
+   {
+    "root": "_marker_readable",
+    "variant": "marker_readable__core"
+   }
+  ],
+  "benchmarks/stig/juniper_srx_sg_alg/core.rego": [
+   {
+    "root": "_marker_readable",
+    "variant": "marker_readable__core"
+   }
+  ],
+  "benchmarks/stig/juniper_srx_sg_idps/core.rego": [
+   {
+    "root": "_marker_readable",
+    "variant": "marker_readable__core"
+   }
+  ],
+  "benchmarks/stig/juniper_srx_sg_ndm/core.rego": [
+   {
+    "root": "_marker_readable",
+    "variant": "marker_readable__core"
+   }
+  ],
+  "benchmarks/stig/juniper_srx_sg_vpn/core.rego": [
+   {
+    "root": "_marker_readable",
+    "variant": "marker_readable__core"
+   }
+  ],
   "benchmarks/stig/openshift_4/core.rego": [
    {
     "root": "_attested",
@@ -2228,6 +2282,11 @@
    "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",
    "root": "_malware_policies_readable",
    "template": "malware_policies_readable__defender_validation.rego.tmpl"
+  },
+  "marker_readable__core": {
+   "description": "first registered from benchmarks/stig/juniper_ex_switches_l2s/core.rego",
+   "root": "_marker_readable",
+   "template": "marker_readable__core.rego.tmpl"
   },
   "mistyped__ps_protect_software": {
    "description": "first registered from frameworks/federal/nist_ssdf/ps_protect_software.rego",

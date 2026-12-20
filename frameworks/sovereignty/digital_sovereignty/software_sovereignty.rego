@@ -118,7 +118,7 @@ critical_software_provenance_acceptable if {
 	violations := [c |
 		c := input.software_components[_]
 		not object.get(c, "component_type", null) in {"application", "library"}
-		not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
+		not object.get(c, "vendor_country", "") in ev.approved_jurisdictions
 		not c.source_available == true
 		not c.audited == true
 	]
@@ -194,7 +194,7 @@ vendor_telemetry_controlled if {
 	violations := [c |
 		c := input.software_components[_]
 		not c.telemetry_to_vendor == false
-		not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
+		not object.get(c, "vendor_country", "") in ev.approved_jurisdictions
 		not c.telemetry_can_be_disabled == true
 		not c.telemetry_scoped_to_non_regulated == true
 	]
@@ -258,8 +258,8 @@ code_repos_in_jurisdiction if {
 	section_declared("code_repositories")
 	violations := [r |
 		r := input.code_repositories[_]
-		not object.get(r, "location_country", "") in object.get(_input, "approved_jurisdictions", [])
-		not object.get(r, "hosting_provider_jurisdiction", "") in object.get(_input, "approved_jurisdictions", [])
+		not object.get(r, "location_country", "") in ev.approved_jurisdictions
+		not object.get(r, "hosting_provider_jurisdiction", "") in ev.approved_jurisdictions
 	]
 	count(violations) == 0
 }
@@ -334,7 +334,7 @@ violations contains v if {
 	not critical_software_provenance_acceptable
 	c := input.software_components[_]
 	not object.get(c, "component_type", null) in {"application", "library"}
-	not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
+	not object.get(c, "vendor_country", "") in ev.approved_jurisdictions
 	not c.source_available == true
 	not c.audited == true
 	v := {
@@ -366,7 +366,7 @@ violations contains v if {
 	not vendor_telemetry_controlled
 	c := input.software_components[_]
 	not c.telemetry_to_vendor == false
-	not object.get(c, "vendor_country", "") in object.get(_input, "approved_jurisdictions", [])
+	not object.get(c, "vendor_country", "") in ev.approved_jurisdictions
 	not c.telemetry_can_be_disabled == true
 	v := {
 		"domain": "software_sovereignty",
@@ -414,8 +414,8 @@ violations contains v if {
 violations contains v if {
 	not code_repos_in_jurisdiction
 	r := input.code_repositories[_]
-	not object.get(r, "location_country", "") in object.get(_input, "approved_jurisdictions", [])
-	not object.get(r, "hosting_provider_jurisdiction", "") in object.get(_input, "approved_jurisdictions", [])
+	not object.get(r, "location_country", "") in ev.approved_jurisdictions
+	not object.get(r, "hosting_provider_jurisdiction", "") in ev.approved_jurisdictions
 	v := {
 		"domain": "software_sovereignty",
 		"control": "SS-010",

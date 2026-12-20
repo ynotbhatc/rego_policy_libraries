@@ -43,7 +43,15 @@ compliant := f.fedramp_compliant
 impact_level := input.impact_level
 assessed_at := input.assessment_date
 
-violations := f.all_violations
+# With no input document at all every rule that reads `input` is undefined and raises nothing, so the
+# framework reports no finding for most areas. No document is no evidence: every control is failed.
+default _document_supplied := false
+
+_document_supplied if is_object(input)
+
+violations := f.all_violations if _document_supplied
+
+violations := array.concat(f.all_violations, ["FAIL-CLOSED: no input document was supplied; nothing was assessed and this is not a passing result"]) if not _document_supplied
 
 # Per-area summaries — recomputed locally instead of pulling from the
 # upstream report (which is input-dependent).
@@ -59,13 +67,28 @@ default kev_note := "KEV due dates were not assessed: no continuous_monitoring.k
 
 kev_note := "KEV due dates assessed from continuous_monitoring.kev_findings" if f.kev_assessed
 
-failed_controls := count(f.failed_checks)
+default _own_failed := 0
+
+_own_failed := count(f.failed_checks) if _document_supplied
+
+_own_failed := total_controls if not _document_supplied
+
+# A finding that names none of this module's checks (a benchmark gap, a fail-closed line) still makes the report
+# non-compliant, so at least one control is then failed and passed is what remains.
+default _failed_floor := 0
+
+_failed_floor := 1 if not compliant
+
+failed_controls := max([_own_failed, _failed_floor])
+
+# Checks of this module met: total minus failed, so 0 when no document was supplied.
+passed_controls := total_controls - failed_controls
 
 # With benchmark results in the input (input.reports / input.findings, see package fedramp) the report gains
 # control_results, control_result_counts and benchmark_evidence, violations carries the benchmark gaps and
 # FAIL-CLOSED findings, and failed_control_ids also lists the baseline controls a benchmark gap fails.
-# failed_controls stays the number of this module's own checks with a finding, so it never exceeds
-# total_controls. Without benchmark results every field is what it was.
+# failed_controls is the number of this module's own checks with a finding (at least 1 when the report is not
+# compliant), so it never exceeds total_controls. Without benchmark results every field is what it was.
 compliance_report := object.union(_report, f.benchmark_addition)
 
 _report := {
@@ -79,6 +102,7 @@ _report := {
 	"violations": violations,
 	"violation_count": count(violations),
 	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"failed_control_ids": sort(f.failed_checks | {id | some id in f.benchmark_gap_ids}),
 	"total_controls": total_controls,
 	"controls_evaluated": sort(f.applicable_checks),

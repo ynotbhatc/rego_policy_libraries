@@ -657,7 +657,7 @@ def emit_rule(cid, text, level, fact_key, kind, name, dnf, not_found_ok, nvarian
             "}",
         ]
         if not_found_ok:
-            out += [f"{ident} if {{ not has({rego_str(fact_key)}, {rego_str(name)}) }}"]
+            out += [f"{ident} if {{ store_collected({rego_str(fact_key)}); not has({rego_str(fact_key)}, {rego_str(name)}) }}"]
         for conj in dnf:
             body = [f"\tv := fact({rego_str(fact_key)}, {rego_str(name)})"] + ["\t" + lit_rego(neg, e) for neg, e in conj]
             out += [f"{ident} if {{"] + body + ["}"]
@@ -670,7 +670,7 @@ def emit_rule(cid, text, level, fact_key, kind, name, dnf, not_found_ok, nvarian
             "}",
         ]
         if not_found_ok:
-            out += [f"{ident} if {{ count(facts_matching({rego_str(fact_key)}, {rego_regex(name)})) == 0 }}"]
+            out += [f"{ident} if {{ store_collected({rego_str(fact_key)}); count(facts_matching({rego_str(fact_key)}, {rego_regex(name)})) == 0 }}"]
         out += [
             f"{ident} if {{",
             f"\tms := facts_matching({rego_str(fact_key)}, {rego_regex(name)})",

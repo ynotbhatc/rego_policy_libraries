@@ -421,7 +421,8 @@ vadv("7.6", "console sharing", '_num(vm.advanced_settings["RemoteDisplay.maxConn
 vclear("7.7", "passthrough", "(?i)^pcipassthru[0-9]*\\\\.present$", "pciPassthru0.present")
 vtrue("7.8", "modification and disconnection", "isolation.device.edit.disable")
 vtrue("7.9", "unauthorized connection of devices", "isolation.device.connectable.disable")
-DEVEV = [f"is_array({VMS})", f"every vm in {VMS} {{ is_array(vm.device_types) }}"]
+DEVEV = [f"is_array({VMS})",
+         f"every vm in {VMS} {{\n\t\tis_array(vm.device_types)\n\t\tevery t in vm.device_types {{ is_string(t) }}\n\t}}"]
 
 
 def vdev(cid, kw, kind):
@@ -667,7 +668,16 @@ _vm_adv_ev if {
 	is_array(input.esxi.vms)
 	every vm in input.esxi.vms {
 		is_object(vm.advanced_settings)
+		_settings_filled(vm.advanced_settings)
 	}
+}
+
+# a VM that has settings has at least one that is not null; the empty object is a VM with none
+_settings_filled(s) if count(s) == 0
+
+_settings_filled(s) if {
+	some v in s
+	v != null
 }
 
 _vhas(vm, k) if vm.advanced_settings[k] != null

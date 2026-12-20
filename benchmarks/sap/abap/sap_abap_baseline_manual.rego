@@ -84,6 +84,24 @@ violations contains msg if {
 # Message server ACL (MSGSRV-A) — input.sap.abap.message_server.acl = {present, lines}
 # SAP's rule: no HOST entry may be a bare `*` (a `*.example.com` suffix pattern is fine).
 # ---------------------------------------------------------------------------------------------------------
+violations contains msg if {
+	level_in_profile("critical")
+	not _acl_present("secinfo")
+	msg := "RFCGW-A_a secinfo.2: RFC gateway ACL: secinfo file entries not judged (the gw/sec_info file was not collected, so its entries could not be read)"
+}
+
+violations contains msg if {
+	level_in_profile("critical")
+	not _acl_present("reginfo")
+	msg := "RFCGW-A_a reginfo.2: RFC gateway ACL: reginfo file entries not judged (the gw/reg_info file was not collected, so its entries could not be read)"
+}
+
+violations contains msg if {
+	level_in_profile("extended")
+	not _acl_present("prxyinfo")
+	msg := "RFCGW-A_h prxinfo.2: RFC gateway ACL: prxyinfo file entries not judged (the gw/prxy_info file was not collected, so its entries could not be read)"
+}
+
 _ms_acl := input.sap.abap.message_server.acl
 
 _ms_acl_present if input.sap.abap.message_server.acl.present == true

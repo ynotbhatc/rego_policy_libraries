@@ -91,7 +91,7 @@ dns_under_org_control if {
 
 # DNS resolver must be in approved jurisdiction
 dns_resolver_in_jurisdiction if {
-	input.dns_configuration.resolver_location_country in input.approved_jurisdictions
+	input.dns_configuration.resolver_location_country in ev.approved_jurisdictions
 }
 
 # DNSSEC must be enabled
@@ -177,7 +177,7 @@ egress_controlled if {
 
 # Egress point must be in approved jurisdiction
 egress_in_jurisdiction if {
-	input.internet_egress.egress_country in input.approved_jurisdictions
+	input.internet_egress.egress_country in ev.approved_jurisdictions
 }
 
 # Allowed/blocked destination policies must be documented
@@ -216,7 +216,7 @@ sensitive_traffic_private if {
 	input.private_connectivity.dedicated_links_for_sensitive.used == true
 } else if {
 	input.private_connectivity.vpn_used_for_sensitive == true
-	input.private_connectivity.vpn_termination_country in input.approved_jurisdictions
+	input.private_connectivity.vpn_termination_country in ev.approved_jurisdictions
 }
 
 # =============================================================================
@@ -251,7 +251,7 @@ regulated_segments_encrypted if {
 segment_location_offenders contains seg if {
 	some seg in object.get(input, "network_segments", [])
 	not seg.handles_regulated_data == false
-	not object.get(seg, "location_country", "") in object.get(input, "approved_jurisdictions", [])
+	not object.get(seg, "location_country", "") in ev.approved_jurisdictions
 }
 
 default segments_in_approved_jurisdictions := false

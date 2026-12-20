@@ -686,6 +686,20 @@ else := 0
 
 total_controls := count(subcategories) + _profile_controls
 
+# Control counts: a control is a Core subcategory, or (profile in scope) a suggested action of AI 600-1. A control
+# passes only when its own rule above holds (attested true; facts basis: no fact violation); the profile's rows
+# are counted by its own module. A finding that names no control (unknown id, scope not declared, unattributed fact
+# violation) still makes the report non-compliant, so at least one control is then counted as failed.
+_profile_failed := gai.failed_controls if gai.applicable
+
+else := 0
+
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count({sid | some sid, _ in subcategories; not _satisfied(sid)}) + _profile_failed, _failed_floor])
+
+passed_controls := total_controls - failed_controls
+
 compliance_report := {
 	"framework": "NIST AI Risk Management Framework (AI RMF)",
 	"version": "1.0",
@@ -695,6 +709,8 @@ compliance_report := {
 	"assessed_at": assessed_at,
 	"compliant": compliant,
 	"total_controls": total_controls,
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"standard_total": 72, # subcategories in AI 100-1 Section 5, Tables 1-4
 	"core_controls": count(subcategories),
 	"profile_controls": _profile_controls,

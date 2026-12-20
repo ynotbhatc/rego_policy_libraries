@@ -54,6 +54,7 @@ ai,low,ai-low,,governance,aac,ai,ai_governance.authorization,governance/ai/autho
 ai,medium,ai-medium,,governance,aac,ai,ai_governance.authorization,governance/ai/authorization.rego
 ai,read_only,ai-read_only,,governance,aac,ai,ai_governance.authorization,governance/ai/authorization.rego
 ami,ami.device.compliance#1,ami-ami.device.compliance-1,,ot,nist,ot energy smart-grid,ami.device.compliance,frameworks/critical_infrastructure/ami/device_compliance/ami_device_compliance.rego
+ami,ami.device.compliance#2,ami-ami.device.compliance-2,,ot,nist,ot energy smart-grid,ami.device.compliance,frameworks/critical_infrastructure/ami/device_compliance/ami_device_compliance.rego
 ami,HEADEND-API-1,ami-HEADEND-API-1,MFA not enabled or not required for admin API access,ot,nist,ot energy smart-grid,ami.headend.security,frameworks/critical_infrastructure/ami/headend/ami_headend_security.rego
 ami,HEADEND-API-2,ami-HEADEND-API-2,OAuth2/JWT session management not configured or JWT expiry exceeds 60 minutes,ot,nist,ot energy smart-grid,ami.headend.security,frameworks/critical_infrastructure/ami/headend/ami_headend_security.rego
 ami,HEADEND-API-3,ami-HEADEND-API-3,RBAC with default-deny not configured on API gateway,ot,nist,ot energy smart-grid,ami.headend.security,frameworks/critical_infrastructure/ami/headend/ami_headend_security.rego
@@ -2563,7 +2564,7 @@ cis_databases,CIS 2.2.1,cis_databases-CIS-2.2.1,AUDIT_SYS_OPERATIONS is '%s' (sh
 cis_databases,CIS 2.2.2,cis_databases-CIS-2.2.2,"AUDIT_TRAIL is '%s' (should be 'DB', 'XML', 'OS', 'DB,EXTENDED', or 'XML,EXTENDED')",security,cis,database oracle,cis_oracle.database_parameters,benchmarks/cis/databases/oracle_legacy/modules/database_parameters.rego
 cis_databases,CIS 2.2.3,cis_databases-CIS-2.2.3,GLOBAL_NAMES is '%s' (should be 'TRUE' to enforce global naming),security,cis,database oracle,cis_oracle.database_parameters,benchmarks/cis/databases/oracle_legacy/modules/database_parameters.rego
 cis_databases,CIS 2.2.4,cis_databases-CIS-2.2.4,OS_ROLES is '%s' (should be 'FALSE' to prevent OS authentication),security,cis,database oracle,cis_oracle.database_parameters,benchmarks/cis/databases/oracle_legacy/modules/database_parameters.rego
-cis_databases,CIS 2.2.5,cis_databases-CIS-2.2.5,REMOTE_LISTENER is set to '%s' (should be empty for security),security,cis,database oracle,cis_oracle.database_parameters,benchmarks/cis/databases/oracle_legacy/modules/database_parameters.rego
+cis_databases,CIS 2.2.5,cis_databases-CIS-2.2.5,evidence invalid — REMOTE_LISTENER is not a string (got %s),security,cis,database oracle,cis_oracle.database_parameters,benchmarks/cis/databases/oracle_legacy/modules/database_parameters.rego
 cis_databases,CIS 2.2.6,cis_databases-CIS-2.2.6,REMOTE_LOGIN_PASSWORDFILE is '%s' (should be 'NONE' or 'EXCLUSIVE'),security,cis,database oracle,cis_oracle.database_parameters,benchmarks/cis/databases/oracle_legacy/modules/database_parameters.rego
 cis_databases,CIS 2.2.7,cis_databases-CIS-2.2.7,REMOTE_OS_AUTHENT is '%s' (should be 'FALSE' - CRITICAL: allows remote OS authentication),security,cis,database oracle,cis_oracle.database_parameters,benchmarks/cis/databases/oracle_legacy/modules/database_parameters.rego
 cis_databases,CIS 2.2.8,cis_databases-CIS-2.2.8,REMOTE_OS_ROLES is '%s' (should be 'FALSE' to prevent remote OS role management),security,cis,database oracle,cis_oracle.database_parameters,benchmarks/cis/databases/oracle_legacy/modules/database_parameters.rego
@@ -2701,6 +2702,7 @@ cis_debian_11,CIS 1.8.3,cis_debian_11-CIS-1.8.3,GDM automatic screen lock is not
 cis_debian_11,cis_debian_11.initial_setup#2,cis_debian_11-cis_debian_11.initial_setup-2,,security,cis,linux debian,cis_debian_11.initial_setup,benchmarks/cis/debian_11/initial_setup_validation.rego
 cis_debian_11,cis_debian_11.initial_setup#3,cis_debian_11-cis_debian_11.initial_setup-3,,security,cis,linux debian,cis_debian_11.initial_setup,benchmarks/cis/debian_11/initial_setup_validation.rego
 cis_debian_11,cis_debian_11.initial_setup#4,cis_debian_11-cis_debian_11.initial_setup-4,,security,cis,linux debian,cis_debian_11.initial_setup,benchmarks/cis/debian_11/initial_setup_validation.rego
+cis_debian_11,cis_debian_11.initial_setup#5,cis_debian_11-cis_debian_11.initial_setup-5,,security,cis,linux debian,cis_debian_11.initial_setup,benchmarks/cis/debian_11/initial_setup_validation.rego
 cis_debian_11,CIS 4.2.1.x,cis_debian_11-CIS-4.2.1.x,evidence missing — rsyslog.%s not collected,security,cis,linux debian,cis_debian_11.logging,benchmarks/cis/debian_11/logging_validation.rego
 cis_debian_11,CIS 4.2.x,cis_debian_11-CIS-4.2.x,evidence missing — journald.%s not collected,security,cis,linux debian,cis_debian_11.logging,benchmarks/cis/debian_11/logging_validation.rego
 cis_debian_11,CIS 4.2.3,cis_debian_11-CIS-4.2.3,evidence missing — log_file_permissions.analysis not collected,security,cis,linux debian,cis_debian_11.logging,benchmarks/cis/debian_11/logging_validation.rego
@@ -2812,7 +2814,9 @@ cis_debian_11,CIS 5.3.7,cis_debian_11-CIS-5.3.7,su command is not restricted (pa
 cis_debian_11,CIS 5.3.8,cis_debian_11-CIS-5.3.8,/etc/sudoers is world-readable,security,cis,linux debian,cis_debian_11.sudo,benchmarks/cis/debian_11/sudo_validation.rego
 cis_debian_11,cis_debian_11.sudo#1,cis_debian_11-cis_debian_11.sudo-1,,security,cis,linux debian,cis_debian_11.sudo,benchmarks/cis/debian_11/sudo_validation.rego
 cis_debian_11,cis_debian_11.sudo#2,cis_debian_11-cis_debian_11.sudo-2,CIS %s: evidence missing — sudo.%s not collected,security,cis,linux debian,cis_debian_11.sudo,benchmarks/cis/debian_11/sudo_validation.rego
-cis_debian_11,CIS 6.2,cis_debian_11-CIS-6.2,evidence missing — user_group.%s not collected,security,cis,linux debian,cis_debian_11.user_group,benchmarks/cis/debian_11/user_group_validation.rego
+cis_debian_11,cis_debian_11.sudo#3,cis_debian_11-cis_debian_11.sudo-3,CIS %s: evidence missing — sudo.%s not collected,security,cis,linux debian,cis_debian_11.sudo,benchmarks/cis/debian_11/sudo_validation.rego
+cis_debian_11,cis_debian_11.sudo#4,cis_debian_11-cis_debian_11.sudo-4,,security,cis,linux debian,cis_debian_11.sudo,benchmarks/cis/debian_11/sudo_validation.rego
+cis_debian_11,cis_debian_11.user_group#1,cis_debian_11-cis_debian_11.user_group-1,CIS %s: evidence missing — user_group.%s not collected,security,cis,linux debian,cis_debian_11.user_group,benchmarks/cis/debian_11/user_group_validation.rego
 cis_debian_11,CIS 6.2.1,cis_debian_11-CIS-6.2.1,User %s in /etc/passwd does not use shadowed passwords,security,cis,linux debian,cis_debian_11.user_group,benchmarks/cis/debian_11/user_group_validation.rego
 cis_debian_11,CIS 6.2.2,cis_debian_11-CIS-6.2.2,User %s has an empty password field in /etc/shadow,security,cis,linux debian,cis_debian_11.user_group,benchmarks/cis/debian_11/user_group_validation.rego
 cis_debian_11,CIS 6.2.3,cis_debian_11-CIS-6.2.3,Group %s from /etc/passwd does not exist in /etc/group,security,cis,linux debian,cis_debian_11.user_group,benchmarks/cis/debian_11/user_group_validation.rego
@@ -2829,6 +2833,7 @@ cis_debian_11,CIS 6.2.13,cis_debian_11-CIS-6.2.13,User %s has .netrc file: %s,se
 cis_debian_11,CIS 6.2.14,cis_debian_11-CIS-6.2.14,User %s has .forward file: %s,security,cis,linux debian,cis_debian_11.user_group,benchmarks/cis/debian_11/user_group_validation.rego
 cis_debian_11,CIS 6.2.15,cis_debian_11-CIS-6.2.15,User %s has .rhosts file: %s,security,cis,linux debian,cis_debian_11.user_group,benchmarks/cis/debian_11/user_group_validation.rego
 cis_debian_11,CIS 6.2.16,cis_debian_11-CIS-6.2.16,User %s has group/world writable dot file: %s (mode: %s),security,cis,linux debian,cis_debian_11.user_group,benchmarks/cis/debian_11/user_group_validation.rego
+cis_debian_11,CIS 6.2,cis_debian_11-CIS-6.2,Legacy '+' entry found in /etc/passwd,security,cis,linux debian,cis_debian_11.user_group,benchmarks/cis/debian_11/user_group_validation.rego
 cis_debian_12,5.4.1.1,cis_debian_12-5.4.1.1,evidence missing — pam.pass_max_days/user_group.shadow_entries not collected,security,cis,linux debian,cis_debian_12.accounts,benchmarks/cis/debian_12/accounts.rego
 cis_debian_12,5.4.1.2,cis_debian_12-5.4.1.2,manual review not attested — set attest.minimum_password_days_reviewed to true once reviewed (minimum password days must be explicitly configured),security,cis,linux debian,cis_debian_12.accounts,benchmarks/cis/debian_12/accounts.rego
 cis_debian_12,5.4.1.3,cis_debian_12-5.4.1.3,evidence missing — pam.pass_warn_age/user_group.shadow_entries not collected,security,cis,linux debian,cis_debian_12.accounts,benchmarks/cis/debian_12/accounts.rego
@@ -4817,8 +4822,10 @@ cis_network_devices,6.3,cis_network_devices-6.3,Remote Syslog must be explicitly
 cis_network_devices,cis_opnsense#1,cis_network_devices-cis_opnsense-1,,security,cis,network opnsense,cis_opnsense,benchmarks/cis/network_devices/opnsense/cis_opnsense.rego
 cis_network_devices,cis_opnsense#2,cis_network_devices-cis_opnsense-2,%s: evidence missing — input.system not collected,security,cis,network opnsense,cis_opnsense,benchmarks/cis/network_devices/opnsense/cis_opnsense.rego
 cis_network_devices,cis_opnsense#3,cis_network_devices-cis_opnsense-3,%s: evidence missing — %s,security,cis,network opnsense,cis_opnsense,benchmarks/cis/network_devices/opnsense/cis_opnsense.rego
-cis_network_devices,cis_opnsense#4,cis_network_devices-cis_opnsense-4,%s: evidence missing — %s,security,cis,network opnsense,cis_opnsense,benchmarks/cis/network_devices/opnsense/cis_opnsense.rego
-cis_network_devices,cis_opnsense#5,cis_network_devices-cis_opnsense-5,"%s: not attested — manual review required, set input.attest.%s to true",security,cis,network opnsense,cis_opnsense,benchmarks/cis/network_devices/opnsense/cis_opnsense.rego
+cis_network_devices,cis_opnsense#4,cis_network_devices-cis_opnsense-4,%s: evidence missing — rule %s: action (type) not collected,security,cis,network opnsense,cis_opnsense,benchmarks/cis/network_devices/opnsense/cis_opnsense.rego
+cis_network_devices,cis_opnsense#5,cis_network_devices-cis_opnsense-5,%s: evidence missing — %s,security,cis,network opnsense,cis_opnsense,benchmarks/cis/network_devices/opnsense/cis_opnsense.rego
+cis_network_devices,cis_opnsense#6,cis_network_devices-cis_opnsense-6,%s: evidence missing — rule %s: action (type) not collected,security,cis,network opnsense,cis_opnsense,benchmarks/cis/network_devices/opnsense/cis_opnsense.rego
+cis_network_devices,cis_opnsense#7,cis_network_devices-cis_opnsense-7,"%s: not attested — manual review required, set input.attest.%s to true",security,cis,network opnsense,cis_opnsense,benchmarks/cis/network_devices/opnsense/cis_opnsense.rego
 cis_network_devices,device_info,cis_network_devices-device_info,,security,cis,network opnsense,cis_opnsense,benchmarks/cis/network_devices/opnsense/cis_opnsense.rego
 cis_network_devices,summary,cis_network_devices-summary,,security,cis,network opnsense,cis_opnsense,benchmarks/cis/network_devices/opnsense/cis_opnsense.rego
 cis_network_devices,1.1.1.1,cis_network_devices-1.1.1.1,"system, config, User-ID, HIP-match and IP-tag logs must all forward to a valid syslog server profile",security,cis,network palo-alto,cis_palo_alto_panos,benchmarks/cis/network_devices/palo_alto/cis_palo_alto_panos.rego
@@ -4959,14 +4966,16 @@ cis_network_devices,cis_vyos#3,cis_network_devices-cis_vyos-3,,security,cis,netw
 cis_network_devices,1.1.4,cis_network_devices-1.1.4,SSH client-keepalive-interval not set or exceeds 300s,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,1.1.5,cis_network_devices-1.1.5,SSH root login not explicitly disabled,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,cis_vyos#4,cis_network_devices-cis_vyos-4,,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
-cis_network_devices,1.1.6,cis_network_devices-1.1.6,Login banner not configured (required for legal notice),security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,cis_vyos#5,cis_network_devices-cis_vyos-5,,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
-cis_network_devices,2.1.1,cis_network_devices-2.1.1,Telnet service enabled — disable immediately,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
-cis_network_devices,cis_vyos#6,cis_network_devices-cis_vyos-6,,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
-cis_network_devices,2.1.2,cis_network_devices-2.1.2,HTTP management service enabled — use HTTPS only,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
+cis_network_devices,cis_vyos#6,cis_network_devices-cis_vyos-6,"%s SSH settings not judged — service.ssh is %s, so the setting could not be read",security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
+cis_network_devices,1.1.6,cis_network_devices-1.1.6,Login banner not configured (required for legal notice),security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,cis_vyos#7,cis_network_devices-cis_vyos-7,,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
-cis_network_devices,2.1.3,cis_network_devices-2.1.3,SNMP v1/v2c community configured — use SNMPv3 or disable SNMP,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
+cis_network_devices,2.1.1,cis_network_devices-2.1.1,Telnet service enabled — disable immediately,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,cis_vyos#8,cis_network_devices-cis_vyos-8,,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
+cis_network_devices,2.1.2,cis_network_devices-2.1.2,HTTP management service enabled — use HTTPS only,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
+cis_network_devices,cis_vyos#9,cis_network_devices-cis_vyos-9,,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
+cis_network_devices,2.1.3,cis_network_devices-2.1.3,SNMP v1/v2c community configured — use SNMPv3 or disable SNMP,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
+cis_network_devices,cis_vyos#10,cis_network_devices-cis_vyos-10,,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,2.1.4,cis_network_devices-2.1.4,NTP not configured — time synchronization required,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,2.1.5,cis_network_devices-2.1.5,Remote syslog not configured — logs must be sent off-device,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,2.1.6,cis_network_devices-2.1.6,No DNS name-servers configured,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
@@ -4976,7 +4985,7 @@ cis_network_devices,3.1.3,cis_network_devices-3.1.3,No ruleset has default-actio
 cis_network_devices,3.1.4,cis_network_devices-3.1.4,No stateful connection tracking rules (ESTABLISHED/RELATED accept),security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,3.1.5,cis_network_devices-3.1.5,No logging on deny rules — blocked traffic not auditable,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,3.1.6,cis_network_devices-3.1.6,IP source routing not explicitly disabled,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
-cis_network_devices,cis_vyos#9,cis_network_devices-cis_vyos-9,,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
+cis_network_devices,cis_vyos#11,cis_network_devices-cis_vyos-11,,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,4.1.1,cis_network_devices-4.1.1,Default 'vyos' user present with potentially default credentials,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,4.1.2,cis_network_devices-4.1.2,One or more user accounts use plaintext passwords,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
 cis_network_devices,5.1.1,cis_network_devices-5.1.1,Default hostname 'vyos' not changed — device not identifiable,security,cis,network,cis_vyos,benchmarks/cis/network_devices/vyos/cis_vyos.rego
@@ -5086,12 +5095,14 @@ cis_oci,6.2,cis_oci-6.2,no resources must be created in the root compartment,sec
 cis_oci,cis_oci.main#1,cis_oci-cis_oci.main-1,CIS OCI: FAIL-CLOSED - facts 'input.oci' were not supplied; the tenancy was not evaluated,security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
 cis_oci,cis_oci.main#2,cis_oci-cis_oci.main-2,%s: evidence missing: oci.%s not collected (a list; empty when there are none),security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
 cis_oci,cis_oci.main#3,cis_oci-cis_oci.main-3,%s: oci.%s is not a list (got %s),security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
-cis_oci,cis_oci.main#4,cis_oci-cis_oci.main-4,%s: evidence missing: oci.%s[%d].%s not collected,security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
-cis_oci,cis_oci.main#5,cis_oci-cis_oci.main-5,%s: evidence missing: oci.%s[%d].ingress[%d].%s not collected as text,security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
-cis_oci,cis_oci.main#6,cis_oci-cis_oci.main-6,%s: oci.%s[%d].%s is not a %s (got %s),security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
-cis_oci,cis_oci.main#7,cis_oci-cis_oci.main-7,%s: evidence missing: oci.iam.password_policy.%s not collected,security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
-cis_oci,cis_oci.main#8,cis_oci-cis_oci.main-8,%s: oci.iam.password_policy.%s is not a %s (got %s),security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
-cis_oci,cis_oci.main#9,cis_oci-cis_oci.main-9,%s: oci.%s[%d].ingress[%d].%s is not a number (got %s),security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
+cis_oci,cis_oci.main#4,cis_oci-cis_oci.main-4,%s: evidence missing: oci.%s[%d] holds no value,security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
+cis_oci,cis_oci.main#5,cis_oci-cis_oci.main-5,%s: evidence missing: oci.%s[%d].%s not collected,security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
+cis_oci,cis_oci.main#6,cis_oci-cis_oci.main-6,%s: evidence missing: oci.iam.policies[%d].statements[%d] is not text,security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
+cis_oci,cis_oci.main#7,cis_oci-cis_oci.main-7,%s: evidence missing: oci.%s[%d].ingress[%d].%s not collected as text,security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
+cis_oci,cis_oci.main#8,cis_oci-cis_oci.main-8,%s: oci.%s[%d].%s is not a %s (got %s),security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
+cis_oci,cis_oci.main#9,cis_oci-cis_oci.main-9,%s: evidence missing: oci.iam.password_policy.%s not collected,security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
+cis_oci,cis_oci.main#10,cis_oci-cis_oci.main-10,%s: oci.iam.password_policy.%s is not a %s (got %s),security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
+cis_oci,cis_oci.main#11,cis_oci-cis_oci.main-11,%s: oci.%s[%d].ingress[%d].%s is not a number (got %s),security,cis,cloud oracle,cis_oci.main,benchmarks/cis/oci/cis_oci_foundations.rego
 cis_openshift,cis_openshift_4#1,cis_openshift-cis_openshift_4-1,,security,cis,kubernetes openshift container,cis_openshift_4,benchmarks/cis/openshift/cis_openshift_4.rego
 cis_openshift,cis_openshift_4#2,cis_openshift-cis_openshift_4-2,,security,cis,kubernetes openshift container,cis_openshift_4,benchmarks/cis/openshift/cis_openshift_4.rego
 cis_openshift,cis_openshift_4#3,cis_openshift-cis_openshift_4-3,,security,cis,kubernetes openshift container,cis_openshift_4,benchmarks/cis/openshift/cis_openshift_4.rego
@@ -8868,6 +8879,7 @@ cis_ubuntu_20_04,CIS 1.8.4,cis_ubuntu_20_04-CIS-1.8.4,"GDM idle delay is %d seco
 cis_ubuntu_20_04,cis_ubuntu_20_04.initial_setup#4,cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-4,,security,cis,linux ubuntu,cis_ubuntu_20_04.initial_setup,benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego
 cis_ubuntu_20_04,cis_ubuntu_20_04.initial_setup#5,cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-5,,security,cis,linux ubuntu,cis_ubuntu_20_04.initial_setup,benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego
 cis_ubuntu_20_04,cis_ubuntu_20_04.initial_setup#6,cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-6,,security,cis,linux ubuntu,cis_ubuntu_20_04.initial_setup,benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego
+cis_ubuntu_20_04,cis_ubuntu_20_04.initial_setup#7,cis_ubuntu_20_04-cis_ubuntu_20_04.initial_setup-7,,security,cis,linux ubuntu,cis_ubuntu_20_04.initial_setup,benchmarks/cis/ubuntu_20_04/initial_setup_validation.rego
 cis_ubuntu_20_04,cis_ubuntu_20_04.logging#1,cis_ubuntu_20_04-cis_ubuntu_20_04.logging-1,CIS %s: evidence missing — journald.%s not collected,security,cis,linux ubuntu,cis_ubuntu_20_04.logging,benchmarks/cis/ubuntu_20_04/logging_validation.rego
 cis_ubuntu_20_04,cis_ubuntu_20_04.logging#2,cis_ubuntu_20_04-cis_ubuntu_20_04.logging-2,CIS %s: evidence missing — rsyslog.%s not collected,security,cis,linux ubuntu,cis_ubuntu_20_04.logging,benchmarks/cis/ubuntu_20_04/logging_validation.rego
 cis_ubuntu_20_04,CIS 4.2.3,cis_ubuntu_20_04-CIS-4.2.3,evidence missing — log_file_permissions.analysis not collected,security,cis,linux ubuntu,cis_ubuntu_20_04.logging,benchmarks/cis/ubuntu_20_04/logging_validation.rego
@@ -8980,6 +8992,7 @@ cis_ubuntu_20_04,CIS 5.3.7,cis_ubuntu_20_04-CIS-5.3.7,su command is not restrict
 cis_ubuntu_20_04,CIS 5.3.8,cis_ubuntu_20_04-CIS-5.3.8,/etc/sudoers is world-readable,security,cis,linux ubuntu,cis_ubuntu_20_04.sudo,benchmarks/cis/ubuntu_20_04/sudo_validation.rego
 cis_ubuntu_20_04,cis_ubuntu_20_04.sudo#1,cis_ubuntu_20_04-cis_ubuntu_20_04.sudo-1,,security,cis,linux ubuntu,cis_ubuntu_20_04.sudo,benchmarks/cis/ubuntu_20_04/sudo_validation.rego
 cis_ubuntu_20_04,cis_ubuntu_20_04.sudo#2,cis_ubuntu_20_04-cis_ubuntu_20_04.sudo-2,CIS %s: evidence missing — sudo.%s not collected,security,cis,linux ubuntu,cis_ubuntu_20_04.sudo,benchmarks/cis/ubuntu_20_04/sudo_validation.rego
+cis_ubuntu_20_04,cis_ubuntu_20_04.sudo#3,cis_ubuntu_20_04-cis_ubuntu_20_04.sudo-3,,security,cis,linux ubuntu,cis_ubuntu_20_04.sudo,benchmarks/cis/ubuntu_20_04/sudo_validation.rego
 cis_ubuntu_20_04,cis_ubuntu_20_04.user_group#1,cis_ubuntu_20_04-cis_ubuntu_20_04.user_group-1,CIS %s: evidence missing — user_group.%s not collected,security,cis,linux ubuntu,cis_ubuntu_20_04.user_group,benchmarks/cis/ubuntu_20_04/user_group_validation.rego
 cis_ubuntu_20_04,CIS 6.2.1,cis_ubuntu_20_04-CIS-6.2.1,User %s in /etc/passwd does not use shadowed passwords,security,cis,linux ubuntu,cis_ubuntu_20_04.user_group,benchmarks/cis/ubuntu_20_04/user_group_validation.rego
 cis_ubuntu_20_04,CIS 6.2.2,cis_ubuntu_20_04-CIS-6.2.2,User %s has an empty password field in /etc/shadow,security,cis,linux ubuntu,cis_ubuntu_20_04.user_group,benchmarks/cis/ubuntu_20_04/user_group_validation.rego
@@ -15235,6 +15248,7 @@ digital_sovereignty,operational_sovereignty,digital_sovereignty-operational_sove
 digital_sovereignty,software_sovereignty,digital_sovereignty-software_sovereignty,,compliance,aac,sovereignty data-residency,digital_sovereignty.main,frameworks/sovereignty/digital_sovereignty/digital_sovereignty_main.rego
 digital_sovereignty,violation_summary,digital_sovereignty-violation_summary,,compliance,aac,sovereignty data-residency,digital_sovereignty.main,frameworks/sovereignty/digital_sovereignty/digital_sovereignty_main.rego
 digital_sovereignty,FAIL-CLOSED,digital_sovereignty-FAIL-CLOSED,no report produced for digital_sovereignty; this is not a passing result,compliance,aac,sovereignty data-residency,digital_sovereignty.main,frameworks/sovereignty/digital_sovereignty/digital_sovereignty_main.rego
+digital_sovereignty,DS-DOMAIN-NOT-COMPLIANT,digital_sovereignty-DS-DOMAIN-NOT-COMPLIANT,,compliance,aac,sovereignty data-residency,digital_sovereignty.main,frameworks/sovereignty/digital_sovereignty/digital_sovereignty_main.rego
 digital_sovereignty,DORA-001,digital_sovereignty-DORA-001,ICT risk management framework not documented or not reviewed within required frequency (DORA Art. 5.2),compliance,aac,sovereignty data-residency,digital_sovereignty.dora_sovereignty,frameworks/sovereignty/digital_sovereignty/dora_sovereignty.rego
 digital_sovereignty,DORA-002,digital_sovereignty-DORA-002,ICT asset register not maintained or not reviewed within required frequency (DORA Art. 8),compliance,aac,sovereignty data-residency,digital_sovereignty.dora_sovereignty,frameworks/sovereignty/digital_sovereignty/dora_sovereignty.rego
 digital_sovereignty,DORA-003,digital_sovereignty-DORA-003,Recovery Time Objective (RTO) or Recovery Point Objective (RPO) not defined (DORA Art. 12),compliance,aac,sovereignty data-residency,digital_sovereignty.dora_sovereignty,frameworks/sovereignty/digital_sovereignty/dora_sovereignty.rego
@@ -15967,6 +15981,7 @@ enforcement_dockerfile,SENTINEL-DF-010,enforcement_dockerfile-SENTINEL-DF-010,EX
 enforcement_dockerfile,SENTINEL-DF-011,enforcement_dockerfile-SENTINEL-DF-011,Base image '%v' uses ':latest' tag. Pin to a specific version tag or digest for reproducible builds.,enforcement,aac,container,sentinel.dockerfile,enforcement/dockerfile/sentinel_dockerfile.rego
 enforcement_dockerfile,SENTINEL-DF-012,enforcement_dockerfile-SENTINEL-DF-012,apt-get install without cache cleanup. Add '&& rm -rf /var/lib/apt/lists/*' to reduce image size and attack surface.,enforcement,aac,container,sentinel.dockerfile,enforcement/dockerfile/sentinel_dockerfile.rego
 enforcement_dockerfile,SENTINEL-DF-013,enforcement_dockerfile-SENTINEL-DF-013,"Unsafe pipe-to-shell install detected in RUN instruction. Never pipe curl/wget output directly to a shell. Download, verify checksum, then execute.",enforcement,aac,container,sentinel.dockerfile,enforcement/dockerfile/sentinel_dockerfile.rego
+enforcement_dockerfile,SENTINEL-DF-000,enforcement_dockerfile-SENTINEL-DF-000,Malformed Dockerfile: input.instructions must be a non-empty list of instructions (each an object whose cmd is a Dockerfile instruction); nothing was evaluated,enforcement,aac,container,sentinel.dockerfile,enforcement/dockerfile/sentinel_dockerfile.rego
 enforcement_git,summary,enforcement_git-summary,,,,,git_audit.playbook_documentation,enforcement/git/playbook_documentation.rego
 enforcement_kubernetes,kubernetes.admission#1,enforcement_kubernetes-kubernetes.admission-1,,enforcement,aac,kubernetes,kubernetes.admission,enforcement/kubernetes/kubernetes_admission.rego
 enforcement_kubernetes,kubernetes.admission#2,enforcement_kubernetes-kubernetes.admission-2,AdmissionReview: %s '%s' has no pod spec with a non-empty containers list of objects — request cannot be evaluated,enforcement,aac,kubernetes,kubernetes.admission,enforcement/kubernetes/kubernetes_admission.rego
@@ -19818,6 +19833,7 @@ nist_800_82,NIST 800-82 CP-2(OT),nist_800_82-NIST-800-82-CP-2-OT,Recovery Time O
 nist_800_82,NIST 800-82 SR-3(OT),nist_800_82-NIST-800-82-SR-3-OT,OT equipment vendor security assessment not performed,ot,nist,ot industrial,nist_800_82.main,frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego
 nist_800_82,NIST 800-82 SR-4(OT),nist_800_82-NIST-800-82-SR-4-OT,Process not established to detect counterfeit OT hardware components,ot,nist,ot industrial,nist_800_82.main,frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego
 nist_800_82,NIST 800-82 Appendix F,nist_800_82-NIST-800-82-Appendix-F,"unrecognized input.nist_800_82.target_impact %v, must be low, moderate or high (evaluated at high)",ot,nist,ot industrial,nist_800_82.main,frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego
+nist_800_82,nist_800_82.main#1,nist_800_82-nist_800_82.main-1,,ot,nist,ot industrial,nist_800_82.main,frameworks/critical_infrastructure/nist_800_82/nist_800_82_main.rego
 nist_ai_600_1,GV-1.1-001,nist_ai_600_1-GV-1.1-001,"Align GAI development and use with applicable laws and regulations, including those related to data privacy, copyright and intellectual property law.",compliance,nist,us-federal ai,nist.ai_600_1.main,frameworks/federal/nist/ai_rmf/nist_ai_600_1_main.rego
 nist_ai_600_1,GV-1.2-001,nist_ai_600_1-GV-1.2-001,"Establish transparency policies and processes for documenting the origin and history of training data and generated data for GAI applications to advance digital content transparency, while balancing the proprietary nature of training approaches.",compliance,nist,us-federal ai,nist.ai_600_1.main,frameworks/federal/nist/ai_rmf/nist_ai_600_1_main.rego
 nist_ai_600_1,GV-1.2-002,nist_ai_600_1-GV-1.2-002,"Establish policies to evaluate risk-relevant capabilities of GAI and robustness of safety measures, both prior to deployment and on an ongoing basis, through internal and external evaluations.",compliance,nist,us-federal ai,nist.ai_600_1.main,frameworks/federal/nist/ai_rmf/nist_ai_600_1_main.rego

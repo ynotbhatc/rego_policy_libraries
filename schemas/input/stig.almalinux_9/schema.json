@@ -3559,7 +3559,7 @@
    ]
   },
   "fstab": {
-   "description": "ALMA-09-023120: NFS entries of /etc/fstab (grep nfs /etc/fstab) must carry nodev; no NFS entry is Not Applicable. Read by ALMA-09-023120, ALMA-09-023230, ALMA-09-023450.",
+   "description": "ALMA-09-023120: NFS entries of /etc/fstab (grep nfs /etc/fstab) must carry nodev; no NFS entry is Not Applicable. Read by ALMA-09-023120, ALMA-09-023230, ALMA-09-023450. Accepted: any non-null value (presence).",
    "type": "array",
    "items": {
     "type": "object",
@@ -3602,6 +3602,7 @@
      }
     }
    },
+   "x-accepted": "any non-null value (presence)",
    "x-read-by": [
     "ALMA-09-023120",
     "ALMA-09-023230",
@@ -5690,11 +5691,7 @@
    "type": "object",
    "properties": {
     "password-auth": {
-     "description": "ALMA-09-007940: uncommented lines of /etc/pam.d/password-auth in file order (input.pam_d[\"password-auth\"]): pam_faillock.so preauth before pam_unix.so. Read by ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 and 2 more.",
-     "type": "array",
-     "items": {
-      "type": "string"
-     },
+     "description": "ALMA-09-007940: uncommented lines of /etc/pam.d/password-auth in file order (input.pam_d[\"password-auth\"]): pam_faillock.so preauth before pam_unix.so. Read by ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 and 2 more. Accepted: any non-null value (presence).",
      "examples": [
       [
        "auth required pam_env.so",
@@ -5702,6 +5699,7 @@
        "auth sufficient pam_unix.so"
       ]
      ],
+     "x-accepted": "any non-null value (presence)",
      "x-read-by": [
       "ALMA-09-007830",
       "ALMA-09-007940",
@@ -5768,11 +5766,7 @@
      ]
     },
     "system-auth": {
-     "description": "ALMA-09-007830: uncommented lines of /etc/pam.d/system-auth in file order (input.pam_d[\"system-auth\"]): pam_faillock.so preauth before pam_unix.so. Read by ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 and 2 more.",
-     "type": "array",
-     "items": {
-      "type": "string"
-     },
+     "description": "ALMA-09-007830: uncommented lines of /etc/pam.d/system-auth in file order (input.pam_d[\"system-auth\"]): pam_faillock.so preauth before pam_unix.so. Read by ALMA-09-007830, ALMA-09-007940, ALMA-09-008380, ALMA-09-015750, ALMA-09-032140 and 2 more. Accepted: any non-null value (presence).",
      "examples": [
       [
        "auth required pam_env.so",
@@ -5780,6 +5774,7 @@
        "auth sufficient pam_unix.so"
       ]
      ],
+     "x-accepted": "any non-null value (presence)",
      "x-read-by": [
       "ALMA-09-007830",
       "ALMA-09-007940",
@@ -8248,7 +8243,10 @@
      },
      "repo_gpgcheck": {
       "description": "Read by ALMA-09-009920, ALMA-09-010030.",
-      "type": "string",
+      "type": [
+       "null",
+       "string"
+      ],
       "examples": [
        "1"
       ],

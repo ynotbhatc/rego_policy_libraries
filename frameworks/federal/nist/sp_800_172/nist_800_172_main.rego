@@ -68,15 +68,12 @@
 #   coverage:
 #     checks: 144
 #     cited: 140
-#     expected: 137
-#     found: 144
-#     scope: directory
-#     density: over
-#     basis: declared-total
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package nist.sp800_172.main
 
 import rego.v1
@@ -1075,12 +1072,22 @@ family_reports[f] := rep if {
 	}
 }
 
+# A finding that names no control (unknown id, input-contract error, fail-closed line) still makes the report non-compliant, so at
+# least one control is then failed and passed is what remains.
+_failed_floor := min([1, count(violations)])
+
+failed_controls := max([count({id | some id; _ = statements[id]; not id in satisfied}), _failed_floor])
+
+passed_controls := count(statements) - failed_controls
+
 compliance_report := {
 	"framework": "NIST SP 800-172 Revision 3 with SP 800-172A Revision 3 determinations",
 	"standard": "Enhanced Security Requirements for Protecting Controlled Unclassified Information",
 	"source": source,
 	"export_counts": export_counts,
-	"total_controls": 137,
+	"total_controls": count(statements),
+	"passed_controls": passed_controls,
+	"failed_controls": failed_controls,
 	"requirements_total": count(titles),
 	"requirements_attested": count({r | some r; _ = titles[r]; every id in _req_statements(r) { _attested(id) }}),
 	"requirements_satisfied": count(requirements_satisfied),

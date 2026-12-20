@@ -243,7 +243,8 @@ C = [
     fact("11.3", [f"is_boolean({A}.selinux.httpd_t_permissive)"], "apache.selinux.httpd_t_permissive",
          [f"{A}.selinux.httpd_t_permissive == false"], rep("/apache/selinux/httpd_t_permissive", True),
          rm("/apache/selinux/httpd_t_permissive")),
-    fact("11.4", [f"is_array({A}.selinux.enabled_httpd_booleans)", f"is_array({A}.selinux.approved_httpd_booleans)"],
+    fact("11.4", [f"is_array({A}.selinux.enabled_httpd_booleans)", f"is_array({A}.selinux.approved_httpd_booleans)",
+          f"every b in {A}.selinux.enabled_httpd_booleans {{ is_string(b) }}", f"every b in {A}.selinux.approved_httpd_booleans {{ is_string(b) }}"],
          "apache.selinux.{enabled_httpd_booleans,approved_httpd_booleans}",
          [f"every b in {A}.selinux.enabled_httpd_booleans {{ b in _approved_booleans }}"],
          rep("/apache/selinux/enabled_httpd_booleans/-", "httpd_unified"), rm("/apache/selinux/approved_httpd_booleans")),
@@ -464,6 +465,17 @@ default _config_collected := false
 _config_collected if {
 	is_object(input.apache.directives)
 	count(input.apache.directives) > 0
+	every k, vs in input.apache.directives {
+		is_string(k)
+		_directive_value_ok(vs)
+	}
+}
+
+_directive_value_ok(vs) if is_string(vs)
+
+_directive_value_ok(vs) if {
+	is_array(vs)
+	every v in vs { is_string(v) }
 }
 
 default _modules_collected := false
@@ -471,6 +483,7 @@ default _modules_collected := false
 _modules_collected if {
 	is_array(input.apache.modules)
 	count(input.apache.modules) > 0
+	every m in input.apache.modules { is_string(m) }
 }
 
 default _dirs_collected := false
@@ -478,6 +491,7 @@ default _dirs_collected := false
 _dirs_collected if {
 	is_array(input.apache.directories)
 	count(input.apache.directories) > 0
+	every x in input.apache.directories { is_string(x.path) }
 }
 
 # ── directives ───────────────────────────────────────────────────────────────

@@ -355,16 +355,28 @@ default cluster_name := "unknown"
 
 cluster_name := input.cluster_name
 
+# ── Control counts ───────────────────────────────────────────────────────────
+# Each of the 43 controls is one rule on one fact and yields one distinct finding
+# when it is not met, which includes missing or mistyped evidence (only the
+# boolean true meets a control). On empty input passed is 0 and failed is the total.
+
+_total_controls := 43
+
+failed_controls := min([_total_controls, count(violations)])
+
+passed_controls := _total_controls - failed_controls
+
 compliance_report := {
 	"framework": "NSA/CISA Kubernetes Hardening Guidance",
 	"version": "v1.2 (August 2022)",
 	"cluster_name": cluster_name,
 	"assessed_at": assessment_date,
 	"compliant": compliant,
-	"total_controls": 43,
+	"total_controls": _total_controls,
 	"violations": violations,
 	"violation_count": count(violations),
 	"evidence_problems": evidence_problems,
-	"failed_controls": min([43, count(violations)]),
+	"failed_controls": failed_controls,
+	"passed_controls": passed_controls,
 	"section_summary": section_summary,
 }

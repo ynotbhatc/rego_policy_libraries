@@ -18,6 +18,14 @@ package nerc_cip.cip_013
 
 import rego.v1
 
+# A vendor is in scope when it is high or medium criticality, and also when its criticality level is missing or not
+# one of high, medium, low: a row nobody rated may be in scope, so it is judged and not skipped.
+_in_scope(vendor) if not _rated_low(vendor)
+
+# Only the word "low" takes a row out of scope. Asked this way round an absent key counts too: `not vendor.criticality_level in [...]`
+# is undefined, not true, when the key is missing, and the row was skipped.
+_rated_low(vendor) if lower(trim_space(vendor.criticality_level)) == "low"
+
 # fail-closed: these booleans are referenced by the report and must be false, not undefined, without facts
 default cip_senior_manager_approved := false
 
@@ -124,7 +132,7 @@ vendor_risk_assessments_performed if {
 	is_array(input.vendors)
 	violations := [vendor |
 		vendor := input.vendors[_]
-		vendor.criticality_level in ["high", "medium"]
+		_in_scope(vendor)
 		not vendor_risk_assessment_current(vendor)
 	]
 	count(violations) == 0
@@ -191,7 +199,7 @@ vendor_assessments_comprehensive if {
 	is_array(input.vendors)
 	violations := [vendor |
 		vendor := input.vendors[_]
-		vendor.criticality_level in ["high", "medium"]
+		_in_scope(vendor)
 		not vendor_assessment_comprehensive(vendor)
 	]
 	count(violations) == 0
@@ -206,7 +214,7 @@ vendor_contracts_include_security_requirements if {
 	is_array(input.vendors)
 	violations := [vendor |
 		vendor := input.vendors[_]
-		vendor.criticality_level in ["high", "medium"]
+		_in_scope(vendor)
 		not vendor_contract_adequate(vendor)
 	]
 	count(violations) == 0
@@ -278,7 +286,7 @@ dated_evidence contains {
 	"value": object.get(input, ["vendor_risk_assessments", vendor.vendor_id, "completion_date"], null),
 } if {
 	some vendor in input.vendors
-	vendor.criticality_level in ["high", "medium"]
+	_in_scope(vendor)
 	input.vendor_risk_assessments[vendor.vendor_id].completed == true
 }
 

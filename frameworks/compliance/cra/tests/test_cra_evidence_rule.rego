@@ -12,537 +12,435 @@ import rego.v1
 # CRA modules read themselves are under test.
 
 fixtures := {
-	"authorised_representative": {
-		"authorised_representative": {
-			"appointed": true,
-			"contact_in_user_info": true,
-			"mandate_enables_required_tasks": true,
-			"manufacturer_breaching_cra": true,
-			"manufacturer_outside_eu": true,
-			"tasks": {
-				"conformity_assessment_delegated": false,
-				"cooperate_on_cyber_risk_action": true,
-				"essential_requirements_delegated": false,
-				"keeps_declaration_of_conformity": true,
-				"keeps_technical_documentation": true,
-				"mandate_termination_considered": true,
-				"notified_competent_authority": true,
-				"provide_info_on_request": true,
-				"retention_10_years": true,
-			},
-			"written_mandate_in_place": true,
+	"authorised_representative": {"authorised_representative": {
+		"appointed": true,
+		"contact_in_user_info": true,
+		"mandate_enables_required_tasks": true,
+		"manufacturer_breaching_cra": true,
+		"manufacturer_outside_eu": true,
+		"tasks": {
+			"conformity_assessment_delegated": false,
+			"cooperate_on_cyber_risk_action": true,
+			"essential_requirements_delegated": false,
+			"keeps_declaration_of_conformity": true,
+			"keeps_technical_documentation": true,
+			"mandate_termination_considered": true,
+			"notified_competent_authority": true,
+			"provide_info_on_request": true,
+			"retention_10_years": true,
 		},
-	},
-	"conformity_assessment": {
-		"conformity_assessment": {
-			"ce_marking": {
-				"affixed": true,
-				"notified_body_number_included": true,
-				"visible_legible_indelible": true,
-			},
-			"declaration_of_conformity": {
-				"includes_required_elements": true,
-				"prepared": true,
-			},
-			"notified_body": {
-				"engaged": true,
-				"id_number": true,
-			},
-			"procedure_selected": true,
-			"procedure_used": "module_h",
-			"product_class": "important_class_2",
-			"product_placed_on_market": true,
-			"reassessment_on_substantial_modification": true,
+		"written_mandate_in_place": true,
+	}},
+	"conformity_assessment": {"conformity_assessment": {
+		"ce_marking": {
+			"affixed": true,
+			"notified_body_number_included": true,
+			"visible_legible_indelible": true,
 		},
-	},
-	"crypto_evidence": {
-		"cryptography": {
-			"at_rest": {
-				"database_encryption_enabled": true,
-				"disk_encryption_enabled": true,
-			},
-			"ciphers_in_use": ["AES-256-GCM"],
-			"protocols_in_use": ["TLS1.3"],
-			"fips_validated": true,
-			"signing": {
-				"anti_rollback_enforced": true,
-				"hardware_backed_key_storage": true,
-				"in_use": true,
-			},
-		},
-	},
-	"declaration_of_conformity": {
 		"declaration_of_conformity": {
-			"additional_info": {
-				"support_period_stated": true,
-			},
-			"authorised_representative": {
-				"name": true,
-				"postal_address": true,
-				"required": true,
-			},
-			"conformity_statement": {
-				"references_cra": true,
-			},
-			"languages": {
-				"translated_for_member_states": true,
-			},
-			"manufacturer": {
-				"name": true,
-				"postal_address": true,
-			},
-			"notified_body": {
-				"certificate_reference": true,
-				"id_number": true,
-				"involved": true,
-				"name": true,
-			},
-			"object_description": {
-				"sufficient_for_traceability": true,
-			},
-			"product_identification": {
-				"model_id": true,
-				"serial_or_batch": true,
-			},
-			"signature": {
-				"place_and_date": true,
-				"signatory_function": true,
-				"signatory_name": true,
-				"signed_for_manufacturer": true,
-			},
-			"standards": {
-				"harmonised_standards_referenced": true,
-				"standard_dates_versions_included": true,
-			},
-			"statement_of_sole_responsibility": true,
+			"includes_required_elements": true,
+			"prepared": true,
 		},
-	},
-	"distributor_obligations": {
-		"distributor": {
-			"action": {
-				"availability_suspended": true,
-				"manufacturer_informed": true,
-			},
-			"assumed_manufacturer_obligations": true,
-			"cooperation": {
-				"cooperate_on_corrective_action": true,
-				"provide_info_on_request": true,
-			},
-			"corrective_action": {
-				"severity": "high",
-				"taken": true,
-				"withdrawal_or_recall": true,
-			},
-			"handling": {
-				"storage_preserves_compliance": true,
-			},
-			"non_conformity_confirmed": true,
-			"non_conformity_suspected": true,
-			"product_is_imported": true,
-			"product_modified_after_placement": true,
-			"risk_awareness": {
-				"market_surveillance_informed": true,
-				"significant_risk_known": true,
-			},
-			"sold_under_own_brand": true,
-			"verification": {
-				"ce_marking_present": true,
-				"declaration_of_conformity_provided": true,
-				"importer_identification_clear": true,
-				"manufacturer_identification_clear": true,
-				"user_instructions_provided": true,
-			},
+		"notified_body": {
+			"engaged": true,
+			"id_number": true,
 		},
-	},
-	"essential_requirements": {
-		"essential_requirements": {
-			"access_protection": {
-				"authentication_state_of_the_art": true,
-				"identity_access_management": true,
-			},
-			"attack_surface": {
-				"external_interfaces_minimized": true,
-			},
-			"availability": {
-				"dos_protection": true,
-				"essential_functions_preserved": true,
-			},
-			"confidentiality": {
-				"data_at_rest_encrypted": true,
-				"data_in_transit_encrypted": true,
-			},
-			"data_deletion": {
-				"secure_erase_available": true,
-			},
-			"data_minimization": {
-				"only_necessary_data_processed": true,
-			},
-			"default_config": {
-				"allows_reset_to_secure_defaults": true,
-				"secure_out_of_box": true,
-			},
-			"exploitation_mitigation": {
-				"techniques_implemented": true,
-			},
-			"integrity": {
-				"code_signing_enforced": true,
-				"tamper_detection": true,
-			},
-			"logging": {
-				"security_events_recorded": true,
-				"user_can_opt_out": true,
-			},
-			"security_by_design": {
-				"documented_assessment": true,
-				"threat_modeled": true,
-			},
-			"vulnerability_protection": {
-				"automatic_updates_default": true,
-				"security_updates_distinct": true,
-			},
+		"procedure_selected": true,
+		"procedure_used": "module_h",
+		"product_class": "important_class_2",
+		"product_placed_on_market": true,
+		"reassessment_on_substantial_modification": true,
+	}},
+	"crypto_evidence": {"cryptography": {
+		"at_rest": {
+			"database_encryption_enabled": true,
+			"disk_encryption_enabled": true,
 		},
-	},
-	"foss_exclusion": {
-		"foss": {
-			"claimed_exemption": true,
-			"distribution": {
-				"claimant_integrates_into_own_commercial_product": false,
-				"distributed_in_eu_market": false,
-			},
-			"is_open_source_product": true,
-			"not_made_available_in_course_of_commercial_activity": true,
-			"process": {
-				"exemption_basis_documented": true,
-				"exemption_basis_reviewed_annually": true,
-			},
-			"revenue": {
-				"commercial_saas_hosting": false,
-				"license_fees_collected": false,
-				"paid_support_offered": false,
-				"use_conditioned_on_personal_data": false,
-			},
+		"ciphers_in_use": ["AES-256-GCM"],
+		"protocols_in_use": ["TLS1.3"],
+		"fips_validated": true,
+		"signing": {
+			"anti_rollback_enforced": true,
+			"hardware_backed_key_storage": true,
+			"in_use": true,
 		},
-	},
-	"importer_obligations": {
-		"importer": {
-			"assumed_manufacturer_obligations": true,
-			"cooperation": {
-				"cooperate_with_authorities": true,
-				"documentation_available_10_years": true,
-			},
-			"corrective_action": {
-				"severity": "high",
-				"taken_immediately": true,
-				"withdrawal_or_recall_initiated": true,
-			},
-			"handling": {
-				"storage_transport_preserves_compliance": true,
-			},
-			"identification": {
-				"name_on_product": true,
-				"postal_address_on_product": true,
-			},
-			"non_conformity_known": true,
-			"placed_under_own_brand": true,
-			"risk_awareness": {
-				"manufacturer_informed": true,
-				"market_surveillance_informed": true,
-				"product_presents_cyber_risk": true,
-				"significant_risk": true,
-			},
-			"verification": {
-				"ce_marking_present": true,
-				"conformity_assessment_performed": true,
-				"declaration_of_conformity_accompanies_product": true,
-				"technical_documentation_exists": true,
-			},
+	}},
+	"declaration_of_conformity": {"declaration_of_conformity": {
+		"additional_info": {"support_period_stated": true},
+		"authorised_representative": {
+			"name": true,
+			"postal_address": true,
+			"required": true,
 		},
-	},
-	"incident_reporting": {
-		"incident_reporting": {
-			"actively_exploited_vuln_known": true,
-			"affected_users_notified": true,
-			"corrective_measure_available": true,
-			"csirt_coordinator_identified": true,
-			"days_since_corrective_measure_available": 20,
-			"days_since_incident_notification": 40,
-			"early_warning_sent": true,
-			"final_vuln_report_sent": true,
-			"hours_since_aware_of_incident": 80,
-			"hours_since_aware_of_vuln": 80,
-			"incident_early_warning_sent": true,
-			"incident_final_report_sent": true,
-			"incident_notification_sent": true,
-			"mitigation_guidance_provided": true,
-			"notification_machine_readable_where_appropriate": true,
-			"process_documented": true,
-			"process_tested_annually": true,
-			"severe_incident_occurred": true,
-			"users_impacted": true,
-			"vulnerability_notification_sent": true,
-		},
-	},
-	"manufacturer_obligations": {
+		"conformity_statement": {"references_cra": true},
+		"languages": {"translated_for_member_states": true},
 		"manufacturer": {
-			"eol": {
-				"end_of_support_notification_planned": true,
-			},
-			"essential_requirements": {
-				"met": true,
-			},
-			"governance": {
-				"product_security_role_assigned": true,
-			},
-			"market_surveillance": {
-				"cooperation_committed": true,
-			},
-			"reporting": {
-				"process_to_enisa_documented": true,
-			},
-			"risk_assessment": {
-				"in_technical_documentation": true,
-				"performed": true,
-			},
-			"support_period": {
-				"declared": true,
-				"years": 5,
-			},
-			"third_party_components": {
-				"due_diligence_performed": true,
-				"vulnerabilities_monitored": true,
-			},
-			"user_information": {
-				"instructions_provided": true,
-				"security_relevant_info_included": true,
-			},
-			"vulnerability_handling": {
-				"lifetime_coverage": true,
-			},
+			"name": true,
+			"postal_address": true,
 		},
-	},
-	"online_marketplace": {
-		"online_marketplace": {
-			"affected_buyers_notified": true,
-			"authority_takedown_order_actioned": true,
-			"authority_takedown_order_hours_pending": 50,
-			"authority_takedown_order_received": true,
-			"buyers_affected": true,
-			"cooperation": {
-				"with_authorities_documented": true,
-			},
-			"is_marketplace_provider": true,
-			"listing_removed": true,
-			"manufacturer_notified": true,
-			"non_compliant_listing_identified": true,
-			"process_documentation": {
-				"cra_process_documented": true,
-			},
-			"products_offered": {
-				"includes_products_with_digital_elements": true,
-			},
-			"random_checks": {
-				"performed": true,
-				"sample_size_pct": 5,
-			},
-			"reporting_channel": {
-				"exists_for_consumers": true,
-			},
+		"notified_body": {
+			"certificate_reference": true,
+			"id_number": true,
+			"involved": true,
+			"name": true,
+		},
+		"object_description": {"sufficient_for_traceability": true},
+		"product_identification": {
+			"model_id": true,
+			"serial_or_batch": true,
+		},
+		"signature": {
+			"place_and_date": true,
+			"signatory_function": true,
+			"signatory_name": true,
+			"signed_for_manufacturer": true,
+		},
+		"standards": {
+			"harmonised_standards_referenced": true,
+			"standard_dates_versions_included": true,
+		},
+		"statement_of_sole_responsibility": true,
+	}},
+	"distributor_obligations": {"distributor": {
+		"action": {
+			"availability_suspended": true,
+			"manufacturer_informed": true,
+		},
+		"assumed_manufacturer_obligations": true,
+		"cooperation": {
+			"cooperate_on_corrective_action": true,
+			"provide_info_on_request": true,
+		},
+		"corrective_action": {
 			"severity": "high",
-			"single_point_of_contact": {
-				"designated_for_authorities": true,
-				"designated_for_end_users": true,
-			},
-			"trader_due_diligence": {
-				"cra_compliance_attested": true,
-				"identity_verified": true,
-			},
+			"taken": true,
+			"withdrawal_or_recall": true,
 		},
-	},
-	"oss_steward": {
-		"oss_steward": {
-			"actively_exploited_vuln_known": true,
-			"affected_users_informed": true,
-			"can_ensure_corrective_action": true,
-			"cooperation": {
-				"policy_providable_on_reasoned_request": true,
-				"with_market_surveillance": true,
-			},
-			"csirt_coordinator_identified": true,
-			"cvd_policy": {
-				"in_place": true,
-			},
-			"cybersecurity_policy": {
-				"covers_secure_development_practices": true,
-				"covers_vulnerability_handling": true,
-				"documented_verifiably": true,
-				"fosters_voluntary_reporting_and_sharing": true,
-			},
-			"ensures_product_viability": true,
-			"incident_notified": true,
-			"involved_in_development": true,
-			"is_legal_person": true,
-			"not_manufacturer_of_product": true,
-			"oss_product_intended_for_commercial_activities": true,
-			"provides_development_infrastructure": true,
-			"provides_systematic_sustained_support": true,
-			"severe_incident_affecting_provided_infrastructure": true,
-			"vulnerability_notified": true,
-			"vulnerability_reporting_channel": {
-				"exists": true,
-			},
+		"handling": {"storage_preserves_compliance": true},
+		"non_conformity_confirmed": true,
+		"non_conformity_suspected": true,
+		"product_is_imported": true,
+		"product_modified_after_placement": true,
+		"risk_awareness": {
+			"market_surveillance_informed": true,
+			"significant_risk_known": true,
 		},
-	},
-	"substantial_modification": {
-		"substantial_modification": {
-			"assessment_process": {
-				"criteria_published": true,
-				"documented": true,
-				"reviewed_annually": true,
-			},
-			"changes": {
-				"added_network_connectivity": true,
-				"cryptographic_primitive_changed": true,
-				"cryptographic_review_performed": true,
-				"risk_assessment_updated": true,
-				"sbom_changed": true,
-				"sbom_published_after_change": true,
-				"security_relevant": true,
-				"users_notified": true,
-			},
-			"conformity_reassessment": {
-				"performed": true,
-				"scope_appropriate": true,
-			},
-			"declaration_of_conformity_reissued": true,
-			"documentation_updated": true,
-			"modification_classified_substantial": true,
-			"modifier_assumed_manufacturer_obligations": true,
-			"modifier_is_not_original_manufacturer": true,
-			"support_period_recommitted": true,
+		"sold_under_own_brand": true,
+		"verification": {
+			"ce_marking_present": true,
+			"declaration_of_conformity_provided": true,
+			"importer_identification_clear": true,
+			"manufacturer_identification_clear": true,
+			"user_instructions_provided": true,
 		},
-	},
-	"technical_documentation": {
-		"technical_documentation": {
-			"declaration_of_conformity": {
-				"signed": true,
-			},
-			"design": {
-				"architecture_diagram": true,
-				"cybersecurity_controls_mapped": true,
-			},
-			"product": {
-				"classification": "critical",
-			},
-			"product_description": {
-				"documented": true,
-				"intended_purpose": true,
-				"support_period_declared": true,
-			},
-			"retention": {
-				"available_on_request": true,
-				"maintained_10_years": true,
-			},
-			"risk_assessment": {
-				"documented": true,
-				"mitigations_documented": true,
-				"threats_identified": true,
-			},
-			"sbom": {
-				"included": true,
-			},
-			"testing": {
-				"results_documented": true,
-				"third_party_assessment": true,
-			},
-			"vuln_process": {
-				"documented": true,
-			},
+	}},
+	"essential_requirements": {"essential_requirements": {
+		"access_protection": {
+			"authentication_state_of_the_art": true,
+			"identity_access_management": true,
 		},
-	},
-	"user_information": {
+		"attack_surface": {"external_interfaces_minimized": true},
+		"availability": {
+			"dos_protection": true,
+			"essential_functions_preserved": true,
+		},
+		"confidentiality": {
+			"data_at_rest_encrypted": true,
+			"data_in_transit_encrypted": true,
+		},
+		"data_deletion": {"secure_erase_available": true},
+		"data_minimization": {"only_necessary_data_processed": true},
+		"default_config": {
+			"allows_reset_to_secure_defaults": true,
+			"secure_out_of_box": true,
+		},
+		"exploitation_mitigation": {"techniques_implemented": true},
+		"integrity": {
+			"code_signing_enforced": true,
+			"tamper_detection": true,
+		},
+		"logging": {
+			"security_events_recorded": true,
+			"user_can_opt_out": true,
+		},
+		"security_by_design": {
+			"documented_assessment": true,
+			"threat_modeled": true,
+		},
+		"vulnerability_protection": {
+			"automatic_updates_default": true,
+			"security_updates_distinct": true,
+		},
+	}},
+	"foss_exclusion": {"foss": {
+		"claimed_exemption": true,
+		"distribution": {
+			"claimant_integrates_into_own_commercial_product": false,
+			"distributed_in_eu_market": false,
+		},
+		"is_open_source_product": true,
+		"not_made_available_in_course_of_commercial_activity": true,
+		"process": {
+			"exemption_basis_documented": true,
+			"exemption_basis_reviewed_annually": true,
+		},
+		"revenue": {
+			"commercial_saas_hosting": false,
+			"license_fees_collected": false,
+			"paid_support_offered": false,
+			"use_conditioned_on_personal_data": false,
+		},
+	}},
+	"importer_obligations": {"importer": {
+		"assumed_manufacturer_obligations": true,
+		"cooperation": {
+			"cooperate_with_authorities": true,
+			"documentation_available_10_years": true,
+		},
+		"corrective_action": {
+			"severity": "high",
+			"taken_immediately": true,
+			"withdrawal_or_recall_initiated": true,
+		},
+		"handling": {"storage_transport_preserves_compliance": true},
+		"identification": {
+			"name_on_product": true,
+			"postal_address_on_product": true,
+		},
+		"non_conformity_known": true,
+		"placed_under_own_brand": true,
+		"risk_awareness": {
+			"manufacturer_informed": true,
+			"market_surveillance_informed": true,
+			"product_presents_cyber_risk": true,
+			"significant_risk": true,
+		},
+		"verification": {
+			"ce_marking_present": true,
+			"conformity_assessment_performed": true,
+			"declaration_of_conformity_accompanies_product": true,
+			"technical_documentation_exists": true,
+		},
+	}},
+	"incident_reporting": {"incident_reporting": {
+		"actively_exploited_vuln_known": true,
+		"affected_users_notified": true,
+		"corrective_measure_available": true,
+		"csirt_coordinator_identified": true,
+		"days_since_corrective_measure_available": 20,
+		"days_since_incident_notification": 40,
+		"early_warning_sent": true,
+		"final_vuln_report_sent": true,
+		"hours_since_aware_of_incident": 80,
+		"hours_since_aware_of_vuln": 80,
+		"incident_early_warning_sent": true,
+		"incident_final_report_sent": true,
+		"incident_notification_sent": true,
+		"mitigation_guidance_provided": true,
+		"notification_machine_readable_where_appropriate": true,
+		"process_documented": true,
+		"process_tested_annually": true,
+		"severe_incident_occurred": true,
+		"users_impacted": true,
+		"vulnerability_notification_sent": true,
+	}},
+	"manufacturer_obligations": {"manufacturer": {
+		"eol": {"end_of_support_notification_planned": true},
+		"essential_requirements": {"met": true},
+		"governance": {"product_security_role_assigned": true},
+		"market_surveillance": {"cooperation_committed": true},
+		"reporting": {"process_to_enisa_documented": true},
+		"risk_assessment": {
+			"in_technical_documentation": true,
+			"performed": true,
+		},
+		"support_period": {
+			"declared": true,
+			"years": 5,
+		},
+		"third_party_components": {
+			"due_diligence_performed": true,
+			"vulnerabilities_monitored": true,
+		},
 		"user_information": {
-			"cybersecurity_properties": {
-				"described": true,
-			},
-			"decommissioning": {
-				"guidance_provided": true,
-			},
-			"intended_purpose": {
-				"described": true,
-				"security_environment_specified": true,
-			},
-			"languages": {
-				"member_state_languages_covered": true,
-			},
-			"manufacturer": {
-				"contact_for_vulnerability_reports": true,
-				"electronic_contact_provided": true,
-				"name_provided": true,
-				"postal_address_provided": true,
-			},
-			"product_identifier": {
-				"batch_or_serial_provided": true,
-				"type_provided": true,
-				"version_provided": true,
-			},
-			"readability": {
-				"appropriate_for_users": true,
-			},
-			"risks_and_threats": {
-				"documented": true,
-			},
-			"sbom_access": {
-				"disclosed_to_user": true,
-			},
-			"single_point_of_contact": {
-				"published": true,
-			},
-			"support_period": {
-				"disclosed": true,
-				"end_of_support_date_disclosed": true,
-			},
-			"updates": {
-				"access_method_disclosed": true,
-				"installation_instructions": true,
-			},
+			"instructions_provided": true,
+			"security_relevant_info_included": true,
 		},
-	},
-	"vulnerability_handling": {
-		"vulnerability_handling": {
-			"coordinated_disclosure": {
-				"contact_point_provided": true,
-				"policy_published": true,
-			},
-			"disclosure": {
-				"cve_assigned": true,
-				"public_disclosure_after_patch": true,
-			},
-			"mitigation": {
-				"compensating_controls_documented": true,
-			},
-			"remediation": {
-				"process_documented": true,
-				"security_updates_provided_free": true,
-			},
-			"reporting_channel": {
-				"exists": true,
-			},
-			"sbom": {
-				"components_documented": true,
-				"machine_readable_format": true,
-				"maintained": true,
-			},
-			"support_period_years": 5,
-			"testing": {
-				"regular_testing_performed": true,
-				"test_results_reviewed": true,
-			},
-			"update_distribution": {
-				"secure_channel": true,
-				"timely_delivery": true,
-			},
+		"vulnerability_handling": {"lifetime_coverage": true},
+	}},
+	"online_marketplace": {"online_marketplace": {
+		"affected_buyers_notified": true,
+		"authority_takedown_order_actioned": true,
+		"authority_takedown_order_hours_pending": 50,
+		"authority_takedown_order_received": true,
+		"buyers_affected": true,
+		"cooperation": {"with_authorities_documented": true},
+		"is_marketplace_provider": true,
+		"listing_removed": true,
+		"manufacturer_notified": true,
+		"non_compliant_listing_identified": true,
+		"process_documentation": {"cra_process_documented": true},
+		"products_offered": {"includes_products_with_digital_elements": true},
+		"random_checks": {
+			"performed": true,
+			"sample_size_pct": 5,
 		},
-	},
+		"reporting_channel": {"exists_for_consumers": true},
+		"severity": "high",
+		"single_point_of_contact": {
+			"designated_for_authorities": true,
+			"designated_for_end_users": true,
+		},
+		"trader_due_diligence": {
+			"cra_compliance_attested": true,
+			"identity_verified": true,
+		},
+	}},
+	"oss_steward": {"oss_steward": {
+		"actively_exploited_vuln_known": true,
+		"affected_users_informed": true,
+		"can_ensure_corrective_action": true,
+		"cooperation": {
+			"policy_providable_on_reasoned_request": true,
+			"with_market_surveillance": true,
+		},
+		"csirt_coordinator_identified": true,
+		"cvd_policy": {"in_place": true},
+		"cybersecurity_policy": {
+			"covers_secure_development_practices": true,
+			"covers_vulnerability_handling": true,
+			"documented_verifiably": true,
+			"fosters_voluntary_reporting_and_sharing": true,
+		},
+		"ensures_product_viability": true,
+		"incident_notified": true,
+		"involved_in_development": true,
+		"is_legal_person": true,
+		"not_manufacturer_of_product": true,
+		"oss_product_intended_for_commercial_activities": true,
+		"provides_development_infrastructure": true,
+		"provides_systematic_sustained_support": true,
+		"severe_incident_affecting_provided_infrastructure": true,
+		"vulnerability_notified": true,
+		"vulnerability_reporting_channel": {"exists": true},
+	}},
+	"substantial_modification": {"substantial_modification": {
+		"assessment_process": {
+			"criteria_published": true,
+			"documented": true,
+			"reviewed_annually": true,
+		},
+		"changes": {
+			"added_network_connectivity": true,
+			"cryptographic_primitive_changed": true,
+			"cryptographic_review_performed": true,
+			"risk_assessment_updated": true,
+			"sbom_changed": true,
+			"sbom_published_after_change": true,
+			"security_relevant": true,
+			"users_notified": true,
+		},
+		"conformity_reassessment": {
+			"performed": true,
+			"scope_appropriate": true,
+		},
+		"declaration_of_conformity_reissued": true,
+		"documentation_updated": true,
+		"modification_classified_substantial": true,
+		"modifier_assumed_manufacturer_obligations": true,
+		"modifier_is_not_original_manufacturer": true,
+		"support_period_recommitted": true,
+	}},
+	"technical_documentation": {"technical_documentation": {
+		"declaration_of_conformity": {"signed": true},
+		"design": {
+			"architecture_diagram": true,
+			"cybersecurity_controls_mapped": true,
+		},
+		"product": {"classification": "critical"},
+		"product_description": {
+			"documented": true,
+			"intended_purpose": true,
+			"support_period_declared": true,
+		},
+		"retention": {
+			"available_on_request": true,
+			"maintained_10_years": true,
+		},
+		"risk_assessment": {
+			"documented": true,
+			"mitigations_documented": true,
+			"threats_identified": true,
+		},
+		"sbom": {"included": true},
+		"testing": {
+			"results_documented": true,
+			"third_party_assessment": true,
+		},
+		"vuln_process": {"documented": true},
+	}},
+	"user_information": {"user_information": {
+		"cybersecurity_properties": {"described": true},
+		"decommissioning": {"guidance_provided": true},
+		"intended_purpose": {
+			"described": true,
+			"security_environment_specified": true,
+		},
+		"languages": {"member_state_languages_covered": true},
+		"manufacturer": {
+			"contact_for_vulnerability_reports": true,
+			"electronic_contact_provided": true,
+			"name_provided": true,
+			"postal_address_provided": true,
+		},
+		"product_identifier": {
+			"batch_or_serial_provided": true,
+			"type_provided": true,
+			"version_provided": true,
+		},
+		"readability": {"appropriate_for_users": true},
+		"risks_and_threats": {"documented": true},
+		"sbom_access": {"disclosed_to_user": true},
+		"single_point_of_contact": {"published": true},
+		"support_period": {
+			"disclosed": true,
+			"end_of_support_date_disclosed": true,
+		},
+		"updates": {
+			"access_method_disclosed": true,
+			"installation_instructions": true,
+		},
+	}},
+	"vulnerability_handling": {"vulnerability_handling": {
+		"coordinated_disclosure": {
+			"contact_point_provided": true,
+			"policy_published": true,
+		},
+		"disclosure": {
+			"cve_assigned": true,
+			"public_disclosure_after_patch": true,
+		},
+		"mitigation": {"compensating_controls_documented": true},
+		"remediation": {
+			"process_documented": true,
+			"security_updates_provided_free": true,
+		},
+		"reporting_channel": {"exists": true},
+		"sbom": {
+			"components_documented": true,
+			"machine_readable_format": true,
+			"maintained": true,
+		},
+		"support_period_years": 5,
+		"testing": {
+			"regular_testing_performed": true,
+			"test_results_reviewed": true,
+		},
+		"update_distribution": {
+			"secure_channel": true,
+			"timely_delivery": true,
+		},
+	}},
 }
 
 # The three sections the SLSA gate reads (sbom, signing, dependencies) are here because the good-practice checks
@@ -602,20 +500,14 @@ all_pass_input := {
 		},
 	},
 	"declaration_of_conformity": {
-		"additional_info": {
-			"support_period_stated": true,
-		},
+		"additional_info": {"support_period_stated": true},
 		"authorised_representative": {
 			"name": true,
 			"postal_address": true,
 			"required": true,
 		},
-		"conformity_statement": {
-			"references_cra": true,
-		},
-		"languages": {
-			"translated_for_member_states": true,
-		},
+		"conformity_statement": {"references_cra": true},
+		"languages": {"translated_for_member_states": true},
 		"manufacturer": {
 			"name": true,
 			"postal_address": true,
@@ -626,9 +518,7 @@ all_pass_input := {
 			"involved": true,
 			"name": true,
 		},
-		"object_description": {
-			"sufficient_for_traceability": true,
-		},
+		"object_description": {"sufficient_for_traceability": true},
 		"product_identification": {
 			"model_id": true,
 			"serial_or_batch": true,
@@ -661,9 +551,7 @@ all_pass_input := {
 			"taken": true,
 			"withdrawal_or_recall": true,
 		},
-		"handling": {
-			"storage_preserves_compliance": true,
-		},
+		"handling": {"storage_preserves_compliance": true},
 		"non_conformity_confirmed": true,
 		"non_conformity_suspected": true,
 		"product_is_imported": true,
@@ -686,9 +574,7 @@ all_pass_input := {
 			"authentication_state_of_the_art": true,
 			"identity_access_management": true,
 		},
-		"attack_surface": {
-			"external_interfaces_minimized": true,
-		},
+		"attack_surface": {"external_interfaces_minimized": true},
 		"availability": {
 			"dos_protection": true,
 			"essential_functions_preserved": true,
@@ -697,19 +583,13 @@ all_pass_input := {
 			"data_at_rest_encrypted": true,
 			"data_in_transit_encrypted": true,
 		},
-		"data_deletion": {
-			"secure_erase_available": true,
-		},
-		"data_minimization": {
-			"only_necessary_data_processed": true,
-		},
+		"data_deletion": {"secure_erase_available": true},
+		"data_minimization": {"only_necessary_data_processed": true},
 		"default_config": {
 			"allows_reset_to_secure_defaults": true,
 			"secure_out_of_box": true,
 		},
-		"exploitation_mitigation": {
-			"techniques_implemented": true,
-		},
+		"exploitation_mitigation": {"techniques_implemented": true},
 		"integrity": {
 			"code_signing_enforced": true,
 			"tamper_detection": true,
@@ -757,9 +637,7 @@ all_pass_input := {
 			"taken_immediately": true,
 			"withdrawal_or_recall_initiated": true,
 		},
-		"handling": {
-			"storage_transport_preserves_compliance": true,
-		},
+		"handling": {"storage_transport_preserves_compliance": true},
 		"identification": {
 			"name_on_product": true,
 			"postal_address_on_product": true,
@@ -802,21 +680,11 @@ all_pass_input := {
 		"vulnerability_notification_sent": true,
 	},
 	"manufacturer": {
-		"eol": {
-			"end_of_support_notification_planned": true,
-		},
-		"essential_requirements": {
-			"met": true,
-		},
-		"governance": {
-			"product_security_role_assigned": true,
-		},
-		"market_surveillance": {
-			"cooperation_committed": true,
-		},
-		"reporting": {
-			"process_to_enisa_documented": true,
-		},
+		"eol": {"end_of_support_notification_planned": true},
+		"essential_requirements": {"met": true},
+		"governance": {"product_security_role_assigned": true},
+		"market_surveillance": {"cooperation_committed": true},
+		"reporting": {"process_to_enisa_documented": true},
 		"risk_assessment": {
 			"in_technical_documentation": true,
 			"performed": true,
@@ -833,9 +701,7 @@ all_pass_input := {
 			"instructions_provided": true,
 			"security_relevant_info_included": true,
 		},
-		"vulnerability_handling": {
-			"lifetime_coverage": true,
-		},
+		"vulnerability_handling": {"lifetime_coverage": true},
 	},
 	"online_marketplace": {
 		"affected_buyers_notified": true,
@@ -843,26 +709,18 @@ all_pass_input := {
 		"authority_takedown_order_hours_pending": 50,
 		"authority_takedown_order_received": true,
 		"buyers_affected": true,
-		"cooperation": {
-			"with_authorities_documented": true,
-		},
+		"cooperation": {"with_authorities_documented": true},
 		"is_marketplace_provider": true,
 		"listing_removed": true,
 		"manufacturer_notified": true,
 		"non_compliant_listing_identified": true,
-		"process_documentation": {
-			"cra_process_documented": true,
-		},
-		"products_offered": {
-			"includes_products_with_digital_elements": true,
-		},
+		"process_documentation": {"cra_process_documented": true},
+		"products_offered": {"includes_products_with_digital_elements": true},
 		"random_checks": {
 			"performed": true,
 			"sample_size_pct": 5,
 		},
-		"reporting_channel": {
-			"exists_for_consumers": true,
-		},
+		"reporting_channel": {"exists_for_consumers": true},
 		"severity": "high",
 		"single_point_of_contact": {
 			"designated_for_authorities": true,
@@ -882,9 +740,7 @@ all_pass_input := {
 			"with_market_surveillance": true,
 		},
 		"csirt_coordinator_identified": true,
-		"cvd_policy": {
-			"in_place": true,
-		},
+		"cvd_policy": {"in_place": true},
 		"cybersecurity_policy": {
 			"covers_secure_development_practices": true,
 			"covers_vulnerability_handling": true,
@@ -901,9 +757,7 @@ all_pass_input := {
 		"provides_systematic_sustained_support": true,
 		"severe_incident_affecting_provided_infrastructure": true,
 		"vulnerability_notified": true,
-		"vulnerability_reporting_channel": {
-			"exists": true,
-		},
+		"vulnerability_reporting_channel": {"exists": true},
 	},
 	"sbom": {
 		"components": [{"license_declared": "MIT", "name": "a", "purl": "pkg:generic/a@1"}],
@@ -941,16 +795,12 @@ all_pass_input := {
 		"support_period_recommitted": true,
 	},
 	"technical_documentation": {
-		"declaration_of_conformity": {
-			"signed": true,
-		},
+		"declaration_of_conformity": {"signed": true},
 		"design": {
 			"architecture_diagram": true,
 			"cybersecurity_controls_mapped": true,
 		},
-		"product": {
-			"classification": "critical",
-		},
+		"product": {"classification": "critical"},
 		"product_description": {
 			"documented": true,
 			"intended_purpose": true,
@@ -965,31 +815,21 @@ all_pass_input := {
 			"mitigations_documented": true,
 			"threats_identified": true,
 		},
-		"sbom": {
-			"included": true,
-		},
+		"sbom": {"included": true},
 		"testing": {
 			"results_documented": true,
 			"third_party_assessment": true,
 		},
-		"vuln_process": {
-			"documented": true,
-		},
+		"vuln_process": {"documented": true},
 	},
 	"user_information": {
-		"cybersecurity_properties": {
-			"described": true,
-		},
-		"decommissioning": {
-			"guidance_provided": true,
-		},
+		"cybersecurity_properties": {"described": true},
+		"decommissioning": {"guidance_provided": true},
 		"intended_purpose": {
 			"described": true,
 			"security_environment_specified": true,
 		},
-		"languages": {
-			"member_state_languages_covered": true,
-		},
+		"languages": {"member_state_languages_covered": true},
 		"manufacturer": {
 			"contact_for_vulnerability_reports": true,
 			"electronic_contact_provided": true,
@@ -1001,18 +841,10 @@ all_pass_input := {
 			"type_provided": true,
 			"version_provided": true,
 		},
-		"readability": {
-			"appropriate_for_users": true,
-		},
-		"risks_and_threats": {
-			"documented": true,
-		},
-		"sbom_access": {
-			"disclosed_to_user": true,
-		},
-		"single_point_of_contact": {
-			"published": true,
-		},
+		"readability": {"appropriate_for_users": true},
+		"risks_and_threats": {"documented": true},
+		"sbom_access": {"disclosed_to_user": true},
+		"single_point_of_contact": {"published": true},
 		"support_period": {
 			"disclosed": true,
 			"end_of_support_date_disclosed": true,
@@ -1031,16 +863,12 @@ all_pass_input := {
 			"cve_assigned": true,
 			"public_disclosure_after_patch": true,
 		},
-		"mitigation": {
-			"compensating_controls_documented": true,
-		},
+		"mitigation": {"compensating_controls_documented": true},
 		"remediation": {
 			"process_documented": true,
 			"security_updates_provided_free": true,
 		},
-		"reporting_channel": {
-			"exists": true,
-		},
+		"reporting_channel": {"exists": true},
 		"sbom": {
 			"components_documented": true,
 			"machine_readable_format": true,
@@ -1254,7 +1082,10 @@ test_main_string_false_everywhere_fails_like_missing_evidence if {
 	# and tasks.conformity_assessment_delegated share one module, online_marketplace is off once
 	# is_marketplace_provider is unreadable) are reported as notes, outside the count.
 	r.violation_count == 135
-	r.failed_controls == 135
+
+	# 135 findings; the checks a finding stands for are failed too. The 13 left are the 12 that the mocked upstream
+	# modules (SLSA, ISO 27001 cryptography) judge as met, and one vulnerability-handling check
+	r.failed_controls == 181
 	r.good_practice_count == 16
 	r.good_practice_count <= r.good_practice_total
 	r.good_practice_met == false
@@ -1269,7 +1100,11 @@ test_main_empty_input_counts_are_exact if {
 	r.compliant == false
 	r.total_controls == 194
 	r.violation_count == 142
-	r.failed_controls == 142
+
+	# 142 findings stand for 194 checks (a fact that was not sent switches checks on, and is itself one finding):
+	# every check is unassessed, none counts as passed
+	r.failed_controls == 194
+	r.passed_controls == 0
 	r.good_practice_total == 49
 	r.good_practice_count == 22
 	count(r.good_practice_applicability) == 3

@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 16
+#     checks: 18
 #     cited: 8
 #     density: sized
 #     basis: size
@@ -188,6 +188,25 @@ violations contains msg if {
 	some key, ctl in required_lists
 	not is_array(object.get(input_doc, ["sudo", key], null))
 	msg := sprintf("CIS %s: evidence missing — sudo.%s not collected", [ctl, key])
+}
+
+# Evidence each control reads. A control that fails only when a bad value is present counts as passed when the
+# value was never collected, so each control id below gets a finding of its own when a fact it reads is missing
+# (a gated fact only where its gate fact is true). One rule per control and fact, so the paths read stay literal.
+control_facts_violations contains "CIS 5.3.6: evidence missing — sudo.installed not collected" if {
+	_unusable(object.get(input_doc, ["sudo", "installed"], null))
+}
+
+# a fact that was not sent, is null, or holds a null (a list or object with an empty slot) is not evidence
+_unusable(v) if is_null(v)
+
+_unusable(v) if {
+	[_, x] := walk(v)
+	is_null(x)
+}
+
+violations contains msg if {
+	some msg in control_facts_violations
 }
 
 report := {
