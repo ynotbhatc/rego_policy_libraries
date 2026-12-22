@@ -180,6 +180,7 @@ class Module:
         graph = input_refs.rule_graph(self.scan)
         self.graph = {k: {d for d in v if d[1] not in SKIP} for k, v in graph.items() if k[1] not in SKIP}
         self.ids = {}                                  # file -> {stig_id: read paths}
+        self.rule_of = {}                              # file -> {stig_id: name of its finding rule}
         self.pkg = {}
         for f, a in asts.items():
             names = {input_refs._rule_name(r) for r in a.get("rules") or []}
@@ -189,6 +190,7 @@ class Module:
             p = ".".join(input_refs._pkg(a))
             ids = opa('{o.stig_id: n | some n, o in data.%s; startswith(n, "finding_")}' % p, {}, self.files)
             self.pkg[f] = p
+            self.rule_of[f] = ids
             self.ids[f] = {}
             for sid, rule in ids.items():
                 paths = input_refs.reachable_paths(self.scan, self.graph, (tuple(p.split(".")), rule))
@@ -578,12 +580,13 @@ def test_text(m, found, docs):
         sect = m.pkg[f].split(".")[-1]
         out += ["", f"_{sect}_base := {json.dumps(docs[green])}", "", f"_{sect}_cases := ["]
         for pat, damage, sid, n, doc in rows:
-            out.append("\t" + json.dumps({"at": pat, "damage": damage, "rule": sid, "patch": diff(docs[green], doc)}) + ",")
+            out.append("\t" + json.dumps({"at": pat, "damage": damage, "rule": sid, "finding": m.rule_of[f][sid],
+                                           "patch": diff(docs[green], doc)}) + ",")
         out.append("]")
-        for k in range(0, len(rows), SLICE):           # every case evaluates the whole module: short tests, not one long one
+        for k in range(0, len(rows), SLICE):           # each case evaluates the finding of its own rule, not the whole module
             out += ["", f"test_{sect}_unreadable_evidence_is_open_{k // SLICE + 1} if {{", f"\tevery c in array.slice(_{sect}_cases, {k}, {k + SLICE}) {{",
-                    f"\t\tfs := data.{m.pkg[f]}.findings with input as json.patch(_{sect}_base, c.patch)",
-                    '\t\t{x.status | some x in fs; x.stig_id == c.rule} == {"Open"}', "\t}", "}"]
+                    f"\t\tf := data.{m.pkg[f]}._judged(data.{m.pkg[f]}[c.finding]) with input as json.patch(_{sect}_base, c.patch)",
+                    "\t\tf.stig_id == c.rule", '\t\tf.status == "Open"', "\t}", "}"]
     return "\n".join(out) + "\n"
 
 
