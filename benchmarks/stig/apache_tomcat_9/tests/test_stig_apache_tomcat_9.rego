@@ -2406,32 +2406,42 @@ test_differential_67_r_tcat_as_001320 if {
 	{f.status | some f in fs; f.stig_id == "TCAT-AS-001320"} == {"Open"}
 }
 
-test_differential_68_r_tcat_as_001320 if {
+test_differential_68_r_tcat_as_000560 if {
+	fs := data.stig.apache_tomcat_9.core.findings with input as object.union(green_fixture, {"tomcat": {"webapps": ["app", "examples.war"]}})
+	{f.status | some f in fs; f.stig_id == "TCAT-AS-000560"} == {"Open"}
+}
+
+test_differential_69_r_tcat_as_000580 if {
+	fs := data.stig.apache_tomcat_9.core.findings with input as object.union(green_fixture, {"tomcat": {"webapps": ["app", "docs.war"]}})
+	{f.status | some f in fs; f.stig_id == "TCAT-AS-000580"} == {"Open"}
+}
+
+test_differential_70_r_tcat_as_001320 if {
 	fs := data.stig.apache_tomcat_9.core.findings with input as object.union(green_fixture, {"tomcat": {"webapps": [{"name": "manager"}], "manager_web_xml": {"tag": "web-app", "attrs": {}, "text": "", "children": [{"tag": "auth-method", "attrs": {}, "text": "BASIC", "children": []}]}}})
 	{f.status | some f in fs; f.stig_id == "TCAT-AS-001320"} == {"Open"}
 }
 
-test_differential_69_r_tcat_as_000600 if {
+test_differential_71_r_tcat_as_000600 if {
 	fs := data.stig.apache_tomcat_9.core.findings with input as object.union(green_fixture, {"tomcat": {"webapps": [{"name": "manager"}], "server_xml": {"tag": "Server", "attrs": {}, "text": "", "children": []}}})
 	{f.status | some f in fs; f.stig_id == "TCAT-AS-000600"} == {"Open"}
 }
 
-test_differential_70_r_tcat_as_000240 if {
+test_differential_72_r_tcat_as_000240 if {
 	fs := data.stig.apache_tomcat_9.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/tomcat/server_xml/children/1/children/1/children/0/attrs/className", "value": null}])
 	{f.status | some f in fs; f.stig_id == "TCAT-AS-000240"} == {"Open"}
 }
 
-test_differential_71_r_tcat_as_000520 if {
+test_differential_73_r_tcat_as_000520 if {
 	fs := data.stig.apache_tomcat_9.core.findings with input as object.union(green_fixture, {"tomcat": {"web_xml": {"tag": "web-app", "attrs": {}, "text": "", "children": [{"tag": "servlet", "attrs": {}, "text": "", "children": [{"tag": "servlet-name", "attrs": {}, "text": "default", "children": []}, {"tag": "servlet-class", "attrs": {}, "text": "org.apache.catalina.servlets.DefaultServlet", "children": []}, {"tag": "init-param", "attrs": {}, "text": "", "children": [{"tag": "param-name", "attrs": {}, "text": "debug", "children": []}, {"tag": "param-value", "attrs": {}, "text": "0", "children": []}]}, {"tag": "init-param", "attrs": {}, "text": "", "children": [{"tag": "param-name", "attrs": {}, "text": "listings", "children": []}, {"tag": "param-value", "attrs": {}, "text": "false", "children": []}]}, {"tag": "init-param", "attrs": {}, "text": "", "children": [{"tag": "param-name", "attrs": {}, "text": "readonly", "children": []}, {"tag": "param-value", "attrs": {}, "text": "true", "children": []}]}]}, {"tag": "filter", "attrs": {}, "text": "", "children": [{"tag": "filter-name", "attrs": {}, "text": "httpHeaderSecurity", "children": []}, {"tag": "filter-class", "attrs": {}, "text": "org.apache.catalina.filters.HttpHeaderSecurityFilter", "children": []}, {"tag": "init-param", "attrs": {}, "text": "", "children": [{"tag": "param-name", "attrs": {}, "text": "hstsEnabled", "children": []}, {"tag": "param-value", "attrs": {}, "text": "true", "children": []}]}]}, {"tag": "session-config", "attrs": {}, "text": "", "children": [{"tag": "session-timeout", "attrs": {}, "text": "10", "children": []}, {"tag": "cookie-config", "attrs": {}, "text": "", "children": [{"tag": "http-only", "attrs": {}, "text": "true", "children": []}, {"tag": "secure", "attrs": {}, "text": "true", "children": []}]}]}, {"tag": "servlet", "attrs": {}, "text": "", "children": [{"tag": "servlet-class", "attrs": {}, "text": null, "children": []}]}]}}})
 	{f.status | some f in fs; f.stig_id == "TCAT-AS-000520"} == {"Open"}
 }
 
-test_differential_72_r_tcat_as_001050 if {
+test_differential_74_r_tcat_as_001050 if {
 	fs := data.stig.apache_tomcat_9.core.findings with input as object.union(green_fixture, {"host": {"getent_passwd": {"root": ["x", "0", "0", "root", "/root", "/bin/bash"], "tomcat": ["x", "1001", "1001", "Apache Tomcat", "/opt/tomcat", "/usr/sbin/nologin"], "tomcat2": "tomcat"}}})
 	{f.status | some f in fs; f.stig_id == "TCAT-AS-001050"} == {"Open"}
 }
 
-test_differential_73_r_tcat_as_001050 if {
+test_differential_75_r_tcat_as_001050 if {
 	fs := data.stig.apache_tomcat_9.core.findings with input as object.union(green_fixture, {"host": {"getent_passwd": {"root": ["x", "0", "0", "root", "/root", "/bin/bash"], "tomcat": ["x", "1001", "1001", "Apache Tomcat", "/opt/tomcat", "/usr/sbin/nologin"], "tomcat2": ["x", "1003", "1003"]}}})
 	{f.status | some f in fs; f.stig_id == "TCAT-AS-001050"} == {"Open"}
 }

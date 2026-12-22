@@ -414,8 +414,8 @@ _tls13_only(name) if {
 
 # Upstream connections use TLS 1.3 only. proxy_pass is governed by proxy_ssl_protocols and grpc_pass by
 # grpc_ssl_protocols. The NGINX defaults admit TLS 1.2, so a directive that is not set is enough only where every
-# upstream is plainly unencrypted: each value, quotes stripped, starts with the literal http:// (grpc://). A variable or
-# any other form may be a TLS upstream.
+# upstream is plainly unencrypted: each value, quotes stripped, starts with the literal http:// (grpc://), or is a grpc_pass
+# address without a scheme. A variable or any other form may be a TLS upstream.
 default _proxy_protocols_ok := false
 
 _proxy_protocols_ok if {
@@ -427,7 +427,15 @@ _upstream_protocols_ok(_, protocols, _) if _tls13_only(protocols)
 
 _upstream_protocols_ok(pass, protocols, plain) if {
 	count(_dv(protocols)) == 0
-	every v in _dv(pass) { startswith(lower(trim(v, `"'`)), plain) }
+	every v in _dv(pass) { _plain_upstream(pass, v, plain) }
+}
+
+_plain_upstream(_, v, plain) if startswith(lower(trim(v, `"'`)), plain)
+
+# grpc_pass takes an address without a scheme for plaintext gRPC (only grpcs:// is TLS); a variable may be either
+_plain_upstream("grpc_pass", v, _) if {
+	not contains(v, "://")
+	not contains(v, "$")
 }
 
 _nologin_shells := {"/sbin/nologin", "/usr/sbin/nologin", "/bin/nologin", "/bin/false", "/usr/bin/false"}

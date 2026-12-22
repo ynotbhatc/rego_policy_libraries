@@ -275,7 +275,8 @@ GREEN = {"fortigate_config": {
         "settings": {"machine_learning_detection": "enable", "grayware": "enable"},
         "profile": [{"name": "av-default", "feature_set": "proxy", "fortisandbox_mode": "inline",
                      "http": {"outbreak_prevention": "block", "content_disarm": "enable"},
-                     "smtp": {"outbreak_prevention": "block", "content_disarm": "enable"}}],
+                     "smtp": {"outbreak_prevention": "block", "content_disarm": "enable"},
+                     **{k: {"outbreak_prevention": "block"} for k in ("ftp", "imap", "pop3", "mapi", "nntp", "cifs", "ssh")}}],
     },
     "dnsfilter": {"profile": [{"name": "dns-default", "block_botnet": "enable", "log_all_domain": "enable"}]},
     "webfilter": {"profile": [{"name": "web-default", "ftgd_wf": {"filters": [
@@ -338,7 +339,8 @@ package cis_fortinet_fortigate
 #   system.{{dns,ntp,auto_install,password_policy,ha,csf,fortiguard}} : the matching `config system ...` objects
 #   system.autoupdate.schedule      : `config system autoupdate schedule`
 #   system.interface[]              : {{name, role, allowaccess}} (allowaccess a space-separated string or a list)
-#   system.zone[]                   : {{name, intrazone, interface[]}} (interface: the names of the zone's members)
+#   system.zone[]                   : {{name, intrazone, interface[]}} (interface: the zone's members, names or the REST API's
+#                                     [{{"interface-name": ...}}])
 #   system.sdwan                    : {{zone[] {{name}}, members[] {{interface, zone}}}}, when SD-WAN is used: a policy that names
 #                                     a zone or an SD-WAN zone is judged by its member interfaces (4.1.1, 4.3.3)
 #   system.admin[]                  : {{name, trusthosts[]}} (trusthost1..10 values, "0.0.0.0 0.0.0.0" = any)
@@ -349,6 +351,7 @@ package cis_fortinet_fortigate
 #   firewall.local_in_policy[]      : {{policyid, action, virtual_patch}}
 #   ips.sensor[]                    : {{name, scan_botnet_connections}}
 #   antivirus.settings / antivirus.profile[] : profile {{name, feature_set, fortisandbox_mode, <protocol>: {{outbreak_prevention, content_disarm}}}}
+#                                     (every protocol: {{http, ftp, imap, pop3, smtp, mapi, nntp, cifs, ssh}}; one not sent is judged disabled)
 #   dnsfilter.profile[]             : {{name, block_botnet, log_all_domain}}
 #   webfilter.profile[]             : {{name, ftgd_wf.filters[] {{category (FortiGuard id), action}}}}
 #   application.list[]              : {{name, enforce_default_app_port, entries[] {{category[] (FortiGuard ids), action}}}}
@@ -436,13 +439,10 @@ _policy_action(p) := a if {
 	is_string(a)
 }
 
-# The action of an application-list entry. FortiOS leaves default values out of `show`, and the default is block (FortiOS
-# 7.4.6 CLI reference, config application list, config entries: "action ... option - block"); null and anything that
-# is not a string are unreadable.
-_app_entry_action(e) := a if {
-	a := object.get(e, "action", "block")
-	is_string(a)
-}
+# The action of an application-list entry, as the configuration states it. No default is assumed: the FortiOS 7.4
+# CLI reference could not be confirmed to give one, so an entry without its action (collect it with
+# `show full-configuration`), null, or anything that is not a string is unreadable.
+_app_entry_action(e) := e.action if is_string(e.action)
 
 # A policy the checks can judge: its action, and at least one incoming and one outgoing interface (FortiOS requires
 # both). A policy whose outgoing interface cannot be read would otherwise drop out of the policies that face the WAN.
@@ -484,11 +484,30 @@ _sdwan_members := [{"interface": m.interface, "zone": object.get(m, "zone", "vir
 # its members, or a zone with a member that is no collected interface
 _egress(name) := {name} if name in _interface_names
 
+# a zone's members: names (the CLI `set interface "port1" "port2"`, as text or a list) or the REST API's objects
+# [{"interface-name": "port1"}] (interface_name once flattened); an object with neither key, or with both, is unreadable
+_zone_members(v) := _names(v) if is_string(v)
+
+_zone_members(v) := {n | some x in v; n := _zone_member(x)} if {
+	is_array(v)
+	every x in v { _zone_member(x) }
+}
+
+_zone_member(x) := sprintf("%v", [x]) if _name_ok(x)
+
+_zone_member(x) := x[k] if {
+	is_object(x)
+	ks := {k | some k in ["interface-name", "interface_name"]; k in object.keys(x)}
+	count(ks) == 1
+	some k in ks
+	_name_ok(x[k])
+}
+
 _egress(name) := members if {
 	not name in _interface_names
 	some z in input.fortigate_config.system.zone
 	z.name == name
-	members := _names(z.interface)
+	members := _zone_members(z.interface)
 	count(members - _interface_names) == 0
 }
 
@@ -586,10 +605,11 @@ _botnet_block_sensors := {s.name | some s in input.fortigate_config.ips.sensor; 
 
 _av_protocols := {"http", "ftp", "imap", "pop3", "smtp", "mapi", "nntp", "cifs", "ssh"}
 
+# CIS 4.2.3: "for each traffic protocol, set outbreak-prevention block". FortiOS leaves a protocol block out of `show`
+# when every value in it is the default, and the default of outbreak-prevention is disable, so a protocol the profile
+# does not send is judged as not blocked.
 _outbreak_blocked(prof) if {
-	protos := [v | some k, v in prof; k in _av_protocols]
-	count(protos) > 0
-	every v in protos { object.get(v, "outbreak_prevention", "") == "block" }
+	every k in _av_protocols { object.get(object.get(prof, k, {}), "outbreak_prevention", "") == "block" }
 }
 
 _proxy_cdr(prof) if {

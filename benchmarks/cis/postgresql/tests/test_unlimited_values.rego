@@ -21,6 +21,11 @@ test_keepalive_idle_zero_is_the_system_default if {
 	not data.cis.postgresql_13.tcp_keepalives_configured with input as _idle(0)
 	not data.cis.postgresql_14.tcp_keepalives_configured with input as _idle(0)
 	not data.cis.postgresql_15.tcp_keepalives_configured with input as _idle(0)
+	every v in ["13", "14", "15"] {
+		every k in ["tcp_keepalives_interval", "tcp_keepalives_count"] {
+			not data.cis[sprintf("postgresql_%s", [v])].tcp_keepalives_configured with input as json.patch(_idle(600), [{"op": "replace", "path": sprintf("/postgresql/tcp_keepalives/%s", [k]), "value": 0}])
+		}
+	}
 	data.cis.postgresql_13.tcp_keepalives_configured with input as _idle(600)
 	data.cis.postgresql_14.tcp_keepalives_configured with input as _idle(600)
 	data.cis.postgresql_15.tcp_keepalives_configured with input as _idle(600)

@@ -193,14 +193,32 @@ _num(v) := to_number(trim_space(v)) if {
 }
 
 # a sqlnet.ora / listener.ora switch that must not be on: not set, or one of the words Oracle reads as false
-_switch_off(section, name) if not name in object.keys(section)
+_switch_off(section, name) if count(_values_of(section, name)) == 0
 
-_switch_off(section, name) if upper(trim_space(section[name])) in {"FALSE", "OFF", "NO", "0"}
+_switch_off(section, name) if {
+	vs := _values_of(section, name)
+	count(vs) == 1
+	every v in vs {
+		is_string(v)
+		upper(trim_space(v)) in {"FALSE", "OFF", "NO", "0"}
+	}
+}
+
+# every value given under the name, in any spelling of it: sqlnet.ora and listener.ora names are case-insensitive, and
+# two spellings with different values cannot be read as one setting
+_values_of(section, name) := {v | some k, v in section; upper(k) == name}
 
 # ALLOWED_WEAK_CERT_ALGORITHMS lists algorithms (MD5, SHA1): only not set, or NONE, allows none
-_no_weak_algorithms(section) if not "ALLOWED_WEAK_CERT_ALGORITHMS" in object.keys(section)
+_no_weak_algorithms(section) if count(_values_of(section, "ALLOWED_WEAK_CERT_ALGORITHMS")) == 0
 
-_no_weak_algorithms(section) if trim(upper(section.ALLOWED_WEAK_CERT_ALGORITHMS), "() ") == "NONE"
+_no_weak_algorithms(section) if {
+	vs := _values_of(section, "ALLOWED_WEAK_CERT_ALGORITHMS")
+	count(vs) == 1
+	every v in vs {
+		is_string(v)
+		trim(upper(v), "() ") == "NONE"
+	}
+}
 
 # a collected list of grants: each row names what is granted. A row without it would drop out of every check
 _grants_readable(kind) if {

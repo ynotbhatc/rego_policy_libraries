@@ -291,6 +291,10 @@ _admin_user(u) if u in input.host.sudo_privileged_users
 
 _admin_user(u) if u in input.host.group_members.wheel
 
+# a primary group of root (0) or wheel (10, fixed by the RHEL setup package's /etc/group) is membership as well, though
+# `getent group` does not list it
+_admin_user(u) if _int(input.host.getent_passwd[u][2]) in {0, 10}
+
 _dod_dn(dn) if {
 	is_string(dn)
 	regex.match(`(?i)OU\s*=\s*(DoD|DoW)\b`, dn)
@@ -1146,6 +1150,7 @@ r_jbos_as_000230 if {
 	u := input.jboss.process_user
 	is_string(u)
 	_uid(u) > 0
+	_int(input.host.getent_passwd[u][2]) >= 0
 	is_array(input.host.sudo_privileged_users)
 	is_array(input.host.group_members.wheel)
 	not _admin_user(u)

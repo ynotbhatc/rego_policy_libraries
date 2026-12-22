@@ -979,8 +979,10 @@ tcp_keepalives_configured if {
 	tcp_config.tcp_keepalives_idle > 0 # 0 selects the operating system default, usually two hours
 	tcp_config.tcp_keepalives_idle <= 600
 	is_number(tcp_config.tcp_keepalives_interval)
+	tcp_config.tcp_keepalives_interval > 0 # 0 selects the operating system default
 	tcp_config.tcp_keepalives_interval <= 30
 	is_number(tcp_config.tcp_keepalives_count)
+	tcp_config.tcp_keepalives_count > 0 # 0 selects the operating system default
 	tcp_config.tcp_keepalives_count <= 3
 }
 

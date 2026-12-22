@@ -178,6 +178,10 @@ _admin_user(u) if u in input.host.sudo_privileged_users
 
 _admin_user(u) if u in input.host.group_members.wheel
 
+# a primary group of root (0) or wheel (10, fixed by the RHEL setup package's /etc/group) is membership as well, though
+# `getent group` does not list it
+_admin_user(u) if _int(input.host.getent_passwd[u][2]) in {0, 10}
+
 _dod_dn(dn) if {
 	is_string(dn)
 	regex.match(`(?i)OU\s*=\s*(DoD|DoW)\b`, dn)
@@ -326,7 +330,7 @@ JB_RULES.update({
                            "the account that runs JBoss must not have an interactive shell"),
     "JBOS-AS-000225": attest("jboss_console_data_usage_collection_disabled",
                              "the EAP console Settings show \"Enable Data Usage Collection\" unchecked"),
-    "JBOS-AS-000230": ran(fact(["u := input.jboss.process_user", "is_string(u)", "_uid(u) > 0", "is_array(input.host.sudo_privileged_users)",
+    "JBOS-AS-000230": ran(fact(["u := input.jboss.process_user", "is_string(u)", "_uid(u) > 0", "_int(input.host.getent_passwd[u][2]) >= 0", "is_array(input.host.sudo_privileged_users)",
                                 "is_array(input.host.group_members.wheel)", "not _admin_user(u)"],
                                [("jboss", "process_user"), ("host", "getent_passwd"), ("host", "sudo_privileged_users"),
                                 ("host", "group_members", "wheel")], {},
@@ -512,6 +516,9 @@ JB_PROBES = [
     ("JBOS-AS-000210", U({"jboss": {"files": {"mgmt_users_properties": {"mode": "0662", "owner": "jboss", "group": "jboss"}}}}), "Open"),
     ("JBOS-AS-000230", U({"jboss": {"process_user": "root"}}), "Open"),
     ("JBOS-AS-000230", U({"host": {"group_members": {"wheel": ["jboss"]}}}), "Open"),
+    ("JBOS-AS-000230", U({"host": {"getent_passwd": {**GETENT, "jboss": ["x", "1002", "10", "JBoss EAP", "/opt/jboss", "/sbin/nologin"]}}}), "Open"),
+    ("JBOS-AS-000230", U({"host": {"getent_passwd": {**GETENT, "jboss": ["x", "1002", "0", "JBoss EAP", "/opt/jboss", "/sbin/nologin"]}}}), "Open"),
+    ("JBOS-AS-000230", U({"host": {"getent_passwd": {**GETENT, "jboss": ["x", "1002", "staff", "JBoss EAP", "/opt/jboss", "/sbin/nologin"]}}}), "Open"),
     ("JBOS-AS-000230", RM([("collection_status", "sudo_privileged_users")]), "Open"),
     ("JBOS-AS-000240", U({"jboss": {"profiles": {"standalone": PROFILE, "full": {**PROFILE, "jmx_remoting_connector": True}}}}), "Open"),
     ("JBOS-AS-000240", prof(jmx_remoting_connector="false"), "Open"),

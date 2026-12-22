@@ -191,6 +191,13 @@ _jmx_unused if {
 	not _jmx_used
 }
 
+# a web application by its name: the directory, or the archive Tomcat deploys it from (examples.war)
+_webapp(name) if {
+	some w in input.tomcat.webapps
+	is_string(w)
+	trim_suffix(w, ".war") == name
+}
+
 _webapps_listed if {
 	is_array(input.tomcat.webapps)
 	input.collection_status.webapps == "ok"
@@ -472,12 +479,12 @@ TC_RULES.update({
     "TCAT-AS-000550": tfact([f"is_object({SX})", 'every c in _connectors {\n\t\t_not_true(c, "xpoweredBy")\n\t}'],
                             ["server_xml"], {}, {"server_xml": el("Server", {}, [el("Connector", {"xpoweredBy": "true"})])},
                             "no Connector may set xpoweredBy=\"true\""),
-    "TCAT-AS-000560": tfact(["_webapps_listed", f'not "examples" in {T}.webapps'], ["webapps"], {},
+    "TCAT-AS-000560": tfact(["_webapps_listed", 'not _webapp("examples")'], ["webapps"], {},
                             {"webapps": ["manager", "examples"]}, "$CATALINA_BASE/webapps/examples must not exist"),
     "TCAT-AS-000570": tfact([f"{T}.root_webapp_default_content == false"], ["root_webapp_default_content"],
                             {"root_webapp_default_content": False}, {"root_webapp_default_content": True},
                             "the ROOT web application must not hold Tomcat's default application content"),
-    "TCAT-AS-000580": tfact(["_webapps_listed", f'not "docs" in {T}.webapps'], ["webapps"], {},
+    "TCAT-AS-000580": tfact(["_webapps_listed", 'not _webapp("docs")'], ["webapps"], {},
                             {"webapps": ["manager", "docs"]}, "$CATALINA_BASE/webapps/docs must not exist"),
     "TCAT-AS-000590": anyof(tfact(priv_ctx_lines() + ["count(privileged) == 0"], ["context_xml", "app_context_xmls"], {}, {}, ""),
                             R([["is_object(input.tomcat.context_xml)", "is_object(input.tomcat.app_context_xmls)",
@@ -820,6 +827,8 @@ TC_PROBES += [
     ("TCAT-AS-001320", P(_M + (0, "children"), None), "Open"),
     ("TCAT-AS-001320", P(_M + (0, "children", 0, "tag"), None), "Open"),
     ("TCAT-AS-001320", P(_M + (0,), "unreadable"), "Open"),
+    ("TCAT-AS-000560", U({"tomcat": {"webapps": ["app", "examples.war"]}}), "Open"),
+    ("TCAT-AS-000580", U({"tomcat": {"webapps": ["app", "docs.war"]}}), "Open"),
     # a web application list that cannot be read does not show that the manager application is deleted
     ("TCAT-AS-001320", U({"tomcat": {"webapps": [{"name": "manager"}], "manager_web_xml": el("web-app", children=[el("auth-method", text="BASIC")])}}), "Open"),
     ("TCAT-AS-000600", U({"tomcat": {"webapps": [{"name": "manager"}], "server_xml": el("Server")}}), "Open"),

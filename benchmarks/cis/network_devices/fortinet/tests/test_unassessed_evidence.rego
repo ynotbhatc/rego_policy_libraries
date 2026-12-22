@@ -89,10 +89,11 @@ test_application_entry_with_a_block_action_passes_4_5_3 if {
 	not _has(r.violations, "4.5.3")
 }
 
-# FortiOS leaves the default out of `show`, and the default action of an application entry is block
-test_application_entry_without_action_is_a_blocking_entry if {
+# no default action is assumed for an application entry: one sent without its action cannot be judged
+test_application_entry_without_action_is_evidence_missing if {
 	r := data.cis_fortinet_fortigate.compliance_report with input as _with_entry({"category": [9]})
-	every v in r.violations { not startswith(v, "4.5.") }
+	some v in r.violations
+	startswith(v, "4.5.3: evidence missing")
 }
 
 test_application_entry_with_an_unreadable_action_is_evidence_missing if {

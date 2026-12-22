@@ -179,25 +179,48 @@ green := {"fortigate_config": {
 		"scan_botnet_connections": "block",
 	}]},
 	"antivirus": {
-		"settings": {
-			"machine_learning_detection": "enable",
-			"grayware": "enable",
+			"settings": {
+				"machine_learning_detection": "enable",
+				"grayware": "enable",
+			},
+			"profile": [
+				{
+					"name": "av-default",
+					"feature_set": "proxy",
+					"fortisandbox_mode": "inline",
+					"http": {
+						"outbreak_prevention": "block",
+						"content_disarm": "enable",
+					},
+					"smtp": {
+						"outbreak_prevention": "block",
+						"content_disarm": "enable",
+					},
+					"ftp": {
+						"outbreak_prevention": "block",
+					},
+					"imap": {
+						"outbreak_prevention": "block",
+					},
+					"pop3": {
+						"outbreak_prevention": "block",
+					},
+					"mapi": {
+						"outbreak_prevention": "block",
+					},
+					"nntp": {
+						"outbreak_prevention": "block",
+					},
+					"cifs": {
+						"outbreak_prevention": "block",
+					},
+					"ssh": {
+						"outbreak_prevention": "block",
+					},
+				},
+			],
 		},
-		"profile": [{
-			"name": "av-default",
-			"feature_set": "proxy",
-			"fortisandbox_mode": "inline",
-			"http": {
-				"outbreak_prevention": "block",
-				"content_disarm": "enable",
-			},
-			"smtp": {
-				"outbreak_prevention": "block",
-				"content_disarm": "enable",
-			},
-		}],
-	},
-	"dnsfilter": {"profile": [{
+		"dnsfilter": {"profile": [{
 		"name": "dns-default",
 		"block_botnet": "enable",
 		"log_all_domain": "enable",

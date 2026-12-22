@@ -31,6 +31,9 @@ _bad := [
 	["2.2.3", [{"op": "add", "path": "/oracle/sqlnet/ALLOWED_WEAK_CERT_ALGORITHMS", "value": "TRUE"}]],
 	["2.2.3", [{"op": "add", "path": "/oracle/sqlnet/ALLOWED_WEAK_CERT_ALGORITHMS", "value": ""}]],
 	["2.2.3", [{"op": "add", "path": "/oracle/sqlnet/ALLOWED_WEAK_CERT_ALGORITHMS", "value": null}]],
+	["2.2.1", [{"op": "add", "path": "/oracle/sqlnet/accept_md5_certs", "value": "TRUE"}]],
+	["2.2.3", [{"op": "add", "path": "/oracle/sqlnet/allowed_weak_cert_algorithms", "value": "(MD5)"}]],
+	["2.2.1", [{"op": "add", "path": "/oracle/sqlnet/Accept_MD5_Certs", "value": "TRUE"}]],
 ]
 
 # valid forms that must keep passing: [what it is, JSON patch]
@@ -38,6 +41,7 @@ _good := [
 	["no weak algorithms, as the benchmark sets it", [{"op": "add", "path": "/oracle/sqlnet/ALLOWED_WEAK_CERT_ALGORITHMS", "value": "(NONE)"}]],
 	["a limit as a number", [{"op": "replace", "path": "/oracle/profiles/ORA_STIG_PROFILE/FAILED_LOGIN_ATTEMPTS", "value": 3}]],
 	["the MD5 switch not set", [{"op": "remove", "path": "/oracle/sqlnet/ACCEPT_MD5_CERTS"}]],
+	["the switch in lower case", [{"op": "remove", "path": "/oracle/sqlnet/ACCEPT_MD5_CERTS"}, {"op": "add", "path": "/oracle/sqlnet/accept_md5_certs", "value": "false"}]],
 ]
 
 _violations(patch) := vs if {

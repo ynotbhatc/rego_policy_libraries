@@ -126,6 +126,7 @@ _core_cases := [
 	{"at": "tomcat.webapps[]", "damage": "blank", "rule": "TCAT-AS-000010", "finding": "finding_r_tcat_as_000010", "patch": [{"op": "add", "path": "/tomcat/webapps/-", "value": ""}]},
 	{"at": "tomcat.webapps[]", "damage": "empty object", "rule": "TCAT-AS-000010", "finding": "finding_r_tcat_as_000010", "patch": [{"op": "add", "path": "/tomcat/webapps/-", "value": {}}]},
 	{"at": "tomcat.webapps[]", "damage": "in a list", "rule": "TCAT-AS-000010", "finding": "finding_r_tcat_as_000010", "patch": [{"op": "replace", "path": "/tomcat/webapps", "value": [["manager", "app"]]}]},
+	{"at": "tomcat.webapps[]", "damage": "in an object", "rule": "TCAT-AS-000560", "finding": "finding_r_tcat_as_000560", "patch": [{"op": "replace", "path": "/tomcat/webapps/0", "value": {"name": "manager"}}]},
 	{"at": "tomcat.webapps[]", "damage": "null", "rule": "TCAT-AS-000010", "finding": "finding_r_tcat_as_000010", "patch": [{"op": "add", "path": "/tomcat/webapps/-", "value": null}]},
 	{"at": "tomcat.webapps[]", "damage": "number", "rule": "TCAT-AS-000010", "finding": "finding_r_tcat_as_000010", "patch": [{"op": "add", "path": "/tomcat/webapps/-", "value": 7}]},
 	{"at": "tomcat.webapps[]", "damage": "object", "rule": "TCAT-AS-000010", "finding": "finding_r_tcat_as_000010", "patch": [{"op": "add", "path": "/tomcat/webapps/-", "value": {"name": "zz_unreadable"}}]},

@@ -17,6 +17,7 @@ _bad := [
 	["4.1.4", [{"op": "remove", "path": "/nginx/directives/proxy_ssl_protocols"}, {"op": "add", "path": "/nginx/directives/proxy_pass", "value": ["$upstream"]}]],
 	["4.1.4", [{"op": "remove", "path": "/nginx/directives/proxy_ssl_protocols"}, {"op": "add", "path": "/nginx/directives/proxy_pass", "value": ["\"https://backend\""]}]],
 	["4.1.4", [{"op": "remove", "path": "/nginx/directives/proxy_ssl_protocols"}, {"op": "add", "path": "/nginx/directives/proxy_pass", "value": ["http://a", "https://b"]}]],
+	["4.1.4", [{"op": "add", "path": "/nginx/directives/grpc_pass", "value": ["$backend"]}]],
 	["4.1.7", [{"op": "replace", "path": "/nginx/directives/resolver", "value": [""]}]],
 	["4.1.7", [{"op": "replace", "path": "/nginx/directives/ssl_trusted_certificate", "value": [""]}]],
 	["4.1.9", [{"op": "replace", "path": "/nginx/directives/proxy_ssl_certificate", "value": [""]}]],
@@ -28,6 +29,7 @@ _bad := [
 # valid forms that must keep passing: [what it is, JSON patch]
 _good := [
 	["plain upstreams need no TLS protocols", [{"op": "remove", "path": "/nginx/directives/proxy_ssl_protocols"}, {"op": "add", "path": "/nginx/directives/proxy_pass", "value": ["http://a", "'http://b'"]}]],
+	["plaintext gRPC to an address", [{"op": "add", "path": "/nginx/directives/grpc_pass", "value": ["127.0.0.1:9000"]}]],
 	["grpc over TLS 1.3", [{"op": "add", "path": "/nginx/directives/grpc_pass", "value": ["grpcs://b"]}, {"op": "add", "path": "/nginx/directives/grpc_ssl_protocols", "value": ["TLSv1.3"]}]],
 	["size with a unit", [{"op": "replace", "path": "/nginx/directives/client_max_body_size", "value": ["10M"]}]],
 ]

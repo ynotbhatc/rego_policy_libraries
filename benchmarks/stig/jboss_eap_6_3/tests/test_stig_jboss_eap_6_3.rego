@@ -1511,166 +1511,181 @@ test_differential_25_r_jbos_as_000230 if {
 }
 
 test_differential_26_r_jbos_as_000230 if {
+	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"host": {"getent_passwd": {"root": ["x", "0", "0", "root", "/root", "/bin/bash"], "jboss": ["x", "1002", "10", "JBoss EAP", "/opt/jboss", "/sbin/nologin"]}}})
+	{f.status | some f in fs; f.stig_id == "JBOS-AS-000230"} == {"Open"}
+}
+
+test_differential_27_r_jbos_as_000230 if {
+	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"host": {"getent_passwd": {"root": ["x", "0", "0", "root", "/root", "/bin/bash"], "jboss": ["x", "1002", "0", "JBoss EAP", "/opt/jboss", "/sbin/nologin"]}}})
+	{f.status | some f in fs; f.stig_id == "JBOS-AS-000230"} == {"Open"}
+}
+
+test_differential_28_r_jbos_as_000230 if {
+	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"host": {"getent_passwd": {"root": ["x", "0", "0", "root", "/root", "/bin/bash"], "jboss": ["x", "1002", "staff", "JBoss EAP", "/opt/jboss", "/sbin/nologin"]}}})
+	{f.status | some f in fs; f.stig_id == "JBOS-AS-000230"} == {"Open"}
+}
+
+test_differential_29_r_jbos_as_000230 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as json.remove(green_fixture, [["collection_status", "sudo_privileged_users"]])
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000230"} == {"Open"}
 }
 
-test_differential_27_r_jbos_as_000240 if {
+test_differential_30_r_jbos_as_000240 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"profiles": {"standalone": {"web_connectors": {"https": {"scheme": "https", "ssl": {"protocol": "TLSv1.2", "cipher_suite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_RSA_WITH_AES_256_CBC_SHA256"}}}, "jmx_remoting_connector": false, "root_logger_level": "INFO", "syslog_handlers": ["SYSLOG"], "periodic_rotating_file_handlers": ["FILE"]}, "full": {"web_connectors": {"https": {"scheme": "https", "ssl": {"protocol": "TLSv1.2", "cipher_suite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_RSA_WITH_AES_256_CBC_SHA256"}}}, "jmx_remoting_connector": true, "root_logger_level": "INFO", "syslog_handlers": ["SYSLOG"], "periodic_rotating_file_handlers": ["FILE"]}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000240"} == {"Open"}
 }
 
-test_differential_28_r_jbos_as_000240 if {
+test_differential_31_r_jbos_as_000240 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"profiles": {"standalone": {"web_connectors": {"https": {"scheme": "https", "ssl": {"protocol": "TLSv1.2", "cipher_suite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_RSA_WITH_AES_256_CBC_SHA256"}}}, "jmx_remoting_connector": "false", "root_logger_level": "INFO", "syslog_handlers": ["SYSLOG"], "periodic_rotating_file_handlers": ["FILE"]}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000240"} == {"Open"}
 }
 
-test_differential_29_r_jbos_as_000285 if {
+test_differential_32_r_jbos_as_000285 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"process_args": ["/usr/bin/java", "-b", "192.0.2.40", "-Djboss.bind.address.management=192.0.2.41"]}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000285"} == {"Not_a_Finding"}
 }
 
-test_differential_30_r_jbos_as_000285 if {
+test_differential_33_r_jbos_as_000285 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"attest": {"jboss_mgmt_address_access_restricted": false}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000285"} == {"Open"}
 }
 
-test_differential_31_r_jbos_as_000355 if {
+test_differential_34_r_jbos_as_000355 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"process_args": ["/usr/bin/java", "-b=192.0.2.40", "-bmanagement", "192.0.2.41", "-Djboss.bind.address=192.0.2.42"]}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000355"} == {"Open"}
 }
 
-test_differential_32_r_jbos_as_000355 if {
+test_differential_35_r_jbos_as_000355 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"process_args": ["/usr/bin/java", "-b=192.0.2.40", "-bmanagement=192.0.2.41"]}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000355"} == {"Not_a_Finding"}
 }
 
-test_differential_33_r_jbos_as_000305 if {
+test_differential_36_r_jbos_as_000305 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"management": {"security_realms": {"LdapRealm2": {"authentication": {"ldap": {"allow-empty-passwords": true}}}}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000305"} == {"Open"}
 }
 
-test_differential_34_r_jbos_as_000310 if {
+test_differential_37_r_jbos_as_000310 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"management": {"ldap_connections": {"ldap_connection": {"url": "ldap://ldap.example.com:636"}}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000310"} == {"Not_a_Finding"}
 }
 
-test_differential_35_r_jbos_as_000310 if {
+test_differential_38_r_jbos_as_000310 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"ldap_outbound_bindings": [{"name": "ldap_connection", "host": "ldap.example.com", "port": 389}]}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000310"} == {"Open"}
 }
 
-test_differential_36_r_jbos_as_000310 if {
+test_differential_39_r_jbos_as_000310 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as json.remove(green_fixture, [["jboss", "management", "ldap_connections", "ldap_connection"]])
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000310"} == {"Open"}
 }
 
-test_differential_37_r_jbos_as_000400 if {
+test_differential_40_r_jbos_as_000400 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"files": {"home": {"mode": "0751", "owner": "jboss", "group": "jboss"}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000400"} == {"Not_a_Finding"}
 }
 
-test_differential_38_r_jbos_as_000400 if {
+test_differential_41_r_jbos_as_000400 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"files": {"home": {"mode": "0754", "owner": "jboss", "group": "jboss"}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000400"} == {"Open"}
 }
 
-test_differential_39_r_jbos_as_000470 if {
+test_differential_42_r_jbos_as_000470 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"launch_type": "DOMAIN", "is_domain_controller": false, "management": {"interfaces": {"http-interface": {"console-enabled": true}}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000470"} == {"Open"}
 }
 
-test_differential_40_r_jbos_as_000545 if {
+test_differential_43_r_jbos_as_000545 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"deployment_scanners": {"default": {"scan-enabled": "false"}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000545"} == {"Open"}
 }
 
-test_differential_41_r_jbos_as_000545 if {
+test_differential_44_r_jbos_as_000545 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"deployment_scanners": {}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000545"} == {"Not_a_Finding"}
 }
 
-test_differential_42_r_jbos_as_000625 if {
+test_differential_45_r_jbos_as_000625 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"cacerts": [{"subject": "CN=DoD Root CA 3, OU=PKI, OU=DoD, O=U.S. Government, C=US", "issuer": "CN=DoD Root CA 3, OU=PKI, OU=DoD, O=Example Corp, C=US"}]}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000625"} == {"Open"}
 }
 
-test_differential_43_r_jbos_as_000650 if {
+test_differential_46_r_jbos_as_000650 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"profiles": {"standalone": {"web_connectors": {"https": {"scheme": "https", "ssl": {"protocol": "TLSv1.2,TLSv1.3", "cipher_suite": "TLS_RSA_WITH_AES_128_GCM_SHA256"}}}, "jmx_remoting_connector": false, "root_logger_level": "INFO", "syslog_handlers": ["SYSLOG"], "periodic_rotating_file_handlers": ["FILE"]}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000650"} == {"Not_a_Finding"}
 }
 
-test_differential_44_r_jbos_as_000650 if {
+test_differential_47_r_jbos_as_000650 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"profiles": {"standalone": {"web_connectors": {"https": {"scheme": "https", "ssl": {"protocol": "SSLv3", "cipher_suite": "TLS_RSA_WITH_AES_128_GCM_SHA256"}}}, "jmx_remoting_connector": false, "root_logger_level": "INFO", "syslog_handlers": ["SYSLOG"], "periodic_rotating_file_handlers": ["FILE"]}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000650"} == {"Open"}
 }
 
-test_differential_45_r_jbos_as_000655 if {
+test_differential_48_r_jbos_as_000655 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"profiles": {"standalone": {"web_connectors": {"https": {"scheme": "https", "ssl": {"protocol": "TLSv1.2", "cipher_suite": ""}}}, "jmx_remoting_connector": false, "root_logger_level": "INFO", "syslog_handlers": ["SYSLOG"], "periodic_rotating_file_handlers": ["FILE"]}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000655"} == {"Open"}
 }
 
-test_differential_46_r_jbos_as_000735 if {
+test_differential_49_r_jbos_as_000735 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"profiles": {"standalone": {"web_connectors": {"https": {"scheme": "https", "ssl": {"protocol": "TLSv1.2", "cipher_suite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_RSA_WITH_AES_256_CBC_SHA256"}}}, "jmx_remoting_connector": false, "root_logger_level": "INFO", "syslog_handlers": [], "periodic_rotating_file_handlers": ["FILE"]}}}, "attest": {"jboss_rotated_logs_transferred_weekly": false}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000735"} == {"Open"}
 }
 
-test_differential_47_r_jbos_as_000505 if {
+test_differential_50_r_jbos_as_000505 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/jboss/profiles/standalone/syslog_handlers", "value": "unreadable"}])
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000505"} == {"Open"}
 }
 
-test_differential_48_r_jbos_as_000505 if {
+test_differential_51_r_jbos_as_000505 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/jboss/profiles/standalone/syslog_handlers", "value": {"0": "SYSLOG"}}])
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000505"} == {"Open"}
 }
 
-test_differential_49_r_jbos_as_000235 if {
+test_differential_52_r_jbos_as_000235 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/jboss/home_entries/0", "value": ""}])
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000235"} == {"Open"}
 }
 
-test_differential_50_r_jbos_as_000285 if {
+test_differential_53_r_jbos_as_000285 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/jboss/process_args/0", "value": ""}])
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000285"} == {"Open"}
 }
 
-test_differential_51_r_jbos_as_000230 if {
+test_differential_54_r_jbos_as_000230 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/host/sudo_privileged_users/0", "value": ""}])
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000230"} == {"Open"}
 }
 
-test_differential_52_r_jbos_as_000230 if {
+test_differential_55_r_jbos_as_000230 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/host/group_members/wheel", "value": [{"name": "jboss"}]}])
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000230"} == {"Open"}
 }
 
-test_differential_53_r_jbos_as_000230 if {
+test_differential_56_r_jbos_as_000230 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as json.patch(green_fixture, [{"op": "replace", "path": "/host/group_members/wheel", "value": [""]}])
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000230"} == {"Open"}
 }
 
-test_differential_54_r_jbos_as_000075 if {
+test_differential_57_r_jbos_as_000075 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"management": {"interfaces": {"other-interface": "unreadable"}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000075"} == {"Open"}
 }
 
-test_differential_55_r_jbos_as_000305 if {
+test_differential_58_r_jbos_as_000305 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"management": {"security_realms": {"OtherRealm": "unreadable"}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000305"} == {"Open"}
 }
 
-test_differential_56_r_jbos_as_000305 if {
+test_differential_59_r_jbos_as_000305 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"management": {"security_realms": {"OtherRealm": {"authentication": "unreadable"}}}}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000305"} == {"Open"}
 }
 
-test_differential_57_r_jbos_as_000285 if {
+test_differential_60_r_jbos_as_000285 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"process_args": ["-bmanagement", "127.0.0.1"]}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000285"} == {"Not_a_Finding"}
 }
 
-test_differential_58_r_jbos_as_000285 if {
+test_differential_61_r_jbos_as_000285 if {
 	fs := data.stig.jboss_eap_6_3.core.findings with input as object.union(green_fixture, {"jboss": {"process_args": ["-bmanagement", "127.0.0.1", {"arg": "-b=0.0.0.0"}]}})
 	{f.status | some f in fs; f.stig_id == "JBOS-AS-000285"} == {"Open"}
 }

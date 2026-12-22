@@ -32,11 +32,22 @@ _bad := [
 	["2.4.2", [{"op": "replace", "path": "/fortigate_config/system/admin/0/trusthosts", "value": {"0": "10.0.0.0 255.255.255.0"}}]],
 	["2.5.3", [{"op": "replace", "path": "/fortigate_config/system/ha/ha_mgmt_interfaces", "value": "unreadable"}]],
 	["2.5.3", [{"op": "replace", "path": "/fortigate_config/system/ha/ha_mgmt_interfaces", "value": {"interface": "port8"}}]],
+	["4.2.3", [{"op": "remove", "path": "/fortigate_config/antivirus/profile/0/http"}]],
+	["4.2.3", [{"op": "remove", "path": "/fortigate_config/antivirus/profile/0/ftp"}]],
+	["4.2.3", [{"op": "remove", "path": "/fortigate_config/antivirus/profile/0/ssh"}]],
+	["4.2.3", [{"op": "replace", "path": "/fortigate_config/antivirus/profile/0/cifs", "value": {}}]],
+	["4.5.1", [{"op": "remove", "path": "/fortigate_config/application/list/0/entries/0/action"}]],
+	["4.5.1", [{"op": "replace", "path": "/fortigate_config/application/list/0/entries/0/action", "value": null}]],
+	["4.3.3", [{"op": "remove", "path": "/fortigate_config/firewall/policy/0/dnsfilter_profile"}, {"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["outside"]}, {"op": "add", "path": "/fortigate_config/system/zone/-", "value": {"name": "outside", "intrazone": "deny", "interface": [{"interface-name": "wan1"}]}}]],
+	["4.1.1", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["outside"]}, {"op": "add", "path": "/fortigate_config/system/zone/-", "value": {"name": "outside", "intrazone": "deny", "interface": [{"interface-name": "wan1", "interface_name": "port99"}]}}]],
+	["4.1.1", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["outside"]}, {"op": "add", "path": "/fortigate_config/system/zone/-", "value": {"name": "outside", "intrazone": "deny", "interface": [{"name": "wan1"}]}}]],
 ]
 
 # valid forms that must keep passing: [what it is, JSON patch]
 _good := [
 	["a zone with a WAN member, judged and met", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["outside"]}, {"op": "add", "path": "/fortigate_config/system/zone/-", "value": {"name": "outside", "intrazone": "deny", "interface": ["wan1"]}}]],
+	["a zone in the REST API's shape, judged and met", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["outside"]}, {"op": "add", "path": "/fortigate_config/system/zone/-", "value": {"name": "outside", "intrazone": "deny", "interface": [{"interface-name": "wan1"}]}}]],
+	["a zone in the flattened shape, judged and met", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["outside"]}, {"op": "add", "path": "/fortigate_config/system/zone/-", "value": {"name": "outside", "intrazone": "deny", "interface": [{"interface_name": "wan1"}]}}]],
 	["an SD-WAN zone, judged and met", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/dstintf", "value": ["sdw"]}, {"op": "add", "path": "/fortigate_config/system/sdwan", "value": {"zone": [{"name": "sdw"}], "members": [{"interface": "wan1", "zone": "sdw"}]}}]],
 	["a zone without a WAN member needs no WAN profile", [{"op": "add", "path": "/fortigate_config/system/zone/-", "value": {"name": "inside", "intrazone": "deny", "interface": ["mgmt"]}}, {"op": "add", "path": "/fortigate_config/firewall/policy/-", "value": {"policyid": 90, "srcintf": ["mgmt"], "dstintf": ["inside"], "action": "accept", "service": ["HTTPS"], "logtraffic": "all", "av_profile": "av-default", "ips_sensor": "other", "application_list": "app-default"}}]],
 	["services as one text", [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/service", "value": "HTTPS DNS"}]],

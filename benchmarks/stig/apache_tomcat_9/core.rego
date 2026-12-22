@@ -305,6 +305,13 @@ _jmx_unused if {
 	not _jmx_used
 }
 
+# a web application by its name: the directory, or the archive Tomcat deploys it from (examples.war)
+_webapp(name) if {
+	some w in input.tomcat.webapps
+	is_string(w)
+	trim_suffix(w, ".war") == name
+}
+
 _webapps_listed if {
 	is_array(input.tomcat.webapps)
 	input.collection_status.webapps == "ok"
@@ -1376,7 +1383,7 @@ default r_tcat_as_000560 := false
 r_tcat_as_000560 if {
 	count(missing_r_tcat_as_000560) == 0
 	_webapps_listed
-	not "examples" in input.tomcat.webapps
+	not _webapp("examples")
 }
 
 status_r_tcat_as_000560 := "Not_a_Finding" if r_tcat_as_000560
@@ -1437,7 +1444,7 @@ default r_tcat_as_000580 := false
 r_tcat_as_000580 if {
 	count(missing_r_tcat_as_000580) == 0
 	_webapps_listed
-	not "docs" in input.tomcat.webapps
+	not _webapp("docs")
 }
 
 status_r_tcat_as_000580 := "Not_a_Finding" if r_tcat_as_000580
