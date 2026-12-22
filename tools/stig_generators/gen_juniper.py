@@ -975,7 +975,12 @@ def stale(key):
         text = f.read()
     before, after = HELPERS.split(SH.MARK)
     parts = {"the gate": before, "the shared helpers": after, "_read_shapes": SH.emit(SH.derive(text))}
-    return [n for n, t in parts.items() if rego_fmt(t) not in text]
+    return [n for n, t in parts.items() if _layout_free(rego_fmt(t)) not in _layout_free(text)]
+
+
+def _layout_free(text):
+    """text without the layout opa fmt chooses: OPA 1.10.0 and 1.23.2 break short collections differently"""
+    return re.sub(r",(?=[}\]])", "", re.sub(r"\s+", "", text))
 
 
 if __name__ == "__main__":
