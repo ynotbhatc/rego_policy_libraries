@@ -10,7 +10,8 @@ This library is written for, and tested against, **Open Policy Agent** and **Ent
 CI runs `opa check --strict` and the full test suite on two releases
 (`.github/workflows/opa-test.yml`): **v1.10.0**, the oldest supported release, and **v1.23.2**, the newest stable
 release as of 2026-12-09. Every push to main runs both and both must pass, with the same test count;
-pull requests run the full suite on v1.23.2 and a parse and type check (`opa check`) on v1.10.0. A weekly job also runs the
+pull requests run the full suite on v1.23.2 and a parse and type check (`opa check`) on v1.10.0. The bad-input
+harness runs on v1.23.2 for pull requests and merges, and on v1.10.0 in the weekly run only. A weekly job also runs the
 strict check and the full suite on whatever OPA release is newest that day, so a change in a new
 OPA shows up within a week; it does not gate pull requests. The GHCR bundle, the exports
 check and the release assets are built with v1.23.2; a bundle built that way was loaded and queried on v1.10.0
