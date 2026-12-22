@@ -19,14 +19,14 @@
 #   source: aac
 #   domains: [supply-chain]
 #   coverage:
-#     checks: 48
+#     checks: 53
 #     cited: 4
 #     density: gate
 #     basis: role
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: n/a
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package supply_chain.slsa_governance
 
 # Software Supply Chain Security — SLSA Framework Governance
@@ -333,37 +333,61 @@ violations contains "SBOM: SBOM format not recognized (expected SPDX-2.x or Cycl
 
 violations contains "SBOM: SBOM contains no components (empty bill of materials)" if {
 	_slsa_true(["sbom", "present"])
-	count(object.get(_input, ["sbom", "components"], [])) == 0
+	object.get(_input, ["sbom", "components"], null) in {null, []}
+}
+
+# a fact that is stated as text: null, "" and any other type state nothing
+_slsa_text(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+_slsa_name(o) := o.name if {
+	_slsa_text(o.name)
+} else := "<unnamed>"
+
+violations contains sprintf("SBOM: evidence invalid - input.sbom.components is not an array of objects (got %s)", [_slsa_rows_problem(rows)]) if {
+	_slsa_true(["sbom", "present"])
+	rows := object.get(_input, ["sbom", "components"], null)
+	rows != null
+}
+
+# what is wrong with a list whose rows must be objects; undefined when nothing is
+_slsa_rows_problem(rows) := type_name(rows) if {
+	not is_array(rows)
+} else := sprintf("a row that is %s", [type_name(bad[0])]) if {
+	bad := [r | some r in rows; not is_object(r)]
+	count(bad) > 0
 }
 
 violations contains "SBOM: SBOM missing required field 'document_namespace'" if {
 	_slsa_true(["sbom", "present"])
-	not input.sbom.document_namespace
+	not _slsa_text(object.get(_input, ["sbom", "document_namespace"], null))
 }
 
 violations contains "SBOM: SBOM missing required field 'creation_timestamp'" if {
 	_slsa_true(["sbom", "present"])
-	not input.sbom.creation_timestamp
+	not _slsa_text(object.get(_input, ["sbom", "creation_timestamp"], null))
 }
 
 violations contains "SBOM: SBOM components are missing PURL (Package URL) identifiers" if {
 	_slsa_true(["sbom", "present"])
 	some component in input.sbom.components
-	not component.purl
+	not _slsa_text(object.get(component, "purl", null))
 }
 
 violations contains "SBOM: SBOM components missing license declarations" if {
 	_slsa_true(["sbom", "present"])
 	some component in input.sbom.components
-	not component.license_declared
-	not component.license_concluded
+	not _slsa_text(object.get(component, "license_declared", null))
+	not _slsa_text(object.get(component, "license_concluded", null))
 }
 
 # =============================================================================
 # DEPENDENCY HYGIENE
 # =============================================================================
 
-violations contains sprintf("Dependencies: Floating version constraint '%s' found in %s (pin to exact version)", [dep.version, dep.name]) if {
+violations contains sprintf("Dependencies: Floating version constraint '%s' found in %s (pin to exact version)", [dep.version, _slsa_name(dep)]) if {
 	some dep in _slsa_packages
 	is_floating_version(dep.version)
 }
@@ -379,6 +403,28 @@ violations contains "Dependencies: evidence missing - input.dependencies.package
 # The dependency list, or nothing when it is absent or not an array (a value of another type is reported above).
 _slsa_packages := input.dependencies.packages if is_array(input.dependencies.packages)
 
+violations contains sprintf("Dependencies: evidence invalid - input.dependencies.packages holds %s; it was not judged", [_slsa_rows_problem(_slsa_packages)])
+
+violations contains sprintf("Dependencies: evidence missing - %s has no version (pin to exact version)", [_slsa_name(dep)]) if {
+	some dep in _slsa_packages
+	is_object(dep)
+	not is_string(object.get(dep, "version", null))
+}
+
+violations contains sprintf("Dependencies: evidence invalid - the vulnerabilities of %s are not an array of objects (got %s)", [_slsa_name(dep), _slsa_rows_problem(listed)]) if {
+	some dep in _slsa_packages
+	is_object(dep)
+	listed := object.get(dep, "vulnerabilities", null)
+	listed != null
+}
+
+# Absent or null: nobody looked, or the result was lost. A package with no known vulnerability has an empty list.
+violations contains sprintf("Dependencies: evidence missing - the vulnerabilities of %s were not collected (send an empty list when none is known)", [_slsa_name(dep)]) if {
+	some dep in _slsa_packages
+	is_object(dep)
+	object.get(dep, "vulnerabilities", null) == null
+}
+
 is_floating_version(version) if version == "latest"
 is_floating_version(version) if version == "*"
 is_floating_version(version) if version == ""
@@ -387,7 +433,7 @@ is_floating_version(version) if startswith(version, "~")
 is_floating_version(version) if startswith(version, ">")
 is_floating_version(version) if regex.match(`(^|\.)[xX*](\.|$)`, version)
 
-violations contains sprintf("Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)", [dep.name, dep.version, vuln.cve_id, vuln.cvss_score, vuln.severity]) if {
+violations contains sprintf("Dependencies: %s@%s has known CVE %s (CVSS %.1f — %v)", [_slsa_name(dep), _slsa_version(dep), _slsa_cve(vuln), vuln.cvss_score, object.get(vuln, "severity", "no severity")]) if {
 	some dep in _slsa_packages
 	some vuln in dep.vulnerabilities
 	is_number(vuln.cvss_score)
@@ -397,19 +443,26 @@ violations contains sprintf("Dependencies: %s@%s has known CVE %s (CVSS %.1f —
 
 # A vulnerability whose CVSS score is not a number cannot be ruled below the 7.0 threshold (null sorts below
 # every number, so `null >= 7.0` is false and the finding above would silently not fire).
-violations contains sprintf("Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored", [dep.name, dep.version, object.get(vuln, "cve_id", "unknown"), object.get(vuln, "cvss_score", null)]) if {
+violations contains sprintf("Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored", [_slsa_name(dep), _slsa_version(dep), _slsa_cve(vuln), object.get(vuln, "cvss_score", null)]) if {
 	some dep in _slsa_packages
 	some vuln in dep.vulnerabilities
 	not is_number(object.get(vuln, "cvss_score", null))
 	not vuln_exempt(vuln)
 }
 
-violations contains sprintf("Dependencies: %s@%s has critical CVE %s with no exemption", [dep.name, dep.version, vuln.cve_id]) if {
+violations contains sprintf("Dependencies: %s@%s has critical CVE %s with no exemption", [_slsa_name(dep), _slsa_version(dep), _slsa_cve(vuln)]) if {
 	some dep in _slsa_packages
 	some vuln in dep.vulnerabilities
-	vuln.severity == "critical"
+	lower(trim_space(vuln.severity)) == "critical"
 	not vuln_exempt(vuln)
 }
+
+# Names for messages. A finding must never disappear because what it names has no name.
+_slsa_version(dep) := sprintf("%v", [object.get(dep, "version", "<no version>")])
+
+_slsa_cve(vuln) := vuln.cve_id if {
+	_slsa_text(vuln.cve_id)
+} else := "<no id>"
 
 # Collectors and humans use both spellings; either one grants the exemption.
 vuln_exempt(vuln) if vuln.exempted == true
@@ -428,18 +481,18 @@ strong_copyleft_licenses := {
 	"SSPL-1.0",
 }
 
-violations contains sprintf("License: %s uses %s (strong copyleft — legal review required for commercial distribution)", [dep.name, dep.license_concluded]) if {
+violations contains sprintf("License: %s uses %s (strong copyleft — legal review required for commercial distribution)", [_slsa_name(dep), dep.license_concluded]) if {
 	_slsa_true(["policy", "enforce_license_compliance"])
 	some dep in input.sbom.components
 	dep.license_concluded in strong_copyleft_licenses
 	not dep.license_exemption_approved == true
 }
 
-violations contains sprintf("License: %s has no license declaration (unknown license risk)", [dep.name]) if {
+violations contains sprintf("License: %s has no license declaration (unknown license risk)", [_slsa_name(dep)]) if {
 	_slsa_true(["policy", "enforce_license_compliance"])
 	some dep in input.sbom.components
-	not dep.license_concluded
-	not dep.license_declared
+	not _slsa_text(object.get(dep, "license_concluded", null))
+	not _slsa_text(object.get(dep, "license_declared", null))
 }
 
 # =============================================================================

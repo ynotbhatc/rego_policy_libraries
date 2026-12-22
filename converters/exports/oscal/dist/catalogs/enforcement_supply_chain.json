@@ -747,7 +747,7 @@
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-18",
-      "title": "SBOM: SBOM missing required field 'document_namespace'",
+      "title": "SBOM: evidence invalid - input.sbom.components is not an array of objects (got %s)",
       "props": [
        {
         "name": "label",
@@ -773,14 +773,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-18_stmt",
         "name": "statement",
-        "prose": "SBOM: SBOM missing required field 'document_namespace'"
+        "prose": "SBOM: evidence invalid - input.sbom.components is not an array of objects (got %s)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-19",
-      "title": "SBOM: SBOM missing required field 'creation_timestamp'",
+      "title": "SBOM: SBOM missing required field 'document_namespace'",
       "props": [
        {
         "name": "label",
@@ -806,14 +806,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-19_stmt",
         "name": "statement",
-        "prose": "SBOM: SBOM missing required field 'creation_timestamp'"
+        "prose": "SBOM: SBOM missing required field 'document_namespace'"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-20",
-      "title": "SBOM: SBOM components are missing PURL (Package URL) identifiers",
+      "title": "SBOM: SBOM missing required field 'creation_timestamp'",
       "props": [
        {
         "name": "label",
@@ -839,14 +839,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-20_stmt",
         "name": "statement",
-        "prose": "SBOM: SBOM components are missing PURL (Package URL) identifiers"
+        "prose": "SBOM: SBOM missing required field 'creation_timestamp'"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-21",
-      "title": "SBOM: SBOM components missing license declarations",
+      "title": "SBOM: SBOM components are missing PURL (Package URL) identifiers",
       "props": [
        {
         "name": "label",
@@ -872,14 +872,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-21_stmt",
         "name": "statement",
-        "prose": "SBOM: SBOM components missing license declarations"
+        "prose": "SBOM: SBOM components are missing PURL (Package URL) identifiers"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-22",
-      "title": "Dependencies: Floating version constraint '%s' found in %s (pin to exact version)",
+      "title": "SBOM: SBOM components missing license declarations",
       "props": [
        {
         "name": "label",
@@ -905,14 +905,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-22_stmt",
         "name": "statement",
-        "prose": "Dependencies: Floating version constraint '%s' found in %s (pin to exact version)"
+        "prose": "SBOM: SBOM components missing license declarations"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-23",
-      "title": "Dependencies: evidence missing - input.dependencies.packages not collected (send an empty list when there is none); version pinning and known vulnerabilities could not be judged",
+      "title": "Dependencies: Floating version constraint '%s' found in %s (pin to exact version)",
       "props": [
        {
         "name": "label",
@@ -938,14 +938,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-23_stmt",
         "name": "statement",
-        "prose": "Dependencies: evidence missing - input.dependencies.packages not collected (send an empty list when there is none); version pinning and known vulnerabilities could not be judged"
+        "prose": "Dependencies: Floating version constraint '%s' found in %s (pin to exact version)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-24",
-      "title": "Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)",
+      "title": "Dependencies: evidence missing - input.dependencies.packages not collected (send an empty list when there is none); version pinning and known vulnerabilities could not be judged",
       "props": [
        {
         "name": "label",
@@ -971,14 +971,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-24_stmt",
         "name": "statement",
-        "prose": "Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)"
+        "prose": "Dependencies: evidence missing - input.dependencies.packages not collected (send an empty list when there is none); version pinning and known vulnerabilities could not be judged"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-25",
-      "title": "Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored",
+      "title": "Dependencies: evidence invalid - input.dependencies.packages holds %s; it was not judged",
       "props": [
        {
         "name": "label",
@@ -1004,14 +1004,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-25_stmt",
         "name": "statement",
-        "prose": "Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored"
+        "prose": "Dependencies: evidence invalid - input.dependencies.packages holds %s; it was not judged"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-26",
-      "title": "Dependencies: %s@%s has critical CVE %s with no exemption",
+      "title": "Dependencies: evidence missing - %s has no version (pin to exact version)",
       "props": [
        {
         "name": "label",
@@ -1037,14 +1037,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-26_stmt",
         "name": "statement",
-        "prose": "Dependencies: %s@%s has critical CVE %s with no exemption"
+        "prose": "Dependencies: evidence missing - %s has no version (pin to exact version)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-27",
-      "title": "License: %s uses %s (strong copyleft — legal review required for commercial distribution)",
+      "title": "Dependencies: evidence invalid - the vulnerabilities of %s are not an array of objects (got %s)",
       "props": [
        {
         "name": "label",
@@ -1070,14 +1070,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-27_stmt",
         "name": "statement",
-        "prose": "License: %s uses %s (strong copyleft — legal review required for commercial distribution)"
+        "prose": "Dependencies: evidence invalid - the vulnerabilities of %s are not an array of objects (got %s)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-28",
-      "title": "License: %s has no license declaration (unknown license risk)",
+      "title": "Dependencies: evidence missing - the vulnerabilities of %s were not collected (send an empty list when none is known)",
       "props": [
        {
         "name": "label",
@@ -1103,14 +1103,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-28_stmt",
         "name": "statement",
-        "prose": "License: %s has no license declaration (unknown license risk)"
+        "prose": "Dependencies: evidence missing - the vulnerabilities of %s were not collected (send an empty list when none is known)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-29",
-      "title": "Provenance: Build source URI missing from provenance (cannot verify repository)",
+      "title": "Dependencies: %s@%s has known CVE %s (CVSS %.1f — %v)",
       "props": [
        {
         "name": "label",
@@ -1136,14 +1136,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-29_stmt",
         "name": "statement",
-        "prose": "Provenance: Build source URI missing from provenance (cannot verify repository)"
+        "prose": "Dependencies: %s@%s has known CVE %s (CVSS %.1f — %v)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-30",
-      "title": "Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)",
+      "title": "Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored",
       "props": [
        {
         "name": "label",
@@ -1169,14 +1169,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-30_stmt",
         "name": "statement",
-        "prose": "Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)"
+        "prose": "Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-31",
-      "title": "Provenance: Build source URI does not match expected repository",
+      "title": "Dependencies: %s@%s has critical CVE %s with no exemption",
       "props": [
        {
         "name": "label",
@@ -1202,14 +1202,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-31_stmt",
         "name": "statement",
-        "prose": "Provenance: Build source URI does not match expected repository"
+        "prose": "Dependencies: %s@%s has critical CVE %s with no exemption"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-32",
-      "title": "Provenance: evidence invalid - input.policy.expected_source_uri_prefix is %s: it must be an https:// URL (optionally git+https://) that names at least an owner below the host, with no '..', '.', empty",
+      "title": "License: %s uses %s (strong copyleft — legal review required for commercial distribution)",
       "props": [
        {
         "name": "label",
@@ -1235,14 +1235,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-32_stmt",
         "name": "statement",
-        "prose": "Provenance: evidence invalid - input.policy.expected_source_uri_prefix is %s: it must be an https:// URL (optionally git+https://) that names at least an owner below the host, with no '..', '.', empty path segment, '%%', '?' or '#'; no source URI matches it and no builder is trusted by default"
+        "prose": "License: %s uses %s (strong copyleft — legal review required for commercial distribution)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-33",
-      "title": "Provenance: evidence invalid - %s is %s, which holds a '..' or '.' segment, an empty path segment, '%%', '?', '#', a backslash or white space; it is not compared and matches nothing",
+      "title": "License: %s has no license declaration (unknown license risk)",
       "props": [
        {
         "name": "label",
@@ -1268,14 +1268,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-33_stmt",
         "name": "statement",
-        "prose": "Provenance: evidence invalid - %s is %s, which holds a '..' or '.' segment, an empty path segment, '%%', '?', '#', a backslash or white space; it is not compared and matches nothing"
+        "prose": "License: %s has no license declaration (unknown license risk)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-34",
-      "title": "Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)",
+      "title": "Provenance: Build source URI missing from provenance (cannot verify repository)",
       "props": [
        {
         "name": "label",
@@ -1301,14 +1301,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-34_stmt",
         "name": "statement",
-        "prose": "Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)"
+        "prose": "Provenance: Build source URI missing from provenance (cannot verify repository)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-35",
-      "title": "Provenance: Provenance predicate type not SLSA v1.0",
+      "title": "Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)",
       "props": [
        {
         "name": "label",
@@ -1334,14 +1334,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-35_stmt",
         "name": "statement",
-        "prose": "Provenance: Provenance predicate type not SLSA v1.0"
+        "prose": "Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-36",
-      "title": "Provenance: predicate v0.2 is not supported (https://slsa.dev/provenance/v0.2, as slsa-github-generator emits it); send SLSA provenance v1 (https://slsa.dev/provenance/v1)",
+      "title": "Provenance: Build source URI does not match expected repository",
       "props": [
        {
         "name": "label",
@@ -1367,14 +1367,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-36_stmt",
         "name": "statement",
-        "prose": "Provenance: predicate v0.2 is not supported (https://slsa.dev/provenance/v0.2, as slsa-github-generator emits it); send SLSA provenance v1 (https://slsa.dev/provenance/v1)"
+        "prose": "Provenance: Build source URI does not match expected repository"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-37",
-      "title": "Provenance: builder id %s is the runner-kind id that GitHub artifact attestations carried from February to June 2024 (@actions/attest before 1.3.0); it names a kind of runner, not a workflow, so it is",
+      "title": "Provenance: evidence invalid - input.policy.expected_source_uri_prefix is %s: it must be an https:// URL (optionally git+https://) that names at least an owner below the host, with no '..', '.', empty",
       "props": [
        {
         "name": "label",
@@ -1400,14 +1400,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-37_stmt",
         "name": "statement",
-        "prose": "Provenance: builder id %s is the runner-kind id that GitHub artifact attestations carried from February to June 2024 (@actions/attest before 1.3.0); it names a kind of runner, not a workflow, so it is not trusted by default. Re-attest with a current actions/attest-build-provenance, or list the id in policy.trusted_builder_ids"
+        "prose": "Provenance: evidence invalid - input.policy.expected_source_uri_prefix is %s: it must be an https:// URL (optionally git+https://) that names at least an owner below the host, with no '..', '.', empty path segment, '%%', '?' or '#'; no source URI matches it and no builder is trusted by default"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-38",
-      "title": "Provenance: Builder identity not in approved builder registry",
+      "title": "Provenance: evidence invalid - %s is %s, which holds a '..' or '.' segment, an empty path segment, '%%', '?', '#', a backslash or white space; it is not compared and matches nothing",
       "props": [
        {
         "name": "label",
@@ -1433,14 +1433,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-38_stmt",
         "name": "statement",
-        "prose": "Provenance: Builder identity not in approved builder registry"
+        "prose": "Provenance: evidence invalid - %s is %s, which holds a '..' or '.' segment, an empty path segment, '%%', '?', '#', a backslash or white space; it is not compared and matches nothing"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-39",
-      "title": "Provenance: evidence invalid - input.policy.%s is not an array of strings; no builder is trusted through it",
+      "title": "Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)",
       "props": [
        {
         "name": "label",
@@ -1466,14 +1466,14 @@
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-39_stmt",
         "name": "statement",
-        "prose": "Provenance: evidence invalid - input.policy.%s is not an array of strings; no builder is trusted through it"
+        "prose": "Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)"
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_supply_chain-supply_chain.slsa_governance-40",
-      "title": "Provenance: evidence invalid - input.policy.trusted_builder_prefixes entry %v is not an https:// URL ending in '/'; it is ignored",
+      "title": "Provenance: Provenance predicate type not SLSA v1.0",
       "props": [
        {
         "name": "label",
@@ -1498,6 +1498,171 @@
       "parts": [
        {
         "id": "enforcement_supply_chain-supply_chain.slsa_governance-40_stmt",
+        "name": "statement",
+        "prose": "Provenance: Provenance predicate type not SLSA v1.0"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-41",
+      "title": "Provenance: predicate v0.2 is not supported (https://slsa.dev/provenance/v0.2, as slsa-github-generator emits it); send SLSA provenance v1 (https://slsa.dev/provenance/v1)",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#41"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#41"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b49c782b-cff6-586f-82da-3b048f1ab44a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-41_stmt",
+        "name": "statement",
+        "prose": "Provenance: predicate v0.2 is not supported (https://slsa.dev/provenance/v0.2, as slsa-github-generator emits it); send SLSA provenance v1 (https://slsa.dev/provenance/v1)"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-42",
+      "title": "Provenance: builder id %s is the runner-kind id that GitHub artifact attestations carried from February to June 2024 (@actions/attest before 1.3.0); it names a kind of runner, not a workflow, so it is",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#42"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#42"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b49c782b-cff6-586f-82da-3b048f1ab44a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-42_stmt",
+        "name": "statement",
+        "prose": "Provenance: builder id %s is the runner-kind id that GitHub artifact attestations carried from February to June 2024 (@actions/attest before 1.3.0); it names a kind of runner, not a workflow, so it is not trusted by default. Re-attest with a current actions/attest-build-provenance, or list the id in policy.trusted_builder_ids"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-43",
+      "title": "Provenance: Builder identity not in approved builder registry",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#43"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#43"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b49c782b-cff6-586f-82da-3b048f1ab44a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-43_stmt",
+        "name": "statement",
+        "prose": "Provenance: Builder identity not in approved builder registry"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-44",
+      "title": "Provenance: evidence invalid - input.policy.%s is not an array of strings; no builder is trusted through it",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#44"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#44"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b49c782b-cff6-586f-82da-3b048f1ab44a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-44_stmt",
+        "name": "statement",
+        "prose": "Provenance: evidence invalid - input.policy.%s is not an array of strings; no builder is trusted through it"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_supply_chain-supply_chain.slsa_governance-45",
+      "title": "Provenance: evidence invalid - input.policy.trusted_builder_prefixes entry %v is not an https:// URL ending in '/'; it is ignored",
+      "props": [
+       {
+        "name": "label",
+        "value": "supply_chain.slsa_governance#45"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "supply_chain.slsa_governance#45"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "supply_chain.slsa_governance"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b49c782b-cff6-586f-82da-3b048f1ab44a",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_supply_chain-supply_chain.slsa_governance-45_stmt",
         "name": "statement",
         "prose": "Provenance: evidence invalid - input.policy.trusted_builder_prefixes entry %v is not an https:// URL ending in '/'; it is ignored"
        }

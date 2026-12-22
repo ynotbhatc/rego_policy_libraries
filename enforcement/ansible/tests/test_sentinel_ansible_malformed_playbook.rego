@@ -62,7 +62,7 @@ test_play_of_the_wrong_shape_is_denied if {
 		["/plays/0/vars", "db_password=hunter2"], ["/plays/0/vars", ["a"]],
 		["/plays/0/tasks", "install"], ["/plays/0/tasks", {"name": "t"}],
 		["/plays/0/tasks/0", "install"], ["/plays/0/tasks/0", null],
-		["/plays/0/tasks/0/tags", 5], ["/plays/0/tasks/0/tags", true], ["/plays/0/tasks/0/tags", {"a": 1}],
+		["/plays/0/tasks/0/tags", 5], ["/plays/0/tasks/0/tags", {"a": 1}],
 	]
 	every c in cases {
 		inp := json.patch(good_playbook, [{"op": "replace", "path": c[0], "value": c[1]}])

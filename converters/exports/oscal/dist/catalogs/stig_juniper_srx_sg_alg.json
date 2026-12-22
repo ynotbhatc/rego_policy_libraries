@@ -555,7 +555,7 @@
        {
         "id": "stig_juniper_srx_sg_alg-JUSX-AG-000124_stmt",
         "name": "statement",
-        "prose": "The Juniper SRX Services Gateway Firewall must block outbound traffic containing known and unknown denial-of-service (DoS) attacks to protect against the use of internal information systems to launch any DoS attacks agai"
+        "prose": "The Juniper SRX Services Gateway Firewall must block outbound traffic containing known and unknown denial-of-service (DoS) attacks to protect against the use of internal information systems to launch any DoS attacks against other networks or endpoints."
        }
       ],
       "class": "security"
@@ -786,7 +786,7 @@
        {
         "id": "stig_juniper_srx_sg_alg-JUSX-AG-000146_stmt",
         "name": "statement",
-        "prose": "The Juniper SRX Services Gateway Firewall must generate an alert to, at a minimum, the ISSO and ISSM when unusual/unauthorized activities or conditions are detected during continuous monitoring of communications traffic "
+        "prose": "The Juniper SRX Services Gateway Firewall must generate an alert to, at a minimum, the ISSO and ISSM when unusual/unauthorized activities or conditions are detected during continuous monitoring of communications traffic as it traverses inbound or outbound across internal security boundaries."
        }
       ],
       "class": "security"

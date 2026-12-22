@@ -1,0 +1,17 @@
+# Variant ev_text_readable__extra_vars_control: first registered from enforcement/aap/extra_vars_control.rego (root rule _ev_text_readable).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.ev_text_readable__extra_vars_control
+
+import rego.v1
+
+_ev_text_readable(ev) if {
+	is_string(ev)
+	trim_space(ev) == ""
+}
+
+_ev_text_readable(ev) if {
+	is_string(ev)
+	yaml.is_valid(ev)
+	type_name(yaml.unmarshal(ev)) in {"object", "null"}
+}

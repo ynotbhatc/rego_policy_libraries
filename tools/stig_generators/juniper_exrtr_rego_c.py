@@ -3,9 +3,9 @@ receive path, management interface."""
 
 EX_POLICY = r'''
 # ── EX: policy route matches ───────────────────────────────────────────────────────────────────
-# route-filter-list items: policy-options.route-filter-list[] {name, route-filter[] {address, orlonger|...}} (the
-# "address" list of {name, ...} is accepted as an alternative shape)
-_ex_rfl_items(l) := array.concat(_entries_in(l, ["route-filter"]), [e | some e in _rt_raw(l, ["address"]); is_object(e)])
+# route-filter-list items: policy-options.route-filter-list[] {name, rf_list[] {address, orlonger|...}} in display json
+# ("route-filter", or an "address" list of {name, ...}, in the simplified form)
+_ex_rfl_items(l) := array.concat(_entries_in(l, ["route-filter"]), [e | some k in ["rf_list", "address"]; some e in _rt_raw(l, [k]); is_object(e)])
 
 _ex_rf_entries(t) := array.concat(
 	[e | some e in _rt_raw(_rt_from(t), ["route-filter"]); is_object(e)],
@@ -37,7 +37,7 @@ _ex_rf_orlonger(e) if {
 
 _ex_rf_exact(e) if _on_in(e, ["exact"])
 
-_ex_rf_exact(e) if count([k | some k, _ in e; not k in {"address", "name", "@"}]) == 0
+_ex_rf_exact(e) if count([k | some k in _active_keys(e); not k in {"address", "name"}]) == 0
 
 # prefix-list-filter {list_name, orlonger|exact|longer}
 _ex_plf(t) := [e | some e in _rt_raw(_rt_from(t), ["prefix-list-filter"]); is_object(e)]

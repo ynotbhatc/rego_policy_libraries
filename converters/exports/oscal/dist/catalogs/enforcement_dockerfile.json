@@ -94,13 +94,18 @@
         "id": "enforcement_dockerfile-SENTINEL-DF-001_stmt",
         "name": "statement",
         "prose": "Base image '%v' is not in the approved base image list. Use an approved, hardened base image."
+       },
+       {
+        "id": "enforcement_dockerfile-SENTINEL-DF-001_obj.1",
+        "name": "assessment-objective",
+        "prose": "input.approved_base_images must be a list of image names (strings), got %v; no base image is approved until it is."
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_dockerfile-SENTINEL-DF-002",
-      "title": "No USER instruction found. Containers must run as a non-root user. Add 'USER nonroot' or a specific UID.",
+      "title": "No USER instruction found in the stage that makes the image. Containers must run as a non-root user. Add 'USER nonroot' or a specific UID.",
       "props": [
        {
         "name": "label",
@@ -126,12 +131,17 @@
        {
         "id": "enforcement_dockerfile-SENTINEL-DF-002_stmt",
         "name": "statement",
-        "prose": "No USER instruction found. Containers must run as a non-root user. Add 'USER nonroot' or a specific UID."
+        "prose": "No USER instruction found in the stage that makes the image. Containers must run as a non-root user. Add 'USER nonroot' or a specific UID."
        },
        {
         "id": "enforcement_dockerfile-SENTINEL-DF-002_obj.1",
         "name": "assessment-objective",
         "prose": "USER is set to '%v'. Containers must not run as root. Use a non-root user or UID > 0."
+       },
+       {
+        "id": "enforcement_dockerfile-SENTINEL-DF-002_obj.2",
+        "name": "assessment-objective",
+        "prose": "USER is set to '%v', a variable that has no value in this Dockerfile, so it cannot be shown to be a non-root user. Use a user name or UID, or give the variable a value with ARG or ENV."
        }
       ],
       "class": "enforcement"
@@ -181,7 +191,7 @@
      },
      {
       "id": "enforcement_dockerfile-SENTINEL-DF-004",
-      "title": "ADD instruction fetches from URL '%v'. Use COPY for local files. Use RUN curl/wget if you need to fetch from a URL, and verify with checksums.",
+      "title": "ADD instruction fetches from URL '%v'. Use COPY for local files. If you need to fetch from a URL, pin the content with ADD --checksum, or use RUN curl/wget and verify a checksum.",
       "props": [
        {
         "name": "label",
@@ -207,7 +217,12 @@
        {
         "id": "enforcement_dockerfile-SENTINEL-DF-004_stmt",
         "name": "statement",
-        "prose": "ADD instruction fetches from URL '%v'. Use COPY for local files. Use RUN curl/wget if you need to fetch from a URL, and verify with checksums."
+        "prose": "ADD instruction fetches from URL '%v'. Use COPY for local files. If you need to fetch from a URL, pin the content with ADD --checksum, or use RUN curl/wget and verify a checksum."
+       },
+       {
+        "id": "enforcement_dockerfile-SENTINEL-DF-004_obj.1",
+        "name": "assessment-objective",
+        "prose": "ADD '%v' starts with a variable that has no value in this Dockerfile, so it cannot be shown to be a local file. Use COPY for local files, or give the variable a value with ARG."
        }
       ],
       "class": "enforcement"
@@ -279,13 +294,18 @@
         "id": "enforcement_dockerfile-SENTINEL-DF-006_stmt",
         "name": "statement",
         "prose": "RUN instruction sets SUID/SGID bits (pattern: '%v'). Do not set setuid/setgid bits in container images."
+       },
+       {
+        "id": "enforcement_dockerfile-SENTINEL-DF-006_obj.1",
+        "name": "assessment-objective",
+        "prose": "%v --chmod sets SUID/SGID bits (pattern: '%v'). Do not set setuid/setgid bits in container images."
        }
       ],
       "class": "enforcement"
      },
      {
       "id": "enforcement_dockerfile-SENTINEL-DF-007",
-      "title": "No HEALTHCHECK instruction defined. A HEALTHCHECK enables Docker and orchestrators to detect unhealthy containers.",
+      "title": "No HEALTHCHECK instruction defined in the stage that makes the image. A HEALTHCHECK enables Docker and orchestrators to detect unhealthy containers.",
       "props": [
        {
         "name": "label",
@@ -311,7 +331,7 @@
        {
         "id": "enforcement_dockerfile-SENTINEL-DF-007_stmt",
         "name": "statement",
-        "prose": "No HEALTHCHECK instruction defined. A HEALTHCHECK enables Docker and orchestrators to detect unhealthy containers."
+        "prose": "No HEALTHCHECK instruction defined in the stage that makes the image. A HEALTHCHECK enables Docker and orchestrators to detect unhealthy containers."
        },
        {
         "id": "enforcement_dockerfile-SENTINEL-DF-007_obj.1",
@@ -383,6 +403,11 @@
         "id": "enforcement_dockerfile-SENTINEL-DF-010_stmt",
         "name": "statement",
         "prose": "EXPOSE declares privileged port %v (< 1024). Use ports >= 1024 and configure port mapping at runtime."
+       },
+       {
+        "id": "enforcement_dockerfile-SENTINEL-DF-010_obj.1",
+        "name": "assessment-objective",
+        "prose": "EXPOSE '%v' uses a variable that has no value in this Dockerfile, so the port cannot be judged. Give it a value with ARG or ENV."
        }
       ],
       "class": "enforcement"
@@ -421,6 +446,11 @@
         "id": "enforcement_dockerfile-SENTINEL-DF-011_obj.1",
         "name": "assessment-objective",
         "prose": "Base image '%v' has no version tag. Specify an explicit tag or SHA256 digest."
+       },
+       {
+        "id": "enforcement_dockerfile-SENTINEL-DF-011_obj.2",
+        "name": "assessment-objective",
+        "prose": "Base image '%v' uses a variable that has no value in this Dockerfile, so its version cannot be judged. Give the ARG a default (ARG TAG=1.2.3)."
        }
       ],
       "class": "enforcement"
@@ -465,7 +495,7 @@
      },
      {
       "id": "enforcement_dockerfile-SENTINEL-DF-013",
-      "title": "Unsafe pipe-to-shell install detected in RUN instruction. Never pipe curl/wget output directly to a shell. Download, verify checksum, then execute.",
+      "title": "A RUN instruction downloads with curl or wget and has %d characters, which is too long to read (the limit is %d), so it cannot be shown that it does not run the download. Move the script to a file and",
       "props": [
        {
         "name": "label",
@@ -491,6 +521,11 @@
        {
         "id": "enforcement_dockerfile-SENTINEL-DF-013_stmt",
         "name": "statement",
+        "prose": "A RUN instruction downloads with curl or wget and has %d characters, which is too long to read (the limit is %d), so it cannot be shown that it does not run the download. Move the script to a file and COPY it."
+       },
+       {
+        "id": "enforcement_dockerfile-SENTINEL-DF-013_obj.1",
+        "name": "assessment-objective",
         "prose": "Unsafe pipe-to-shell install detected in RUN instruction. Never pipe curl/wget output directly to a shell. Download, verify checksum, then execute."
        }
       ],
@@ -525,6 +560,11 @@
         "id": "enforcement_dockerfile-SENTINEL-DF-000_stmt",
         "name": "statement",
         "prose": "Malformed Dockerfile: input.instructions must be a non-empty list of instructions (each an object whose cmd is a Dockerfile instruction); nothing was evaluated"
+       },
+       {
+        "id": "enforcement_dockerfile-SENTINEL-DF-000_obj.1",
+        "name": "assessment-objective",
+        "prose": "Malformed Dockerfile: instructions[%d] (%v) must have a value that is a string, got %v; the instruction was not evaluated"
        }
       ],
       "class": "enforcement"
