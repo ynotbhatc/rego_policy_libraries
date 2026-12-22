@@ -1560,32 +1560,137 @@ finding_o365_co_000028 := {
 	"fix_text": "Set the policy value for User Configuration >> Administrative Templates >> Microsoft Office 2016 >> Privacy >> Trust Center >> \"Configure the level of client software diagnostic data sent by Office to Microsoft\" to \"Enabled\" and select \"Neither\" from the Options.",
 }
 
-findings := [
-	finding_o365_co_000001,
-	finding_o365_co_000002,
-	finding_o365_co_000003,
-	finding_o365_co_000004,
-	finding_o365_co_000005,
-	finding_o365_co_000006,
-	finding_o365_co_000007,
-	finding_o365_co_000008,
-	finding_o365_co_000009,
-	finding_o365_co_000010,
-	finding_o365_co_000012,
-	finding_o365_co_000013,
-	finding_o365_co_000014,
-	finding_o365_co_000015,
-	finding_o365_co_000016,
-	finding_o365_co_000017,
-	finding_o365_co_000018,
-	finding_o365_co_000019,
-	finding_o365_co_000020,
-	finding_o365_co_000021,
-	finding_o365_co_000022,
-	finding_o365_co_000023,
-	finding_o365_co_000024,
-	finding_o365_co_000025,
-	finding_o365_co_000026,
-	finding_o365_co_000027,
-	finding_o365_co_000028,
+# ── evidence that cannot be read (written by tools/stig_generators/evidence_guard.py) ──
+# Every place below decides a rule, and a value of another kind there used to make the rule pass. A finding whose rule
+# reads such a place is Open when the value cannot be read, whichever branch of the rule would have passed.
+
+_unreadable contains "registry[]" if {
+	some v1 in input.registry
+	not type_name(v1) in {"object"}
+}
+
+_unreadable contains "registry[].exists" if {
+	some v1 in input.registry
+	v := v1.exists
+	not type_name(v) in {"boolean"}
+}
+
+_unreadable contains "registry[].exists" if {
+	some v1 in input.registry
+	not "exists" in object.keys(v1)
+}
+
+_unreadable contains "registry[].values" if {
+	some v1 in input.registry
+	v := v1.values
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "registry[].values[]" if {
+	some v1 in input.registry
+	some v2 in v1.values
+	not type_name(v2) in {"boolean", "number", "string"}
+}
+
+_unreadable contains "registry[].values[]" if {
+	some v1 in input.registry
+	some v2 in v1.values
+	trim_space(v2) == ""
+}
+
+_unreadable contains "user_hives[].registry[]" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	not type_name(v2) in {"object"}
+}
+
+_unreadable contains "user_hives[].registry[].exists" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	v := v2.exists
+	not type_name(v) in {"boolean", "string"}
+}
+
+_unreadable contains "user_hives[].registry[].exists" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	not "exists" in object.keys(v2)
+}
+
+_unreadable contains "user_hives[].registry[].values" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	v := v2.values
+	not type_name(v) in {"object"}
+}
+
+_unreadable contains "user_hives[].registry[].values[]" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	some v3 in v2.values
+	not type_name(v3) in {"boolean", "number", "string"}
+}
+
+_unreadable contains "user_hives[].registry[].values[]" if {
+	some v1 in input.user_hives
+	some v2 in v1.registry
+	some v3 in v2.values
+	trim_space(v3) == ""
+}
+
+# the rules that read each of those places
+_readers := {
+	"registry[]": {"O365-CO-000014", "O365-CO-000015", "O365-CO-000016", "O365-CO-000017", "O365-CO-000018", "O365-CO-000019", "O365-CO-000020", "O365-CO-000021", "O365-CO-000022", "O365-CO-000023", "O365-CO-000024", "O365-CO-000025", "O365-CO-000026", "O365-CO-000027"},
+	"registry[].exists": {"O365-CO-000014", "O365-CO-000015", "O365-CO-000016", "O365-CO-000017", "O365-CO-000018", "O365-CO-000019", "O365-CO-000020", "O365-CO-000021", "O365-CO-000022", "O365-CO-000023", "O365-CO-000024", "O365-CO-000025", "O365-CO-000026", "O365-CO-000027"},
+	"registry[].values": {"O365-CO-000014", "O365-CO-000015", "O365-CO-000016", "O365-CO-000017", "O365-CO-000018", "O365-CO-000019", "O365-CO-000020", "O365-CO-000021", "O365-CO-000022", "O365-CO-000023", "O365-CO-000024", "O365-CO-000025", "O365-CO-000026", "O365-CO-000027"},
+	"registry[].values[]": {"O365-CO-000014", "O365-CO-000015", "O365-CO-000016", "O365-CO-000017", "O365-CO-000018", "O365-CO-000019", "O365-CO-000020", "O365-CO-000021", "O365-CO-000022", "O365-CO-000023", "O365-CO-000024", "O365-CO-000025", "O365-CO-000026", "O365-CO-000027"},
+	"user_hives[].registry[]": {"O365-CO-000001", "O365-CO-000002", "O365-CO-000003", "O365-CO-000004", "O365-CO-000005", "O365-CO-000006", "O365-CO-000007", "O365-CO-000008", "O365-CO-000009", "O365-CO-000010", "O365-CO-000012", "O365-CO-000013", "O365-CO-000028"},
+	"user_hives[].registry[].exists": {"O365-CO-000001", "O365-CO-000002", "O365-CO-000003", "O365-CO-000004", "O365-CO-000005", "O365-CO-000006", "O365-CO-000007", "O365-CO-000008", "O365-CO-000009", "O365-CO-000010", "O365-CO-000012", "O365-CO-000013", "O365-CO-000028"},
+	"user_hives[].registry[].values": {"O365-CO-000001", "O365-CO-000002", "O365-CO-000003", "O365-CO-000004", "O365-CO-000005", "O365-CO-000006", "O365-CO-000007", "O365-CO-000008", "O365-CO-000009", "O365-CO-000010", "O365-CO-000012", "O365-CO-000013", "O365-CO-000028"},
+	"user_hives[].registry[].values[]": {"O365-CO-000001", "O365-CO-000002", "O365-CO-000003", "O365-CO-000004", "O365-CO-000005", "O365-CO-000006", "O365-CO-000007", "O365-CO-000008", "O365-CO-000009", "O365-CO-000010", "O365-CO-000012", "O365-CO-000013", "O365-CO-000028"},
+}
+
+_judged(f) := object.union(f, {
+	"status": "Open",
+	"detail": sprintf("%s: evidence invalid — %s cannot be read", [f.stig_id, concat(", ", facts)]),
+}) if {
+	f.status in {"Not_a_Finding", "Not_Applicable"}
+	facts := [u | some u in _unreadable; f.stig_id in _readers[u]]
+	count(facts) > 0
+}
+
+else := f
+
+# ── end of the evidence guard ──
+
+findings := [_judged(f) |
+	some f in [
+		finding_o365_co_000001,
+		finding_o365_co_000002,
+		finding_o365_co_000003,
+		finding_o365_co_000004,
+		finding_o365_co_000005,
+		finding_o365_co_000006,
+		finding_o365_co_000007,
+		finding_o365_co_000008,
+		finding_o365_co_000009,
+		finding_o365_co_000010,
+		finding_o365_co_000012,
+		finding_o365_co_000013,
+		finding_o365_co_000014,
+		finding_o365_co_000015,
+		finding_o365_co_000016,
+		finding_o365_co_000017,
+		finding_o365_co_000018,
+		finding_o365_co_000019,
+		finding_o365_co_000020,
+		finding_o365_co_000021,
+		finding_o365_co_000022,
+		finding_o365_co_000023,
+		finding_o365_co_000024,
+		finding_o365_co_000025,
+		finding_o365_co_000026,
+		finding_o365_co_000027,
+		finding_o365_co_000028,
+	]
 ]
