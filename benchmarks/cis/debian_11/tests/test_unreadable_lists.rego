@@ -296,3 +296,23 @@ test_rows_without_a_name if {
 		}
 	}
 }
+
+# a count below 0 (what a tool prints when it could not count) or a fraction counts nothing: evidence missing
+test_counts_below_zero_are_evidence_missing if {
+	every path in [["world_writable", "count"], ["unowned_files", "count"], ["ungrouped_files", "count"]] {
+		every v in [-1, "-1", 0.5] {
+			vs := data.cis_debian_11.file_permissions.violations with input as object.union(section_facts.file_permissions, json.patch(section_facts.file_permissions, [{"op": "add", "path": concat("/", ["", path[0], path[1]]), "value": v}]))
+			some m in vs
+			contains(m, sprintf("evidence missing — %s.%s is not a count", path))
+		}
+	}
+}
+
+# a section sent as an object keyed by name is reported once, as not a list, and its rows are not read by index
+test_rows_of_a_section_that_is_no_list_are_not_read if {
+	facts := json.patch(section_facts.filesystem, [{"op": "replace", "path": "/disabled_filesystem_modules/modules", "value": {"cramfs": {"module": "cramfs", "loaded": false, "disabled": true, "compliant": true}}}])
+	vs := data.cis_debian_11.filesystem.violations with input as facts
+	some m in vs
+	contains(m, "disabled_filesystem_modules.modules is not a list (got object)")
+	every m in vs { not contains(m, "%!") }
+}

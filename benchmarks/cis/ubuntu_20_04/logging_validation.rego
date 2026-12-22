@@ -146,7 +146,7 @@ rsyslog_violations contains msg if {
 
 # CIS 4.2.1.5: Logging configured
 rsyslog_violations contains msg if {
-	input.rsyslog.logging_rules_count == 0
+	number_of(input.rsyslog.logging_rules_count) == 0
 	msg := "CIS 4.2.1.5: No rsyslog logging rules configured"
 }
 
@@ -277,6 +277,7 @@ rsyslog_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 log_file_violations contains msg if {
+	is_array(input.log_file_permissions.analysis)
 	some i, row in input.log_file_permissions.analysis
 	some key in ["fully_compliant", "exists"]
 	msg := sprintf("CIS 4.2.3: evidence missing — log_file_permissions.analysis[%d].%s %s", [i, key, row_flag_problem(row, key)])

@@ -297,6 +297,7 @@ package_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 unnecessary_service_violations contains msg if {
+	is_array(input.unnecessary_services.non_compliant)
 	some i, row in input.unnecessary_services.non_compliant
 	some key in ["active", "enabled"]
 	msg := sprintf("CIS 2.2.x: evidence missing — unnecessary_services.non_compliant[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -304,6 +305,7 @@ unnecessary_service_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 unnecessary_service_violations contains msg if {
+	is_array(input.unnecessary_services.analysis)
 	some i, row in input.unnecessary_services.analysis
 	some key in ["active"]
 	msg := sprintf("CIS 2.2.x: evidence missing — unnecessary_services.analysis[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -311,6 +313,7 @@ unnecessary_service_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 package_violations contains msg if {
+	is_array(input.webserver.packages)
 	some i, row in input.webserver.packages
 	some key in ["installed"]
 	msg := sprintf("CIS 2.2.12: evidence missing — webserver.packages[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -318,6 +321,7 @@ package_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 package_violations contains msg if {
+	is_array(input.client_packages.analysis)
 	some i, row in input.client_packages.analysis
 	some key in ["installed"]
 	msg := sprintf("CIS 2.3.x: evidence missing — client_packages.analysis[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -325,6 +329,7 @@ package_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 package_violations contains msg if {
+	is_array(input.x11.packages)
 	some i, row in input.x11.packages
 	some key in ["installed"]
 	msg := sprintf("CIS 2.2.1: evidence missing — x11.packages[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -351,11 +356,13 @@ text_problem(obj, key) := sprintf("is not a string (got %s)", [type_name(v)]) if
 text_problem(obj, key) := "is empty" if trim_space(object.get(obj, key, null)) == ""
 
 unnecessary_service_violations contains msg if {
+	is_array(input.unnecessary_services.analysis)
 	some i, row in input.unnecessary_services.analysis
 	msg := sprintf("CIS 2.2.x: evidence missing — unnecessary_services.analysis[%d].service %s", [i, text_problem(row, "service")])
 }
 
 package_violations contains msg if {
+	is_array(input.client_packages.analysis)
 	some i, row in input.client_packages.analysis
 	msg := sprintf("CIS 2.3.x: evidence missing — client_packages.analysis[%d].package %s", [i, text_problem(row, "package")])
 }

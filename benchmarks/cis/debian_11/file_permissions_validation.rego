@@ -46,6 +46,13 @@ number_of(v) := to_number(v) if {
 	regex.match(`^-?(0|[1-9][0-9]*)$`, v)
 }
 
+# a count of things found: a whole number of at least 0 (-1 is what a tool prints when it could not count)
+count_of(v) := n if {
+	n := number_of(v)
+	n >= 0
+	n == floor(n)
+}
+
 base_violations := array.concat(
 	array.concat([v | some v in critical_file_violations], [v | some v in world_writable_violations]),
 	array.concat([v | some v in ownership_violations], [v | some v in suid_sgid_violations]),
@@ -113,13 +120,13 @@ world_writable_violations contains msg if {
 }
 
 world_writable_violations contains msg if {
-	number_of(input.world_writable.count) > 0
-	msg := sprintf("CIS 6.1.10: %d world-writable files found on system", [number_of(input.world_writable.count)])
+	count_of(input.world_writable.count) > 0
+	msg := sprintf("CIS 6.1.10: %d world-writable files found on system", [count_of(input.world_writable.count)])
 }
 
 world_writable_violations contains msg if {
-	not number_of(object.get(input_doc, ["world_writable", "count"], 0))
-	msg := "CIS 6.1.10: evidence missing — world_writable.count is not a number"
+	not count_of(object.get(input_doc, ["world_writable", "count"], 0))
+	msg := "CIS 6.1.10: evidence missing — world_writable.count is not a count (a whole number of at least 0)"
 }
 
 # CIS 6.1.11: Unowned files
@@ -129,13 +136,13 @@ ownership_violations contains msg if {
 }
 
 ownership_violations contains msg if {
-	number_of(input.unowned_files.count) > 0
-	msg := sprintf("CIS 6.1.11: %d unowned files found on system", [number_of(input.unowned_files.count)])
+	count_of(input.unowned_files.count) > 0
+	msg := sprintf("CIS 6.1.11: %d unowned files found on system", [count_of(input.unowned_files.count)])
 }
 
 ownership_violations contains msg if {
-	not number_of(object.get(input_doc, ["unowned_files", "count"], 0))
-	msg := "CIS 6.1.11: evidence missing — unowned_files.count is not a number"
+	not count_of(object.get(input_doc, ["unowned_files", "count"], 0))
+	msg := "CIS 6.1.11: evidence missing — unowned_files.count is not a count (a whole number of at least 0)"
 }
 
 # CIS 6.1.12: Ungrouped files
@@ -145,13 +152,13 @@ ownership_violations contains msg if {
 }
 
 ownership_violations contains msg if {
-	number_of(input.ungrouped_files.count) > 0
-	msg := sprintf("CIS 6.1.12: %d ungrouped files found on system", [number_of(input.ungrouped_files.count)])
+	count_of(input.ungrouped_files.count) > 0
+	msg := sprintf("CIS 6.1.12: %d ungrouped files found on system", [count_of(input.ungrouped_files.count)])
 }
 
 ownership_violations contains msg if {
-	not number_of(object.get(input_doc, ["ungrouped_files", "count"], 0))
-	msg := "CIS 6.1.12: evidence missing — ungrouped_files.count is not a number"
+	not count_of(object.get(input_doc, ["ungrouped_files", "count"], 0))
+	msg := "CIS 6.1.12: evidence missing — ungrouped_files.count is not a count (a whole number of at least 0)"
 }
 
 # CIS 6.1.13: SUID executables
@@ -162,19 +169,19 @@ suid_sgid_violations contains msg if {
 }
 
 suid_sgid_violations contains msg if {
-	number_of(input.suid_files.total_count) > 20
-	number_of(input.suid_files.unknown_count) > 5
-	msg := sprintf("CIS 6.1.13: Excessive unknown SUID binaries found (%d unknown out of %d total)", [number_of(input.suid_files.unknown_count), number_of(input.suid_files.total_count)])
+	count_of(input.suid_files.total_count) > 20
+	count_of(input.suid_files.unknown_count) > 5
+	msg := sprintf("CIS 6.1.13: Excessive unknown SUID binaries found (%d unknown out of %d total)", [count_of(input.suid_files.unknown_count), count_of(input.suid_files.total_count)])
 }
 
 suid_sgid_violations contains msg if {
-	not number_of(object.get(input_doc, ["suid_files", "unknown_count"], 0))
-	msg := "CIS 6.1.13: evidence missing — suid_files.unknown_count is not a number"
+	not count_of(object.get(input_doc, ["suid_files", "unknown_count"], 0))
+	msg := "CIS 6.1.13: evidence missing — suid_files.unknown_count is not a count (a whole number of at least 0)"
 }
 
 suid_sgid_violations contains msg if {
-	not number_of(object.get(input_doc, ["suid_files", "total_count"], 0))
-	msg := "CIS 6.1.13: evidence missing — suid_files.total_count is not a number"
+	not count_of(object.get(input_doc, ["suid_files", "total_count"], 0))
+	msg := "CIS 6.1.13: evidence missing — suid_files.total_count is not a count (a whole number of at least 0)"
 }
 
 # a binary listed by its path alone carries no statement that it was reviewed
@@ -184,24 +191,25 @@ suid_review_required(file) if is_string(file)
 
 # unknown binaries that are counted and not named cannot have been reviewed
 suid_sgid_violations contains msg if {
-	number_of(input.suid_files.unknown_count) > 0
+	count_of(input.suid_files.unknown_count) > 0
 	is_null(object.get(input_doc, ["suid_files", "unknown_binaries"], null))
-	msg := sprintf("CIS 6.1.13: evidence missing — suid_files.unknown_binaries not collected (%v unknown binaries counted)", [number_of(input.suid_files.unknown_count)])
+	msg := sprintf("CIS 6.1.13: evidence missing — suid_files.unknown_binaries not collected (%v unknown binaries counted)", [count_of(input.suid_files.unknown_count)])
 }
 
 # CIS 6.1.14: SGID executables
 suid_sgid_violations contains msg if {
-	number_of(input.sgid_files.count) > 30
-	msg := sprintf("CIS 6.1.14: Excessive SGID binaries found (%d files)", [number_of(input.sgid_files.count)])
+	count_of(input.sgid_files.count) > 30
+	msg := sprintf("CIS 6.1.14: Excessive SGID binaries found (%d files)", [count_of(input.sgid_files.count)])
 }
 
 suid_sgid_violations contains msg if {
-	not number_of(object.get(input_doc, ["sgid_files", "count"], 0))
-	msg := "CIS 6.1.14: evidence missing — sgid_files.count is not a number"
+	not count_of(object.get(input_doc, ["sgid_files", "count"], 0))
+	msg := "CIS 6.1.14: evidence missing — sgid_files.count is not a count (a whole number of at least 0)"
 }
 
 # yes/no fields of collected rows: every row must answer with a boolean
 critical_file_violations contains msg if {
+	is_array(input.critical_files.analysis)
 	some i, row in input.critical_files.analysis
 	some key in ["fully_compliant", "exists"]
 	msg := sprintf("CIS 6.1.x: evidence missing — critical_files.analysis[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -219,6 +227,7 @@ critical_file_violations contains msg if {
 }
 
 critical_file_violations contains msg if {
+	is_array(input.critical_files.analysis)
 	some i, row in input.critical_files.analysis
 	ctl := mode_checked_files[row.file]
 	msg := sprintf("CIS %s: evidence missing — critical_files.analysis[%d].mode_compliant %s", [ctl, i, row_flag_problem(row, "mode_compliant")])
@@ -226,6 +235,7 @@ critical_file_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 critical_file_violations contains msg if {
+	is_array(input.ssh_private_keys.analysis)
 	some i, row in input.ssh_private_keys.analysis
 	some key in ["fully_compliant"]
 	msg := sprintf("SSH Private Key: evidence missing — ssh_private_keys.analysis[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -233,6 +243,7 @@ critical_file_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 suid_sgid_violations contains msg if {
+	is_array(input.suid_files.unknown_binaries)
 	some i, row in input.suid_files.unknown_binaries
 	is_object(row)
 	some key in ["review_required"]
@@ -301,13 +312,13 @@ suid_sgid_violations contains msg if {
 }
 
 risk_level := "critical" if {
-	number_of(input.world_writable.count) > 0
+	count_of(input.world_writable.count) > 0
 } else := "critical" if {
-	number_of(input.critical_files.non_compliant_count) > 0
+	count_of(input.critical_files.non_compliant_count) > 0
 } else := "high" if {
-	number_of(input.suid_files.unknown_count) > 5
+	count_of(input.suid_files.unknown_count) > 5
 } else := "medium" if {
-	number_of(input.unowned_files.count) > 0
+	count_of(input.unowned_files.count) > 0
 } else := "low"
 
 # ---------------------------------------------------------------------------
@@ -362,6 +373,7 @@ text_problem(obj, key) := sprintf("is not a string (got %s)", [type_name(v)]) if
 text_problem(obj, key) := "is empty" if trim_space(object.get(obj, key, null)) == ""
 
 critical_file_violations contains msg if {
+	is_array(input.critical_files.analysis)
 	some i, row in input.critical_files.analysis
 	msg := sprintf("CIS 6.1.x: evidence missing — critical_files.analysis[%d].file %s", [i, text_problem(row, "file")])
 }

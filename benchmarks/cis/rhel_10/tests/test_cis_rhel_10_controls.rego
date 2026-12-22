@@ -77,3 +77,19 @@ test_shell_timeout_zero_or_negative_fails if {
 	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": 901}}
 	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {}}
 }
+
+# faillock and the shell timeout take whole numbers: a fraction is no setting, as a number or as text
+test_fractions_are_not_settings if {
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(0.5)
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input(4.5)
+	not data.cis.rhel_10.pam_faillock_configured with input as faillock_input("4.5")
+	not data.cis.rhel_10.shell_timeout_configured with input as {"ansible_facts": {"shell_timeout": 899.5}}
+}
+
+# unlock_time = 0 keeps the account locked until an administrator unlocks it, which the benchmark accepts
+test_unlock_time_zero_passes if {
+	i := {"ansible_facts": {"pam_config": {"faillock": {"deny": 5, "unlock_time": 0}}}}
+	data.cis.rhel_10.pam_faillock_configured with input as i
+	not data.cis.rhel_10.pam_faillock_configured with input as json.patch(i, [{"op": "replace", "path": "/ansible_facts/pam_config/faillock/unlock_time", "value": 899}])
+	not data.cis.rhel_10.pam_faillock_configured with input as json.patch(i, [{"op": "replace", "path": "/ansible_facts/pam_config/faillock/unlock_time", "value": -1}])
+}

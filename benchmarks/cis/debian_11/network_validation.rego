@@ -365,6 +365,7 @@ text_problem(obj, key) := sprintf("is not a string (got %s)", [type_name(v)]) if
 text_problem(obj, key) := "is empty" if trim_space(object.get(obj, key, null)) == ""
 
 sysctl_violations contains msg if {
+	is_array(input.sysctl_parameters.analysis)
 	some i, param in input.sysctl_parameters.analysis
 	some key in ["parameter", "current_value"]
 	msg := sprintf("CIS 3.x: evidence missing — sysctl_parameters.analysis[%d].%s %s", [i, key, text_problem(param, key)])

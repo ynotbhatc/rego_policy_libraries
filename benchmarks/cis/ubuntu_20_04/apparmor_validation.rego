@@ -198,6 +198,7 @@ text_problem(obj, key) := sprintf("is not a string (got %s)", [type_name(v)]) if
 text_problem(obj, key) := "is empty" if trim_space(object.get(obj, key, null)) == ""
 
 profile_violations contains msg if {
+	is_array(input.apparmor.profiles)
 	some i, profile in input.apparmor.profiles
 	msg := sprintf("CIS 1.6.1.3: evidence missing — apparmor.profiles[%d].mode %s", [i, text_problem(profile, "mode")])
 }
@@ -208,6 +209,7 @@ profile_violations contains msg if {
 known_profile_modes := {"enforce", "complain", "unloaded", "kill", "unconfined", "prompt"}
 
 profile_violations contains msg if {
+	is_array(input.apparmor.profiles)
 	some i, profile in input.apparmor.profiles
 	is_string(profile.mode)
 	trim_space(profile.mode) != ""

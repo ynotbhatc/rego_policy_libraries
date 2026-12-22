@@ -79,6 +79,7 @@ filesystem_module_violations contains violation if {
 }
 
 filesystem_module_violations contains msg if {
+	is_array(input.disabled_filesystem_modules.modules)
 	some i, row in input.disabled_filesystem_modules.modules
 	some key in ["loaded", "disabled"]
 	v := object.get(row, key, null)
@@ -151,6 +152,7 @@ usb_storage_violation contains violation if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 filesystem_module_violations contains msg if {
+	is_array(input.disabled_filesystem_modules.modules)
 	some i, row in input.disabled_filesystem_modules.modules
 	some key in ["compliant"]
 	msg := sprintf("CIS 1.1.1.x: evidence missing — disabled_filesystem_modules.modules[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -158,6 +160,7 @@ filesystem_module_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 partition_violations contains msg if {
+	is_array(input.required_partitions.partitions)
 	some i, row in input.required_partitions.partitions
 	some key in ["exists"]
 	msg := sprintf("CIS 1.1.2: evidence missing — required_partitions.partitions[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -165,6 +168,7 @@ partition_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 mount_option_violations contains msg if {
+	is_array(input.mount_options.mounts)
 	some i, row in input.mount_options.mounts
 	some key in ["compliant"]
 	msg := sprintf("CIS 1.1.x: evidence missing — mount_options.mounts[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -172,6 +176,7 @@ mount_option_violations contains msg if {
 
 # yes/no fields of collected rows: every row must answer with a boolean
 sticky_bit_violations contains msg if {
+	is_array(input.sticky_bit_check.world_writable_dirs)
 	some i, row in input.sticky_bit_check.world_writable_dirs
 	some key in ["has_sticky_bit"]
 	msg := sprintf("CIS 1.1.22: evidence missing — sticky_bit_check.world_writable_dirs[%d].%s %s", [i, key, row_flag_problem(row, key)])
@@ -194,6 +199,7 @@ row_names := {
 
 unnamed_rows contains msg if {
 	some prefix, [section, list, key] in row_names
+	is_array(input[section][list])
 	some i, row in input[section][list]
 	is_object(row)
 	not name_given(object.get(row, key, null))

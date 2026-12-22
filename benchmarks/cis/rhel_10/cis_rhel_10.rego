@@ -42,9 +42,12 @@ mode_within(mode, max) if bits.and(octal(mode), bits.and(bits.negate(octal(max))
 mode_readable(m) if octal(m) >= 0
 
 # a number sent as its own field: a JSON number, or the plain decimal text of a whole one, because an Ansible template
-# gives "365" where 365 was meant. Nothing else is read: not null, a boolean, an empty or padded text, or digits with a
-# leading zero. File modes are not numbers and have their own rule.
-number_of(v) := v if is_number(v)
+# gives "365" where 365 was meant, of a whole number: these settings take no fraction. Nothing else is read: not null, a
+# boolean, an empty or padded text, a fraction, or digits with a leading zero. File modes are not numbers and have their own rule.
+number_of(v) := v if {
+	is_number(v)
+	v == floor(v)
+}
 
 number_of(v) := to_number(v) if {
 	is_string(v)
@@ -528,8 +531,13 @@ pam_faillock_configured if {
 	pam := input.ansible_facts.pam_config
 	number_of(pam.faillock.deny) > 0 # deny = 0 never locks an account
 	number_of(pam.faillock.deny) <= 5
-	number_of(pam.faillock.unlock_time) >= 900
+	unlock_time_ok(number_of(pam.faillock.unlock_time))
 }
+
+# 0 keeps an account locked until an administrator unlocks it, which the benchmark accepts as well
+unlock_time_ok(t) if t >= 900
+
+unlock_time_ok(0)
 
 default pam_pwquality_configured := false
 

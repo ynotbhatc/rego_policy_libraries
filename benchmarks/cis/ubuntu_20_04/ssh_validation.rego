@@ -434,6 +434,7 @@ key_lists := {"private_key_files": "5.2.2", "public_key_files": "5.2.3"}
 
 permission_violations contains msg if {
 	some lst, ctl in key_lists
+	is_array(input.ssh[lst])
 	some i, key in input.ssh[lst]
 	is_null(object.get(key, "mode", null))
 	msg := sprintf("CIS %s: evidence missing — ssh.%s[%d].mode not collected", [ctl, lst, i])
@@ -441,6 +442,7 @@ permission_violations contains msg if {
 
 permission_violations contains msg if {
 	some lst, ctl in key_lists
+	is_array(input.ssh[lst])
 	some i, key in input.ssh[lst]
 	not is_object(key)
 	msg := sprintf("CIS %s: evidence missing — ssh.%s[%d] is not an object (got %s)", [ctl, lst, i, type_name(key)])

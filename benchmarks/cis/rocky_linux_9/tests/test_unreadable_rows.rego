@@ -103,7 +103,10 @@ zone_result(facts) := result if {
 
 zone_verdict(vs) := "pass" if count(vs) == 0
 
-zone_verdict(vs) := "not met" if "4.1.4: not met — firewalld active zone target must be explicitly configured" in vs
+zone_verdict(vs) := "not met" if {
+	some v in vs
+	startswith(v, "4.1.4: not met")
+}
 
 zone_verdict(vs) := "missing" if {
 	count(vs) > 0
@@ -152,7 +155,7 @@ test_accepting_zone_without_an_outside_binding if {
 
 # only bridges that Docker, libvirt, Podman and CNI name themselves are known to have no physical member
 test_bridges_of_containers_and_machines if {
-	every name in ["docker0", "docker_gwbridge", "br-0123456789ab", "virbr0", "podman0", "cni0", "cni-podman0", "veth1a2b3c4"] {
+	every name in ["docker0", "docker_gwbridge", "br-0123456789ab", "virbr0", "podman0", "cni0", "cni-podman0", "veth1a2b3c4", "veth0", "vethA1b2C3"] {
 		zone_result(with_zone(zone_facts, {"interfaces": [name], "sources": []})) == "pass"
 	}
 	every name in ["br-ex", "br-0123456789", "br-int0000000", "br0", "bridge0", "docker-lan", "virbr-lan", "lo1"] {
@@ -193,4 +196,12 @@ test_log_file_rows if {
 		vs := data.cis_rocky_linux_9.logging.violations with input as put(log_facts, "/log_file_permissions/analysis/-", bad)
 		failed(vs, "6.1.3.1")
 	}
+}
+
+# a zone that fails is named, with the targets that fail it
+test_failing_zone_is_named if {
+	vs := data.cis_rocky_linux_9.network.violations with input as with_zone(zone_facts, {"interfaces": ["eth9"], "sources": []})
+	some v in vs
+	startswith(v, "4.1.4: not met — zone x is in force with target ACCEPT")
+	not "4.1.4: not met — firewalld active zone target must be explicitly configured" in vs
 }

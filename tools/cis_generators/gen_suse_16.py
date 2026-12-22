@@ -961,6 +961,7 @@ L["4.1.4"] = custom(
     reads=[["firewalld", "zones"], ["firewalld", "default_zone"]],
     ev_alts=[['zones_reported', 'count(zone_gaps) == 0'], ['zones_reported', 'zone_fails']])
 L["4.1.4"].named_gaps = "zone_facts_named"   # its missing facts have findings of their own (EXTRA["firewall"])
+L["4.1.4"].named_fails = "zone_failures"   # each failing zone is a finding of its own, naming the zone
 L["4.1.5"] = attest("firewalld_loopback_traffic_configured")
 L["4.1.6"] = attest("firewalld_loopback_source_traffic_configured")
 L["4.1.7"] = attest("firewalld_services_ports_reviewed")
@@ -1571,10 +1572,11 @@ mta_interfaces_open if {
 ''',
     "firewall": r'''
 # the bridges and container or VM ends that Docker (docker0, docker_gwbridge, br-<12 hex digits of the network id>),
-# libvirt (virbr0), Podman (podman0), CNI (cni0, cni-podman0) and veth pairs name themselves. Any other bridge may have
+# libvirt (virbr0), Podman (podman0), CNI (cni0, cni-podman0) and veth pairs (veth plus hex digits from Docker, a
+# number from Podman, six letters and digits of both cases from LXC) name themselves. Any other bridge may have
 # a physical member: br-ex of Open vSwitch and OpenShift faces the network, so its zone is judged.
 virtual_iface(i) if {
-	regex.match(`^(lo|docker0|docker_gwbridge|br-[0-9a-f]{12}|virbr[0-9]+(-nic)?|podman[0-9]+|cni[0-9]+|cni-podman[0-9]+|veth[0-9a-f]+)$`, i)
+	regex.match(`^(lo|docker0|docker_gwbridge|br-[0-9a-f]{12}|virbr[0-9]+(-nic)?|podman[0-9]+|cni[0-9]+|cni-podman[0-9]+|veth[0-9A-Za-z]+)$`, i)
 }
 
 # What is bound to a zone decides whether it is in force, so every zone reports its interfaces as a list of names, and
@@ -1687,11 +1689,17 @@ zone_facts_named if {
 }
 
 # a zone in force with a target that does not pass is a failure whatever is missing about another zone
-zone_fails if {
+zone_fails if count(zone_failures) > 0
+
+# a finding per zone that fails, naming it
+zone_failures contains msg if {
 	some z in input.firewalld.zones
 	zone_in_force(z)
 	not zone_target_ok(z)
+	msg := sprintf("4.1.4: not met — zone %v is in force with target %v (permanent %v): the target must be default, DROP or REJECT, the same in both", [object.get(z, "name", "(no name)"), object.get(z, "target", "not collected"), object.get(z, "permanent_target", "not collected")])
 }
+
+violations contains msg if some msg in zone_failures
 ''',
     "ssh": r'''
 maxstartups_ok(v) if {
@@ -2181,6 +2189,8 @@ def emit_control(rid, rec, spec, helper_text=None):
     if modes:
         out += modes + ([] if gate else [f"violations contains msg if some msg in x_{k}", ""])
         gate = [f"\tcount(x_{k}) == 0"]
+    if getattr(spec, "named_fails", None):  # a helper already reports the failure by name
+        gate = gate + [f"\tcount({spec.named_fails}) == 0"]
     out += [f"violations contains {J(fail)} if {{", f"\te_{k}", f"\tnot p_{k}"] + gate + ["}", ""]
     return out
 
