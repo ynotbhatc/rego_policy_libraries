@@ -232,14 +232,16 @@ collection_failures contains [path, value] if {
 # finding (an id read from a string used to drop the finding).
 record_failures contains [path, value] if {
 	some path, std in {
-		"/bes_cyber_systems/0": "CIP-002",
-		"/personnel/0": "CIP-004",
-		"/electronic_access_points/0": "CIP-005",
-		"/remote_access_sessions/0": "CIP-005",
-		"/control_center_communications/links/0": "CIP-012",
+		# a row that is no object names no system and is not readably low, so the per-system records of CIP-007,
+		# CIP-009 and CIP-010 cannot be found for it
+		"/bes_cyber_systems/0": {"CIP-002", "CIP-007", "CIP-009", "CIP-010"},
+		"/personnel/0": {"CIP-004"},
+		"/electronic_access_points/0": {"CIP-005"},
+		"/remote_access_sessions/0": {"CIP-005"},
+		"/control_center_communications/links/0": {"CIP-012"},
 	}
 	some value in ["x", 1, null, true]
-	not mutation_right(ev(set_leaf(all_pass, path, value)), {std})
+	not mutation_right(ev(set_leaf(all_pass, path, value)), std)
 }
 
 test_all_pass_meets_every_standard if {

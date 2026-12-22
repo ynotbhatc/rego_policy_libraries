@@ -313,7 +313,7 @@ third_party_agreement_in_place(sharing) if {
 # VIOLATIONS
 # =============================================================================
 
-violations contains v if {
+_findings contains v if {
 	not bes_cyber_system_information_identified
 	v := {
 		"standard": "CIP-011",
@@ -324,7 +324,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not information_protection_program
 	v := {
 		"standard": "CIP-011",
@@ -335,7 +335,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not information_access_controls_enforced
 	v := {
 		"standard": "CIP-011",
@@ -346,7 +346,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not bcsi_access_reviewed
 	v := {
 		"standard": "CIP-011",
@@ -357,7 +357,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not bcsi_storage_protected
 	v := {
 		"standard": "CIP-011",
@@ -368,7 +368,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not bcsi_transmission_protected
 	v := {
 		"standard": "CIP-011",
@@ -379,7 +379,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not information_disposal_procedures_implemented
 	v := {
 		"standard": "CIP-011",
@@ -390,7 +390,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not redeployment_bcsi_cleared
 	v := {
 		"standard": "CIP-011",
@@ -401,7 +401,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not third_party_bcsi_agreements
 	v := {
 		"standard": "CIP-011",
@@ -413,7 +413,7 @@ violations contains v if {
 }
 
 # decisions 2026-10-19: every rule that gates compliant has a matching violation.
-violations contains v if {
+_findings contains v if {
 	not bcsi_categories_addressed
 	v := {
 		"standard": "CIP-011",
@@ -424,7 +424,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not bcsi_access_need_to_know
 	v := {
 		"standard": "CIP-011",
@@ -435,7 +435,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not bcsi_electronic_access_controlled
 	v := {
 		"standard": "CIP-011",
@@ -446,7 +446,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not bcsi_physical_access_controlled
 	v := {
 		"standard": "CIP-011",
@@ -457,7 +457,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not media_sanitization_verified
 	v := {
 		"standard": "CIP-011",
@@ -471,7 +471,7 @@ violations contains v if {
 # A dated record that is absent, not a date, or later than the evaluation time
 # gets its own finding, so missing evidence is not reported as "overdue" and a
 # future date is never read as a completed activity.
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "missing"
 	v := {
@@ -483,7 +483,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "future"
 	v := {
@@ -499,7 +499,18 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+# CIP-011-3 section 4.2.3.5 exempts "Responsible Entities that identify that they have no BES Cyber Systems categorized as
+# high impact or medium impact" (https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-011-3.pdf). With
+# an inventory (input.bes_cyber_systems) in which every system is readable and rated low, and no system rated high or
+# medium elsewhere in the input, no requirement of this standard applies. Without an inventory the standard is judged.
+violations contains v if {
+	some v in _findings
+	not _every_system_rated_low
+}
+
 default compliant := false
+
+compliant if _every_system_rated_low
 
 compliant if {
 	bes_cyber_system_information_identified
@@ -522,6 +533,7 @@ report := {
 	"standard": "CIP-011-3",
 	"title": "Information Protection",
 	"compliant": compliant,
+	"applicable": _every_system_rated_low == false,
 	"requirements": {
 		"R1_1_bcsi_identified": bes_cyber_system_information_identified,
 		"R1_1_categories_addressed": bcsi_categories_addressed,
@@ -560,7 +572,14 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
-_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+_not_applicable contains k if {
+	some k, _ in _scored_requirements
+	_every_system_rated_low
+}
+
+not_applicable_controls := count([k | some k, _ in _scored_requirements; k in _not_applicable])
+
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true; not k in _not_applicable])
 
 default failed_controls := 0
 
@@ -579,5 +598,38 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })
+
+default _every_system_rated_low := false
+
+_every_system_rated_low if {
+	is_array(input.bes_cyber_systems)
+	count(input.bes_cyber_systems) > 0
+	every system in input.bes_cyber_systems {
+		_exemption_rating(system) == "low"
+	}
+	not _rated_higher_elsewhere
+}
+
+# The rating under impact_categorization or impact_level, letter case and blanks apart; two different ratings, or none
+# that is a text, are no rating.
+_exemption_rating(row) := r if {
+	stated := {lower(trim_space(row[k])) | some k in ["impact_categorization", "impact_level"]; is_string(row[k])}
+	count(stated) == 1
+	some r in stated
+	count([k | some k in ["impact_categorization", "impact_level"]; k in object.keys(row)]) == count([k | some k in ["impact_categorization", "impact_level"]; is_string(row[k])])
+} else := null
+
+# A record outside the inventory that rates a system high or medium (insm.systems, electronic_access_control_systems
+# ...) contradicts an inventory that rates every system low: the exemption is not granted, and the standard is judged.
+_rated_higher_elsewhere if {
+	walk(input, [path, node])
+	count(path) > 0
+	path[0] != "bes_cyber_systems"
+	is_object(node)
+	some key in ["impact_categorization", "impact_level"]
+	is_string(node[key])
+	lower(trim_space(node[key])) in {"high", "medium"}
+}

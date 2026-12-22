@@ -57,10 +57,12 @@ else := fallback
 # Entities without high or medium impact BES Cyber Systems
 # =============================================================================
 
-# CIP-005-7, CIP-006-6, CIP-007-6, CIP-009-6 and CIP-010-4, section 4.2.3.5, exempt "Responsible Entities that identify
-# that they have no BES Cyber Systems categorized as high impact or medium impact" (nerc.com, Reliability Standards).
-# With every system of the inventory readable and rated low the five standards are not applicable: no finding, and
-# counted apart from the standards that pass. CIP-002, CIP-003 and CIP-004 are judged as before.
+# CIP-004-7, CIP-005-7, CIP-006-6, CIP-007-6, CIP-008-6, CIP-009-6, CIP-010-4, CIP-011-3 and CIP-013-2, section
+# 4.2.3.5, exempt "Responsible Entities that identify that they have no BES Cyber Systems categorized as high impact or
+# medium impact" (https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-0NN-N.pdf, section 4.2.3.5
+# of each). With every system of the inventory readable and rated low, and no system rated high or medium anywhere
+# else in the input, these nine standards are not applicable: no finding, and counted apart from the standards that
+# pass. CIP-002, CIP-003 (Attachment 1 for low impact), CIP-012, CIP-014 and CIP-015 are judged as before.
 default _every_system_rated_low := false
 
 _every_system_rated_low if {
@@ -68,9 +70,33 @@ _every_system_rated_low if {
 	every s in input.bes_cyber_systems {
 		_rating(s) == "low"
 	}
+	not _rated_higher_elsewhere
 }
 
-standards_not_applicable := ["CIP-005", "CIP-006", "CIP-007", "CIP-009", "CIP-010"] if {
+# A record outside the inventory that rates a system high or medium (insm.systems, electronic_access_control_systems
+# ...) contradicts an inventory that rates every system low: the exemption is not granted, and CIP-002 names the
+# system when the inventory does not hold it as high or medium.
+_rated_higher_elsewhere if count(_higher_elsewhere) > 0
+
+_higher_elsewhere contains [concat(".", [sprintf("%v", [x]) | some x in path]), _named(node)] if {
+	walk(input, [path, node])
+	count(path) > 0
+	path[0] != "bes_cyber_systems"
+	is_object(node)
+	_rating(node) in {"high", "medium"}
+}
+
+_named(node) := id if {
+	some k in ["system_id", "associated_bes_system_id", "bes_cyber_system_id"]
+	id := _system_id_of(node[k])
+} else := "<no system id>"
+
+_system_id_of(v) := trim_space(v) if {
+	is_string(v)
+	trim_space(v) != ""
+}
+
+standards_not_applicable := ["CIP-004", "CIP-005", "CIP-006", "CIP-007", "CIP-008", "CIP-009", "CIP-010", "CIP-011", "CIP-013"] if {
 	_every_system_rated_low
 } else := []
 
@@ -96,6 +122,26 @@ recovery_plan_violations contains msg if {
 
 config_management_violations contains msg if {
 	some msg in _config_management_violations
+	not _every_system_rated_low
+}
+
+personnel_violations contains msg if {
+	some msg in _personnel_violations
+	not _every_system_rated_low
+}
+
+incident_response_violations contains msg if {
+	some msg in _incident_response_violations
+	not _every_system_rated_low
+}
+
+information_protection_violations contains msg if {
+	some msg in _information_protection_violations
+	not _every_system_rated_low
+}
+
+supply_chain_violations contains msg if {
+	some msg in _supply_chain_violations
 	not _every_system_rated_low
 }
 
@@ -140,6 +186,27 @@ cip_002_violations contains msg if {
 	msg := sprintf("CIP-002: BES Cyber System %v has no valid impact categorization (high/medium/low)", [_id(s, "system_id")])
 }
 
+# Every row names its system: the per-system records of CIP-007, CIP-009 and CIP-010 are keyed by system_id, so a row
+# without one cannot be tied to its records.
+cip_002_violations contains msg if {
+	_nonempty_list(_in(["bes_cyber_systems"]))
+	some i, s in input.bes_cyber_systems
+	not _system_id_of(object.get(s, "system_id", null))
+	msg := sprintf("CIP-002: BES Cyber System at bes_cyber_systems[%d] has no system_id, so its records cannot be found", [i])
+}
+
+cip_002_violations contains msg if {
+	some [where, id] in _higher_elsewhere
+	id != "<no system id>" # a record that names no system is reported by its own standard (CIP-015 for insm.systems)
+	not id in _inventory_high_medium_ids
+	msg := sprintf("CIP-002: system %v is rated high or medium in %v but not in bes_cyber_systems", [id, where])
+}
+
+_inventory_high_medium_ids contains id if {
+	some s in _in_scope_rows
+	id := _system_id_of(object.get(s, "system_id", null))
+}
+
 cip_002_violations contains "CIP-002: Categorization criteria not defined" if {
 	not input.categorization_documentation.criteria_defined == true
 }
@@ -152,6 +219,12 @@ default cip_002_compliant := false
 
 cip_002_compliant if {
 	all_bes_cyber_systems_categorized
+	every s in input.bes_cyber_systems {
+		_system_id_of(object.get(s, "system_id", null))
+	}
+	every pair in _higher_elsewhere {
+		pair[1] in (_inventory_high_medium_ids | {"<no system id>"})
+	}
 	input.categorization_documentation.criteria_defined == true
 	input.categorization_documentation.methodology_documented == true
 }
@@ -214,25 +287,27 @@ cip_003_compliant if {
 # CIP-004: Personnel and Training
 # =============================================================================
 
-personnel_violations contains msg if {
+_personnel_violations contains msg if {
 	_nonempty_list(_in(["personnel"]))
 	some person in input.personnel
 	not person.training_completed == true
 	msg := sprintf("CIP-004: Person %v has not completed CIP training", [_id(person, "person_id")])
 }
 
-personnel_violations contains msg if {
+_personnel_violations contains msg if {
 	_nonempty_list(_in(["personnel"]))
 	some person in input.personnel
 	not person.risk_assessment_completed == true
 	msg := sprintf("CIP-004: Person %v has no completed risk assessment", [_id(person, "person_id")])
 }
 
-personnel_violations contains "CIP-004: evidence missing — personnel records not collected (not a non-empty list)" if {
+_personnel_violations contains "CIP-004: evidence missing — personnel records not collected (not a non-empty list)" if {
 	not _nonempty_list(_in(["personnel"]))
 }
 
 default cip_004_compliant := false
+
+cip_004_compliant if _every_system_rated_low
 
 cip_004_compliant if {
 	count(personnel_violations) == 0
@@ -423,25 +498,56 @@ cip_007_compliant if {
 }
 
 # =============================================================================
+# Per-system records of the high and medium impact systems
+# =============================================================================
+
+# A system that is not readably low may be high or medium impact (CIP-002 reports the rating). Each such system needs
+# a record in every per-system map its standards read; a map that lists other systems only says nothing about it.
+_in_scope_rows contains s if {
+	_nonempty_list(_in(["bes_cyber_systems"]))
+	some s in input.bes_cyber_systems
+	not _rating(s) == "low"
+}
+
+_record_gaps(standard, maps) := {msg |
+	some s in _in_scope_rows
+	some k in maps
+	not is_object(object.get(input, [k, _named_row(s)], null))
+	msg := sprintf("%s: evidence missing — high or medium impact system %v has no record in %s", [standard, _named_row(s), k])
+}
+
+_named_row(s) := id if {
+	id := _system_id_of(object.get(s, "system_id", null))
+} else := "<no system_id>"
+
+_system_security_violations contains msg if some msg in _record_gaps("CIP-007", _cip_007_maps)
+
+_recovery_plan_violations contains msg if some msg in _record_gaps("CIP-009", ["recovery_plans", "backup_procedures"])
+
+_config_management_violations contains msg if some msg in _record_gaps("CIP-010", ["baseline_configurations", "vulnerability_assessments"])
+
+# =============================================================================
 # CIP-008: Incident Reporting and Response Planning
 # =============================================================================
 
-incident_response_violations contains msg if {
+_incident_response_violations contains msg if {
 	not input.incident_response_plan.documented == true
 	msg := "CIP-008: Incident response plan is not documented"
 }
 
-incident_response_violations contains msg if {
+_incident_response_violations contains msg if {
 	not input.incident_response_plan.approved == true
 	msg := "CIP-008: Incident response plan is not approved"
 }
 
-incident_response_violations contains msg if {
+_incident_response_violations contains msg if {
 	not input.incident_reporting.procedures_documented == true
 	msg := "CIP-008: Incident reporting procedures not documented"
 }
 
 default cip_008_compliant := false
+
+cip_008_compliant if _every_system_rated_low
 
 cip_008_compliant if {
 	count(incident_response_violations) == 0
@@ -535,27 +641,29 @@ cip_010_compliant if {
 # CIP-011: Information Protection
 # =============================================================================
 
-information_protection_violations contains msg if {
+_information_protection_violations contains msg if {
 	not input.bes_cyber_system_information.inventory_maintained == true
 	msg := "CIP-011: BES Cyber System information inventory not maintained"
 }
 
-information_protection_violations contains msg if {
+_information_protection_violations contains msg if {
 	not input.information_protection.procedures_documented == true
 	msg := "CIP-011: Information protection procedures not documented"
 }
 
-information_protection_violations contains msg if {
+_information_protection_violations contains msg if {
 	not input.information_protection.access_controls_enforced == true
 	msg := "CIP-011: Information access controls not enforced"
 }
 
-information_protection_violations contains msg if {
+_information_protection_violations contains msg if {
 	not input.information_disposal.procedures_documented == true
 	msg := "CIP-011: Information disposal procedures not documented"
 }
 
 default cip_011_compliant := false
+
+cip_011_compliant if _every_system_rated_low
 
 cip_011_compliant if {
 	count(information_protection_violations) == 0
@@ -620,22 +728,24 @@ cip_012_compliant if {
 # CIP-013: Supply Chain Risk Management
 # =============================================================================
 
-supply_chain_violations contains msg if {
+_supply_chain_violations contains msg if {
 	not input.supply_chain_management.plan_documented == true
 	msg := "CIP-013: Supply chain risk management plan not documented"
 }
 
-supply_chain_violations contains msg if {
+_supply_chain_violations contains msg if {
 	not input.supply_chain_management.plan_approved == true
 	msg := "CIP-013: Supply chain risk management plan not approved"
 }
 
-supply_chain_violations contains msg if {
+_supply_chain_violations contains msg if {
 	not input.supply_chain_management.software_integrity_verification == true
 	msg := "CIP-013: Software integrity verification not implemented"
 }
 
 default cip_013_compliant := false
+
+cip_013_compliant if _every_system_rated_low
 
 cip_013_compliant if {
 	count(supply_chain_violations) == 0

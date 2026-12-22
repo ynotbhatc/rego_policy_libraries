@@ -325,7 +325,7 @@ dated_evidence contains {
 # VIOLATIONS
 # =============================================================================
 
-violations contains v if {
+_findings contains v if {
 	not incident_response_plan_documented
 	v := {
 		"standard": "CIP-008",
@@ -336,7 +336,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not incident_response_roles_defined
 	v := {
 		"standard": "CIP-008",
@@ -347,7 +347,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not incident_handling_processes_defined
 	v := {
 		"standard": "CIP-008",
@@ -358,7 +358,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not nerc_reporting_process_defined
 	v := {
 		"standard": "CIP-008",
@@ -369,7 +369,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not incident_response_plan_current
 	v := {
 		"standard": "CIP-008",
@@ -380,7 +380,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not incident_response_testing_performed
 	v := {
 		"standard": "CIP-008",
@@ -391,7 +391,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not incident_response_team_trained
 	v := {
 		"standard": "CIP-008",
@@ -402,7 +402,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not incident_triggered_plan_updates
 	is_array(input.reportable_cyber_incidents)
 	v := {
@@ -420,7 +420,7 @@ incidents_declared if is_array(input.reportable_cyber_incidents)
 
 # Undeclared applicability fails both incident-driven parts, so each gets its finding under
 # its own part (audit 2026-11-28 M5: R4.2 failed with no finding labelled R4.2).
-violations contains v if {
+_findings contains v if {
 	not incidents_declared
 	v := {
 		"standard": "CIP-008",
@@ -431,7 +431,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not nerc_notification_timely
 	is_array(input.reportable_cyber_incidents)
 	v := {
@@ -445,7 +445,7 @@ violations contains v if {
 
 # R4.2 finding for undeclared applicability; kept after the substantive R4.2 finding so the
 # exports, which title a part by its first finding, keep the notification text.
-violations contains v if {
+_findings contains v if {
 	not incidents_declared
 	v := {
 		"standard": "CIP-008",
@@ -457,7 +457,7 @@ violations contains v if {
 }
 
 # decisions 2026-10-19: every rule that gates compliant has a matching violation.
-violations contains v if {
+_findings contains v if {
 	not incident_classification_process
 	v := {
 		"standard": "CIP-008",
@@ -468,7 +468,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not plan_communicated_to_personnel
 	v := {
 		"standard": "CIP-008",
@@ -479,7 +479,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not incident_response_test_documented
 	v := {
 		"standard": "CIP-008",
@@ -490,7 +490,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not lessons_learned_incorporated
 	v := {
 		"standard": "CIP-008",
@@ -501,7 +501,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	not reportable_incident_identification
 	v := {
 		"standard": "CIP-008",
@@ -515,7 +515,7 @@ violations contains v if {
 # A dated record that is absent, not a date, or later than the evaluation time
 # gets its own finding, so missing evidence is not reported as "overdue" and a
 # future date is never read as a completed activity.
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "missing"
 	v := {
@@ -527,7 +527,7 @@ violations contains v if {
 	}
 }
 
-violations contains v if {
+_findings contains v if {
 	some e in dated_evidence
 	date_problem(e.value) == "future"
 	v := {
@@ -543,7 +543,18 @@ violations contains v if {
 # OVERALL COMPLIANCE
 # =============================================================================
 
+# CIP-008-6 section 4.2.3.5 exempts "Responsible Entities that identify that they have no BES Cyber Systems categorized as
+# high impact or medium impact" (https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-008-6.pdf). With
+# an inventory (input.bes_cyber_systems) in which every system is readable and rated low, and no system rated high or
+# medium elsewhere in the input, no requirement of this standard applies. Without an inventory the standard is judged.
+violations contains v if {
+	some v in _findings
+	not _every_system_rated_low
+}
+
 default compliant := false
+
+compliant if _every_system_rated_low
 
 compliant if {
 	incident_response_plan_documented
@@ -572,6 +583,7 @@ report := {
 	"standard": "CIP-008-6",
 	"title": "Incident Reporting and Response Planning",
 	"compliant": compliant,
+	"applicable": _every_system_rated_low == false,
 	"requirements": {
 		"R1_plan_documented": incident_response_plan_documented,
 		"R1_2_nerc_reporting_process": nerc_reporting_process_defined,
@@ -614,7 +626,14 @@ _scored_requirements := {k: ok | some k, ok in report.requirements; not contains
 
 total_controls := count(_scored_requirements)
 
-_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true])
+_not_applicable contains k if {
+	some k, _ in _scored_requirements
+	_every_system_rated_low
+}
+
+not_applicable_controls := count([k | some k, _ in _scored_requirements; k in _not_applicable])
+
+_requirements_not_met := count([k | some k, ok in _scored_requirements; ok != true; not k in _not_applicable])
 
 default failed_controls := 0
 
@@ -633,5 +652,38 @@ failed_controls := max([_requirements_not_met, 1]) if {
 compliance_report := object.union(report, {
 	"total_controls": total_controls,
 	"failed_controls": failed_controls,
-	"passed_controls": total_controls - failed_controls,
+	"not_applicable_controls": not_applicable_controls,
+	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })
+
+default _every_system_rated_low := false
+
+_every_system_rated_low if {
+	is_array(input.bes_cyber_systems)
+	count(input.bes_cyber_systems) > 0
+	every system in input.bes_cyber_systems {
+		_exemption_rating(system) == "low"
+	}
+	not _rated_higher_elsewhere
+}
+
+# The rating under impact_categorization or impact_level, letter case and blanks apart; two different ratings, or none
+# that is a text, are no rating.
+_exemption_rating(row) := r if {
+	stated := {lower(trim_space(row[k])) | some k in ["impact_categorization", "impact_level"]; is_string(row[k])}
+	count(stated) == 1
+	some r in stated
+	count([k | some k in ["impact_categorization", "impact_level"]; k in object.keys(row)]) == count([k | some k in ["impact_categorization", "impact_level"]; is_string(row[k])])
+} else := null
+
+# A record outside the inventory that rates a system high or medium (insm.systems, electronic_access_control_systems
+# ...) contradicts an inventory that rates every system low: the exemption is not granted, and the standard is judged.
+_rated_higher_elsewhere if {
+	walk(input, [path, node])
+	count(path) > 0
+	path[0] != "bes_cyber_systems"
+	is_object(node)
+	some key in ["impact_categorization", "impact_level"]
+	is_string(node[key])
+	lower(trim_space(node[key])) in {"high", "medium"}
+}

@@ -59,7 +59,8 @@ test_an_unreadable_rating_is_in_scope if {
 }
 
 test_main_reads_either_key if {
-	main := data.nerc_cip_main_parts_test.all_pass
+	# S1 only: the fixture's S2 has no per-system records, so rated high it fails on them
+	main := object.union(data.nerc_cip_main_parts_test.all_pass, {"bes_cyber_systems": [data.nerc_cip_main_parts_test.all_pass.bes_cyber_systems[0]]})
 	every key in ["impact_categorization", "impact_level"] {
 		data.nerc_cip.main.compliance_report.compliant == true with input as _rated(main, {key: "high"})
 	}
@@ -152,17 +153,21 @@ test_an_empty_inventory_is_no_evidence if {
 test_main_low_only_entity if {
 	fx := _rated(data.nerc_cip_main_parts_test.all_pass, {"impact_level": "low"})
 	gone := ["electronic_access_points", "remote_access", "physical_security_perimeters", "patch_management", "recovery_plans", "baseline_configurations"]
-	doc := object.union(object.remove(fx, gone), {"cybersecurity_organization": object.union(fx.cybersecurity_organization, {"low_impact_vendor_remote_access": {"allowed": false}})})
+	insm_low := object.union(fx.insm, {"systems": [object.union(x, {"impact_categorization": "low"}) | some x in fx.insm.systems]})
+	doc := object.union(object.remove(fx, gone), {
+		"cybersecurity_organization": object.union(fx.cybersecurity_organization, {"low_impact_vendor_remote_access": {"allowed": false}}),
+		"insm": insm_low,
+	})
 	r := data.nerc_cip.main.compliance_report with input as doc
-	r.not_applicable_controls == 5
+	r.not_applicable_controls == 9
 	_adds_up(r)
 	every v in r.violations {
-		not regex.match(`^CIP-0(05|06|07|09|10)`, v)
+		not regex.match(`^CIP-0(04|05|06|07|08|09|10|11|13)`, v)
 	}
 
-	# CIP-002, CIP-003 and CIP-004 stay
+	# CIP-002 and CIP-003 stay
 	r2 := data.nerc_cip.main.compliance_report with input as object.remove(doc, ["personnel", "categorization_documentation", "cybersecurity_organization"])
-	every std in ["CIP-002", "CIP-003", "CIP-004"] {
+	every std in ["CIP-002", "CIP-003"] {
 		some v in r2.violations
 		startswith(v, std)
 	}
@@ -236,4 +241,54 @@ test_the_simplified_verdict_is_false_not_undefined if {
 	data.nerc.cip.simplified.nerc_cip_compliant == false with input as {}
 	bad := object.union(data.nerc.cip.simplified_parts_test.all_pass, {"personnel": [{"person_id": "z", "access_level": ["x"]}]})
 	data.nerc.cip.simplified.nerc_cip_compliant == false with input as bad
+}
+
+# A system rated high or medium outside the inventory contradicts an all-low inventory: no exemption, and CIP-002
+# names the system when the inventory does not hold it as high or medium.
+test_main_no_exemption_when_another_record_rates_a_system_higher if {
+	fx := _rated(data.nerc_cip_main_parts_test.all_pass, {"impact_level": "low"})
+	r := data.nerc_cip.main.compliance_report with input as fx # insm.systems rates S1 high
+	r.not_applicable_controls == 0
+	some v in r.violations
+	v == "CIP-002: system S1 is rated high or medium in insm.systems.0 but not in bes_cyber_systems"
+	r.compliant == false
+}
+
+# nerc_cip_main ties the per-system records to the inventory: a high system without records, or a high row that
+# names no system, fails CIP-007, CIP-009 and CIP-010 (it passed 14 of 14).
+test_main_high_system_needs_its_records if {
+	fx := data.nerc_cip_main_parts_test.all_pass
+	every row in [{"system_id": "S3", "impact_level": "high"}, {"impact_level": "high"}, {"system_id": " ", "impact_level": "medium"}] {
+		r := data.nerc_cip_main.report with input as object.union(fx, {"bes_cyber_systems": array.concat(fx.bes_cyber_systems, [row])})
+		[r.standards["CIP-007"].compliant, r.standards["CIP-009"].compliant, r.standards["CIP-010"].compliant] == [false, false, false]
+	}
+	r2 := data.nerc_cip_main.report with input as object.union(fx, {"bes_cyber_systems": array.concat(fx.bes_cyber_systems, [{"system_id": "", "impact_level": "high"}])})
+	r2.standards["CIP-002"].compliant == false
+	data.nerc_cip_main.report.overall_compliant with input as fx
+}
+
+# Section 4.2.3.5 also stands in CIP-004-7, CIP-008-6, CIP-011-3 and CIP-013-2 (nerc.com PDFs).
+test_low_only_exemption_in_cip_004_008_011_013 if {
+	low := {"bes_cyber_systems": [{"system_id": "L1", "impact_categorization": " Low"}, {"system_id": "L2", "impact_level": "low"}]}
+	every section in ["cip_004", "cip_008", "cip_011", "cip_013"] {
+		r := data.nerc_cip[section].compliance_report with input as low
+		r.compliant == true
+		r.not_applicable_controls == r.total_controls
+		r.applicable == false
+		_adds_up(r)
+		every doc in [
+			{"bes_cyber_systems": array.concat(low.bes_cyber_systems, [{"system_id": "M1"}])},
+			object.union(low, {"insm": {"systems": [{"system_id": "M1", "impact_categorization": "Medium"}]}}),
+			{},
+		] {
+			r2 := data.nerc_cip[section].compliance_report with input as doc
+			r2.compliant == false
+			r2.not_applicable_controls == 0
+		}
+	}
+	every section in ["cip_005", "cip_006", "cip_007", "cip_009", "cip_010"] {
+		r3 := data.nerc_cip[section].compliance_report with input as object.union(low, {"electronic_access_control_systems": [{"associated_bes_system_id": "M1", "impact_categorization": "high"}]})
+		r3.compliant == false # judged: only parts that apply to high impact alone may stay not applicable
+		r3.not_applicable_controls < r3.total_controls
+	}
 }

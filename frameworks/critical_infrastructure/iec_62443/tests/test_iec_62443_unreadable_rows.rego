@@ -153,3 +153,13 @@ test_zone_levels_and_criticality if {
 		_ids(_report(json.patch(_fx, [{"op": "replace", "path": "zones/0/security_level", "value": 1}, {"op": "add", "path": "zones/0/criticality", "value": c}]))) == want
 	}
 }
+
+# A zone that does not state its criticality is judged as high, as a system is: SL 1 then fails ZCR 5.
+test_part3_zone_without_criticality_is_high if {
+	sl1 := [v | some v in data.iec_62443.part3_2.violations; contains(v, "ZCR 5: High-criticality zone 'Z'")] with input as {"zones": [{"name": "Z", "security_level": 1, "security_level_defined": true}]}
+	count(sl1) == 1
+	sl2 := [v | some v in data.iec_62443.part3_2.violations; contains(v, "ZCR 5: High-criticality zone 'Z'")] with input as {"zones": [{"name": "Z", "security_level": 2, "security_level_defined": true}]}
+	count(sl2) == 0
+	low := [v | some v in data.iec_62443.part3_2.violations; contains(v, "ZCR 5: High-criticality zone 'Z'")] with input as {"zones": [{"name": "Z", "criticality": "Low", "security_level": 1, "security_level_defined": true}]}
+	count(low) == 0
+}

@@ -763,6 +763,7 @@ _every_system_rated_low if {
 	every system in input.bes_cyber_systems {
 		_rated_low(system)
 	}
+	not _rated_higher_elsewhere
 }
 
 # R4 Part 4.4 applies to high impact BES Cyber Systems only.
@@ -792,3 +793,15 @@ compliance_report := object.union(report, {
 	"not_applicable_controls": not_applicable_controls,
 	"passed_controls": (total_controls - failed_controls) - not_applicable_controls,
 })
+
+# A record outside the inventory that rates a system high or medium (insm.systems, electronic_access_control_systems
+# ...) contradicts an inventory that rates every system low: the exemption is not granted, and the standard is judged.
+_rated_higher_elsewhere if {
+	walk(input, [path, node])
+	count(path) > 0
+	path[0] != "bes_cyber_systems"
+	is_object(node)
+	some key in ["impact_categorization", "impact_level"]
+	is_string(node[key])
+	lower(trim_space(node[key])) in {"high", "medium"}
+}

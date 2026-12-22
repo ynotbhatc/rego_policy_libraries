@@ -233,8 +233,8 @@ violations contains msg if {
 # Only a stated "medium" ("moderate") or "low", in any letter case, takes a row out of the high-criticality requirements:
 # null or another word is judged as high. (The same rule in FR 5, FR 7 and part 3-2.)
 _high_criticality(row) if {
-	"criticality" in object.keys(row)
-	not _lower_criticality(row.criticality)
+	is_object(row)
+	not _lower_criticality(object.get(row, "criticality", null))
 }
 
 _lower_criticality(v) if {
@@ -242,8 +242,8 @@ _lower_criticality(v) if {
 	lower(trim_space(v)) in {"medium", "moderate", "low"}
 }
 
-# Validate that high-criticality zones have appropriate SL. A zone's criticality is optional (it is not in the input
-# shape above): a zone that does not state it is judged on its SL-T only.
+# Validate that high-criticality zones have appropriate SL. A zone that does not state its criticality is judged as
+# high, as a system is.
 violations contains msg if {
 	some zone in _zones_rows
 	_high_criticality(zone)
