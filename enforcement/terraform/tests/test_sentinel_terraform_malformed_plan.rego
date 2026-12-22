@@ -8,7 +8,7 @@ import rego.v1
 import data.sentinel.terraform as gate
 import data.sentinel_terraform.main
 
-# a plan the gate allows: one tagged instance in an approved region, one closed security group
+# a plan the gate allows, with every kind of resource it reads: tagged, in an approved region, nothing open but https
 good_plan := {
 	"resource_changes": [
 		{
@@ -22,6 +22,27 @@ good_plan := {
 			"change": {"actions": ["create"], "after": {
 				"tags": {"Environment": "prod", "Owner": "platform", "CostCenter": "cc-1"},
 				"ingress": [{"protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_blocks": ["10.0.0.0/8"]}],
+			}},
+		},
+		{
+			"address": "aws_s3_bucket.logs",
+			"type": "aws_s3_bucket",
+			"change": {"actions": ["create"], "after": {"acl": "private", "region": "us-east-1", "tags": {"Environment": "prod", "Owner": "platform", "CostCenter": "cc-1"}}},
+		},
+		{
+			"address": "aws_security_group_rule.https",
+			"type": "aws_security_group_rule",
+			"change": {"actions": ["create"], "after": {
+				"type": "ingress", "protocol": "tcp", "from_port": 443, "to_port": 443,
+				"cidr_blocks": ["0.0.0.0/0"], "region": "us-east-1", "tags": {"Environment": "prod", "Owner": "platform", "CostCenter": "cc-1"},
+			}},
+		},
+		{
+			"address": "aws_vpc_security_group_ingress_rule.https",
+			"type": "aws_vpc_security_group_ingress_rule",
+			"change": {"actions": ["update"], "after": {
+				"ip_protocol": "tcp", "from_port": 443, "to_port": 443,
+				"cidr_ipv6": "::/0", "region": "us-east-1", "tags": {"Environment": "prod", "Owner": "platform", "CostCenter": "cc-1"},
 			}},
 		},
 	],
@@ -48,7 +69,7 @@ test_empty_input_is_denied if _denied({})
 
 # A plan with nothing to change omits resource_changes; it is still a plan document.
 test_plan_without_changes_is_allowed if {
-	_allowed({"format_version": "1.2", "terraform_version": "1.9.0"})
+	_allowed({"format_version": "1.2", "terraform_version": "1.9.0", "planned_values": {"root_module": {}}})
 	_allowed({"format_version": "1.2", "resource_changes": []})
 }
 
@@ -67,26 +88,32 @@ test_resource_changes_of_the_wrong_type_is_denied if {
 	}
 }
 
+# the gate's decision and findings, read once from the report that holds both
+_unreadable(inp) if {
+	report := main.compliance_report with input as inp
+	report.compliant == false
+	report.allow == false
+	some msg in report.violations
+	startswith(msg, "SENTINEL-TF-000: Malformed plan")
+}
+
 test_change_of_the_wrong_shape_is_denied if {
 	paths := ["/resource_changes/0", "/resource_changes/0/address", "/resource_changes/0/type", "/resource_changes/0/change", "/resource_changes/0/change/actions", "/resource_changes/0/change/after"]
 	every path in paths {
 		every bad in [null, true, 1] {
 			inp := json.patch(good_plan, [{"op": "replace", "path": path, "value": bad}])
-			_denied(inp)
-			_tf000(inp)
+			_unreadable(inp)
 		}
 	}
 
 	# a string is the right type only for address and type
 	every path in ["/resource_changes/0", "/resource_changes/0/change", "/resource_changes/0/change/actions", "/resource_changes/0/change/after"] {
 		inp := json.patch(good_plan, [{"op": "replace", "path": path, "value": "true"}])
-		_denied(inp)
-		_tf000(inp)
+		_unreadable(inp)
 	}
 	every path in array.slice(paths, 1, count(paths)) {
 		inp := json.patch(good_plan, [{"op": "remove", "path": path}])
-		_denied(inp)
-		_tf000(inp)
+		_unreadable(inp)
 	}
 }
 

@@ -1343,7 +1343,7 @@
   "provider_change": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/provider_change/schema.json",
-   "known_paths": 37,
+   "known_paths": 38,
    "required_paths": 0,
    "source": [
     "enforcement/provider/"
@@ -1379,7 +1379,7 @@
   "sentinel_ansible": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/sentinel_ansible/schema.json",
-   "known_paths": 12,
+   "known_paths": 11,
    "required_paths": 0,
    "source": [
     "enforcement/ansible/"
@@ -1406,7 +1406,7 @@
   "sentinel_terraform": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/sentinel_terraform/schema.json",
-   "known_paths": 28,
+   "known_paths": 41,
    "required_paths": 0,
    "source": [
     "enforcement/terraform/"

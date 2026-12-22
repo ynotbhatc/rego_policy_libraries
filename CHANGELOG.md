@@ -8,6 +8,47 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: the enforcement gates deny what they cannot read
+
+- **`sentinel.terraform` and `sentinel.ansible` answered "allow" when called without an input document**, and for null, a
+  list or a text. They deny now.
+- **Terraform gates** (`enforcement.terraform.plan`, `sentinel.terraform`):
+  - They judge an IAM `Statement` written as one object, the statements of `data.aws_iam_policy_document`, IPv6 and split
+    address ranges, `aws_vpc_security_group_ingress_rule`, and public bucket ACLs and grants. All of these were allowed.
+  - A judged value that is unknown at plan time is denied. An argument nobody set, or made only of variables, constants and
+    defaults, counts as unset. **Newly denied:** an IAM policy built with `jsonencode` around an ARN that does not exist
+    yet; the message names two ways to write it.
+  - An inline ingress block whose source lists are all empty admits nobody and is allowed. So is a value that `ignore_changes`
+    left as it was.
+  - **Google and Azure:** ordinary Google resources were denied for their region and missing tags. Regions are compared for AWS
+    only, Google labels count as tags, and Azure tag names are read in any case. `enforcement/README.md` lists which
+    providers each rule judges.
+  - Separate S3 encryption resources, `default_tags`, portless protocols, `removed` blocks and no-op resources are accepted.
+  - A plan that lost a source, protocol, port, ACL or its list of changes is denied. A resource without `region` is judged by
+    the region of its provider configuration; a region taken from the environment is in no plan and gives no finding.
+  - `advisory_notes` lists each policy judged by its data document: a plan does not show a function wrapped around it.
+- **Provider gate 1.2.0** (`provider_change`): delete and replace need `prior_state`; create, update and replace need
+  `unknown_paths` (an empty list when everything is known). Masked, mistyped or missing governing values are denied, and so
+  are rules without a source. `config` no longer fills in a value the plan lost. An unknown attribute that neither `config`
+  nor `planned_state` holds is the provider default. Public grants on the bucket are found.
+  `options.ignore_changes` is honoured.
+- **Dockerfile gate:** keywords are read in any case, with stages, flags, ONBUILD and variables. `from evil:latest` passed.
+- **Dockerfile and CI/CD gates:** a download is denied when an interpreter gets it as its program: through a pipe (also
+  from a loop or a group), `<(...)`, `-c`, `<<<`, a here document, `eval` or a variable. One that is read as data is
+  allowed; any `RUN` with "curl" in it was denied before. A script that downloads and is longer than 32,768 characters is
+  reported as too long to read.
+- **Kubernetes gates:** Job, CronJob, PodTemplate, and init and ephemeral containers are judged. The admission report has
+  `total_controls`, `passed_controls`, `failed_controls` and `not_applicable_controls`.
+- **CI/CD gate:** reusable workflows must be pinned, and `${{ matrix.* }}` images are resolved. A reference that cannot be
+  resolved no longer hides a `latest` tag beside it. **Newly reported:** a
+  production job whose environment has a `url`, when `_metadata.environments` names no reviewers; a `url` switched the rule off.
+- **Ansible gates:** blocks, handlers, and pre and post tasks are read, and every pattern that gives all hosts is found. A play without
+  hosts and an empty task are denied. An
+  unknown `sentinel_environment` is production.
+- **AAP gate:** `extra_vars` sent as YAML text is read, and text that cannot be read is refused.
+- **SLSA gate:** a package without `vulnerabilities` is reported. Send an empty list when none is known.
+- **`enforcement/README.md`:** every command was run, and the rule lists match the gates.
+
 ### Changed — read first: the Juniper STIGs need a whole, resolved configuration
 
 - **A rule that passes when a setting is absent needs the whole configuration** (`collection_status.config` is `"ok"`) **with

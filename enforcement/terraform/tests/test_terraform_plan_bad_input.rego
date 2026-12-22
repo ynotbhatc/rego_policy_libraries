@@ -79,7 +79,7 @@ test_resource_changes_that_is_not_an_array_is_refused if {
 }
 
 test_no_change_plan_is_still_allowed if {
-	plan.allow with input as {"format_version": "1.2"}
+	plan.allow with input as {"format_version": "1.2", "terraform_version": "1.9.0", "planned_values": {"root_module": {}}}
 	plan.allow with input as {"resource_changes": []}
 }
 
@@ -144,7 +144,7 @@ test_public_exposure_flags_must_be_booleans if {
 }
 
 test_s3_encryption_block_must_hold_something if {
-	every bad in [null, [], {}, false, "false", "true"] {
+	every bad in [null, [], {}, false, "false", "true", {"rule": [{}]}, [{}], [{"rule": []}], [null]] {
 		inp := json.patch(plan_pass, [{"op": "replace", "path": "/resource_changes/0/change/after/server_side_encryption_configuration", "value": bad}])
 		_ids(plan.findings) == {"AAC-TF-001"} with input as inp
 	}
@@ -166,5 +166,5 @@ test_required_tags_need_a_tag_map_of_strings if {
 
 test_open_ingress_written_as_a_single_cidr_string_is_flagged if {
 	inp := json.patch(plan_pass, [{"op": "replace", "path": "/resource_changes/4/change/after/ingress/0", "value": {"protocol": "tcp", "from_port": 22, "to_port": 22, "cidr_blocks": "0.0.0.0/0"}}])
-	_ids(plan.findings) == {"AAC-TF-006"} with input as inp
+	_ids(plan.findings) == {"AAC-TF-000", "AAC-TF-006"} with input as inp
 }

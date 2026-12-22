@@ -327486,7 +327486,7 @@
        {
         "uuid": "6ea26dc6-2000-5bc1-9340-4755832ea639",
         "control-id": "cra-cra.supply_chain_evidence-1",
-        "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the list of third-party components (dependencies.packages) was not collected, so due diligence on components and their known vulnerabilities could not be judged; send an empty list when there is none",
+        "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): CRA Art.13(5), Art.13(6) (via SLSA): evidence missing: the third-party components (dependencies.packages: name, version and vulnerabilities of each) were not collected, or not completely, so due diligence on components and their known vulnerabilities could not be judged; send an empty list when there is none",
         "props": [
          {
           "name": "label",
@@ -368175,7 +368175,7 @@
      {
       "uuid": "8b7fe700-5c4b-5b7a-888c-5331622a372a",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/enforcement_aap.json",
-      "description": "Controls of enforcement_aap evaluated by the Rego Policy Libraries (10 controls, 2 Rego modules).",
+      "description": "Controls of enforcement_aap evaluated by the Rego Policy Libraries (10 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -368187,7 +368187,7 @@
        {
         "uuid": "c3532ede-3f7c-57f2-98c0-a986988a7fdb",
         "control-id": "enforcement_aap-aac.aap.policy-1",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is explicitly denied.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -368237,7 +368237,7 @@
        {
         "uuid": "d3ae2ea8-fe5b-5925-807b-db4231626844",
         "control-id": "enforcement_aap-aac.aap.policy-3",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not in the approved allowlist %v.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is explicitly denied.",
         "props": [
          {
           "name": "label",
@@ -368262,7 +368262,7 @@
        {
         "uuid": "db375f43-725d-59e4-8e21-c81ab9a40a5a",
         "control-id": "enforcement_aap-aac.aap.policy-4",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -368287,7 +368287,7 @@
        {
         "uuid": "203b8962-b766-521b-9824-b6a5577d8de1",
         "control-id": "enforcement_aap-aac.aap.policy-5",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' value '%s' does not match the required format %s.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not in the approved allowlist %v.",
         "props": [
          {
           "name": "label",
@@ -368312,7 +368312,7 @@
        {
         "uuid": "ede1b087-1d1a-5594-8bc1-3a6cce459700",
         "control-id": "enforcement_aap-aac.aap.policy-6",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not permitted for teams %v (permitted: %v).",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' looks like a secret — pass it through a credential or Ansible Vault, not extra_vars.",
         "props": [
          {
           "name": "label",
@@ -368337,7 +368337,7 @@
        {
         "uuid": "340ef176-b8a0-57b6-ae90-7568223827c7",
         "control-id": "enforcement_aap-aac.aap.policy-7",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' value '%s' does not match the required format %s.",
         "props": [
          {
           "name": "label",
@@ -368362,7 +368362,7 @@
        {
         "uuid": "5a12ed35-ae0f-5d1f-806b-37fe4495c46c",
         "control-id": "enforcement_aap-aac.aap.policy-8",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): User's teams %v have no extra_vars binding and unbound use is disabled.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): extra_var '%s' is not permitted for teams %v (permitted: %v).",
         "props": [
          {
           "name": "label",
@@ -368387,7 +368387,7 @@
        {
         "uuid": "8791a562-320a-513c-afd9-732c3d4fdaf6",
         "control-id": "enforcement_aap-aac.aap.policy-9",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/naming_and_source.rego): Project is pinned to commit %s rather than a named branch — automation must run from a reviewable ref.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): Implemented by a Rego rule in enforcement/aap/extra_vars_control.rego (package aac.aap.policy); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -368401,7 +368401,7 @@
          {
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/aap/naming_and_source.rego"
+          "value": "enforcement/aap/extra_vars_control.rego"
          },
          {
           "name": "implementation-status",
@@ -368412,7 +368412,7 @@
        {
         "uuid": "25846509-2aa1-59d3-9d43-0b2799395c8a",
         "control-id": "enforcement_aap-aac.aap.policy-10",
-        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/naming_and_source.rego): All automation is blocked: %s.",
+        "description": "Evaluated by Rego package aac.aap.policy (enforcement/aap/extra_vars_control.rego): User's teams %v have no extra_vars binding and unbound use is disabled.",
         "props": [
          {
           "name": "label",
@@ -368426,7 +368426,7 @@
          {
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/aap/naming_and_source.rego"
+          "value": "enforcement/aap/extra_vars_control.rego"
          },
          {
           "name": "implementation-status",
@@ -368599,6 +368599,31 @@
         ]
        },
        {
+        "uuid": "b56db7a3-81f9-51ce-a573-25f7fc550b35",
+        "control-id": "enforcement_ansible-SENTINEL-ANS-004",
+        "description": "Evaluated by Rego package sentinel.ansible (enforcement/ansible/sentinel_ansible.rego): %v has the tag %v: YAML reads on, off, yes, no, true and false without quotes as a boolean — write the tag in quotes",
+        "props": [
+         {
+          "name": "label",
+          "value": "SENTINEL-ANS-004"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sentinel.ansible"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/ansible/sentinel_ansible.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "12fdaefa-e0fd-572b-ae0c-5b24217e650b",
         "control-id": "enforcement_ansible-SENTINEL-ANS-001",
         "description": "Evaluated by Rego package sentinel.ansible (enforcement/ansible/sentinel_ansible.rego): Play [%v] has no 'name' field — all plays must be named for auditability",
@@ -368672,38 +368697,13 @@
           "value": "implemented"
          }
         ]
-       },
-       {
-        "uuid": "b56db7a3-81f9-51ce-a573-25f7fc550b35",
-        "control-id": "enforcement_ansible-SENTINEL-ANS-004",
-        "description": "Evaluated by Rego package sentinel.ansible (enforcement/ansible/sentinel_ansible.rego): Task '%v' in play '%v' has no tags — tags required for selective execution and audit",
-        "props": [
-         {
-          "name": "label",
-          "value": "SENTINEL-ANS-004"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "sentinel.ansible"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "enforcement/ansible/sentinel_ansible.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
        }
       ]
      },
      {
       "uuid": "f25745bf-b0d7-5d16-8f1d-823caec06964",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/enforcement_cicd.json",
-      "description": "Controls of enforcement_cicd evaluated by the Rego Policy Libraries (27 controls, 1 Rego modules).",
+      "description": "Controls of enforcement_cicd evaluated by the Rego Policy Libraries (34 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -368890,7 +368890,7 @@
        {
         "uuid": "2d6e2755-f9c5-5585-9da3-960181775e51",
         "control-id": "enforcement_cicd-cicd.pipeline-8",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Pinning: Action '%s' in job '%s' uses mutable ref '%s' — pin to full SHA (e.g. uses: %s@<sha>)",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Pinning: %s '%s' in job '%s' uses mutable ref '%s' — pin to full SHA (e.g. uses: %s@<sha>)",
         "props": [
          {
           "name": "label",
@@ -368915,7 +368915,7 @@
        {
         "uuid": "4b0828ee-2f05-59b3-9f74-a6299d62504a",
         "control-id": "enforcement_cicd-cicd.pipeline-9",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow uses 'permissions: write-all' — minimize to least privilege",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Pinning: %s '%s' in job '%s' has no ref — pin to full SHA (uses: %s@<sha>)",
         "props": [
          {
           "name": "label",
@@ -368940,7 +368940,7 @@
        {
         "uuid": "28850794-c610-594a-8d3e-b04eda11af8c",
         "control-id": "enforcement_cicd-cicd.pipeline-10",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow grants 'contents: write' at workflow level — restrict to job level",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow uses 'permissions: write-all' — minimize to least privilege",
         "props": [
          {
           "name": "label",
@@ -368965,7 +368965,7 @@
        {
         "uuid": "be1c3f9d-3d7f-5ee2-b693-7a7c3687762a",
         "control-id": "enforcement_cicd-cicd.pipeline-11",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow grants 'packages: write' without attestation workflow justification",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Job '%s' uses 'permissions: write-all' — minimize to least privilege",
         "props": [
          {
           "name": "label",
@@ -368990,7 +368990,7 @@
        {
         "uuid": "74b0dcdb-f7aa-5ad1-9c2d-35f2354d578c",
         "control-id": "enforcement_cicd-cicd.pipeline-12",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Job '%s' does not define explicit permissions (inherits workflow-level — should be explicit)",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow grants 'contents: write' at workflow level — restrict to job level",
         "props": [
          {
           "name": "label",
@@ -369015,7 +369015,7 @@
        {
         "uuid": "91dfac93-6654-5013-82dd-1faafb61881c",
         "control-id": "enforcement_cicd-cicd.pipeline-13",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Secrets: Potential hardcoded secret found in job '%s' step '%s' env var '%s'",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Workflow grants 'packages: write' without attestation workflow justification",
         "props": [
          {
           "name": "label",
@@ -369040,7 +369040,7 @@
        {
         "uuid": "5048f557-f7d3-5992-a275-0633e7d54cf6",
         "control-id": "enforcement_cicd-cicd.pipeline-14",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Secrets: Job '%s' passes secret '%s' as a positional argument — use env var instead",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Permissions: Job '%s' does not define explicit permissions (inherits workflow-level — should be explicit)",
         "props": [
          {
           "name": "label",
@@ -369065,7 +369065,7 @@
        {
         "uuid": "05d100fc-ec8a-5025-b5ad-614c2a10e0f3",
         "control-id": "enforcement_cicd-cicd.pipeline-15",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Injection: Job '%s' step '%s' uses curl|bash/wget|sh pattern — download and verify before executing",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Secrets: Potential hardcoded secret found in job '%s' step '%s' env var '%s'",
         "props": [
          {
           "name": "label",
@@ -369090,7 +369090,7 @@
        {
         "uuid": "54ea162e-8456-5142-a3af-2dcede89ce15",
         "control-id": "enforcement_cicd-cicd.pipeline-16",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Injection: Job '%s' step '%s' interpolates GitHub context expression into shell run — use env var to avoid script injection",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Secrets: Potential hardcoded secret found in %s env var '%s'",
         "props": [
          {
           "name": "label",
@@ -369115,7 +369115,7 @@
        {
         "uuid": "64b4719d-c82f-51e8-922a-1989a3ba77bb",
         "control-id": "enforcement_cicd-cicd.pipeline-17",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived AWS access key — migrate to OIDC federation (aws-actions/configure-aws-credentials with role-to-assume)",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Secrets: Job '%s' passes secret '%s' as a positional argument — use env var instead",
         "props": [
          {
           "name": "label",
@@ -369140,7 +369140,7 @@
        {
         "uuid": "82640435-183c-5198-9d21-677b855b79f1",
         "control-id": "enforcement_cicd-cicd.pipeline-18",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived GCP service account key JSON — migrate to Workload Identity Federation",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Injection: Job '%s' step '%s' uses curl|bash/wget|sh pattern — download and verify before executing",
         "props": [
          {
           "name": "label",
@@ -369165,7 +369165,7 @@
        {
         "uuid": "b45355c5-b813-551f-935b-0f6357ae6ad2",
         "control-id": "enforcement_cicd-cicd.pipeline-19",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived Azure service principal secret — migrate to federated identity credentials",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Injection: Job '%s' step '%s' downloads with curl or wget and has %d characters, which is too long to read (the limit is %d) — move the script to a file in the repository",
         "props": [
          {
           "name": "label",
@@ -369190,7 +369190,7 @@
        {
         "uuid": "401b0e53-4330-5447-a96f-c608f7485370",
         "control-id": "enforcement_cicd-cicd.pipeline-20",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Deployment: Job '%s' deploys to production environment without required reviewer approval (environment.reviewers must be configured)",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Injection: Job '%s' step '%s' interpolates GitHub context expression into shell run — use env var to avoid script injection",
         "props": [
          {
           "name": "label",
@@ -369215,7 +369215,7 @@
        {
         "uuid": "703985f5-35c9-516d-a621-67e6b498a64a",
         "control-id": "enforcement_cicd-cicd.pipeline-21",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Deployment: Job '%s' targets production environment but no required reviewers configured",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived AWS access key — migrate to OIDC federation (aws-actions/configure-aws-credentials with role-to-assume)",
         "props": [
          {
           "name": "label",
@@ -369240,7 +369240,7 @@
        {
         "uuid": "3679ecee-5ab6-581a-bea8-9b5ce6cb1173",
         "control-id": "enforcement_cicd-cicd.pipeline-22",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Runners: Job '%s' uses self-hosted runner without runner group restriction — specify runs-on with a named group",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived GCP service account key JSON — migrate to Workload Identity Federation",
         "props": [
          {
           "name": "label",
@@ -369265,7 +369265,7 @@
        {
         "uuid": "71b3c9b8-53ed-57cf-b75a-072c838ee99c",
         "control-id": "enforcement_cicd-cicd.pipeline-23",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Runners: Job '%s' uses self-hosted runner for PR from fork — potential privilege escalation (restrict to github-hosted or require approval)",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Credentials: Job '%s' uses long-lived Azure service principal secret — migrate to federated identity credentials",
         "props": [
          {
           "name": "label",
@@ -369290,7 +369290,7 @@
        {
         "uuid": "e4990e86-6284-5886-8de9-10b7d0c492b6",
         "control-id": "enforcement_cicd-cicd.pipeline-24",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' container '%s' uses 'latest' tag — pin to digest for reproducibility",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Deployment: Job '%s' deploys to production environment without required reviewer approval (environment.reviewers must be configured)",
         "props": [
          {
           "name": "label",
@@ -369315,7 +369315,7 @@
        {
         "uuid": "a6b0900b-3a76-5ccc-821c-1fe65e49ca5d",
         "control-id": "enforcement_cicd-cicd.pipeline-25",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' service '%s' uses 'latest' tag — pin to digest",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Deployment: Job '%s' targets production environment but no required reviewers configured",
         "props": [
          {
           "name": "label",
@@ -369340,7 +369340,7 @@
        {
         "uuid": "c341f010-0fd8-532f-97fd-d977435ed031",
         "control-id": "enforcement_cicd-cicd.pipeline-26",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' container image '%s' is from unapproved registry",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Runners: Job '%s' uses self-hosted runner without runner group restriction — specify runs-on with a named group",
         "props": [
          {
           "name": "label",
@@ -369365,11 +369365,186 @@
        {
         "uuid": "56e3b468-bdc3-5133-8971-080b47d45c11",
         "control-id": "enforcement_cicd-cicd.pipeline-27",
-        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Dependencies: No dependency-review or SBOM generation step found in CI workflow",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Runners: Job '%s' uses self-hosted runner for PR from fork — potential privilege escalation (restrict to github-hosted or require approval)",
         "props": [
          {
           "name": "label",
           "value": "cicd.pipeline#27"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "196d5712-2300-5c98-a831-3a59a0d88d5b",
+        "control-id": "enforcement_cicd-cicd.pipeline-28",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' %s '%s' uses 'latest' tag — pin to digest for reproducibility",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#28"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fb5b4c8b-2f3b-5b79-9732-cb7b7d060dd7",
+        "control-id": "enforcement_cicd-cicd.pipeline-29",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' %s '%s' is an expression whose value is not in the workflow — its tag cannot be judged; name the image, or list the values in strategy.matrix",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#29"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8ae34a54-7cbc-53c6-96ca-f317fe7eff2b",
+        "control-id": "enforcement_cicd-cicd.pipeline-30",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Evidence: job '%s' has a container that names no image (a string, or a mapping with image) — its image was not evaluated",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#30"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "51ec674f-eade-56e3-b010-261b3f85d424",
+        "control-id": "enforcement_cicd-cicd.pipeline-31",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' service '%s' uses 'latest' tag — pin to digest",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#31"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d204f59d-3eb7-57ba-8a2d-51a96471b06d",
+        "control-id": "enforcement_cicd-cicd.pipeline-32",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' service '%s' is an expression whose value is not in the workflow — its tag cannot be judged; name the image, or list the values in strategy.matrix",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#32"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9a3535a6-8fa3-55d5-9a4c-00734ebb84f2",
+        "control-id": "enforcement_cicd-cicd.pipeline-33",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Images: Job '%s' %s image '%s' is from unapproved registry",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#33"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cicd.pipeline"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/cicd/cicd_pipeline.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2f0f4296-9d3e-5aad-91ca-efe2c06e745c",
+        "control-id": "enforcement_cicd-cicd.pipeline-34",
+        "description": "Evaluated by Rego package cicd.pipeline (enforcement/cicd/cicd_pipeline.rego): Dependencies: No dependency-review or SBOM generation step found in CI workflow",
+        "props": [
+         {
+          "name": "label",
+          "value": "cicd.pipeline#34"
          },
          {
           "name": "rego-package",
@@ -369429,7 +369604,7 @@
        {
         "uuid": "56285cde-74c6-5e2c-9db0-b8f15fca4965",
         "control-id": "enforcement_dockerfile-SENTINEL-DF-002",
-        "description": "Evaluated by Rego package sentinel.dockerfile (enforcement/dockerfile/sentinel_dockerfile.rego): No USER instruction found. Containers must run as a non-root user. Add 'USER nonroot' or a specific UID.",
+        "description": "Evaluated by Rego package sentinel.dockerfile (enforcement/dockerfile/sentinel_dockerfile.rego): No USER instruction found in the stage that makes the image. Containers must run as a non-root user. Add 'USER nonroot' or a specific UID.",
         "props": [
          {
           "name": "label",
@@ -369479,7 +369654,7 @@
        {
         "uuid": "3c42e72c-ef99-52e1-93d0-26273c8784ea",
         "control-id": "enforcement_dockerfile-SENTINEL-DF-004",
-        "description": "Evaluated by Rego package sentinel.dockerfile (enforcement/dockerfile/sentinel_dockerfile.rego): ADD instruction fetches from URL '%v'. Use COPY for local files. Use RUN curl/wget if you need to fetch from a URL, and verify with checksums.",
+        "description": "Evaluated by Rego package sentinel.dockerfile (enforcement/dockerfile/sentinel_dockerfile.rego): ADD instruction fetches from URL '%v'. Use COPY for local files. If you need to fetch from a URL, pin the content with ADD --checksum, or use RUN curl/wget and verify a checksum.",
         "props": [
          {
           "name": "label",
@@ -369554,7 +369729,7 @@
        {
         "uuid": "e95d944b-45a0-5b11-8b5b-1d400d4d0b24",
         "control-id": "enforcement_dockerfile-SENTINEL-DF-007",
-        "description": "Evaluated by Rego package sentinel.dockerfile (enforcement/dockerfile/sentinel_dockerfile.rego): No HEALTHCHECK instruction defined. A HEALTHCHECK enables Docker and orchestrators to detect unhealthy containers.",
+        "description": "Evaluated by Rego package sentinel.dockerfile (enforcement/dockerfile/sentinel_dockerfile.rego): No HEALTHCHECK instruction defined in the stage that makes the image. A HEALTHCHECK enables Docker and orchestrators to detect unhealthy containers.",
         "props": [
          {
           "name": "label",
@@ -369679,7 +369854,7 @@
        {
         "uuid": "10311ee6-7a50-5d11-adde-2751f068ed1b",
         "control-id": "enforcement_dockerfile-SENTINEL-DF-013",
-        "description": "Evaluated by Rego package sentinel.dockerfile (enforcement/dockerfile/sentinel_dockerfile.rego): Unsafe pipe-to-shell install detected in RUN instruction. Never pipe curl/wget output directly to a shell. Download, verify checksum, then execute.",
+        "description": "Evaluated by Rego package sentinel.dockerfile (enforcement/dockerfile/sentinel_dockerfile.rego): A RUN instruction downloads with curl or wget and has %d characters, which is too long to read (the limit is %d), so it cannot be shown that it does not run the download. Move the script to a file and COPY it.",
         "props": [
          {
           "name": "label",
@@ -369770,7 +369945,7 @@
      {
       "uuid": "2ec6aafd-4d25-51da-ba95-06d6c1f13d9a",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/enforcement_kubernetes.json",
-      "description": "Controls of enforcement_kubernetes evaluated by the Rego Policy Libraries (45 controls, 2 Rego modules).",
+      "description": "Controls of enforcement_kubernetes evaluated by the Rego Policy Libraries (71 controls, 2 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -370530,6 +370705,656 @@
         ]
        },
        {
+        "uuid": "3cf2c4e0-b06c-596d-a2a2-d951e166958e",
+        "control-id": "enforcement_kubernetes-capabilities",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "capabilities"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "60ecca88-c921-5cfb-8520-b9177a5233d5",
+        "control-id": "enforcement_kubernetes-cpu_limit",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cpu_limit"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "537e57df-927e-589c-ba8a-57940ff653f7",
+        "control-id": "enforcement_kubernetes-cpu_request",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cpu_request"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "6491f5b8-68aa-5d44-91ad-85a8ac1183eb",
+        "control-id": "enforcement_kubernetes-host_ipc",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "host_ipc"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2b5923d7-4c5b-5a10-8b1f-e73f71932e5d",
+        "control-id": "enforcement_kubernetes-host_network",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "host_network"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ffc9f691-5bb3-5ae1-a81d-be0a9ebe1582",
+        "control-id": "enforcement_kubernetes-host_pid",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "host_pid"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "030961a8-943e-58a7-bbb7-9832c759e1d5",
+        "control-id": "enforcement_kubernetes-image_digest",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "image_digest"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2470e5a9-c1de-56b3-8c74-888f56e35a32",
+        "control-id": "enforcement_kubernetes-image_tag",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "image_tag"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "36aa4e3c-da44-5760-ac44-6b04cbe09d4f",
+        "control-id": "enforcement_kubernetes-ingress_class",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "ingress_class"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3b3ed711-1518-5e62-ac15-ae39365050ca",
+        "control-id": "enforcement_kubernetes-ingress_tls",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "ingress_tls"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2838c186-db70-5b5b-9a60-30e85dc46f91",
+        "control-id": "enforcement_kubernetes-labels",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "labels"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "935e7f4a-95fc-534d-9c1e-feb77cb922b5",
+        "control-id": "enforcement_kubernetes-liveness_probe",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "liveness_probe"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9dca7a50-0536-5712-94ee-9cc426967121",
+        "control-id": "enforcement_kubernetes-memory_limit",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "memory_limit"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f682a2a7-a57f-5c45-b3b5-d65f82394ba4",
+        "control-id": "enforcement_kubernetes-memory_request",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "memory_request"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "cecdf1a6-8319-5a39-b732-7d5248252fa0",
+        "control-id": "enforcement_kubernetes-node_port",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "node_port"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "06ce90bf-6a01-5875-9655-c2d781452ccc",
+        "control-id": "enforcement_kubernetes-privilege_escalation",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "privilege_escalation"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "128f7322-e241-5c4b-9642-09c491bc3538",
+        "control-id": "enforcement_kubernetes-privileged",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "privileged"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bdd38dd0-fff1-5fab-8c43-650f4e7259ac",
+        "control-id": "enforcement_kubernetes-read_only_root",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "read_only_root"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b12eaa7e-70dd-5907-89fb-2d3a9e29eae9",
+        "control-id": "enforcement_kubernetes-readiness_probe",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "readiness_probe"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8950fc83-97cc-5650-be5e-303876e2cf8b",
+        "control-id": "enforcement_kubernetes-registry",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "registry"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "781d1d36-6245-5640-a154-88727d357f1d",
+        "control-id": "enforcement_kubernetes-review",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "review"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "37dd6409-01a5-5040-a88d-90d25d5409f3",
+        "control-id": "enforcement_kubernetes-run_as_non_root",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "run_as_non_root"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "49dc9c8f-d4d2-563f-8ece-1758740ec4fa",
+        "control-id": "enforcement_kubernetes-service_account",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "service_account"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "670c2c6c-2b7b-5a6e-9661-d8d7e7e62cfe",
+        "control-id": "enforcement_kubernetes-service_selector",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "service_selector"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7a4342e3-8088-571f-be70-90b7c4383380",
+        "control-id": "enforcement_kubernetes-template_labels",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "template_labels"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "671d0780-b4fe-540b-8b1d-c8e06ae235da",
+        "control-id": "enforcement_kubernetes-token_mount",
+        "description": "Evaluated by Rego package kubernetes.admission (enforcement/kubernetes/kubernetes_admission.rego): Implemented by a Rego rule in enforcement/kubernetes/kubernetes_admission.rego (package kubernetes.admission); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "token_mount"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "kubernetes.admission"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/kubernetes/kubernetes_admission.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "49045084-e0d7-5ce9-92dd-c3aa9d4a7392",
         "control-id": "enforcement_kubernetes-SENTINEL-K8S-000",
         "description": "Evaluated by Rego package sentinel.kubernetes (enforcement/kubernetes/sentinel_kubernetes.rego): Malformed input: input.manifest is missing or is not an object; nothing was evaluated.",
@@ -370909,7 +371734,7 @@
      {
       "uuid": "1946ac87-b163-5482-b4ee-f497e143e31f",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/enforcement_provider.json",
-      "description": "Controls of enforcement_provider evaluated by the Rego Policy Libraries (8 controls, 1 Rego modules).",
+      "description": "Controls of enforcement_provider evaluated by the Rego Policy Libraries (22 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -371094,6 +371919,281 @@
         ]
        },
        {
+        "uuid": "89dd6bd1-2e6b-586d-8004-bc7bdeafbb53",
+        "control-id": "enforcement_provider-aws_s3_bucket",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "aws_s3_bucket"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bcc52319-7d01-5534-924a-a7eb82837b35",
+        "control-id": "enforcement_provider-aws_s3_bucket_acl",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "aws_s3_bucket_acl"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "275ef152-0de0-5ac2-af8c-77d364a18edc",
+        "control-id": "enforcement_provider-aws_default_security_group",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "aws_default_security_group"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a94ed769-567e-55d0-bd78-202450c9dfff",
+        "control-id": "enforcement_provider-aws_security_group",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "aws_security_group"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bee0d82d-df29-55e0-ad33-ee1f6a94cc29",
+        "control-id": "enforcement_provider-aws_security_group_rule",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "aws_security_group_rule"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "09022348-4a91-5216-ba60-91c72ea52081",
+        "control-id": "enforcement_provider-aws_vpc_security_group_ingress_rule",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "aws_vpc_security_group_ingress_rule"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "02215e08-5c6d-5bd6-9ecb-5f34d0c9151c",
+        "control-id": "enforcement_provider-azurerm_network_security_group",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "azurerm_network_security_group"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a9ec13a2-b5b3-5bad-a31a-ea0eb54810b5",
+        "control-id": "enforcement_provider-azurerm_network_security_rule",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "azurerm_network_security_rule"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3735cae8-4098-5657-8f9d-f6d7a4f41415",
+        "control-id": "enforcement_provider-google_compute_firewall",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "google_compute_firewall"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a3ffee7f-a883-554d-ab0c-5c2923821dbd",
+        "control-id": "enforcement_provider-ingress",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "ingress"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9751f5e1-22a6-517d-b209-8c4e7051c477",
+        "control-id": "enforcement_provider-security_rule",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "security_rule"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "d525b1ec-670e-5094-b027-b316f35aa781",
         "control-id": "enforcement_provider-provider_change.main-1",
         "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): %s: %s %s cannot evaluate: %s unknown at plan time",
@@ -371101,6 +372201,81 @@
          {
           "name": "label",
           "value": "provider_change.main#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ed5a8f1e-8a95-53a5-a79f-d4c71648635c",
+        "control-id": "enforcement_provider-provider_change.main-2",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): %s: %s %s cannot evaluate: %s is masked as sensitive",
+        "props": [
+         {
+          "name": "label",
+          "value": "provider_change.main#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "84472828-1349-5654-9cc2-a23f87bf9edd",
+        "control-id": "enforcement_provider-provider_change.main-3",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): %s: %s %s cannot evaluate: %s has a type the rule cannot read (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "provider_change.main#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "provider_change.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/provider/provider_change.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "772d16dd-9ca6-50d6-8923-f72685c34e4a",
+        "control-id": "enforcement_provider-provider_change.main-4",
+        "description": "Evaluated by Rego package provider_change.main (enforcement/provider/provider_change.rego): %s: %s %s cannot evaluate: %s is set in config and missing from planned_state",
+        "props": [
+         {
+          "name": "label",
+          "value": "provider_change.main#4"
          },
          {
           "name": "rego-package",
@@ -371237,7 +372412,7 @@
      {
       "uuid": "5c94d5c1-09a5-5780-b314-6ad765137b83",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/enforcement_supply_chain.json",
-      "description": "Controls of enforcement_supply_chain evaluated by the Rego Policy Libraries (44 controls, 1 Rego modules).",
+      "description": "Controls of enforcement_supply_chain evaluated by the Rego Policy Libraries (49 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -371749,7 +372924,7 @@
        {
         "uuid": "d78702a4-b890-5b64-8db5-e769db796280",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-18",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'document_namespace'",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): SBOM: evidence invalid - input.sbom.components is not an array of objects (got %s)",
         "props": [
          {
           "name": "label",
@@ -371774,7 +372949,7 @@
        {
         "uuid": "ce8f066b-75f5-5208-8c54-4d06ac3c662b",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-19",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'creation_timestamp'",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'document_namespace'",
         "props": [
          {
           "name": "label",
@@ -371799,7 +372974,7 @@
        {
         "uuid": "f485d75b-e0bb-5742-b90b-bb1ee11deee2",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-20",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components are missing PURL (Package URL) identifiers",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM missing required field 'creation_timestamp'",
         "props": [
          {
           "name": "label",
@@ -371824,7 +372999,7 @@
        {
         "uuid": "80602e61-5380-582e-982a-4da0d1aff81f",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-21",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components missing license declarations",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components are missing PURL (Package URL) identifiers",
         "props": [
          {
           "name": "label",
@@ -371849,7 +373024,7 @@
        {
         "uuid": "9b42e3fc-1f27-5217-8114-64a957eabe13",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-22",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: Floating version constraint '%s' found in %s (pin to exact version)",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): SBOM: SBOM components missing license declarations",
         "props": [
          {
           "name": "label",
@@ -371874,7 +373049,7 @@
        {
         "uuid": "1811ceb1-9fd6-5627-b141-12cc3a5c1cea",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-23",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: evidence missing - input.dependencies.packages not collected (send an empty list when there is none); version pinning and known vulnerabilities could not be judged",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: Floating version constraint '%s' found in %s (pin to exact version)",
         "props": [
          {
           "name": "label",
@@ -371899,7 +373074,7 @@
        {
         "uuid": "3b8b79b1-b818-5420-8e1a-0d841f2b90f8",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-24",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has known CVE %s (CVSS %.1f — %s)",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: evidence missing - input.dependencies.packages not collected (send an empty list when there is none); version pinning and known vulnerabilities could not be judged",
         "props": [
          {
           "name": "label",
@@ -371924,7 +373099,7 @@
        {
         "uuid": "8b4d8cb7-d700-543c-a639-35db2798147f",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-25",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: evidence invalid - input.dependencies.packages holds %s; it was not judged",
         "props": [
          {
           "name": "label",
@@ -371949,7 +373124,7 @@
        {
         "uuid": "e115cdf0-6456-5c64-83b9-16661c3fbd3e",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-26",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has critical CVE %s with no exemption",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: evidence missing - %s has no version (pin to exact version)",
         "props": [
          {
           "name": "label",
@@ -371974,7 +373149,7 @@
        {
         "uuid": "113dfa4c-96bf-5937-897d-269af483af45",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-27",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): License: %s uses %s (strong copyleft — legal review required for commercial distribution)",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: evidence invalid - the vulnerabilities of %s are not an array of objects (got %s)",
         "props": [
          {
           "name": "label",
@@ -371999,7 +373174,7 @@
        {
         "uuid": "54437bf5-400d-5fab-b989-1e48996e9a8c",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-28",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): License: %s has no license declaration (unknown license risk)",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: evidence missing - the vulnerabilities of %s were not collected (send an empty list when none is known)",
         "props": [
          {
           "name": "label",
@@ -372024,7 +373199,7 @@
        {
         "uuid": "c13a5b86-51c2-508c-9c7a-1a1794581155",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-29",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI missing from provenance (cannot verify repository)",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has known CVE %s (CVSS %.1f — %v)",
         "props": [
          {
           "name": "label",
@@ -372049,7 +373224,7 @@
        {
         "uuid": "d614e359-6076-5c08-84ac-e54ac815d70f",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-30",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s CVE %s has no numeric CVSS score (got %v); treat as high until scored",
         "props": [
          {
           "name": "label",
@@ -372074,7 +373249,7 @@
        {
         "uuid": "4359bb67-7d19-534d-a02a-fc6c164cf3d6",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-31",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI does not match expected repository",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Dependencies: %s@%s has critical CVE %s with no exemption",
         "props": [
          {
           "name": "label",
@@ -372099,7 +373274,7 @@
        {
         "uuid": "c499a42b-d8e9-5a81-a7cd-a10b88fcbb96",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-32",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: evidence invalid - input.policy.expected_source_uri_prefix is %s: it must be an https:// URL (optionally git+https://) that names at least an owner below the host, with no '..', '.', empty path segment, '%%', '?' or '#'; no source URI matches it and no builder is trusted by default",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): License: %s uses %s (strong copyleft — legal review required for commercial distribution)",
         "props": [
          {
           "name": "label",
@@ -372124,7 +373299,7 @@
        {
         "uuid": "8dce4c85-4569-5efa-97f4-a0c0b08e8c9c",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-33",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: evidence invalid - %s is %s, which holds a '..' or '.' segment, an empty path segment, '%%', '?', '#', a backslash or white space; it is not compared and matches nothing",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): License: %s has no license declaration (unknown license risk)",
         "props": [
          {
           "name": "label",
@@ -372149,7 +373324,7 @@
        {
         "uuid": "4d2cd259-59a9-58fb-aff4-cf4844a4d968",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-34",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI missing from provenance (cannot verify repository)",
         "props": [
          {
           "name": "label",
@@ -372174,7 +373349,7 @@
        {
         "uuid": "d7404432-2212-536e-b49d-a5bedbf352b7",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-35",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: Provenance predicate type not SLSA v1.0",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: policy.expected_source_uri_prefix is not set (source URI cannot be verified)",
         "props": [
          {
           "name": "label",
@@ -372199,7 +373374,7 @@
        {
         "uuid": "8ede6a62-5ef7-5697-ae1f-c2f371ba61d6",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-36",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: predicate v0.2 is not supported (https://slsa.dev/provenance/v0.2, as slsa-github-generator emits it); send SLSA provenance v1 (https://slsa.dev/provenance/v1)",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: Build source URI does not match expected repository",
         "props": [
          {
           "name": "label",
@@ -372224,7 +373399,7 @@
        {
         "uuid": "da34579f-2415-5a9d-9b08-9096d9f61bfb",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-37",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: builder id %s is the runner-kind id that GitHub artifact attestations carried from February to June 2024 (@actions/attest before 1.3.0); it names a kind of runner, not a workflow, so it is not trusted by default. Re-attest with a current actions/attest-build-provenance, or list the id in policy.trusted_builder_ids",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: evidence invalid - input.policy.expected_source_uri_prefix is %s: it must be an https:// URL (optionally git+https://) that names at least an owner below the host, with no '..', '.', empty path segment, '%%', '?' or '#'; no source URI matches it and no builder is trusted by default",
         "props": [
          {
           "name": "label",
@@ -372249,7 +373424,7 @@
        {
         "uuid": "5e269543-1b24-5897-aa3f-36d52ba7dbc0",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-38",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: Builder identity not in approved builder registry",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: evidence invalid - %s is %s, which holds a '..' or '.' segment, an empty path segment, '%%', '?', '#', a backslash or white space; it is not compared and matches nothing",
         "props": [
          {
           "name": "label",
@@ -372274,7 +373449,7 @@
        {
         "uuid": "596248d2-f795-5786-be4c-b270f0085371",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-39",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: evidence invalid - input.policy.%s is not an array of strings; no builder is trusted through it",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: Build triggered from unprotected ref (branch builds not allowed for releases)",
         "props": [
          {
           "name": "label",
@@ -372299,11 +373474,136 @@
        {
         "uuid": "b2646714-8f1d-56e3-9830-56b955356460",
         "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-40",
-        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: evidence invalid - input.policy.trusted_builder_prefixes entry %v is not an https:// URL ending in '/'; it is ignored",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: Provenance predicate type not SLSA v1.0",
         "props": [
          {
           "name": "label",
           "value": "supply_chain.slsa_governance#40"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa_governance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4409e23f-21fd-5742-b434-bf8ddaa94da3",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-41",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: predicate v0.2 is not supported (https://slsa.dev/provenance/v0.2, as slsa-github-generator emits it); send SLSA provenance v1 (https://slsa.dev/provenance/v1)",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa_governance#41"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa_governance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e4646194-e20b-5f83-b09b-6ab0f7bcb119",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-42",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: builder id %s is the runner-kind id that GitHub artifact attestations carried from February to June 2024 (@actions/attest before 1.3.0); it names a kind of runner, not a workflow, so it is not trusted by default. Re-attest with a current actions/attest-build-provenance, or list the id in policy.trusted_builder_ids",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa_governance#42"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa_governance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "78579814-9db4-5641-9281-a377d7165438",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-43",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: Builder identity not in approved builder registry",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa_governance#43"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa_governance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dfc86f6a-030d-5317-988b-27758658968b",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-44",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: evidence invalid - input.policy.%s is not an array of strings; no builder is trusted through it",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa_governance#44"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "supply_chain.slsa_governance"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/supply_chain/slsa_governance.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1c6608d4-bb67-5691-af41-8f53bdc87a64",
+        "control-id": "enforcement_supply_chain-supply_chain.slsa_governance-45",
+        "description": "Evaluated by Rego package supply_chain.slsa_governance (enforcement/supply_chain/slsa_governance.rego): Provenance: evidence invalid - input.policy.trusted_builder_prefixes entry %v is not an https:// URL ending in '/'; it is ignored",
+        "props": [
+         {
+          "name": "label",
+          "value": "supply_chain.slsa_governance#45"
          },
          {
           "name": "rego-package",
@@ -372351,7 +373651,7 @@
      {
       "uuid": "8cf1b7f0-b911-589c-9f3b-dbd94a4b0939",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/enforcement_terraform.json",
-      "description": "Controls of enforcement_terraform evaluated by the Rego Policy Libraries (22 controls, 2 Rego modules).",
+      "description": "Controls of enforcement_terraform evaluated by the Rego Policy Libraries (35 controls, 2 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -372363,7 +373663,7 @@
        {
         "uuid": "10c3e4db-22d7-50ab-8bca-624d522823f1",
         "control-id": "enforcement_terraform-SENTINEL-TF-000",
-        "description": "Evaluated by Rego package sentinel.terraform (enforcement/terraform/sentinel_terraform.rego): Malformed plan: input.resource_changes is missing and the document is not a Terraform plan (no format_version); nothing was evaluated",
+        "description": "Evaluated by Rego package sentinel.terraform (enforcement/terraform/sentinel_terraform.rego): Malformed plan: input.resource_changes is missing and the document is not a Terraform plan without changes (format_version, terraform_version and planned_values without resources); nothing was evaluated",
         "props": [
          {
           "name": "label",
@@ -372413,7 +373713,7 @@
        {
         "uuid": "7857a0de-181a-502e-8d86-f51e63433666",
         "control-id": "enforcement_terraform-SENTINEL-TF-002",
-        "description": "Evaluated by Rego package sentinel.terraform (enforcement/terraform/sentinel_terraform.rego): Security group '%v' exposes sensitive port %v to %v",
+        "description": "Evaluated by Rego package sentinel.terraform (enforcement/terraform/sentinel_terraform.rego): %v '%v' exposes sensitive port %v to %v",
         "props": [
          {
           "name": "label",
@@ -372443,6 +373743,56 @@
          {
           "name": "label",
           "value": "SENTINEL-TF-003"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sentinel.terraform"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/sentinel_terraform.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "85a88863-bd9d-5993-a283-a75a95e43cd5",
+        "control-id": "enforcement_terraform-SENTINEL-TF-004",
+        "description": "Evaluated by Rego package sentinel.terraform (enforcement/terraform/sentinel_terraform.rego): S3 '%v' is public through its ACL '%v'",
+        "props": [
+         {
+          "name": "label",
+          "value": "SENTINEL-TF-004"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sentinel.terraform"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/sentinel_terraform.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "008c901b-f2b4-5f78-ab0b-de937a033800",
+        "control-id": "enforcement_terraform-SENTINEL-TF-005",
+        "description": "Evaluated by Rego package sentinel.terraform (enforcement/terraform/sentinel_terraform.rego): Cannot evaluate %v for '%v': %v is not known until apply; set it to a value Terraform knows at plan time",
+        "props": [
+         {
+          "name": "label",
+          "value": "SENTINEL-TF-005"
          },
          {
           "name": "rego-package",
@@ -372893,6 +374243,281 @@
          {
           "name": "label",
           "value": "enforcement.terraform.plan#18"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9c91a790-af04-5d5c-9cac-fff8d49ba17e",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-19",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#19"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7995ff1a-14ce-5375-8b97-2f1eac3c2450",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-20",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#20"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "cc272e77-7cde-5849-b656-acaf1f6bb6bc",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-21",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#21"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4576734d-3f62-554e-97aa-26d1a9b50b66",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-22",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#22"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a7f15570-0bd2-57de-b834-d4092c07e5db",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-23",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#23"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7f175dbb-0ea9-568e-a036-88b8d3648df4",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-24",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#24"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ea7b7ced-d20b-51f7-b3f3-64c7bf675ed1",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-25",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#25"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "66a2e63a-f3ae-5683-8d4b-9937ae9c8775",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-26",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#26"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ae9fc77d-9e2f-5e9a-a794-3370c366b72a",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-27",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#27"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "970d5fb7-df0a-5020-a213-295cc33b4d87",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-28",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#28"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement.terraform.plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "enforcement/terraform/terraform_plan_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d70dcc48-0e5a-500d-98c1-4f247127fe63",
+        "control-id": "enforcement_terraform-enforcement.terraform.plan-29",
+        "description": "Evaluated by Rego package enforcement.terraform.plan (enforcement/terraform/terraform_plan_validation.rego): Implemented by a Rego rule in enforcement/terraform/terraform_plan_validation.rego (package enforcement.terraform.plan); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "enforcement.terraform.plan#29"
          },
          {
           "name": "rego-package",

@@ -1,0 +1,13 @@
+# Variant block_problem__repo_hygiene: first registered from enforcement/ansible/repo_hygiene.rego (root rule _block_problem).
+# Review it: only the boolean true passes; missing/null and any other type are evidence problems.
+# external: 
+package boolean_rule_templates.block_problem__repo_hygiene
+
+import rego.v1
+
+_block_problem(inner) := sprintf("is not a list (got %s)", [type_name(inner)]) if {
+	not is_array(inner)
+} else := "holds a task that is not a mapping" if {
+	some task in inner
+	not is_object(task)
+}

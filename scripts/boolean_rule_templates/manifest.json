@@ -706,6 +706,36 @@
     "variant": "attested__core"
    }
   ],
+  "enforcement/aap/extra_vars_control.rego": [
+   {
+    "root": "_ev_text_readable",
+    "variant": "ev_text_readable__extra_vars_control"
+   }
+  ],
+  "enforcement/ansible/repo_hygiene.rego": [
+   {
+    "root": "_block_problem",
+    "variant": "block_problem__repo_hygiene"
+   }
+  ],
+  "enforcement/ansible/sentinel_ansible.rego": [
+   {
+    "root": "_hosts_readable",
+    "variant": "hosts_readable__sentinel_ansible"
+   }
+  ],
+  "enforcement/dockerfile/sentinel_dockerfile.rego": [
+   {
+    "root": "_approved_problem",
+    "variant": "approved_problem__sentinel_dockerfile"
+   }
+  ],
+  "enforcement/supply_chain/slsa_governance.rego": [
+   {
+    "root": "_slsa_rows_problem",
+    "variant": "slsa_rows_problem__slsa_governance"
+   }
+  ],
   "frameworks/compliance/cra/authorised_representative/cra_authorised_representative.rego": [
    {
     "root": "_unmet",
@@ -1998,6 +2028,11 @@
    "root": "_application_readable",
    "template": "application_readable__defender_validation.rego.tmpl"
   },
+  "approved_problem__sentinel_dockerfile": {
+   "description": "first registered from enforcement/dockerfile/sentinel_dockerfile.rego",
+   "root": "_approved_problem",
+   "template": "approved_problem__sentinel_dockerfile.rego.tmpl"
+  },
   "arch_problem__swift_csp_main": {
    "description": "first registered from frameworks/financial/swift_csp/swift_csp_main.rego",
    "root": "_arch_problem",
@@ -2062,6 +2097,11 @@
    "description": "first registered from frameworks/federal/nist/sp_800_53/audit_accountability/au_controls.rego",
    "root": "_au_bool_missing",
    "template": "au_bool_missing__au_controls.rego.tmpl"
+  },
+  "block_problem__repo_hygiene": {
+   "description": "first registered from enforcement/ansible/repo_hygiene.rego",
+   "root": "_block_problem",
+   "template": "block_problem__repo_hygiene.rego.tmpl"
   },
   "bool__dora_rts_ict_risk": {
    "description": "first registered from frameworks/financial/dora/dora_rts_ict_risk.rego",
@@ -2223,6 +2263,11 @@
    "root": "_ev_item",
    "template": "ev_item__fr1_identification_authentication.rego.tmpl"
   },
+  "ev_text_readable__extra_vars_control": {
+   "description": "first registered from enforcement/aap/extra_vars_control.rego",
+   "root": "_ev_text_readable",
+   "template": "ev_text_readable__extra_vars_control.rego.tmpl"
+  },
   "finding__aad_validation": {
    "description": "_finding(text, path) for the CISA SCuBA M365 modules: false / not collected / must be true or false",
    "root": "_finding",
@@ -2257,6 +2302,11 @@
    "description": "first registered from frameworks/federal/cmmc/cmmc_access_control.rego",
    "root": "_has_bool",
    "template": "has_bool__cmmc_access_control.rego.tmpl"
+  },
+  "hosts_readable__sentinel_ansible": {
+   "description": "first registered from enforcement/ansible/sentinel_ansible.rego",
+   "root": "_hosts_readable",
+   "template": "hosts_readable__sentinel_ansible.rego.tmpl"
   },
   "in_esp_problem__nerc_cip_main": {
    "description": "first registered from frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego",
@@ -2372,6 +2422,11 @@
    "description": "first registered from benchmarks/cis/saas/m365_v7/admin_center_validation.rego",
    "root": "_sign_in_readable",
    "template": "sign_in_readable__admin_center_validation.rego.tmpl"
+  },
+  "slsa_rows_problem__slsa_governance": {
+   "description": "first registered from enforcement/supply_chain/slsa_governance.rego",
+   "root": "_slsa_rows_problem",
+   "template": "slsa_rows_problem__slsa_governance.rego.tmpl"
   },
   "spf_readable__defender_validation": {
    "description": "first registered from benchmarks/cis/saas/m365_v7/defender_validation.rego",

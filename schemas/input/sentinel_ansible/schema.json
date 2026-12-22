@@ -107,9 +107,6 @@
      }
     }
    }
-  },
-  "sentinel_environment": {
-   "description": "Read in sentinel_ansible.rego."
   }
  },
  "additionalProperties": true,
@@ -124,7 +121,6 @@
   "plays[].tasks[].tags",
   "plays[].vars",
   "plays[].vars.app_port",
-  "plays[].vars.db_password",
-  "sentinel_environment"
+  "plays[].vars.db_password"
  ]
 }

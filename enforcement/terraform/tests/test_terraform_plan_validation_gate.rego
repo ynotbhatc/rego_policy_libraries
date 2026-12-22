@@ -21,8 +21,8 @@ test_wrong_key_plan_is_not_allowed if {
 }
 
 test_no_change_plan_with_format_version_allowed if {
-	plan.allow with input as {"format_version": "1.2"}
-	plan.compliant with input as {"format_version": "1.2"}
+	plan.allow with input as {"format_version": "1.2", "terraform_version": "1.9.0", "planned_values": {"root_module": {}}}
+	plan.compliant with input as {"format_version": "1.2", "terraform_version": "1.9.0", "planned_values": {"root_module": {}}}
 }
 
 test_empty_resource_changes_allowed if {

@@ -119,6 +119,21 @@
         "id": "enforcement_provider-PC-000_obj.5",
         "name": "assessment-objective",
         "prose": "malformed input — planned_state must be a non-empty object for a create, update or replace; without it no attribute can be judged"
+       },
+       {
+        "id": "enforcement_provider-PC-000_obj.6",
+        "name": "assessment-objective",
+        "prose": "malformed input — prior_state must be a non-empty object for a delete or replace; without it a protected resource cannot be recognised"
+       },
+       {
+        "id": "enforcement_provider-PC-000_obj.7",
+        "name": "assessment-objective",
+        "prose": "malformed input — unknown_paths must be a list of strings (an empty one when everything is known); without it unknown attributes cannot be recognised"
+       },
+       {
+        "id": "enforcement_provider-PC-000_obj.8",
+        "name": "assessment-objective",
+        "prose": "malformed input — config must be an object, got %s"
        }
       ],
       "class": "enforcement"
@@ -160,6 +175,16 @@
        },
        {
         "id": "enforcement_provider-PC-001_obj.2",
+        "name": "assessment-objective",
+        "prose": "%s %s cannot evaluate: neither acl nor access_control_policy is stated; the provider requires one of them"
+       },
+       {
+        "id": "enforcement_provider-PC-001_obj.3",
+        "name": "assessment-objective",
+        "prose": "%s %s cannot evaluate: a block of %s does not say whom it admits"
+       },
+       {
+        "id": "enforcement_provider-PC-001_obj.4",
         "name": "assessment-objective",
         "prose": "No public S3 bucket ACL"
        }
@@ -237,30 +262,60 @@
        {
         "id": "enforcement_provider-PC-003_obj.1",
         "name": "assessment-objective",
-        "prose": "%s %s allows ingress from the whole internet (%s)"
+        "prose": "%s %s cannot evaluate: %s is missing"
        },
        {
         "id": "enforcement_provider-PC-003_obj.2",
         "name": "assessment-objective",
-        "prose": "%s %s allows ingress from the whole internet (%s)"
+        "prose": "%s %s cannot evaluate: the rule names no source (one of %s)"
        },
        {
         "id": "enforcement_provider-PC-003_obj.3",
         "name": "assessment-objective",
-        "prose": "%s %s allows ingress from the whole internet (%s)"
+        "prose": "%s %s cannot evaluate: %s.%d names no source"
        },
        {
         "id": "enforcement_provider-PC-003_obj.4",
         "name": "assessment-objective",
-        "prose": "%s %s allows inbound traffic from the whole internet (source %s)"
+        "prose": "%s %s cannot evaluate: %s.%d of config is empty"
        },
        {
         "id": "enforcement_provider-PC-003_obj.5",
         "name": "assessment-objective",
-        "prose": "%s %s allows ingress from the whole internet (source range %s)"
+        "prose": "%s %s cannot evaluate: %s holds text that is not a CIDR"
        },
        {
         "id": "enforcement_provider-PC-003_obj.6",
+        "name": "assessment-objective",
+        "prose": "%s %s cannot evaluate: neither allow nor deny is stated; the provider requires one of them"
+       },
+       {
+        "id": "enforcement_provider-PC-003_obj.7",
+        "name": "assessment-objective",
+        "prose": "%s %s allows ingress from the whole internet (%s)"
+       },
+       {
+        "id": "enforcement_provider-PC-003_obj.8",
+        "name": "assessment-objective",
+        "prose": "%s %s allows ingress from the whole internet (%s)"
+       },
+       {
+        "id": "enforcement_provider-PC-003_obj.9",
+        "name": "assessment-objective",
+        "prose": "%s %s allows ingress from the whole internet (%s)"
+       },
+       {
+        "id": "enforcement_provider-PC-003_obj.10",
+        "name": "assessment-objective",
+        "prose": "%s %s allows inbound traffic from the whole internet (source %s)"
+       },
+       {
+        "id": "enforcement_provider-PC-003_obj.11",
+        "name": "assessment-objective",
+        "prose": "%s %s allows ingress from the whole internet (source range %s)"
+       },
+       {
+        "id": "enforcement_provider-PC-003_obj.12",
         "name": "assessment-objective",
         "prose": "%s %s allows ingress from the whole internet (no source_ranges, source_tags or source_service_accounts; GCP defaults to 0.0.0.0/0)"
        }
@@ -306,6 +361,16 @@
         "id": "enforcement_provider-PC-004_obj.2",
         "name": "assessment-objective",
         "prose": "%s %s protected tag is masked; cannot prove the resource is unprotected"
+       },
+       {
+        "id": "enforcement_provider-PC-004_obj.3",
+        "name": "assessment-objective",
+        "prose": "%s %s prior_state.%s is masked or is not a map; cannot prove the resource is unprotected"
+       },
+       {
+        "id": "enforcement_provider-PC-004_obj.4",
+        "name": "assessment-objective",
+        "prose": "%s %s prior_state shows none of its tag arguments; cannot prove the resource is unprotected"
        }
       ],
       "class": "enforcement"
@@ -392,6 +457,369 @@
       "class": "enforcement"
      },
      {
+      "id": "enforcement_provider-aws_s3_bucket",
+      "title": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "aws_s3_bucket"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "aws_s3_bucket"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-aws_s3_bucket_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-aws_s3_bucket_acl",
+      "title": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "aws_s3_bucket_acl"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "aws_s3_bucket_acl"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-aws_s3_bucket_acl_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-aws_default_security_group",
+      "title": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "aws_default_security_group"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "aws_default_security_group"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-aws_default_security_group_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-aws_security_group",
+      "title": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "aws_security_group"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "aws_security_group"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-aws_security_group_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-aws_security_group_rule",
+      "title": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "aws_security_group_rule"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "aws_security_group_rule"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-aws_security_group_rule_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-aws_vpc_security_group_ingress_rule",
+      "title": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "aws_vpc_security_group_ingress_rule"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "aws_vpc_security_group_ingress_rule"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-aws_vpc_security_group_ingress_rule_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-azurerm_network_security_group",
+      "title": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "azurerm_network_security_group"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "azurerm_network_security_group"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-azurerm_network_security_group_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-azurerm_network_security_rule",
+      "title": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "azurerm_network_security_rule"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "azurerm_network_security_rule"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-azurerm_network_security_rule_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-google_compute_firewall",
+      "title": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "google_compute_firewall"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "google_compute_firewall"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-google_compute_firewall_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-ingress",
+      "title": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "ingress"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "ingress"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-ingress_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-security_rule",
+      "title": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "security_rule"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "security_rule"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-security_rule_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in enforcement/provider/provider_change.rego (package provider_change.main); see the rule body."
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
       "id": "enforcement_provider-provider_change.main-1",
       "title": "%s: %s %s cannot evaluate: %s unknown at plan time",
       "props": [
@@ -420,6 +848,105 @@
         "id": "enforcement_provider-provider_change.main-1_stmt",
         "name": "statement",
         "prose": "%s: %s %s cannot evaluate: %s unknown at plan time"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-provider_change.main-2",
+      "title": "%s: %s %s cannot evaluate: %s is masked as sensitive",
+      "props": [
+       {
+        "name": "label",
+        "value": "provider_change.main#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "provider_change.main#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-provider_change.main-2_stmt",
+        "name": "statement",
+        "prose": "%s: %s %s cannot evaluate: %s is masked as sensitive"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-provider_change.main-3",
+      "title": "%s: %s %s cannot evaluate: %s has a type the rule cannot read (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "provider_change.main#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "provider_change.main#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-provider_change.main-3_stmt",
+        "name": "statement",
+        "prose": "%s: %s %s cannot evaluate: %s has a type the rule cannot read (got %s)"
+       }
+      ],
+      "class": "enforcement"
+     },
+     {
+      "id": "enforcement_provider-provider_change.main-4",
+      "title": "%s: %s %s cannot evaluate: %s is set in config and missing from planned_state",
+      "props": [
+       {
+        "name": "label",
+        "value": "provider_change.main#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "provider_change.main#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "provider_change.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#e3a5e537-fe90-5fb3-88b6-3c6a91b34e27",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "enforcement_provider-provider_change.main-4_stmt",
+        "name": "statement",
+        "prose": "%s: %s %s cannot evaluate: %s is set in config and missing from planned_state"
        }
       ],
       "class": "enforcement"

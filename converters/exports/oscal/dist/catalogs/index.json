@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 27912,
+ "controls": 27977,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -596,7 +596,7 @@
    "framework": "enforcement_aap",
    "file": "catalogs/enforcement_aap.json",
    "controls": 10,
-   "modules": 2,
+   "modules": 1,
    "uuid": "a5999978-23a4-5338-b694-32c3890b43e7"
   },
   {
@@ -609,7 +609,7 @@
   {
    "framework": "enforcement_cicd",
    "file": "catalogs/enforcement_cicd.json",
-   "controls": 27,
+   "controls": 34,
    "modules": 1,
    "uuid": "315f118d-6b89-5bb7-9881-568e18c621b6"
   },
@@ -630,14 +630,14 @@
   {
    "framework": "enforcement_kubernetes",
    "file": "catalogs/enforcement_kubernetes.json",
-   "controls": 45,
+   "controls": 71,
    "modules": 2,
    "uuid": "1d57dca4-2af2-57a2-9bd9-f24f46312aae"
   },
   {
    "framework": "enforcement_provider",
    "file": "catalogs/enforcement_provider.json",
-   "controls": 8,
+   "controls": 22,
    "modules": 1,
    "uuid": "94bf172c-7203-566f-94d5-74141a1c6bdb"
   },
@@ -651,14 +651,14 @@
   {
    "framework": "enforcement_supply_chain",
    "file": "catalogs/enforcement_supply_chain.json",
-   "controls": 44,
+   "controls": 49,
    "modules": 1,
    "uuid": "f725a896-127d-525b-a33f-d21ae57f0dc9"
   },
   {
    "framework": "enforcement_terraform",
    "file": "catalogs/enforcement_terraform.json",
-   "controls": 22,
+   "controls": 35,
    "modules": 2,
    "uuid": "779a663a-f948-5f6f-b1c8-4efdc3e01c0a"
   },
