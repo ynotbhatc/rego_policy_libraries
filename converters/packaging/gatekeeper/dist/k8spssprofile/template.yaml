@@ -184,6 +184,102 @@ spec:
               	msg := sprintf("PSS baseline (fail-closed): %s securityContext is not an object — its settings were not evaluated", [where])
               }
 
+              # Lists and objects below the containers that the controls iterate or look into. Kubernetes reads null as unset, so null
+              # and an absent field are the allowed "undefined"; anything else of another shape hides what it holds.
+              baseline_violations contains msg if {
+              	some where in _unreadable_fields
+              	msg := sprintf("PSS baseline (fail-closed): %s cannot be read — it was not evaluated", [where])
+              }
+
+              _unreadable_fields contains "input.pod.spec.volumes" if {
+              	volumes := object.get(input.pod.spec, "volumes", null)
+              	not is_null(volumes)
+              	not _list_of_named(volumes)
+              }
+
+              _unreadable_fields contains sprintf("pod securityContext.%s", [field]) if {
+              	some [field, value] in _context_fields(pod_sc)
+              	not _shape_ok(field, value)
+              }
+
+              _unreadable_fields contains "pod securityContext.sysctls" if {
+              	sysctls := object.get(pod_sc, "sysctls", null)
+              	not is_null(sysctls)
+              	not _list_of_named(sysctls)
+              }
+
+              _unreadable_fields contains sprintf("container %q securityContext.%s", [object.get(c, "name", "?"), field]) if {
+              	some c in all_containers
+              	sc := c.securityContext
+              	is_object(sc)
+              	some [field, value] in _context_fields(sc)
+              	not _shape_ok(field, value)
+              }
+
+              _unreadable_fields contains sprintf("container %q ports", [object.get(c, "name", "?")]) if {
+              	some c in all_containers
+              	is_object(c)
+              	not _list_of_objects(object.get(c, "ports", null))
+              }
+
+              _unreadable_fields contains sprintf("container %q %s", [object.get(c, "name", "?"), concat(".", path)]) if {
+              	some c in all_containers
+              	some path in _handler_paths
+              	value := object.get(c, path, null)
+              	not is_null(value)
+              	not is_object(value)
+              }
+
+              _handler_paths contains [kind] if some kind in (PROBE_KINDS | {"lifecycle"})
+
+              _handler_paths contains [kind, action] if {
+              	some kind in PROBE_KINDS
+              	some action in ["httpGet", "tcpSocket"]
+              }
+
+              _handler_paths contains ["lifecycle", hook] if some hook in HOOK_KINDS
+
+              _handler_paths contains ["lifecycle", hook, action] if {
+              	some hook in HOOK_KINDS
+              	some action in ["httpGet", "tcpSocket"]
+              }
+
+              _context_fields(sc) := [[field, value] |
+              	some field in ["capabilities", "seLinuxOptions", "seccompProfile", "appArmorProfile", "windowsOptions"]
+              	value := object.get(sc, field, null)
+              	not is_null(value)
+              ]
+
+              _shape_ok(field, value) if {
+              	field != "capabilities"
+              	is_object(value)
+              }
+
+              _shape_ok("capabilities", value) if {
+              	is_object(value)
+              	every list in ["add", "drop"] {
+              		_texts_or_null(object.get(value, list, null))
+              	}
+              }
+
+              _texts_or_null(list) if is_null(list)
+
+              _texts_or_null(list) if {
+              	is_array(list)
+              	every entry in list {
+              		is_string(entry)
+              		entry != ""
+              	}
+              }
+
+              _list_of_named(list) if {
+              	is_array(list)
+              	every entry in list {
+              		is_string(entry.name)
+              		entry.name != ""
+              	}
+              }
+
               # ── hostProcess (Windows) ────────────────────────────────────────────────────
 
               baseline_violations contains msg if {
@@ -400,14 +496,22 @@ spec:
               # ── Seccomp (baseline: must not be Unconfined) ───────────────────────────────
 
               baseline_violations contains msg if {
-              	object.get(pod_sc, ["seccompProfile", "type"], "") == "Unconfined"
-              	msg := "PSS baseline (seccomp): pod seccompProfile.type=Unconfined is not allowed"
+              	t := object.get(pod_sc, ["seccompProfile", "type"], null)
+              	_seccomp_not_allowed(t)
+              	msg := sprintf("PSS baseline (seccomp): pod seccompProfile.type=%v is not allowed", [t])
               }
 
               baseline_violations contains msg if {
               	some c in all_containers
-              	object.get(c, ["securityContext", "seccompProfile", "type"], "") == "Unconfined"
-              	msg := sprintf("PSS baseline (seccomp): container %q sets seccompProfile.type=Unconfined", [object.get(c, "name", "?")])
+              	t := object.get(c, ["securityContext", "seccompProfile", "type"], null)
+              	_seccomp_not_allowed(t)
+              	msg := sprintf("PSS baseline (seccomp): container %q sets seccompProfile.type=%v", [object.get(c, "name", "?"), t])
+              }
+
+              # allowed values: undefined / nil, RuntimeDefault, Localhost
+              _seccomp_not_allowed(t) if {
+              	not is_null(t)
+              	not t in SECCOMP_ALLOWED
               }
 
               # ── Sysctls (safe set) ───────────────────────────────────────────────────────
