@@ -185,7 +185,8 @@ C = [
     cfg("6.3", ['cl := _dv("CustomLog")', "count(cl) > 0", "every c in cl { _access_format_complete(c) }"],
         d("CustomLog", ["logs/access_log common"])),
     fact("6.4", [f"is_object({A}.log_rotation)", f"is_number({A}.log_rotation.retention_weeks)"], "apache.log_rotation",
-         [f"{A}.log_rotation.covers_configured_logs == true", f"{A}.log_rotation.retention_weeks >= 13",
+         [f"{A}.log_rotation.covers_configured_logs == true", f"is_number({A}.log_rotation.retention_weeks)",
+          f"{A}.log_rotation.retention_weeks >= 13",
           f"{A}.log_rotation.vhost_logs_included == true"],
          rep("/apache/log_rotation/retention_weeks", 4), rm("/apache/log_rotation")),
     fact("6.5", [f"is_number({A}.patches.overdue_security_updates)"], "apache.patches.overdue_security_updates",
@@ -499,10 +500,18 @@ _nonblank(v) if {
 	trim_space(v) != ""
 }
 
+# a <Directory> path is a full path or a wild-card string (Unix "/...", Windows "C:/..."), or with "~" a regular
+# expression (core documentation, <Directory>); other text is not a directory, and it must not decide whether the
+# block is the root one
+_dir_path(p) if {
+	_nonblank(p)
+	regex.match(`^"?(/|~|[A-Za-z]:[/\\])`, trim_space(p))
+}
+
 # a <Directory> block: its path, and every list it carries is readable. A key that is absent means the block does not
 # set the directive; null, a blank member or a value of another type is not "not set", it cannot be read.
 _dir_readable(x) if {
-	_nonblank(x.path)
+	_dir_path(x.path)
 	every k in ["options", "allow_override", "allow_override_list", "require", "allow", "deny", "allow_methods"] {
 		_words_or_absent(x, k)
 	}

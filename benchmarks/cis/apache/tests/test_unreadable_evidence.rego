@@ -20,6 +20,9 @@ _bad := [
 	["5.3", [{"op": "replace", "path": "/apache/directories/1/options/0", "value": ""}]],
 	["5.7", [{"op": "replace", "path": "/apache/directories/1/limit_except/methods", "value": null}]],
 	["5.7", [{"op": "replace", "path": "/apache/directories/1/limit_except/methods", "value": {"0": "GET"}}]],
+	# a <Directory> path is a full path, a wild-card string or a "~" regular expression: a word is no directory
+	["4.1", [{"op": "replace", "path": "/apache/directories/0/path", "value": "banana"}]],
+	["4.3", [{"op": "replace", "path": "/apache/directories/0/path", "value": "var/www"}]],
 ]
 
 # valid forms that must keep passing: [what it is, JSON patch]
@@ -27,6 +30,9 @@ _good := [
 	["body without a maximum, as the benchmark recommends", [{"op": "replace", "path": "/apache/directives/RequestReadTimeout", "value": ["header=20-40,MinRate=500 body=20,MinRate=500"]}]],
 	["no directive: the httpd default", [{"op": "remove", "path": "/apache/directives/RequestReadTimeout"}]],
 	["a fixed header limit", [{"op": "replace", "path": "/apache/directives/RequestReadTimeout", "value": ["header=40 body=20"]}]],
+	["a wild-card directory", [{"op": "replace", "path": "/apache/directories/2/path", "value": "/var/www/*/cgi-bin"}]],
+	["a regular-expression directory", [{"op": "replace", "path": "/apache/directories/2/path", "value": "~ \"^/var/www/[a-z]+/cgi-bin\""}]],
+	["a Windows directory", [{"op": "replace", "path": "/apache/directories/2/path", "value": "C:/Apache24/cgi-bin"}]],
 ]
 
 _violations(patch) := vs if {
