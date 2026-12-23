@@ -159,10 +159,12 @@ _wan_interfaces := [i | some i in input.fortigate_config.system.interface; lower
 _wan_names := {i.name | some i in _wan_interfaces}
 
 # The effective action of a firewall policy. FortiOS leaves default values out of `show`, and the default action of a
-# policy is deny, so a policy without an action is a deny policy; null and anything that is not a string are unreadable.
+# policy is deny, so a policy without an action is a deny policy; null, anything that is not a string and a word that
+# is not a FortiOS policy action (accept, deny, ipsec) are unreadable: such a policy is neither an accept nor a deny one.
 _policy_action(p) := a if {
 	a := object.get(p, "action", "deny")
 	is_string(a)
+	lower(a) in {"accept", "deny", "ipsec"}
 }
 
 # The action of an application-list entry, as the configuration states it. No default is assumed: the FortiOS 7.4

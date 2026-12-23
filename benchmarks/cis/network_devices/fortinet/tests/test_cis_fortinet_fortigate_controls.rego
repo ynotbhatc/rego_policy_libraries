@@ -48,3 +48,21 @@ test_summary_total_matches_sections if {
 	s := data.cis_fortinet_fortigate.compliance_summary with input as {}
 	s.total_controls == sum([x.total | some x in s.sections])
 }
+
+# a policy action that is not a FortiOS action (accept, deny, ipsec) makes the policy neither an accept nor a deny
+# policy: it is unreadable evidence, so the accept-policy checks (4.5.4 application control) cannot pass over it
+test_unknown_policy_action_is_unreadable if {
+	every a in ["banana", "allow", "ACCEPTED"] {
+		has("4.5.4:", json.patch(g, [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/action", "value": a}]))
+	}
+}
+
+test_fortios_policy_actions_are_read if {
+	not has("4.5.4:", g)
+	not has("4.5.4:", json.patch(g, [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/action", "value": "ACCEPT"}]))
+	# an absent action is the FortiOS default deny: a deny policy needs no application list
+	not has("4.5.4:", json.patch(g, [
+		{"op": "remove", "path": "/fortigate_config/firewall/policy/0/action"},
+		{"op": "remove", "path": "/fortigate_config/firewall/policy/0/application_list"},
+	]))
+}
