@@ -174,7 +174,9 @@ C = [
            ['_d("iptables", true) == true'], rep("/docker/daemon/iptables", False)),
     fact("2.5", "insecure registries", "insecure registries must not be configured beyond loopback",
          ["_daemon_collected", f"is_array({D}.info.RegistryConfig.InsecureRegistryCIDRs)",
-          f"is_object({D}.info.RegistryConfig.IndexConfigs)"], "docker.daemon / docker.info.RegistryConfig",
+          # docker info always lists docker.io under IndexConfigs: an empty map is not what the daemon reports
+          f"is_object({D}.info.RegistryConfig.IndexConfigs)", f"count({D}.info.RegistryConfig.IndexConfigs) > 0"],
+         "docker.daemon / docker.info.RegistryConfig",
          ['count(_as_list(_d("insecure-registries", []))) == 0',
           f"every r in {D}.info.RegistryConfig.InsecureRegistryCIDRs {{ r in _loopback_cidrs }}",
           f'every _, x in {D}.info.RegistryConfig.IndexConfigs {{ object.get(x, "Secure", null) == true }}'],
@@ -359,7 +361,9 @@ C = [
          [f"count({D}.exec_audit.root_user_events) == 0"],
          rep("/docker/exec_audit/root_user_events/-", "docker exec --user=root web sh"), rm("/docker/exec_audit/root_user_events")),
     per("5.30", "docker0", "containers must not attach to a network on the docker0 bridge", "containers",
-        [["is_object(c.NetworkSettings.Networks)", "every n, _ in c.NetworkSettings.Networks { not n in _docker0_networks }"]],
+        # docker inspect lists every network a container is on (none and host included): an empty map names none
+        [["is_object(c.NetworkSettings.Networks)", "count(c.NetworkSettings.Networks) > 0",
+          "every n, _ in c.NetworkSettings.Networks { not n in _docker0_networks }"]],
         con(0, "NetworkSettings/Networks/bridge", {"IPAddress": "172.17.0.2"}),
         extra_ev=["_networks_collected"], extra_label=" / docker.networks"),
     # 6 Security operations
