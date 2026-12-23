@@ -100,6 +100,12 @@ default unavailable := {}
 
 unavailable := input.entra.unavailable if is_object(input.entra.unavailable)
 
+# The collector always sends this map ({} when everything was read). Sent as anything else, it may have named any fact, so
+# every fact it can name is taken as not collected.
+unavailable := {key: sprintf("the list of facts that could not be collected is not an object (got %s)", [type_name(input.entra.unavailable)]) | some key in object.keys(FACT_CONTROLS)} if {
+	not is_object(input.entra.unavailable)
+}
+
 default collected := false
 
 collected if {
@@ -904,7 +910,9 @@ APP_RESTRICTION_SCOPES := {
 _scope_list(scope, collection) := _arr(input.entra.app_management, array.concat(APP_RESTRICTION_SCOPES[scope], [collection]))
 
 # restrictForAppsCreatedAfterDateTime: null or the year-1 date means every
-# application; otherwise the date must not be after the assessment
+# application; otherwise the date must not be after the assessment. Microsoft's example "Enable a restriction for all
+# applications" sets the restriction without the property
+# (https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-app-management-policies).
 _applies_now(r) if object.get(r, "restrictForAppsCreatedAfterDateTime", null) == null
 
 _applies_now(r) if {
@@ -1458,6 +1466,7 @@ decidable contains id if {
 decidable contains "5.1.5.1" if {
 	every id in _grant_ids {
 		is_string(id)
+		trim_space(id) != ""
 	}
 }
 
@@ -1575,12 +1584,21 @@ decidable contains "5.1.3.4" if _setting_decidable("group_creation", "enabled")
 
 decidable contains "5.2.3.4" if {
 	available("mfa_registration_report")
-	is_array(input.entra.mfa_registration.members_not_mfa_capable)
+	_rows(input.entra.mfa_registration.members_not_mfa_capable)
+}
+
+# a row of a list of offenders must be an object: one that says nothing leaves the control undecided
+_rows(list) if {
+	is_array(list)
+	every row in list {
+		is_object(row)
+		count(row) > 0
+	}
 }
 
 decidable contains "5.1.2.1" if {
 	available("per_user_mfa")
-	is_array(input.entra.per_user_mfa.legacy_per_user_mfa)
+	_rows(input.entra.per_user_mfa.legacy_per_user_mfa)
 }
 
 # a policy list the rules cannot read leaves every requirement unmet, which the rules report as failures

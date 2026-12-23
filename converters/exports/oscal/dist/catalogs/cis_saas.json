@@ -740,10 +740,15 @@
        {
         "id": "cis_saas-CIS-4.5.1_obj.1",
         "name": "assessment-objective",
-        "prose": "evidence missing — verified_domains not collected"
+        "prose": "evidence invalid — verified_domains[%d] is not a domain object with an id (got %s)"
        },
        {
         "id": "cis_saas-CIS-4.5.1_obj.2",
+        "name": "assessment-objective",
+        "prose": "evidence missing — verified_domains not collected"
+       },
+       {
+        "id": "cis_saas-CIS-4.5.1_obj.3",
         "name": "assessment-objective",
         "prose": "domain %q has no SPF record published; spoofed mail will not be rejected%s"
        }
@@ -752,7 +757,7 @@
      },
      {
       "id": "cis_saas-CIS-4.6.1",
-      "title": "evidence missing — verified_domains not collected",
+      "title": "evidence invalid — verified_domains[%d] is not a domain object with an id (got %s)",
       "props": [
        {
         "name": "label",
@@ -778,10 +783,15 @@
        {
         "id": "cis_saas-CIS-4.6.1_stmt",
         "name": "statement",
-        "prose": "evidence missing — verified_domains not collected"
+        "prose": "evidence invalid — verified_domains[%d] is not a domain object with an id (got %s)"
        },
        {
         "id": "cis_saas-CIS-4.6.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — verified_domains not collected"
+       },
+       {
+        "id": "cis_saas-CIS-4.6.1_obj.2",
         "name": "assessment-objective",
         "prose": "domain %q has no DKIM CNAME selectors; outbound mail can't be cryptographically authenticated%s"
        }
@@ -790,7 +800,7 @@
      },
      {
       "id": "cis_saas-CIS-4.7.1",
-      "title": "evidence missing — verified_domains not collected",
+      "title": "evidence invalid — verified_domains[%d] is not a domain object with an id (got %s)",
       "props": [
        {
         "name": "label",
@@ -816,10 +826,15 @@
        {
         "id": "cis_saas-CIS-4.7.1_stmt",
         "name": "statement",
-        "prose": "evidence missing — verified_domains not collected"
+        "prose": "evidence invalid — verified_domains[%d] is not a domain object with an id (got %s)"
        },
        {
         "id": "cis_saas-CIS-4.7.1_obj.1",
+        "name": "assessment-objective",
+        "prose": "evidence missing — verified_domains not collected"
+       },
+       {
+        "id": "cis_saas-CIS-4.7.1_obj.2",
         "name": "assessment-objective",
         "prose": "domain %q has no DMARC record; recipients have no policy guidance on what to do with failed SPF/DKIM%s"
        }

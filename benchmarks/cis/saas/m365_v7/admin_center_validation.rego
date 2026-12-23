@@ -85,6 +85,12 @@ default unavailable := {}
 
 unavailable := input.admin_center.unavailable if is_object(input.admin_center.unavailable)
 
+# The collector always sends this map ({} when everything was read). Sent as anything else, it may have named any fact, so
+# every fact it can name is taken as not collected.
+unavailable := {key: sprintf("the list of facts that could not be collected is not an object (got %s)", [type_name(input.admin_center.unavailable)]) | some key in object.keys(FACT_CONTROLS)} if {
+	not is_object(input.admin_center.unavailable)
+}
+
 default collected := false
 
 collected if {
@@ -256,6 +262,10 @@ default _entra_unavailable := {}
 
 _entra_unavailable := input.entra.unavailable if is_object(input.entra.unavailable)
 
+_entra_unavailable := {key: sprintf("the list of facts that could not be collected is not an object (got %s)", [type_name(input.entra.unavailable)]) | some key in ["conditional_access_policies"]} if {
+	not is_object(input.entra.unavailable)
+}
+
 _app_restricted_browser_policy(p) if {
 	p.state == "enabled"
 	"All" in object.get(p, ["conditions", "users", "includeUsers"], [])
@@ -311,6 +321,10 @@ violation contains msg if {
 default _exchange_unavailable := {}
 
 _exchange_unavailable := input.exchange.unavailable if is_object(input.exchange.unavailable)
+
+_exchange_unavailable := {key: sprintf("the list of facts that could not be collected is not an object (got %s)", [type_name(input.exchange.unavailable)]) | some key in object.keys(EXCHANGE_FACT_CONTROLS)} if {
+	not is_object(input.exchange.unavailable)
+}
 
 default exchange_collected := false
 
@@ -451,7 +465,16 @@ decidable contains "1.1.4" if {
 
 decidable contains "1.1.3" if is_number(_admin_count)
 
-decidable contains "1.2.1" if is_array(_list("groups", "public_groups"))
+decidable contains "1.2.1" if _rows(_list("groups", "public_groups"))
+
+# a row of a list of offenders must be an object: one that says nothing leaves the control undecided
+_rows(list) if {
+	is_array(list)
+	every row in list {
+		is_object(row)
+		count(row) > 0
+	}
+}
 
 decidable contains "1.3.1" if {
 	every d in _list("domains", "domains") {

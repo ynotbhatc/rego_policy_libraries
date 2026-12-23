@@ -538,6 +538,10 @@ F("6.1.2", "cifs", ["security_groups"],
     [each("security_groups"), "some perm in x.IpPermissions", "perm_collected(perm)", "perm_covers(perm, 445)", "perm_open_v4(perm)"]),
    ("security group %s allows ::/0 to port 445", ['nm(x, "GroupId")'],
     [each("security_groups"), "some perm in x.IpPermissions", "perm_collected(perm)", "perm_covers(perm, 445)", "perm_open_v6(perm)"]),
+   ("security group %s: its rules together allow every IPv4 address to port %d", ['nm(x, "GroupId")', "port"],
+    [each("security_groups"), "some port in [445]", 'sg_open_together(x, port, "IpRanges", "CidrIp")']),
+   ("security group %s: its rules together allow every IPv6 address to port %d", ['nm(x, "GroupId")', "port"],
+    [each("security_groups"), "some port in [445]", 'sg_open_together(x, port, "Ipv6Ranges", "CidrIpv6")']),
    _SG_UNCOLLECTED, _SG_NOLIST],
   add("/security_groups/0/IpPermissions/-", _BAD))
 F("6.2", "network acls", ["network_acls"],
@@ -550,12 +554,16 @@ F("6.2", "network acls", ["network_acls"],
 F("6.3", "0.0.0.0/0 to remote", ["security_groups"],
   [("security group %s allows 0.0.0.0/0 to administration port %d", ['nm(x, "GroupId")', "port"],
     [each("security_groups"), "some perm in x.IpPermissions", "perm_collected(perm)", "perm_tcp_udp_all(perm)", "some port in admin_ports",
-     "perm_covers(perm, port)", "perm_open_v4(perm)"]), _SG_UNCOLLECTED, _SG_BADPROTO, _SG_NOLIST],
+     "perm_covers(perm, port)", "perm_open_v4(perm)"]),
+   ("security group %s: its rules together allow every IPv4 address to port %d", ['nm(x, "GroupId")', "port"],
+    [each("security_groups"), "some port in admin_ports", 'sg_open_together(x, port, "IpRanges", "CidrIp")']), _SG_UNCOLLECTED, _SG_BADPROTO, _SG_NOLIST],
   add("/security_groups/0/IpPermissions/-", _BAD))
 F("6.4", "::/0 to remote", ["security_groups"],
   [("security group %s allows ::/0 to administration port %d", ['nm(x, "GroupId")', "port"],
     [each("security_groups"), "some perm in x.IpPermissions", "perm_collected(perm)", "some port in admin_ports",
-     "perm_covers(perm, port)", "perm_open_v6(perm)"]), _SG_UNCOLLECTED, _SG_NOLIST],
+     "perm_covers(perm, port)", "perm_open_v6(perm)"]),
+   ("security group %s: its rules together allow every IPv6 address to port %d", ['nm(x, "GroupId")', "port"],
+    [each("security_groups"), "some port in admin_ports", 'sg_open_together(x, port, "Ipv6Ranges", "CidrIpv6")']), _SG_UNCOLLECTED, _SG_NOLIST],
   add("/security_groups/0/IpPermissions/-", _BAD))
 F("6.5", "default security group", ["security_groups"],
   [("default security group %s has inbound rules", ['nm(x, "GroupId")'],
@@ -784,9 +792,10 @@ CONTRACT = """#   assessment_time                  : optional RFC 3339 reference
 #   efs_file_systems[]               : aws efs describe-file-systems (all regions) -> {FileSystemId, Encrypted}
 #   ebs_encryption_by_default[]      : aws ec2 get-ebs-encryption-by-default per region -> {region, EbsEncryptionByDefault}
 #   security_groups[]                : aws ec2 describe-security-groups (all regions) -> {GroupId, GroupName, region, IpPermissions[],
-#                                      IpPermissionsEgress[]}
+#                                      IpPermissionsEgress[]}; each permission carries both IpRanges[] and Ipv6Ranges[], [] when empty
 #   network_acls[]                   : aws ec2 describe-network-acls -> {NetworkAclId, Entries[{RuleNumber, Protocol, RuleAction, Egress,
-#                                      CidrBlock, PortRange{From, To}}]}
+#                                      CidrBlock or Ipv6CidrBlock, PortRange{From, To}}]}; PortRange is required for protocols 6 and 17
+#                                      (6.2 reads the IPv4 entries)
 #   ec2_instances[]                  : aws ec2 describe-instances Reservations[].Instances[] (all regions) -> {InstanceId, region, State{Name},
 #                                      IamInstanceProfile{Arn}, MetadataOptions{HttpTokens, State}}
 #   cloudtrail_trails[]              : aws cloudtrail describe-trails trailList joined with status (get-trail-status) and

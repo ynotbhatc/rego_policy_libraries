@@ -326,7 +326,7 @@ A("5.3.1", "daily operations", "admin_accounts_not_used_daily")
 A("5.3.2", "guest users", "guest_users_reviewed")
 F("5.3.3", "user access administrator", ["root_role_assignments"],
   [("%v holds User Access Administrator at the root scope", ['object.get(x, "principalName", object.get(x, "principalId", "a principal"))'],
-    [each("root_role_assignments"), 'role_is(x, "User Access Administrator")', 'object.get(x, "scope", "/") == "/"']),
+    [each("root_role_assignments"), 'role_is(x, "User Access Administrator")', 'root_scope(x)']),
    ("a root-scope role assignment was collected without its role name", [],
     [each("root_role_assignments"), 'not has_text(x, "roleDefinitionName")'])],
   add("/root_role_assignments/-", {"roleDefinitionName": "User Access Administrator", "scope": "/", "principalName": "admin@example.com"}))
@@ -456,7 +456,9 @@ def nsg_exposure(cid, kw, what, protos, ports, bad_rule):
       [(f"network security group %v rule %v allows {what} from the internet", ["nm(x)", "nm(r)"],
         [each(NSG), "some r in nsg_rules(x)", f"internet_inbound_allow(r, {protos}, {ports})"]),
        ("network security group %v: securityRules not collected", ["nm(x)"], [each(NSG), "not nsg_rules_collected(x)"]),
-       ("network security group %v rule %v: access, direction, protocol, source or destination port not collected",
+       (f"network security group %v: its rules together allow {what} from the internet", ["nm(x)"],
+        [each(NSG), f"nsg_open_together(x, {protos}, {ports})"]),
+       ("network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable",
         ["nm(x)", "nm(r)"], [each(NSG), "some r in nsg_rules(x)", "not rule_complete(r)"])],
       add(f"/{NSG}/0/securityRules/-", bad_rule))
 
@@ -536,6 +538,8 @@ F("7.8", "virtualnetwork", [NSG],
     [each(NSG), "is_array(nsg_rules(x))", 'some d in ["inbound", "outbound"]', "not deny_all_after_allows(x, d)"]),
    ("evidence invalid — network security group %v: rule %v has no numeric priority", ["nm(x)", "nm(r)"],
     [each(NSG), "some r in nsg_rules(x)", "not rule_priority_collected(r)"]),
+   ("evidence invalid — network security group %v: rule %v has an access, direction or protocol that cannot be read", ["nm(x)", "nm(r)"],
+    [each(NSG), "some r in nsg_rules(x)", "not rule_words_known(r)"]),
    ("network security group %v: securityRules not collected", ["nm(x)"], [each(NSG), "not nsg_rules_collected(x)"])],
   add(f"/{NSG}/0/securityRules/3/priority", 50))
 A("7.9", "network security perimeter", "network_security_perimeter_enforced")
@@ -843,7 +847,8 @@ CONTRACT = """#   subscription_id / tenant_id      : the assessed subscription a
 #   application_insights[]           : az monitor app-insights component show
 #   log_analytics_workspaces[]       : {publicNetworkAccessForIngestion, publicNetworkAccessForQuery}
 #   network_security_groups[]        : az network nsg list -> {name, securityRules[]} (rule fields as the CLI prints them)
-#   application_gateways[]           : az network application-gateway list -> {enableHttp2, sslPolicy, sslProfiles[], firewallPolicy{id}}
+#   application_gateways[]           : az network application-gateway list -> {enableHttp2, sslPolicy, sslProfiles[], firewallPolicy{id}};
+#                                      send sslProfiles [] for a gateway that has none
 #   application_gateway_waf_policies[] : az network application-gateway waf-policy list -> {id, policySettings, managedRules}
 #   virtual_networks[]               : az network vnet list -> {enableDdosProtection, subnets[{name, networkSecurityGroup, delegations[], defaultOutboundAccess}]}
 #   regions_in_use[]                 : the regions that hold resources (az resource list, distinct location)
@@ -1373,6 +1378,14 @@ test_flow_log_retention_zero_is_unlimited if {
 test_disabled_nsg_flow_log_out_of_scope if {
 	inp := json.patch(green, [{"op": "add", "path": "/flow_logs/1/enabled", "value": false}, {"op": "add", "path": "/flow_logs/1/retentionPolicy/days", "value": 7}])
 	not _has_id(b.violations, "7.12") with input as inp
+}
+
+# #300 type traps: a non-number retention days must not pass blob soft delete.
+test_blob_soft_delete_number_type_traps if {
+	not "9.1.1: Soft Delete for Blobs on Azure Blob Storage Storage Accounts must be turned on — storage account sa1 does not keep deleted blobs for at least 7 days" in data.cis_azure._messages with input as {"storage_accounts": [{"name": "sa1", "kind": "StorageV2", "blob_service_properties": {"deleteRetentionPolicy": {"enabled": true, "days": 7}}}]}
+	"9.1.1: Soft Delete for Blobs on Azure Blob Storage Storage Accounts must be turned on — storage account sa1 does not keep deleted blobs for at least 7 days" in data.cis_azure._messages with input as {"storage_accounts": [{"name": "sa1", "kind": "StorageV2", "blob_service_properties": {"deleteRetentionPolicy": {"enabled": true, "days": "30"}}}]}
+	"9.1.1: Soft Delete for Blobs on Azure Blob Storage Storage Accounts must be turned on — storage account sa1 does not keep deleted blobs for at least 7 days" in data.cis_azure._messages with input as {"storage_accounts": [{"name": "sa1", "kind": "StorageV2", "blob_service_properties": {"deleteRetentionPolicy": {"enabled": true, "days": null}}}]}
+	"9.1.1: Soft Delete for Blobs on Azure Blob Storage Storage Accounts must be turned on — storage account sa1 does not keep deleted blobs for at least 7 days" in data.cis_azure._messages with input as {"storage_accounts": [{"name": "sa1", "kind": "StorageV2", "blob_service_properties": {"deleteRetentionPolicy": {"enabled": true, "days": "not-a-number"}}}]}
 }
 ''')
     return "\n".join(out)

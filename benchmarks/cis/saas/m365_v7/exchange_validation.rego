@@ -63,6 +63,12 @@ default unavailable := {}
 
 unavailable := input.exchange.unavailable if is_object(input.exchange.unavailable)
 
+# The collector always sends this map ({} when everything was read). Sent as anything else, it may have named any fact, so
+# every fact it can name is taken as not collected.
+unavailable := {key: sprintf("the list of facts that could not be collected is not an object (got %s)", [type_name(input.exchange.unavailable)]) | some key in object.keys(FACT_CONTROLS)} if {
+	not is_object(input.exchange.unavailable)
+}
+
 default collected := false
 
 collected if {
@@ -332,12 +338,21 @@ decidable contains "6.5.5" if _org_carries("RejectDirectSend")
 
 decidable contains "6.5.4" if is_boolean(_object("transport_config").SmtpClientAuthenticationDisabled)
 
-decidable contains "6.1.3" if is_array(_list("audit_bypass_associations"))
+decidable contains "6.1.3" if _rows(_list("audit_bypass_associations"))
+
+# a row of a list of offenders must be an object: one that says nothing leaves the control undecided
+_rows(list) if {
+	is_array(list)
+	every row in list {
+		is_object(row)
+		count(row) > 0
+	}
+}
 
 # 6.1.2 is a sampled control: how many mailboxes were inspected, and the limit, are part of the evidence (the
 # report states them as its strength), so both must be numbers
 decidable contains "6.1.2" if {
-	is_array(_audit_disabled)
+	_rows(_audit_disabled)
 	is_number(_object("mailbox_audit").sampled)
 	is_number(_object("mailbox_audit").sample_limit)
 	every m in _audited_mailboxes {

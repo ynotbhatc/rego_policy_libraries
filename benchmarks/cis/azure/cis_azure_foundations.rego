@@ -52,7 +52,8 @@ package cis_azure
 #   application_insights[]           : az monitor app-insights component show
 #   log_analytics_workspaces[]       : {publicNetworkAccessForIngestion, publicNetworkAccessForQuery}
 #   network_security_groups[]        : az network nsg list -> {name, securityRules[]} (rule fields as the CLI prints them)
-#   application_gateways[]           : az network application-gateway list -> {enableHttp2, sslPolicy, sslProfiles[], firewallPolicy{id}}
+#   application_gateways[]           : az network application-gateway list -> {enableHttp2, sslPolicy, sslProfiles[], firewallPolicy{id}};
+#                                      send sslProfiles [] for a gateway that has none
 #   application_gateway_waf_policies[] : az network application-gateway waf-policy list -> {id, policySettings, managedRules}
 #   virtual_networks[]               : az network vnet list -> {enableDdosProtection, subnets[{name, networkSecurityGroup, delegations[], defaultOutboundAccess}]}
 #   regions_in_use[]                 : the regions that hold resources (az resource list, distinct location)
@@ -1287,6 +1288,11 @@ role_name(r) := n if {
 	is_string(n)
 } else := nm(r)
 
+# The root scope is "/"; an assignment sent without a readable scope is not shown to sit below it.
+root_scope(a) if not nonempty(object.get(a, "scope", null))
+
+root_scope(a) if trim_space(a.scope) == "/"
+
 # A role is collected when its permissions are objects whose actions are strings and its assignable scopes
 # are strings: a list of nulls says nothing about what the role grants or where.
 role_collected(r) if {
@@ -1295,7 +1301,7 @@ role_collected(r) if {
 		is_object(perm)
 		is_array(object.get(perm, "actions", null))
 		every act in perm.actions {
-			is_string(act)
+			nonempty(act)
 		}
 	}
 	is_array(p(r, "assignableScopes"))
@@ -1452,7 +1458,12 @@ alert_conditions(a) := c if {
 
 alert_enabled(a) if p_true(a, "enabled")
 
-alert_has_action_group(a) if count(p(a, "actions").actionGroups) > 0
+alert_has_action_group(a) if {
+	groups := p(a, "actions").actionGroups
+	is_array(groups)
+	some g in groups
+	nonempty(g.actionGroupId)
+}
 
 alert_covers_subscription(a) if {
 	some s in p(a, "scopes")
@@ -1465,7 +1476,9 @@ alert_scope_ok(a, _) if alert_covers_subscription(a)
 # decision attested: input.attest.activity_log_alert_scopes_recorded == true.
 alert_scope_ok(a, true) if {
 	input.attest.activity_log_alert_scopes_recorded == true
-	count(p(a, "scopes")) > 0
+	p_array(a, "scopes")
+	some s in p(a, "scopes")
+	nonempty(s)
 }
 
 _cond_field(c) := lower(c.field)
@@ -1560,10 +1573,60 @@ rule_ports(r) := rule_values(r, ["destinationPortRange", "destinationPortRanges"
 
 rule_field(r, k) := lower(trim_space(p(r, k)))
 
-# Sources that mean "anywhere": *, Internet, Any, 0.0.0.0/0, ::/0 (and any other /0 prefix).
-open_source(s) if lower(trim_space(s)) in {"*", "internet", "any", "0.0.0.0/0", "::/0"}
+# Sources that mean "anywhere": *, Internet, Any, and every range with a zero prefix length.
+open_source(s) if lower(trim_space(s)) in {"*", "internet", "any"}
 
-open_source(s) if endswith(trim_space(s), "/0")
+open_source(s) if whole_space([s])
+
+# a rule is open when one source is, or when its ranges together are every address
+rule_open(r) if {
+	some s in rule_sources(r)
+	open_source(s)
+}
+
+rule_open(r) if whole_space(rule_sources(r))
+
+# The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
+# the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+# Each family is merged by itself: net.cidr_merge reads an IPv4 address as ::ffff:a.b.c.d, so beside an IPv6 range that
+# holds those addresses ("::/1") "0.0.0.0/0" would be absorbed and lost.
+whole_space(ranges) if {
+	some ipv6 in [true, false]
+	family := [r | some r in ranges; _mergeable(r); contains(r, ":") == ipv6]
+	some merged in net.cidr_merge(family)
+	endswith(merged, "/0")
+}
+
+# every IPv4 address, written as IPv6
+whole_space(ranges) if {
+	some r in ranges
+	regex.match(`(?i)^[0:]+ffff:(0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-6]$`, r)
+}
+
+# net.cidr_merge of OPA 1.10 panics on IPv4-mapped IPv6 ranges: none of the reserved ranges below ::/80 is handed to it
+_mergeable(r) if {
+	net.cidr_is_valid(r)
+	not regex.match(`^[0:]*:.*/0*([89][0-9]|1[0-9][0-9])$`, r)
+}
+
+# one range, written one way: no leading zero in the prefix length, and no IPv4 range dressed as IPv6
+canonical_range(r) if {
+	is_string(r)
+	net.cidr_is_valid(r)
+	regex.match(`/(0|[1-9][0-9]*)$`, r)
+	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
+}
+
+# a range, or one address without a prefix length ("0.0.0.0" and "::" are no address anybody has: they mean "any")
+canonical_address(r) if canonical_range(r)
+
+canonical_address(r) if {
+	is_string(r)
+	not contains(r, "/")
+	not r in {"0.0.0.0", "::"}
+	some suffix in ["/32", "/128"]
+	canonical_range(concat("", [r, suffix]))
+}
 
 any_token(s) if lower(trim_space(s)) in {"*", "any"}
 
@@ -1589,23 +1652,71 @@ nsg_rules(n) := rs if {
 
 _has_source(r) if count(rule_sources(r)) > 0
 
-_has_source(r) if count(p(r, "sourceApplicationSecurityGroups")) > 0
+_has_source(r) if holds_a_record(p(r, "sourceApplicationSecurityGroups"))
 
-# The properties the exposure checks read are all present on the rule.
+# The properties the exposure checks read are all present on the rule, in words ARM uses: "Allowed", "In" or "TCP/IP" would
+# match no check and pass. A service tag is accepted by its form only, the list of tags changes with the platform.
 rule_complete(r) if {
-	is_string(p(r, "access"))
-	is_string(p(r, "direction"))
-	is_string(p(r, "protocol"))
+	rule_words_known(r)
 	count(rule_ports(r)) > 0
+	every ps in rule_ports(r) {
+		_port_known(ps)
+	}
 	_has_source(r)
+	every s in rule_sources(r) {
+		_source_known(s)
+	}
 }
+
+rule_words_known(r) if {
+	rule_field(r, "access") in {"allow", "deny"}
+	rule_field(r, "direction") in {"inbound", "outbound"}
+	rule_field(r, "protocol") in {"tcp", "udp", "icmp", "icmpv6", "esp", "ah", "*", "any"}
+}
+
+_port_known(s) if any_token(s)
+
+_port_known(s) if regex.match(`^[0-9]+(\s*-\s*[0-9]+)?$`, s)
+
+_source_known("*")
+
+_source_known(s) if canonical_address(s)
+
+_source_known(s) if regex.match(`^[a-z][a-z0-9]+(\.[a-z0-9]+)?$`, s)
+
+# The allow rules of a group add up: the sources of those that reach one of the ports over one protocol are together
+# every address for one destination, and no rule is open by itself (that one is named by its own finding). Priorities are not weighed, here
+# or in the check of a single rule.
+nsg_open_together(n, protocols, ports) if {
+	some protocol in (protocols - {"*", "any"})
+	some port in ports
+	some base in nsg_rules(n)
+	reach := [r |
+		some r in nsg_rules(n)
+		_reaches_destination_of(r, base)
+		rule_field(r, "access") == "allow"
+		rule_field(r, "direction") == "inbound"
+		rule_field(r, "protocol") in {protocol, "*", "any"}
+		some ps in rule_ports(r)
+		port_hit(ps, port)
+	]
+	whole_space({s | some r in reach; some s in rule_sources(r)})
+	every r in reach {
+		not rule_open(r)
+	}
+}
+
+_reaches_destination_of(r, base) if _destination(r) == _destination(base)
+
+_reaches_destination_of(r, _) if _any_in(rule_destinations(r))
+
+_destination(r) := {"addresses": {d | some d in rule_destinations(r)}, "groups": {g | some g in p(r, "destinationApplicationSecurityGroups")}}
 
 internet_inbound_allow(r, protocols, ports) if {
 	rule_field(r, "access") == "allow"
 	rule_field(r, "direction") == "inbound"
 	rule_field(r, "protocol") in protocols
-	some s in rule_sources(r)
-	open_source(s)
+	rule_open(r)
 	some ps in rule_ports(r)
 	some port in ports
 	port_hit(ps, port)
@@ -1671,7 +1782,7 @@ outbound_subnets(v) := [s |
 	not _delegated(s)
 ]
 
-_delegated(s) if count(p(s, "delegations")) > 0
+_delegated(s) if holds_a_record(p(s, "delegations"))
 
 subnet_has_nsg(s) if nonempty(p(s, "networkSecurityGroup").id)
 
@@ -1783,13 +1894,28 @@ bot_protection_on(pol) if {
 	count(_disabled_bad_bot_rules(pol)) == 0
 }
 
-_disabled_bad_bot_rules(pol) := [r |
+# An override of the group turns a rule off unless it says Enabled: the API documents "Defaults to Disabled if not
+# specified" for a rule's state and, for the rules of an override, "If none specified, all rules in the group will be
+# disabled" (https://learn.microsoft.com/en-us/rest/api/application-gateway/web-application-firewall-policies/get).
+_disabled_bad_bot_rules(pol) := array.concat(
+	[r |
+		some o in _bad_bot_overrides(pol)
+		some r in o.rules
+		not _rule_enabled(r)
+	],
+	[o |
+		some o in _bad_bot_overrides(pol)
+		not holds_a_record(object.get(o, "rules", null))
+	],
+)
+
+_bad_bot_overrides(pol) := [o |
 	some rs in p(pol, "managedRules").managedRuleSets
 	some o in rs.ruleGroupOverrides
 	lower(o.ruleGroupName) == "knownbadbots"
-	some r in o.rules
-	lower(r.state) == "disabled"
 ]
+
+_rule_enabled(r) if lower(r.state) == "enabled"
 
 request_body_check_on(pol) if p(pol, "policySettings").requestBodyCheck == true
 
@@ -1915,7 +2041,9 @@ kv_rbac(v) if p_true(v, "enableRbacAuthorization")
 kv_premium(v) if lower(p(v, "sku").name) == "premium"
 
 # Keys, secrets and certificates are checked unless explicitly disabled.
-item_in_scope(k) if object.get(object.get(k, "attributes", {}), "enabled", true) != false
+item_in_scope(k) if not _item_disabled(k)
+
+_item_disabled(k) if k.attributes.enabled == false
 
 # attributes.enabled, when the item carries it, is a boolean; any other value leaves the item in scope and is reported.
 item_enabled_invalid(k) if {
@@ -1995,7 +2123,7 @@ approved_private_endpoint(v) if {
 	lower(p(c, "privateLinkServiceConnectionState").status) == "approved"
 }
 
-has_private_endpoint(v) if count(p(v, "privateEndpointConnections")) > 0
+has_private_endpoint(v) if holds_a_record(p(v, "privateEndpointConnections"))
 
 # ── bastion, public IPs, storage ──────────────────────────────────────────────────────
 
@@ -2021,14 +2149,209 @@ blob_soft_delete_ok(sa) if {
 storage_default_deny(sa) if lower(p(sa, "publicNetworkAccess")) in {"disabled", "securedbyperimeter"}
 
 storage_default_deny(sa) if {
-	some k in ["networkRuleSet", "networkAcls"]
-	lower(p(sa, k).defaultAction) == "deny"
+	sent := [rules | some k in ["networkRuleSet", "networkAcls"]; rules := p(sa, k)]
+	count(sent) > 0
+
+	# the CLI says networkRuleSet, the REST API networkAcls: when both are there they must agree
+	every rules in sent {
+		lower(rules.defaultAction) == "deny"
+	}
 }
 
 https_only(sa) if {
-	some k in ["enableHttpsTrafficOnly", "supportsHttpsTrafficOnly"]
-	p_true(sa, k)
+	sent := [v | some k in ["enableHttpsTrafficOnly", "supportsHttpsTrafficOnly"]; v := p(sa, k)]
+	count(sent) > 0
+
+	# the CLI and the REST API name the setting differently: when both are there they must agree
+	every v in sent {
+		v == true
+	}
 }
+
+# ── readable rows ─────────────────────────────────────────────────────────────────────
+# A row or a nested entry the checks cannot read is a finding, never skipped: the checks above iterate what they can
+# read, so a null, a text or an empty object in a list would otherwise leave no trace. The Azure CLI prints null for a
+# property that is not set, so null reads as absent; a property a check cannot do without is required.
+_absent := "\u0000absent"
+
+# The one inventory that lists names; every other list holds one object per resource.
+_name_lists := {"regions_in_use"}
+
+_row_type(k) := "name" if k in _name_lists
+
+_row_type(k) := "record" if not k in _name_lists
+
+_kv_key_ids := ["8.3.1.3", "8.3.2", "8.3.3", "8.3.7"]
+
+_nsg_exposure_ids := ["7.1.1", "7.1.2", "7.1.3", "7.1.4", "7.1.5", "7.1.6"]
+
+# [inventory, recommendations, property of the row, type, required]
+_row_fields := [
+	["role_assigned_service_principals", ["5.11"], "servicePrincipalType", "principal type", true],
+	["defender_pricings", ["8.1.4.1"], "name", "name", true],
+	["application_gateways", ["7.2.2", "7.2.3"], "sslPolicy", "SSL policy", false],
+	["application_gateways", ["7.2.2", "7.2.3"], "sslProfiles", "records", true],
+	["application_gateway_waf_policies", ["7.2.4"], "managedRules", "managed rules", true],
+	["virtual_networks", ["7.4", "7.11"], "subnets", "records", false],
+	["virtual_network_gateways", ["7.7"], "vpnClientConfiguration", "object", false],
+	["front_door_profiles", ["7.10"], "endpoints", "identified", false],
+	["front_door_profiles", ["7.10"], "custom_domains", "identified", false],
+	["key_vaults", _kv_key_ids, "keys", "records", false],
+	["key_vaults", ["8.3.4", "8.3.5"], "secrets", "records", false],
+	["key_vaults", ["8.3.6"], "certificates", "records", false],
+]
+
+# [inventory, recommendations, list in the row, property of its entries, type]
+_entry_fields := [
+	["application_gateways", ["7.2.2", "7.2.3"], "sslProfiles", "sslPolicy", "SSL policy"],
+	["network_security_groups", _nsg_exposure_ids, "securityRules", "sourceAddressPrefixes", "names"],
+	["network_security_groups", _nsg_exposure_ids, "securityRules", "destinationPortRanges", "names"],
+	["virtual_networks", ["7.11"], "subnets", "delegations", "records"],
+	["key_vaults", _kv_key_ids, "keys", "attributes", "object"],
+	["key_vaults", ["8.3.4", "8.3.5"], "secrets", "attributes", "object"],
+]
+
+_prop(x, k) := v if {
+	v := p(x, k)
+} else := _absent
+
+# inventory -> the recommendations that read it
+_readers[k] contains id if {
+	some id, keys in evidence
+	some k in keys
+	not k in _object_keys
+}
+
+_unread contains [id, problem[0], problem[1]] if {
+	some k, ids in _readers
+	some i, row in input[k]
+	problem := _why_unread(sprintf("%s[%d]", [k, i]), _row_type(k), row, true)
+	some id in ids
+}
+
+_unread contains [id, problem[0], problem[1]] if {
+	some [k, ids, field, type, required] in _row_fields
+	some i, row in input[k]
+	is_object(row)
+	problem := _why_unread(sprintf("%s[%d].%s", [k, i, field]), type, _prop(row, field), required)
+	some id in ids
+}
+
+_unread contains [id, problem[0], problem[1]] if {
+	some [k, ids, list, field, type] in _entry_fields
+	some i, row in input[k]
+	some j, entry in p(row, list)
+	is_object(entry)
+	problem := _why_unread(sprintf("%s[%d].%s[%d].%s", [k, i, list, j, field]), type, _prop(entry, field), false)
+	some id in ids
+}
+
+# [recommendation, "missing" or "invalid", what]: the values themselves stay out of the set, they can be whole documents
+_why_unread(label, _, value, true) := ["missing", sprintf("input.%s not collected", [label])] if value == _absent
+
+_why_unread(label, type, value, _) := ["invalid", sprintf("input.%s cannot be read as %s (got %s)", [label, _type_text[type], type_name(value)])] if {
+	value != _absent
+	not readable(type, value)
+}
+
+_messages contains sprintf("%s: evidence missing — %s", [id, what]) if {
+	some [id, "missing", what] in _unread
+	_in_scope(id)
+}
+
+_messages contains sprintf("%s: %s — evidence invalid — %s", [id, recommendations[id].title, what]) if {
+	some [id, "invalid", what] in _unread
+	_in_scope(id)
+}
+
+_type_text := {
+	"principal type": "Application, ManagedIdentity, ServiceIdentity, Legacy or SocialIdp",
+	"SSL policy": "an SSL policy with a predefined policy name or a protocol version TLSv1_0 to TLSv1_3",
+	"name": "a name", "names": "a list of names", "object": "an object", "record": "a resource object",
+	"records": "a list of objects", "identified": "a list of objects with an id",
+	"managed rules": "rule sets whose overrides name a rule group and its rules",
+}
+
+readable("name", v) if nonempty(v)
+
+readable("names", v) if {
+	is_array(v)
+	every x in v {
+		_value(x)
+	}
+}
+
+readable("object", v) if is_object(v)
+
+readable("principal type", v) if lower(v) in {"application", "managedidentity", "serviceidentity", "legacy", "socialidp"}
+
+readable("SSL policy", v) if {
+	is_object(v)
+	_unset_or_matches(object.get(v, "policyName", null), `(?i)^AppGwSslPolicy[0-9]{8}S?$`)
+	_unset_or_matches(object.get(v, "minProtocolVersion", null), `(?i)^TLSv1_[0-3]$`)
+}
+
+_unset_or_matches(null, _)
+
+_unset_or_matches(v, pattern) if regex.match(pattern, v)
+
+readable("record", v) if _record(v)
+
+readable("records", v) if _records(v)
+
+readable("identified", v) if {
+	is_array(v)
+	every x in v {
+		nonempty(x.id)
+	}
+}
+
+readable("managed rules", v) if {
+	is_array(v.managedRuleSets)
+	every rs in v.managedRuleSets {
+		nonempty(rs.ruleSetType)
+		_overrides_readable(object.get(rs, "ruleGroupOverrides", null))
+	}
+}
+
+# not set: the rule set runs without overrides
+_overrides_readable(null)
+
+_overrides_readable(v) if {
+	is_array(v)
+	every o in v {
+		nonempty(o.ruleGroupName)
+		_override_rules_readable(object.get(o, "rules", null))
+	}
+}
+
+_override_rules_readable(null)
+
+_override_rules_readable(v) if _records(v)
+
+_records(v) if {
+	is_array(v)
+	every x in v {
+		_record(x)
+	}
+}
+
+_record(x) if {
+	is_object(x)
+	some v in x
+	v != null
+}
+
+holds_a_record(v) if {
+	is_array(v)
+	some x in v
+	_record(x)
+}
+
+# an address prefix or a port range: a text, or a port sent as a number
+_value(x) if nonempty(x)
+
+_value(x) if is_number(x)
 
 # ── recommendations ───────────────────────────────────────────────────────────────────
 
@@ -2116,7 +2439,7 @@ _messages contains sprintf("5.3.3: no principal holds 'User Access Administrator
 	_ev_5_3_3
 	some x in input.root_role_assignments
 	role_is(x, "User Access Administrator")
-	object.get(x, "scope", "/") == "/"
+	root_scope(x)
 }
 
 _messages contains "5.3.3: no principal holds 'User Access Administrator' at the root scope — a root-scope role assignment was collected without its role name" if {
@@ -2361,7 +2684,7 @@ _messages contains "6.1.1.1: checked condition — a 'Diagnostic Setting' Exists
 	count([s | some s in input.subscription_diagnostic_settings; exporting_setting(s)]) == 0
 }
 
-_messages contains sprintf("6.1.1.1: checked condition — diagnostic setting %v: a logs entry has enabled of type %v, not a boolean, so it enables no log category", [nm(s), type_name(object.get(l, "enabled", null))]) if {
+_messages contains sprintf("6.1.1.1: checked condition — a 'Diagnostic Setting' Exists for Subscription Activity Logs — diagnostic setting %v: a logs entry has enabled of type %v, not a boolean, so it enables no log category", [nm(s), type_name(object.get(l, "enabled", null))]) if {
 	_in_scope("6.1.1.1")
 	_ev_6_1_1_1
 	some s in input.subscription_diagnostic_settings
@@ -2388,7 +2711,7 @@ _messages contains sprintf("6.1.1.2: checked condition — Diagnostic Setting Ca
 	not subscription_category_logged(cat)
 }
 
-_messages contains sprintf("6.1.1.2: checked condition — diagnostic setting %v: a logs entry has enabled of type %v, not a boolean, so it enables no log category", [nm(s), type_name(object.get(l, "enabled", null))]) if {
+_messages contains sprintf("6.1.1.2: checked condition — Diagnostic Setting Captures Appropriate Categories — diagnostic setting %v: a logs entry has enabled of type %v, not a boolean, so it enables no log category", [nm(s), type_name(object.get(l, "enabled", null))]) if {
 	_in_scope("6.1.1.2")
 	_ev_6_1_1_2
 	some s in input.subscription_diagnostic_settings
@@ -3013,7 +3336,14 @@ _messages contains sprintf("7.1.1: RDP Access from the Internet must be Evaluate
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.1: RDP Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.1: RDP Access from the Internet must be Evaluated and Restricted — network security group %v: its rules together allow RDP (TCP 3389) from the internet", [nm(x)]) if {
+	_in_scope("7.1.1")
+	_ev_7_1_1
+	some x in input.network_security_groups
+	nsg_open_together(x, {"tcp", "*", "any"}, [3389])
+}
+
+_messages contains sprintf("7.1.1: RDP Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.1")
 	_ev_7_1_1
 	some x in input.network_security_groups
@@ -3048,7 +3378,14 @@ _messages contains sprintf("7.1.2: WinRM Access from the Internet must be Evalua
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.2: WinRM Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.2: WinRM Access from the Internet must be Evaluated and Restricted — network security group %v: its rules together allow WinRM (TCP 5985/5986) from the internet", [nm(x)]) if {
+	_in_scope("7.1.2")
+	_ev_7_1_2
+	some x in input.network_security_groups
+	nsg_open_together(x, {"tcp", "*", "any"}, [5985, 5986])
+}
+
+_messages contains sprintf("7.1.2: WinRM Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.2")
 	_ev_7_1_2
 	some x in input.network_security_groups
@@ -3083,7 +3420,14 @@ _messages contains sprintf("7.1.3: HTTP(S) access from the Internet must be eval
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.3: HTTP(S) access from the Internet must be evaluated and restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.3: HTTP(S) access from the Internet must be evaluated and restricted — network security group %v: its rules together allow HTTP or HTTPS (TCP 80/443) from the internet", [nm(x)]) if {
+	_in_scope("7.1.3")
+	_ev_7_1_3
+	some x in input.network_security_groups
+	nsg_open_together(x, {"tcp", "*", "any"}, [80, 443])
+}
+
+_messages contains sprintf("7.1.3: HTTP(S) access from the Internet must be evaluated and restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.3")
 	_ev_7_1_3
 	some x in input.network_security_groups
@@ -3118,7 +3462,14 @@ _messages contains sprintf("7.1.4: UDP Port Access from the Internet must be Eva
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.4: UDP Port Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.4: UDP Port Access from the Internet must be Evaluated and Restricted — network security group %v: its rules together allow a commonly abused UDP service (53, 123, 161, 389, 1900) from the internet", [nm(x)]) if {
+	_in_scope("7.1.4")
+	_ev_7_1_4
+	some x in input.network_security_groups
+	nsg_open_together(x, {"udp", "*", "any"}, [53, 123, 161, 389, 1900])
+}
+
+_messages contains sprintf("7.1.4: UDP Port Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.4")
 	_ev_7_1_4
 	some x in input.network_security_groups
@@ -3153,7 +3504,14 @@ _messages contains sprintf("7.1.5: SSH Access from the Internet must be Evaluate
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.5: SSH Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.5: SSH Access from the Internet must be Evaluated and Restricted — network security group %v: its rules together allow SSH (TCP 22) from the internet", [nm(x)]) if {
+	_in_scope("7.1.5")
+	_ev_7_1_5
+	some x in input.network_security_groups
+	nsg_open_together(x, {"tcp", "*", "any"}, [22])
+}
+
+_messages contains sprintf("7.1.5: SSH Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.5")
 	_ev_7_1_5
 	some x in input.network_security_groups
@@ -3188,7 +3546,14 @@ _messages contains sprintf("7.1.6: Database Port Access from the Internet must b
 	not nsg_rules_collected(x)
 }
 
-_messages contains sprintf("7.1.6: Database Port Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected", [nm(x), nm(r)]) if {
+_messages contains sprintf("7.1.6: Database Port Access from the Internet must be Evaluated and Restricted — network security group %v: its rules together allow a database port (1433, 1434, 1521, 3306, 5432, 6379, 27017) from the internet", [nm(x)]) if {
+	_in_scope("7.1.6")
+	_ev_7_1_6
+	some x in input.network_security_groups
+	nsg_open_together(x, {"tcp", "udp", "*", "any"}, [1433, 1434, 1521, 3306, 5432, 6379, 27017])
+}
+
+_messages contains sprintf("7.1.6: Database Port Access from the Internet must be Evaluated and Restricted — network security group %v rule %v: access, direction, protocol, source or destination port not collected or not readable", [nm(x), nm(r)]) if {
 	_in_scope("7.1.6")
 	_ev_7_1_6
 	some x in input.network_security_groups
@@ -3502,6 +3867,14 @@ _messages contains sprintf("7.8: checked condition — Network Security Groups o
 	some x in input.network_security_groups
 	some r in nsg_rules(x)
 	not rule_priority_collected(r)
+}
+
+_messages contains sprintf("7.8: checked condition — Network Security Groups override the default 'VirtualNetwork' allow rules — evidence invalid — network security group %v: rule %v has an access, direction or protocol that cannot be read", [nm(x), nm(r)]) if {
+	_in_scope("7.8")
+	_ev_7_8
+	some x in input.network_security_groups
+	some r in nsg_rules(x)
+	not rule_words_known(r)
 }
 
 _messages contains sprintf("7.8: checked condition — Network Security Groups override the default 'VirtualNetwork' allow rules — network security group %v: securityRules not collected", [nm(x)]) if {

@@ -284,8 +284,14 @@ _networks_collected if {
 	every n in input.docker.networks {
 		_nonempty(n.Name)
 		is_string(n.Driver)
+		_options_readable(n)
 	}
 }
+
+# docker prints {} or null for a network without options
+_options_readable(n) if object.get(n, "Options", null) == null
+
+_options_readable(n) if is_object(n.Options)
 
 default _containers_collected := false
 
@@ -317,6 +323,14 @@ _nonempty(s) if {
 _as_list(x) := x if is_array(x)
 
 _as_list(x) := [] if is_null(x)
+
+# a list of texts, none of them blank; undefined when an entry says nothing
+_texts(x) := xs if {
+	xs := _as_list(x)
+	every v in xs {
+		_nonempty(v)
+	}
+}
 
 _policy(name, dflt) := object.get(input, ["docker", "policy", name], dflt)
 
@@ -354,7 +368,8 @@ _strip_slash(p) := trim_right(p, "/") if p != "/"
 
 _fpath(k, _) := input.docker.files[k].path if _nonempty(input.docker.files[k].path)
 
-_fpath(k, dflt) := dflt if not _nonempty(object.get(input, ["docker", "files", k, "path"], ""))
+# the default location when no path was sent; a path of another type or a blank one names nothing
+_fpath(k, dflt) := dflt if object.get(input, ["docker", "files", k, "path"], null) == null
 
 _absent(k) if input.docker.files[k].exists == false
 
@@ -407,9 +422,18 @@ mode_readable(m) if octal(m) >= 0
 # ── daemon ───────────────────────────────────────────────────────────────────
 _d(k, dflt) := object.get(input.docker.daemon, k, dflt)
 
+# no hosts set: the daemon listens on the unix socket only. Hosts that cannot be read may hold a TCP listener.
+_daemon_tcp if not _texts(_d("hosts", []))
+
 _daemon_tcp if {
-	some h in _as_list(_d("hosts", []))
-	startswith(lower(trim_space(h)), "tcp://")
+	some h in _texts(_d("hosts", []))
+	not _local_listener(h)
+}
+
+# dockerd reads a host without a scheme ("0.0.0.0:2375", ":2375") as TCP: only these three are not
+_local_listener(h) if {
+	some scheme in ["unix://", "fd://", "npipe://"]
+	startswith(h, scheme)
 }
 
 _loopback_cidrs := {"127.0.0.0/8", "::1/128"}
@@ -489,7 +513,9 @@ _iname(i) := "unnamed image" if {
 	not _nonempty(object.get(i, "Id", ""))
 }
 
-_caps(hc, k) := {trim_prefix(upper(trim_space(x)), "CAP_") | some x in _as_list(object.get(hc, k, []))}
+# docker inspect always prints CapAdd, CapDrop, Devices, SecurityOpt and Ulimits in HostConfig (null when unset), so a key
+# that is absent was not collected and leaves the value undefined
+_caps(hc, k) := {trim_prefix(upper(trim_space(x)), "CAP_") | some x in xs} if xs := _texts(hc[k])
 
 _allowed_caps := {trim_prefix(upper(trim_space(x)), "CAP_") | some x in _policy("allowed_added_capabilities", [])}
 
@@ -517,9 +543,17 @@ _under_sensitive(s) if {
 	startswith(s, concat("", [d, "/"]))
 }
 
+# docker inspect prints Source for every mount, blank only where the mount has no host path
+_mount_readable(m) if {
+	is_string(m.Source)
+	lower(m.Type) != "bind"
+}
+
+_mount_readable(m) if _nonempty(m.Source)
+
 _is_docker_sock(m) if regex.match(`(^|/)docker\.sock$`, m.Source)
 
-_is_sshd(p) if not is_string(p)
+_is_sshd(p) if not _nonempty(p)
 
 _is_sshd(p) if regex.match(`(^|[/\s])sshd([\s:]|$)`, p)
 
@@ -530,7 +564,15 @@ _bindings(c) := [b |
 	some b in bs
 ] if {
 	is_object(c.NetworkSettings.Ports)
+	every _, bs in c.NetworkSettings.Ports {
+		_port_bindings_readable(bs)
+	}
 }
+
+# null: the port is exposed and not published
+_port_bindings_readable(null)
+
+_port_bindings_readable(bs) if is_array(bs)
 
 _host_port_ok(b) if {
 	regex.match(`^[0-9]+$`, b.HostPort)
@@ -549,30 +591,48 @@ _addr_specific(a) if {
 	not lower(trim_space(a)) in _wildcard_addrs
 }
 
-_host_ip_specific(b) if _addr_specific(b.HostIp)
+# the address the port is published on, as docker prints it: one IP address
+_host_ip_specific(b) if {
+	_addr_specific(b.HostIp)
+	some suffix in ["/32", "/128"]
+	net.cidr_is_valid(concat("", [trim_suffix(trim_prefix(b.HostIp, "["), "]"), suffix]))
+	not regex.match(`^\[?[0:.]+\]?$`, b.HostIp)
+}
 
-_secopts(c) := _as_list(object.get(c.HostConfig, "SecurityOpt", []))
+_secopts(c) := _texts(c.HostConfig.SecurityOpt)
 
-# "seccomp=unconfined", "seccomp:unconfined", "label=disable", "label:disable"
+# "seccomp=unconfined", "seccomp:unconfined", "label=disable", "label:disable"; the bare "disable" is label=disable
+_opt_is(o, "label", "disable") if lower(trim_space(o)) == "disable"
+
 _opt_is(o, k, v) if {
 	ps := regex.split(`[=:]`, lower(trim_space(o)))
 	ps[0] == k
 	ps[1] == v
 }
 
-_nnp_on(c) if {
-	some o in _secopts(c)
-	lower(trim_space(o)) == "no-new-privileges"
-}
+# What each no-new-privileges entry says. dockerd reads the bare option as true and the value after "=" (or the deprecated
+# ":") with Go's strconv.ParseBool; the last entry wins (moby daemon/daemon_unix.go, parseSecurityOpt). An entry with
+# any other value is "invalid": dockerd refuses it, so a report that carries one cannot be read as set or as unset.
+_nnp_values(c) := {_nnp_value(o) | some o in _secopts(c); contains(lower(o), "no-new-privileges")}
 
-_nnp_on(c) if {
-	some o in _secopts(c)
-	_opt_is(o, "no-new-privileges", "true")
-}
+_go_true := {"1", "t", "T", "TRUE", "true", "True"}
 
-_nnp_off(c) if {
-	some o in _secopts(c)
-	_opt_is(o, "no-new-privileges", "false")
+_go_false := {"0", "f", "F", "FALSE", "false", "False"}
+
+_nnp_spellings(values) := {concat("", ["no-new-privileges", sep, v]) | some sep in ["=", ":"]; some v in values}
+
+_nnp_value(o) := "true" if o in ({"no-new-privileges"} | _nnp_spellings(_go_true))
+
+_nnp_value(o) := "false" if o in _nnp_spellings(_go_false)
+
+_nnp_value(o) := "invalid" if not o in (({"no-new-privileges"} | _nnp_spellings(_go_true)) | _nnp_spellings(_go_false))
+
+# every entry says true: one that says otherwise beside it is a contradiction, whatever its place in the list
+_nnp_on(c) if _nnp_values(c) == {"true"}
+
+_nnp_unset(c) if {
+	is_array(_secopts(c))
+	_nnp_values(c) == set()
 }
 
 # a build step that refreshes the package index (apt, apk) without installing or upgrading in the same step
@@ -1172,15 +1232,16 @@ default r_2_5 := false
 
 r_2_5 if {
 	count(_as_list(_d("insecure-registries", []))) == 0
-	every r in _as_list(object.get(input.docker.info.RegistryConfig, "InsecureRegistryCIDRs", [])) { r in _loopback_cidrs }
-	every _, x in object.get(input.docker.info.RegistryConfig, "IndexConfigs", {}) { object.get(x, "Secure", null) == true }
+	every r in input.docker.info.RegistryConfig.InsecureRegistryCIDRs { r in _loopback_cidrs }
+	every _, x in input.docker.info.RegistryConfig.IndexConfigs { object.get(x, "Secure", null) == true }
 }
 
 default e_2_5 := false
 
 e_2_5 if {
 	_daemon_collected
-	is_object(input.docker.info.RegistryConfig)
+	is_array(input.docker.info.RegistryConfig.InsecureRegistryCIDRs)
+	is_object(input.docker.info.RegistryConfig.IndexConfigs)
 }
 
 _v_daemon_configuration contains "2.5: evidence missing — docker.daemon / docker.info.RegistryConfig not collected" if {
@@ -1363,7 +1424,7 @@ _v_daemon_configuration contains "2.11: the daemon must keep the default cgroup 
 default r_2_12 := false
 
 r_2_12 if {
-	every o in _as_list(_d("storage-opts", [])) { not startswith(lower(trim_space(o)), "dm.basesize") }
+	every o in _texts(_d("storage-opts", [])) { not startswith(lower(trim_space(o)), "dm.basesize") }
 }
 
 default e_2_12 := false
@@ -1387,7 +1448,7 @@ _v_daemon_configuration contains "2.12: the devicemapper base device size must n
 default r_2_13 := false
 
 r_2_13 if {
-	count(_as_list(_d("authorization-plugins", []))) > 0
+	count(_texts(_d("authorization-plugins", []))) > 0
 }
 
 default e_2_13 := false
@@ -2411,7 +2472,7 @@ _v_images contains "4.4: images must be vulnerability-scanned and rebuilt with s
 _ok_4_5(i) if {
 	is_array(i.Config.Healthcheck.Test)
 	count(i.Config.Healthcheck.Test) > 0
-	upper(i.Config.Healthcheck.Test[0]) != "NONE"
+	upper(i.Config.Healthcheck.Test[0]) in {"CMD", "CMD-SHELL"}
 }
 
 _bad_4_5 contains _iname(i) if {
@@ -2796,7 +2857,7 @@ _v_container_runtime contains "5.5: containers must not run privileged" if {
 
 _ok_5_6(c) if {
 	is_array(c.Mounts)
-	every m in c.Mounts { not _sensitive_mount(m) }
+	every m in c.Mounts { _mount_readable(m); not _sensitive_mount(m)}
 }
 
 _bad_5_6 contains _cname(c) if {
@@ -2925,7 +2986,7 @@ _v_container_runtime contains "5.9: containers must publish only the ports the w
 
 _ok_5_10(c) if {
 	is_string(c.HostConfig.NetworkMode)
-	c.HostConfig.NetworkMode != "host"
+	lower(trim_space(c.HostConfig.NetworkMode)) != "host"
 }
 
 _bad_5_10 contains _cname(c) if {
@@ -3164,7 +3225,7 @@ _v_container_runtime contains "5.15: a container restart policy must be off or o
 
 _ok_5_16(c) if {
 	is_string(c.HostConfig.PidMode)
-	c.HostConfig.PidMode != "host"
+	lower(trim_space(c.HostConfig.PidMode)) != "host"
 }
 
 _bad_5_16 contains _cname(c) if {
@@ -3203,7 +3264,7 @@ _v_container_runtime contains "5.16: containers must not share the host's proces
 
 _ok_5_17(c) if {
 	is_string(c.HostConfig.IpcMode)
-	c.HostConfig.IpcMode != "host"
+	lower(trim_space(c.HostConfig.IpcMode)) != "host"
 }
 
 _bad_5_17 contains _cname(c) if {
@@ -3242,7 +3303,7 @@ _v_container_runtime contains "5.17: containers must not share the host's IPC na
 
 _ok_5_18(c) if {
 	is_object(c.HostConfig)
-	every d in _as_list(object.get(c.HostConfig, "Devices", [])) { d.PathOnHost in _allowed_devices }
+	every d in _as_list(c.HostConfig.Devices) { d.PathOnHost in _allowed_devices }
 }
 
 _bad_5_18 contains _cname(c) if {
@@ -3281,7 +3342,7 @@ _v_container_runtime contains "5.18: containers must not be given host devices o
 
 _ok_5_19(c) if {
 	is_object(c.HostConfig)
-	count(_as_list(object.get(c.HostConfig, "Ulimits", []))) == 0
+	count(_as_list(c.HostConfig.Ulimits)) == 0
 }
 
 _ok_5_19(c) if {
@@ -3325,7 +3386,7 @@ _v_container_runtime contains "5.19: containers must not override ulimits unless
 
 _ok_5_20(c) if {
 	is_array(c.Mounts)
-	every m in c.Mounts { not lower(object.get(m, "Propagation", "")) in {"shared", "rshared"} }
+	every m in c.Mounts { m.Propagation in {"", "private", "rprivate", "slave", "rslave"} }
 }
 
 _bad_5_20 contains _cname(c) if {
@@ -3364,7 +3425,7 @@ _v_container_runtime contains "5.20: container mounts must not use shared propag
 
 _ok_5_21(c) if {
 	is_string(c.HostConfig.UTSMode)
-	c.HostConfig.UTSMode != "host"
+	lower(trim_space(c.HostConfig.UTSMode)) != "host"
 }
 
 _bad_5_21 contains _cname(c) if {
@@ -3533,7 +3594,7 @@ _ok_5_26(c) if {
 
 _ok_5_26(c) if {
 	is_object(c.HostConfig)
-	not _nnp_off(c)
+	_nnp_unset(c)
 	_d("no-new-privileges", false) == true
 }
 
@@ -3702,7 +3763,7 @@ _v_container_runtime contains "5.30: containers must not attach to a network on 
 
 _ok_5_31(c) if {
 	is_string(c.HostConfig.UsernsMode)
-	c.HostConfig.UsernsMode != "host"
+	lower(trim_space(c.HostConfig.UsernsMode)) != "host"
 }
 
 _bad_5_31 contains _cname(c) if {
@@ -3741,7 +3802,7 @@ _v_container_runtime contains "5.31: containers must not share the host's user n
 
 _ok_5_32(c) if {
 	is_array(c.Mounts)
-	every m in c.Mounts { not _is_docker_sock(m) }
+	every m in c.Mounts { _mount_readable(m); not _is_docker_sock(m)}
 }
 
 _bad_5_32 contains _cname(c) if {

@@ -71,6 +71,12 @@ default unavailable := {}
 
 unavailable := input.sharepoint.unavailable if is_object(input.sharepoint.unavailable)
 
+# The collector always sends this map ({} when everything was read). Sent as anything else, it may have named any fact, so
+# every fact it can name is taken as not collected.
+unavailable := {key: sprintf("the list of facts that could not be collected is not an object (got %s)", [type_name(input.sharepoint.unavailable)]) | some key in object.keys(FACT_CONTROLS)} if {
+	not is_object(input.sharepoint.unavailable)
+}
+
 default collected := false
 
 collected if {

@@ -2127,14 +2127,14 @@ test_4_2_2_pass if {
 test_4_2_2_fail if {
 	inp := json.patch(green, [{"op": "add", "path": "/kubelet/flags/authorization-mode", "value": "AlwaysAllow"}])
 	vs := b.violations with input as inp
-	"4.2.2: kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)" in vs
+	"4.2.2: kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)" in vs
 }
 
 test_4_2_2_evidence_missing if {
 	inp := json.patch(green, [{"op": "remove", "path": "/kubelet/flags"}])
 	vs := b.violations with input as inp
 	"4.2.2: evidence missing — kubelet.flags (and kubelet.config when --config is set) not collected" in vs
-	not "4.2.2: kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)" in vs
+	not "4.2.2: kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)" in vs
 }
 
 test_4_2_3_pass if {

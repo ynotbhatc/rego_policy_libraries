@@ -79,10 +79,11 @@ test_file_mode_one_step_too_permissive_string_is_not_met if {
 	}
 }
 
+# all files of the table carry the value at once: one report per value, not one per file and value
 test_file_mode_unreadable_values_are_invalid_evidence if {
-	every c in _mode_cases {
-		every m in ["rw-r--r--", "9", "", true, ["0400"]] {
-			vs := _mviol(_mpath(c), m)
+	every m in ["rw-r--r--", "9", "", true, ["0400"]] {
+		vs := data.cis_docker.violations with input as json.patch(green, [{"op": "replace", "path": _mpath(c), "value": m} | some c in _mode_cases])
+		every c in _mode_cases {
 			_minvalid(vs, c[0], _mfact(c))
 			not c[2] in vs
 		}

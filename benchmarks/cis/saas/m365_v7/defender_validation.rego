@@ -380,6 +380,12 @@ default defender_unavailable := {}
 
 defender_unavailable := input.defender.unavailable if is_object(input.defender.unavailable)
 
+# The collector always sends this map ({} when everything was read). Sent as anything else, it may have named any fact, so
+# every fact it can name is taken as not collected.
+defender_unavailable := {key: sprintf("the list of facts that could not be collected is not an object (got %s)", [type_name(input.defender.unavailable)]) | some key in object.keys(FACT_CONTROLS)} if {
+	not is_object(input.defender.unavailable)
+}
+
 default defender_collected := false
 
 defender_collected if {

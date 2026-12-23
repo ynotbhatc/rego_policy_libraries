@@ -149,10 +149,10 @@ if NODES:
                 [['_flag_false("kubelet", "anonymous-auth")'],
                  ['_unset("kubelet", "anonymous-auth")', '_kcv(["authentication", "anonymous", "enabled"]) == false']],
                 kcfg("authentication/anonymous/enabled", True)),
-        kubelet("authz", "alwaysallow", "kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)",
-                [['_nonempty_flag("kubelet", "authorization-mode")', '_fl("kubelet", "authorization-mode") != "AlwaysAllow"'],
+        kubelet("authz", "alwaysallow", "kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)",
+                [['_fl("kubelet", "authorization-mode") == "Webhook"'],
                  ['_unset("kubelet", "authorization-mode")', '_nonempty(_kcv(["authorization", "mode"]))',
-                  '_kcv(["authorization", "mode"]) != "AlwaysAllow"']],
+                  '_kcv(["authorization", "mode"]) == "Webhook"']],
                 kflag("authorization-mode", "AlwaysAllow")),
         kubelet("clientca", "--client-ca-file", "kubelet client CA file must be given (--client-ca-file or authentication.x509.clientCAFile)",
                 [['_nonempty_flag("kubelet", "client-ca-file")'],
@@ -247,17 +247,17 @@ C += [
              ['_cv(["securityProfile", "azureKeyVaultKms", "enabled"]) == true']],
             add("/aks/cluster/securityProfile", {"azureKeyVaultKms": {"enabled": False}}), rm("/aks/cluster/securityProfile")),
     cluster("endpoint", "control plane endpoint", "the API server must be private, or public with a non-wildcard authorized IP range list", API_EV, API_LABEL,
-            [['_api_profile.enablePrivateCluster == true'],
-             ['object.get(_api_profile, "enablePrivateCluster", false) != true', "count(_authorized_ranges) > 0",
-              'not "0.0.0.0/0" in _authorized_ranges']],
+            [['_private_cluster'],
+             ['_setting(_api_profile, ["enablePrivateCluster"]) in {false, null}', "count(_authorized_ranges) > 0",
+              'not _whole_space(_authorized_ranges)']],
             add("/aks/cluster/apiServerAccessProfile", {"enablePrivateCluster": False, "authorizedIpRanges": []}),
             rm("/aks/cluster/apiServerAccessProfile")),
     cluster("private_cluster", "private aks clusters", "the API server must be a private cluster with the public FQDN disabled", API_EV, API_LABEL,
-            [['_api_profile.enablePrivateCluster == true', '_api_profile.enablePublicFqdn == false']],
+            [['_private_cluster', '_public_fqdn_off']],
             add("/aks/cluster/apiServerAccessProfile/enablePublicFqdn", True), rm("/aks/cluster/apiServerAccessProfile")),
     cluster("private_nodes", "private nodes", "node pools must not give their nodes public IP addresses",
             ["is_array(_cluster.agentPoolProfiles)", "count(_cluster.agentPoolProfiles) > 0"], "aks.cluster.agentPoolProfiles",
-            [['every p in _cluster.agentPoolProfiles { is_object(p); object.get(p, "enableNodePublicIP", null) in {false, null} }']],
+            [['every p in _cluster.agentPoolProfiles { is_string(p.name); _no_public_ip(p) }']],
             add("/aks/cluster/agentPoolProfiles/0/enableNodePublicIP", True), rm("/aks/cluster/agentPoolProfiles")),
 ]
 if NODES:
@@ -508,9 +508,86 @@ _api_profile := {} if {
 	object.get(_cluster, "apiServerAccessProfile", null) == null
 }
 
+_public_fqdn_off if _setting(_api_profile, ["enablePublicFqdn", "enablePrivateClusterPublicFQDN"]) == false
+
+_private_cluster if _setting(_api_profile, ["enablePrivateCluster"]) == true
+
+# unset is off (the REST default is false); the agent pool API nests the setting under properties
+_no_public_ip(pool) if {
+	_setting(pool, ["enableNodePublicIP"]) in {false, null}
+	nested := object.get(pool, "properties", {})
+	_setting(nested, ["enableNodePublicIP"]) in {false, null}
+}
+
 default _authorized_ranges := set()
 
-_authorized_ranges := {trim_space(r) | some r in _api_profile.authorizedIpRanges; is_string(r)} if is_array(_api_profile.authorizedIpRanges)
+# every entry is an address or an address range: a list with one that is neither restricts nothing that can be shown
+_authorized_ranges := {r | some r in ranges} if {
+	ranges := _setting(_api_profile, ["authorizedIpRanges"])
+	is_array(ranges)
+	every r in ranges {
+		_canonical_address(r)
+	}
+}
+
+# The value of a property under whatever spelling it was sent: the REST API writes enableNodePublicIP, authorizedIPRanges
+# and enablePrivateClusterPublicFQDN, the Azure CLI enableNodePublicIp, authorizedIpRanges and
+# enablePrivateClusterPublicFqdn, the Ansible modules snake case. Keys are compared without case and separators, so no
+# spelling reads as "not sent". null when the property was not sent; undefined when two spellings disagree or when <o>
+# is not an object, so the check that reads it fails.
+_setting(o, names) := v if {
+	vs := _spelled(o, names)
+	count(vs) == 1
+	some v in vs
+}
+
+_setting(o, names) := null if count(_spelled(o, names)) == 0
+
+_spelled(o, names) := {v | some k, v in o; _plain_key(k) in {_plain_key(n) | some n in names}} if is_object(o)
+
+_plain_key(k) := regex.replace(lower(k), `[_\-]`, "")
+
+# The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
+# the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+# Each family is merged by itself: net.cidr_merge reads an IPv4 address as ::ffff:a.b.c.d, so beside an IPv6 range that
+# holds those addresses ("::/1") "0.0.0.0/0" would be absorbed and lost.
+_whole_space(ranges) if {
+	some ipv6 in [true, false]
+	family := [r | some r in ranges; _mergeable(r); contains(r, ":") == ipv6]
+	some merged in net.cidr_merge(family)
+	endswith(merged, "/0")
+}
+
+# every IPv4 address, written as IPv6
+_whole_space(ranges) if {
+	some r in ranges
+	regex.match(`(?i)^[0:]+ffff:(0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-6]$`, r)
+}
+
+# net.cidr_merge of OPA 1.10 panics on IPv4-mapped IPv6 ranges: none of the reserved ranges below ::/80 is handed to it
+_mergeable(r) if {
+	net.cidr_is_valid(r)
+	not regex.match(`^[0:]*:.*/0*([89][0-9]|1[0-9][0-9])$`, r)
+}
+
+# one range, written one way: no leading zero in the prefix length, and no IPv4 range dressed as IPv6
+_canonical_range(r) if {
+	is_string(r)
+	net.cidr_is_valid(r)
+	regex.match(`/(0|[1-9][0-9]*)$`, r)
+	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
+}
+
+# a range, or one address without a prefix length ("0.0.0.0" and "::" are no address anybody has: they mean "any")
+_canonical_address(r) if _canonical_range(r)
+
+_canonical_address(r) if {
+	is_string(r)
+	not contains(r, "/")
+	not r in {"0.0.0.0", "::"}
+	some suffix in ["/32", "/128"]
+	_canonical_range(concat("", [r, suffix]))
+}
 
 _same_tenant if {
 	a := _cv(["aadProfile", "tenantId"])
