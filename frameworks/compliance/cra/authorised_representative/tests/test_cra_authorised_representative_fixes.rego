@@ -159,3 +159,28 @@ test_cra_art18_good_practice_is_not_met_when_nothing_was_assessed if {
 	stated.good_practice_met == true
 	stated.compliant == true
 }
+
+# 2026-12-23: `appointed` switches the mandate checks on. Missing, null or text, it is "applicability not determined"
+# (a violation) for a manufacturer outside the Union, not a pass; false is a manufacturer that appointed nobody.
+test_cra_art18_appointed_unreadable_is_violation if {
+	every doc in [{"manufacturer_outside_eu": true}, {"manufacturer_outside_eu": true, "appointed": null}, {"manufacturer_outside_eu": true, "appointed": "true"}] {
+		r := m.compliance_report with input as {"authorised_representative": doc}
+		r.compliant == false
+		some v in r.violations
+		startswith(v, "CRA Art.18(1): applicability not determined — evidence ")
+		contains(v, "authorised_representative.appointed")
+	}
+}
+
+test_cra_art18_appointed_stated_or_not_applicable_is_no_applicability_finding if {
+	every doc in [{"manufacturer_outside_eu": true, "appointed": false}, {"manufacturer_outside_eu": false}] {
+		r := m.compliance_report with input as {"authorised_representative": doc}
+		r.compliant == true
+		not _art18_1_applicability(r.violations)
+	}
+}
+
+_art18_1_applicability(vs) if {
+	some v in vs
+	startswith(v, "CRA Art.18(1): applicability not determined")
+}
