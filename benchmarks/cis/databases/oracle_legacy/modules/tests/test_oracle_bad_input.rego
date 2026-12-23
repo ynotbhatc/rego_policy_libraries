@@ -174,3 +174,23 @@ test_uam_profile_limits_typed_and_required if {
 	uam.compliant with input as uam_set("/password_profiles/0/PASSWORD_LOCK_TIME", "UNLIMITED")
 	uam.compliant with input as uam_set("/password_profiles/0/PASSWORD_GRACE_TIME", 5)
 }
+
+# CIS 3.6: a granted privilege that names nothing could be a dangerous one; a list sent as null is not left out
+test_uam_unreadable_public_privilege_entries if {
+	every bad in [null, "", {}] {
+		some v in uam.violations with input as uam_set("/public_privileges/granted_privileges/0", bad)
+		startswith(v, "CIS 3.6: evidence invalid — public_privileges.granted_privileges[0]")
+	}
+	some v in uam.violations with input as uam_set("/public_privileges/granted_privileges", null)
+	startswith(v, "CIS 3.6: evidence invalid — public_privileges.granted_privileges is not a list")
+	uam.compliant with input as uam_set("/public_privileges/granted_privileges", ["CREATE SESSION", "SELECT ANY DICTIONARY"])
+}
+
+# CIS 3.3: an account with SYSDBA must state how it authenticates
+test_uam_sysdba_account_without_authentication_type if {
+	acct := {"account_name": "OPS", "status": "OPEN", "sysdba_privilege": true}
+	some v in uam.violations with input as uam_set("/all_accounts/0", acct)
+	startswith(v, "CIS 3.3: evidence missing — authentication_type of SYSDBA account 'OPS'")
+	uam.compliant with input as uam_set("/all_accounts/0", object.union(acct, {"authentication_type": "EXTERNAL"}))
+	uam.compliant with input as uam_set("/all_accounts/0", {"account_name": "APP", "status": "OPEN", "sysdba_privilege": false})
+}
