@@ -642,7 +642,7 @@
    }
   },
   "critical_files": {
-   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "description": "Read in file_permissions.rego.",
    "type": "object",
    "properties": {
     "analysis": {
@@ -1105,6 +1105,14 @@
       "nftables"
      ]
     },
+    "default_zone": {
+     "description": "Read in firewall.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "public"
+     ]
+    },
     "zones": {
      "description": "Read in firewall.rego.",
      "type": "array",
@@ -1145,6 +1153,17 @@
         "x-type-source": "fixture",
         "examples": [
          "default"
+        ]
+       },
+       "sources": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+        },
+        "examples": [
+         []
         ]
        },
        "target": {
@@ -1733,6 +1752,9 @@
      "examples": [
       true
      ]
+    },
+    "postfix": {
+     "description": "Read in services.rego."
     },
     "rpcbind": {
      "description": "Read in services.rego.",
@@ -3678,10 +3700,12 @@
   "disabled_network_modules.modules[].module",
   "firewalld",
   "firewalld.backend",
+  "firewalld.default_zone",
   "firewalld.zones",
   "firewalld.zones[].interfaces",
   "firewalld.zones[].name",
   "firewalld.zones[].permanent_target",
+  "firewalld.zones[].sources",
   "firewalld.zones[].target",
   "initial_setup",
   "initial_setup.crypto_policy",
@@ -3751,6 +3775,7 @@
   "packages.openldap2",
   "packages.openldap2_6",
   "packages.pam",
+  "packages.postfix",
   "packages.rpcbind",
   "packages.rsync",
   "packages.samba",

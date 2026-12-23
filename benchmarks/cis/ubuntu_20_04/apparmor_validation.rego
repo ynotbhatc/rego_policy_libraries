@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 20
+#     checks: 21
 #     cited: 4
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_ubuntu_20_04.apparmor
 
 # CIS Ubuntu 20.04 LTS Benchmark v3.0.0 (module numbering) - Section 1.6: Mandatory Access Controls

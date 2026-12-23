@@ -57518,7 +57518,7 @@
      {
       "uuid": "0dfdd379-4194-5b3b-a0f6-38c1e779a852",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_databases.json",
-      "description": "Controls of cis_databases evaluated by the Rego Policy Libraries (57 controls, 5 Rego modules).",
+      "description": "Controls of cis_databases evaluated by the Rego Policy Libraries (59 controls, 5 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -58453,6 +58453,56 @@
         ]
        },
        {
+        "uuid": "d44bdafd-3a6e-5095-9c3a-2354b4223b76",
+        "control-id": "cis_databases-cis_oracle.listener_configuration-1",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): CIS %s: evidence invalid — listeners[%d] is not a listener object (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_oracle.listener_configuration#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oracle.listener_configuration"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1e7af36a-8b72-5636-b1c5-a923ffb3cb99",
+        "control-id": "cis_databases-CIS-2.1.1",
+        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' evidence invalid — services holds a name that cannot be read",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 2.1.1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oracle.listener_configuration"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "8f89cbc7-41f0-5ce6-847c-ffe9ce29a333",
         "control-id": "cis_databases-CIS-2.1",
         "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): evidence missing — listeners not collected",
@@ -58478,38 +58528,13 @@
         ]
        },
        {
-        "uuid": "d44bdafd-3a6e-5095-9c3a-2354b4223b76",
-        "control-id": "cis_databases-cis_oracle.listener_configuration-1",
+        "uuid": "873d3fc5-880f-5b33-ba1b-0647c9cfee8d",
+        "control-id": "cis_databases-cis_oracle.listener_configuration-2",
         "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): CIS %s: evidence missing — listeners not collected",
         "props": [
          {
           "name": "label",
-          "value": "cis_oracle.listener_configuration#1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_oracle.listener_configuration"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "1e7af36a-8b72-5636-b1c5-a923ffb3cb99",
-        "control-id": "cis_databases-CIS-2.1.1",
-        "description": "Evaluated by Rego package cis_oracle.listener_configuration (benchmarks/cis/databases/oracle_legacy/modules/listener_configuration.rego): Listener '%v' evidence missing — services not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "CIS 2.1.1"
+          "value": "cis_oracle.listener_configuration#2"
          },
          {
           "name": "rego-package",
@@ -58730,7 +58755,7 @@
        {
         "uuid": "1cf29fc5-84e9-5012-b8aa-157f3d4b4eb1",
         "control-id": "cis_databases-cis_oracle.user_account_management-3",
-        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): CIS %s: evidence missing — %s not collected",
+        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): CIS %s: evidence missing — %s[%d].%s not collected",
         "props": [
          {
           "name": "label",
@@ -58755,11 +58780,36 @@
        {
         "uuid": "468317e6-da30-5285-84c7-701474ab26e5",
         "control-id": "cis_databases-CIS-3.2",
-        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): evidence missing — password_profiles not collected",
+        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): evidence missing — %s of profile '%s' not collected",
         "props": [
          {
           "name": "label",
           "value": "CIS 3.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oracle.user_account_management"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "68e532c3-cd72-568c-9d38-4a3ea10e97f9",
+        "control-id": "cis_databases-cis_oracle.user_account_management-4",
+        "description": "Evaluated by Rego package cis_oracle.user_account_management (benchmarks/cis/databases/oracle_legacy/modules/user_account_management.rego): CIS %s: evidence missing — %s not collected",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_oracle.user_account_management#4"
          },
          {
           "name": "rego-package",
@@ -58957,7 +59007,7 @@
      {
       "uuid": "88b43778-e564-5c56-a01c-83b1a4efbfd5",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_debian_11.json",
-      "description": "Controls of cis_debian_11 evaluated by the Rego Policy Libraries (227 controls, 15 Rego modules).",
+      "description": "Controls of cis_debian_11 evaluated by the Rego Policy Libraries (259 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -59099,6 +59149,56 @@
          {
           "name": "label",
           "value": "cis_debian_11.apparmor#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.apparmor"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/apparmor_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a75612ae-0815-50da-85b8-5a4a2182b1be",
+        "control-id": "cis_debian_11-cis_debian_11.apparmor-3",
+        "description": "Evaluated by Rego package cis_debian_11.apparmor (benchmarks/cis/debian_11/apparmor_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.apparmor#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.apparmor"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/apparmor_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0cb06ce7-3a3e-568f-b242-33fd15eb2391",
+        "control-id": "cis_debian_11-cis_debian_11.apparmor-4",
+        "description": "Evaluated by Rego package cis_debian_11.apparmor (benchmarks/cis/debian_11/apparmor_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/apparmor_validation.rego (package cis_debian_11.apparmor); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.apparmor#4"
          },
          {
           "name": "rego-package",
@@ -60444,7 +60544,7 @@
        {
         "uuid": "788bdc92-c6e0-5a5d-81cc-2d07d2ee0107",
         "control-id": "cis_debian_11-CIS-6.1.11",
-        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): Unowned file found: %s (UID: %d, mode: %s)",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): Unowned file found: %s (UID: %v, mode: %s)",
         "props": [
          {
           "name": "label",
@@ -60469,7 +60569,7 @@
        {
         "uuid": "f6a0e848-7dd0-5074-9638-b00528858813",
         "control-id": "cis_debian_11-CIS-6.1.12",
-        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): Ungrouped file found: %s (GID: %d, mode: %s)",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): Ungrouped file found: %s (GID: %v, mode: %s)",
         "props": [
          {
           "name": "label",
@@ -60544,7 +60644,7 @@
        {
         "uuid": "30ede92f-dac6-5e68-815b-e95741142a4d",
         "control-id": "cis_debian_11-cis_debian_11.file_permissions-3",
-        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): CIS %s: evidence missing — critical_files.analysis[%d].mode_compliant %s",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): CIS %s: evidence missing — critical_files.analysis has no entry for %s",
         "props": [
          {
           "name": "label",
@@ -60569,7 +60669,7 @@
        {
         "uuid": "999a7bb9-b4dc-57cc-8ac1-2019ec5de8c3",
         "control-id": "cis_debian_11-cis_debian_11.file_permissions-4",
-        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): SSH Private Key: evidence missing — ssh_private_keys.analysis[%d].%s %s",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): CIS %s: evidence missing — critical_files.analysis[%d].mode_compliant %s",
         "props": [
          {
           "name": "label",
@@ -60594,7 +60694,7 @@
        {
         "uuid": "d0785b94-7130-5ede-b594-956fad7e2079",
         "control-id": "cis_debian_11-cis_debian_11.file_permissions-5",
-        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): CIS %s: evidence missing — %s.compliant is not a boolean (got %s)",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): SSH Private Key: evidence missing — ssh_private_keys.analysis[%d].%s %s",
         "props": [
          {
           "name": "label",
@@ -60619,7 +60719,7 @@
        {
         "uuid": "be90540a-59a7-5e6f-828a-785c359cf6a7",
         "control-id": "cis_debian_11-cis_debian_11.file_permissions-6",
-        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): CIS %s: evidence missing — %s.count (or %s.files) not collected",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): CIS %s: evidence missing — %s.compliant is not a boolean (got %s)",
         "props": [
          {
           "name": "label",
@@ -60644,7 +60744,7 @@
        {
         "uuid": "4db80f3f-08b2-5611-9ad3-6d04b3fd955a",
         "control-id": "cis_debian_11-cis_debian_11.file_permissions-7",
-        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/file_permissions_validation.rego (package cis_debian_11.file_permissions); see the rule body.",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): CIS %s: evidence missing — %s.count (or %s.files) not collected",
         "props": [
          {
           "name": "label",
@@ -60717,6 +60817,156 @@
         ]
        },
        {
+        "uuid": "1f9026ec-fd98-53c3-856b-99b0d9423f9d",
+        "control-id": "cis_debian_11-cis_debian_11.file_permissions-10",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/file_permissions_validation.rego (package cis_debian_11.file_permissions); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.file_permissions#10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "03059cb4-82af-5c9b-a44b-d20abb98aa18",
+        "control-id": "cis_debian_11-cis_debian_11.file_permissions-11",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.file_permissions#11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ae1d8592-d1b1-5e24-912e-7868d9822c03",
+        "control-id": "cis_debian_11-cis_debian_11.file_permissions-12",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/file_permissions_validation.rego (package cis_debian_11.file_permissions); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.file_permissions#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b40fe420-5b19-5ec0-bf0d-4031df40ee90",
+        "control-id": "cis_debian_11-cis_debian_11.file_permissions-13",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/file_permissions_validation.rego (package cis_debian_11.file_permissions); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.file_permissions#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "f0fee5e7-7337-5d28-aa44-a6c1cdeac9e0",
+        "control-id": "cis_debian_11-cis_debian_11.file_permissions-14",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/file_permissions_validation.rego (package cis_debian_11.file_permissions); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.file_permissions#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3978199f-e0ba-57de-915a-263b29c834f8",
+        "control-id": "cis_debian_11-cis_debian_11.file_permissions-15",
+        "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/file_permissions_validation.rego (package cis_debian_11.file_permissions); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.file_permissions#15"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "b9cab779-e9a0-5a34-94ad-465bc1907305",
         "control-id": "cis_debian_11-security_risks",
         "description": "Evaluated by Rego package cis_debian_11.file_permissions (benchmarks/cis/debian_11/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/file_permissions_validation.rego (package cis_debian_11.file_permissions); see the rule body.",
@@ -60744,36 +60994,11 @@
        {
         "uuid": "d7a0f240-6c37-5fc1-b28d-f31730d0480a",
         "control-id": "cis_debian_11-CIS-1.1.1.x",
-        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): evidence missing — disabled_filesystem_modules.modules not collected",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): Filesystem module '%s' is not disabled (loaded: %v, disabled: %v)",
         "props": [
          {
           "name": "label",
           "value": "CIS 1.1.1.x"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_debian_11.filesystem"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "a0a61499-2d88-5f30-a895-0be092e9960f",
-        "control-id": "cis_debian_11-CIS-1.1.2",
-        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): evidence missing — required_partitions.partitions not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "CIS 1.1.2"
          },
          {
           "name": "rego-package",
@@ -60799,31 +61024,6 @@
          {
           "name": "label",
           "value": "cis_debian_11.filesystem#1"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_debian_11.filesystem"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "3fb25b50-3d44-54d7-b610-5de5d37ac490",
-        "control-id": "cis_debian_11-CIS-1.1.x",
-        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): evidence missing — mount_options.mounts not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "CIS 1.1.x"
          },
          {
           "name": "rego-package",
@@ -60869,11 +61069,286 @@
        {
         "uuid": "27218b66-0bae-5078-a03a-24ae33802ae7",
         "control-id": "cis_debian_11-CIS-1.1.22",
-        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): evidence missing — sticky_bit_check.world_writable_dirs not collected",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): World-writable directory %s does not have sticky bit set",
         "props": [
          {
           "name": "label",
           "value": "CIS 1.1.22"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a0a61499-2d88-5f30-a895-0be092e9960f",
+        "control-id": "cis_debian_11-CIS-1.1.2",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): evidence missing — required_partitions.partitions[%d].%s %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 1.1.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3fb25b50-3d44-54d7-b610-5de5d37ac490",
+        "control-id": "cis_debian_11-CIS-1.1.x",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): evidence missing — mount_options.mounts[%d].%s %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 1.1.x"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b3661382-c5b5-585f-97a1-bdf9ab5b0673",
+        "control-id": "cis_debian_11-cis_debian_11.filesystem-3",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/filesystem_validation.rego (package cis_debian_11.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.filesystem#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "61d4305e-6da4-5fd8-b1c2-744374e75a74",
+        "control-id": "cis_debian_11-cis_debian_11.filesystem-4",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/filesystem_validation.rego (package cis_debian_11.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.filesystem#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "15350ff7-b393-59b3-bfb5-2e9e7a361e45",
+        "control-id": "cis_debian_11-cis_debian_11.filesystem-5",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/filesystem_validation.rego (package cis_debian_11.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.filesystem#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0eba74fe-e6c6-5a43-a82c-e0cb9d69cc17",
+        "control-id": "cis_debian_11-cis_debian_11.filesystem-6",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/filesystem_validation.rego (package cis_debian_11.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.filesystem#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "00bb1f37-472a-5860-b975-32ebdf313b7e",
+        "control-id": "cis_debian_11-cis_debian_11.filesystem-7",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.filesystem#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "efa1df0f-aaad-5b75-b1ac-271b9e086487",
+        "control-id": "cis_debian_11-cis_debian_11.filesystem-8",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/filesystem_validation.rego (package cis_debian_11.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.filesystem#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1a9c65f5-0be4-5ae9-b62e-5713eb6f20f9",
+        "control-id": "cis_debian_11-cis_debian_11.filesystem-9",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/filesystem_validation.rego (package cis_debian_11.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.filesystem#9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d4881bd9-6cdf-5d9c-a9ff-b05dccd565c8",
+        "control-id": "cis_debian_11-cis_debian_11.filesystem-10",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/filesystem_validation.rego (package cis_debian_11.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.filesystem#10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "98fdd26c-c037-5224-9d77-87f96fccecd8",
+        "control-id": "cis_debian_11-cis_debian_11.filesystem-11",
+        "description": "Evaluated by Rego package cis_debian_11.filesystem (benchmarks/cis/debian_11/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/filesystem_validation.rego (package cis_debian_11.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.filesystem#11"
          },
          {
           "name": "rego-package",
@@ -61417,31 +61892,6 @@
         ]
        },
        {
-        "uuid": "01c74699-7cd2-57cd-b5c9-cb0a00283c4c",
-        "control-id": "cis_debian_11-CIS-4.2.3",
-        "description": "Evaluated by Rego package cis_debian_11.logging (benchmarks/cis/debian_11/logging_validation.rego): evidence missing — log_file_permissions.analysis not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "CIS 4.2.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_debian_11.logging"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/debian_11/logging_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "05f5f553-2edd-51b1-9091-87a26eeb7616",
         "control-id": "cis_debian_11-CIS-4.2.1.1",
         "description": "Evaluated by Rego package cis_debian_11.logging (benchmarks/cis/debian_11/logging_validation.rego): rsyslog is not installed",
@@ -61667,6 +62117,31 @@
         ]
        },
        {
+        "uuid": "01c74699-7cd2-57cd-b5c9-cb0a00283c4c",
+        "control-id": "cis_debian_11-CIS-4.2.3",
+        "description": "Evaluated by Rego package cis_debian_11.logging (benchmarks/cis/debian_11/logging_validation.rego): Log file '%s' has incorrect permissions (mode: %s/%s, owner: %s/%s, group: %s/%s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 4.2.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.logging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/logging_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "4fef0ba4-6ba9-54aa-bded-eca3292bdb3a",
         "control-id": "cis_debian_11-cis_debian_11.logging-1",
         "description": "Evaluated by Rego package cis_debian_11.logging (benchmarks/cis/debian_11/logging_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/logging_validation.rego (package cis_debian_11.logging); see the rule body.",
@@ -61767,6 +62242,56 @@
         ]
        },
        {
+        "uuid": "2522ee93-d80e-5faa-915f-49980afbaa53",
+        "control-id": "cis_debian_11-cis_debian_11.logging-5",
+        "description": "Evaluated by Rego package cis_debian_11.logging (benchmarks/cis/debian_11/logging_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.logging#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.logging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/logging_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0360a42f-3208-567a-8aa5-042c04e27976",
+        "control-id": "cis_debian_11-cis_debian_11.logging-6",
+        "description": "Evaluated by Rego package cis_debian_11.logging (benchmarks/cis/debian_11/logging_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/logging_validation.rego (package cis_debian_11.logging); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.logging#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.logging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/logging_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "48f04a77-edd3-5c12-9f4a-9a8b4dd5bea0",
         "control-id": "cis_debian_11-journald",
         "description": "Evaluated by Rego package cis_debian_11.logging (benchmarks/cis/debian_11/logging_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/logging_validation.rego (package cis_debian_11.logging); see the rule body.",
@@ -61809,31 +62334,6 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "benchmarks/cis/debian_11/logging_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "ccdfc37f-6ade-5e7f-9131-fc12c4ff7bd4",
-        "control-id": "cis_debian_11-CIS-3.x",
-        "description": "Evaluated by Rego package cis_debian_11.network (benchmarks/cis/debian_11/network_validation.rego): evidence missing — sysctl_parameters.analysis not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "CIS 3.x"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_debian_11.network"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/debian_11/network_validation.rego"
          },
          {
           "name": "implementation-status",
@@ -61924,6 +62424,31 @@
          {
           "name": "label",
           "value": "CIS 3.5.x"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ccdfc37f-6ade-5e7f-9131-fc12c4ff7bd4",
+        "control-id": "cis_debian_11-CIS-3.x",
+        "description": "Evaluated by Rego package cis_debian_11.network (benchmarks/cis/debian_11/network_validation.rego): Kernel parameter '%s' has incorrect value (current: %s, expected: %s) - %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 3.x"
          },
          {
           "name": "rego-package",
@@ -62299,6 +62824,106 @@
          {
           "name": "label",
           "value": "cis_debian_11.network#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e4a7142d-1501-5fab-87be-dde45a651fe8",
+        "control-id": "cis_debian_11-cis_debian_11.network-6",
+        "description": "Evaluated by Rego package cis_debian_11.network (benchmarks/cis/debian_11/network_validation.rego): CIS %s: evidence missing — sysctl_parameters.analysis has no entry for %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.network#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "da69ea45-8197-5cd9-a7d9-2545e90a2ded",
+        "control-id": "cis_debian_11-cis_debian_11.network-7",
+        "description": "Evaluated by Rego package cis_debian_11.network (benchmarks/cis/debian_11/network_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.network#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ec6a1398-54d6-57fe-becb-dd8b31031798",
+        "control-id": "cis_debian_11-cis_debian_11.network-8",
+        "description": "Evaluated by Rego package cis_debian_11.network (benchmarks/cis/debian_11/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/network_validation.rego (package cis_debian_11.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.network#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5ea42c29-7d22-5dc0-ad2a-d8b314fd3884",
+        "control-id": "cis_debian_11-cis_debian_11.network-9",
+        "description": "Evaluated by Rego package cis_debian_11.network (benchmarks/cis/debian_11/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/network_validation.rego (package cis_debian_11.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.network#9"
          },
          {
           "name": "rego-package",
@@ -63219,11 +63844,111 @@
        {
         "uuid": "2ee57a6f-6d27-5b9c-a6e7-8e51f156c200",
         "control-id": "cis_debian_11-cis_debian_11.services-5",
-        "description": "Evaluated by Rego package cis_debian_11.services (benchmarks/cis/debian_11/services_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/services_validation.rego (package cis_debian_11.services); see the rule body.",
+        "description": "Evaluated by Rego package cis_debian_11.services (benchmarks/cis/debian_11/services_validation.rego): CIS %s: %s.any_installed is true (the installed packages were not collected)",
         "props": [
          {
           "name": "label",
           "value": "cis_debian_11.services#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.services"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/services_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7afd9f86-d7e4-565a-896e-9bb1d51e3695",
+        "control-id": "cis_debian_11-cis_debian_11.services-6",
+        "description": "Evaluated by Rego package cis_debian_11.services (benchmarks/cis/debian_11/services_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/services_validation.rego (package cis_debian_11.services); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.services#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.services"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/services_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "57575884-cb12-5cc8-bd92-4e4fc9c44398",
+        "control-id": "cis_debian_11-cis_debian_11.services-7",
+        "description": "Evaluated by Rego package cis_debian_11.services (benchmarks/cis/debian_11/services_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.services#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.services"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/services_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4aaeb4d0-99e9-5c5b-9a65-d14583501b77",
+        "control-id": "cis_debian_11-cis_debian_11.services-8",
+        "description": "Evaluated by Rego package cis_debian_11.services (benchmarks/cis/debian_11/services_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/services_validation.rego (package cis_debian_11.services); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.services#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.services"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/services_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fffa6a7b-8674-5f2e-9da3-1951c5369443",
+        "control-id": "cis_debian_11-cis_debian_11.services-9",
+        "description": "Evaluated by Rego package cis_debian_11.services (benchmarks/cis/debian_11/services_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/services_validation.rego (package cis_debian_11.services); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.services#9"
          },
          {
           "name": "rego-package",
@@ -64119,7 +64844,7 @@
        {
         "uuid": "26e1321a-4449-5b74-88e9-9c8087a796e2",
         "control-id": "cis_debian_11-cis_debian_11.sudo-2",
-        "description": "Evaluated by Rego package cis_debian_11.sudo (benchmarks/cis/debian_11/sudo_validation.rego): CIS %s: evidence missing — sudo.%s not collected",
+        "description": "Evaluated by Rego package cis_debian_11.sudo (benchmarks/cis/debian_11/sudo_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/sudo_validation.rego (package cis_debian_11.sudo); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -64144,7 +64869,7 @@
        {
         "uuid": "002e8962-d5d4-5269-9daa-895f3d9c0513",
         "control-id": "cis_debian_11-cis_debian_11.sudo-3",
-        "description": "Evaluated by Rego package cis_debian_11.sudo (benchmarks/cis/debian_11/sudo_validation.rego): CIS %s: evidence missing — sudo.%s not collected",
+        "description": "Evaluated by Rego package cis_debian_11.sudo (benchmarks/cis/debian_11/sudo_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/sudo_validation.rego (package cis_debian_11.sudo); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -64169,7 +64894,7 @@
        {
         "uuid": "250e5a37-8244-5624-8c9b-39c48dbdced1",
         "control-id": "cis_debian_11-cis_debian_11.sudo-4",
-        "description": "Evaluated by Rego package cis_debian_11.sudo (benchmarks/cis/debian_11/sudo_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/sudo_validation.rego (package cis_debian_11.sudo); see the rule body.",
+        "description": "Evaluated by Rego package cis_debian_11.sudo (benchmarks/cis/debian_11/sudo_validation.rego): %s: evidence missing — %s%s",
         "props": [
          {
           "name": "label",
@@ -64624,6 +65349,131 @@
          {
           "name": "label",
           "value": "CIS 6.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.user_group"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/user_group_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dc01105b-6029-5639-a048-bc87aedeb082",
+        "control-id": "cis_debian_11-cis_debian_11.user_group-2",
+        "description": "Evaluated by Rego package cis_debian_11.user_group (benchmarks/cis/debian_11/user_group_validation.rego): CIS %s: evidence missing — user_group.%s is not an object (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.user_group#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.user_group"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/user_group_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ccdd82e2-443d-53bd-ae66-3e3631337558",
+        "control-id": "cis_debian_11-cis_debian_11.user_group-3",
+        "description": "Evaluated by Rego package cis_debian_11.user_group (benchmarks/cis/debian_11/user_group_validation.rego): CIS %s: evidence missing — user_group.%s[%v] is not a list of names (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.user_group#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.user_group"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/user_group_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4761e8ed-75b2-5f69-882b-a7a3390cd929",
+        "control-id": "cis_debian_11-cis_debian_11.user_group-4",
+        "description": "Evaluated by Rego package cis_debian_11.user_group (benchmarks/cis/debian_11/user_group_validation.rego): CIS %s: evidence missing — user_group.%s is not a string (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.user_group#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.user_group"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/user_group_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3a09bcad-7f21-5c30-b4ed-b57a9981c893",
+        "control-id": "cis_debian_11-cis_debian_11.user_group-5",
+        "description": "Evaluated by Rego package cis_debian_11.user_group (benchmarks/cis/debian_11/user_group_validation.rego): Implemented by a Rego rule in benchmarks/cis/debian_11/user_group_validation.rego (package cis_debian_11.user_group); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.user_group#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_debian_11.user_group"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/debian_11/user_group_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "281cd1aa-671f-5e92-bc3e-cbb458bff896",
+        "control-id": "cis_debian_11-cis_debian_11.user_group-6",
+        "description": "Evaluated by Rego package cis_debian_11.user_group (benchmarks/cis/debian_11/user_group_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_debian_11.user_group#6"
          },
          {
           "name": "rego-package",
@@ -107439,7 +108289,7 @@
      {
       "uuid": "f3afe0f5-8199-5a8b-82a8-e923e9c4e68a",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_network_devices.json",
-      "description": "Controls of cis_network_devices evaluated by the Rego Policy Libraries (327 controls, 9 Rego modules).",
+      "description": "Controls of cis_network_devices evaluated by the Rego Policy Libraries (333 controls, 9 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -113276,7 +114126,7 @@
        {
         "uuid": "900d04c4-88a4-5d03-a7bd-e440f69d4f8f",
         "control-id": "cis_network_devices-cis_opnsense-4",
-        "description": "Evaluated by Rego package cis_opnsense (benchmarks/cis/network_devices/opnsense/cis_opnsense.rego): %s: evidence missing — rule %s: action (type) not collected",
+        "description": "Evaluated by Rego package cis_opnsense (benchmarks/cis/network_devices/opnsense/cis_opnsense.rego): %s: evidence invalid — %s cannot be read as a firewall rule",
         "props": [
          {
           "name": "label",
@@ -113301,7 +114151,7 @@
        {
         "uuid": "c0209bb1-e766-5ca4-975c-80ad87026bf4",
         "control-id": "cis_network_devices-cis_opnsense-5",
-        "description": "Evaluated by Rego package cis_opnsense (benchmarks/cis/network_devices/opnsense/cis_opnsense.rego): %s: evidence missing — %s",
+        "description": "Evaluated by Rego package cis_opnsense (benchmarks/cis/network_devices/opnsense/cis_opnsense.rego): %s: evidence missing — rule %s: action (type) not collected",
         "props": [
          {
           "name": "label",
@@ -113326,7 +114176,7 @@
        {
         "uuid": "13c7a444-0b1e-5ba2-b860-6e6c89cc99c2",
         "control-id": "cis_network_devices-cis_opnsense-6",
-        "description": "Evaluated by Rego package cis_opnsense (benchmarks/cis/network_devices/opnsense/cis_opnsense.rego): %s: evidence missing — rule %s: action (type) not collected",
+        "description": "Evaluated by Rego package cis_opnsense (benchmarks/cis/network_devices/opnsense/cis_opnsense.rego): %s: evidence missing — %s",
         "props": [
          {
           "name": "label",
@@ -113351,11 +114201,61 @@
        {
         "uuid": "0c298c99-f02d-5afd-93ea-ad15eed90005",
         "control-id": "cis_network_devices-cis_opnsense-7",
-        "description": "Evaluated by Rego package cis_opnsense (benchmarks/cis/network_devices/opnsense/cis_opnsense.rego): %s: not attested — manual review required, set input.attest.%s to true",
+        "description": "Evaluated by Rego package cis_opnsense (benchmarks/cis/network_devices/opnsense/cis_opnsense.rego): %s: evidence invalid — %s cannot be read as a firewall rule",
         "props": [
          {
           "name": "label",
           "value": "cis_opnsense#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_opnsense"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/opnsense/cis_opnsense.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "91ccdc38-aecf-5215-8650-ee29cf6ace07",
+        "control-id": "cis_network_devices-cis_opnsense-8",
+        "description": "Evaluated by Rego package cis_opnsense (benchmarks/cis/network_devices/opnsense/cis_opnsense.rego): %s: evidence missing — rule %s: action (type) not collected",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_opnsense#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_opnsense"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/opnsense/cis_opnsense.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "c1fefbb7-2734-58a4-9464-0c5fae30f5d8",
+        "control-id": "cis_network_devices-cis_opnsense-9",
+        "description": "Evaluated by Rego package cis_opnsense (benchmarks/cis/network_devices/opnsense/cis_opnsense.rego): %s: not attested — manual review required, set input.attest.%s to true",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_opnsense#9"
          },
          {
           "name": "rego-package",
@@ -113416,6 +114316,56 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "benchmarks/cis/network_devices/opnsense/cis_opnsense.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0cf9da26-a735-59f1-8133-79e44780ef13",
+        "control-id": "cis_network_devices-internet_zones",
+        "description": "Evaluated by Rego package cis_palo_alto_panos (benchmarks/cis/network_devices/palo_alto/cis_palo_alto_panos.rego): Implemented by a Rego rule in benchmarks/cis/network_devices/palo_alto/cis_palo_alto_panos.rego (package cis_palo_alto_panos); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "internet_zones"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_palo_alto_panos"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/palo_alto/cis_palo_alto_panos.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1bf5fab8-65a7-5b14-8f31-ac94df324d10",
+        "control-id": "cis_network_devices-untrusted_zones",
+        "description": "Evaluated by Rego package cis_palo_alto_panos (benchmarks/cis/network_devices/palo_alto/cis_palo_alto_panos.rego): Implemented by a Rego rule in benchmarks/cis/network_devices/palo_alto/cis_palo_alto_panos.rego (package cis_palo_alto_panos); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "untrusted_zones"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_palo_alto_panos"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/palo_alto/cis_palo_alto_panos.rego"
          },
          {
           "name": "implementation-status",
@@ -115201,7 +116151,7 @@
        {
         "uuid": "474bb61b-688b-5f60-ab08-0c7ed0f916f4",
         "control-id": "cis_network_devices-cis_pfsense-5",
-        "description": "Evaluated by Rego package cis_pfsense (benchmarks/cis/network_devices/pfsense/cis_pfsense.rego): %s: evidence missing — input.snmpd not collected",
+        "description": "Evaluated by Rego package cis_pfsense (benchmarks/cis/network_devices/pfsense/cis_pfsense.rego): %s: evidence invalid — input.filter.rule[%d] cannot be read as a firewall rule",
         "props": [
          {
           "name": "label",
@@ -115226,7 +116176,7 @@
        {
         "uuid": "78e96e5d-7821-5e16-95fa-e696f47e836c",
         "control-id": "cis_network_devices-cis_pfsense-6",
-        "description": "Evaluated by Rego package cis_pfsense (benchmarks/cis/network_devices/pfsense/cis_pfsense.rego): %s: evidence missing — input.openvpn not collected",
+        "description": "Evaluated by Rego package cis_pfsense (benchmarks/cis/network_devices/pfsense/cis_pfsense.rego): %s: evidence missing — input.snmpd not collected",
         "props": [
          {
           "name": "label",
@@ -115251,11 +116201,61 @@
        {
         "uuid": "18759b9e-2e16-5f78-9d0f-12b18ba96e33",
         "control-id": "cis_network_devices-cis_pfsense-7",
-        "description": "Evaluated by Rego package cis_pfsense (benchmarks/cis/network_devices/pfsense/cis_pfsense.rego): %s: not attested — manual review required, set input.attest.%s to true",
+        "description": "Evaluated by Rego package cis_pfsense (benchmarks/cis/network_devices/pfsense/cis_pfsense.rego): %s: evidence missing — input.openvpn not collected",
         "props": [
          {
           "name": "label",
           "value": "cis_pfsense#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_pfsense"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/pfsense/cis_pfsense.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b6f37b1e-a0ee-5d22-91cc-8e6cb5492a6e",
+        "control-id": "cis_network_devices-cis_pfsense-8",
+        "description": "Evaluated by Rego package cis_pfsense (benchmarks/cis/network_devices/pfsense/cis_pfsense.rego): %s: evidence invalid — input.openvpn.openvpn-server[%d] cannot be read as a server",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_pfsense#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_pfsense"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/network_devices/pfsense/cis_pfsense.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a7a15603-8f61-5b07-b6f4-53002f3ba0ba",
+        "control-id": "cis_network_devices-cis_pfsense-9",
+        "description": "Evaluated by Rego package cis_pfsense (benchmarks/cis/network_devices/pfsense/cis_pfsense.rego): %s: not attested — manual review required, set input.attest.%s to true",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_pfsense#9"
          },
          {
           "name": "rego-package",
@@ -141554,7 +142554,7 @@
      {
       "uuid": "4deee21c-701d-5785-8ac6-00446196b3cc",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_rhel_8.json",
-      "description": "Controls of cis_rhel_8 evaluated by the Rego Policy Libraries (344 controls, 17 Rego modules).",
+      "description": "Controls of cis_rhel_8 evaluated by the Rego Policy Libraries (346 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -146089,6 +147089,81 @@
         ]
        },
        {
+        "uuid": "ec0a5406-6e4d-5602-9bba-46ceb74f3cca",
+        "control-id": "cis_rhel_8-cis_rhel8.network-1",
+        "description": "Evaluated by Rego package cis_rhel8.network (benchmarks/cis/rhel_8/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/rhel_8/network_validation.rego (package cis_rhel8.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_rhel8.network#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rhel8.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rhel_8/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9af4ff5d-f726-5813-bfc2-68332ba0a3c2",
+        "control-id": "cis_rhel_8-4.1.4",
+        "description": "Evaluated by Rego package cis_rhel8.network (benchmarks/cis/rhel_8/network_validation.rego): not met — zone %v is in force with target %v (permanent %v): the target must be default, DROP or REJECT, the same in both",
+        "props": [
+         {
+          "name": "label",
+          "value": "4.1.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rhel8.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rhel_8/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "482f4532-590e-570c-932f-93a1d1d948a3",
+        "control-id": "cis_rhel_8-cis_rhel8.network-2",
+        "description": "Evaluated by Rego package cis_rhel8.network (benchmarks/cis/rhel_8/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/rhel_8/network_validation.rego (package cis_rhel8.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_rhel8.network#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rhel8.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rhel_8/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "a173822d-4b6a-5061-8342-4dbcc947be81",
         "control-id": "cis_rhel_8-3.1.1",
         "description": "Evaluated by Rego package cis_rhel8.network (benchmarks/cis/rhel_8/network_validation.rego): manual review not attested — set attest.ipv6_status_identified to true once reviewed (IPv6 status must be identified)",
@@ -147021,31 +148096,6 @@
          {
           "name": "label",
           "value": "4.1.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel8.network"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rhel_8/network_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "9af4ff5d-f726-5813-bfc2-68332ba0a3c2",
-        "control-id": "cis_rhel_8-4.1.4",
-        "description": "Evaluated by Rego package cis_rhel8.network (benchmarks/cis/rhel_8/network_validation.rego): evidence missing — firewall.zones not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "4.1.4"
          },
          {
           "name": "rego-package",
@@ -150168,7 +151218,7 @@
      {
       "uuid": "51499a8e-c355-5a03-820c-8d344cccd6b0",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_rhel_9.json",
-      "description": "Controls of cis_rhel_9 evaluated by the Rego Policy Libraries (389 controls, 20 Rego modules).",
+      "description": "Controls of cis_rhel_9 evaluated by the Rego Policy Libraries (392 controls, 20 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -152185,6 +153235,31 @@
          {
           "name": "label",
           "value": "cis_rhel9.certificate_validation#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rhel9.certificate_validation"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rhel_9/certificate_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "672168cd-911e-5e5c-8ab9-50cb35339834",
+        "control-id": "cis_rhel_9-cis_rhel9.certificate_validation-2",
+        "description": "Evaluated by Rego package cis_rhel9.certificate_validation (benchmarks/cis/rhel_9/certificate_validation.rego): NIST %s: evidence missing — certificates.%s[%d] is not an object (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_rhel9.certificate_validation#2"
          },
          {
           "name": "rego-package",
@@ -155478,6 +156553,81 @@
         ]
        },
        {
+        "uuid": "f0d72d79-dc61-565d-8bc7-544ddfb79d94",
+        "control-id": "cis_rhel_9-cis_rhel9.network-1",
+        "description": "Evaluated by Rego package cis_rhel9.network (benchmarks/cis/rhel_9/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/rhel_9/network_validation.rego (package cis_rhel9.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_rhel9.network#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rhel9.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rhel_9/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a7247022-d71b-50b5-8dd4-7a47524ecaad",
+        "control-id": "cis_rhel_9-4.1.4",
+        "description": "Evaluated by Rego package cis_rhel9.network (benchmarks/cis/rhel_9/network_validation.rego): not met — zone %v is in force with target %v (permanent %v): the target must be default, DROP or REJECT, the same in both",
+        "props": [
+         {
+          "name": "label",
+          "value": "4.1.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rhel9.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rhel_9/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fa58bb01-ca8b-517c-8151-77141f395651",
+        "control-id": "cis_rhel_9-cis_rhel9.network-2",
+        "description": "Evaluated by Rego package cis_rhel9.network (benchmarks/cis/rhel_9/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/rhel_9/network_validation.rego (package cis_rhel9.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_rhel9.network#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rhel9.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rhel_9/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "2d79b99c-9e7e-5659-855b-c253366eb9af",
         "control-id": "cis_rhel_9-3.1.1",
         "description": "Evaluated by Rego package cis_rhel9.network (benchmarks/cis/rhel_9/network_validation.rego): manual review not attested — set attest.ipv6_status_identified to true once reviewed (IPv6 status must be identified)",
@@ -156460,31 +157610,6 @@
          {
           "name": "label",
           "value": "4.1.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rhel9.network"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rhel_9/network_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "a7247022-d71b-50b5-8dd4-7a47524ecaad",
-        "control-id": "cis_rhel_9-4.1.4",
-        "description": "Evaluated by Rego package cis_rhel9.network (benchmarks/cis/rhel_9/network_validation.rego): evidence missing — firewall.zones not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "4.1.4"
          },
          {
           "name": "rego-package",
@@ -159907,7 +161032,7 @@
      {
       "uuid": "c78311bb-7031-56cf-b40f-fbe7c46adbc7",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_rocky_linux_8.json",
-      "description": "Controls of cis_rocky_linux_8 evaluated by the Rego Policy Libraries (344 controls, 17 Rego modules).",
+      "description": "Controls of cis_rocky_linux_8 evaluated by the Rego Policy Libraries (346 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -164442,6 +165567,81 @@
         ]
        },
        {
+        "uuid": "b7121c8d-a2a3-5e28-b946-72e484b4b572",
+        "control-id": "cis_rocky_linux_8-cis_rocky_linux_8.network-1",
+        "description": "Evaluated by Rego package cis_rocky_linux_8.network (benchmarks/cis/rocky_linux_8/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/rocky_linux_8/network_validation.rego (package cis_rocky_linux_8.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_rocky_linux_8.network#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rocky_linux_8.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rocky_linux_8/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "899fbf4e-5dc5-5f1b-a26e-b4f351e0f5d8",
+        "control-id": "cis_rocky_linux_8-4.1.4",
+        "description": "Evaluated by Rego package cis_rocky_linux_8.network (benchmarks/cis/rocky_linux_8/network_validation.rego): not met — zone %v is in force with target %v (permanent %v): the target must be default, DROP or REJECT, the same in both",
+        "props": [
+         {
+          "name": "label",
+          "value": "4.1.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rocky_linux_8.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rocky_linux_8/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0b80b0d4-12f1-5fa4-b906-918308a2e20b",
+        "control-id": "cis_rocky_linux_8-cis_rocky_linux_8.network-2",
+        "description": "Evaluated by Rego package cis_rocky_linux_8.network (benchmarks/cis/rocky_linux_8/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/rocky_linux_8/network_validation.rego (package cis_rocky_linux_8.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_rocky_linux_8.network#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rocky_linux_8.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rocky_linux_8/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "a9a6d9f6-2cfe-5f48-9a59-e2a40f793053",
         "control-id": "cis_rocky_linux_8-3.1.1",
         "description": "Evaluated by Rego package cis_rocky_linux_8.network (benchmarks/cis/rocky_linux_8/network_validation.rego): manual review not attested — set attest.ipv6_status_identified to true once reviewed (IPv6 status must be identified)",
@@ -165374,31 +166574,6 @@
          {
           "name": "label",
           "value": "4.1.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rocky_linux_8.network"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rocky_linux_8/network_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "899fbf4e-5dc5-5f1b-a26e-b4f351e0f5d8",
-        "control-id": "cis_rocky_linux_8-4.1.4",
-        "description": "Evaluated by Rego package cis_rocky_linux_8.network (benchmarks/cis/rocky_linux_8/network_validation.rego): evidence missing — firewall.zones not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "4.1.4"
          },
          {
           "name": "rego-package",
@@ -168521,7 +169696,7 @@
      {
       "uuid": "614d1839-69d5-5804-bc5d-46f8f82e841e",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_rocky_linux_9.json",
-      "description": "Controls of cis_rocky_linux_9 evaluated by the Rego Policy Libraries (374 controls, 17 Rego modules).",
+      "description": "Controls of cis_rocky_linux_9 evaluated by the Rego Policy Libraries (376 controls, 17 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -173556,6 +174731,81 @@
         ]
        },
        {
+        "uuid": "acaf1d9f-719e-5991-afa1-ced9521ba45b",
+        "control-id": "cis_rocky_linux_9-cis_rocky_linux_9.network-1",
+        "description": "Evaluated by Rego package cis_rocky_linux_9.network (benchmarks/cis/rocky_linux_9/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/rocky_linux_9/network_validation.rego (package cis_rocky_linux_9.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_rocky_linux_9.network#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rocky_linux_9.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rocky_linux_9/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "678febcd-0be4-542d-99f6-f08c8bc58be1",
+        "control-id": "cis_rocky_linux_9-4.1.4",
+        "description": "Evaluated by Rego package cis_rocky_linux_9.network (benchmarks/cis/rocky_linux_9/network_validation.rego): not met — zone %v is in force with target %v (permanent %v): the target must be default, DROP or REJECT, the same in both",
+        "props": [
+         {
+          "name": "label",
+          "value": "4.1.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rocky_linux_9.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rocky_linux_9/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0d28840b-3cb5-5601-af8c-2f4b34545f93",
+        "control-id": "cis_rocky_linux_9-cis_rocky_linux_9.network-2",
+        "description": "Evaluated by Rego package cis_rocky_linux_9.network (benchmarks/cis/rocky_linux_9/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/rocky_linux_9/network_validation.rego (package cis_rocky_linux_9.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_rocky_linux_9.network#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_rocky_linux_9.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/rocky_linux_9/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "a3c5f95f-fcff-5c46-9d67-98e310800f91",
         "control-id": "cis_rocky_linux_9-3.1.1",
         "description": "Evaluated by Rego package cis_rocky_linux_9.network (benchmarks/cis/rocky_linux_9/network_validation.rego): manual review not attested — set attest.ipv6_status_identified to true once reviewed (IPv6 status must be identified)",
@@ -174538,31 +175788,6 @@
          {
           "name": "label",
           "value": "4.1.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_rocky_linux_9.network"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/rocky_linux_9/network_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "678febcd-0be4-542d-99f6-f08c8bc58be1",
-        "control-id": "cis_rocky_linux_9-4.1.4",
-        "description": "Evaluated by Rego package cis_rocky_linux_9.network (benchmarks/cis/rocky_linux_9/network_validation.rego): evidence missing — firewall.zones not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "4.1.4"
          },
          {
           "name": "rego-package",
@@ -186852,7 +188077,7 @@
      {
       "uuid": "0bd650c5-a918-57bc-90a3-58f2e6561939",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_suse_16.json",
-      "description": "Controls of cis_suse_16 evaluated by the Rego Policy Libraries (342 controls, 24 Rego modules).",
+      "description": "Controls of cis_suse_16 evaluated by the Rego Policy Libraries (344 controls, 24 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -190462,6 +191687,81 @@
         ]
        },
        {
+        "uuid": "8fe1afa9-9c4c-5a50-8ed0-a747b9af9d01",
+        "control-id": "cis_suse_16-cis_suse16.firewall-1",
+        "description": "Evaluated by Rego package cis_suse16.firewall (benchmarks/cis/suse_16/firewall.rego): Implemented by a Rego rule in benchmarks/cis/suse_16/firewall.rego (package cis_suse16.firewall); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_suse16.firewall#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_suse16.firewall"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/suse_16/firewall.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "85620a33-b1ff-5a66-bc5b-a13086b672c2",
+        "control-id": "cis_suse_16-4.1.4",
+        "description": "Evaluated by Rego package cis_suse16.firewall (benchmarks/cis/suse_16/firewall.rego): not met — zone %v is in force with target %v (permanent %v): the target must be default, DROP or REJECT, the same in both",
+        "props": [
+         {
+          "name": "label",
+          "value": "4.1.4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_suse16.firewall"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/suse_16/firewall.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "acd79b85-4688-59a9-8ca9-6ee906ec0df0",
+        "control-id": "cis_suse_16-cis_suse16.firewall-2",
+        "description": "Evaluated by Rego package cis_suse16.firewall (benchmarks/cis/suse_16/firewall.rego): Implemented by a Rego rule in benchmarks/cis/suse_16/firewall.rego (package cis_suse16.firewall); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_suse16.firewall#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_suse16.firewall"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/suse_16/firewall.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "195f1ffe-205f-52f8-af9a-a40a74256e9a",
         "control-id": "cis_suse_16-4.1.1",
         "description": "Evaluated by Rego package cis_suse16.firewall (benchmarks/cis/suse_16/firewall.rego): evidence missing — packages.firewalld not collected",
@@ -190519,31 +191819,6 @@
          {
           "name": "label",
           "value": "4.1.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_suse16.firewall"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/suse_16/firewall.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "85620a33-b1ff-5a66-bc5b-a13086b672c2",
-        "control-id": "cis_suse_16-4.1.4",
-        "description": "Evaluated by Rego package cis_suse16.firewall (benchmarks/cis/suse_16/firewall.rego): evidence missing — firewalld.zones not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "4.1.4"
          },
          {
           "name": "rego-package",
@@ -195416,7 +196691,7 @@
      {
       "uuid": "b501b51c-6c75-59bf-a4c0-3c802ad8f9fc",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_ubuntu_20_04.json",
-      "description": "Controls of cis_ubuntu_20_04 evaluated by the Rego Policy Libraries (226 controls, 15 Rego modules).",
+      "description": "Controls of cis_ubuntu_20_04 evaluated by the Rego Policy Libraries (259 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -195558,6 +196833,56 @@
          {
           "name": "label",
           "value": "cis_ubuntu_20_04.apparmor#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.apparmor"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/apparmor_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d32254d8-7913-5247-8243-0173d06dd453",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.apparmor-3",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.apparmor (benchmarks/cis/ubuntu_20_04/apparmor_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.apparmor#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.apparmor"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/apparmor_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e5a7e062-f660-5a66-b6af-dcd1c49b8300",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.apparmor-4",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.apparmor (benchmarks/cis/ubuntu_20_04/apparmor_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/apparmor_validation.rego (package cis_ubuntu_20_04.apparmor); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.apparmor#4"
          },
          {
           "name": "rego-package",
@@ -196978,7 +198303,7 @@
        {
         "uuid": "9e271231-a935-58e8-bea6-98bf61ed183d",
         "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.file_permissions-3",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): CIS %s: evidence missing — critical_files.analysis[%d].mode_compliant %s",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): CIS %s: evidence missing — critical_files.analysis has no entry for %s",
         "props": [
          {
           "name": "label",
@@ -197003,7 +198328,7 @@
        {
         "uuid": "11a1e347-8801-5a33-bc50-2257437ff3e4",
         "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.file_permissions-4",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): SSH Private Key: evidence missing — ssh_private_keys.analysis[%d].%s %s",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): CIS %s: evidence missing — critical_files.analysis[%d].mode_compliant %s",
         "props": [
          {
           "name": "label",
@@ -197028,7 +198353,7 @@
        {
         "uuid": "53c7cbd1-0ba2-5168-b1fd-62639a7868ca",
         "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.file_permissions-5",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): CIS %s: evidence missing — %s.compliant is not a boolean (got %s)",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): SSH Private Key: evidence missing — ssh_private_keys.analysis[%d].%s %s",
         "props": [
          {
           "name": "label",
@@ -197053,7 +198378,7 @@
        {
         "uuid": "366582fa-f15d-58fe-980b-a3bbc5b211ab",
         "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.file_permissions-6",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): CIS %s: evidence missing — %s.count (or %s.files) not collected",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): CIS %s: evidence missing — %s.compliant is not a boolean (got %s)",
         "props": [
          {
           "name": "label",
@@ -197078,7 +198403,7 @@
        {
         "uuid": "69321472-b07c-591a-b5e7-affeb17f18d7",
         "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.file_permissions-7",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego (package cis_ubuntu_20_04.file_permissions); see the rule body.",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): CIS %s: evidence missing — %s.count (or %s.files) not collected",
         "props": [
          {
           "name": "label",
@@ -197133,6 +198458,156 @@
          {
           "name": "label",
           "value": "cis_ubuntu_20_04.file_permissions#9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dc83e695-2b0e-57de-91e0-cdf87e32d36c",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.file_permissions-10",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego (package cis_ubuntu_20_04.file_permissions); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.file_permissions#10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "73e135e2-7b53-5b90-85da-16753b6e075e",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.file_permissions-11",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.file_permissions#11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e0be0190-cec0-537b-b045-b147677a156b",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.file_permissions-12",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego (package cis_ubuntu_20_04.file_permissions); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.file_permissions#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a54e1986-42b9-5a8c-a091-c498cf50754c",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.file_permissions-13",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego (package cis_ubuntu_20_04.file_permissions); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.file_permissions#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1b6b09f0-4244-591b-8614-688bd4234fae",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.file_permissions-14",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego (package cis_ubuntu_20_04.file_permissions); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.file_permissions#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.file_permissions"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7f231678-7667-5192-9f05-9130f583b77a",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.file_permissions-15",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.file_permissions (benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/file_permissions_validation.rego (package cis_ubuntu_20_04.file_permissions); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.file_permissions#15"
          },
          {
           "name": "rego-package",
@@ -197278,7 +198753,7 @@
        {
         "uuid": "d57454aa-8db5-5ea4-a3aa-5ac1250f30e9",
         "control-id": "cis_ubuntu_20_04-CIS-1.1.2",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): evidence missing — required_partitions.partitions not collected",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): evidence missing — required_partitions.partitions[%d].%s %s",
         "props": [
          {
           "name": "label",
@@ -197303,11 +198778,236 @@
        {
         "uuid": "e8b8618e-9d28-516f-b351-61dad1c06960",
         "control-id": "cis_ubuntu_20_04-CIS-1.1.x",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): evidence missing — mount_options.mounts not collected",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): evidence missing — mount_options.mounts[%d].%s %s",
         "props": [
          {
           "name": "label",
           "value": "CIS 1.1.x"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dc66fba8-a6df-56de-823d-279905f816f7",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.filesystem-3",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/filesystem_validation.rego (package cis_ubuntu_20_04.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.filesystem#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a55c06e1-4f5c-5b84-85b1-a3352a803060",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.filesystem-4",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/filesystem_validation.rego (package cis_ubuntu_20_04.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.filesystem#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "96160d80-2d10-530c-88b7-7af2c4ecbae7",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.filesystem-5",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/filesystem_validation.rego (package cis_ubuntu_20_04.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.filesystem#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4c0195fe-1309-55c0-82ae-7b9b9a0b7416",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.filesystem-6",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/filesystem_validation.rego (package cis_ubuntu_20_04.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.filesystem#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7a680b68-760a-5d8a-86e9-64e7ebdc780b",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.filesystem-7",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.filesystem#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "efca7de9-bf92-5732-99a9-c8d7aebb7877",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.filesystem-8",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/filesystem_validation.rego (package cis_ubuntu_20_04.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.filesystem#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "08c34f20-bc6c-5037-9429-40e59b4f45b3",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.filesystem-9",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/filesystem_validation.rego (package cis_ubuntu_20_04.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.filesystem#9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0a35792d-bab1-5594-9e1a-5da854c0090b",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.filesystem-10",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/filesystem_validation.rego (package cis_ubuntu_20_04.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.filesystem#10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.filesystem"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/filesystem_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "deeb7f68-de61-5aa4-ae76-f8fc15fffe64",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.filesystem-11",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.filesystem (benchmarks/cis/ubuntu_20_04/filesystem_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/filesystem_validation.rego (package cis_ubuntu_20_04.filesystem); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.filesystem#11"
          },
          {
           "name": "rego-package",
@@ -197851,31 +199551,6 @@
         ]
        },
        {
-        "uuid": "187ef812-6386-5faf-9206-70aaae2ccf28",
-        "control-id": "cis_ubuntu_20_04-CIS-4.2.3",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.logging (benchmarks/cis/ubuntu_20_04/logging_validation.rego): evidence missing — log_file_permissions.analysis not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "CIS 4.2.3"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_ubuntu_20_04.logging"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/ubuntu_20_04/logging_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "62e9cfed-e023-5f29-bc22-6db3adcff389",
         "control-id": "cis_ubuntu_20_04-CIS-4.2.1.1",
         "description": "Evaluated by Rego package cis_ubuntu_20_04.logging (benchmarks/cis/ubuntu_20_04/logging_validation.rego): rsyslog is not installed",
@@ -198101,6 +199776,31 @@
         ]
        },
        {
+        "uuid": "187ef812-6386-5faf-9206-70aaae2ccf28",
+        "control-id": "cis_ubuntu_20_04-CIS-4.2.3",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.logging (benchmarks/cis/ubuntu_20_04/logging_validation.rego): Log file '%s' has incorrect permissions (mode: %s/%s, owner: %s/%s, group: %s/%s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 4.2.3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.logging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/logging_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "c7d20a33-b3bc-5f0c-9d29-911001c6bfa5",
         "control-id": "cis_ubuntu_20_04-CIS-4.2.x",
         "description": "Evaluated by Rego package cis_ubuntu_20_04.logging (benchmarks/cis/ubuntu_20_04/logging_validation.rego): logrotate is not installed (logs may fill disk)",
@@ -198226,6 +199926,56 @@
         ]
        },
        {
+        "uuid": "555b9d66-b843-5942-9bef-682ed33140c5",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.logging-7",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.logging (benchmarks/cis/ubuntu_20_04/logging_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.logging#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.logging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/logging_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "94adde20-467c-5152-bcff-dde85db7892a",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.logging-8",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.logging (benchmarks/cis/ubuntu_20_04/logging_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/logging_validation.rego (package cis_ubuntu_20_04.logging); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.logging#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.logging"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/logging_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "fb1df54c-0350-5cf0-b41e-d5778b10c354",
         "control-id": "cis_ubuntu_20_04-journald",
         "description": "Evaluated by Rego package cis_ubuntu_20_04.logging (benchmarks/cis/ubuntu_20_04/logging_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/logging_validation.rego (package cis_ubuntu_20_04.logging); see the rule body.",
@@ -198268,31 +200018,6 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "benchmarks/cis/ubuntu_20_04/logging_validation.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "e16ebff1-2cae-5ca7-8042-58cd6ed5f9f5",
-        "control-id": "cis_ubuntu_20_04-CIS-3.x",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.network (benchmarks/cis/ubuntu_20_04/network_validation.rego): evidence missing — sysctl_parameters.analysis not collected",
-        "props": [
-         {
-          "name": "label",
-          "value": "CIS 3.x"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cis_ubuntu_20_04.network"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "benchmarks/cis/ubuntu_20_04/network_validation.rego"
          },
          {
           "name": "implementation-status",
@@ -198358,6 +200083,31 @@
          {
           "name": "label",
           "value": "CIS 3.5.x"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e16ebff1-2cae-5ca7-8042-58cd6ed5f9f5",
+        "control-id": "cis_ubuntu_20_04-CIS-3.x",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.network (benchmarks/cis/ubuntu_20_04/network_validation.rego): Kernel parameter '%s' has incorrect value (current: %s, expected: %s) - %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "CIS 3.x"
          },
          {
           "name": "rego-package",
@@ -198758,6 +200508,106 @@
          {
           "name": "label",
           "value": "cis_ubuntu_20_04.network#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "54ccecad-13e0-5319-9ad6-75dd274d9433",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-6",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.network (benchmarks/cis/ubuntu_20_04/network_validation.rego): CIS %s: evidence missing — sysctl_parameters.analysis has no entry for %s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.network#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "395c6aa7-0a1b-51f6-81e1-9a13c41f8059",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-7",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.network (benchmarks/cis/ubuntu_20_04/network_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.network#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "064af8a0-329d-5f50-adab-777ef46eb72b",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-8",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.network (benchmarks/cis/ubuntu_20_04/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/network_validation.rego (package cis_ubuntu_20_04.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.network#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.network"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/network_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b29deb63-4919-532d-85b5-1fa0887442fe",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.network-9",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.network (benchmarks/cis/ubuntu_20_04/network_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/network_validation.rego (package cis_ubuntu_20_04.network); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.network#9"
          },
          {
           "name": "rego-package",
@@ -199678,11 +201528,111 @@
        {
         "uuid": "c4eb5d6e-70b0-5859-b322-412750cd1f53",
         "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.services-5",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.services (benchmarks/cis/ubuntu_20_04/services_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/services_validation.rego (package cis_ubuntu_20_04.services); see the rule body.",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.services (benchmarks/cis/ubuntu_20_04/services_validation.rego): CIS %s: %s.any_installed is true (the installed packages were not collected)",
         "props": [
          {
           "name": "label",
           "value": "cis_ubuntu_20_04.services#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.services"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/services_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1123178b-3015-5e4c-a19d-6a2afecdf7e2",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.services-6",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.services (benchmarks/cis/ubuntu_20_04/services_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/services_validation.rego (package cis_ubuntu_20_04.services); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.services#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.services"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/services_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "322199e4-74d2-5c3e-808a-b9db6c415db2",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.services-7",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.services (benchmarks/cis/ubuntu_20_04/services_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.services#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.services"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/services_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "18f46495-0383-585c-81f8-ac772db7714a",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.services-8",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.services (benchmarks/cis/ubuntu_20_04/services_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/services_validation.rego (package cis_ubuntu_20_04.services); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.services#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.services"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/services_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b0dbca49-f981-59d0-aef9-5a64c3072f23",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.services-9",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.services (benchmarks/cis/ubuntu_20_04/services_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/services_validation.rego (package cis_ubuntu_20_04.services); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.services#9"
          },
          {
           "name": "rego-package",
@@ -200578,7 +202528,7 @@
        {
         "uuid": "72bd9a89-9ed5-56da-85db-ef9e7276f279",
         "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.sudo-2",
-        "description": "Evaluated by Rego package cis_ubuntu_20_04.sudo (benchmarks/cis/ubuntu_20_04/sudo_validation.rego): CIS %s: evidence missing — sudo.%s not collected",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.sudo (benchmarks/cis/ubuntu_20_04/sudo_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/sudo_validation.rego (package cis_ubuntu_20_04.sudo); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -200608,6 +202558,31 @@
          {
           "name": "label",
           "value": "cis_ubuntu_20_04.sudo#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.sudo"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/sudo_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8f77b854-9259-579d-837e-583890750979",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.sudo-4",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.sudo (benchmarks/cis/ubuntu_20_04/sudo_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.sudo#4"
          },
          {
           "name": "rego-package",
@@ -201058,6 +203033,131 @@
          {
           "name": "label",
           "value": "CIS 6.2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.user_group"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/user_group_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b1c2fe68-ea83-5926-bc0e-df773508e202",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.user_group-2",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.user_group (benchmarks/cis/ubuntu_20_04/user_group_validation.rego): CIS %s: evidence missing — user_group.%s is not an object (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.user_group#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.user_group"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/user_group_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "79e07da5-8268-5e45-b1f3-a680fdaf3b9c",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.user_group-3",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.user_group (benchmarks/cis/ubuntu_20_04/user_group_validation.rego): CIS %s: evidence missing — user_group.%s[%v] is not a list of names (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.user_group#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.user_group"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/user_group_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "16f36a94-d636-5a85-960d-9e3da1bc4b57",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.user_group-4",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.user_group (benchmarks/cis/ubuntu_20_04/user_group_validation.rego): CIS %s: evidence missing — user_group.%s is not a string (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.user_group#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.user_group"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/user_group_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "66c00f02-b4e2-5e18-9249-10c57e5e34a4",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.user_group-5",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.user_group (benchmarks/cis/ubuntu_20_04/user_group_validation.rego): Implemented by a Rego rule in benchmarks/cis/ubuntu_20_04/user_group_validation.rego (package cis_ubuntu_20_04.user_group); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.user_group#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_ubuntu_20_04.user_group"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/ubuntu_20_04/user_group_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "026f98be-e71b-5f11-bd93-29be400980f1",
+        "control-id": "cis_ubuntu_20_04-cis_ubuntu_20_04.user_group-6",
+        "description": "Evaluated by Rego package cis_ubuntu_20_04.user_group (benchmarks/cis/ubuntu_20_04/user_group_validation.rego): %s: evidence missing — %s%s",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_ubuntu_20_04.user_group#6"
          },
          {
           "name": "rego-package",
@@ -554358,7 +556458,7 @@
      {
       "uuid": "7c34f7a4-998f-54b3-a11b-9e22d73a4eb3",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/sap_abap_baseline.json",
-      "description": "Controls of sap_abap_baseline evaluated by the Rego Policy Libraries (139 controls, 3 Rego modules).",
+      "description": "Controls of sap_abap_baseline evaluated by the Rego Policy Libraries (142 controls, 3 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -557560,6 +559660,81 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "benchmarks/sap/abap/sap_abap_baseline_checks.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "0e2f37e0-2997-5fb6-a690-b801c81a3c9e",
+        "control-id": "sap_abap_baseline-prxyinfo",
+        "description": "Evaluated by Rego package sap_abap_baseline.main (benchmarks/sap/abap/sap_abap_baseline_manual.rego): Implemented by a Rego rule in benchmarks/sap/abap/sap_abap_baseline_manual.rego (package sap_abap_baseline.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "prxyinfo"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sap_abap_baseline.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/sap/abap/sap_abap_baseline_manual.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3cdbf2e2-00bc-544b-bc92-f4673ca7d8b0",
+        "control-id": "sap_abap_baseline-reginfo",
+        "description": "Evaluated by Rego package sap_abap_baseline.main (benchmarks/sap/abap/sap_abap_baseline_manual.rego): Implemented by a Rego rule in benchmarks/sap/abap/sap_abap_baseline_manual.rego (package sap_abap_baseline.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "reginfo"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sap_abap_baseline.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/sap/abap/sap_abap_baseline_manual.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a87cd76a-ae64-593f-a3d7-9fe4fc483d86",
+        "control-id": "sap_abap_baseline-secinfo",
+        "description": "Evaluated by Rego package sap_abap_baseline.main (benchmarks/sap/abap/sap_abap_baseline_manual.rego): Implemented by a Rego rule in benchmarks/sap/abap/sap_abap_baseline_manual.rego (package sap_abap_baseline.main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "secinfo"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "sap_abap_baseline.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/sap/abap/sap_abap_baseline_manual.rego"
          },
          {
           "name": "implementation-status",

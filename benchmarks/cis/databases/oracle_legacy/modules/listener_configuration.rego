@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [database, oracle]
 #   coverage:
-#     checks: 21
+#     checks: 23
 #     cited: 8
 #     density: sized
 #     basis: size

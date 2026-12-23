@@ -2133,7 +2133,7 @@
      ]
     },
     "ClientAliveInterval": {
-     "description": "OL09-00-002347: effective sshd ClientAliveInterval (sshd -T). Read by OL09-00-002347. Accepted: whole JSON number.",
+     "description": "OL09-00-002347: effective sshd ClientAliveInterval (sshd -T); DISA's \"600 or less\" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600. Read by OL09-00-002347. Accepted: whole JSON number.",
      "type": [
       "number",
       "string"

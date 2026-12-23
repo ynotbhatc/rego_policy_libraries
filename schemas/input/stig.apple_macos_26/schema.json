@@ -949,7 +949,7 @@
          ]
         },
         "com.apple.screensharing": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in core.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -965,7 +965,7 @@
          ]
         },
         "com.apple.tftpd": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in core.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -973,7 +973,7 @@
          ]
         },
         "com.apple.uucp": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in core.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -981,7 +981,7 @@
          ]
         },
         "org.apache.httpd": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in core.rego.",
          "type": "string",
          "x-type-source": "fixture",
          "examples": [
@@ -1124,7 +1124,7 @@
      "x-type-source": "fixture"
     },
     "prefs": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "object",
      "properties": {
       ".GlobalPreferences": {
@@ -2087,7 +2087,7 @@
      ]
     },
     "ssh_g_by_user": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "object",
      "properties": {
       "admin1": {

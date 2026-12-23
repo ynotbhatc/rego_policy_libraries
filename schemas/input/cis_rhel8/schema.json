@@ -782,7 +782,7 @@
    "description": "Read in auditd_validation.rego, boot_security_validation.rego, cron_validation.rego, file_permissions_validation.rego and 10 more."
   },
   "critical_files": {
-   "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+   "description": "Read in file_permissions_validation.rego.",
    "type": "object",
    "properties": {
     "analysis": {
@@ -1240,6 +1240,14 @@
       "nftables"
      ]
     },
+    "default_zone": {
+     "description": "Read in network_validation.rego.",
+     "type": "string",
+     "x-type-source": "fixture",
+     "examples": [
+      "public"
+     ]
+    },
     "type": {
      "description": "Read in network_validation.rego."
     },
@@ -1310,6 +1318,17 @@
         "x-type-source": "fixture",
         "examples": [
          "default"
+        ]
+       },
+       "sources": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "array",
+        "x-type-source": "fixture",
+        "items": {
+         "description": "From the all-pass test fixture; no direct input reference found by the static scan."
+        },
+        "examples": [
+         []
         ]
        },
        "target": {
@@ -2021,6 +2040,9 @@
      "examples": [
       false
      ]
+    },
+    "postfix": {
+     "description": "Read in services_validation.rego."
     },
     "rpcbind": {
      "description": "Read in services_validation.rego.",
@@ -2842,7 +2864,7 @@
    }
   },
   "sysctl_parameters": {
-   "description": "Read in boot_security_validation.rego, network_validation.rego.",
+   "description": "Read in auditd_validation.rego, boot_security_validation.rego, cron_validation.rego, file_permissions_validation.rego and 10 more.",
    "type": "object",
    "properties": {
     "analysis": {
@@ -3812,6 +3834,7 @@
   "firewall",
   "firewall.active",
   "firewall.backend",
+  "firewall.default_zone",
   "firewall.type",
   "firewall.zones",
   "firewall.zones[].icmp_block_inversion",
@@ -3819,6 +3842,7 @@
   "firewall.zones[].interfaces",
   "firewall.zones[].name",
   "firewall.zones[].permanent_target",
+  "firewall.zones[].sources",
   "firewall.zones[].target",
   "gui",
   "gui.environment_installed",
@@ -3903,6 +3927,7 @@
   "packages.ftp",
   "packages.httpd",
   "packages.nginx",
+  "packages.postfix",
   "packages.rpcbind",
   "packages.samba",
   "packages.squid",

@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, rhel]
 #   coverage:
-#     checks: 92
+#     checks: 95
 #     cited: 49
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_rhel9.network
 
 # CIS Red Hat Enterprise Linux 9 Benchmark v3.0.0, Sections 3-4: Network, Host Based Firewall (firewalld).

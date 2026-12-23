@@ -221,6 +221,9 @@
    "description": "Read in cis_pfsense.rego.",
    "type": "object",
    "properties": {
+    "openvpn": {
+     "description": "Read in cis_pfsense.rego."
+    },
     "openvpn-server": {
      "description": "Read in cis_pfsense.rego.",
      "type": "array",
@@ -525,6 +528,7 @@
   "hasync.synchronizetoip",
   "motd",
   "openvpn",
+  "openvpn.openvpn",
   "openvpn[\"openvpn-server\"]",
   "openvpn[\"openvpn-server\"][].authmode",
   "openvpn[\"openvpn-server\"][].data_ciphers",

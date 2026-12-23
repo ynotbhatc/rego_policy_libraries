@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [linux, ubuntu]
 #   coverage:
-#     checks: 13
+#     checks: 18
 #     cited: 4
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_ubuntu_20_04.filesystem
 
 # CIS Ubuntu 20.04 LTS Benchmark (module numbering) - Section 1.1: Filesystem Configuration

@@ -86,11 +86,11 @@
      "type": "object",
      "properties": {
       "spec": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "object",
        "properties": {
         "featureGates": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in core.rego.",
          "type": "object",
          "properties": {
           "nonRoot": {
@@ -107,11 +107,11 @@
      "type": "object",
      "properties": {
       "spec": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "object",
        "properties": {
         "allowedRegistriesForImport": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in core.rego.",
          "type": "array",
          "x-type-source": "fixture",
          "items": {
@@ -136,6 +136,9 @@
            }
           }
          }
+        },
+        "registrySources": {
+         "description": "Read in core.rego."
         }
        }
       }
@@ -455,6 +458,7 @@
   "openshift.image_config.spec.allowedRegistriesForImport",
   "openshift.image_config.spec.allowedRegistriesForImport[].domainName",
   "openshift.image_config.spec.allowedRegistriesForImport[].insecure",
+  "openshift.image_config.spec.registrySources",
   "openshift.virtualization_enabled",
   "rhcos",
   "rhcos.nodes",

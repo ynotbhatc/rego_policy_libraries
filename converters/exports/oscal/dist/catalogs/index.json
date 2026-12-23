@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 27985,
+ "controls": 28109,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -154,14 +154,14 @@
   {
    "framework": "cis_databases",
    "file": "catalogs/cis_databases.json",
-   "controls": 57,
+   "controls": 59,
    "modules": 5,
    "uuid": "7e1ded2f-5a1b-533d-9a26-d82df44bbb9c"
   },
   {
    "framework": "cis_debian_11",
    "file": "catalogs/cis_debian_11.json",
-   "controls": 227,
+   "controls": 259,
    "modules": 15,
    "uuid": "45fbe989-eb4a-52e9-98a7-e9f808148d62"
   },
@@ -252,7 +252,7 @@
   {
    "framework": "cis_network_devices",
    "file": "catalogs/cis_network_devices.json",
-   "controls": 327,
+   "controls": 333,
    "modules": 9,
    "uuid": "a38a22f9-3cd8-543c-ac99-7ad38d1428ae"
   },
@@ -322,28 +322,28 @@
   {
    "framework": "cis_rhel_8",
    "file": "catalogs/cis_rhel_8.json",
-   "controls": 344,
+   "controls": 346,
    "modules": 17,
    "uuid": "721f0ec3-4b01-5fd1-b116-137c57dfac29"
   },
   {
    "framework": "cis_rhel_9",
    "file": "catalogs/cis_rhel_9.json",
-   "controls": 389,
+   "controls": 392,
    "modules": 20,
    "uuid": "f2056bac-3ad8-5c39-ac1c-a1eeae3994e4"
   },
   {
    "framework": "cis_rocky_linux_8",
    "file": "catalogs/cis_rocky_linux_8.json",
-   "controls": 344,
+   "controls": 346,
    "modules": 17,
    "uuid": "b6afbcd4-6371-5f16-8184-21c9210e0fba"
   },
   {
    "framework": "cis_rocky_linux_9",
    "file": "catalogs/cis_rocky_linux_9.json",
-   "controls": 374,
+   "controls": 376,
    "modules": 17,
    "uuid": "b67b8f32-c1d1-5c48-a27a-7be58dcafc22"
   },
@@ -371,14 +371,14 @@
   {
    "framework": "cis_suse_16",
    "file": "catalogs/cis_suse_16.json",
-   "controls": 342,
+   "controls": 344,
    "modules": 24,
    "uuid": "81ad423a-3620-5f19-967c-b9798cae8d28"
   },
   {
    "framework": "cis_ubuntu_20_04",
    "file": "catalogs/cis_ubuntu_20_04.json",
-   "controls": 226,
+   "controls": 259,
    "modules": 15,
    "uuid": "63b8915f-1bc7-557d-9f61-082361c537d3"
   },
@@ -686,14 +686,14 @@
   {
    "framework": "estate_continuity",
    "file": "catalogs/estate_continuity.json",
-   "controls": 7,
+   "controls": 9,
    "modules": 1,
    "uuid": "98a0f22f-8bf4-58b4-8188-a57ce11658a2"
   },
   {
    "framework": "eu_ai_act",
    "file": "catalogs/eu_ai_act.json",
-   "controls": 68,
+   "controls": 75,
    "modules": 6,
    "uuid": "664eaf22-15be-5ee7-870a-f34275d28775"
   },
@@ -805,7 +805,7 @@
   {
    "framework": "iec_62443",
    "file": "catalogs/iec_62443.json",
-   "controls": 165,
+   "controls": 166,
    "modules": 12,
    "uuid": "453db7c9-5d3e-5938-b54f-3b44d4f15bc3"
   },
@@ -903,7 +903,7 @@
   {
    "framework": "nerc_cip",
    "file": "catalogs/nerc_cip.json",
-   "controls": 245,
+   "controls": 266,
    "modules": 15,
    "uuid": "ad799b32-7fd7-5292-b094-e397287f7666"
   },
@@ -1099,7 +1099,7 @@
   {
    "framework": "sap_abap_baseline",
    "file": "catalogs/sap_abap_baseline.json",
-   "controls": 139,
+   "controls": 142,
    "modules": 3,
    "uuid": "b2041600-cce9-540f-8e25-fe680ba4914d"
   },
@@ -1645,7 +1645,7 @@
   {
    "framework": "tsa_pipeline",
    "file": "catalogs/tsa_pipeline.json",
-   "controls": 114,
+   "controls": 120,
    "modules": 12,
    "uuid": "d47db7ef-442c-578c-bb1c-45d402d6952f"
   },

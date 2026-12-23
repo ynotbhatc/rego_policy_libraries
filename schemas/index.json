@@ -155,7 +155,7 @@
   "cis.rhel_10": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis.rhel_10/schema.json",
-   "known_paths": 93,
+   "known_paths": 95,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/rhel_10/"
@@ -200,7 +200,7 @@
   "cis_amazon_linux_2023": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_amazon_linux_2023/schema.json",
-   "known_paths": 394,
+   "known_paths": 392,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/amazon_linux_2023/"
@@ -254,7 +254,7 @@
   "cis_debian_12": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_debian_12/schema.json",
-   "known_paths": 483,
+   "known_paths": 484,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/debian_12/"
@@ -263,7 +263,7 @@
   "cis_debian_13": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_debian_13/schema.json",
-   "known_paths": 514,
+   "known_paths": 515,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/debian_13/"
@@ -371,7 +371,7 @@
   "cis_pfsense": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_pfsense/schema.json",
-   "known_paths": 63,
+   "known_paths": 64,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/network_devices/pfsense/"
@@ -416,7 +416,7 @@
   "cis_rhel10": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_rhel10/schema.json",
-   "known_paths": 93,
+   "known_paths": 95,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/rhel_10/"
@@ -425,7 +425,7 @@
   "cis_rhel8": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_rhel8/schema.json",
-   "known_paths": 464,
+   "known_paths": 467,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/rhel_8/"
@@ -434,7 +434,7 @@
   "cis_rhel9": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_rhel9/schema.json",
-   "known_paths": 519,
+   "known_paths": 522,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/rhel_9/"
@@ -443,7 +443,7 @@
   "cis_rocky_linux_8": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_rocky_linux_8/schema.json",
-   "known_paths": 464,
+   "known_paths": 467,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/rocky_linux_8/"
@@ -452,7 +452,7 @@
   "cis_rocky_linux_9": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_rocky_linux_9/schema.json",
-   "known_paths": 495,
+   "known_paths": 498,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/rocky_linux_9/"
@@ -461,7 +461,7 @@
   "cis_suse16": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_suse16/schema.json",
-   "known_paths": 441,
+   "known_paths": 444,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/suse_16/"
@@ -488,7 +488,7 @@
   "cis_ubuntu_2204": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_2204/schema.json",
-   "known_paths": 445,
+   "known_paths": 446,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_22_04/"
@@ -497,7 +497,7 @@
   "cis_ubuntu_22_04": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_22_04/schema.json",
-   "known_paths": 445,
+   "known_paths": 446,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_22_04/"
@@ -506,7 +506,7 @@
   "cis_ubuntu_2404": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_2404/schema.json",
-   "known_paths": 484,
+   "known_paths": 485,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_24_04/"
@@ -515,7 +515,7 @@
   "cis_ubuntu_24_04": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_24_04/schema.json",
-   "known_paths": 484,
+   "known_paths": 485,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_24_04/"
@@ -524,7 +524,7 @@
   "cis_ubuntu_26_04": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/cis_ubuntu_26_04/schema.json",
-   "known_paths": 514,
+   "known_paths": 515,
    "required_paths": 0,
    "source": [
     "benchmarks/cis/ubuntu_26_04/"
@@ -1497,7 +1497,7 @@
   "stig.apache_tomcat_9": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.apache_tomcat_9/schema.json",
-   "known_paths": 235,
+   "known_paths": 236,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/apache_tomcat_9/"
@@ -1749,7 +1749,7 @@
   "stig.kubernetes": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.kubernetes/schema.json",
-   "known_paths": 164,
+   "known_paths": 167,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/kubernetes/"
@@ -1776,7 +1776,7 @@
   "stig.mongodb_enterprise_7": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.mongodb_enterprise_7/schema.json",
-   "known_paths": 126,
+   "known_paths": 128,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/mongodb_enterprise_7/"
@@ -1803,7 +1803,7 @@
   "stig.openshift_4": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig.openshift_4/schema.json",
-   "known_paths": 51,
+   "known_paths": 52,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/openshift_4/"
@@ -2041,7 +2041,7 @@
   "stig_apache_tomcat_9": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_apache_tomcat_9/schema.json",
-   "known_paths": 235,
+   "known_paths": 236,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/apache_tomcat_9/"
@@ -2293,7 +2293,7 @@
   "stig_kubernetes": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_kubernetes/schema.json",
-   "known_paths": 164,
+   "known_paths": 167,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/kubernetes/"
@@ -2320,7 +2320,7 @@
   "stig_mongodb_enterprise_7": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_mongodb_enterprise_7/schema.json",
-   "known_paths": 126,
+   "known_paths": 128,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/mongodb_enterprise_7/"
@@ -2347,7 +2347,7 @@
   "stig_openshift_4": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/stig_openshift_4/schema.json",
-   "known_paths": 51,
+   "known_paths": 52,
    "required_paths": 0,
    "source": [
     "benchmarks/stig/openshift_4/"

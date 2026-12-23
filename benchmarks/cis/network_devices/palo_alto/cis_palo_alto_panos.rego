@@ -6,8 +6,8 @@
 #   source: cis
 #   domains: [network, palo-alto]
 #   coverage:
-#     checks: 87
-#     cited: 87
+#     checks: 89
+#     cited: 89
 #     expected: 79
 #     found: 79
 #     scope: module
@@ -16,7 +16,7 @@
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package cis_palo_alto_panos
 
 # CIS Palo Alto Firewall 11 Benchmark v1.2.1

@@ -306,7 +306,7 @@
      }
     },
     "any_installed": {
-     "description": "Read in services_validation.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -1694,7 +1694,7 @@
      ]
     },
     "su_allowed_group": {
-     "description": "Read in sudo_validation.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "string",
      "x-type-source": "fixture",
      "examples": [
@@ -2226,14 +2226,18 @@
       []
      ]
     }
-   }
+   },
+   "additionalProperties": {
+    "description": "Read in user_group_validation.rego."
+   },
+   "x-variable-key": "<key>"
   },
   "webserver": {
    "description": "Read in services_validation.rego.",
    "type": "object",
    "properties": {
     "any_installed": {
-     "description": "Read in services_validation.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [
@@ -2332,7 +2336,7 @@
    "type": "object",
    "properties": {
     "any_installed": {
-     "description": "Read in services_validation.rego.",
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "boolean",
      "x-type-source": "fixture",
      "examples": [

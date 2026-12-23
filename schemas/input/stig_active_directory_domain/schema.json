@@ -29,7 +29,7 @@
      ]
     },
     "designations": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "object",
      "properties": {
       "availability_categorization": {
@@ -71,7 +71,7 @@
        "type": "object",
        "properties": {
         "Group Policy Creator Owners": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in core.rego.",
          "type": "array",
          "x-type-source": "fixture",
          "items": {
@@ -89,7 +89,7 @@
          ]
         },
         "Incoming Forest Trust Builders": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in core.rego.",
          "type": "array",
          "x-type-source": "fixture",
          "items": {
@@ -257,11 +257,11 @@
      ]
     },
     "groups": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "object",
      "properties": {
       "Account Operators": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "array",
        "x-type-source": "fixture",
        "items": {
@@ -272,7 +272,7 @@
        ]
       },
       "Administrators": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "array",
        "x-type-source": "fixture",
        "items": {
@@ -331,7 +331,7 @@
        }
       },
       "Backup Operators": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "array",
        "x-type-source": "fixture",
        "items": {
@@ -342,7 +342,7 @@
        ]
       },
       "Domain Admins": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "array",
        "x-type-source": "fixture",
        "items": {
@@ -401,7 +401,7 @@
        }
       },
       "Enterprise Admins": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "array",
        "x-type-source": "fixture",
        "items": {
@@ -589,7 +589,7 @@
        }
       },
       "Pre-Windows 2000 Compatible Access": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "array",
        "x-type-source": "fixture",
        "items": {
@@ -651,7 +651,7 @@
        ]
       },
       "Protected Users": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "array",
        "x-type-source": "fixture",
        "items": {
@@ -710,7 +710,7 @@
        }
       },
       "Schema Admins": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "array",
        "x-type-source": "fixture",
        "items": {

@@ -245,7 +245,7 @@
      ]
     },
     "roles": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "object",
      "properties": {
       "ado": {
@@ -369,7 +369,7 @@
        ]
       },
       "ssl_offloaded": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
@@ -393,7 +393,7 @@
        ]
       },
       "web_farm_state_server": {
-       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "description": "Read in core.rego.",
        "type": "boolean",
        "x-type-source": "fixture",
        "examples": [
@@ -858,7 +858,7 @@
    "type": "object",
    "properties": {
     "Administrators": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -877,7 +877,7 @@
      ]
     },
     "Backup Operators": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -899,7 +899,7 @@
      ]
     },
     "Distributed COM Users": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -910,7 +910,7 @@
      ]
     },
     "Event Log Readers": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -921,7 +921,7 @@
      ]
     },
     "Network Configuration Operators": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -932,7 +932,7 @@
      ]
     },
     "Performance Log Users": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -943,7 +943,7 @@
      ]
     },
     "Performance Monitor Users": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -954,7 +954,7 @@
      ]
     },
     "Power Users": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -965,7 +965,7 @@
      ]
     },
     "Print Operators": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -976,7 +976,7 @@
      ]
     },
     "Remote Desktop Users": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {
@@ -987,7 +987,7 @@
      ]
     },
     "Replicator": {
-     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "description": "Read in core.rego.",
      "type": "array",
      "x-type-source": "fixture",
      "items": {

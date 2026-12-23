@@ -6,14 +6,14 @@
 #   source: cis
 #   domains: [network, pfsense]
 #   coverage:
-#     checks: 72
+#     checks: 74
 #     cited: 35
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis_pfsense
 
 # CIS pfSense Firewall Benchmark v1.1.1: all 33 recommendations (30 Level 1, 3 Level 2).

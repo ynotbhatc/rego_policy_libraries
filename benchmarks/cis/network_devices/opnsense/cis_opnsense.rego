@@ -6,7 +6,7 @@
 #   source: cis
 #   domains: [network, opnsense]
 #   coverage:
-#     checks: 66
+#     checks: 68
 #     cited: 31
 #     density: sized
 #     basis: size
