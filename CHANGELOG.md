@@ -8,6 +8,25 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: STIG and CIS product modules report evidence they cannot read
+
+- **49 DISA STIG modules derive their guard from their rules** (`tools/stig_generators/evidence_guard.py`): a rule whose
+  evidence cannot be read is Open, "evidence invalid — <fact> cannot be read". A hand-kept list of guarded facts missed
+  some; the tool stops the build when it cannot settle one.
+- **STIG RHEL 9, RHEL 10, Oracle Linux 8 and 9, OpenShift: `ClientAliveInterval` must be 1 to 600.** DISA writes "600 or
+  less", which admits 0, but 0 switches the check off (sshd_config(5)); AlmaLinux 9 already required 1 to 600.
+- **STIG IIS 10.0 Site IIST-SI-000221** needs every privileged group it lists in `local_groups`, the Certificate Service
+  group included (`[]` for a group the server lacks). No collector sends `local_groups` yet, so the rule is evidence missing.
+- **STIG JBoss:** a service account whose primary group is root or wheel is a finding; interfaces and security realms
+  that cannot be read are findings. **STIG Tomcat:** `examples.war` and `docs.war` are findings.
+- **CIS FortiGate:** policies are judged through zones and SD-WAN zones; a name nothing resolves is missing evidence. An
+  antivirus profile without a protocol block has outbreak prevention off there. **CIS PAN-OS:** a rule needs a recognised
+  action and its zones.
+- **CIS Apache, nginx, Oracle 23ai and 26ai, PostgreSQL 13 to 15:** limits of 0 or -1 that switch a setting off fail; Oracle
+  parameter names are read in any case; nginx judges `proxy_pass` and `grpc_pass` TLS separately.
+- **SAP ABAP baseline:** ACL lines that cannot be read are findings, and `total_controls` counts the not applicable checks
+  (138).
+
 ### Changed — read first: the frameworks report evidence they cannot read, and NERC CIP follows its applicability sections
 
 - **NERC CIP** (`nerc_cip_main`, `nerc_cip`, the CIP sections):
