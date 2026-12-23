@@ -178,7 +178,8 @@ check-coverage-static:
 
 # generated files that CI must see current: the no-data test lists every entrypoint; the NIST 800-53 index
 # matches the module and the OSCAL baseline profiles; the PCI DSS evidence_spec blocks match their rule bodies;
-# the Linux STIG collector contract matches the rule tables; standards.yaml matches the module versions;
+# the Linux STIG collector contract matches the rule tables; the Linux STIG modules match gen_rhel9.py (skipped,
+# with the reason on stderr, where the DISA catalogs are not in the checkout); standards.yaml matches the module versions;
 # the input schemas (schemas/input/) match their sources and pass their self-tests; the site catalog's sections
 # hold every policy file once and add up to the README policy count; the crosswalk framework maps match the
 # FedRAMP profiles, the GovRAMP and TX-RAMP maps and indexes match scripts/govramp_baselines.json and
@@ -193,6 +194,7 @@ check-generated: check-no-data check-standards
 	@echo "NIST 800-53 index current; the evaluated-id count stated in the module header and docs matches"
 	@python3 scripts/gen_pci_dss_evidence_spec.py --check
 	@python3 tools/stig_generators/gen_collector_contract.py --check
+	@OPA=$(OPA) python3 tools/stig_generators/check_linux_generated.py
 	@OPA=$(OPA) python3 scripts/gen_input_schemas.py --check
 	@python3 scripts/gen_pages_catalog.py --check
 	@python3 scripts/gen_fedramp_framework_maps.py --check

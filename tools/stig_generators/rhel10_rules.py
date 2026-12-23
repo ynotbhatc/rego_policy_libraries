@@ -102,20 +102,50 @@ _r10_ssh_runtime(kw) := lower(trim_space(v)) if {
 	k := lower(kw)
 	v := input.sshd_runtime[k]
 	is_string(v)
+}
+
+# A whole number as the check text reads it: digits only, no sign, no fraction, no unit. The line lists keep the
+# text sshd printed; the comparison reads this number. Anything else is evidence invalid (the rule is Open and its
+# detail says so), never compared as text.
+_r10_whole(v) := to_number(v) if regex.match(`^[0-9]+$`, v)
+
+_r10_alive_count_invalid if {
+	v := _r10_ssh_first("ClientAliveCountMax")
+	not _r10_whole(v)
+}
+
+_r10_alive_count_invalid if {
+	v := _r10_ssh_runtime("ClientAliveCountMax")
+	not _r10_whole(v)
+}
+
+_r10_alive_interval_invalid if {
+	v := _r10_ssh_first("ClientAliveInterval")
+	not _r10_whole(v)
+}
+
+_r10_alive_interval_invalid if {
+	v := _r10_ssh_runtime("ClientAliveInterval")
+	not _r10_whole(v)
 }''')
 
 DROP = "/etc/ssh/sshd_config.d/10-stig.conf"
 
 
-def ssh(sid, kw, name, want, bad_value, attest=None, numeric=False):
+# numeric: a limit (1 to want); whole: an exact whole number; either reads the value through _r10_whole, and
+# `invalid` names the helper rule that holds when a value is not digits only (an "evidence invalid" detail)
+def ssh(sid, kw, name, want, bad_value, attest=None, numeric=False, whole=False, invalid=None):
     lk = kw.lower()
     if numeric:
         # V1R3 check text: "600" or less, which admits 0; but sshd_config(5) says 0 turns the client-alive check off, so
         # the requirement's intent (terminate an idle session) does not: 1 to 600, as the AlmaLinux 9 STIG sets it.
         # The digits-only match keeps negative values a finding.
-        alt = [f'v := _r10_ssh_first("{kw}")', "regex.match(`^[0-9]+$`, v)", "to_number(v) >= 1", f"to_number(v) <= {want}",
-               f'r := _r10_ssh_runtime("{kw}")', "regex.match(`^[0-9]+$`, r)", "to_number(r) >= 1", f"to_number(r) <= {want}"]
+        alt = [f'_r10_whole(_r10_ssh_first("{kw}")) >= 1', f'_r10_whole(_r10_ssh_first("{kw}")) <= {want}',
+               f'_r10_whole(_r10_ssh_runtime("{kw}")) >= 1', f'_r10_whole(_r10_ssh_runtime("{kw}")) <= {want}']
         expect = f"{kw} must be 1 to {want} (0 turns the check off) in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T)"
+    elif whole:
+        alt = [f'_r10_whole(_r10_ssh_first("{kw}")) == {want}', f'_r10_whole(_r10_ssh_runtime("{kw}")) == {want}']
+        expect = f"{kw} must be {want} in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T)"
     else:
         alt = [f'_r10_ssh_first("{kw}") == "{want}"', f'_r10_ssh_runtime("{kw}") == "{want}"']
         expect = f"{kw} must be {want} in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T)"
@@ -126,9 +156,11 @@ def ssh(sid, kw, name, want, bad_value, attest=None, numeric=False):
             {"sshd_config_files": {kw: []}}, {"sshd_runtime": {lk: bad_value}}]
     kwargs = {}
     if numeric:
-        bads.append({"sshd_config_files": {kw: [{"file": DROP, "value": "-1"}]}, "sshd_runtime": {lk: "-1"}})
+        bads.append(("invalid", {"sshd_config_files": {kw: [{"file": DROP, "value": "-1"}]}, "sshd_runtime": {lk: "-1"}}, None))
         bads.append({"sshd_config_files": {kw: [{"file": DROP, "value": "0"}]}, "sshd_runtime": {lk: "0"}})
         kwargs = dict(pass_cases=[{"sshd_config_files": {kw: [{"file": DROP, "value": "1"}]}, "sshd_runtime": {lk: "1"}}])
+    if invalid:
+        kwargs["invalid_when"] = [(invalid, f"{kw} is not a whole number (digits only) in the first drop-in value or in the sshd -T output")]
     if attest:
         expect += f", or its use documented with the ISSO (input.attest.{attest})"
         kwargs = dict(attest_alts=[[f'_attested("{attest}")']],
@@ -147,8 +179,9 @@ ssh("RHEL-10-700540", "IgnoreUserKnownHosts", "ssh_ignore_user_known_hosts", "ye
 ssh("RHEL-10-700550", "X11Forwarding", "ssh_x11_disabled", "no", "yes", attest="rhel_10_700550_x11_documented")
 ssh("RHEL-10-700560", "StrictModes", "ssh_strict_modes", "yes", "no")
 ssh("RHEL-10-700570", "PrintLastLog", "ssh_print_last_log", "yes", "no")
-ssh("RHEL-10-700660", "ClientAliveCountMax", "ssh_client_alive_count_ok", "1", "3")
-ssh("RHEL-10-700930", "ClientAliveInterval", "ssh_client_alive_interval_ok", 600, "900", numeric=True)
+ssh("RHEL-10-700660", "ClientAliveCountMax", "ssh_client_alive_count_ok", 1, "3", whole=True, invalid="_r10_alive_count_invalid")
+ssh("RHEL-10-700930", "ClientAliveInterval", "ssh_client_alive_interval_ok", 600, "900", numeric=True,
+    invalid="_r10_alive_interval_invalid")
 
 # server MACs: the list in opensshserver.config, exactly the check's example and in its order
 MACS = ["hmac-sha2-256-etm@openssh.com", "hmac-sha2-512-etm@openssh.com", "hmac-sha2-256", "hmac-sha2-512"]

@@ -882,6 +882,7 @@ default space_left_25_percent := false
 space_left_25_percent if {
 	count(missing_rhel_09_653035) == 0
 	n := _p4_percent(["auditd_config", "space_left"])
+	is_number(n)
 	n >= 25
 	is_number(n)
 	n <= 100

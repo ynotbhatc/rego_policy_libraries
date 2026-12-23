@@ -65,7 +65,7 @@ class Table:
         self.extra[sec] = (self.extra.get(sec, "").strip() + "\n\n" + text.strip()).strip()
 
     def R(self, sec, sid, name, ev, alts, green, bad, expect, fix, comment="", kind="machine", attest_alts=(), na=(),
-          na_expect="", na_cases=(), pass_cases=(), green_na=None, num_items=()):
+          na_expect="", na_cases=(), pass_cases=(), green_na=None, num_items=(), invalid_when=()):
         assert sid not in self.RULES, f"{sid} defined twice"
         if attest_alts and kind == "machine":
             kind = "machine+attestation"
@@ -73,6 +73,8 @@ class Table:
                                expect=expect, fix=fix, comment=comment, kind=kind,
                                attest_alts=list(attest_alts), na=list(na), na_expect=na_expect,
                                na_cases=list(na_cases), pass_cases=list(pass_cases), num_items=list(num_items))
+        if invalid_when:
+            self.RULES[sid]["invalid_when"] = list(invalid_when)
         if green_na:
             self.RULES[sid]["green_na"] = green_na
 
@@ -116,6 +118,7 @@ class Table:
                 if s["sec"] == sec:
                     for alt in s["alts"] + s["attest_alts"] + s["na"]:
                         refs |= _idents("\n".join(alt))
+                    refs |= {cond for cond, _ in s.get("invalid_when", [])}     # read by the detail
             keep, changed = set(), True   # indexes into pool: every clause of a referenced definition
             while changed:
                 changed = False

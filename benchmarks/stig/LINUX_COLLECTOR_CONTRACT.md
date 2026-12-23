@@ -523,7 +523,7 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `ssh_banner_file.text` | string | _str | OL8 | `"You are accessing a U.S. Government (USG) Information Syst…` | OL08-00-010040: input.sshd_config_lines.Banner (every Banner line sshd reads) and input.ssh_banner_file.text (the file it names) | OL8: OL08-00-010040 |
 | `ssh_config.Banner` | string | _kw | R9 OL9 R10 | `"/etc/issue"` | RHEL-09-255025: effective sshd Banner keyword (sshd -T or the config files sshd -dd reads) | R9: RHEL-09-255025<br>OL9: OL09-00-000256<br>R10: RHEL-10-700010 |
 | `ssh_config.ClientAliveCountMax` | number | _num | R9 OL9 | `1` | RHEL-09-255095: effective sshd ClientAliveCountMax (sshd -T) | R9: RHEL-09-255095<br>OL9: OL09-00-002346 |
-| `ssh_config.ClientAliveInterval` | number | _num | R9 OL9 | `600` | RHEL-09-255100: effective sshd ClientAliveInterval (sshd -T) | R9: RHEL-09-255100, RHEL-09-412080<br>OL9: OL09-00-002347 |
+| `ssh_config.ClientAliveInterval` | number | _num | R9 OL9 | `600` | RHEL-09-255100: effective sshd ClientAliveInterval (sshd -T); DISA's "600 or less" admits 0, but sshd_config(5) says 0 turns the check off,… | R9: RHEL-09-255100, RHEL-09-412080<br>OL9: OL09-00-002347 |
 | `ssh_config.GSSAPIAuthentication` | string | _kw | R9 AL9 | `"no"` | RHEL-09-255135: sshd GSSAPIAuthentication as set (uncommented) in sshd_config / sshd_config.d, the check's grep; null when no line sets it | R9: RHEL-09-255135<br>AL9: ALMA-09-009370 |
 | `ssh_config.HostbasedAuthentication` | string | _kw | R9 OL9 | `"no"` | RHEL-09-255080: effective sshd HostbasedAuthentication (case-insensitive) must be no | R9: RHEL-09-255080<br>OL9: OL09-00-002357 |
 | `ssh_config.IgnoreRhosts` | string | _kw | R9 OL9 | `"yes"` | RHEL-09-255145: effective sshd IgnoreRhosts (case-insensitive) must be yes | R9: RHEL-09-255145<br>OL9: OL09-00-002348 |
@@ -545,7 +545,7 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `sshd_config_files.ClientAliveCountMax` | array of object |  | R10 | `[{"file": "/etc/ssh/sshd_config.d/10-stig.conf", "value": "…` | RHEL-10-700660: ClientAliveCountMax: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700660 |
 | `sshd_config_files.ClientAliveCountMax[].file` | string |  |  | `"/etc/ssh/sshd_config.d/10-stig.conf"` |  | R10: RHEL-10-700660 |
 | `sshd_config_files.ClientAliveCountMax[].value` | string |  |  | `"1"` |  | R10: RHEL-10-700660 |
-| `sshd_config_files.ClientAliveInterval` | array of object |  | R10 | `[{"file": "/etc/ssh/sshd_config.d/10-stig.conf", "value": "…` | RHEL-10-700930: ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700930 |
+| `sshd_config_files.ClientAliveInterval` | array of object |  | R10 | `[{"file": "/etc/ssh/sshd_config.d/10-stig.conf", "value": "…` | RHEL-10-700930: ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree; DISA's "600… | R10: RHEL-10-700930 |
 | `sshd_config_files.ClientAliveInterval[].file` | string |  |  | `"/etc/ssh/sshd_config.d/10-stig.conf"` |  | R10: RHEL-10-700930 |
 | `sshd_config_files.ClientAliveInterval[].value` | string |  |  | `"600"` |  | R10: RHEL-10-700930 |
 | `sshd_config_files.HostbasedAuthentication` | array of object |  | R10 | `[{"file": "/etc/ssh/sshd_config.d/10-stig.conf", "value": "…` | RHEL-10-700630: HostbasedAuthentication: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700630 |
@@ -575,7 +575,7 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `sshd_config_lines` | object |  |  |  |  | OL8: OL08-00-010200, OL08-00-010201, OL08-00-010500, OL08-00-010520, OL08-00-010550 … (+3) |
 | `sshd_config_lines.Banner` | array of string |  | OL8 | `["/etc/issue"]` | OL08-00-010040: input.sshd_config_lines.Banner (every Banner line sshd reads) and input.ssh_banner_file.text (the file it names) | OL8: OL08-00-010040 |
 | `sshd_config_lines.ClientAliveCountMax` | array of string |  | OL8 | `["1"]` | OL08-00-010200: ClientAliveCountMax lines sshd reads | OL8: OL08-00-010200 |
-| `sshd_config_lines.ClientAliveInterval` | array of string |  | OL8 | `["600"]` | OL08-00-010201: ClientAliveInterval lines sshd reads | OL8: OL08-00-010201 |
+| `sshd_config_lines.ClientAliveInterval` | array of string |  | OL8 | `["600"]` | OL08-00-010201: ClientAliveInterval lines sshd reads; DISA's "600 or less" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to… | OL8: OL08-00-010201 |
 | `sshd_config_lines.IgnoreUserKnownHosts` | array of string |  | OL8 | `["yes"]` | OL08-00-010520: IgnoreUserKnownHosts lines sshd reads | OL8: OL08-00-010520 |
 | `sshd_config_lines.PermitEmptyPasswords` | array of string |  | OL8 | `["no"]` | OL08-00-020330: OL 8's finding is only 'set to yes' or conflicting results: an unset keyword (sshd default no) passes | OL8: OL08-00-020330 |
 | `sshd_config_lines.PermitRootLogin` | array of string |  | OL8 | `["no"]` | OL08-00-010550: OL 8's finding names yes / missing / commented out and conflicting results; expected output and fix are 'no' | OL8: OL08-00-010550 |
@@ -588,7 +588,7 @@ Platforms: R9 = RHEL 9, OL9 = Oracle Linux 9, OL8 = Oracle Linux 8, R10 = RHEL 1
 | `sshd_redhat_conf.exists` | boolean |  | AL9 | `true` | ALMA-09-003100: input.sshd_include_lines[{file, value}]: uncommented Include lines of /etc/ssh/sshd_config and /etc/ssh/sshd_config.d/* (gr… | AL9: ALMA-09-003100, ALMA-09-003430 |
 | `sshd_runtime` | object |  |  |  |  | R10: RHEL-10-700530, RHEL-10-700540, RHEL-10-700550, RHEL-10-700560, RHEL-10-700570 … (+5)<br>AL9: ALMA-09-002770, ALMA-09-003650, ALMA-09-020810, ALMA-09-021140, ALMA-09-021250 … (+11) |
 | `sshd_runtime.clientalivecountmax` | string |  | R10 AL9 | `"1"` | RHEL-10-700660: ClientAliveCountMax: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700660<br>AL9: ALMA-09-040170 |
-| `sshd_runtime.clientaliveinterval` | string |  | R10 AL9 | `"600"` | RHEL-10-700930: ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700930<br>AL9: ALMA-09-040170, ALMA-09-040500 |
+| `sshd_runtime.clientaliveinterval` | string |  | R10 AL9 | `"600"` | RHEL-10-700930: ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree; DISA's "600… | R10: RHEL-10-700930<br>AL9: ALMA-09-040170, ALMA-09-040500 |
 | `sshd_runtime.hostbasedauthentication` | string |  | R10 AL9 | `"no"` | RHEL-10-700630: HostbasedAuthentication: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700630<br>AL9: ALMA-09-020810 |
 | `sshd_runtime.ignorerhosts` | string |  | R10 AL9 | `"yes"` | RHEL-10-700530: IgnoreRhosts: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700530<br>AL9: ALMA-09-021360 |
 | `sshd_runtime.ignoreuserknownhosts` | string |  | R10 AL9 | `"yes"` | RHEL-10-700540: IgnoreUserKnownHosts: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree | R10: RHEL-10-700540<br>AL9: ALMA-09-021140 |
@@ -1146,7 +1146,7 @@ Each is `input.attest.<key> == true`; the rule id is in the key.
 | RHEL-09-255085 | ssh_config | `ssh_config.PermitUserEnvironment` | sshd PermitUserEnvironment must be set to no (a missing or commented-out line is a finding) |
 | RHEL-09-255090 | ssh_config | `ssh_config.RekeyLimit` | sshd RekeyLimit must define both a maximum data amount and a maximum time (e.g. RekeyLimit 1G 1h); 'default' and 'none' define neither |
 | RHEL-09-255095 | ssh_config | `ssh_config.ClientAliveCountMax` | sshd ClientAliveCountMax must be 1 |
-| RHEL-09-255100 | ssh_config | `ssh_config.ClientAliveInterval` | sshd ClientAliveInterval must be set to 600 or less |
+| RHEL-09-255100 | ssh_config | `ssh_config.ClientAliveInterval` | sshd ClientAliveInterval must be set from 1 to 600 (0 turns the check off) |
 | RHEL-09-255105 | file_permissions | `file_permissions.sshd_config_paths` | /etc/ssh/sshd_config, /etc/ssh/sshd_config.d and every file in it must have group root |
 | RHEL-09-255110 | file_permissions | `file_permissions.sshd_config_paths` | /etc/ssh/sshd_config, /etc/ssh/sshd_config.d and every file in it must have owner root |
 | RHEL-09-255115 | file_permissions | `rpm_verify["openssh-server"]` | rpm --verify openssh-server must report nothing but configuration files (c) whose mode, user, group, device, link and capabilities are unchanged |
@@ -1449,7 +1449,7 @@ Each is `input.attest.<key> == true`; the rule id is in the key.
 | OL09-00-002344 | ssh_config | `ssh_config.UsePAM` | sshd UsePAM must be yes |
 | OL09-00-002345 | ssh_config | `ssh_config.PermitRootLogin` | sshd PermitRootLogin must be no |
 | OL09-00-002346 | ssh_config | `ssh_config.ClientAliveCountMax` | sshd ClientAliveCountMax must be 1 |
-| OL09-00-002347 | ssh_config | `ssh_config.ClientAliveInterval` | sshd ClientAliveInterval must be set to 600 or less |
+| OL09-00-002347 | ssh_config | `ssh_config.ClientAliveInterval` | sshd ClientAliveInterval must be set from 1 to 600 (0 turns the check off) |
 | OL09-00-002348 | ssh_config | `ssh_config.IgnoreRhosts` | sshd IgnoreRhosts must be yes |
 | OL09-00-002349 | ssh_config | `ssh_config.IgnoreUserKnownHosts` | sshd IgnoreUserKnownHosts must be yes |
 | OL09-00-002350 | ssh_config | `ssh_config.X11Forwarding` | sshd X11Forwarding must be no, unless X11 forwarding is documented with the ISSO (input.attest.ol09_00_002350_x11_documented) |
@@ -1512,7 +1512,7 @@ Each is `input.attest.<key> == true`; the rule id is in the key.
 | OL08-00-010182 | configuration_management | `crypto_policy`, `crypto_policy_state.hash`, `crypto_policy_state.min_rsa_size` | update-crypto-policies --show must be FIPS; CURRENT.pol hash must include SHA2-256 SHA2-384 SHA2-512 SHA2-224 SHA3-256 SHA3-384 SHA3-512, nothing with SHA1 or … |
 | OL08-00-010183 | pki_crypto | `crypto_policy_check.is_applied` | update-crypto-policies --is-applied must report: The configured policy is applied |
 | OL08-00-010200 | ssh_config | `sshd_config_lines.ClientAliveCountMax` | ClientAliveCountMax must be 1 (none conflicting) |
-| OL08-00-010201 | ssh_config | `sshd_config_lines.ClientAliveInterval` | ClientAliveInterval must be 600 or less on every line sshd reads, none conflicting |
+| OL08-00-010201 | ssh_config | `sshd_config_lines.ClientAliveInterval` | ClientAliveInterval must be 1 to 600 on every line sshd reads (0 turns the check off), none conflicting |
 | OL08-00-010290 | ssh_config | `opensshserver_config.MACs` | MACs in /etc/crypto-policies/back-ends/opensshserver.config must list only hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-… |
 | OL08-00-010291 | ssh_config | `opensshserver_config.Ciphers` | Ciphers in /etc/crypto-policies/back-ends/opensshserver.config must list only aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr |
 | OL08-00-010293 | pki_crypto | `openssl_cnf.lines` | /etc/pki/tls/openssl.cnf must include /etc/crypto-policies/back-ends/opensslcnf.config (uncommented) |
@@ -1677,7 +1677,7 @@ Each is `input.attest.<key> == true`; the rule id is in the key.
 | RHEL-10-700850 | configuration_management | `modprobe["usb-storage"]` | /etc/modprobe.conf or /etc/modprobe.d/* must carry uncommented 'install usb-storage /bin/false' and 'blacklist usb-storage', or its use must be documented with… |
 | RHEL-10-700860 | network | `modprobe.bluetooth` | /etc/modprobe.conf or /etc/modprobe.d/* must carry uncommented 'install bluetooth /bin/false' and 'blacklist bluetooth', or its use must be documented with the… |
 | RHEL-10-700870 | network | `wireless_interfaces` | no wireless interface may be configured unless documented and approved by the ISSO (input.attest.rhel_10_700870_wireless_approved) |
-| RHEL-10-700930 | ssh_config | `sshd_config_files.ClientAliveInterval`, `sshd_runtime.clientaliveinterval` | ClientAliveInterval must be 600 or less in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T) |
+| RHEL-10-700930 | ssh_config | `sshd_config_files.ClientAliveInterval`, `sshd_runtime.clientaliveinterval` | ClientAliveInterval must be 1 to 600 (0 turns the check off) in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T) |
 | RHEL-10-700960 | configuration_management | `systemd_units["ctrl-alt-del.target"].load_state` | ctrl-alt-del.target must be masked (systemctl status: Loaded: masked) |
 | RHEL-10-701030 | configuration_management | `kernel_params["kernel.dmesg_restrict"]` | kernel.dmesg_restrict must be 1 |
 | RHEL-10-701040 | configuration_management | `kernel_params["kernel.perf_event_paranoid"]` | kernel.perf_event_paranoid must be 2 |

@@ -109,6 +109,19 @@ damaged input per guarded place. The finding is then Open with "<id>: evidence i
   The sweep reads the module's tests: a new rule without a pass and a fail input is not swept.
 - `EVIDENCE_GUARD=skip` skips it while a table is being written. Run it before committing.
 
+## check_linux_generated.py (added 2026-12-23)
+
+`check_linux_generated.py [platform ...]` (run by `make check-generated`) regenerates each gen_rhel9.py platform in a
+temporary copy, with `EVIDENCE_GUARD=skip`, and fails when a committed module or generated test is not the same
+program as OPA parses it (comments and locations aside; the committed evidence guard is taken out first, and
+`evidence_guard.py --check` proves the guard). A hand edit to a generated part fails here, so port it to the table
+or to gen_rhel9.py. It needs the DISA catalogs (`catalogs/`, or `STIG_CATALOGS=<dir>`), which are not committed;
+without them each platform is SKIPPED with the reason on stderr, and `LINUX_GENERATED_REQUIRED=1` makes that a
+failure. Ported here on 2026-12-23: the `is_number` guards of #361 (gen_rhel9.py `typed_orderings`, `HELPER_GUARDS`,
+`typed_orderings=True` for RHEL 9, OL 9, OL 8 and RHEL 10; the AlmaLinux table guards its own specs), and the
+whole-number sshd readings of OL 8 and RHEL 10 (`_ol8_whole`, `_r10_whole`, the `invalid_when` spec field and the
+`("invalid", patch, None)` mutation form).
+
 ## Lessons encoded
 
 - Platforms leave the library (Win 10, Ubuntu 20.04) — absence means SUNSET.md, never silence.
