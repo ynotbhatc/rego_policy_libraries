@@ -8,6 +8,29 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed — read first: the frameworks report evidence they cannot read, and NERC CIP follows its applicability sections
+
+- **NERC CIP** (`nerc_cip_main`, `nerc_cip`, the CIP sections):
+  - **The low impact exemption (section 4.2.3.5)** in CIP-004, 005, 006, 007, 008, 009, 010, 011 and 013: when every system of a
+    readable inventory is rated low, those standards are not applicable and are listed in `standards_not_applicable`. They
+    were failed. CIP-002, 003, 012, 014 and 015 are still judged. No exemption when another record rates a system higher.
+  - **`nerc_cip_main` ties records to the inventory:** a high or medium system without a `system_id`, or without its CIP-007,
+    CIP-009 or CIP-010 records, fails those standards and is named. It passed.
+  - Ratings are read in any letter case under `impact_categorization` or `impact_level`; two different ratings, or one that
+    cannot be read, count as possibly high or medium. An empty inventory is missing evidence in CIP-007, 009 and 010. A row
+    that names no system fails the per-system requirements. CIP-010 R2.1 applies to high impact only. CIP-004 and CIP-006
+    read access and employment words in any spelling; an unknown word is a finding.
+- **An unreadable row of an evidence list fails each requirement that reads the list** (IEC 62443, CMMC, FISMA, RMF, TSA,
+  AMI, HIPAA, corporate, NIST 800-53); the other controls are judged as before. TSA: the evidence lists are required, `[]`
+  when there are none.
+- **Words are compared in any spelling, and an unknown word is a finding,** in IEC 62443, CRA, CMMC, HIPAA, corporate,
+  estate continuity and the EU AI Act.
+- **A period, count or retention of 0 is no limit** (NIST 800-53, ISO 27001, SOC 2, TSA, NERC CIP-005); SC-7(3) keeps 0.
+- **OIDC:** OT framework names are refused for other roles in any spelling; a request without a framework is allowed for
+  auditor and admin only. **AI governance:** an action that is missing, unreadable or unknown is judged as critical.
+- **A report that is not compliant states at least one failed control** (ENS, GLBA, ISO 27017, ISO 27018, OWASP ASVS,
+  GovRAMP, TX-RAMP).
+
 ### Changed — read first: the enforcement gates deny what they cannot read
 
 - **`sentinel.terraform` and `sentinel.ansible` answered "allow" when called without an input document**, and for null, a
