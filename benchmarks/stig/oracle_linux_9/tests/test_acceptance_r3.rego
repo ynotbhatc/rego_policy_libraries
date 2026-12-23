@@ -32,9 +32,20 @@ num_leaves := [[ptr, v, sprintf("%v", [p[count(p) - 1]]), count(p) == 2] |
 	ptr := sprintf("/%s", [concat("/", [sprintf("%v", [s]) | some s in p])])
 ]
 
-open_of(inp) := fs if {
-	r := data.stig.oracle_linux_9.main.compliance_report with input as inp
-	fs := r.open_findings
+# The sweeps read the section modules, not the report: a case evaluates the findings of the sections, and a mutation
+# only the sections of the rules that read the leaf (test speed on OPA 1.10, 2026-12-23). Every finding of the report
+# comes from these sections (stig_*_complete.rego), and the report is compliant only when every section is
+# (test_green_fixture_passes and the main tests), so a section that is not compliant is a report that is not.
+sections := [
+	"account_auth", "audit_logging", "configuration_management", "file_permissions", "network",
+	"pki_crypto", "services", "software_integrity", "ssh_config",
+]
+
+# [section, finding] of every Open finding on the input
+open_of(inp) := {[s, f] |
+	some s in sections
+	some f in data.stig.oracle_linux_9[s].findings with input as inp
+	f.status == "Open"
 }
 
 # The sweeps run in `shards` (4) slices of num_leaves (leaf index modulo `shards`), so that no test runs long enough
@@ -47,19 +58,45 @@ shard(i) := [l | some j, l in num_leaves; j % shards == i]
 # the rule(s) that read each leaf: those Open once the leaf is removed (for the leaves given)
 readers_of(leaves) := {l[0]: ids |
 	some l in leaves
-	ids := {f.stig_id | some f in open_of(json.patch(fx, [{"op": "remove", "path": l[0]}]))}
+	ids := {[o[0], o[1].stig_id] | some o in open_of(json.patch(fx, [{"op": "remove", "path": l[0]}]))}
 }
 
-# `rd` is `readers_of` the shard, bound once per test (it is expensive). The mutated input fails every reader rule; `named` additionally requires a finding of a reader rule to name
+# The rule that reads each leaf, as readers_of derives it: test_every_numeric_fact_is_read_by_a_rule_shard_<i>
+# derives it again for its shard and fails when it differs, so the table cannot drift from the modules. The mutation
+# tests read the table and evaluate only the section of the reading rule (test speed on OPA 1.10, 2026-12-23).
+# After a change to the rules, print the new table with
+#   opa eval -d benchmarks/stig/oracle_linux_9 -f json 'data.stig.oracle_linux_9.acceptance_r3.readers_of(data.stig.oracle_linux_9.acceptance_r3.num_leaves)'
+readers := {
+	"/crypto_policy_state/min_rsa_size": {["configuration_management", "OL09-00-000241"]},
+	"/faillock_conf/deny": {["account_auth", "OL09-00-003020"]},
+	"/faillock_conf/fail_interval": {["account_auth", "OL09-00-002416"]},
+	"/password_policy/dcredit": {["account_auth", "OL09-00-001020"]},
+	"/password_policy/inactive_days": {["account_auth", "OL09-00-003065"]},
+	"/password_policy/lcredit": {["account_auth", "OL09-00-001015"]},
+	"/password_policy/maxdays": {["account_auth", "OL09-00-001095"]},
+	"/password_policy/mindays": {["account_auth", "OL09-00-001085"]},
+	"/password_policy/minlen": {["account_auth", "OL09-00-001105"]},
+	"/password_policy/ocredit": {["account_auth", "OL09-00-001120"]},
+	"/password_policy/ucredit": {["account_auth", "OL09-00-001005"]},
+	"/ssh_config/ClientAliveCountMax": {["ssh_config", "OL09-00-002346"]},
+	"/ssh_config/ClientAliveInterval": {["ssh_config", "OL09-00-002347"]},
+}
+
+# `rd` is `readers` (or `readers_of` the shard). The mutated input fails every reader rule; `named` additionally requires a finding of a reader rule to name
 # the fact (evidence rule: the finding names the field that is the problem)
 rejected(l, rd, inp, named) if {
-	r := data.stig.oracle_linux_9.main.compliance_report with input as inp
-	r.compliant == false
-	r.failed_controls >= 1
-	fs := r.open_findings
-	every id in rd[l[0]] {
+	count(rd[l[0]]) >= 1
+	fs := [f |
+		some s in {r[0] | some r in rd[l[0]]}
+		some f in data.stig.oracle_linux_9[s].findings with input as inp
+		f.status == "Open"
+	]
+	every r in rd[l[0]] {
+		not data.stig.oracle_linux_9[r[0]].compliant with input as inp
+	}
+	every r in rd[l[0]] {
 		some f in fs
-		f.stig_id == id
+		f.stig_id == r[1]
 	}
 	names_fact(l, rd, fs, named)
 }
@@ -71,7 +108,8 @@ names_fact(l, _, _, true) if l[3] == false
 names_fact(l, rd, fs, true) if {
 	l[3] == true
 	some f in fs
-	f.stig_id in rd[l[0]]
+	some r in rd[l[0]]
+	r[1] == f.stig_id
 	contains(json.marshal(f), l[2])
 }
 
@@ -90,6 +128,8 @@ test_the_shards_cover_every_numeric_fact if {
 		l in shard(j % shards)
 	}
 	sum([count(shard(i)) | some i in numbers.range(0, shards - 1)]) == count(num_leaves)
+	count(readers) == count(num_leaves)
+	every l in num_leaves { readers[l[0]] }
 }
 
 # Requirement: the sweep is not vacuous - the fixture has numeric facts and each is read by at least one rule
@@ -98,6 +138,7 @@ test_every_numeric_fact_is_read_by_a_rule_shard_0 if {
 	rd := readers_of(shard(0))
 	every l in shard(0) {
 		count(rd[l[0]]) >= 1
+		rd[l[0]] == readers[l[0]]
 	}
 }
 
@@ -105,6 +146,7 @@ test_every_numeric_fact_is_read_by_a_rule_shard_1 if {
 	rd := readers_of(shard(1))
 	every l in shard(1) {
 		count(rd[l[0]]) >= 1
+		rd[l[0]] == readers[l[0]]
 	}
 }
 
@@ -112,6 +154,7 @@ test_every_numeric_fact_is_read_by_a_rule_shard_2 if {
 	rd := readers_of(shard(2))
 	every l in shard(2) {
 		count(rd[l[0]]) >= 1
+		rd[l[0]] == readers[l[0]]
 	}
 }
 
@@ -119,34 +162,35 @@ test_every_numeric_fact_is_read_by_a_rule_shard_3 if {
 	rd := readers_of(shard(3))
 	every l in shard(3) {
 		count(rd[l[0]]) >= 1
+		rd[l[0]] == readers[l[0]]
 	}
 }
 
 # Requirement: a decimal string is not a number (owner ruling "numbers are JSON numbers only"); the finding of
 # the reading rule names the fact.
 test_decimal_string_fails_the_reading_rule_shard_0 if {
-	rd := readers_of(shard(0))
+	rd := readers
 	every l in shard(0) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": sprintf("%d", [l[1]])}]), true)
 	}
 }
 
 test_decimal_string_fails_the_reading_rule_shard_1 if {
-	rd := readers_of(shard(1))
+	rd := readers
 	every l in shard(1) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": sprintf("%d", [l[1]])}]), true)
 	}
 }
 
 test_decimal_string_fails_the_reading_rule_shard_2 if {
-	rd := readers_of(shard(2))
+	rd := readers
 	every l in shard(2) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": sprintf("%d", [l[1]])}]), true)
 	}
 }
 
 test_decimal_string_fails_the_reading_rule_shard_3 if {
-	rd := readers_of(shard(3))
+	rd := readers
 	every l in shard(3) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": sprintf("%d", [l[1]])}]), true)
 	}
@@ -154,28 +198,28 @@ test_decimal_string_fails_the_reading_rule_shard_3 if {
 
 # Requirement: a whitespace-padded decimal string is not a number (same ruling).
 test_padded_decimal_string_fails_the_reading_rule_shard_0 if {
-	rd := readers_of(shard(0))
+	rd := readers
 	every l in shard(0) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": sprintf(" %d ", [l[1]])}]), true)
 	}
 }
 
 test_padded_decimal_string_fails_the_reading_rule_shard_1 if {
-	rd := readers_of(shard(1))
+	rd := readers
 	every l in shard(1) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": sprintf(" %d ", [l[1]])}]), true)
 	}
 }
 
 test_padded_decimal_string_fails_the_reading_rule_shard_2 if {
-	rd := readers_of(shard(2))
+	rd := readers
 	every l in shard(2) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": sprintf(" %d ", [l[1]])}]), true)
 	}
 }
 
 test_padded_decimal_string_fails_the_reading_rule_shard_3 if {
-	rd := readers_of(shard(3))
+	rd := readers
 	every l in shard(3) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": sprintf(" %d ", [l[1]])}]), true)
 	}
@@ -184,28 +228,28 @@ test_padded_decimal_string_fails_the_reading_rule_shard_3 if {
 # Requirement: a fraction is not a valid value of a whole-number setting (every numeric fact of this STIG is a
 # count, a size, a number of days/seconds or an id). Source: LINUX_COLLECTOR_CONTRACT.md `_num` "a whole number".
 test_fraction_fails_the_reading_rule_shard_0 if {
-	rd := readers_of(shard(0))
+	rd := readers
 	every l in shard(0) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": l[1] + 0.5}]), false)
 	}
 }
 
 test_fraction_fails_the_reading_rule_shard_1 if {
-	rd := readers_of(shard(1))
+	rd := readers
 	every l in shard(1) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": l[1] + 0.5}]), false)
 	}
 }
 
 test_fraction_fails_the_reading_rule_shard_2 if {
-	rd := readers_of(shard(2))
+	rd := readers
 	every l in shard(2) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": l[1] + 0.5}]), false)
 	}
 }
 
 test_fraction_fails_the_reading_rule_shard_3 if {
-	rd := readers_of(shard(3))
+	rd := readers
 	every l in shard(3) {
 		rejected(l, rd, json.patch(fx, [{"op": "replace", "path": l[0], "value": l[1] + 0.5}]), false)
 	}
