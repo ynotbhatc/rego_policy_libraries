@@ -60,6 +60,7 @@ test_unknown_policy_action_is_unreadable if {
 test_fortios_policy_actions_are_read if {
 	not has("4.5.4:", g)
 	not has("4.5.4:", json.patch(g, [{"op": "replace", "path": "/fortigate_config/firewall/policy/0/action", "value": "ACCEPT"}]))
+
 	# an absent action is the FortiOS default deny: a deny policy needs no application list
 	not has("4.5.4:", json.patch(g, [
 		{"op": "remove", "path": "/fortigate_config/firewall/policy/0/action"},
