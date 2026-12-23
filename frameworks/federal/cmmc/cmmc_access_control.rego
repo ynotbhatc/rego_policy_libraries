@@ -89,7 +89,7 @@ violation_l1_ac_1_1 contains msg if {
 	user.system_access == true
 	msg := sprintf(
 		"CMMC AC.L1-b.1.i / AC.L2-3.1.1: Unauthorized user '%v' has system access. Access must be limited to authorized users only.",
-		[user.username],
+		[_name(user, "username")],
 	)
 }
 
@@ -122,7 +122,7 @@ violation_l1_ac_1_22 contains msg if {
 	not system.cui_posting_controls == true
 	msg := sprintf(
 		"CMMC AC.L1-b.1.iv / AC.L2-3.1.22: System '%v' is publicly accessible without controls on the information posted or processed on it.",
-		[system.name],
+		[_name(system, "name")],
 	)
 }
 
@@ -172,7 +172,7 @@ violation_l2_ac_1_5 contains msg if {
 	not user.privilege_justified == true
 	finding := sprintf(
 		"CMMC AC.L2-3.1.5: Privileged user '%v' has no documented justification. Least privilege must be enforced with documented need.",
-		[user.username],
+		[_name(user, "username")],
 	)
 	msg := concat("", [finding, _ev_item(user, "privilege_justified")])
 }
@@ -200,7 +200,7 @@ violation_l2_ac_1_6 contains msg if {
 	not user.non_privileged_account_for_regular_use == true
 	finding := sprintf(
 		"CMMC AC.L2-3.1.6: Privileged user '%v' does not have a separate non-privileged account for routine tasks.",
-		[user.username],
+		[_name(user, "username")],
 	)
 	msg := concat("", [finding, _ev_item(user, "non_privileged_account_for_regular_use")])
 }

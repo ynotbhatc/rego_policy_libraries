@@ -56,7 +56,7 @@ violation_cm_1 contains msg if {
 	not system.baseline_configuration_documented == true
 	finding := sprintf(
 		"CMMC CM.L2-3.4.1: System '%v' has no documented baseline configuration. Baselines must be established for all CUI systems.",
-		[system.name],
+		[_name(system)],
 	)
 	msg := concat("", [finding, _ev_item(system, "baseline_configuration_documented")])
 }
@@ -69,7 +69,7 @@ violation_cm_2 contains msg if {
 	not system.security_configuration_enforced == true
 	finding := sprintf(
 		"CMMC CM.L2-3.4.2: System '%v' does not enforce security configuration settings. STIGs or CIS Benchmarks must be applied.",
-		[system.name],
+		[_name(system)],
 	)
 	msg := concat("", [finding, _ev_item(system, "security_configuration_enforced")])
 }
@@ -118,7 +118,7 @@ violation_cm_6 contains msg if {
 	count(system.unnecessary_services) > 0
 	msg := sprintf(
 		"CMMC CM.L2-3.4.6: System '%v' has unnecessary services running: %v. Disable all non-essential services.",
-		[system.name, system.unnecessary_services],
+		[_name(system), system.unnecessary_services],
 	)
 }
 
@@ -147,7 +147,7 @@ violation_cm_7 contains msg if {
 	count(system.unauthorized_software) > 0
 	msg := sprintf(
 		"CMMC CM.L2-3.4.7: Unauthorized software detected on '%v': %v. Remove or authorize these programs.",
-		[system.name, system.unauthorized_software],
+		[_name(system), system.unauthorized_software],
 	)
 }
 
