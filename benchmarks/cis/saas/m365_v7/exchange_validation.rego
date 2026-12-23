@@ -397,9 +397,14 @@ _scl_readable(v) if is_number(v)
 
 decidable contains "6.2.3" if _every_carries("external_in_outlook", "Enabled")
 
+# every role is named: a null, {} or "" entry could be an add-in role, so it cannot be read as none of them
 decidable contains "6.3.1" if {
 	every p in _list("role_assignment_policies") {
 		is_array(p.AssignedRoles)
+		every r in p.AssignedRoles {
+			is_string(r)
+			trim_space(r) != ""
+		}
 	}
 }
 
