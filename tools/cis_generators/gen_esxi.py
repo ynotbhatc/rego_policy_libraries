@@ -277,7 +277,9 @@ fact("2.4", "acceptance level", [f"is_string({P}.software.acceptance_level)"], "
 fact("2.5", "signed vib", [f"is_object({P}.kernel_settings)", f"{P}.kernel_settings.execInstalledOnly != null"],
      "kernel_settings.execInstalledOnly", [f"_istrue({P}.kernel_settings.execInstalledOnly)"],
      add("/kernel_settings/execInstalledOnly", "FALSE"), rm("/kernel_settings"))
-NTP_EV = [f'is_object({P}.services.ntpd)', f"is_array({P}.ntp.servers)"]
+# every NTP server is named: a null, {} or "" entry is no server and must not stand as the one configured
+NTP_EV = [f'is_object({P}.services.ntpd)', f"is_array({P}.ntp.servers)",
+          f'every s in {P}.ntp.servers {{ is_string(s); trim_space(s) != "" }}']
 NTP_OK = [f"{P}.services.ntpd.running == true", f'lower({P}.services.ntpd.policy) in {{"on", "automatic"}}',
           f"count({P}.ntp.servers) > 0"]
 fact("2.6", "time synchronization", NTP_EV, "{services.ntpd,ntp.servers}", NTP_OK, add("/services/ntpd/running", False), rm("/ntp"))

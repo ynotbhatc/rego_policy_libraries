@@ -10,10 +10,14 @@ _bad := [
 	["7.17", [{"op": "add", "path": "/esxi/vms/0/advanced_settings/isolation.tools.dnd.disable", "value": null}]],
 	["7.25", [{"op": "add", "path": "/esxi/vms/0/advanced_settings/logging", "value": null}]],
 	["7.4", [{"op": "add", "path": "/esxi/vms/0/advanced_settings/mks.enable3d", "value": null}]],
+	# an NTP server entry that names nothing is no time source
+	["2.6", [{"op": "replace", "path": "/esxi/ntp/servers/0", "value": null}, {"op": "replace", "path": "/esxi/ntp/servers/1", "value": ""}]],
+	["2.7", [{"op": "replace", "path": "/esxi/ntp/servers", "value": [{}]}]],
 ]
 
 # valid forms that must keep passing: [what it is, JSON patch]
 _good := [
+	["a third named NTP server", [{"op": "add", "path": "/esxi/ntp/servers/-", "value": "time.example.com"}]],
 	["a setting the VM does not have", [{"op": "remove", "path": "/esxi/vms/0/advanced_settings/logging"}]],
 ]
 
