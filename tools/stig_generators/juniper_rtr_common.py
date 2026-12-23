@@ -1,5 +1,6 @@
 """Python builders shared by the Juniper RTR tables."""
 import copy
+import re
 from gen_juniper_lib import M
 
 
@@ -172,4 +173,21 @@ def apply_feature_na(rules, table):
             raise SystemExit(f"{sid}: no alternative left after dropping the feature-absent ones")
         s["alts"] = [a + [present] for a in alts]
         rules[sid] = NA_FEATURE(s, label, absent, [case] + extra, decl_key=dk[0] if dk else None)
+    return rules
+
+
+_DECL_ARRAY = re.compile(r'\bis_array\(input\.declared\.(\w+)\)')
+
+
+def typed_decls(rules):
+    """A declared list is read through _rt_decl_list, which holds only lists of values: the guard `is_array(input.declared.k)`
+    of a scope or a Not_Applicable clause becomes `_rt_decl_list("k")`, so [null] or ["", ...] is not a list of no roles."""
+    def fix(x):
+        if isinstance(x, str):
+            return _DECL_ARRAY.sub(lambda m: f'_rt_decl_list("{m[1]}")', x)
+        return [fix(y) for y in x] if isinstance(x, list) else x
+    for spec in rules.values():
+        for part in ("alts", "na", "fna"):
+            if spec.get(part):
+                spec[part] = fix(spec[part])
     return rules

@@ -154,6 +154,15 @@ _empty_row(pattern, x) if {
 	endswith(pattern, "/0")
 }
 
+# a key of digits only is no Junos statement (a YANG identifier begins with a letter or "_", RFC 7950 section 6.2): an
+# object keyed "0", "1" ... is a list or a value written as an object, which no rule reads as what it stands for
+_unreadable_paths contains _cfg_path(array.concat(p, [k])) if {
+	some [p, _, x] in _read_containers
+	is_object(x)
+	some k in object.keys(x)
+	regex.match(`^[0-9]+$`, k)
+}
+
 _ident_ok(v) if {
 	is_string(v)
 	v != ""
@@ -252,7 +261,7 @@ _read_shapes := {
 	"security/ike/gateway": {"empty array", "array"},
 	"security/ike/gateway/0": {"object"},
 	"security/ike/gateway/0/dead-peer-detection/0": {"number", "object", "string"},
-	"security/ike/gateway/0/dead-peer-detection": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/ike/gateway/0/dead-peer-detection": {"empty object", "flag", "object", "true"},
 	"security/ike/gateway/0/dynamic": {"empty object", "flag", "object"},
 	"security/ike/gateway/0/dynamic/connections-limit": {"number", "string"},
 	"security/ike/gateway/0/external-interface": {"string"},
@@ -262,7 +271,7 @@ _read_shapes := {
 	"security/ike/policy/0": {"object"},
 	"security/ike/policy/0/name": {"number", "string"},
 	"security/ike/policy/0/certificate/0": {"number", "object", "string"},
-	"security/ike/policy/0/certificate": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/ike/policy/0/certificate": {"empty object", "flag", "object", "true"},
 	"security/ike/policy/0/proposal-set": {"number", "string"},
 	"security/ike/policy/0/proposals": {"empty array", "array", "string"},
 	"security/ike/policy/0/proposals/0": {"string"},
@@ -298,7 +307,7 @@ _read_shapes := {
 	"security/ipsec/vpn/0/ike/gateway": {"string"},
 	"security/ipsec/vpn/0/ike/ipsec-policy": {"string"},
 	"security/ipsec/vpn/0/ike/no-anti-replay/0": {"number", "object", "string"},
-	"security/ipsec/vpn/0/ike/no-anti-replay": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/ipsec/vpn/0/ike/no-anti-replay": {"empty object", "flag", "true"},
 	"security/ipsec/vpn/0/manual/0": {"number", "object", "string"},
 	"security/ipsec/vpn/0/manual": {"empty object", "flag", "array", "number", "object", "string", "true"},
 	"security/ipsec/vpn/0/no-anti-replay/0": {"number", "object", "string"},
@@ -309,17 +318,17 @@ _read_shapes := {
 	"security/pki/ca-profile/0/name": {"number", "string"},
 	"security/pki/ca-profile/0/revocation-check": {"empty object", "flag", "object"},
 	"security/pki/ca-profile/0/revocation-check/crl/0": {"number", "object", "string"},
-	"security/pki/ca-profile/0/revocation-check/crl": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/pki/ca-profile/0/revocation-check/crl": {"empty object", "flag", "object", "true"},
 	"security/pki/ca-profile/0/revocation-check/disable/0": {"number", "object", "string"},
-	"security/pki/ca-profile/0/revocation-check/disable": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/pki/ca-profile/0/revocation-check/disable": {"empty object", "flag", "true"},
 	"security/pki/ca-profile/0/revocation-check/ocsp/0": {"number", "object", "string"},
-	"security/pki/ca-profile/0/revocation-check/ocsp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/pki/ca-profile/0/revocation-check/ocsp": {"empty object", "flag", "object", "true"},
 	"security/pki/ca-profile/0/revocation-check/use-crl/0": {"number", "object", "string"},
-	"security/pki/ca-profile/0/revocation-check/use-crl": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/pki/ca-profile/0/revocation-check/use-crl": {"empty object", "flag", "true"},
 	"security/pki/ca-profile/0/revocation-check/use-ocsp/0": {"number", "object", "string"},
-	"security/pki/ca-profile/0/revocation-check/use-ocsp": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/pki/ca-profile/0/revocation-check/use-ocsp": {"empty object", "flag", "true"},
 	"security/remote-access/0": {"number", "object", "string"},
-	"security/remote-access": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/remote-access": {"empty object", "flag", "object", "true"},
 	"security/zones": {"empty object", "flag", "object"},
 	"security/zones/security-zone": {"empty array", "array"},
 	"security/zones/security-zone/0": {"object"},
@@ -328,7 +337,7 @@ _read_shapes := {
 	"security/zones/security-zone/0/host-inbound-traffic/system-services": {"empty array", "array"},
 	"security/zones/security-zone/0/host-inbound-traffic/system-services/0": {"object"},
 	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/except/0": {"number", "object", "string"},
-	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/except": {"empty object", "flag", "true"},
 	"security/zones/security-zone/0/host-inbound-traffic/system-services/0/name": {"number", "string"},
 	"security/zones/security-zone/0/interfaces": {"empty array", "array"},
 	"security/zones/security-zone/0/interfaces/0": {"object"},
@@ -336,7 +345,7 @@ _read_shapes := {
 	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services": {"empty array", "array"},
 	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0": {"object"},
 	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/except/0": {"number", "object", "string"},
-	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/except": {"empty object", "flag", "array", "number", "object", "string", "true"},
+	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/except": {"empty object", "flag", "true"},
 	"security/zones/security-zone/0/interfaces/0/host-inbound-traffic/system-services/0/name": {"number", "string"},
 	"security/zones/security-zone/0/interfaces/0/name": {"number", "string"},
 	"system": {"empty object", "flag", "object"},

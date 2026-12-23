@@ -77,8 +77,8 @@ def platform():
             continue
         probes += getattr(mod, "PROBES", [])
         extra += getattr(mod, "HELPERS", "")
-    from juniper_rtr_common import apply_feature_na
-    rules = apply_feature_na(rules, EX_FEATURE_NA)
+    from juniper_rtr_common import apply_feature_na, typed_decls
+    rules = typed_decls(apply_feature_na(rules, EX_FEATURE_NA))
     return {"pkg": KEY, "platform": "Juniper EX Series Switches Router (RTR)", "domains": "[network]",
             "helpers": RT_FILTERS + RT_ROUTING + _router_helpers() + EX_FILTERS + EX_DROPS + EX_POLICY + extra,
             "rules": rules, "base": ex_base(), "probes": probes,

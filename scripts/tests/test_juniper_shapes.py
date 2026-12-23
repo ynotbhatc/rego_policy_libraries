@@ -70,6 +70,37 @@ class JuniperShapes(unittest.TestCase):
                                 self.assertTrue(set(ids.split(",")) & set(row[1]), f"{key}: {path} is keyed by {ids}, the gate wants {row[1]}")
         self.assertEqual([p for p, _ in NOT_IN_MODEL if p not in used], [], "reasons no path needs any more")
 
+    def test_read_shapes_hold_only_what_junos_writes(self):
+        """the other direction: where the model says what Junos writes, the gate reads nothing else. A statement without a
+        value is [null], true or {} (never {"0": null}, a text or a list); an entry of a list of values is a value"""
+        import juniper_yang
+        written = {"empty": {"flag", "true", "empty object"}, "values": {"list", "empty list", "string", "number"},
+                   "list": {"list", "empty list", "object", "string", "number"}}
+        for name, keys in juniper_yang.MODELS.items():
+            for key in keys:
+                with open(os.path.join(ROOT, "benchmarks", "stig", key, "core.rego")) as f:
+                    text = f.read()
+                table = self.shapes.model_kinds(key)
+                self.assertTrue(table, key)
+                gate = {"/".join(str(s) for s in p): set(v[0]) for p, v in self.shapes.derive(text).items()}
+                for path, kinds in gate.items():
+                    row = path.endswith("/0")
+                    at = path[:-2] if row else path
+                    top = at[len(juniper_yang.RI):] if at.startswith(juniper_yang.RI) else at
+                    nodes = table.get(at) or table.get(top)
+                    if not row and nodes and "container" in nodes and nodes <= {"container", "empty"}:
+                        # a container read for its presence only takes no text, number and list together
+                        self.assertFalse({"list", "string", "number"} <= kinds, f"{key}: {path} is a container")
+                    if not nodes or not all(n in written for n in nodes):
+                        continue
+                    if row:
+                        if nodes == {"values"}:
+                            self.assertLessEqual(kinds, {"string", "number"}, f"{key}: an entry of {at}")
+                        continue
+                    self.assertLessEqual(kinds, set().union(*(written[n] for n in nodes)), f"{key}: {path} is a {'|'.join(sorted(nodes))}")
+                    if nodes == {"empty"}:
+                        self.assertIn(f'"{path}": {{', text)          # the committed table is the derived one
+
     def test_kinds_follow_the_reader(self):
         got = self.derive('''
 _rows(o, p) := v if {
@@ -193,6 +224,12 @@ unnamed contains [depth, turn] if {
 	some depth in numbers.range(1, max([count(x[0]) | some x in t._read_paths]))
 	some turn in turns
 	not t._names_every_place(depth, turn)
+}
+
+# ── entries written as an object ({"0": entry}) at every depth ──
+unnumbered contains depth if {
+	some depth in numbers.range(1, max([count(x[0]) | some x in t._read_paths]))
+	not t._numbered_named(depth)
 }
 
 # ── every wrong container around every finding ──
@@ -331,6 +368,11 @@ class JuniperSweeps(unittest.TestCase):
         for key in self.platforms:
             with self.subTest(key):
                 self.assertEqual(self.query(key, "data.sweep.unnamed"), [])
+
+    def test_entries_written_as_an_object_are_named_at_every_depth(self):
+        for key in self.platforms:
+            with self.subTest(key):
+                self.assertEqual(self.query(key, "data.sweep.unnumbered"), [])
 
     def test_no_wrong_container_makes_any_rule_better(self):
         with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:

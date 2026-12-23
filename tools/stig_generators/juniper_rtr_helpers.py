@@ -5,10 +5,28 @@ Every name is prefixed _rt_ so it cannot collide with the shared helpers.
 
 RT_FILTERS = r'''
 # ── RTR: declarations and roles ───────────────────────────────────────────────────────────────────
+# a declared list holds values only: one null, "", object or list in it leaves the whole declaration unread (a role or an
+# interface that cannot be read is not "not held"); router_roles holds the roles the module header names
 _rt_decl_list(k) := v if {
 	v := input.declared[k]
 	is_array(v)
+	every x in v {
+		_rt_decl_value(k, x)
+	}
 }
+
+_rt_decl_value(k, x) if {
+	k != "router_roles"
+	is_string(x)
+	x != ""
+}
+
+_rt_decl_value(k, x) if {
+	k != "router_roles"
+	is_number(x)
+}
+
+_rt_decl_value("router_roles", x) if x in {"perimeter", "pe", "p", "oobm_gateway", "multicast_edge", "noc_inband"}
 
 _rt_role(r) if {
 	some x in _rt_decl_list("router_roles")

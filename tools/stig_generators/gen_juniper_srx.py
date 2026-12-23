@@ -710,8 +710,9 @@ def idp_rules():
         "JUSX-IP-000003": inforce(['every r in _idp_rules {\n\t\t_action(r)\n\t\tnot _action(r) in {"no-action", "ignore-connection"}\n\t}'],
                                   "active IDP rulebases must not use no-action or ignore-connection", [noaction,
                                   S(f"{RULE}.then.action", {"ignore-connection": [None]})]),
-        "JUSX-IP-000004": inforce(['every r in _idp_rules {\n\t\t_str_in(r, ["then", "severity"])\n\t}'],
-                                  "every active IDP rule must set a severity", [D(f"{RULE}.then.severity")]),
+        # the severity levels of an IDP rule (Junos 23.1 YANG, junos-es security idp ... rule then severity)
+        "JUSX-IP-000004": inforce(['every r in _idp_rules {\n\t\t_str_in(r, ["then", "severity"]) in {"info", "warning", "minor", "major", "critical"}\n\t}'],
+                                  "every active IDP rule must set a severity", [D(f"{RULE}.then.severity"), S(f"{RULE}.then.severity", "urgent")]),
         "JUSX-IP-000005": outbound([], "every declared outbound zone (including VPN zones) must be the to-zone of a security policy applying IDP", []),
         "JUSX-IP-000006": inforce(sig, "an active, zone-bound IDP rule must match signature attack objects",
                                   [S(f"{RULE}.match.attacks", {})]),
