@@ -110,10 +110,12 @@ DROP = "/etc/ssh/sshd_config.d/10-stig.conf"
 def ssh(sid, kw, name, want, bad_value, attest=None, numeric=False):
     lk = kw.lower()
     if numeric:
-        # V1R3 check text: "600" or less (0 is not excluded); the digits-only match keeps negative values a finding
-        alt = [f'v := _r10_ssh_first("{kw}")', "regex.match(`^[0-9]+$`, v)", f"to_number(v) <= {want}",
-               f'r := _r10_ssh_runtime("{kw}")', "regex.match(`^[0-9]+$`, r)", f"to_number(r) <= {want}"]
-        expect = f"{kw} must be {want} or less in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T)"
+        # V1R3 check text: "600" or less, which admits 0; but sshd_config(5) says 0 turns the client-alive check off, so
+        # the requirement's intent (terminate an idle session) does not: 1 to 600, as the AlmaLinux 9 STIG sets it.
+        # The digits-only match keeps negative values a finding.
+        alt = [f'v := _r10_ssh_first("{kw}")', "regex.match(`^[0-9]+$`, v)", "to_number(v) >= 1", f"to_number(v) <= {want}",
+               f'r := _r10_ssh_runtime("{kw}")', "regex.match(`^[0-9]+$`, r)", "to_number(r) >= 1", f"to_number(r) <= {want}"]
+        expect = f"{kw} must be 1 to {want} (0 turns the check off) in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T)"
     else:
         alt = [f'_r10_ssh_first("{kw}") == "{want}"', f'_r10_ssh_runtime("{kw}") == "{want}"']
         expect = f"{kw} must be {want} in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T)"
@@ -125,14 +127,16 @@ def ssh(sid, kw, name, want, bad_value, attest=None, numeric=False):
     kwargs = {}
     if numeric:
         bads.append({"sshd_config_files": {kw: [{"file": DROP, "value": "-1"}]}, "sshd_runtime": {lk: "-1"}})
-        kwargs = dict(pass_cases=[{"sshd_config_files": {kw: [{"file": DROP, "value": "0"}]}, "sshd_runtime": {lk: "0"}}])
+        bads.append({"sshd_config_files": {kw: [{"file": DROP, "value": "0"}]}, "sshd_runtime": {lk: "0"}})
+        kwargs = dict(pass_cases=[{"sshd_config_files": {kw: [{"file": DROP, "value": "1"}]}, "sshd_runtime": {lk: "1"}}])
     if attest:
         expect += f", or its use documented with the ISSO (input.attest.{attest})"
         kwargs = dict(attest_alts=[[f'_attested("{attest}")']],
                       pass_cases=[{"sshd_config_files": {kw: []}, "attest": {attest: True}}])
     T.R("ssh_config", sid, name, [("sshd_config_files", kw), ("sshd_runtime", lk)], [alt], green, bads, expect,
         f"Set {kw} {want} in {DROP} (sorting before 50-redhat.conf) and restart sshd",
-        comment=f"{kw}: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree", **kwargs)
+        comment=f"{kw}: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree"
+        + ("; DISA's \"600 or less\" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600" if numeric else ""), **kwargs)
 
 
 ssh("RHEL-10-700610", "PermitEmptyPasswords", "ssh_no_empty_passwords", "no", "yes")

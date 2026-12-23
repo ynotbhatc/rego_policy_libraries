@@ -495,7 +495,7 @@ finding_ol08_00_040340 := {
 }
 
 # OL08-00-010201 | V-248553 | CAT II
-# ClientAliveInterval lines sshd reads
+# ClientAliveInterval lines sshd reads; DISA's "600 or less" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600
 missing_ol08_00_010201 := [concat(".", p) | some p in [["sshd_config_lines", "ClientAliveInterval"]]; not _collected(p)]
 
 default ssh_client_alive_interval_ok := false
@@ -506,6 +506,7 @@ ssh_client_alive_interval_ok if {
 	count(vals) == count(input.sshd_config_lines.ClientAliveInterval)
 	count(vals) > 0
 	every v in vals {
+		_ol8_whole(v) >= 1
 		_ol8_whole(v) <= 600
 	}
 	count({v | some v in vals}) <= 1
@@ -521,7 +522,7 @@ else := sprintf("%s: evidence missing — %s not collected", ["OL08-00-010201", 
 
 else := sprintf("%s: evidence invalid — ClientAliveInterval is not a whole number (digits only) on every line sshd reads", ["OL08-00-010201"]) if _ol8_alive_interval_invalid
 
-else := "OL08-00-010201: check failed — ClientAliveInterval must be 600 or less on every line sshd reads, none conflicting"
+else := "OL08-00-010201: check failed — ClientAliveInterval must be 1 to 600 on every line sshd reads (0 turns the check off), none conflicting"
 
 finding_ol08_00_010201 := {
 	"vuln_id": "V-248553",

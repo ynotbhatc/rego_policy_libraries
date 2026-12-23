@@ -298,12 +298,14 @@ ssh("OL08-00-040340", "X11Forwarding", "ssh_x11_disabled", 'v == "no"', ["no"], 
     "Set X11Forwarding no in /etc/ssh/sshd_config", "X11Forwarding lines sshd reads",
     attest_alts=[['_attested("ol08_00_040340_x11_documented")']],
     pass_cases=[{"sshd_config_lines": {"X11Forwarding": ["yes"]}, "attest": {"ol08_00_040340_x11_documented": True}}])
-# V2R10 check text: "600" or less (0 is not excluded); digits only, so a negative value stays a finding
+# V2R10 check text: "600" or less, which admits 0; but sshd_config(5) says 0 turns the client-alive check off, so the
+# requirement's intent (terminate an idle session) does not: 1 to 600, as the AlmaLinux 9 STIG sets it. Digits only,
+# so a negative value stays a finding
 ssh("OL08-00-010201", "ClientAliveInterval", "ssh_client_alive_interval_ok",
-    'regex.match(`^[0-9]+$`, v)\n\tto_number(v) <= 600', ["600"], [["601"], ["-1"], [], ["300", "600"], ["10m"]],
-    "ClientAliveInterval must be 600 or less on every line sshd reads, none conflicting",
-    "Set ClientAliveInterval 600 in /etc/ssh/sshd_config", "ClientAliveInterval lines sshd reads",
-    pass_cases=[{"sshd_config_lines": {"ClientAliveInterval": ["0"]}}])
+    'regex.match(`^[0-9]+$`, v)\n\tto_number(v) >= 1\n\tto_number(v) <= 600', ["600"], [["601"], ["-1"], ["0"], [], ["300", "600"], ["10m"]],
+    "ClientAliveInterval must be 1 to 600 on every line sshd reads (0 turns the check off), none conflicting",
+    "Set ClientAliveInterval 600 in /etc/ssh/sshd_config", "ClientAliveInterval lines sshd reads; DISA's \"600 or less\" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600",
+    pass_cases=[{"sshd_config_lines": {"ClientAliveInterval": ["1"]}}])
 ssh("OL08-00-010200", "ClientAliveCountMax", "ssh_client_alive_count_ok", 'v == "1"', ["1"], [["0"], ["3"], [], ["1", "3"]],
     "ClientAliveCountMax must be 1 (none conflicting)", "Set ClientAliveCountMax 1 in /etc/ssh/sshd_config",
     "ClientAliveCountMax lines sshd reads")

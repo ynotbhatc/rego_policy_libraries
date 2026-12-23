@@ -8,9 +8,10 @@ package stig.openshift_4.golden_test
 import rego.v1
 
 # CNTR-OS-000400 (V-257540): "has a value of > 600"
-# The finding clause names only a missing, commented-out or larger value: 0 passes (aligned 2026-11-21)
-test_golden_cntr_os_000400_0_passes if {
-	data.stig.openshift_4.core.status_cntr_os_000400 == "Not_a_Finding" with input as {
+# The finding clause names only a missing, commented-out or larger value, which admits 0; but sshd_config(5) says 0
+# turns the client-alive check off, so the requirement's intent does not: 0 is a finding (2026-12-23)
+test_golden_cntr_os_000400_0_is_a_finding if {
+	data.stig.openshift_4.core.status_cntr_os_000400 == "Open" with input as {
 		"openshift": {"virtualization_enabled": false},
 		"rhcos": {"nodes": [{"name": "worker-0", "sshd_config": {"PermitRootLogin": "no", "ClientAliveCountMax": "0", "ClientAliveInterval": "0"}}]},
 	}
@@ -43,7 +44,7 @@ test_golden_cntr_os_000400_missing_interval_is_a_finding if {
 	data.stig.openshift_4.core.status_cntr_os_000400 == "Open" with input as {
 		"openshift": {"virtualization_enabled": false},
 		"rhcos": {"nodes": [
-			{"name": "worker-0", "sshd_config": {"PermitRootLogin": "no", "ClientAliveCountMax": "0", "ClientAliveInterval": "0"}},
+			{"name": "worker-0", "sshd_config": {"PermitRootLogin": "no", "ClientAliveCountMax": "0", "ClientAliveInterval": "600"}},
 			{"name": "master-0", "sshd_config": {"PermitRootLogin": "no", "ClientAliveCountMax": "0"}},
 		]},
 	}

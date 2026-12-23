@@ -591,14 +591,16 @@ finding_rhel_10_700660 := {
 }
 
 # RHEL-10-700930 | V-281296 | CAT II
-# ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree
+# ClientAliveInterval: first value sshd reads must come from a drop-in before 50-redhat.conf; sshd -T must agree; DISA's "600 or less" admits 0, but sshd_config(5) says 0 turns the check off, so 1 to 600
 missing_rhel_10_700930 := [concat(".", p) | some p in [["sshd_config_files", "ClientAliveInterval"], ["sshd_runtime", "clientaliveinterval"]]; not _collected(p)]
 
 default ssh_client_alive_interval_ok := false
 
 ssh_client_alive_interval_ok if {
 	count(missing_rhel_10_700930) == 0
+	_r10_whole(_r10_ssh_first("ClientAliveInterval")) >= 1
 	_r10_whole(_r10_ssh_first("ClientAliveInterval")) <= 600
+	_r10_whole(_r10_ssh_runtime("ClientAliveInterval")) >= 1
 	_r10_whole(_r10_ssh_runtime("ClientAliveInterval")) <= 600
 }
 
@@ -612,7 +614,7 @@ else := sprintf("%s: evidence missing — %s not collected", ["RHEL-10-700930", 
 
 else := sprintf("%s: evidence invalid — ClientAliveInterval is not a whole number (digits only) in the first drop-in value or in the sshd -T output", ["RHEL-10-700930"]) if _r10_alive_interval_invalid
 
-else := "RHEL-10-700930: check failed — ClientAliveInterval must be 600 or less in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T)"
+else := "RHEL-10-700930: check failed — ClientAliveInterval must be 1 to 600 (0 turns the check off) in a drop-in before 50-redhat.conf (the first value sshd reads) and at runtime (sshd -T)"
 
 finding_rhel_10_700930 := {
 	"vuln_id": "V-281296",
