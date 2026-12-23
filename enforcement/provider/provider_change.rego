@@ -17,7 +17,7 @@
 #   }
 #
 # Query: POST /v1/data/provider_change/main  ->  result.decision
-#   {"allow": bool, "reasons": [string], "policy_version": "1.2.0", "evaluated_rules": int}
+#   {"allow": bool, "reasons": [string], "policy_version": "1.3.0", "evaluated_rules": int}
 #
 # Fail closed: `allow` defaults to false and is true only when `deny` is empty; a document
 # without kind, version, action or resource_type is denied with a PC-000 reason; a rule whose
@@ -74,7 +74,7 @@ package provider_change.main
 
 import rego.v1
 
-policy_version := "1.2.0"
+policy_version := "1.3.0"
 
 supported_versions := {1}
 
@@ -756,6 +756,42 @@ deny contains reason if {
 	not _masked(value)
 	not _is_kind(value, kind)
 	reason := sprintf("%s: %s %s cannot evaluate: %s has a type the rule cannot read (got %s)", [id, _type, _address, name, type_name(value)])
+}
+
+# The values the provider accepts for an attribute that says whether a rule admits traffic, compared without regard
+# to case (lower case here). Any other text is a document the rule cannot read: a direction or access it does not know
+# says nothing about whether the rule is open, whatever its source is.
+_enumerations := {
+	"aws_security_group_rule": {"type": {"ingress", "egress"}},
+	"azurerm_network_security_rule": {"direction": {"inbound", "outbound"}, "access": {"allow", "deny"}},
+	"google_compute_firewall": {"direction": {"ingress", "egress"}},
+	"security_rule": {"direction": {"inbound", "outbound"}, "access": {"allow", "deny"}},
+}
+
+# an attribute of the resource, or a part of one of its blocks (`security_rule.0.access`)
+_enumeration(name) := values if {
+	not contains(name, ".")
+	values := _enumerations[_type][name]
+}
+
+_enumeration(name) := values if {
+	parts := split(name, ".")
+	count(parts) == 3
+	values := _enumerations[parts[0]][parts[2]]
+}
+
+# METADATA
+# scope: rule
+# title: "PC-003: a direction, access or rule type the provider does not accept cannot be evaluated"
+# custom:
+#   resource_types: [aws_security_group_rule, azurerm_network_security_rule, azurerm_network_security_group, google_compute_firewall]
+deny contains reason if {
+	some [id, name, value, _] in _governed
+	values := _enumeration(name)
+	is_string(value)
+	not _masked(value)
+	not lower(value) in values
+	reason := sprintf("%s: %s %s cannot evaluate: %s is not one of %s", [id, _type, _address, name, concat(", ", sort(values))])
 }
 
 # METADATA

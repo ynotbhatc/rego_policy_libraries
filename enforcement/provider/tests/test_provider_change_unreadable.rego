@@ -446,3 +446,36 @@ test_ansible_text_that_means_the_planned_value_is_read if {
 	_allowed(object.union(rule, {"config": {"type": "ingress", "cidr_blocks": "10.0.0.0/8"}}))
 	_denied(object.union(rule, {"config": {"type": "ingress", "cidr_blocks": "0.0.0.0/0"}}), "from the whole internet")
 }
+
+# ── direction, access and rule type the provider does not accept ─────────────
+# Until 1.3.0 such a value was judged only beside an open source: an Azure rule with access "unreadable" and a source
+# that is not the internet passed, so the damaged access hid behind the source.
+_nsg_rule(over) := object.union(
+	{"name": "r", "priority": 100, "direction": "Inbound", "access": "Deny", "protocol": "*", "source_address_prefix": "10.0.0.0/8", "destination_address_prefix": "*"},
+	over,
+)
+
+_nsg_doc(state, config) := _doc("azurerm_network_security_rule", "create", {"prior_state": null, "planned_state": state, "config": config})
+
+test_unknown_direction_access_or_type_is_denied if {
+	every over in [{"access": "unreadable"}, {"access": "banana", "source_address_prefix": "banana"}, {"direction": "sideways"}, {"access": ""}] {
+		_denied(_nsg_doc(_nsg_rule(over), _nsg_rule({})), "is not one of")
+		_denied(_nsg_doc(_nsg_rule({}), _nsg_rule(over)), "is not one of")
+	}
+	_denied(_nsg_doc(_nsg_rule({"access": "unreadable"}), _nsg_rule({"access": "unreadable"})), "PC-003: azurerm_network_security_rule r.x cannot evaluate: access is not one of allow, deny")
+	nsg := {"name": "n", "security_rule": [_nsg_rule({"access": "maybe"})], "tags": _tags}
+	_denied(_doc("azurerm_network_security_group", "create", {"prior_state": null, "planned_state": nsg}), "security_rule.0.access is not one of allow, deny")
+	rule := {"type": "sideways", "from_port": 22, "to_port": 22, "protocol": "tcp", "cidr_blocks": ["10.0.0.0/8"], "security_group_id": "sg-1"}
+	_denied(_doc("aws_security_group_rule", "create", {"prior_state": null, "planned_state": rule}), "type is not one of egress, ingress")
+	fw := {"name": "f", "network": "n", "direction": "OUTWARD", "allow": [{"protocol": "tcp"}], "source_ranges": ["10.0.0.0/8"], "labels": _tags}
+	_denied(_doc("google_compute_firewall", "create", {"prior_state": null, "planned_state": fw}), "direction is not one of egress, ingress")
+}
+
+test_accepted_direction_access_and_type_in_any_case_are_allowed if {
+	every over in [{}, {"access": "allow"}, {"access": "DENY", "direction": "outbound"}, {"direction": "Outbound", "access": "Allow", "source_address_prefix": "*"}] {
+		_allowed(_nsg_doc(_nsg_rule(over), _nsg_rule(over)))
+	}
+	_allowed(_doc("aws_security_group_rule", "create", {"prior_state": null, "planned_state": {"type": "Ingress", "from_port": 22, "to_port": 22, "protocol": "tcp", "cidr_blocks": ["10.0.0.0/8"], "security_group_id": "sg-1"}}))
+	_allowed(_doc("google_compute_firewall", "create", {"prior_state": null, "planned_state": {"name": "f", "network": "n", "direction": "egress", "allow": [{"protocol": "tcp"}], "destination_ranges": ["0.0.0.0/0"], "labels": _tags}}))
+	_denied(_nsg_doc(_nsg_rule({"access": "__SENSITIVE__"}), _nsg_rule({})), "masked as sensitive")
+}
