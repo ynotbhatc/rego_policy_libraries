@@ -259,6 +259,21 @@ _absent_or_true(l) if every x in l { _bool(x) == "true" }
 # the operator always writes apiServerArguments there: without them nothing is known about the gates
 _op_args(name) := _named_list(_obj("kubeapiserver").spec.observedConfig.apiServerArguments, name)
 
+# an OAuth identity provider entry names itself and its type (spec.identityProviders[].name and .type are required):
+# null, text or {} is no identity provider, and must not stand as the one users sign in through
+_idp(p) if {
+	is_object(p)
+	_nonempty(object.get(p, "name", null))
+	_nonempty(object.get(p, "type", null))
+}
+
+# so an empty apiServerArguments object is not the operator's output: it holds none of the arguments it always writes
+_op_args_collected if {
+	m := _obj("kubeapiserver").spec.observedConfig.apiServerArguments
+	is_object(m)
+	count(m) > 0
+}
+
 _gate_vals(name) := vals if {
 	entries := _list_set(_op_args("feature-gates"))
 	vals := [_gate_val(p) |
@@ -1238,6 +1253,7 @@ default e_1_2_7 := false
 
 e_1_2_7 if {
 	_collected("kubeapiserver")
+	_op_args_collected
 }
 
 _v_control_plane contains "1.2.7: evidence missing — openshift.kubeapiserver not collected" if {
@@ -1408,6 +1424,7 @@ default e_1_2_14 := false
 
 e_1_2_14 if {
 	_collected("kubeapiserver")
+	_op_args_collected
 	_ports_collected("kube_apiserver_endpoint_ports")
 	_ports_collected("openshift_apiserver_endpoint_ports")
 }
@@ -2178,6 +2195,7 @@ default e_3_1_1 := false
 
 e_3_1_1 if {
 	is_array(input.oauth.identity_providers)
+	every p in input.oauth.identity_providers { _idp(p) }
 	is_boolean(input.cluster.kubeadmin_user_exists)
 	is_array(input.openshift.cluster_admin_bindings)
 	input.collection_status.cluster_admin_bindings == "ok"
