@@ -438,3 +438,25 @@ _advisory_facts := {
 	"/vpn/required_for_remote_phi_access",
 	"/vpn/split_tunneling_enabled",
 }
+
+# 2026-12-23: an empty entry of an evidence list holds no fact. [{}] passed integrity where [] failed it, so the
+# empty row counted as the ePHI system in scope. Each module that reads the list reports it.
+test_empty_entry_of_an_evidence_list_is_reported if {
+	every row in [
+		["integrity", "phi_systems", "164.312(c)"],
+		["access_control", "phi_systems", "164.312(a)"],
+		["access_control", "users", "164.312(a)"],
+		["audit_controls", "phi_systems", "164.312(b)"],
+		["authentication", "users", "164.312(d)"],
+		["authentication", "privileged_accounts", "164.312(d)"],
+		["transmission_security", "phi_systems", "164.312(e)"],
+	] {
+		[module, list, std] := row
+		inp := object.union(fx.full_input, {list: array.concat(fx.full_input[list], [{}])})
+		msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d] is an empty object: it holds no fact", [std, list, count(fx.full_input[list])])
+		msg in data.hipaa[module].violations with input as inp
+	}
+	only := object.union(data.hipaa.conditional_facts_test.checksum_only_input, {"phi_systems": [{}]})
+	r := data.hipaa.integrity.compliance_report with input as only
+	r.compliant == false
+}

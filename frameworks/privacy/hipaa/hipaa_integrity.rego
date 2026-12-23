@@ -316,6 +316,15 @@ evidence_invalid contains msg if {
 	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d] is not an object (got %s)", [_std, s, i, type_name(item)])
 }
 
+# an empty entry is a row that holds no fact: it declares nothing, and must not count as the system or user in scope
+evidence_invalid contains msg if {
+	some s, _ in _typed_items
+	is_array(input[s])
+	some i, item in input[s]
+	item == {}
+	msg := sprintf("HIPAA %s: evidence invalid — input.%s[%d] is an empty object: it holds no fact", [_std, s, i])
+}
+
 evidence_invalid contains msg if {
 	some s, t in _typed_items
 	is_array(input[s])
