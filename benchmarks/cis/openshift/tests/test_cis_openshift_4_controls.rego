@@ -617,7 +617,7 @@ test_kube_proxy_not_running if {
 }
 
 test_5_2_least_privileged_scc_needed if {
-	inp := json.patch(green, [{"op": "add", "path": "/scc/items", "value": [{"metadata": {"name": "privileged"}, "allowPrivilegedContainer": true, "allowHostPID": true}]}])
+	inp := json.patch(green, [{"op": "add", "path": "/scc/items", "value": [{"metadata": {"name": "privileged"}, "allowPrivilegedContainer": true, "allowHostPID": true, "allowedCapabilities": null, "defaultAddCapabilities": null}]}])
 	vs := b.violations with input as inp
 	_has_id(vs, "5.2.1")
 	_has_id(vs, "5.2.2")

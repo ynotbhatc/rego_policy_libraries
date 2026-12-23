@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 28014,
+ "controls": 27985,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -196,7 +196,7 @@
   {
    "framework": "cis_gcp",
    "file": "catalogs/cis_gcp.json",
-   "controls": 149,
+   "controls": 150,
    "modules": 2,
    "uuid": "77a1b63b-0b89-5da0-9db9-263483c08cd8"
   },
@@ -266,7 +266,7 @@
   {
    "framework": "cis_oci",
    "file": "catalogs/cis_oci.json",
-   "controls": 65,
+   "controls": 71,
    "modules": 1,
    "uuid": "d4b637ea-566f-53b1-b11b-67cb59e8b0d4"
   },
@@ -686,14 +686,14 @@
   {
    "framework": "estate_continuity",
    "file": "catalogs/estate_continuity.json",
-   "controls": 9,
+   "controls": 7,
    "modules": 1,
    "uuid": "98a0f22f-8bf4-58b4-8188-a57ce11658a2"
   },
   {
    "framework": "eu_ai_act",
    "file": "catalogs/eu_ai_act.json",
-   "controls": 75,
+   "controls": 68,
    "modules": 6,
    "uuid": "664eaf22-15be-5ee7-870a-f34275d28775"
   },
@@ -805,7 +805,7 @@
   {
    "framework": "iec_62443",
    "file": "catalogs/iec_62443.json",
-   "controls": 166,
+   "controls": 165,
    "modules": 12,
    "uuid": "453db7c9-5d3e-5938-b54f-3b44d4f15bc3"
   },
@@ -903,7 +903,7 @@
   {
    "framework": "nerc_cip",
    "file": "catalogs/nerc_cip.json",
-   "controls": 266,
+   "controls": 245,
    "modules": 15,
    "uuid": "ad799b32-7fd7-5292-b094-e397287f7666"
   },
@@ -1092,7 +1092,7 @@
   {
    "framework": "pss_kubernetes",
    "file": "catalogs/pss_kubernetes.json",
-   "controls": 36,
+   "controls": 37,
    "modules": 1,
    "uuid": "ed0ae5a0-569c-54b8-bc3c-0d7ec8576f57"
   },
@@ -1645,7 +1645,7 @@
   {
    "framework": "tsa_pipeline",
    "file": "catalogs/tsa_pipeline.json",
-   "controls": 120,
+   "controls": 114,
    "modules": 12,
    "uuid": "d47db7ef-442c-578c-bb1c-45d402d6952f"
   },

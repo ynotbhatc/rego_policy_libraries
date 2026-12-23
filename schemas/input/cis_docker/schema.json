@@ -1617,11 +1617,11 @@
        ]
       },
       "RegistryConfig": {
-       "description": "Read in cis_docker_benchmark.rego.",
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
        "type": "object",
        "properties": {
         "IndexConfigs": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "object",
          "properties": {
           "docker.io": {
@@ -1649,7 +1649,7 @@
          }
         },
         "InsecureRegistryCIDRs": {
-         "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+         "description": "Read in cis_docker_benchmark.rego.",
          "type": "array",
          "x-type-source": "fixture",
          "items": {

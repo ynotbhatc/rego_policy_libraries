@@ -43,7 +43,7 @@ mfa_enabled_non_privileged_users if {
 default no_guest_users := false
 
 no_guest_users if {
-	count(input.guest_users) == 0
+	input.guest_users == []
 }
 
 # CIS 1.4 - required value of 'Allow users to remember multi-factor authentication on devices they trust' is 'Disabled'
@@ -187,13 +187,39 @@ subscription_leaving_restricted if {
 default no_custom_subscription_owner_roles := false
 
 no_custom_subscription_owner_roles if {
-	count([role | some role in input.custom_roles; has_dangerous_permissions(role)]) == 0
+	is_array(input.custom_roles)
+	every role in input.custom_roles {
+		_permissions_readable(role)
+		not has_dangerous_permissions(role)
+	}
 }
 
-# Custom role validation helper. permissions may be a string or an array of strings.
+# A role whose permissions are missing or not text cannot be shown to be harmless.
+_permissions_readable(role) if {
+	every perm in role_permissions(role) {
+		is_string(perm)
+		perm != ""
+	}
+}
+
+# Custom role validation helper. permissions may be a string, an array of strings, or the permission objects the Azure CLI
+# prints ({actions[], notActions[], ...}), read by their actions.
 role_permissions(role) := [role.permissions] if is_string(role.permissions)
 
-role_permissions(role) := role.permissions if is_array(role.permissions)
+role_permissions(role) := array.concat(
+	[perm | some perm in role.permissions; not is_object(perm)],
+	[action | some perm in role.permissions; some action in _actions(perm)],
+) if {
+	is_array(role.permissions)
+}
+
+_actions(perm) := perm.actions if is_array(perm.actions)
+
+# a permission object without an action list cannot be read: null is not a text and fails the role
+_actions(perm) := [null] if {
+	is_object(perm)
+	not is_array(object.get(perm, "actions", null))
+}
 
 has_dangerous_permissions(role) if {
 	some perm in role_permissions(role)

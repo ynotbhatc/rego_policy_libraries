@@ -18,7 +18,7 @@ test_7_2_2_gateway_without_ssl_policy_fails if {
 }
 
 test_7_2_2_gateway_with_policy_name_is_judged if {
-	gw := {"application_gateways": [{"sslPolicy": {"policyType": "Predefined", "policyName": "AppGwSslPolicy20220101"}}]}
+	gw := {"application_gateways": [{"sslPolicy": {"policyType": "Predefined", "policyName": "AppGwSslPolicy20220101"}, "sslProfiles": []}]}
 	not "7.2.2" in data.cis_azure.failing_controls with input as gw
 }
 

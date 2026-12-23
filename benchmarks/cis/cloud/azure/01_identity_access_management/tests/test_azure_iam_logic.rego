@@ -53,3 +53,20 @@ test_password_reset_methods_number_type_traps if {
 	not data.cis.azure.iam.password_reset_methods with input as {"password_reset_policy": {"methods_required": null}}
 	not data.cis.azure.iam.password_reset_methods with input as {"password_reset_policy": {"methods_required": "not-a-number"}}
 }
+
+test_unreadable_custom_role_or_guest_list_fails if {
+	every role in [null, "x", {}, {"permissions": null}, {"permissions": [null]}, {"permissions": ""}] {
+		not data.cis.azure.iam.no_custom_subscription_owner_roles with input as {"custom_roles": [role]}
+	}
+	data.cis.azure.iam.no_custom_subscription_owner_roles with input as {"custom_roles": []}
+	every guests in [null, "", {}, [null]] {
+		not data.cis.azure.iam.no_guest_users with input as {"guest_users": guests}
+	}
+}
+
+test_custom_role_permission_objects if {
+	data.cis.azure.iam.no_custom_subscription_owner_roles with input as {"custom_roles": [{"permissions": [{"actions": ["Microsoft.Compute/*/read"], "notActions": []}]}]}
+	every perms in [[{"actions": ["*"]}], [{"actions": ["Microsoft.Compute/*/read"]}, {"actions": ["*"]}], ["a/read", {"actions": ["*"]}], [{}], [{"actions": null}]] {
+		not data.cis.azure.iam.no_custom_subscription_owner_roles with input as {"custom_roles": [{"permissions": perms}]}
+	}
+}

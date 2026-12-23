@@ -34829,7 +34829,7 @@
        {
         "uuid": "69b0b7f2-4edf-5a18-a2e3-3e27f3ea4e4a",
         "control-id": "cis_aks-3.2.2",
-        "description": "Evaluated by Rego package cis_aks (benchmarks/cis/aks/cis_aks.rego): kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)",
+        "description": "Evaluated by Rego package cis_aks (benchmarks/cis/aks/cis_aks.rego): kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)",
         "props": [
          {
           "name": "label",
@@ -86877,7 +86877,7 @@
      {
       "uuid": "d9e3a52d-2b07-5892-b0ae-eb22030eff5d",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_gcp.json",
-      "description": "Controls of cis_gcp evaluated by the Rego Policy Libraries (149 controls, 2 Rego modules).",
+      "description": "Controls of cis_gcp evaluated by the Rego Policy Libraries (150 controls, 2 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -90569,6 +90569,31 @@
          {
           "name": "label",
           "value": "cis_gcp_foundations#55"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_gcp_foundations"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/gcp/cis_gcp_foundations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "299213dd-04ff-5cab-a575-d007366d24d5",
+        "control-id": "cis_gcp-cis_gcp_foundations-56",
+        "description": "Evaluated by Rego package cis_gcp_foundations (benchmarks/cis/gcp/cis_gcp_foundations.rego): Implemented by a Rego rule in benchmarks/cis/gcp/cis_gcp_foundations.rego (package cis_gcp_foundations); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_gcp_foundations#56"
          },
          {
           "name": "rego-package",
@@ -95406,7 +95431,7 @@
        {
         "uuid": "6b65c218-0c8d-588c-839c-8b2cfa6a78c1",
         "control-id": "cis_kubernetes-4.2.2",
-        "description": "Evaluated by Rego package cis_kubernetes (benchmarks/cis/kubernetes/cis_kubernetes.rego): kubelet authorization mode must be given and must not be AlwaysAllow (--authorization-mode or authorization.mode)",
+        "description": "Evaluated by Rego package cis_kubernetes (benchmarks/cis/kubernetes/cis_kubernetes.rego): kubelet authorization mode must be Webhook (--authorization-mode or authorization.mode)",
         "props": [
          {
           "name": "label",
@@ -116717,7 +116742,7 @@
      {
       "uuid": "5795e0c6-3a4b-5e89-9782-dae993b74186",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/cis_oci.json",
-      "description": "Controls of cis_oci evaluated by the Rego Policy Libraries (65 controls, 1 Rego modules).",
+      "description": "Controls of cis_oci evaluated by the Rego Policy Libraries (71 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -118154,7 +118179,7 @@
        {
         "uuid": "c1002778-6d81-5ccb-8eb7-768dd6a5b0cf",
         "control-id": "cis_oci-cis_oci.main-4",
-        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: evidence missing: oci.%s[%d] holds no value",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: evidence missing: oci.%s[%d] holds no value that can be read",
         "props": [
          {
           "name": "label",
@@ -118227,9 +118252,84 @@
         ]
        },
        {
+        "uuid": "6fd3b243-5c4f-5e2a-8a49-b32b896f22ab",
+        "control-id": "cis_oci-analytics_instances",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): 2.7",
+        "props": [
+         {
+          "name": "label",
+          "value": "analytics_instances"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oci.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/oci/cis_oci_foundations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7818ae40-ea70-5f08-98af-255a82f64a20",
+        "control-id": "cis_oci-autonomous_databases",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): 2.8",
+        "props": [
+         {
+          "name": "label",
+          "value": "autonomous_databases"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oci.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/oci/cis_oci_foundations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2ea00d6a-a410-5c8f-a630-effed98a741f",
+        "control-id": "cis_oci-integration_instances",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): 2.6",
+        "props": [
+         {
+          "name": "label",
+          "value": "integration_instances"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oci.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/oci/cis_oci_foundations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "8bf0a51c-d7dc-5d7b-a9d1-1961dc55efe6",
         "control-id": "cis_oci-cis_oci.main-7",
-        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: evidence missing: oci.%s[%d].ingress[%d].%s not collected as text",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: oci.%s[%d].network_access is not private, allowlist or public (got %q)",
         "props": [
          {
           "name": "label",
@@ -118254,7 +118354,7 @@
        {
         "uuid": "da90ea9d-ec42-5ca1-a162-459e9a3eee16",
         "control-id": "cis_oci-cis_oci.main-8",
-        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: oci.%s[%d].%s is not a %s (got %s)",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: oci.%s[%d].ingress[%d].protocol is not \"all\" or a protocol number (got %q)",
         "props": [
          {
           "name": "label",
@@ -118279,7 +118379,7 @@
        {
         "uuid": "5aebf785-7307-5db7-9fb3-e0ef5f52766f",
         "control-id": "cis_oci-cis_oci.main-9",
-        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: evidence missing: oci.iam.password_policy.%s not collected",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: oci.%s[%d].ingress[%d].source is not a CIDR block, a service label or a network security group (got %q)",
         "props": [
          {
           "name": "label",
@@ -118304,7 +118404,7 @@
        {
         "uuid": "8a2c6a4f-3dc5-517a-a496-23115da48577",
         "control-id": "cis_oci-cis_oci.main-10",
-        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: oci.iam.password_policy.%s is not a %s (got %s)",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: evidence missing: oci.%s[%d].ingress[%d].%s not collected as text",
         "props": [
          {
           "name": "label",
@@ -118329,11 +118429,86 @@
        {
         "uuid": "5673f90c-d47d-54d2-963c-51fd1bfd736f",
         "control-id": "cis_oci-cis_oci.main-11",
-        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: oci.%s[%d].ingress[%d].%s is not a number (got %s)",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: oci.%s[%d].%s is not a %s (got %s)",
         "props": [
          {
           "name": "label",
           "value": "cis_oci.main#11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oci.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/oci/cis_oci_foundations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "63dbe38c-87e4-510b-b308-b1b3a9b82ad3",
+        "control-id": "cis_oci-cis_oci.main-12",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: evidence missing: oci.iam.password_policy.%s not collected",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_oci.main#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oci.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/oci/cis_oci_foundations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "2f298bc4-f187-5ce8-8cda-0956a52fe053",
+        "control-id": "cis_oci-cis_oci.main-13",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: oci.iam.password_policy.%s is not a %s (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_oci.main#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cis_oci.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/cis/oci/cis_oci_foundations.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "eaf4b0fd-101c-5a2d-a7ac-8356fdcdb0ab",
+        "control-id": "cis_oci-cis_oci.main-14",
+        "description": "Evaluated by Rego package cis_oci.main (benchmarks/cis/oci/cis_oci_foundations.rego): %s: oci.%s[%d].ingress[%d].%s is not a number (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "cis_oci.main#14"
          },
          {
           "name": "rego-package",
@@ -178122,7 +178297,7 @@
        {
         "uuid": "af69efa1-f0ad-518d-a808-d0036e50d1f0",
         "control-id": "cis_saas-CIS-4.6.1",
-        "description": "Evaluated by Rego package cis_m365.exchange (benchmarks/cis/saas/m365/exchange_validation.rego): evidence missing — verified_domains not collected",
+        "description": "Evaluated by Rego package cis_m365.exchange (benchmarks/cis/saas/m365/exchange_validation.rego): evidence invalid — verified_domains[%d] is not a domain object with an id (got %s)",
         "props": [
          {
           "name": "label",
@@ -178147,7 +178322,7 @@
        {
         "uuid": "aad6cf13-f90e-568f-9bd5-632d8194f701",
         "control-id": "cis_saas-CIS-4.7.1",
-        "description": "Evaluated by Rego package cis_m365.exchange (benchmarks/cis/saas/m365/exchange_validation.rego): evidence missing — verified_domains not collected",
+        "description": "Evaluated by Rego package cis_m365.exchange (benchmarks/cis/saas/m365/exchange_validation.rego): evidence invalid — verified_domains[%d] is not a domain object with an id (got %s)",
         "props": [
          {
           "name": "label",
@@ -553244,7 +553419,7 @@
      {
       "uuid": "4348ed95-a742-5815-91c8-c8841a088b60",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/pss_kubernetes.json",
-      "description": "Controls of pss_kubernetes evaluated by the Rego Policy Libraries (36 controls, 1 Rego modules).",
+      "description": "Controls of pss_kubernetes evaluated by the Rego Policy Libraries (37 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -553331,7 +553506,7 @@
        {
         "uuid": "6ed5db16-d932-59b7-91f3-979688cd7ec1",
         "control-id": "pss_kubernetes-k8s_pss.main-4",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-process): pod securityContext sets windowsOptions.hostProcess=true",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (fail-closed): %s cannot be read — it was not evaluated",
         "props": [
          {
           "name": "label",
@@ -553356,7 +553531,7 @@
        {
         "uuid": "5783934d-1e3c-5a54-81ea-22f34dc4f96b",
         "control-id": "pss_kubernetes-k8s_pss.main-5",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-process): container %q sets windowsOptions.hostProcess=true",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-process): pod securityContext sets windowsOptions.hostProcess=true",
         "props": [
          {
           "name": "label",
@@ -553381,7 +553556,7 @@
        {
         "uuid": "a2186579-f5a5-558f-ba24-76df41437912",
         "control-id": "pss_kubernetes-k8s_pss.main-6",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-namespaces): spec.hostNetwork=true shares the host network namespace",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-process): container %q sets windowsOptions.hostProcess=true",
         "props": [
          {
           "name": "label",
@@ -553406,7 +553581,7 @@
        {
         "uuid": "c64c00a1-9491-5a78-b6fb-1a95ba71fb7f",
         "control-id": "pss_kubernetes-k8s_pss.main-7",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-namespaces): spec.hostPID=true shares the host PID namespace",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-namespaces): spec.hostNetwork=true shares the host network namespace",
         "props": [
          {
           "name": "label",
@@ -553431,7 +553606,7 @@
        {
         "uuid": "19faa131-2049-54e8-b334-22bff63a1f8b",
         "control-id": "pss_kubernetes-k8s_pss.main-8",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-namespaces): spec.hostIPC=true shares the host IPC namespace",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-namespaces): spec.hostPID=true shares the host PID namespace",
         "props": [
          {
           "name": "label",
@@ -553456,7 +553631,7 @@
        {
         "uuid": "527cc3f3-f92b-5cc8-849c-37612a6a9b1b",
         "control-id": "pss_kubernetes-k8s_pss.main-9",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (privileged): container %q runs privileged",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-namespaces): spec.hostIPC=true shares the host IPC namespace",
         "props": [
          {
           "name": "label",
@@ -553481,7 +553656,7 @@
        {
         "uuid": "459231dc-8c24-5c52-8ffa-66a352ca9dc9",
         "control-id": "pss_kubernetes-k8s_pss.main-10",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (capabilities): container %q adds capability %q beyond the baseline allow-list",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (privileged): container %q runs privileged",
         "props": [
          {
           "name": "label",
@@ -553506,7 +553681,7 @@
        {
         "uuid": "3eccbce7-15fe-5263-9c6a-5bbcbe40f261",
         "control-id": "pss_kubernetes-k8s_pss.main-11",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (hostpath): volume %q mounts a hostPath",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (capabilities): container %q adds capability %q beyond the baseline allow-list",
         "props": [
          {
           "name": "label",
@@ -553531,7 +553706,7 @@
        {
         "uuid": "1848afc8-73df-5e1b-b38f-284ed27d6a62",
         "control-id": "pss_kubernetes-k8s_pss.main-12",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-ports): container %q binds hostPort %v",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (hostpath): volume %q mounts a hostPath",
         "props": [
          {
           "name": "label",
@@ -553556,7 +553731,7 @@
        {
         "uuid": "f02d8cae-b400-523c-9d59-578677c8e526",
         "control-id": "pss_kubernetes-k8s_pss.main-13",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-probes): container %q %s targets host %q",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-ports): container %q binds hostPort %v",
         "props": [
          {
           "name": "label",
@@ -553581,7 +553756,7 @@
        {
         "uuid": "7920cc5a-7450-516d-bf00-308c683f9dcf",
         "control-id": "pss_kubernetes-k8s_pss.main-14",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-probes): container %q %s tcpSocket targets host %q",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-probes): container %q %s targets host %q",
         "props": [
          {
           "name": "label",
@@ -553606,7 +553781,7 @@
        {
         "uuid": "5ecf8a9b-5fd0-5ca1-9f60-d4daf9fc09ee",
         "control-id": "pss_kubernetes-k8s_pss.main-15",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-probes): container %q lifecycle %s targets host %q",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-probes): container %q %s tcpSocket targets host %q",
         "props": [
          {
           "name": "label",
@@ -553631,7 +553806,7 @@
        {
         "uuid": "13169972-f236-5cba-b9d6-69f1486ba533",
         "control-id": "pss_kubernetes-k8s_pss.main-16",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-probes): container %q lifecycle %s tcpSocket targets host %q",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-probes): container %q lifecycle %s targets host %q",
         "props": [
          {
           "name": "label",
@@ -553656,7 +553831,7 @@
        {
         "uuid": "4df0fbe6-261f-510e-b73b-6847a8ad4af6",
         "control-id": "pss_kubernetes-k8s_pss.main-17",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (apparmor): pod appArmorProfile.type %q is not RuntimeDefault or Localhost",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (host-probes): container %q lifecycle %s tcpSocket targets host %q",
         "props": [
          {
           "name": "label",
@@ -553681,7 +553856,7 @@
        {
         "uuid": "c800517b-2b04-5407-a0a3-9db5130f296f",
         "control-id": "pss_kubernetes-k8s_pss.main-18",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (apparmor): container %q appArmorProfile.type %q is not RuntimeDefault or Localhost",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (apparmor): pod appArmorProfile.type %q is not RuntimeDefault or Localhost",
         "props": [
          {
           "name": "label",
@@ -553706,7 +553881,7 @@
        {
         "uuid": "8e909ea4-01cb-548f-aad6-0cc0dfad2978",
         "control-id": "pss_kubernetes-k8s_pss.main-19",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (apparmor): annotation %s is %v, not runtime/default or localhost/*",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (apparmor): container %q appArmorProfile.type %q is not RuntimeDefault or Localhost",
         "props": [
          {
           "name": "label",
@@ -553731,7 +553906,7 @@
        {
         "uuid": "f2f90a71-9149-51e0-b628-f76488350e55",
         "control-id": "pss_kubernetes-k8s_pss.main-20",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (apparmor): input.pod.metadata or its annotations is not an object — the AppArmor annotations cannot be evaluated",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (apparmor): annotation %s is %v, not runtime/default or localhost/*",
         "props": [
          {
           "name": "label",
@@ -553756,7 +553931,7 @@
        {
         "uuid": "6f3ff285-a962-5d21-9b4d-7bd0684ac3f1",
         "control-id": "pss_kubernetes-k8s_pss.main-21",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (selinux): pod seLinuxOptions.type %q is outside the allowed set",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (apparmor): input.pod.metadata or its annotations is not an object — the AppArmor annotations cannot be evaluated",
         "props": [
          {
           "name": "label",
@@ -553781,7 +553956,7 @@
        {
         "uuid": "23f2b947-b400-583e-8801-93b04d8d741b",
         "control-id": "pss_kubernetes-k8s_pss.main-22",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (selinux): container %q seLinuxOptions.type %q is outside the allowed set",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (selinux): pod seLinuxOptions.type %q is outside the allowed set",
         "props": [
          {
           "name": "label",
@@ -553806,7 +553981,7 @@
        {
         "uuid": "6674a49d-1db8-5425-b188-29d7e6184d3f",
         "control-id": "pss_kubernetes-k8s_pss.main-23",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (selinux): pod seLinuxOptions.%s must be unset",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (selinux): container %q seLinuxOptions.type %q is outside the allowed set",
         "props": [
          {
           "name": "label",
@@ -553831,7 +554006,7 @@
        {
         "uuid": "259461b8-8557-5e6a-b44e-4cbe842b07fc",
         "control-id": "pss_kubernetes-k8s_pss.main-24",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (selinux): container %q seLinuxOptions.%s must be unset",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (selinux): pod seLinuxOptions.%s must be unset",
         "props": [
          {
           "name": "label",
@@ -553856,7 +554031,7 @@
        {
         "uuid": "4f9f589a-935a-5253-bbb8-0f410af60e4f",
         "control-id": "pss_kubernetes-k8s_pss.main-25",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (proc-mount): container %q sets procMount=%q (only Default is allowed)",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (selinux): container %q seLinuxOptions.%s must be unset",
         "props": [
          {
           "name": "label",
@@ -553881,7 +554056,7 @@
        {
         "uuid": "c4e1dd85-aaa7-57b0-b07c-4d33e81774f0",
         "control-id": "pss_kubernetes-k8s_pss.main-26",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (seccomp): pod seccompProfile.type=Unconfined is not allowed",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (proc-mount): container %q sets procMount=%q (only Default is allowed)",
         "props": [
          {
           "name": "label",
@@ -553906,7 +554081,7 @@
        {
         "uuid": "b63b3bb0-75a3-53a9-983e-2c5fd0fbb895",
         "control-id": "pss_kubernetes-k8s_pss.main-27",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (seccomp): container %q sets seccompProfile.type=Unconfined",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (seccomp): pod seccompProfile.type=%v is not allowed",
         "props": [
          {
           "name": "label",
@@ -553931,7 +554106,7 @@
        {
         "uuid": "cde6bfc8-bc81-522b-af5e-7c59ea52c76a",
         "control-id": "pss_kubernetes-k8s_pss.main-28",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (sysctls): sysctl %q is outside the safe set",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (seccomp): container %q sets seccompProfile.type=%v",
         "props": [
          {
           "name": "label",
@@ -553956,7 +554131,7 @@
        {
         "uuid": "1d6d0b7c-4c5a-5ff4-8a23-d5220cf22641",
         "control-id": "pss_kubernetes-k8s_pss.main-29",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (volume-types): volume %q uses disallowed type %q",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS baseline (sysctls): sysctl %q is outside the safe set",
         "props": [
          {
           "name": "label",
@@ -553981,7 +554156,7 @@
        {
         "uuid": "d990b718-0262-5969-9cc9-d467c5f05a73",
         "control-id": "pss_kubernetes-k8s_pss.main-30",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (privilege-escalation): container %q must explicitly set allowPrivilegeEscalation=false",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (volume-types): volume %q uses disallowed type %q",
         "props": [
          {
           "name": "label",
@@ -554006,7 +554181,7 @@
        {
         "uuid": "9608918a-803b-5dcc-82c9-4a19d370703b",
         "control-id": "pss_kubernetes-k8s_pss.main-31",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (run-as-nonroot): container %q does not run as non-root (set runAsNonRoot=true at pod or container level)",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (privilege-escalation): container %q must explicitly set allowPrivilegeEscalation=false",
         "props": [
          {
           "name": "label",
@@ -554031,7 +554206,7 @@
        {
         "uuid": "8c3af3c3-9f18-5905-a2e9-1831360034cf",
         "control-id": "pss_kubernetes-k8s_pss.main-32",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (run-as-user): pod securityContext.runAsUser=0 (root) is not allowed",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (run-as-nonroot): container %q does not run as non-root (set runAsNonRoot=true at pod or container level)",
         "props": [
          {
           "name": "label",
@@ -554056,7 +554231,7 @@
        {
         "uuid": "dffdf226-0bfd-508d-902e-42ce7df44f1e",
         "control-id": "pss_kubernetes-k8s_pss.main-33",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (run-as-user): container %q sets runAsUser=0 (root)",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (run-as-user): pod securityContext.runAsUser=0 (root) is not allowed",
         "props": [
          {
           "name": "label",
@@ -554081,7 +554256,7 @@
        {
         "uuid": "46ef2348-7d7b-5c1d-95c8-8b51a75b2340",
         "control-id": "pss_kubernetes-k8s_pss.main-34",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (seccomp): container %q has no explicit RuntimeDefault/Localhost seccomp profile",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (run-as-user): container %q sets runAsUser=0 (root)",
         "props": [
          {
           "name": "label",
@@ -554106,7 +554281,7 @@
        {
         "uuid": "76f7ce46-62dd-5a7c-89b2-c9c30ebf2412",
         "control-id": "pss_kubernetes-k8s_pss.main-35",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (capabilities): container %q must drop ALL capabilities",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (seccomp): container %q has no explicit RuntimeDefault/Localhost seccomp profile",
         "props": [
          {
           "name": "label",
@@ -554131,11 +554306,36 @@
        {
         "uuid": "9f3299a8-979d-5900-a4c1-04808bd13e64",
         "control-id": "pss_kubernetes-k8s_pss.main-36",
-        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (capabilities): container %q adds capability %q (only NET_BIND_SERVICE may be added back)",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (capabilities): container %q must drop ALL capabilities",
         "props": [
          {
           "name": "label",
           "value": "k8s_pss.main#36"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "k8s_pss.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "benchmarks/pss/kubernetes/pss_validation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "ee39ce2c-1809-558a-8bc1-f902759da566",
+        "control-id": "pss_kubernetes-k8s_pss.main-37",
+        "description": "Evaluated by Rego package k8s_pss.main (benchmarks/pss/kubernetes/pss_validation.rego): PSS restricted (capabilities): container %q adds capability %q (only NET_BIND_SERVICE may be added back)",
+        "props": [
+         {
+          "name": "label",
+          "value": "k8s_pss.main#37"
          },
          {
           "name": "rego-package",

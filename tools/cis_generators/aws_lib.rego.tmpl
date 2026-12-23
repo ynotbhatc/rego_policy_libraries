@@ -164,14 +164,66 @@ perm_collected(perm) if {
 	is_number(perm.ToPort)
 }
 
-perm_open_v4(perm) if {
-	some r in object.get(perm, "IpRanges", [])
-	r.CidrIp == "0.0.0.0/0"
+perm_open_v4(perm) if whole_space([r.CidrIp | some r in object.get(perm, "IpRanges", [])])
+
+perm_open_v6(perm) if whole_space([r.CidrIpv6 | some r in object.get(perm, "Ipv6Ranges", [])])
+
+# The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
+# the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+# Each family is merged by itself: net.cidr_merge reads an IPv4 address as ::ffff:a.b.c.d, so beside an IPv6 range that
+# holds those addresses ("::/1") "0.0.0.0/0" would be absorbed and lost.
+whole_space(ranges) if {
+	some ipv6 in [true, false]
+	family := [r | some r in ranges; _mergeable(r); contains(r, ":") == ipv6]
+	some merged in net.cidr_merge(family)
+	endswith(merged, "/0")
 }
 
-perm_open_v6(perm) if {
-	some r in object.get(perm, "Ipv6Ranges", [])
-	r.CidrIpv6 == "::/0"
+# every IPv4 address, written as IPv6
+whole_space(ranges) if {
+	some r in ranges
+	regex.match(`(?i)^[0:]+ffff:(0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-6]$`, r)
+}
+
+# net.cidr_merge of OPA 1.10 panics on IPv4-mapped IPv6 ranges: none of the reserved ranges below ::/80 is handed to it
+_mergeable(r) if {
+	net.cidr_is_valid(r)
+	not regex.match(`^[0:]*:.*/0*([89][0-9]|1[0-9][0-9])$`, r)
+}
+
+# one range, written one way: no leading zero in the prefix length, and no IPv4 range dressed as IPv6
+canonical_range(r) if {
+	is_string(r)
+	net.cidr_is_valid(r)
+	regex.match(`/(0|[1-9][0-9]*)$`, r)
+	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
+}
+
+# a range, or one address without a prefix length ("0.0.0.0" and "::" are no address anybody has: they mean "any")
+canonical_address(r) if canonical_range(r)
+
+canonical_address(r) if {
+	is_string(r)
+	not contains(r, "/")
+	not r in {"0.0.0.0", "::"}
+	some suffix in ["/32", "/128"]
+	canonical_range(concat("", [r, suffix]))
+}
+
+# The permissions of a group add up: the ranges of those that reach the port over one protocol are together every
+# address, and none of them is by itself (that one is named by its own finding).
+sg_open_together(x, port, list, field) if {
+	some proto in ["6", "17"]
+	reach := [perm |
+		some perm in x.IpPermissions
+		perm_collected(perm)
+		proto_norm(perm.IpProtocol) in {proto, "-1"}
+		perm_covers(perm, port)
+	]
+	whole_space([r[field] | some perm in reach; some r in perm[list]])
+	every perm in reach {
+		not whole_space([r[field] | some r in perm[list]])
+	}
 }
 
 # Protocols that carry an administration port.
@@ -213,24 +265,53 @@ nacl_allow_protos(e) := {"6", "17"} if proto_norm(e.Protocol) == "-1"
 
 nacl_allow_protos(e) := {proto_norm(e.Protocol)} if proto_norm(e.Protocol) in {"6", "17"}
 
-# An earlier (lower-numbered) ingress deny from 0.0.0.0/0 that covers the protocol and port.
+# The earlier (lower-numbered) ingress denies that cover the protocol and port hold every address of the allow entry:
+# nothing of it is left. A deny that holds a part of it leaves the rest open.
 nacl_shadowed(acl, allow, proto, port) if {
-	some d in acl.Entries
-	nacl_ingress(d)
-	lower(d.RuleAction) == "deny"
-	d.CidrBlock == "0.0.0.0/0"
-	d.RuleNumber < allow.RuleNumber
-	nacl_entry_covers(d, proto, port)
+	denied := [d.CidrBlock |
+		some d in acl.Entries
+		nacl_ingress(d)
+		lower(d.RuleAction) == "deny"
+		d.RuleNumber < allow.RuleNumber
+		nacl_entry_covers(d, proto, port)
+		_ipv4_range(d.CidrBlock)
+	]
+	_ipv4_range(allow.CidrBlock)
+	some merged in net.cidr_merge(denied)
+	net.cidr_contains(merged, allow.CidrBlock)
 }
 
+_ipv4_range(r) if {
+	_mergeable(r)
+	not contains(r, ":")
+}
+
+# The allow entries that reach the port, when their sources together are every address.
 nacl_exposed(acl, port) := {e.RuleNumber |
+	some proto in ["6", "17"]
+	reach := nacl_reaching(acl, proto, port)
+	whole_space([e.CidrBlock | some e in reach])
+	some e in reach
+	_nacl_source_counts(e, reach)
+}
+
+nacl_reaching(acl, proto, port) := [e |
 	some e in acl.Entries
 	nacl_ingress(e)
 	lower(e.RuleAction) == "allow"
-	e.CidrBlock == "0.0.0.0/0"
-	some proto in nacl_allow_protos(e)
+	has_str(e, "CidrBlock")
+	proto in nacl_allow_protos(e)
 	nacl_entry_covers(e, proto, port)
 	not nacl_shadowed(acl, e, proto, port)
+]
+
+# name the entries that are open by themselves; when none is, every entry that takes part
+_nacl_source_counts(e, _) if whole_space([e.CidrBlock])
+
+_nacl_source_counts(_, reach) if {
+	every e in reach {
+		not whole_space([e.CidrBlock])
+	}
 }
 
 # ── CloudTrail ────────────────────────────────────────────────────────────────────────
@@ -351,8 +432,14 @@ key_rotation_days(x, n) := age_days(x[sprintf("access_key_%s_last_rotated", [n])
 
 admin_statement(s) if {
 	stmt_effect(s, "Allow")
-	"*" in as_list(object.get(s, "Action", []))
+	every_action(s)
 	"*" in resource_list(s)
+}
+
+# every action of every service
+every_action(s) if {
+	some a in as_list(object.get(s, "Action", []))
+	a in {"*", "*:*"}
 }
 
 admin_policy(p) if {
@@ -362,14 +449,22 @@ admin_policy(p) if {
 
 policy_doc_ok(p) if is_object(doc(p.DefaultVersionDocument))
 
-support_role_attached if count(input.support_policy_entities.PolicyRoles) > 0
+# A list entry counts as a role only when it names one (list-entities-for-policy and list-instance-profiles return
+# role objects): [""] or ["x"] is not a role.
+names_a_role(roles) if {
+	is_array(roles)
+	some r in roles
+	nonempty(r.RoleName)
+}
+
+support_role_attached if names_a_role(input.support_policy_entities.PolicyRoles)
 
 live(i) if lower(object.get(object.get(i, "State", {}), "Name", "")) != "terminated"
 
 profile_has_role(arn) if {
 	some p in input.iam_instance_profiles
 	p.Arn == arn
-	count(p.Roles) > 0
+	names_a_role(p.Roles)
 }
 
 region_has_active_analyzer(r) if {
@@ -523,11 +618,7 @@ source_arn_ok(r, s) if {
 	}
 }
 
-strength_on(v) if {
-	is_string(v)
-	upper(v) != "NONE"
-	trim_space(v) != ""
-}
+strength_on(v) if upper(v) in {"LOW", "MEDIUM", "HIGH"}
 
 harmful_types := {"HATE", "INSULTS", "SEXUAL", "VIOLENCE", "MISCONDUCT"}
 
@@ -591,7 +682,7 @@ default_endpoint_policy(e) if {
 	some s in statements(e.PolicyDocument)
 	stmt_effect(s, "Allow")
 	principal_any(s)
-	"*" in as_list(object.get(s, "Action", []))
+	every_action(s)
 }
 
 endpoint_policy_restricted(e) if {
@@ -600,8 +691,14 @@ endpoint_policy_restricted(e) if {
 }
 
 job_vpc_ok(j) if {
-	count(j.vpcConfig.subnetIds) > 0
-	count(j.vpcConfig.securityGroupIds) > 0
+	names(j.vpcConfig.subnetIds)
+	names(j.vpcConfig.securityGroupIds)
+}
+
+# A list that holds at least one name, and nothing that is not a name.
+names(v) if {
+	readable("texts", v)
+	count(v) > 0
 }
 
 explicit_tables(s) := [t |
@@ -623,18 +720,13 @@ subnet_tables(s) := explicit_tables(s) if count(explicit_tables(s)) > 0
 
 subnet_tables(s) := main_tables(s) if count(explicit_tables(s)) == 0
 
-dest_default(r) if r.DestinationCidrBlock == "0.0.0.0/0"
-
-dest_default(r) if r.DestinationIpv6CidrBlock == "::/0"
-
 out_target(r) if startswith(object.get(r, "GatewayId", ""), "igw-")
 
 out_target(r) if startswith(object.get(r, "NatGatewayId", ""), "nat-")
 
 default_route_out(t) if {
-	some r in t.Routes
-	dest_default(r)
-	out_target(r)
+	some field in ["DestinationCidrBlock", "DestinationIpv6CidrBlock"]
+	whole_space([r[field] | some r in t.Routes; out_target(r)])
 }
 
 kb_collection_name(kb) := c.name if {
@@ -668,8 +760,8 @@ private_bedrock_rule(n) if {
 }
 
 model_vpc_ok(m) if {
-	count(m.VpcConfig.SecurityGroupIds) > 0
-	count(m.VpcConfig.Subnets) > 0
+	names(m.VpcConfig.SecurityGroupIds)
+	names(m.VpcConfig.Subnets)
 }
 
 pw_min_length_ok if {
@@ -733,4 +825,257 @@ _messages contains sprintf("%s: %s — evidence invalid — input.%s%s must be a
 	path[count(path) - 1] == property
 	not is_null(value)
 	type_name(value) != type
+}
+
+# ── readable rows ─────────────────────────────────────────────────────────────────────
+# A row or a nested entry the checks cannot read is a finding, never skipped: the checks above iterate what they can
+# read, so a null, a text or an empty object in a list would otherwise leave no trace. A field the AWS API leaves out
+# (an IPv6 entry has no CidrBlock, a protocol -1 entry has no PortRange) may be absent; a field it always returns is
+# required.
+_absent := "\u0000absent"
+
+# Inventories that list names; every other list holds one object per resource.
+_name_lists := {"bedrock_regions", "bedrock_resource_types_in_use", "bedrock_modalities_in_use"}
+
+_row_type(k) := "text" if k in _name_lists
+
+_row_type(k) := "record" if not k in _name_lists
+
+# [inventory, recommendations, path in the row, type, always returned]
+_row_fields := [
+	["regions", ["2.18", "4.3", "5.16", "6.1.1"], ["RegionName"], "text", true],
+	["credential_report", ["2.10"], ["mfa_active"], "flag", true],
+	["credential_report", ["2.11", "2.12"], ["access_key_1_active"], "flag", false],
+	["credential_report", ["2.11", "2.12"], ["access_key_2_active"], "flag", false],
+	["kms_keys", ["4.6"], ["KeySpec"], "key spec", false],
+	["iam_policies", ["2.14"], ["DefaultVersionDocument"], "identity policy", false],
+	["iam_roles", ["7.1.5"], ["AssumeRolePolicyDocument"], "trust policy", false],
+	["route_tables", ["7.5.2"], ["Routes"], "routes", true],
+	["route_tables", ["7.5.2"], ["Associations"], "records", true],
+	["bedrock_endpoint_requirements", ["7.5.1"], ["vpc_id"], "text", true],
+	["bedrock_endpoint_requirements", ["7.5.1"], ["service_name"], "text", true],
+	["vpc_endpoints", ["7.5.1"], ["PolicyDocument"], "endpoint policy", false],
+	["cloudtrail_trails", ["4.8", "4.9", "7.4.1"], ["event_selectors", "AdvancedEventSelectors"], "advanced selectors", false],
+]
+
+# [inventory, recommendations, list in the row, field of its entries, type, always returned]
+_entry_fields := [
+	["security_groups", ["6.1.2", "6.3"], "IpPermissions", "IpRanges", "IPv4 ranges", true],
+	["security_groups", ["6.1.2", "6.4"], "IpPermissions", "Ipv6Ranges", "IPv6 ranges", true],
+	["network_acls", ["6.2"], "Entries", "RuleAction", "allow or deny", true],
+	["network_acls", ["6.2"], "Entries", "Protocol", "protocol", true],
+	["network_acls", ["6.2"], "Entries", "CidrBlock", "address range", false],
+]
+
+_unread contains [id, problem[0], problem[1]] if {
+	some [k, ids, path, type, required] in _row_fields
+	some i, row in input[k]
+	is_object(row)
+	problem := _why_unread(sprintf("%s[%d].%s", [k, i, concat(".", path)]), type, object.get(row, path, _absent), required)
+	some id in ids
+}
+
+_unread contains [id, problem[0], problem[1]] if {
+	some [k, ids, list, field, type, required] in _entry_fields
+	some i, row in input[k]
+	some j, entry in row[list]
+	is_object(entry)
+	problem := _why_unread(sprintf("%s[%d].%s[%d].%s", [k, i, list, j, field]), type, object.get(entry, field, _absent), required)
+	some id in ids
+}
+
+# inventory -> the recommendations that read it
+_readers[k] contains id if {
+	some id, keys in evidence
+	some k in keys
+	not k in _object_keys
+}
+
+_unread contains [id, problem[0], problem[1]] if {
+	some k, ids in _readers
+	some i, row in input[k]
+	problem := _why_unread(sprintf("%s[%d]", [k, i]), _row_type(k), row, true)
+	some id in ids
+}
+
+# The entries whose own source or destination is what a check compares.
+_unread contains [id, problem[0], problem[1]] if {
+	some i, acl in input.network_acls
+	some j, e in acl.Entries
+	not has_str(e, "CidrBlock")
+	not has_str(e, "Ipv6CidrBlock")
+	problem := _why_unread(sprintf("network_acls[%d].Entries[%d].CidrBlock (or Ipv6CidrBlock)", [i, j]), "address range", _absent, true)
+	some id in ["6.2"]
+}
+
+_unread contains [id, problem[0], problem[1]] if {
+	some i, acl in input.network_acls
+	some j, e in acl.Entries
+	proto_norm(e.Protocol) in {"6", "17"}
+	problem := _why_unread(sprintf("network_acls[%d].Entries[%d].PortRange", [i, j]), "object", object.get(e, "PortRange", _absent), true)
+	some id in ["6.2"]
+}
+
+# [recommendation, "missing" or "invalid", what]: the values themselves stay out of the set, they can be whole documents
+_why_unread(label, _, value, true) := ["missing", sprintf("input.%s not collected", [label])] if value == _absent
+
+_why_unread(label, type, value, _) := ["invalid", sprintf("input.%s cannot be read as %s (got %s)", [label, _type_text[type], type_name(value)])] if {
+	value != _absent
+	not readable(type, value)
+}
+
+_messages contains sprintf("%s: evidence missing — %s", [id, what]) if {
+	some [id, "missing", what] in _unread
+	_in_scope(id)
+}
+
+_messages contains sprintf("%s: %s — evidence invalid — %s", [id, recommendations[id].title, what]) if {
+	some [id, "invalid", what] in _unread
+	_in_scope(id)
+}
+
+_type_text := {
+	"key spec": "a key spec of the KMS API", "text": "a name", "texts": "a list of names", "flag": "true or false", "object": "an object",
+	"record": "a resource object", "records": "a list of objects", "identity policy": "a policy document",
+	"trust policy": "a policy document", "endpoint policy": "a policy document", "routes": "a list of routes with a destination and a target",
+	"advanced selectors": "a list of selectors with named fields", "IPv4 ranges": "a list of IPv4 ranges",
+	"IPv6 ranges": "a list of IPv6 ranges", "allow or deny": "allow or deny", "protocol": "a protocol number",
+	"address range": "an address range",
+}
+
+readable("text", v) if nonempty(v)
+
+readable("texts", v) if {
+	is_array(v)
+	every x in v {
+		nonempty(x)
+	}
+}
+
+readable("flag", v) if credential_flag_valid(v)
+
+readable("key spec", v) if regex.match(`^(SYMMETRIC_DEFAULT|SM2|(RSA|ECC|HMAC|ML_DSA|ML_KEM)_[A-Z0-9_]+)$`, v)
+
+readable("object", v) if is_object(v)
+
+readable("record", v) if _record(v)
+
+readable("records", v) if {
+	is_array(v)
+	every x in v {
+		_record(x)
+	}
+}
+
+readable("identity policy", v) if _policy_readable(v, {"Resource", "NotResource"})
+
+readable("trust policy", v) if _policy_readable(v, {"Principal", "NotPrincipal"})
+
+readable("endpoint policy", v) if {
+	_policy_readable(v, {"Principal", "NotPrincipal"})
+	_policy_readable(v, {"Resource", "NotResource"})
+}
+
+readable("routes", v) if {
+	is_array(v)
+	count(v) > 0
+	every r in v {
+		some destination in ["DestinationCidrBlock", "DestinationIpv6CidrBlock", "DestinationPrefixListId"]
+		has_str(r, destination)
+		_route_target(r)
+	}
+}
+
+readable("advanced selectors", v) if {
+	is_array(v)
+	every sel in v {
+		is_array(sel.FieldSelectors)
+		every fs in sel.FieldSelectors {
+			nonempty(fs.Field)
+		}
+	}
+}
+
+readable("IPv4 ranges", v) if {
+	is_array(v)
+	every r in v {
+		_address_range(r.CidrIp)
+	}
+}
+
+readable("IPv6 ranges", v) if {
+	is_array(v)
+	every r in v {
+		_address_range(r.CidrIpv6)
+	}
+}
+
+readable("allow or deny", v) if lower(v) in {"allow", "deny"}
+
+readable("protocol", v) if ec2_protocol_known(v)
+
+readable("address range", v) if _address_range(v)
+
+_address_range(v) if canonical_range(v)
+
+_record(x) if {
+	is_object(x)
+	some v in x
+	v != null
+}
+
+# Where a route sends its traffic; the API returns the one target field that applies.
+_route_target(r) if {
+	some k, v in r
+	not startswith(k, "Destination")
+	not k in {"Origin", "State"}
+	nonempty(v)
+}
+
+# IAM JSON policy grammar (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html): Statement is
+# one statement or a list; each has an Effect, an Action or NotAction, and the block the policy type calls for. An action,
+# a resource or a principal is one text or a list of texts. A statement outside that grammar cannot be shown to grant
+# nothing.
+_policy_readable(d, blocks) if {
+	object.get(doc(d), "Statement", null) != null
+	count(statements(d)) > 0
+	every s in statements(d) {
+		_statement_readable(s, blocks)
+	}
+}
+
+# A document that is not one at all is reported by the recommendation that reads it.
+_policy_readable(d, _) if not doc(d)
+
+_statement_readable(s, blocks) if {
+	lower(s.Effect) in {"allow", "deny"}
+	some a in ["Action", "NotAction"]
+	_values(s[a], `^(\*|[^:\s]+:\S+)$`)
+	some b in blocks
+	_block_readable(b, s[b])
+}
+
+_block_readable(b, v) if {
+	b in {"Resource", "NotResource"}
+	_values(v, `\S`)
+}
+
+_block_readable(b, "*") if b in {"Principal", "NotPrincipal"}
+
+_block_readable(b, v) if {
+	b in {"Principal", "NotPrincipal"}
+	is_object(v)
+	count(v) > 0
+	every who in v {
+		_values(who, `\S`)
+	}
+}
+
+_values(v, pattern) if {
+	xs := as_list(v)
+	count(xs) > 0
+	every x in xs {
+		is_string(x)
+		regex.match(pattern, x)
+	}
 }

@@ -84,3 +84,13 @@ test_string_evaluable_is_not_evaluable if {
 	"CIS 4.1.1: mailbox audit state not evaluable via Graph; verify tenant-wide setting via Exchange admin center" in vs
 	"CIS 4.1.1: evidence invalid — mailbox_audit_summary.evaluable is not a boolean (got string)" in vs
 }
+
+test_domain_row_that_cannot_be_read_is_a_finding if {
+	every row in [null, "contoso.com", {}, {"id": null}] {
+		r := data.cis_m365.exchange.compliance_report with input as json.patch(all_pass, [{"op": "replace", "path": "/verified_domains/0", "value": row}])
+		every id in ["4.5.1", "4.6.1", "4.7.1"] {
+			some v in r.violations
+			startswith(v, sprintf("CIS %s: evidence invalid", [id]))
+		}
+	}
+}

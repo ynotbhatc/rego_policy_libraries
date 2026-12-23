@@ -6,8 +6,8 @@
 #   source: cis
 #   domains: [cloud, oracle]
 #   coverage:
-#     checks: 66
-#     cited: 54
+#     checks: 72
+#     cited: 57
 #     expected: 54
 #     found: 54
 #     scope: module
@@ -34,11 +34,19 @@ package cis_oci.main
 #                                           api_keys[{age_days}], customer_secret_keys[{age_days}],
 #                                           auth_tokens[{age_days}], db_passwords[{age_days}],
 #                                           last_activity_days, active}
+#                                          the four credential lists come from one API call each per user
+#                                          (ListApiKeys, ListCustomerSecretKeys, ListAuthTokens,
+#                                          ListDbCredentials): send [] for a user who has none. A user without
+#                                          one of the lists is reported as not collected.
 #   input.oci.iam.policies[]             : {name, statements[]}
 #   input.oci.iam.dynamic_groups[]       : {name}
 #   input.oci.iam.compartments[]         : {name, root}
 #   input.oci.iam.root_compartment_resources[] : resources whose compartment is the root
 #   input.oci.network.security_lists[]   : {vcn, is_default, ingress[{source, protocol, port_min, port_max}]}
+#                                          protocol is the text OCI sends: "all" or the IANA number ("6");
+#                                          ports are left out only for a rule without a port range;
+#                                          source is the CIDR block, service label or NSG OCID OCI sends.
+#                                          The rules of one list are judged together, two lists are not
 #   input.oci.network.security_groups[]  : {ingress[{source, protocol, port_min, port_max}]}
 #   input.oci.network.subnets[]          : {flow_logs_enabled}
 #   input.oci.integration_instances[] / analytics_instances[] / autonomous_databases[] : {network_access}
@@ -65,14 +73,36 @@ compliant if {
 
 # ── helpers ──────────────────────────────────────────────────────────────────
 
-_internet(src) if src == "0.0.0.0/0"
+# The ranges together hold every IPv4 or every IPv6 address: the parsed prefix decides, not the text, so "0.0.0.0/00" and
+# the two halves "0.0.0.0/1" and "128.0.0.0/1" are as open as "0.0.0.0/0".
+# Each family is merged by itself: net.cidr_merge reads an IPv4 address as ::ffff:a.b.c.d, so beside an IPv6 range that
+# holds those addresses ("::/1") "0.0.0.0/0" would be absorbed and lost.
+_whole_space(ranges) if {
+	some ipv6 in [true, false]
+	family := [r | some r in ranges; _mergeable(r); contains(r, ":") == ipv6]
+	some merged in net.cidr_merge(family)
+	endswith(merged, "/0")
+}
 
-_internet(src) if src == "::/0"
+# every IPv4 address, written as IPv6
+_whole_space(ranges) if {
+	some r in ranges
+	regex.match(`(?i)^[0:]+ffff:(0{1,4}:0{1,4}|0\.0\.0\.0|:)/0*9[0-6]$`, r)
+}
 
-# a rule opens `port` to the internet when its range covers the port (protocol "all" or tcp)
+# net.cidr_merge of OPA 1.10 panics on IPv4-mapped IPv6 ranges: none of the reserved ranges below ::/80 is handed to it
+_mergeable(r) if {
+	net.cidr_is_valid(r)
+	not regex.match(`^[0:]*:.*/0*([89][0-9]|1[0-9][0-9])$`, r)
+}
+
+# The rules of one list open `port` to the internet when the sources of those that cover it are together every address.
+_list_opens(rules, port) if _whole_space([r.source | some r in rules; _opens(r, port)])
+
+# a rule covers the port when its range does (protocol "all" or tcp; OCI sends "all" or the IANA
+# protocol number, a converted export may carry the name in any case)
 _opens(rule, port) if {
-	_internet(rule.source)
-	rule.protocol in {"all", "6", "tcp", "TCP"}
+	lower(rule.protocol) in {"all", "6", "tcp"}
 	_covers(rule, port)
 }
 
@@ -107,6 +137,11 @@ _notified(types) if {
 	}
 }
 
+# the user a finding is about; a user sent without a name is still reported
+_who(u) := u.name if _has_text(u, "name")
+
+_who(u) := "user name not collected" if not _has_text(u, "name")
+
 _rotated(keys, days) if {
 	every k in keys {
 		is_number(k.age_days)
@@ -116,8 +151,8 @@ _rotated(keys, days) if {
 
 _all_cmk(items) if {
 	every i in items {
-		object.get(i, "kms_key_id", "") != ""
-		i.kms_key_id != null
+		is_string(i.kms_key_id)
+		trim_space(i.kms_key_id) != ""
 	}
 }
 
@@ -178,39 +213,39 @@ violations contains "1.6: checked condition — IAM password policy prevents pas
 	not input.oci.iam.password_policy.reuse_prevented == true
 }
 
-violations contains sprintf("1.7: MFA must be turned on for all users with a console password (%s)", [u.name]) if {
+violations contains sprintf("1.7: MFA must be turned on for all users with a console password (%s)", [_who(u)]) if {
 	some u in input.oci.iam.users
 	u.console_password == true
 	not u.mfa_enabled == true
 }
 
-violations contains sprintf("1.8: checked condition — user API keys rotate within 90 days (%s)", [u.name]) if {
+violations contains sprintf("1.8: checked condition — user API keys rotate within 90 days (%s)", [_who(u)]) if {
 	some u in input.oci.iam.users
 	not _rotated(object.get(u, "api_keys", []), 90)
 }
 
-violations contains sprintf("1.9: checked condition — user customer secret keys rotate within 90 days (%s)", [u.name]) if {
+violations contains sprintf("1.9: checked condition — user customer secret keys rotate within 90 days (%s)", [_who(u)]) if {
 	some u in input.oci.iam.users
 	not _rotated(object.get(u, "customer_secret_keys", []), 90)
 }
 
-violations contains sprintf("1.10: checked condition — user auth tokens rotate within 90 days (%s)", [u.name]) if {
+violations contains sprintf("1.10: checked condition — user auth tokens rotate within 90 days (%s)", [_who(u)]) if {
 	some u in input.oci.iam.users
 	not _rotated(object.get(u, "auth_tokens", []), 90)
 }
 
-violations contains sprintf("1.11: checked condition — user IAM Database Passwords rotate within 90 days (%s)", [u.name]) if {
+violations contains sprintf("1.11: checked condition — user IAM Database Passwords rotate within 90 days (%s)", [_who(u)]) if {
 	some u in input.oci.iam.users
 	not _rotated(object.get(u, "db_passwords", []), 90)
 }
 
-violations contains sprintf("1.12: API keys must be not created for tenancy administrator users (%s)", [u.name]) if {
+violations contains sprintf("1.12: API keys must be not created for tenancy administrator users (%s)", [_who(u)]) if {
 	some u in input.oci.iam.users
 	u.is_tenancy_admin == true
 	count(object.get(u, "api_keys", [])) > 0
 }
 
-violations contains sprintf("1.13: all OCI IAM local user accounts must have a valid and current email address (%s)", [u.name]) if {
+violations contains sprintf("1.13: all OCI IAM local user accounts must have a valid and current email address (%s)", [_who(u)]) if {
 	some u in input.oci.iam.users
 	not regex.match(`^[^@\s]+@[^@\s]+\.[^@\s]+$`, object.get(u, "email", ""))
 }
@@ -227,13 +262,13 @@ violations contains "1.15: checked condition — storage service-level admins ca
 	not contains(lower(s), "request.permission")
 }
 
-violations contains sprintf("1.16: OCI IAM credentials unused for 45 days or more must be turned off (%s)", [u.name]) if {
+violations contains sprintf("1.16: OCI IAM credentials unused for 45 days or more must be turned off (%s)", [_who(u)]) if {
 	some u in input.oci.iam.users
 	u.active == true
 	not _at_most(object.get(u, "last_activity_days", null), 44)
 }
 
-violations contains sprintf("1.17: there must be only one active API Key for any single OCI IAM user (%s)", [u.name]) if {
+violations contains sprintf("1.17: there must be only one active API Key for any single OCI IAM user (%s)", [_who(u)]) if {
 	some u in input.oci.iam.users
 	count(object.get(u, "api_keys", [])) > 1
 }
@@ -242,33 +277,29 @@ violations contains sprintf("1.17: there must be only one active API Key for any
 
 violations contains "2.1: checked condition — no security lists allow ingress from 0.0.0.0/0 to port 22" if {
 	some sl in input.oci.network.security_lists
-	some r in sl.ingress
-	_opens(r, 22)
+	_list_opens(sl.ingress, 22)
 }
 
 violations contains "2.2: checked condition — no security lists allow ingress from 0.0.0.0/0 to port 3389" if {
 	some sl in input.oci.network.security_lists
-	some r in sl.ingress
-	_opens(r, 3389)
+	_list_opens(sl.ingress, 3389)
 }
 
 violations contains "2.3: checked condition — no network security groups allow ingress from 0.0.0.0/0 to port 22" if {
 	some g in input.oci.network.security_groups
-	some r in g.ingress
-	_opens(r, 22)
+	_list_opens(g.ingress, 22)
 }
 
 violations contains "2.4: checked condition — no network security groups allow ingress from 0.0.0.0/0 to port 3389" if {
 	some g in input.oci.network.security_groups
-	some r in g.ingress
-	_opens(r, 3389)
+	_list_opens(g.ingress, 3389)
 }
 
 violations contains sprintf("2.5: checked condition — the default security list of every VCN restricts all traffic except ICMP (%s)", [object.get(sl, "vcn", "vcn not collected")]) if {
 	some sl in input.oci.network.security_lists
 	sl.is_default == true
 	some r in sl.ingress
-	not object.get(r, "protocol", "all") in {"1", "icmp", "ICMP", "58", "icmpv6"}
+	not _icmp(r)
 }
 
 violations contains "2.6: Oracle Integration Cloud (OIC) access must be restricted to allowed sources" if {
@@ -285,6 +316,8 @@ violations contains "2.8: Oracle Autonomous Shared Databases (ADB) access must b
 	some d in input.oci.autonomous_databases
 	d.network_access == "public"
 }
+
+_icmp(rule) if lower(rule.protocol) in {"1", "icmp", "58", "icmpv6"}
 
 # ── Section 3: Compute ───────────────────────────────────────────────────────
 
@@ -468,31 +501,42 @@ violations contains sprintf("%s: oci.%s is not a list (got %s)", [id, path, type
 	not is_array(_fact(path))
 }
 
-# an entry that says nothing (null, a boolean, an object without a value) is no evidence about the resource it stands for
-_entry_readable(item) if {
+# an entry that says nothing (null, a boolean, a text in place of an object, an object without a value) is no evidence about the resource it stands for
+_entry_readable(_, item) if {
 	is_object(item)
 	some value in item
 	value != null
 }
 
-_entry_readable(item) if {
+# Only these two lists may name their entries with a text; the rules of every other list read the entry's fields
+_text_lists := {"tagging.default_tags", "iam.root_compartment_resources"}
+
+_entry_readable(path, item) if {
+	path in _text_lists
 	is_string(item)
-	item != ""
+	trim_space(item) != ""
 }
 
-violations contains sprintf("%s: evidence missing: oci.%s[%d] holds no value", [id, path, i]) if {
+violations contains sprintf("%s: evidence missing: oci.%s[%d] holds no value that can be read", [id, path, i]) if {
 	some path, ids in _lists
 	some id in ids
 	is_array(_fact(path))
 	some i, item in _fact(path)
-	not _entry_readable(item)
+	not _entry_readable(path, item)
 }
 
 # fields read from each item of a list: [recommendation, list, field, type, must be present]
 _fields := [
 	["1.7", "iam.users", "console_password", "boolean", true],
+	["1.8", "iam.users", "api_keys", "array", true],
+	["1.9", "iam.users", "customer_secret_keys", "array", true],
+	["1.10", "iam.users", "auth_tokens", "array", true],
+	["1.11", "iam.users", "db_passwords", "array", true],
+	["1.12", "iam.users", "api_keys", "array", true],
+	["1.17", "iam.users", "api_keys", "array", true],
 	["2.1", "network.security_lists", "ingress", "array", true],
 	["2.2", "network.security_lists", "ingress", "array", true],
+	["2.5", "network.security_lists", "ingress", "array", true],
 	["2.3", "network.security_groups", "ingress", "array", true],
 	["2.4", "network.security_groups", "ingress", "array", true],
 	["1.1", "iam.policies", "statements", "array", true],
@@ -531,7 +575,7 @@ violations contains sprintf("%s: evidence missing: oci.%s[%d].%s not collected",
 violations contains sprintf("%s: evidence missing: oci.iam.policies[%d].statements[%d] is not text", [id, i, j]) if {
 	some i, policy in _fact("iam.policies")
 	some j, statement in policy.statements
-	not is_string(statement)
+	not _text(statement)
 	some id in _lists["iam.policies"]
 }
 
@@ -539,10 +583,64 @@ violations contains sprintf("%s: evidence missing: oci.iam.policies[%d].statemen
 violations contains sprintf("1.17: evidence missing: oci.iam.users[%d].api_keys[%d] holds no value", [i, j]) if {
 	some i, user in _fact("iam.users")
 	some j, key in user.api_keys
-	not _entry_readable(key)
+	not _entry_readable("iam.users.api_keys", key)
 }
 
-_has_text(rule, field) if is_string(rule[field])
+_text(value) if {
+	is_string(value)
+	trim_space(value) != ""
+}
+
+_has_text(rule, field) if _text(rule[field])
+
+# network_access is one of three words; another one cannot be read as "not public"
+_network_access := {"integration_instances": "2.6", "analytics_instances": "2.7", "autonomous_databases": "2.8"}
+
+violations contains sprintf("%s: oci.%s[%d].network_access is not private, allowlist or public (got %q)", [id, path, i, value]) if {
+	some path, id in _network_access
+	some i, item in _fact(path)
+	value := item.network_access
+	is_string(value)
+	not value in {"private", "allowlist", "public"}
+}
+
+# the protocol is "all" or an IANA protocol number as text (OCI IngressSecurityRule); the names of the four protocols
+# OCI lets a rule name are read as well. Any other text cannot be shown to leave the port closed.
+_protocol_known(protocol) if lower(protocol) in {"all", "icmp", "icmpv6", "tcp", "udp"}
+
+_protocol_known(protocol) if regex.match(`^(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$`, protocol)
+
+violations contains sprintf("%s: oci.%s[%d].ingress[%d].protocol is not \"all\" or a protocol number (got %q)", [id, path, i, j, rule.protocol]) if {
+	some path, ids in _ingress_lists
+	some id in ids
+	some i, item in _fact(path)
+	some j, rule in item.ingress
+	_has_text(rule, "protocol")
+	not _protocol_known(rule.protocol)
+}
+
+# A source is a CIDR block, the label of an Oracle service ("all-phx-services-in-oracle-services-network") or the OCID of a
+# network security group. "any", "Internet" or "0.0.0.0" is none of them and cannot be shown to be closed.
+_source_known(source) if _canonical_range(source)
+
+_source_known(source) if regex.match(`^(all|oci)(-[a-z0-9]+){2,}$`, source)
+
+_source_known(source) if regex.match(`^ocid1\.networksecuritygroup\.\S+$`, source)
+
+_canonical_range(r) if {
+	net.cidr_is_valid(r)
+	regex.match(`/(0|[1-9][0-9]*)$`, r)
+	not regex.match(`(?i)^[0:]+ffff[:/]`, r)
+}
+
+violations contains sprintf("%s: oci.%s[%d].ingress[%d].source is not a CIDR block, a service label or a network security group (got %q)", [id, path, i, j, rule.source]) if {
+	some path, ids in _ingress_lists
+	some id in ids
+	some i, item in _fact(path)
+	some j, rule in item.ingress
+	_has_text(rule, "source")
+	not _source_known(rule.source)
+}
 
 # An ingress rule is judged by its source and protocol. A rule that lacks either, or carries it as something
 # other than text, cannot be read as "not open to the internet": it is a finding under the recommendation that

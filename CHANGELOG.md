@@ -50,6 +50,31 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **A report that is not compliant states at least one failed control** (ENS, GLBA, ISO 27017, ISO 27018, OWASP ASVS,
   GovRAMP, TX-RAMP).
 
+### Changed — read first: the CIS cloud, container and SaaS modules report evidence they cannot read
+
+Modules: AWS, Azure, Google Cloud, OCI, EKS, AKS, Docker, Kubernetes, OpenShift, Microsoft 365, the Pod Security Standards and
+the supply-chain substrate.
+
+- **A row, a nested list or a policy document that cannot be read is a finding.** It was skipped, and the control passed.
+- **"Open to the world" is judged on the address space.** `0.0.0.0/1` with `128.0.0.0/1`, `/00`, and rules that are open only
+  together (one AWS security group, one Azure network security group, Google firewall rules for the same instances) are found.
+- **A word the provider does not use** in a rule, key purpose, protocol or source is a finding.
+- **CIS Docker:** `no-new-privileges=0` and every other false or unknown spelling fails (5.26); a daemon host without a scheme
+  counts as TCP (2.8).
+- **CIS Azure 7.2.4:** a bot-rule override without a state, or without rules, counts as disabled.
+- **CIS AKS:** node pool and API server settings are read under every spelling of the key; spellings that disagree fail.
+- **CIS AWS IAM 1.3** (`cis.aws.iam`): a user without an active credential passes. A credential that was never used is judged by
+  the user's creation date.
+- **What collectors must send** (the module headers have the full list):
+  - AWS: `active_access_keys` per user, or an empty `iam_access_keys`; `created_date` for a user who never signed in; both
+    `IpRanges` and `Ipv6Ranges`; `PortRange` for TCP and UDP ACL entries.
+  - Azure: `sslProfiles` (an empty list when none) and `servicePrincipalType`.
+  - Google Cloud: role and members per binding; a source per ingress rule, and `network`, `targetTags` and
+    `targetServiceAccounts`; `networkInterfaces`; `defaultKeySpecs` on signed zones; `access` per dataset.
+  - OCI: the four credential lists per user, empty when none.
+  - EKS: `metadata.namespace`, `kind` and `containers`. Kubernetes: the etcd `--data-dir` flag, and `path` on every file entry.
+  - Docker: the HostConfig lists, mount `Source` and `Propagation`, and the registry configuration.
+
 ### Changed — read first: the enforcement gates deny what they cannot read
 
 - **`sentinel.terraform` and `sentinel.ansible` answered "allow" when called without an input document**, and for null, a

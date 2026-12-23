@@ -1953,7 +1953,7 @@
      },
      {
       "id": "cis_oci-cis_oci.main-4",
-      "title": "%s: evidence missing: oci.%s[%d] holds no value",
+      "title": "%s: evidence missing: oci.%s[%d] holds no value that can be read",
       "props": [
        {
         "name": "label",
@@ -1979,7 +1979,7 @@
        {
         "id": "cis_oci-cis_oci.main-4_stmt",
         "name": "statement",
-        "prose": "%s: evidence missing: oci.%s[%d] holds no value"
+        "prose": "%s: evidence missing: oci.%s[%d] holds no value that can be read"
        }
       ],
       "class": "security"
@@ -2051,8 +2051,107 @@
       "class": "security"
      },
      {
+      "id": "cis_oci-analytics_instances",
+      "title": "2.7",
+      "props": [
+       {
+        "name": "label",
+        "value": "analytics_instances"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "analytics_instances"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oci.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c0a534b-9cc6-5b32-a8f9-8dfe218d3f93",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_oci-analytics_instances_stmt",
+        "name": "statement",
+        "prose": "2.7"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_oci-autonomous_databases",
+      "title": "2.8",
+      "props": [
+       {
+        "name": "label",
+        "value": "autonomous_databases"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "autonomous_databases"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oci.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c0a534b-9cc6-5b32-a8f9-8dfe218d3f93",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_oci-autonomous_databases_stmt",
+        "name": "statement",
+        "prose": "2.8"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_oci-integration_instances",
+      "title": "2.6",
+      "props": [
+       {
+        "name": "label",
+        "value": "integration_instances"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "integration_instances"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oci.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c0a534b-9cc6-5b32-a8f9-8dfe218d3f93",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_oci-integration_instances_stmt",
+        "name": "statement",
+        "prose": "2.6"
+       }
+      ],
+      "class": "security"
+     },
+     {
       "id": "cis_oci-cis_oci.main-7",
-      "title": "%s: evidence missing: oci.%s[%d].ingress[%d].%s not collected as text",
+      "title": "%s: oci.%s[%d].network_access is not private, allowlist or public (got %q)",
       "props": [
        {
         "name": "label",
@@ -2078,14 +2177,14 @@
        {
         "id": "cis_oci-cis_oci.main-7_stmt",
         "name": "statement",
-        "prose": "%s: evidence missing: oci.%s[%d].ingress[%d].%s not collected as text"
+        "prose": "%s: oci.%s[%d].network_access is not private, allowlist or public (got %q)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_oci-cis_oci.main-8",
-      "title": "%s: oci.%s[%d].%s is not a %s (got %s)",
+      "title": "%s: oci.%s[%d].ingress[%d].protocol is not \"all\" or a protocol number (got %q)",
       "props": [
        {
         "name": "label",
@@ -2111,14 +2210,14 @@
        {
         "id": "cis_oci-cis_oci.main-8_stmt",
         "name": "statement",
-        "prose": "%s: oci.%s[%d].%s is not a %s (got %s)"
+        "prose": "%s: oci.%s[%d].ingress[%d].protocol is not \"all\" or a protocol number (got %q)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_oci-cis_oci.main-9",
-      "title": "%s: evidence missing: oci.iam.password_policy.%s not collected",
+      "title": "%s: oci.%s[%d].ingress[%d].source is not a CIDR block, a service label or a network security group (got %q)",
       "props": [
        {
         "name": "label",
@@ -2144,14 +2243,14 @@
        {
         "id": "cis_oci-cis_oci.main-9_stmt",
         "name": "statement",
-        "prose": "%s: evidence missing: oci.iam.password_policy.%s not collected"
+        "prose": "%s: oci.%s[%d].ingress[%d].source is not a CIDR block, a service label or a network security group (got %q)"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_oci-cis_oci.main-10",
-      "title": "%s: oci.iam.password_policy.%s is not a %s (got %s)",
+      "title": "%s: evidence missing: oci.%s[%d].ingress[%d].%s not collected as text",
       "props": [
        {
         "name": "label",
@@ -2177,14 +2276,14 @@
        {
         "id": "cis_oci-cis_oci.main-10_stmt",
         "name": "statement",
-        "prose": "%s: oci.iam.password_policy.%s is not a %s (got %s)"
+        "prose": "%s: evidence missing: oci.%s[%d].ingress[%d].%s not collected as text"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_oci-cis_oci.main-11",
-      "title": "%s: oci.%s[%d].ingress[%d].%s is not a number (got %s)",
+      "title": "%s: oci.%s[%d].%s is not a %s (got %s)",
       "props": [
        {
         "name": "label",
@@ -2209,6 +2308,105 @@
       "parts": [
        {
         "id": "cis_oci-cis_oci.main-11_stmt",
+        "name": "statement",
+        "prose": "%s: oci.%s[%d].%s is not a %s (got %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_oci-cis_oci.main-12",
+      "title": "%s: evidence missing: oci.iam.password_policy.%s not collected",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_oci.main#12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_oci.main#12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oci.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c0a534b-9cc6-5b32-a8f9-8dfe218d3f93",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_oci-cis_oci.main-12_stmt",
+        "name": "statement",
+        "prose": "%s: evidence missing: oci.iam.password_policy.%s not collected"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_oci-cis_oci.main-13",
+      "title": "%s: oci.iam.password_policy.%s is not a %s (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_oci.main#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_oci.main#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oci.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c0a534b-9cc6-5b32-a8f9-8dfe218d3f93",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_oci-cis_oci.main-13_stmt",
+        "name": "statement",
+        "prose": "%s: oci.iam.password_policy.%s is not a %s (got %s)"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_oci-cis_oci.main-14",
+      "title": "%s: oci.%s[%d].ingress[%d].%s is not a number (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_oci.main#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_oci.main#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_oci.main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#7c0a534b-9cc6-5b32-a8f9-8dfe218d3f93",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_oci-cis_oci.main-14_stmt",
         "name": "statement",
         "prose": "%s: oci.%s[%d].ingress[%d].%s is not a number (got %s)"
        }
