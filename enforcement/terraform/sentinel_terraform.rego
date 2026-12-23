@@ -123,6 +123,9 @@ _change_problem(change) := "is not an object" if {
 	not is_string(object.get(change, "type", null))
 } else := "has no change.actions list" if {
 	not _actions_ok(change)
+} else := sprintf("has an action Terraform does not write (one of %v)", [concat(", ", sort(_plan_actions))]) if {
+	some a in change.change.actions
+	not a in _plan_actions
 } else := "has no change.after object" if {
 	# every action other than a pure delete or no-op / read carries the proposed state in change.after
 	some action in change.change.actions
@@ -132,6 +135,9 @@ _change_problem(change) := "is not an object" if {
 	"after_unknown" in object.keys(change.change)
 	not is_object(change.change.after_unknown)
 }
+
+# the actions of a resource change in Terraform's JSON plan (a replace is ["delete", "create"] or the reverse)
+_plan_actions := {"no-op", "create", "read", "update", "delete", "forget"}
 
 _actions_ok(change) if {
 	actions := object.get(change, ["change", "actions"], null)

@@ -180,3 +180,24 @@ test_every_leaf_null_is_denied_not_an_error if {
 	inp := {"format_version": null, "resource_changes": [{"address": null, "type": null, "change": {"actions": [null], "after": {"tags": {"Owner": null}, "ingress": [{"cidr_blocks": [null], "from_port": null, "to_port": null}]}}}]}
 	_denied(inp)
 }
+
+# 2026-12-23: an action Terraform does not write ("", "banana", "replace") is a malformed change, as an action that is
+# not text already was. The actions Terraform writes, a replace in either order included, are read as before.
+test_action_terraform_does_not_write_is_malformed if {
+	every bad in ["", "banana", "replace", "Create"] {
+		plan := json.patch(good_plan, [{"op": "replace", "path": "/resource_changes/0/change/actions/0", "value": bad}])
+		r := main.compliance_report with input as plan
+		r.compliant == false
+		"SENTINEL-TF-000: Malformed plan: resource_changes[0] has an action Terraform does not write (one of create, delete, forget, no-op, read, update)" in gate.violations with input as plan
+	}
+}
+
+test_actions_terraform_writes_are_read if {
+	every actions in [["create"], ["delete", "create"], ["create", "delete"], ["update"], ["no-op"]] {
+		plan := json.patch(good_plan, [{"op": "replace", "path": "/resource_changes/0/change/actions", "value": actions}])
+		vs := gate.violations with input as plan
+		every v in vs {
+			not startswith(v, "SENTINEL-TF-000")
+		}
+	}
+}
