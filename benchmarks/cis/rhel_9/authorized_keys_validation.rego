@@ -197,6 +197,36 @@ violations contains msg if {
 	)
 }
 
+# The key type decides which strength rule applies (RSA bits, deprecated DSA / P-192). A type that is not an
+# OpenSSH public key type cannot be judged, so it is a finding rather than a key that no strength rule reads.
+_ssh_key_types := {
+	"ssh-rsa", "ssh-ed25519", "ssh-dss", "ssh-dsa", "ecdsa-sha2-nistp192", "ecdsa-sha2-nistp256",
+	"ecdsa-sha2-nistp384", "ecdsa-sha2-nistp521", "sk-ssh-ed25519@openssh.com", "sk-ecdsa-sha2-nistp256@openssh.com",
+}
+
+known_ssh_key_type(t) if t in _ssh_key_types
+
+# an OpenSSH certificate of a known key type: ssh-rsa-cert-v01@openssh.com, sk-ssh-ed25519-cert-v01@openssh.com
+known_ssh_key_type(t) if {
+	endswith(t, "-cert-v01@openssh.com")
+	base := trim_suffix(t, "-cert-v01@openssh.com")
+	some k in {base, concat("", [base, "@openssh.com"])}
+	k in _ssh_key_types
+}
+
+violations contains msg if {
+	some entry in input.authorized_keys.files
+	some key in entry.keys
+	t := key.type
+	is_string(t)
+	trim_space(t) != ""
+	not known_ssh_key_type(t)
+	msg := sprintf(
+		"NIST SC-13: evidence invalid — %v holds a key of type %s, which is not an OpenSSH key type (user: %v): its strength cannot be judged",
+		[object.get(entry, "path", "unknown"), json.marshal(t), object.get(entry, "user", "unknown")],
+	)
+}
+
 # RSA keys below 2048 bits do not meet NIST SP 800-131A minimum
 violations contains msg if {
 	some entry in input.authorized_keys.files

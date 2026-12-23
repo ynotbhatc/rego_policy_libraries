@@ -66,7 +66,7 @@ default compliant := false
 
 sensitive_mountpoint(mp) if {
 	sensitive := {"/var", "/var/log", "/var/log/audit", "/home", "/tmp"}
-	sensitive[mp]
+	sensitive[trim_right(mp, "/")]
 }
 
 weak_luks_cipher(cipher) if {
@@ -337,6 +337,18 @@ violations contains msg if {
 	some i, mount in _se.fstab_entries
 	not _text(object.get(mount, "mountpoint", null))
 	msg := sprintf("NIST SC-28: evidence missing — storage_encryption.fstab_entries[%d].mountpoint not collected", [i])
+}
+
+# fstab(5): the second field is the mount point, an absolute path, or "none" / "swap" for swap areas. Any other text
+# cannot be told from a sensitive file system, so it is a finding rather than a mount the check passes over.
+violations contains msg if {
+	_se.data_encryption_required
+	some i, mount in _se.fstab_entries
+	mp := object.get(mount, "mountpoint", null)
+	_text(mp)
+	not startswith(mp, "/")
+	not mp in {"none", "swap"}
+	msg := sprintf("NIST SC-28: evidence invalid — storage_encryption.fstab_entries[%d].mountpoint %s is not a mount point (an absolute path, none or swap)", [i, json.marshal(mp)])
 }
 
 violations contains msg if {
