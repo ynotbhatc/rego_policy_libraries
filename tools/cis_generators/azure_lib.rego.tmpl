@@ -799,20 +799,26 @@ contact_notifies_owners(c) if {
 contact_alert_severity_set(c) if {
 	a := p(c, "alertNotifications")
 	lower(a.state) == "on"
-	nonempty(a.minimalSeverity)
+	_alert_severity(a.minimalSeverity)
 }
 
 contact_alert_severity_set(c) if {
 	some s in p(c, "notificationsSources")
 	lower(s.sourceType) == "alert"
-	nonempty(s.minimalSeverity)
+	_alert_severity(s.minimalSeverity)
 }
 
 contact_attack_path_set(c) if {
 	some s in p(c, "notificationsSources")
 	lower(s.sourceType) == "attackpath"
-	nonempty(s.minimalRiskLevel)
+	_risk_level(s.minimalRiskLevel)
 }
+
+# the values the Security Contacts API defines (minimalSeverity: High, Medium, Low; minimalRiskLevel: Critical, High,
+# Medium, Low): any other word is not a severity, so the notification it stands in is not set
+_alert_severity(v) if lower(v) in {"high", "medium", "low"}
+
+_risk_level(v) if lower(v) in {"critical", "high", "medium", "low"}
 
 agentless_scanning_on if {
 	plan_standard("VirtualMachines")
