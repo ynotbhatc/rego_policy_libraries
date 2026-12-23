@@ -549,8 +549,24 @@ class LibraryTest(unittest.TestCase):
             with self.subTest(pkg):
                 have = ids(self.r.cases, pkg)
                 self.assertLessEqual(want, {c if c in want else c.split(":", 1)[0] + ":" + _tail(c, want) for c in have})
-                bare = ids(self.r.excused, pkg) - ids(self.r.failures, pkg)
+                bare = ids({k for k, why in self.r.excused.items() if not self.covered(k, why)}, pkg) - ids(self.r.failures, pkg)
                 self.assertFalse(want & bare)
+
+    # An update does not read prior_state (PC-004 is for replace and delete), so on the update fixtures of
+    # provider_change.main those cases are excused as scoped: the harness put the same damage into a delete or replace
+    # fixture, which refused it. That is the check H2 needed, made where the fact is read; a gate back in the state of
+    # bd70e8ff passes the damaged delete, the excuse does not apply, and the case is a failure (HoleTest proves it on a
+    # copy of that gate). Any other excuse, or one that names a fixture of another action, is still a bare excuse.
+    SCOPED = re.compile(r"^scoped: .* data\.enforcement\.provider\.tests\.fixtures\.(\S+) depends on it and fails this mutation$")
+
+    @classmethod
+    def covered(cls, key, why):
+        m = cls.SCOPED.match(why) if key[0] == "provider_change.main" else None
+        if not m:
+            return False
+        name, _, variant = m.group(1).partition("~")
+        action = variant or json.loads((ROOT / "enforcement/provider/tests/fixtures" / name / "input.json").read_text())["action"]
+        return action in ("delete", "replace")
 
 
 def _tail(case, want):
