@@ -65,7 +65,7 @@ readers_of(leaves) := {l[0]: ids |
 # derives it again for its shard and fails when it differs, so the table cannot drift from the modules. The mutation
 # tests read the table and evaluate only the section of the reading rule (test speed on OPA 1.10, 2026-12-23).
 # After a change to the rules, print the new table with
-#   opa eval -d benchmarks/stig/almalinux_9 -f json 'data.stig.almalinux_9.acceptance_r3.readers_of(data.stig.almalinux_9.acceptance_r3.num_leaves)'
+#   opa eval -d benchmarks/stig/almalinux_9 -f json --package stig.almalinux_9.acceptance_r3 'readers_of(num_leaves)'
 readers := {
 	"/auditd_config/freq": {["audit_logging", "ALMA-09-054690"]},
 	"/auditd_config/num_logs": {["audit_logging", "ALMA-09-054580"]},

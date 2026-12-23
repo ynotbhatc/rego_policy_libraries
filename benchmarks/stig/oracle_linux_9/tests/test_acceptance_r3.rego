@@ -65,7 +65,7 @@ readers_of(leaves) := {l[0]: ids |
 # derives it again for its shard and fails when it differs, so the table cannot drift from the modules. The mutation
 # tests read the table and evaluate only the section of the reading rule (test speed on OPA 1.10, 2026-12-23).
 # After a change to the rules, print the new table with
-#   opa eval -d benchmarks/stig/oracle_linux_9 -f json 'data.stig.oracle_linux_9.acceptance_r3.readers_of(data.stig.oracle_linux_9.acceptance_r3.num_leaves)'
+#   opa eval -d benchmarks/stig/oracle_linux_9 -f json --package stig.oracle_linux_9.acceptance_r3 'readers_of(num_leaves)'
 readers := {
 	"/crypto_policy_state/min_rsa_size": {["configuration_management", "OL09-00-000241"]},
 	"/faillock_conf/deny": {["account_auth", "OL09-00-003020"]},

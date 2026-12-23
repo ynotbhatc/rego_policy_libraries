@@ -65,7 +65,7 @@ readers_of(leaves) := {l[0]: ids |
 # derives it again for its shard and fails when it differs, so the table cannot drift from the modules. The mutation
 # tests read the table and evaluate only the section of the reading rule (test speed on OPA 1.10, 2026-12-23).
 # After a change to the rules, print the new table with
-#   opa eval -d benchmarks/stig/rhel_9 -f json 'data.stig.rhel_9.acceptance_r3.readers_of(data.stig.rhel_9.acceptance_r3.num_leaves)'
+#   opa eval -d benchmarks/stig/rhel_9 -f json --package stig.rhel_9.acceptance_r3 'readers_of(num_leaves)'
 readers := {
 	"/auditd_config/freq": {["audit_logging", "RHEL-09-653095"]},
 	"/chrony_conf/sources/0/maxpoll": {["services", "RHEL-09-252020"]},
