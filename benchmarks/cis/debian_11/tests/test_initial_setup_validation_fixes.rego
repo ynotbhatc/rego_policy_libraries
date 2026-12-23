@@ -56,3 +56,17 @@ test_loose_mode_violates if {
 	i := json.patch(good, [{"op": "replace", "path": "/initial_setup/issue_mode", "value": "0666"}])
 	not data.cis_debian_11.initial_setup.compliant with input as i
 }
+
+# A repository or key row that names nothing (null, {}, "") is not a configured repository or key; a named row is.
+test_unnamed_list_rows_violate if {
+	every key in ["enabled_repos", "gpg_keys"] {
+		every row in [null, {}, "", "  ", 1] {
+			some m in data.cis_debian_11.initial_setup.violations with input as json.patch(good, [{"op": "replace", "path": sprintf("/initial_setup/%s", [key]), "value": [row]}])
+			contains(m, sprintf("initial_setup.%s[0] is not a name", [key]))
+		}
+	}
+}
+
+test_named_list_rows_pass if {
+	data.cis_debian_11.initial_setup.compliant with input as json.patch(good, [{"op": "replace", "path": "/initial_setup/enabled_repos", "value": ["main", "contrib"]}])
+}

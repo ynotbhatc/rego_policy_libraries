@@ -121,6 +121,20 @@ violations contains msg if {
 	msg := sprintf("CIS %s: evidence missing — initial_setup.%s is not a list (got %s)", [ctl, key, type_name(v)])
 }
 
+# each row names a repository or a key: a row that is not a non-blank text (null, {}, "") names none, so a list
+# of such rows is not a configured repository or key.
+violations contains msg if {
+	some key, ctl in list_facts
+	some i, row in input.initial_setup[key]
+	not _named_row(row)
+	msg := sprintf("CIS %s: evidence missing — initial_setup.%s[%d] is not a name (got %s %s)", [ctl, key, i, type_name(row), json.marshal(row)])
+}
+
+_named_row(row) if {
+	is_string(row)
+	trim_space(row) != ""
+}
+
 # CIS 1.2.1: package manager repositories must be explicitly configured
 violations contains msg if {
 	count(input.initial_setup.enabled_repos) == 0

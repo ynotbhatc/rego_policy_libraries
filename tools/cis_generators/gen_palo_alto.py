@@ -121,10 +121,12 @@ def pwc(cid, kw, key, op, n, bad):
 C += [
     fact("1.1.1.1", "syslog", [f"is_array({P}.shared.server_profile.syslog)"] + LOGS,
          "shared.{server_profile.syslog,log_settings}", ['_log_dest_ok("send_syslog", _syslog_profiles)'],
-         add("/shared/log_settings/system/match_list/0/send_syslog", ["no-such-profile"]), rm("/shared/server_profile/syslog")),
+         add("/shared/log_settings/system/match_list/0/send_syslog", ["no-such-profile"]), rm("/shared/server_profile/syslog"),
+         typed=[T("shared.log_settings", {"send_syslog": LST})]),
     fact("1.1.1.2", "snmpv3 traps", [f"is_array({P}.shared.server_profile.snmptrap)"] + LOGS,
          "shared.{server_profile.snmptrap,log_settings}", ['_log_dest_ok("send_snmptrap", _snmpv3_profiles)'],
-         add("/shared/server_profile/snmptrap/0/version", "v2c"), rm("/shared/server_profile/snmptrap")),
+         add("/shared/server_profile/snmptrap/0/version", "v2c"), rm("/shared/server_profile/snmptrap"),
+         typed=[T("shared.log_settings", {"send_snmptrap": LST})]),
     fact("1.1.2", "login banner", [f"is_object({SYS})"], "deviceconfig.system",
          [f"is_string({SYS}.login_banner)", f'trim_space({SYS}.login_banner) != ""'],
          add("/deviceconfig/system/login_banner", " "), rm("/deviceconfig/system")),
@@ -197,6 +199,13 @@ HA = f"{P}.deviceconfig.high_availability"
 RULE_T = T("rulebase.security", dict({"disabled": YN, "action": STR, "group": LST},
                                      **{k: LST for k in ["from", "to", "source", "destination", "application", "service"]},
                                      **{k: LST for k in KIND_LABEL}))
+
+
+def PG_T(kind):
+    """the profile names a profile group lists for one kind: a list of names (a row that is null, "" or {} is no name)"""
+    return T("profile_group", {kind: LST})
+
+
 ZONE_T = T("zone", {"enable_user_identification": YN})
 # `request license info` returns <feature> and <expired> on every entry: an entry without either is not a valid
 # licence statement (wrong types and incomplete entries are both "evidence invalid")
@@ -246,7 +255,9 @@ C += [
          [f'_monitor_ok(object.get({HA}, "link_monitoring", {{}}), "link_group", "interface")'],
          add("/deviceconfig/high_availability/link_monitoring/enabled", "no"), rm("/deviceconfig/high_availability"),
          ok2=[f'_monitor_ok(object.get({HA}, "path_monitoring", {{}}), "path_group", "destination_ip")'],
-         typed=[T("deviceconfig.high_availability", {"enabled": YN})]),
+         typed=[T("deviceconfig.high_availability", {"enabled": YN}),
+                T("deviceconfig.high_availability", {"interface": LST}, via=["link_group"]),
+                T("deviceconfig.high_availability", {"destination_ip": LST}, via=["path_group"])]),
     fact("3.3", "preemptive", [f"is_object({HA})"], "deviceconfig.high_availability",
          [f'{HA}.active_passive.passive_link_state == "auto"', f'not _yes(object.get({HA}, "election_option", {{}}), "preemptive")'],
          add("/deviceconfig/high_availability/election_option/preemptive", "yes"), rm("/deviceconfig/high_availability"),
@@ -286,7 +297,7 @@ C += [
     fact("5.2", "wildfire analysis profile", RULES + plist("wildfire_analysis"), "{rulebase.security,profiles.wildfire_analysis}",
          ['every r in _allow_rules { _has_profile(r, "wildfire_analysis") }'],
          rm("/rulebase/security/0/profile_setting/profiles/wildfire_analysis"), rm("/profiles/wildfire_analysis"),
-         typed=[RULE_T], nonempty="wildfire_analysis"),
+         typed=[RULE_T, PG_T("wildfire_analysis")], nonempty="wildfire_analysis"),
     fact("5.3", "decrypted content", [f"is_object({P}.deviceconfig.setting.ssl_decrypt)"], "deviceconfig.setting.ssl_decrypt",
          [f'_yes({P}.deviceconfig.setting.ssl_decrypt, "allow_forward_decrypted_content")'],
          add("/deviceconfig/setting/ssl_decrypt/allow_forward_decrypted_content", "no"), rm("/deviceconfig/setting/ssl_decrypt"),
@@ -298,7 +309,8 @@ C += [
     fact("5.5", "alerts", [f"is_array({P}.shared.log_forwarding_profile)"], "shared.log_forwarding_profile",
          [f"some lf in {P}.shared.log_forwarding_profile", 'some m in _l(lf, "match_list")',
           'lower(object.get(m, "log_type", "")) == "wildfire"', "_sends(m)"],
-         add("/shared/log_forwarding_profile/0/match_list/0/log_type", "traffic"), rm("/shared/log_forwarding_profile")),
+         add("/shared/log_forwarding_profile/0/match_list/0/log_type", "traffic"), rm("/shared/log_forwarding_profile"),
+         typed=[T("shared.log_forwarding_profile", {k: LST for k in ["send_syslog", "send_snmptrap", "send_email", "send_http"]})]),
     fact("5.6", "real-time", [f"is_object({US})"], "deviceconfig.system.update_schedule",
          [f'{US}.wildfire.recurrence == "real-time"'],
          add("/deviceconfig/system/update_schedule/wildfire/recurrence", "every-min"), rm("/deviceconfig/system/update_schedule")),
@@ -334,7 +346,7 @@ OWN.update({
 
 def rule_prof(cid, kw, kind, rules_var, ev, label, miss, nonempty=None):
     return fact(cid, kw, ev, label, [f'every r in {rules_var} {{ _has_profile(r, "{kind}") }}'], rm(f"{R0}/{kind}"), miss,
-                typed=[RULE_T], nonempty=nonempty)
+                typed=[RULE_T, PG_T(kind)], nonempty=nonempty)
 
 
 C += [
@@ -377,7 +389,7 @@ C += [
          [f'some p in {PR}.data_filtering', 'some x in _l(p, "rules")', 'count(_l(x, "data_object")) > 0',
           '_n(x, "alert_threshold") > 0'],
          add("/profiles/data_filtering/0/rules/0/alert_threshold", 0), rm("/profiles/data_filtering"),
-         typed=[T("profiles.data_filtering", {"alert_threshold": NUM})], nonempty="data_filtering"),
+         typed=[T("profiles.data_filtering", {"alert_threshold": NUM, "data_object": LST})], nonempty="data_filtering"),
     rule_prof("6.14", "data filtering", "data_filtering", "_inet_rules", RULES + INET,
               "{rulebase.security,site.internet_zones}", rm("/site/internet_zones")),
 ]
@@ -1101,7 +1113,7 @@ _url_header_logging(p) if {
 _cred_ok(p) if {
 	ce := object.get(p, "credential_enforcement", {})
 	lower(object.get(ce, "mode", "disabled")) != "disabled"
-	_nonempty(object.get(ce, "log_severity", ""))
+	lower(object.get(ce, "log_severity", "")) in {"critical", "high", "medium", "low", "informational"}
 	count(_l(ce, "allow")) == 0
 	count(_l(ce, "alert")) == 0
 	count((_ls(p, "alert") | _ls(p, "allow")) - (_ls(ce, "block") | _ls(ce, "continue"))) == 0
