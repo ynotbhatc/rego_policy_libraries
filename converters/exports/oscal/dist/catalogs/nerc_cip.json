@@ -848,15 +848,25 @@
        {
         "id": "nerc_cip-CIP-002_obj.3",
         "name": "assessment-objective",
-        "prose": "Categorization criteria not defined"
+        "prose": "BES Cyber System at bes_cyber_systems[%d] has no system_id, so its records cannot be found"
        },
        {
         "id": "nerc_cip-CIP-002_obj.4",
         "name": "assessment-objective",
-        "prose": "Categorization methodology not documented"
+        "prose": "system %v is rated high or medium in %v but not in bes_cyber_systems"
        },
        {
         "id": "nerc_cip-CIP-002_obj.5",
+        "name": "assessment-objective",
+        "prose": "Categorization criteria not defined"
+       },
+       {
+        "id": "nerc_cip-CIP-002_obj.6",
+        "name": "assessment-objective",
+        "prose": "Categorization methodology not documented"
+       },
+       {
+        "id": "nerc_cip-CIP-002_obj.7",
         "name": "assessment-objective",
         "prose": "BES Cyber System Categorization"
        }
@@ -2705,7 +2715,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-1",
-      "title": "R1 1 awareness current",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego (package nerc_cip.cip_004); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -2731,14 +2741,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-1_stmt",
         "name": "statement",
-        "prose": "R1 1 awareness current"
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego (package nerc_cip.cip_004); see the rule body."
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-2",
-      "title": "R1 1 security awareness program",
+      "title": "R1 1 awareness current",
       "props": [
        {
         "name": "label",
@@ -2764,14 +2774,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-2_stmt",
         "name": "statement",
-        "prose": "R1 1 security awareness program"
+        "prose": "R1 1 awareness current"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-3",
-      "title": "R2 1 training program",
+      "title": "R1 1 security awareness program",
       "props": [
        {
         "name": "label",
@@ -2797,14 +2807,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-3_stmt",
         "name": "statement",
-        "prose": "R2 1 training program"
+        "prose": "R1 1 security awareness program"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-4",
-      "title": "R2 3 training completed",
+      "title": "R2 1 training program",
       "props": [
        {
         "name": "label",
@@ -2830,14 +2840,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-4_stmt",
         "name": "statement",
-        "prose": "R2 3 training completed"
+        "prose": "R2 1 training program"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-5",
-      "title": "R2 records maintained",
+      "title": "R2 3 training completed",
       "props": [
        {
         "name": "label",
@@ -2863,14 +2873,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-5_stmt",
         "name": "statement",
-        "prose": "R2 records maintained"
+        "prose": "R2 3 training completed"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-6",
-      "title": "R3 5 pra current",
+      "title": "R2 records maintained",
       "props": [
        {
         "name": "label",
@@ -2896,14 +2906,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-6_stmt",
         "name": "statement",
-        "prose": "R3 5 pra current"
+        "prose": "R2 records maintained"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-7",
-      "title": "R3 pra before access",
+      "title": "R3 5 pra current",
       "props": [
        {
         "name": "label",
@@ -2929,14 +2939,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-7_stmt",
         "name": "statement",
-        "prose": "R3 pra before access"
+        "prose": "R3 5 pra current"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-8",
-      "title": "R4 1 access authorized",
+      "title": "R3 pra before access",
       "props": [
        {
         "name": "label",
@@ -2962,14 +2972,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-8_stmt",
         "name": "statement",
-        "prose": "R4 1 access authorized"
+        "prose": "R3 pra before access"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-9",
-      "title": "R4 1 need to know verified",
+      "title": "R4 1 access authorized",
       "props": [
        {
         "name": "label",
@@ -2995,14 +3005,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-9_stmt",
         "name": "statement",
-        "prose": "R4 1 need to know verified"
+        "prose": "R4 1 access authorized"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-10",
-      "title": "R4 3 access reviewed",
+      "title": "R4 1 need to know verified",
       "props": [
        {
         "name": "label",
@@ -3028,14 +3038,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-10_stmt",
         "name": "statement",
-        "prose": "R4 3 access reviewed"
+        "prose": "R4 1 need to know verified"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-11",
-      "title": "R5 1 revocation timely",
+      "title": "R4 3 access reviewed",
       "props": [
        {
         "name": "label",
@@ -3061,14 +3071,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-11_stmt",
         "name": "statement",
-        "prose": "R5 1 revocation timely"
+        "prose": "R4 3 access reviewed"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-12",
-      "title": "R5 4 shared accounts managed",
+      "title": "R5 1 revocation timely",
       "props": [
        {
         "name": "label",
@@ -3094,14 +3104,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-12_stmt",
         "name": "statement",
-        "prose": "R5 4 shared accounts managed"
+        "prose": "R5 1 revocation timely"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-13",
-      "title": "R6 1 bcsi access authorized",
+      "title": "R5 4 shared accounts managed",
       "props": [
        {
         "name": "label",
@@ -3127,14 +3137,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-13_stmt",
         "name": "statement",
-        "prose": "R6 1 bcsi access authorized"
+        "prose": "R5 4 shared accounts managed"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-14",
-      "title": "R6 2 bcsi access verified",
+      "title": "R6 1 bcsi access authorized",
       "props": [
        {
         "name": "label",
@@ -3160,14 +3170,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-14_stmt",
         "name": "statement",
-        "prose": "R6 2 bcsi access verified"
+        "prose": "R6 1 bcsi access authorized"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-15",
-      "title": "R6 3 bcsi access removed on termination",
+      "title": "R6 2 bcsi access verified",
       "props": [
        {
         "name": "label",
@@ -3193,14 +3203,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_004-15_stmt",
         "name": "statement",
-        "prose": "R6 3 bcsi access removed on termination"
+        "prose": "R6 2 bcsi access verified"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_004-16",
-      "title": "R6 bcsi program documented",
+      "title": "R6 3 bcsi access removed on termination",
       "props": [
        {
         "name": "label",
@@ -3225,6 +3235,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_004-16_stmt",
+        "name": "statement",
+        "prose": "R6 3 bcsi access removed on termination"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_004-17",
+      "title": "R6 bcsi program documented",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_004#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_004#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_004"
+       }
+      ],
+      "links": [
+       {
+        "href": "#01b24105-7045-5814-ba96-152ebfb69127",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_004-17_stmt",
         "name": "statement",
         "prose": "R6 bcsi program documented"
        }
@@ -3425,7 +3468,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-1",
-      "title": "R1 1 systems in esp",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego (package nerc_cip.cip_005); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -3451,14 +3494,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-1_stmt",
         "name": "statement",
-        "prose": "R1 1 systems in esp"
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego (package nerc_cip.cip_005); see the rule body."
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-2",
-      "title": "R1 2 esps documented",
+      "title": "R1 1 systems in esp",
       "props": [
        {
         "name": "label",
@@ -3484,14 +3527,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-2_stmt",
         "name": "statement",
-        "prose": "R1 2 esps documented"
+        "prose": "R1 1 systems in esp"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-3",
-      "title": "R1 3 deny by default",
+      "title": "R1 2 esps documented",
       "props": [
        {
         "name": "label",
@@ -3517,14 +3560,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-3_stmt",
         "name": "statement",
-        "prose": "R1 3 deny by default"
+        "prose": "R1 2 esps documented"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-4",
-      "title": "R1 3 eap controls",
+      "title": "R1 3 deny by default",
       "props": [
        {
         "name": "label",
@@ -3550,14 +3593,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-4_stmt",
         "name": "statement",
-        "prose": "R1 3 eap controls"
+        "prose": "R1 3 deny by default"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-5",
-      "title": "R1 5 esp monitoring",
+      "title": "R1 3 eap controls",
       "props": [
        {
         "name": "label",
@@ -3583,14 +3626,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-5_stmt",
         "name": "statement",
-        "prose": "R1 5 esp monitoring"
+        "prose": "R1 3 eap controls"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-6",
-      "title": "R1 supporting access logging",
+      "title": "R1 5 esp monitoring",
       "props": [
        {
         "name": "label",
@@ -3616,14 +3659,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-6_stmt",
         "name": "statement",
-        "prose": "R1 supporting access logging"
+        "prose": "R1 5 esp monitoring"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-7",
-      "title": "R1 supporting unused ports disabled",
+      "title": "R1 supporting access logging",
       "props": [
        {
         "name": "label",
@@ -3649,14 +3692,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-7_stmt",
         "name": "statement",
-        "prose": "R1 supporting unused ports disabled"
+        "prose": "R1 supporting access logging"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-8",
-      "title": "R2 1 intermediate system",
+      "title": "R1 supporting unused ports disabled",
       "props": [
        {
         "name": "label",
@@ -3682,14 +3725,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-8_stmt",
         "name": "statement",
-        "prose": "R2 1 intermediate system"
+        "prose": "R1 supporting unused ports disabled"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-9",
-      "title": "R2 2 remote access encrypted",
+      "title": "R2 1 intermediate system",
       "props": [
        {
         "name": "label",
@@ -3715,14 +3758,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-9_stmt",
         "name": "statement",
-        "prose": "R2 2 remote access encrypted"
+        "prose": "R2 1 intermediate system"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-10",
-      "title": "R2 3 remote access mfa",
+      "title": "R2 2 remote access encrypted",
       "props": [
        {
         "name": "label",
@@ -3748,14 +3791,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-10_stmt",
         "name": "statement",
-        "prose": "R2 3 remote access mfa"
+        "prose": "R2 2 remote access encrypted"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-11",
-      "title": "R2 supporting session monitoring",
+      "title": "R2 3 remote access mfa",
       "props": [
        {
         "name": "label",
@@ -3781,14 +3824,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_005-11_stmt",
         "name": "statement",
-        "prose": "R2 supporting session monitoring"
+        "prose": "R2 3 remote access mfa"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_005-12",
-      "title": "R2 supporting session timeout",
+      "title": "R2 supporting session monitoring",
       "props": [
        {
         "name": "label",
@@ -3813,6 +3856,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_005-12_stmt",
+        "name": "statement",
+        "prose": "R2 supporting session monitoring"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_005-13",
+      "title": "R2 supporting session timeout",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_005#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_005#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_005"
+       }
+      ],
+      "links": [
+       {
+        "href": "#b7d6dd5d-9d0e-5b5a-a684-9e1879576a9c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_005-13_stmt",
         "name": "statement",
         "prose": "R2 supporting session timeout"
        }
@@ -4047,7 +4123,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-1",
-      "title": "R1 1 standalone protected",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego (package nerc_cip.cip_006); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -4073,14 +4149,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_006-1_stmt",
         "name": "statement",
-        "prose": "R1 1 standalone protected"
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego (package nerc_cip.cip_006); see the rule body."
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-2",
-      "title": "R1 2 access authorization reviewed",
+      "title": "R1 1 standalone protected",
       "props": [
        {
         "name": "label",
@@ -4106,14 +4182,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_006-2_stmt",
         "name": "statement",
-        "prose": "R1 2 access authorization reviewed"
+        "prose": "R1 1 standalone protected"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-3",
-      "title": "R1 2 access controls",
+      "title": "R1 2 access authorization reviewed",
       "props": [
        {
         "name": "label",
@@ -4139,14 +4215,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_006-3_stmt",
         "name": "statement",
-        "prose": "R1 2 access controls"
+        "prose": "R1 2 access authorization reviewed"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-4",
-      "title": "R1 2 eacms protected",
+      "title": "R1 2 access controls",
       "props": [
        {
         "name": "label",
@@ -4172,14 +4248,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_006-4_stmt",
         "name": "statement",
-        "prose": "R1 2 eacms protected"
+        "prose": "R1 2 access controls"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-5",
-      "title": "R1 2 pca protected",
+      "title": "R1 2 eacms protected",
       "props": [
        {
         "name": "label",
@@ -4205,14 +4281,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_006-5_stmt",
         "name": "statement",
-        "prose": "R1 2 pca protected"
+        "prose": "R1 2 eacms protected"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-6",
-      "title": "R1 4 monitoring enabled",
+      "title": "R1 2 pca protected",
       "props": [
        {
         "name": "label",
@@ -4238,14 +4314,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_006-6_stmt",
         "name": "statement",
-        "prose": "R1 4 monitoring enabled"
+        "prose": "R1 2 pca protected"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-7",
-      "title": "R1 5 alerting configured",
+      "title": "R1 4 monitoring enabled",
       "props": [
        {
         "name": "label",
@@ -4271,14 +4347,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_006-7_stmt",
         "name": "statement",
-        "prose": "R1 5 alerting configured"
+        "prose": "R1 4 monitoring enabled"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-8",
-      "title": "R1 6 pacs protected",
+      "title": "R1 5 alerting configured",
       "props": [
        {
         "name": "label",
@@ -4304,14 +4380,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_006-8_stmt",
         "name": "statement",
-        "prose": "R1 6 pacs protected"
+        "prose": "R1 5 alerting configured"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-9",
-      "title": "R1 plan current",
+      "title": "R1 6 pacs protected",
       "props": [
        {
         "name": "label",
@@ -4337,14 +4413,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_006-9_stmt",
         "name": "statement",
-        "prose": "R1 plan current"
+        "prose": "R1 6 pacs protected"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-10",
-      "title": "R1 plan documented",
+      "title": "R1 plan current",
       "props": [
        {
         "name": "label",
@@ -4370,14 +4446,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_006-10_stmt",
         "name": "statement",
-        "prose": "R1 plan documented"
+        "prose": "R1 plan current"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-11",
-      "title": "R1 psps defined",
+      "title": "R1 plan documented",
       "props": [
        {
         "name": "label",
@@ -4403,14 +4479,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_006-11_stmt",
         "name": "statement",
-        "prose": "R1 psps defined"
+        "prose": "R1 plan documented"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_006-12",
-      "title": "R2 visitor management",
+      "title": "R1 psps defined",
       "props": [
        {
         "name": "label",
@@ -4435,6 +4511,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_006-12_stmt",
+        "name": "statement",
+        "prose": "R1 psps defined"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_006-13",
+      "title": "R2 visitor management",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_006#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_006#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_006"
+       }
+      ],
+      "links": [
+       {
+        "href": "#0fb4bf8e-894b-51b3-84d8-5a4415bd4d48",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_006-13_stmt",
         "name": "statement",
         "prose": "R2 visitor management"
        }
@@ -4859,7 +4968,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-1",
-      "title": "R1 1 ports minimized",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego (package nerc_cip.cip_007); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -4885,14 +4994,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-1_stmt",
         "name": "statement",
-        "prose": "R1 1 ports minimized"
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego (package nerc_cip.cip_007); see the rule body."
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-2",
-      "title": "R1 2 physical ports",
+      "title": "R1 1 ports minimized",
       "props": [
        {
         "name": "label",
@@ -4918,14 +5027,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-2_stmt",
         "name": "statement",
-        "prose": "R1 2 physical ports"
+        "prose": "R1 1 ports minimized"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-3",
-      "title": "R1 ports policy",
+      "title": "R1 2 physical ports",
       "props": [
        {
         "name": "label",
@@ -4951,14 +5060,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-3_stmt",
         "name": "statement",
-        "prose": "R1 ports policy"
+        "prose": "R1 2 physical ports"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-4",
-      "title": "R2 1 patch tracking",
+      "title": "R1 ports policy",
       "props": [
        {
         "name": "label",
@@ -4984,14 +5093,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-4_stmt",
         "name": "statement",
-        "prose": "R2 1 patch tracking"
+        "prose": "R1 ports policy"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-5",
-      "title": "R2 2 patch evaluation timely",
+      "title": "R2 1 patch tracking",
       "props": [
        {
         "name": "label",
@@ -5017,14 +5126,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-5_stmt",
         "name": "statement",
-        "prose": "R2 2 patch evaluation timely"
+        "prose": "R2 1 patch tracking"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-6",
-      "title": "R2 3 patches applied",
+      "title": "R2 2 patch evaluation timely",
       "props": [
        {
         "name": "label",
@@ -5050,14 +5159,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-6_stmt",
         "name": "statement",
-        "prose": "R2 3 patches applied"
+        "prose": "R2 2 patch evaluation timely"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-7",
-      "title": "R3 1 malicious code prevention",
+      "title": "R2 3 patches applied",
       "props": [
        {
         "name": "label",
@@ -5083,14 +5192,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-7_stmt",
         "name": "statement",
-        "prose": "R3 1 malicious code prevention"
+        "prose": "R2 3 patches applied"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-8",
-      "title": "R3 2 malicious code response",
+      "title": "R3 1 malicious code prevention",
       "props": [
        {
         "name": "label",
@@ -5116,14 +5225,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-8_stmt",
         "name": "statement",
-        "prose": "R3 2 malicious code response"
+        "prose": "R3 1 malicious code prevention"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-9",
-      "title": "R4 1 security event logging",
+      "title": "R3 2 malicious code response",
       "props": [
        {
         "name": "label",
@@ -5149,14 +5258,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-9_stmt",
         "name": "statement",
-        "prose": "R4 1 security event logging"
+        "prose": "R3 2 malicious code response"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-10",
-      "title": "R4 2 security alerting",
+      "title": "R4 1 security event logging",
       "props": [
        {
         "name": "label",
@@ -5182,14 +5291,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-10_stmt",
         "name": "statement",
-        "prose": "R4 2 security alerting"
+        "prose": "R4 1 security event logging"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-11",
-      "title": "R4 4 log review current",
+      "title": "R4 2 security alerting",
       "props": [
        {
         "name": "label",
@@ -5215,14 +5324,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-11_stmt",
         "name": "statement",
-        "prose": "R4 4 log review current"
+        "prose": "R4 2 security alerting"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-12",
-      "title": "R5 1 unique credentials",
+      "title": "R4 4 log review current",
       "props": [
        {
         "name": "label",
@@ -5248,14 +5357,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-12_stmt",
         "name": "statement",
-        "prose": "R5 1 unique credentials"
+        "prose": "R4 4 log review current"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-13",
-      "title": "R5 3 shared accounts minimized",
+      "title": "R5 1 unique credentials",
       "props": [
        {
         "name": "label",
@@ -5281,14 +5390,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-13_stmt",
         "name": "statement",
-        "prose": "R5 3 shared accounts minimized"
+        "prose": "R5 1 unique credentials"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-14",
-      "title": "R5 4 default passwords changed",
+      "title": "R5 3 shared accounts minimized",
       "props": [
        {
         "name": "label",
@@ -5314,14 +5423,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-14_stmt",
         "name": "statement",
-        "prose": "R5 4 default passwords changed"
+        "prose": "R5 3 shared accounts minimized"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-15",
-      "title": "R5 5 password policy",
+      "title": "R5 4 default passwords changed",
       "props": [
        {
         "name": "label",
@@ -5347,14 +5456,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_007-15_stmt",
         "name": "statement",
-        "prose": "R5 5 password policy"
+        "prose": "R5 4 default passwords changed"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_007-16",
-      "title": "R5 7 login limiting",
+      "title": "R5 5 password policy",
       "props": [
        {
         "name": "label",
@@ -5379,6 +5488,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_007-16_stmt",
+        "name": "statement",
+        "prose": "R5 5 password policy"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_007-17",
+      "title": "R5 7 login limiting",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_007#17"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_007#17"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_007"
+       }
+      ],
+      "links": [
+       {
+        "href": "#2c4688a6-dbc1-50f9-b62b-4012b3f11cc5",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_007-17_stmt",
         "name": "statement",
         "prose": "R5 7 login limiting"
        }
@@ -5468,7 +5610,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-1",
-      "title": "R1 2 classification process",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego (package nerc_cip.cip_008); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -5494,14 +5636,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-1_stmt",
         "name": "statement",
-        "prose": "R1 2 classification process"
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego (package nerc_cip.cip_008); see the rule body."
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-2",
-      "title": "R1 2 nerc reporting process",
+      "title": "R1 2 classification process",
       "props": [
        {
         "name": "label",
@@ -5527,14 +5669,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-2_stmt",
         "name": "statement",
-        "prose": "R1 2 nerc reporting process"
+        "prose": "R1 2 classification process"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-3",
-      "title": "R1 2 reportable identification",
+      "title": "R1 2 nerc reporting process",
       "props": [
        {
         "name": "label",
@@ -5560,14 +5702,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-3_stmt",
         "name": "statement",
-        "prose": "R1 2 reportable identification"
+        "prose": "R1 2 nerc reporting process"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-4",
-      "title": "R1 3 roles defined",
+      "title": "R1 2 reportable identification",
       "props": [
        {
         "name": "label",
@@ -5593,14 +5735,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-4_stmt",
         "name": "statement",
-        "prose": "R1 3 roles defined"
+        "prose": "R1 2 reportable identification"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-5",
-      "title": "R1 4 handling processes",
+      "title": "R1 3 roles defined",
       "props": [
        {
         "name": "label",
@@ -5626,14 +5768,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-5_stmt",
         "name": "statement",
-        "prose": "R1 4 handling processes"
+        "prose": "R1 3 roles defined"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-6",
-      "title": "R1 plan documented",
+      "title": "R1 4 handling processes",
       "props": [
        {
         "name": "label",
@@ -5659,14 +5801,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-6_stmt",
         "name": "statement",
-        "prose": "R1 plan documented"
+        "prose": "R1 4 handling processes"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-7",
-      "title": "R1 supporting team trained",
+      "title": "R1 plan documented",
       "props": [
        {
         "name": "label",
@@ -5692,14 +5834,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-7_stmt",
         "name": "statement",
-        "prose": "R1 supporting team trained"
+        "prose": "R1 plan documented"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-8",
-      "title": "R2 1 test documented",
+      "title": "R1 supporting team trained",
       "props": [
        {
         "name": "label",
@@ -5725,14 +5867,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-8_stmt",
         "name": "statement",
-        "prose": "R2 1 test documented"
+        "prose": "R1 supporting team trained"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-9",
-      "title": "R2 1 testing performed",
+      "title": "R2 1 test documented",
       "props": [
        {
         "name": "label",
@@ -5758,14 +5900,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-9_stmt",
         "name": "statement",
-        "prose": "R2 1 testing performed"
+        "prose": "R2 1 test documented"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-10",
-      "title": "R3 1 lessons learned",
+      "title": "R2 1 testing performed",
       "props": [
        {
         "name": "label",
@@ -5791,14 +5933,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-10_stmt",
         "name": "statement",
-        "prose": "R3 1 lessons learned"
+        "prose": "R2 1 testing performed"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-11",
-      "title": "R3 1 plan communicated",
+      "title": "R3 1 lessons learned",
       "props": [
        {
         "name": "label",
@@ -5824,14 +5966,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-11_stmt",
         "name": "statement",
-        "prose": "R3 1 plan communicated"
+        "prose": "R3 1 lessons learned"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-12",
-      "title": "R3 1 post incident updates",
+      "title": "R3 1 plan communicated",
       "props": [
        {
         "name": "label",
@@ -5857,14 +5999,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-12_stmt",
         "name": "statement",
-        "prose": "R3 1 post incident updates"
+        "prose": "R3 1 plan communicated"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-13",
-      "title": "R3 supporting plan current",
+      "title": "R3 1 post incident updates",
       "props": [
        {
         "name": "label",
@@ -5890,14 +6032,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_008-13_stmt",
         "name": "statement",
-        "prose": "R3 supporting plan current"
+        "prose": "R3 1 post incident updates"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_008-14",
-      "title": "R4 2 nerc notification timely",
+      "title": "R3 supporting plan current",
       "props": [
        {
         "name": "label",
@@ -5922,6 +6064,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_008-14_stmt",
+        "name": "statement",
+        "prose": "R3 supporting plan current"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_008-15",
+      "title": "R4 2 nerc notification timely",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_008#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_008#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_008"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ee529735-e876-5d70-abfe-42f1c9d66739",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_008-15_stmt",
         "name": "statement",
         "prose": "R4 2 nerc notification timely"
        }
@@ -6049,7 +6224,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-1",
-      "title": "R1 1 activation criteria",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego (package nerc_cip.cip_009); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -6075,14 +6250,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_009-1_stmt",
         "name": "statement",
-        "prose": "R1 1 activation criteria"
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego (package nerc_cip.cip_009); see the rule body."
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-2",
-      "title": "R1 2 roles defined",
+      "title": "R1 1 activation criteria",
       "props": [
        {
         "name": "label",
@@ -6108,14 +6283,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_009-2_stmt",
         "name": "statement",
-        "prose": "R1 2 roles defined"
+        "prose": "R1 1 activation criteria"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-3",
-      "title": "R1 3 backup processes",
+      "title": "R1 2 roles defined",
       "props": [
        {
         "name": "label",
@@ -6141,14 +6316,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_009-3_stmt",
         "name": "statement",
-        "prose": "R1 3 backup processes"
+        "prose": "R1 2 roles defined"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-4",
-      "title": "R1 5 log preservation",
+      "title": "R1 3 backup processes",
       "props": [
        {
         "name": "label",
@@ -6174,14 +6349,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_009-4_stmt",
         "name": "statement",
-        "prose": "R1 5 log preservation"
+        "prose": "R1 3 backup processes"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-5",
-      "title": "R1 plans documented",
+      "title": "R1 5 log preservation",
       "props": [
        {
         "name": "label",
@@ -6207,14 +6382,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_009-5_stmt",
         "name": "statement",
-        "prose": "R1 plans documented"
+        "prose": "R1 5 log preservation"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-6",
-      "title": "R1 supporting network reconnection",
+      "title": "R1 plans documented",
       "props": [
        {
         "name": "label",
@@ -6240,14 +6415,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_009-6_stmt",
         "name": "statement",
-        "prose": "R1 supporting network reconnection"
+        "prose": "R1 plans documented"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-7",
-      "title": "R2 1 recovery tested",
+      "title": "R1 supporting network reconnection",
       "props": [
        {
         "name": "label",
@@ -6273,14 +6448,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_009-7_stmt",
         "name": "statement",
-        "prose": "R2 1 recovery tested"
+        "prose": "R1 supporting network reconnection"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-8",
-      "title": "R2 2 backup tested",
+      "title": "R2 1 recovery tested",
       "props": [
        {
         "name": "label",
@@ -6306,14 +6481,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_009-8_stmt",
         "name": "statement",
-        "prose": "R2 2 backup tested"
+        "prose": "R2 1 recovery tested"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-9",
-      "title": "R2 supporting activation criteria tested",
+      "title": "R2 2 backup tested",
       "props": [
        {
         "name": "label",
@@ -6339,14 +6514,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_009-9_stmt",
         "name": "statement",
-        "prose": "R2 supporting activation criteria tested"
+        "prose": "R2 2 backup tested"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-10",
-      "title": "R3 1 plans communicated",
+      "title": "R2 supporting activation criteria tested",
       "props": [
        {
         "name": "label",
@@ -6372,14 +6547,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_009-10_stmt",
         "name": "statement",
-        "prose": "R3 1 plans communicated"
+        "prose": "R2 supporting activation criteria tested"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-11",
-      "title": "R3 1 post event updates",
+      "title": "R3 1 plans communicated",
       "props": [
        {
         "name": "label",
@@ -6405,14 +6580,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_009-11_stmt",
         "name": "statement",
-        "prose": "R3 1 post event updates"
+        "prose": "R3 1 plans communicated"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_009-12",
-      "title": "R3 supporting plans current",
+      "title": "R3 1 post event updates",
       "props": [
        {
         "name": "label",
@@ -6437,6 +6612,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_009-12_stmt",
+        "name": "statement",
+        "prose": "R3 1 post event updates"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_009-13",
+      "title": "R3 supporting plans current",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_009#13"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_009#13"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_009"
+       }
+      ],
+      "links": [
+       {
+        "href": "#20ad2746-54de-5439-a308-623c71147619",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_009-13_stmt",
         "name": "statement",
         "prose": "R3 supporting plans current"
        }
@@ -6559,7 +6767,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_010-1",
-      "title": "R1 1 baselines established",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego (package nerc_cip.cip_010); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -6585,14 +6793,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_010-1_stmt",
         "name": "statement",
-        "prose": "R1 1 baselines established"
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego (package nerc_cip.cip_010); see the rule body."
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_010-2",
-      "title": "R1 2 changes authorized",
+      "title": "R1 1 baselines established",
       "props": [
        {
         "name": "label",
@@ -6618,14 +6826,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_010-2_stmt",
         "name": "statement",
-        "prose": "R1 2 changes authorized"
+        "prose": "R1 1 baselines established"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_010-3",
-      "title": "R1 4 post change assessment",
+      "title": "R1 2 changes authorized",
       "props": [
        {
         "name": "label",
@@ -6651,14 +6859,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_010-3_stmt",
         "name": "statement",
-        "prose": "R1 4 post change assessment"
+        "prose": "R1 2 changes authorized"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_010-4",
-      "title": "R1 6 software integrity",
+      "title": "R1 4 post change assessment",
       "props": [
        {
         "name": "label",
@@ -6684,14 +6892,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_010-4_stmt",
         "name": "statement",
-        "prose": "R1 6 software integrity"
+        "prose": "R1 4 post change assessment"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_010-5",
-      "title": "R1 change management process",
+      "title": "R1 6 software integrity",
       "props": [
        {
         "name": "label",
@@ -6717,14 +6925,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_010-5_stmt",
         "name": "statement",
-        "prose": "R1 change management process"
+        "prose": "R1 6 software integrity"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_010-6",
-      "title": "R2 1 monitoring timely",
+      "title": "R1 change management process",
       "props": [
        {
         "name": "label",
@@ -6750,14 +6958,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_010-6_stmt",
         "name": "statement",
-        "prose": "R2 1 monitoring timely"
+        "prose": "R1 change management process"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_010-7",
-      "title": "R2 1 unauthorized change monitoring",
+      "title": "R2 1 monitoring timely",
       "props": [
        {
         "name": "label",
@@ -6783,14 +6991,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_010-7_stmt",
         "name": "statement",
-        "prose": "R2 1 unauthorized change monitoring"
+        "prose": "R2 1 monitoring timely"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_010-8",
-      "title": "R3 1 vulnerability assessments",
+      "title": "R2 1 unauthorized change monitoring",
       "props": [
        {
         "name": "label",
@@ -6816,14 +7024,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_010-8_stmt",
         "name": "statement",
-        "prose": "R3 1 vulnerability assessments"
+        "prose": "R2 1 unauthorized change monitoring"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_010-9",
-      "title": "R3 advisory authenticated scanning",
+      "title": "R3 1 vulnerability assessments",
       "props": [
        {
         "name": "label",
@@ -6849,14 +7057,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_010-9_stmt",
         "name": "statement",
-        "prose": "R3 advisory authenticated scanning"
+        "prose": "R3 1 vulnerability assessments"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_010-10",
-      "title": "R3 supporting vulnerability monitoring",
+      "title": "R3 advisory authenticated scanning",
       "props": [
        {
         "name": "label",
@@ -6882,14 +7090,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_010-10_stmt",
         "name": "statement",
-        "prose": "R3 supporting vulnerability monitoring"
+        "prose": "R3 advisory authenticated scanning"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_010-11",
-      "title": "R4 transient asset config",
+      "title": "R3 supporting vulnerability monitoring",
       "props": [
        {
         "name": "label",
@@ -6914,6 +7122,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_010-11_stmt",
+        "name": "statement",
+        "prose": "R3 supporting vulnerability monitoring"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_010-12",
+      "title": "R4 transient asset config",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_010#12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_010#12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_010"
+       }
+      ],
+      "links": [
+       {
+        "href": "#f9cc018d-f0c6-5dde-9629-49d4e3da6519",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_010-12_stmt",
         "name": "statement",
         "prose": "R4 transient asset config"
        }
@@ -7008,7 +7249,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-1",
-      "title": "R1 1 bcsi identified",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego (package nerc_cip.cip_011); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -7034,14 +7275,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-1_stmt",
         "name": "statement",
-        "prose": "R1 1 bcsi identified"
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego (package nerc_cip.cip_011); see the rule body."
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-2",
-      "title": "R1 1 categories addressed",
+      "title": "R1 1 bcsi identified",
       "props": [
        {
         "name": "label",
@@ -7067,14 +7308,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-2_stmt",
         "name": "statement",
-        "prose": "R1 1 categories addressed"
+        "prose": "R1 1 bcsi identified"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-3",
-      "title": "R1 2 access controls",
+      "title": "R1 1 categories addressed",
       "props": [
        {
         "name": "label",
@@ -7100,14 +7341,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-3_stmt",
         "name": "statement",
-        "prose": "R1 2 access controls"
+        "prose": "R1 1 categories addressed"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-4",
-      "title": "R1 2 access reviewed",
+      "title": "R1 2 access controls",
       "props": [
        {
         "name": "label",
@@ -7133,14 +7374,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-4_stmt",
         "name": "statement",
-        "prose": "R1 2 access reviewed"
+        "prose": "R1 2 access controls"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-5",
-      "title": "R1 2 electronic access controlled",
+      "title": "R1 2 access reviewed",
       "props": [
        {
         "name": "label",
@@ -7166,14 +7407,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-5_stmt",
         "name": "statement",
-        "prose": "R1 2 electronic access controlled"
+        "prose": "R1 2 access reviewed"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-6",
-      "title": "R1 2 need to know",
+      "title": "R1 2 electronic access controlled",
       "props": [
        {
         "name": "label",
@@ -7199,14 +7440,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-6_stmt",
         "name": "statement",
-        "prose": "R1 2 need to know"
+        "prose": "R1 2 electronic access controlled"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-7",
-      "title": "R1 2 physical access controlled",
+      "title": "R1 2 need to know",
       "props": [
        {
         "name": "label",
@@ -7232,14 +7473,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-7_stmt",
         "name": "statement",
-        "prose": "R1 2 physical access controlled"
+        "prose": "R1 2 need to know"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-8",
-      "title": "R1 2 protection program",
+      "title": "R1 2 physical access controlled",
       "props": [
        {
         "name": "label",
@@ -7265,14 +7506,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-8_stmt",
         "name": "statement",
-        "prose": "R1 2 protection program"
+        "prose": "R1 2 physical access controlled"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-9",
-      "title": "R1 2 storage protected",
+      "title": "R1 2 protection program",
       "props": [
        {
         "name": "label",
@@ -7298,14 +7539,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-9_stmt",
         "name": "statement",
-        "prose": "R1 2 storage protected"
+        "prose": "R1 2 protection program"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-10",
-      "title": "R1 2 third party agreements",
+      "title": "R1 2 storage protected",
       "props": [
        {
         "name": "label",
@@ -7331,14 +7572,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-10_stmt",
         "name": "statement",
-        "prose": "R1 2 third party agreements"
+        "prose": "R1 2 storage protected"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-11",
-      "title": "R1 2 transmission protected",
+      "title": "R1 2 third party agreements",
       "props": [
        {
         "name": "label",
@@ -7364,14 +7605,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-11_stmt",
         "name": "statement",
-        "prose": "R1 2 transmission protected"
+        "prose": "R1 2 third party agreements"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-12",
-      "title": "R2 1 redeployment bcsi cleared",
+      "title": "R1 2 transmission protected",
       "props": [
        {
         "name": "label",
@@ -7397,14 +7638,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-12_stmt",
         "name": "statement",
-        "prose": "R2 1 redeployment bcsi cleared"
+        "prose": "R1 2 transmission protected"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-13",
-      "title": "R2 2 disposal procedures",
+      "title": "R2 1 redeployment bcsi cleared",
       "props": [
        {
         "name": "label",
@@ -7430,14 +7671,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_011-13_stmt",
         "name": "statement",
-        "prose": "R2 2 disposal procedures"
+        "prose": "R2 1 redeployment bcsi cleared"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_011-14",
-      "title": "R2 2 media sanitization",
+      "title": "R2 2 disposal procedures",
       "props": [
        {
         "name": "label",
@@ -7462,6 +7703,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_011-14_stmt",
+        "name": "statement",
+        "prose": "R2 2 disposal procedures"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_011-15",
+      "title": "R2 2 media sanitization",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_011#15"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_011#15"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_011"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cc2bd151-c8b6-5515-8622-c6395e3791ed",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_011-15_stmt",
         "name": "statement",
         "prose": "R2 2 media sanitization"
        }
@@ -8345,7 +8619,7 @@
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-1",
-      "title": "R1 1 vendor assessments comprehensive",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego (package nerc_cip.cip_013); see the rule body.",
       "props": [
        {
         "name": "label",
@@ -8371,14 +8645,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-1_stmt",
         "name": "statement",
-        "prose": "R1 1 vendor assessments comprehensive"
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego (package nerc_cip.cip_013); see the rule body."
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-2",
-      "title": "R1 1 vendor risk assessments",
+      "title": "R1 1 vendor assessments comprehensive",
       "props": [
        {
         "name": "label",
@@ -8404,14 +8678,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-2_stmt",
         "name": "statement",
-        "prose": "R1 1 vendor risk assessments"
+        "prose": "R1 1 vendor assessments comprehensive"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-3",
-      "title": "R1 2 1 incident notification",
+      "title": "R1 1 vendor risk assessments",
       "props": [
        {
         "name": "label",
@@ -8437,14 +8711,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-3_stmt",
         "name": "statement",
-        "prose": "R1 2 1 incident notification"
+        "prose": "R1 1 vendor risk assessments"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-4",
-      "title": "R1 2 2 incident coordination",
+      "title": "R1 2 1 incident notification",
       "props": [
        {
         "name": "label",
@@ -8470,14 +8744,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-4_stmt",
         "name": "statement",
-        "prose": "R1 2 2 incident coordination"
+        "prose": "R1 2 1 incident notification"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-5",
-      "title": "R1 2 2 ir coordination",
+      "title": "R1 2 2 incident coordination",
       "props": [
        {
         "name": "label",
@@ -8503,14 +8777,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-5_stmt",
         "name": "statement",
-        "prose": "R1 2 2 ir coordination"
+        "prose": "R1 2 2 incident coordination"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-6",
-      "title": "R1 2 4 vuln notification",
+      "title": "R1 2 2 ir coordination",
       "props": [
        {
         "name": "label",
@@ -8536,14 +8810,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-6_stmt",
         "name": "statement",
-        "prose": "R1 2 4 vuln notification"
+        "prose": "R1 2 2 ir coordination"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-7",
-      "title": "R1 2 5 software authenticity",
+      "title": "R1 2 4 vuln notification",
       "props": [
        {
         "name": "label",
@@ -8569,14 +8843,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-7_stmt",
         "name": "statement",
-        "prose": "R1 2 5 software authenticity"
+        "prose": "R1 2 4 vuln notification"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-8",
-      "title": "R1 2 6 vendor remote access",
+      "title": "R1 2 5 software authenticity",
       "props": [
        {
         "name": "label",
@@ -8602,14 +8876,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-8_stmt",
         "name": "statement",
-        "prose": "R1 2 6 vendor remote access"
+        "prose": "R1 2 5 software authenticity"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-9",
-      "title": "R1 plan implemented",
+      "title": "R1 2 6 vendor remote access",
       "props": [
        {
         "name": "label",
@@ -8635,14 +8909,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-9_stmt",
         "name": "statement",
-        "prose": "R1 plan implemented"
+        "prose": "R1 2 6 vendor remote access"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-10",
-      "title": "R2 supporting supply chain monitoring",
+      "title": "R1 plan implemented",
       "props": [
        {
         "name": "label",
@@ -8668,14 +8942,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-10_stmt",
         "name": "statement",
-        "prose": "R2 supporting supply chain monitoring"
+        "prose": "R1 plan implemented"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-11",
-      "title": "R2 supporting vendor notification monitoring",
+      "title": "R2 supporting supply chain monitoring",
       "props": [
        {
         "name": "label",
@@ -8701,14 +8975,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-11_stmt",
         "name": "statement",
-        "prose": "R2 supporting vendor notification monitoring"
+        "prose": "R2 supporting supply chain monitoring"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-12",
-      "title": "R2 vendor contracts",
+      "title": "R2 supporting vendor notification monitoring",
       "props": [
        {
         "name": "label",
@@ -8734,14 +9008,14 @@
        {
         "id": "nerc_cip-nerc_cip.cip_013-12_stmt",
         "name": "statement",
-        "prose": "R2 vendor contracts"
+        "prose": "R2 supporting vendor notification monitoring"
        }
       ],
       "class": "ot"
      },
      {
       "id": "nerc_cip-nerc_cip.cip_013-13",
-      "title": "R3 plan review current",
+      "title": "R2 vendor contracts",
       "props": [
        {
         "name": "label",
@@ -8766,6 +9040,39 @@
       "parts": [
        {
         "id": "nerc_cip-nerc_cip.cip_013-13_stmt",
+        "name": "statement",
+        "prose": "R2 vendor contracts"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip.cip_013-14",
+      "title": "R3 plan review current",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip.cip_013#14"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip.cip_013#14"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip.cip_013"
+       }
+      ],
+      "links": [
+       {
+        "href": "#eb17743a-416a-5339-a4a2-99a00d0a065c",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip.cip_013-14_stmt",
         "name": "statement",
         "prose": "R3 plan review current"
        }
@@ -9850,6 +10157,303 @@
     ],
     "controls": [
      {
+      "id": "nerc_cip-nerc_cip_main-1",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-1_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip_main-2",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-2_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip_main-3",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-3_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip_main-4",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#4"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#4"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-4_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip_main-5",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#5"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#5"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-5_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip_main-6",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#6"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#6"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-6_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip_main-7",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#7"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#7"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-7_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip_main-8",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#8"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#8"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-8_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip_main-9",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#9"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#9"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-9_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
       "id": "nerc_cip-CIP-005",
       "title": "EAP %v does not enforce deny-by-default",
       "props": [
@@ -9913,6 +10517,105 @@
         "id": "nerc_cip-CIP-005_obj.7",
         "name": "assessment-objective",
         "prose": "R%s remote_access.%s %s"
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip_main-10",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#10"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#10"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-10_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip_main-11",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#11"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#11"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-11_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
+       }
+      ],
+      "class": "ot"
+     },
+     {
+      "id": "nerc_cip-nerc_cip_main-12",
+      "title": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "nerc_cip_main#12"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "nerc_cip_main#12"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "nerc_cip_main"
+       }
+      ],
+      "links": [
+       {
+        "href": "#cb738e9e-918d-5680-8160-8bc35dd2c0f9",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "nerc_cip-nerc_cip_main-12_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body."
        }
       ],
       "class": "ot"

@@ -1631,7 +1631,7 @@
    }
   },
   "target_sl": {
-   "description": "Read in fr1_identification_authentication.rego, fr2_use_control.rego, fr3_system_integrity.rego, fr4_data_confidentiality.rego and 5 more.",
+   "description": "Read in fr1_identification_authentication.rego, fr2_use_control.rego, fr3_system_integrity.rego, fr4_data_confidentiality.rego and 4 more.",
    "type": "number",
    "x-type-source": "fixture",
    "examples": [

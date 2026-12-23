@@ -9,14 +9,14 @@
 #     checks: 0
 #     cited: 0
 #     expected: 12
-#     found: 181
+#     found: 187
 #     scope: directory
 #     density: over
 #     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 package tsa_pipeline.main
 
 import rego.v1

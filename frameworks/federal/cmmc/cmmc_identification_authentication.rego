@@ -6,14 +6,14 @@
 #   source: dod
 #   domains: [us-federal, defense]
 #   coverage:
-#     checks: 59
+#     checks: 60
 #     cited: 15
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package cmmc.identification_authentication
 
 import rego.v1

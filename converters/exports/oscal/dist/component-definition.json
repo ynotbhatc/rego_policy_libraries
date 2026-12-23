@@ -308891,7 +308891,7 @@
        {
         "uuid": "1c20c048-a832-5ed6-90af-92420155e9cc",
         "control-id": "cmmc-3.5.10",
-        "description": "Evaluated by Rego package cmmc.identification_authentication (frameworks/federal/cmmc/cmmc_identification_authentication.rego): Passwords are not stored using cryptographic hashing",
+        "description": "Evaluated by Rego package cmmc.identification_authentication (frameworks/federal/cmmc/cmmc_identification_authentication.rego): evidence missing - input.identity.hash_algorithm does not name the password hash",
         "props": [
          {
           "name": "label",
@@ -324172,7 +324172,7 @@
        {
         "uuid": "146bb342-02a0-5f41-a80e-7a0269773d30",
         "control-id": "corporate-environment_access",
-        "description": "Evaluated by Rego package corporate.environment.controls (frameworks/management/corporate/environment_controls.rego): the environment roles, segregation of duties, privileged access and temporary access of this user could not be judged (send an empty object for a user with no environment access)",
+        "description": "Evaluated by Rego package corporate.environment.controls (frameworks/management/corporate/environment_controls.rego): the environment roles, segregation of duties, privileged access and temporary access of this user could not be judged (the keys are development, qa and production; send an empty object for a user with no environment access)",
         "props": [
          {
           "name": "label",
@@ -327434,6 +327434,31 @@
         ]
        },
        {
+        "uuid": "f0475ce7-14f8-5b69-a1da-2ef03b96c8a0",
+        "control-id": "cra-CRA-Annex-I-Part-II-1",
+        "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): evidence invalid — sbom.components is not a list (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "CRA Annex I Part II (1)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "cra.supply_chain_evidence"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "9f2b4e81-686d-563c-a2d1-b4680bfa02f8",
         "control-id": "cra-CRA-Annex-I-Part-I-2-f-via-SLSA",
         "description": "Evaluated by Rego package cra.supply_chain_evidence (frameworks/compliance/cra/supply_chain_evidence/cra_supply_chain_evidence.rego): Artifact is not signed — integrity of distributed code cannot be cryptographically verified",
@@ -328101,31 +328126,6 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "frameworks/compliance/cra/user_information/cra_user_information.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
-        "uuid": "f0475ce7-14f8-5b69-a1da-2ef03b96c8a0",
-        "control-id": "cra-CRA-Annex-I-Part-II-1",
-        "description": "Evaluated by Rego package cra.vulnerability_handling (frameworks/compliance/cra/vulnerability_handling/cra_vulnerability_handling.rego): software bill of materials (SBOM) not maintained for the product",
-        "props": [
-         {
-          "name": "label",
-          "value": "CRA Annex I Part II (1)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "cra.vulnerability_handling"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/compliance/cra/vulnerability_handling/cra_vulnerability_handling.rego"
          },
          {
           "name": "implementation-status",
@@ -350170,7 +350170,7 @@
        {
         "uuid": "b19f6269-61d1-5979-a265-09f2a38f9f2c",
         "control-id": "digital_sovereignty-CS-009",
-        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): Evidence missing: encryption_standards.prohibited_algorithms is not configured, so prohibited algorithm use cannot be verified",
+        "description": "Evaluated by Rego package digital_sovereignty.cryptographic_sovereignty (frameworks/sovereignty/digital_sovereignty/cryptographic_sovereignty.rego): Evidence missing: encryption_standards.prohibited_algorithms is not configured as a list of names, so prohibited algorithm use cannot be verified",
         "props": [
          {
           "name": "label",
@@ -381482,7 +381482,7 @@
      {
       "uuid": "070429bc-3814-5615-bf89-d3c46241a74e",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/estate_continuity.json",
-      "description": "Controls of estate_continuity evaluated by the Rego Policy Libraries (7 controls, 1 Rego modules).",
+      "description": "Controls of estate_continuity evaluated by the Rego Policy Libraries (9 controls, 1 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -381569,7 +381569,7 @@
        {
         "uuid": "cf10e1f8-d81d-580b-ac55-5ac995a8a431",
         "control-id": "estate_continuity-estate_continuity.main-4",
-        "description": "Evaluated by Rego package estate_continuity.main (governance/estate_continuity/estate_continuity_main.rego): AAC estate continuity: %s appears more than once in the input — each asset must be one record",
+        "description": "Evaluated by Rego package estate_continuity.main (governance/estate_continuity/estate_continuity_main.rego): AAC estate continuity: config.%s must be a positive number, got %v — the estate's own limit cannot be applied",
         "props": [
          {
           "name": "label",
@@ -381594,7 +381594,7 @@
        {
         "uuid": "124158ac-6f1c-5ba9-92d6-35706ad85058",
         "control-id": "estate_continuity-estate_continuity.main-5",
-        "description": "Evaluated by Rego package estate_continuity.main (governance/estate_continuity/estate_continuity_main.rego): freshness hours",
+        "description": "Evaluated by Rego package estate_continuity.main (governance/estate_continuity/estate_continuity_main.rego): AAC estate continuity: config must be an object, got %s — the estate's own limits cannot be applied",
         "props": [
          {
           "name": "label",
@@ -381619,7 +381619,7 @@
        {
         "uuid": "c89832d4-13dc-5f86-8397-4e75c3903d29",
         "control-id": "estate_continuity-estate_continuity.main-6",
-        "description": "Evaluated by Rego package estate_continuity.main (governance/estate_continuity/estate_continuity_main.rego): stale after hours",
+        "description": "Evaluated by Rego package estate_continuity.main (governance/estate_continuity/estate_continuity_main.rego): AAC estate continuity: %s appears more than once in the input — each asset must be one record",
         "props": [
          {
           "name": "label",
@@ -381644,11 +381644,61 @@
        {
         "uuid": "52f0498f-bb19-5135-bcce-3ab55e477d77",
         "control-id": "estate_continuity-estate_continuity.main-7",
-        "description": "Evaluated by Rego package estate_continuity.main (governance/estate_continuity/estate_continuity_main.rego): stopped in scope",
+        "description": "Evaluated by Rego package estate_continuity.main (governance/estate_continuity/estate_continuity_main.rego): freshness hours",
         "props": [
          {
           "name": "label",
           "value": "estate_continuity.main#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "estate_continuity.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/estate_continuity/estate_continuity_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "37e75e4b-6eef-54d6-a9a0-c3bcd4eafb62",
+        "control-id": "estate_continuity-estate_continuity.main-8",
+        "description": "Evaluated by Rego package estate_continuity.main (governance/estate_continuity/estate_continuity_main.rego): stale after hours",
+        "props": [
+         {
+          "name": "label",
+          "value": "estate_continuity.main#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "estate_continuity.main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/estate_continuity/estate_continuity_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e56e674c-0f18-5474-85a4-53f884477f09",
+        "control-id": "estate_continuity-estate_continuity.main-9",
+        "description": "Evaluated by Rego package estate_continuity.main (governance/estate_continuity/estate_continuity_main.rego): stopped in scope",
+        "props": [
+         {
+          "name": "label",
+          "value": "estate_continuity.main#9"
          },
          {
           "name": "rego-package",
@@ -381671,7 +381721,7 @@
      {
       "uuid": "38eb3c8d-4c58-5e14-adbc-201bec3d9a75",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/eu_ai_act.json",
-      "description": "Controls of eu_ai_act evaluated by the Rego Policy Libraries (68 controls, 6 Rego modules).",
+      "description": "Controls of eu_ai_act evaluated by the Rego Policy Libraries (75 controls, 6 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -382781,9 +382831,134 @@
         ]
        },
        {
+        "uuid": "58d87a97-fd91-56d0-8590-b6d04ea27ee6",
+        "control-id": "eu_ai_act-vulnerability_exploitation",
+        "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "vulnerability_exploitation"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.prohibited"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_prohibited.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "1804ce80-5340-51e3-88c1-630ed59d4944",
+        "control-id": "eu_ai_act-social_scoring",
+        "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "social_scoring"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.prohibited"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_prohibited.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "032738a3-6475-5f38-8131-a9592a56e7e8",
+        "control-id": "eu_ai_act-realtime_biometric_id",
+        "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "realtime_biometric_id"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.prohibited"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_prohibited.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b79a0347-aaf0-5c55-8499-079fb095189d",
+        "control-id": "eu_ai_act-facial_recognition_scraping",
+        "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "facial_recognition_scraping"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.prohibited"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_prohibited.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e08eae71-e63c-57f3-baa6-0fba5c5dce75",
+        "control-id": "eu_ai_act-predictive_policing",
+        "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): Implemented by a Rego rule in governance/eu_ai_act/eu_ai_act_prohibited.rego (package eu_ai_act.prohibited); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "predictive_policing"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.prohibited"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_prohibited.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "c3ddb976-1123-549f-87df-df7a6f34cfa3",
         "control-id": "eu_ai_act-eu_ai_act.prohibited-1",
-        "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): Article %s: evidence missing — eu_ai_act.prohibited.%s was not assessed",
+        "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): Article %s: evidence missing — eu_ai_act.prohibited.%s.%s is true and %s is not stated as true or false",
         "props": [
          {
           "name": "label",
@@ -382808,11 +382983,61 @@
        {
         "uuid": "52168648-afb3-5f01-a4b5-0b8f6ee5aa3f",
         "control-id": "eu_ai_act-eu_ai_act.prohibited-2",
-        "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): %s: evidence invalid — eu_ai_act.prohibited.%s is not a boolean (got %s)",
+        "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): Article %s: evidence invalid — eu_ai_act.prohibited.%s.%s is not a fact this module knows (got %s)",
         "props": [
          {
           "name": "label",
           "value": "eu_ai_act.prohibited#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.prohibited"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_prohibited.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4d9ea1f0-b4e2-574e-896a-5ff6f7357ada",
+        "control-id": "eu_ai_act-eu_ai_act.prohibited-3",
+        "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): Article %s: evidence missing — eu_ai_act.prohibited.%s was not assessed",
+        "props": [
+         {
+          "name": "label",
+          "value": "eu_ai_act.prohibited#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "eu_ai_act.prohibited"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "governance/eu_ai_act/eu_ai_act_prohibited.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "5e1c8fe4-afdd-5302-84ae-80e981fa11ba",
+        "control-id": "eu_ai_act-eu_ai_act.prohibited-4",
+        "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): %s: evidence invalid — eu_ai_act.prohibited.%s is not a boolean (got %s)",
+        "props": [
+         {
+          "name": "label",
+          "value": "eu_ai_act.prohibited#4"
          },
          {
           "name": "rego-package",
@@ -383031,13 +383256,13 @@
         ]
        },
        {
-        "uuid": "4d9ea1f0-b4e2-574e-896a-5ff6f7357ada",
-        "control-id": "eu_ai_act-eu_ai_act.prohibited-3",
+        "uuid": "a5e3eba2-c1f4-5541-80ff-d5e8dcb9822d",
+        "control-id": "eu_ai_act-eu_ai_act.prohibited-5",
         "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): Article 5(1)(ba) (Reg. 2026/1744, applies 2026-12-02): AI system can generate or manipulate realistic intimate imagery of identifiable persons without consent, and lacks effective technical safeguards that reliably prevent such outputs",
         "props": [
          {
           "name": "label",
-          "value": "eu_ai_act.prohibited#3"
+          "value": "eu_ai_act.prohibited#5"
          },
          {
           "name": "rego-package",
@@ -383081,13 +383306,13 @@
         ]
        },
        {
-        "uuid": "5e1c8fe4-afdd-5302-84ae-80e981fa11ba",
-        "control-id": "eu_ai_act-eu_ai_act.prohibited-4",
+        "uuid": "b97530ef-9230-53b2-977c-808d837047d4",
+        "control-id": "eu_ai_act-eu_ai_act.prohibited-6",
         "description": "Evaluated by Rego package eu_ai_act.prohibited (governance/eu_ai_act/eu_ai_act_prohibited.rego): Article 5(1)(bb) (Reg. 2026/1744, applies 2026-12-02): AI system can generate or manipulate child sexual abuse material, and lacks effective technical safeguards that reliably prevent such outputs",
         "props": [
          {
           "name": "label",
-          "value": "eu_ai_act.prohibited#4"
+          "value": "eu_ai_act.prohibited#6"
          },
          {
           "name": "rego-package",
@@ -417420,7 +417645,7 @@
      {
       "uuid": "e6933788-6179-5f6c-ae03-701e55246416",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/iec_62443.json",
-      "description": "Controls of iec_62443 evaluated by the Rego Policy Libraries (165 controls, 12 Rego modules).",
+      "description": "Controls of iec_62443 evaluated by the Rego Policy Libraries (166 controls, 12 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -417457,7 +417682,7 @@
        {
         "uuid": "9d6b6d46-b77e-51bc-a23a-97ae38d43a9a",
         "control-id": "iec_62443-IEC-62443-FR-1-IAC",
-        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
+        "description": "Evaluated by Rego package iec_62443.fr1 (frameworks/critical_infrastructure/iec_62443/fr1_identification_authentication.rego): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
         "props": [
          {
           "name": "label",
@@ -418682,7 +418907,7 @@
        {
         "uuid": "cd38550e-d911-561a-83c6-1dea8d8b61a7",
         "control-id": "iec_62443-IEC-62443-FR-2-UC",
-        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
+        "description": "Evaluated by Rego package iec_62443.fr2 (frameworks/critical_infrastructure/iec_62443/fr2_use_control.rego): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
         "props": [
          {
           "name": "label",
@@ -419232,7 +419457,7 @@
        {
         "uuid": "4a8280a8-bb4e-5034-a3e7-a9ada4a82eac",
         "control-id": "iec_62443-IEC-62443-FR-3-SI",
-        "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
+        "description": "Evaluated by Rego package iec_62443.fr3 (frameworks/critical_infrastructure/iec_62443/fr3_system_integrity.rego): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
         "props": [
          {
           "name": "label",
@@ -419530,6 +419755,31 @@
         ]
        },
        {
+        "uuid": "043fbbe0-1e03-5c78-8843-920d8c1f4b89",
+        "control-id": "iec_62443-IEC-62443-SR-5.2-RDF",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): evidence invalid - type of zone '%v' is %s, not a zone type this module knows (it, ot, dmz, external or a common name of one), so the boundaries of the zone cannot be decided.",
+        "props": [
+         {
+          "name": "label",
+          "value": "IEC 62443 SR 5.2 (RDF)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr5"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "89627256-e7bc-5769-9816-df16cd36c1b8",
         "control-id": "iec_62443-IEC-62443-SR-5.1-RDF",
         "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): No network zones defined. IEC 62443 requires the IACS to be segmented into security zones with clearly defined boundaries.",
@@ -419580,34 +419830,9 @@
         ]
        },
        {
-        "uuid": "043fbbe0-1e03-5c78-8843-920d8c1f4b89",
-        "control-id": "iec_62443-IEC-62443-SR-5.2-RDF",
-        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): Zone '%v' does not have a defined security level. Every zone must have an assigned Security Level (SL) target and capability documented.",
-        "props": [
-         {
-          "name": "label",
-          "value": "IEC 62443 SR 5.2 (RDF)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iec_62443.fr5"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "27135dfc-5f78-5f8c-8e04-06980a3f3588",
         "control-id": "iec_62443-iec_62443.fr5-2",
-        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 SR 5.2 RE 1 SL%v (RDF): The IT/OT boundary between corporate and ICS control zones lacks a unidirectional gateway (data diode). Required at Security Level 3+ for critical infrastructure.",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 SR 5.2 RE 1 SL%v (RDF): evidence missing - %s %s of the conduit between '%v' and '%v' is not a common IT, OT, DMZ or external zone name and input.zones states no readable type for it, so an IT/OT boundary without a unidirectional gateway cannot be ruled out.",
         "props": [
          {
           "name": "label",
@@ -419632,11 +419857,36 @@
        {
         "uuid": "ffe8bfde-75cf-5765-899f-b09469bf5049",
         "control-id": "iec_62443-iec_62443.fr5-3",
-        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 SR 5.2 RE 2 SL%v (RDF): Conduit between zones '%v' and '%v' is not encrypted. All inter-zone IACS communications must be encrypted at Security Level 3+.",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 SR 5.2 RE 1 SL%v (RDF): The IT/OT boundary between corporate and ICS control zones lacks a unidirectional gateway (data diode). Required at Security Level 3+ for critical infrastructure.",
         "props": [
          {
           "name": "label",
           "value": "iec_62443.fr5#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr5"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "eccc13df-555c-5680-8642-9d50cd9e71b2",
+        "control-id": "iec_62443-iec_62443.fr5-4",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 SR 5.2 RE 2 SL%v (RDF): Conduit between zones '%v' and '%v' is not encrypted. All inter-zone IACS communications must be encrypted at Security Level 3+.",
+        "props": [
+         {
+          "name": "label",
+          "value": "iec_62443.fr5#4"
          },
          {
           "name": "rego-package",
@@ -419680,13 +419930,13 @@
         ]
        },
        {
-        "uuid": "eccc13df-555c-5680-8642-9d50cd9e71b2",
-        "control-id": "iec_62443-iec_62443.fr5-4",
+        "uuid": "75894004-439f-5547-965d-b95ac9afe72d",
+        "control-id": "iec_62443-iec_62443.fr5-5",
         "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 SR 5.3 SL%v (RDF): No policy governing general-purpose communications within IACS zones. Permitted communication types must be explicitly defined and restricted.",
         "props": [
          {
           "name": "label",
-          "value": "iec_62443.fr5#4"
+          "value": "iec_62443.fr5#5"
          },
          {
           "name": "rego-package",
@@ -419730,34 +419980,9 @@
         ]
        },
        {
-        "uuid": "75894004-439f-5547-965d-b95ac9afe72d",
-        "control-id": "iec_62443-iec_62443.fr5-5",
-        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 SR 5.4 RE 1 SL%v (RDF): ICS system '%v' uses a shared platform without virtualization isolation. Hypervisor-based isolation is required when IACS and non-IACS workloads share hardware at SL 2+.",
-        "props": [
-         {
-          "name": "label",
-          "value": "iec_62443.fr5#5"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iec_62443.fr5"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "c03ca00f-e44f-5baa-afd5-2652ba7dc76c",
         "control-id": "iec_62443-iec_62443.fr5-6",
-        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 SR 5.4 RE 2 SL%v (RDF): High-criticality ICS system '%v' does not run on dedicated hardware. Physical hardware separation from non-IACS workloads is required for high-criticality systems at SL 3+.",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 SR 5.4 RE 1 SL%v (RDF): ICS system '%v' uses a shared platform without virtualization isolation. Hypervisor-based isolation is required when IACS and non-IACS workloads share hardware at SL 2+.",
         "props": [
          {
           "name": "label",
@@ -419780,34 +420005,9 @@
         ]
        },
        {
-        "uuid": "c7b0a5c9-64e6-5ad2-a0c6-c74bc8296729",
-        "control-id": "iec_62443-IEC-62443-FR-5-RDF",
-        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
-        "props": [
-         {
-          "name": "label",
-          "value": "IEC 62443 FR 5 (RDF)"
-         },
-         {
-          "name": "rego-package",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "iec_62443.fr5"
-         },
-         {
-          "name": "rego-file",
-          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-          "value": "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego"
-         },
-         {
-          "name": "implementation-status",
-          "value": "implemented"
-         }
-        ]
-       },
-       {
         "uuid": "2059d5b0-9fe6-5bae-9071-17890b83d7f7",
         "control-id": "iec_62443-iec_62443.fr5-7",
-        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 %s (RDF): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 SR 5.4 RE 2 SL%v (RDF): High-criticality ICS system '%v' does not run on dedicated hardware. Physical hardware separation from non-IACS workloads is required for high-criticality systems at SL 3+.",
         "props": [
          {
           "name": "label",
@@ -419830,13 +420030,63 @@
         ]
        },
        {
+        "uuid": "c7b0a5c9-64e6-5ad2-a0c6-c74bc8296729",
+        "control-id": "iec_62443-IEC-62443-FR-5-RDF",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
+        "props": [
+         {
+          "name": "label",
+          "value": "IEC 62443 FR 5 (RDF)"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr5"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "56fddb18-04ea-5805-b6a1-1c755ab8ce99",
         "control-id": "iec_62443-iec_62443.fr5-8",
-        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego (package iec_62443.fr5); see the rule body.",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): IEC 62443 %s (RDF): ICS system '%v' does not state %s as true or false, so the requirement cannot be decided.%s",
         "props": [
          {
           "name": "label",
           "value": "iec_62443.fr5#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "iec_62443.fr5"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9eb71ef5-1cf7-5fdd-95df-72336cb8290a",
+        "control-id": "iec_62443-iec_62443.fr5-9",
+        "description": "Evaluated by Rego package iec_62443.fr5 (frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/iec_62443/fr5_restricted_data_flow.rego (package iec_62443.fr5); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "iec_62443.fr5#9"
          },
          {
           "name": "rego-package",
@@ -420082,7 +420332,7 @@
        {
         "uuid": "283353ac-1785-512d-ab24-725e422c5167",
         "control-id": "iec_62443-IEC-62443-FR-6-TRE",
-        "description": "Evaluated by Rego package iec_62443.fr6 (frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
+        "description": "Evaluated by Rego package iec_62443.fr6 (frameworks/critical_infrastructure/iec_62443/fr6_timely_response.rego): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
         "props": [
          {
           "name": "label",
@@ -420582,7 +420832,7 @@
        {
         "uuid": "9a21cd3e-7b57-5a63-ae83-bfe20d13fc16",
         "control-id": "iec_62443-IEC-62443-FR-7-RA",
-        "description": "Evaluated by Rego package iec_62443.fr7 (frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego): evidence missing - input.target_sl not provided; Security Level dependent requirements cannot be evaluated",
+        "description": "Evaluated by Rego package iec_62443.fr7 (frameworks/critical_infrastructure/iec_62443/fr7_resource_availability.rego): evidence missing - input.target_sl %s; Security Level dependent requirements cannot be evaluated",
         "props": [
          {
           "name": "label",
@@ -443016,7 +443266,7 @@
      {
       "uuid": "a1e5280f-9256-53c8-bf21-90b433ab2098",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/nerc_cip.json",
-      "description": "Controls of nerc_cip evaluated by the Rego Policy Libraries (245 controls, 15 Rego modules).",
+      "description": "Controls of nerc_cip evaluated by the Rego Policy Libraries (266 controls, 15 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -444228,7 +444478,7 @@
        {
         "uuid": "b4f988b8-f950-5728-927a-4cfbe6e65b1d",
         "control-id": "nerc_cip-nerc_cip.cip_004-1",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R1 1 awareness current",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego (package nerc_cip.cip_004); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -444253,7 +444503,7 @@
        {
         "uuid": "f484f38a-2d93-58c0-95be-b14d38e199bd",
         "control-id": "nerc_cip-nerc_cip.cip_004-2",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R1 1 security awareness program",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R1 1 awareness current",
         "props": [
          {
           "name": "label",
@@ -444278,7 +444528,7 @@
        {
         "uuid": "e3f6bb8d-7171-5d53-83a3-6dff49d79333",
         "control-id": "nerc_cip-nerc_cip.cip_004-3",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R2 1 training program",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R1 1 security awareness program",
         "props": [
          {
           "name": "label",
@@ -444303,7 +444553,7 @@
        {
         "uuid": "87d112cc-632e-58ae-b6aa-d660b84e2902",
         "control-id": "nerc_cip-nerc_cip.cip_004-4",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R2 3 training completed",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R2 1 training program",
         "props": [
          {
           "name": "label",
@@ -444328,7 +444578,7 @@
        {
         "uuid": "a6a2b84f-8f04-5841-9672-4bf2520fc32b",
         "control-id": "nerc_cip-nerc_cip.cip_004-5",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R2 records maintained",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R2 3 training completed",
         "props": [
          {
           "name": "label",
@@ -444353,7 +444603,7 @@
        {
         "uuid": "8f52d986-c3e0-5418-9b11-a7aa1da56bd5",
         "control-id": "nerc_cip-nerc_cip.cip_004-6",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R3 5 pra current",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R2 records maintained",
         "props": [
          {
           "name": "label",
@@ -444378,7 +444628,7 @@
        {
         "uuid": "4824bf0f-aed5-5ada-8eb4-37484a09ce8d",
         "control-id": "nerc_cip-nerc_cip.cip_004-7",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R3 pra before access",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R3 5 pra current",
         "props": [
          {
           "name": "label",
@@ -444403,7 +444653,7 @@
        {
         "uuid": "d2a28cf0-d9c6-5355-a21c-b770bba140a8",
         "control-id": "nerc_cip-nerc_cip.cip_004-8",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R4 1 access authorized",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R3 pra before access",
         "props": [
          {
           "name": "label",
@@ -444428,7 +444678,7 @@
        {
         "uuid": "f444b444-ea59-531c-85d8-21c0454ad182",
         "control-id": "nerc_cip-nerc_cip.cip_004-9",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R4 1 need to know verified",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R4 1 access authorized",
         "props": [
          {
           "name": "label",
@@ -444453,7 +444703,7 @@
        {
         "uuid": "2899cd79-3f1a-5281-88b2-0918fa628004",
         "control-id": "nerc_cip-nerc_cip.cip_004-10",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R4 3 access reviewed",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R4 1 need to know verified",
         "props": [
          {
           "name": "label",
@@ -444478,7 +444728,7 @@
        {
         "uuid": "47a32b20-8c1a-5b75-8aac-40d05aede3fe",
         "control-id": "nerc_cip-nerc_cip.cip_004-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R5 1 revocation timely",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R4 3 access reviewed",
         "props": [
          {
           "name": "label",
@@ -444503,7 +444753,7 @@
        {
         "uuid": "eca94d91-89bf-551e-94b9-c03dd152f798",
         "control-id": "nerc_cip-nerc_cip.cip_004-12",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R5 4 shared accounts managed",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R5 1 revocation timely",
         "props": [
          {
           "name": "label",
@@ -444528,7 +444778,7 @@
        {
         "uuid": "08dac8af-0bc1-5573-b545-56c903bc0427",
         "control-id": "nerc_cip-nerc_cip.cip_004-13",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R6 1 bcsi access authorized",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R5 4 shared accounts managed",
         "props": [
          {
           "name": "label",
@@ -444553,7 +444803,7 @@
        {
         "uuid": "92adead3-4046-5898-972f-0ebb5a3272a0",
         "control-id": "nerc_cip-nerc_cip.cip_004-14",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R6 2 bcsi access verified",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R6 1 bcsi access authorized",
         "props": [
          {
           "name": "label",
@@ -444578,7 +444828,7 @@
        {
         "uuid": "543d284c-05fd-5009-b0b4-6c00aa3f7bc1",
         "control-id": "nerc_cip-nerc_cip.cip_004-15",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R6 3 bcsi access removed on termination",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R6 2 bcsi access verified",
         "props": [
          {
           "name": "label",
@@ -444603,11 +444853,36 @@
        {
         "uuid": "8c8fb0b5-71c4-5529-bb1a-edcf999f3e20",
         "control-id": "nerc_cip-nerc_cip.cip_004-16",
-        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R6 bcsi program documented",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R6 3 bcsi access removed on termination",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_004#16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_004"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9f30bdba-bcd5-5d7f-a9c4-fc5d74ca6cb2",
+        "control-id": "nerc_cip-nerc_cip.cip_004-17",
+        "description": "Evaluated by Rego package nerc_cip.cip_004 (frameworks/critical_infrastructure/nerc_cip/cip_004_personnel_training.rego): R6 bcsi program documented",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_004#17"
          },
          {
           "name": "rego-package",
@@ -444703,7 +444978,7 @@
        {
         "uuid": "cbda8b0d-e023-5252-955e-1cfe3a8a1ab1",
         "control-id": "nerc_cip-nerc_cip.cip_005-1",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 1 systems in esp",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego (package nerc_cip.cip_005); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -444728,7 +445003,7 @@
        {
         "uuid": "4f020c97-054e-5dfd-81c4-d50f260ba563",
         "control-id": "nerc_cip-nerc_cip.cip_005-2",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 2 esps documented",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 1 systems in esp",
         "props": [
          {
           "name": "label",
@@ -444753,7 +445028,7 @@
        {
         "uuid": "450ba4b6-27bc-5be9-b693-1a38e6a1c58a",
         "control-id": "nerc_cip-nerc_cip.cip_005-3",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 3 deny by default",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 2 esps documented",
         "props": [
          {
           "name": "label",
@@ -444778,7 +445053,7 @@
        {
         "uuid": "7e48bc69-e327-524a-952b-0d6273394bfd",
         "control-id": "nerc_cip-nerc_cip.cip_005-4",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 3 eap controls",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 3 deny by default",
         "props": [
          {
           "name": "label",
@@ -444803,7 +445078,7 @@
        {
         "uuid": "126e0c87-bd27-54a5-9899-c98a6a85587b",
         "control-id": "nerc_cip-nerc_cip.cip_005-5",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 5 esp monitoring",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 3 eap controls",
         "props": [
          {
           "name": "label",
@@ -444828,7 +445103,7 @@
        {
         "uuid": "0f4bca07-3cc5-588d-b577-ed2b8200cfd1",
         "control-id": "nerc_cip-nerc_cip.cip_005-6",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 supporting access logging",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 5 esp monitoring",
         "props": [
          {
           "name": "label",
@@ -444853,7 +445128,7 @@
        {
         "uuid": "7527c85f-73d7-5690-a834-17865870ac4d",
         "control-id": "nerc_cip-nerc_cip.cip_005-7",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 supporting unused ports disabled",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 supporting access logging",
         "props": [
          {
           "name": "label",
@@ -444878,7 +445153,7 @@
        {
         "uuid": "9d8682c3-d8f5-5d82-9c6b-5493c0fb3874",
         "control-id": "nerc_cip-nerc_cip.cip_005-8",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 1 intermediate system",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R1 supporting unused ports disabled",
         "props": [
          {
           "name": "label",
@@ -444903,7 +445178,7 @@
        {
         "uuid": "d73debab-fea9-57a8-9c6b-a0d3cb692345",
         "control-id": "nerc_cip-nerc_cip.cip_005-9",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 2 remote access encrypted",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 1 intermediate system",
         "props": [
          {
           "name": "label",
@@ -444928,7 +445203,7 @@
        {
         "uuid": "42c085f8-268d-5a92-954a-026f03cad1ad",
         "control-id": "nerc_cip-nerc_cip.cip_005-10",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 3 remote access mfa",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 2 remote access encrypted",
         "props": [
          {
           "name": "label",
@@ -444953,7 +445228,7 @@
        {
         "uuid": "1df5d598-39ca-55f3-b6d9-003454dee0fb",
         "control-id": "nerc_cip-nerc_cip.cip_005-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session monitoring",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 3 remote access mfa",
         "props": [
          {
           "name": "label",
@@ -444978,11 +445253,36 @@
        {
         "uuid": "9cd678f0-746a-5848-b469-608de0969eac",
         "control-id": "nerc_cip-nerc_cip.cip_005-12",
-        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session timeout",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session monitoring",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_005#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_005"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dcacda95-f4c7-511e-afe9-22580e6dab7c",
+        "control-id": "nerc_cip-nerc_cip.cip_005-13",
+        "description": "Evaluated by Rego package nerc_cip.cip_005 (frameworks/critical_infrastructure/nerc_cip/cip_005_electronic_security.rego): R2 supporting session timeout",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_005#13"
          },
          {
           "name": "rego-package",
@@ -445103,7 +445403,7 @@
        {
         "uuid": "0a81f2ef-c09c-57c2-8eed-bfc2300c9d1c",
         "control-id": "nerc_cip-nerc_cip.cip_006-1",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 1 standalone protected",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego (package nerc_cip.cip_006); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -445128,7 +445428,7 @@
        {
         "uuid": "d1d3c155-acce-555b-8f23-1c881d94e943",
         "control-id": "nerc_cip-nerc_cip.cip_006-2",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 2 access authorization reviewed",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 1 standalone protected",
         "props": [
          {
           "name": "label",
@@ -445153,7 +445453,7 @@
        {
         "uuid": "449de588-1c2a-5c45-9386-ecf36d18655b",
         "control-id": "nerc_cip-nerc_cip.cip_006-3",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 2 access controls",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 2 access authorization reviewed",
         "props": [
          {
           "name": "label",
@@ -445178,7 +445478,7 @@
        {
         "uuid": "ed9e035b-2704-5b94-8d20-957d6d946407",
         "control-id": "nerc_cip-nerc_cip.cip_006-4",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 2 eacms protected",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 2 access controls",
         "props": [
          {
           "name": "label",
@@ -445203,7 +445503,7 @@
        {
         "uuid": "d7b7140e-00a9-5011-bf85-31d3e40a1f9f",
         "control-id": "nerc_cip-nerc_cip.cip_006-5",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 2 pca protected",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 2 eacms protected",
         "props": [
          {
           "name": "label",
@@ -445228,7 +445528,7 @@
        {
         "uuid": "4c4d6d72-4580-5ec0-a576-0ab40e4c4fb2",
         "control-id": "nerc_cip-nerc_cip.cip_006-6",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 4 monitoring enabled",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 2 pca protected",
         "props": [
          {
           "name": "label",
@@ -445253,7 +445553,7 @@
        {
         "uuid": "db63c713-df9c-50ec-8743-8e83a09cad30",
         "control-id": "nerc_cip-nerc_cip.cip_006-7",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 5 alerting configured",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 4 monitoring enabled",
         "props": [
          {
           "name": "label",
@@ -445278,7 +445578,7 @@
        {
         "uuid": "6d419889-4a66-58cb-9096-71fee923b6c4",
         "control-id": "nerc_cip-nerc_cip.cip_006-8",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 6 pacs protected",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 5 alerting configured",
         "props": [
          {
           "name": "label",
@@ -445303,7 +445603,7 @@
        {
         "uuid": "fec64c6f-92e9-585f-b4e9-ba634905182e",
         "control-id": "nerc_cip-nerc_cip.cip_006-9",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 plan current",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 6 pacs protected",
         "props": [
          {
           "name": "label",
@@ -445328,7 +445628,7 @@
        {
         "uuid": "844127eb-a562-5964-9cc3-b593d55e7117",
         "control-id": "nerc_cip-nerc_cip.cip_006-10",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 plan documented",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 plan current",
         "props": [
          {
           "name": "label",
@@ -445353,7 +445653,7 @@
        {
         "uuid": "d89df6f9-b8f3-5914-82e9-e9bfadd8db3d",
         "control-id": "nerc_cip-nerc_cip.cip_006-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 psps defined",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 plan documented",
         "props": [
          {
           "name": "label",
@@ -445378,11 +445678,36 @@
        {
         "uuid": "75d6763f-7032-50a5-a91a-7d9aab589242",
         "control-id": "nerc_cip-nerc_cip.cip_006-12",
-        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R2 visitor management",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R1 psps defined",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_006#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_006"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fa9ec5a0-4ed0-5934-ba3d-43ea2d0fee7a",
+        "control-id": "nerc_cip-nerc_cip.cip_006-13",
+        "description": "Evaluated by Rego package nerc_cip.cip_006 (frameworks/critical_infrastructure/nerc_cip/cip_006_physical_security.rego): R2 visitor management",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_006#13"
          },
          {
           "name": "rego-package",
@@ -445628,7 +445953,7 @@
        {
         "uuid": "35478bbb-e9ef-5159-9070-ed345af21137",
         "control-id": "nerc_cip-nerc_cip.cip_007-1",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R1 1 ports minimized",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego (package nerc_cip.cip_007); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -445653,7 +445978,7 @@
        {
         "uuid": "339bdc02-34d1-5595-b993-c396ddbbcf78",
         "control-id": "nerc_cip-nerc_cip.cip_007-2",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R1 2 physical ports",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R1 1 ports minimized",
         "props": [
          {
           "name": "label",
@@ -445678,7 +446003,7 @@
        {
         "uuid": "8e5f21ce-481a-525e-a921-ee47e9df83b3",
         "control-id": "nerc_cip-nerc_cip.cip_007-3",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R1 ports policy",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R1 2 physical ports",
         "props": [
          {
           "name": "label",
@@ -445703,7 +446028,7 @@
        {
         "uuid": "78ca6287-0061-5651-a992-54e8223dcf2f",
         "control-id": "nerc_cip-nerc_cip.cip_007-4",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R2 1 patch tracking",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R1 ports policy",
         "props": [
          {
           "name": "label",
@@ -445728,7 +446053,7 @@
        {
         "uuid": "deadf8ee-a374-5d77-a3fd-6a47df04afec",
         "control-id": "nerc_cip-nerc_cip.cip_007-5",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R2 2 patch evaluation timely",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R2 1 patch tracking",
         "props": [
          {
           "name": "label",
@@ -445753,7 +446078,7 @@
        {
         "uuid": "b8829356-bc11-57d2-b17a-d6a6907ad075",
         "control-id": "nerc_cip-nerc_cip.cip_007-6",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R2 3 patches applied",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R2 2 patch evaluation timely",
         "props": [
          {
           "name": "label",
@@ -445778,7 +446103,7 @@
        {
         "uuid": "2048d6b7-18ce-5525-8350-fb8d43df3365",
         "control-id": "nerc_cip-nerc_cip.cip_007-7",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R3 1 malicious code prevention",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R2 3 patches applied",
         "props": [
          {
           "name": "label",
@@ -445803,7 +446128,7 @@
        {
         "uuid": "43c56db6-4856-55d5-8039-016cf6999bcc",
         "control-id": "nerc_cip-nerc_cip.cip_007-8",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R3 2 malicious code response",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R3 1 malicious code prevention",
         "props": [
          {
           "name": "label",
@@ -445828,7 +446153,7 @@
        {
         "uuid": "f2d5ee11-a4e7-5d31-8ddb-2a2ae2282732",
         "control-id": "nerc_cip-nerc_cip.cip_007-9",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R4 1 security event logging",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R3 2 malicious code response",
         "props": [
          {
           "name": "label",
@@ -445853,7 +446178,7 @@
        {
         "uuid": "76fd07ae-c772-5f3a-bb6a-26000dc99e1a",
         "control-id": "nerc_cip-nerc_cip.cip_007-10",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R4 2 security alerting",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R4 1 security event logging",
         "props": [
          {
           "name": "label",
@@ -445878,7 +446203,7 @@
        {
         "uuid": "6071513f-c87e-516e-bd7e-b6bb54a93470",
         "control-id": "nerc_cip-nerc_cip.cip_007-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R4 4 log review current",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R4 2 security alerting",
         "props": [
          {
           "name": "label",
@@ -445903,7 +446228,7 @@
        {
         "uuid": "29c58978-6572-5251-bc12-52d0e732f78e",
         "control-id": "nerc_cip-nerc_cip.cip_007-12",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R5 1 unique credentials",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R4 4 log review current",
         "props": [
          {
           "name": "label",
@@ -445928,7 +446253,7 @@
        {
         "uuid": "856c7b7d-4e80-5323-892b-886ccf0f9c46",
         "control-id": "nerc_cip-nerc_cip.cip_007-13",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R5 3 shared accounts minimized",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R5 1 unique credentials",
         "props": [
          {
           "name": "label",
@@ -445953,7 +446278,7 @@
        {
         "uuid": "30c2bdf2-df66-5757-bdee-9283778b9c30",
         "control-id": "nerc_cip-nerc_cip.cip_007-14",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R5 4 default passwords changed",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R5 3 shared accounts minimized",
         "props": [
          {
           "name": "label",
@@ -445978,7 +446303,7 @@
        {
         "uuid": "5b12c640-9db5-526d-9204-f7e3bf42cd17",
         "control-id": "nerc_cip-nerc_cip.cip_007-15",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R5 5 password policy",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R5 4 default passwords changed",
         "props": [
          {
           "name": "label",
@@ -446003,11 +446328,36 @@
        {
         "uuid": "9b865fec-7fc7-5a61-a621-39f6194f67ed",
         "control-id": "nerc_cip-nerc_cip.cip_007-16",
-        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R5 7 login limiting",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R5 5 password policy",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_007#16"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_007"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4ad027f7-64cf-59b8-9289-8cea93e302ef",
+        "control-id": "nerc_cip-nerc_cip.cip_007-17",
+        "description": "Evaluated by Rego package nerc_cip.cip_007 (frameworks/critical_infrastructure/nerc_cip/cip_007_systems_security.rego): R5 7 login limiting",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_007#17"
          },
          {
           "name": "rego-package",
@@ -446053,7 +446403,7 @@
        {
         "uuid": "7d6ede48-1776-5a6f-ab26-dacfc5f6945d",
         "control-id": "nerc_cip-nerc_cip.cip_008-1",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 2 classification process",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego (package nerc_cip.cip_008); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -446078,7 +446428,7 @@
        {
         "uuid": "77a19c82-3df3-5939-8eab-274f536b1e04",
         "control-id": "nerc_cip-nerc_cip.cip_008-2",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 2 nerc reporting process",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 2 classification process",
         "props": [
          {
           "name": "label",
@@ -446103,7 +446453,7 @@
        {
         "uuid": "6b01aa08-ed9d-5160-b38e-d329ec86f46b",
         "control-id": "nerc_cip-nerc_cip.cip_008-3",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 2 reportable identification",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 2 nerc reporting process",
         "props": [
          {
           "name": "label",
@@ -446128,7 +446478,7 @@
        {
         "uuid": "dd5ab930-e8e5-5f82-a2be-d8072044f40c",
         "control-id": "nerc_cip-nerc_cip.cip_008-4",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 3 roles defined",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 2 reportable identification",
         "props": [
          {
           "name": "label",
@@ -446153,7 +446503,7 @@
        {
         "uuid": "f7d0457b-1868-5ffd-9042-5e0a1f04ab78",
         "control-id": "nerc_cip-nerc_cip.cip_008-5",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 4 handling processes",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 3 roles defined",
         "props": [
          {
           "name": "label",
@@ -446178,7 +446528,7 @@
        {
         "uuid": "5d6807f0-ab44-5ea8-87cb-68610fb5213f",
         "control-id": "nerc_cip-nerc_cip.cip_008-6",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 plan documented",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 4 handling processes",
         "props": [
          {
           "name": "label",
@@ -446203,7 +446553,7 @@
        {
         "uuid": "44e4878b-d724-553f-a435-680576ae4680",
         "control-id": "nerc_cip-nerc_cip.cip_008-7",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 supporting team trained",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 plan documented",
         "props": [
          {
           "name": "label",
@@ -446228,7 +446578,7 @@
        {
         "uuid": "ba94acd8-aee4-5c69-ab3f-97cdc299223f",
         "control-id": "nerc_cip-nerc_cip.cip_008-8",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R2 1 test documented",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R1 supporting team trained",
         "props": [
          {
           "name": "label",
@@ -446253,7 +446603,7 @@
        {
         "uuid": "2c3c6cf0-5157-59d5-bef7-1a1a6be0fc89",
         "control-id": "nerc_cip-nerc_cip.cip_008-9",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R2 1 testing performed",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R2 1 test documented",
         "props": [
          {
           "name": "label",
@@ -446278,7 +446628,7 @@
        {
         "uuid": "d2ead94f-7e34-5d13-9dba-8ad773455ec2",
         "control-id": "nerc_cip-nerc_cip.cip_008-10",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R3 1 lessons learned",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R2 1 testing performed",
         "props": [
          {
           "name": "label",
@@ -446303,7 +446653,7 @@
        {
         "uuid": "13f772a8-75e4-5f69-8e4f-4c383f35648a",
         "control-id": "nerc_cip-nerc_cip.cip_008-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R3 1 plan communicated",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R3 1 lessons learned",
         "props": [
          {
           "name": "label",
@@ -446328,7 +446678,7 @@
        {
         "uuid": "fa476e86-dc67-5b2f-a776-34b87daee7ea",
         "control-id": "nerc_cip-nerc_cip.cip_008-12",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R3 1 post incident updates",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R3 1 plan communicated",
         "props": [
          {
           "name": "label",
@@ -446353,7 +446703,7 @@
        {
         "uuid": "27c9ed29-494c-5d67-9b94-c3df4a9e2e58",
         "control-id": "nerc_cip-nerc_cip.cip_008-13",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R3 supporting plan current",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R3 1 post incident updates",
         "props": [
          {
           "name": "label",
@@ -446378,11 +446728,36 @@
        {
         "uuid": "729ca72e-35f3-5e77-9b0f-a8d48272607b",
         "control-id": "nerc_cip-nerc_cip.cip_008-14",
-        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R4 2 nerc notification timely",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R3 supporting plan current",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_008#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_008"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "3aeed4ae-f608-57f1-82c5-5691c52c6f4c",
+        "control-id": "nerc_cip-nerc_cip.cip_008-15",
+        "description": "Evaluated by Rego package nerc_cip.cip_008 (frameworks/critical_infrastructure/nerc_cip/cip_008_incident_response.rego): R4 2 nerc notification timely",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_008#15"
          },
          {
           "name": "rego-package",
@@ -446453,7 +446828,7 @@
        {
         "uuid": "938eb515-390a-5b37-b548-7e70eb142d11",
         "control-id": "nerc_cip-nerc_cip.cip_009-1",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 1 activation criteria",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego (package nerc_cip.cip_009); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -446478,7 +446853,7 @@
        {
         "uuid": "dc6fc045-3a05-5f9a-b268-6898b57ad530",
         "control-id": "nerc_cip-nerc_cip.cip_009-2",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 2 roles defined",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 1 activation criteria",
         "props": [
          {
           "name": "label",
@@ -446503,7 +446878,7 @@
        {
         "uuid": "0cfea799-3d6b-5e1e-95ca-76f372754653",
         "control-id": "nerc_cip-nerc_cip.cip_009-3",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 3 backup processes",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 2 roles defined",
         "props": [
          {
           "name": "label",
@@ -446528,7 +446903,7 @@
        {
         "uuid": "a66c503f-1a09-5f70-ba03-cbe64a8f3029",
         "control-id": "nerc_cip-nerc_cip.cip_009-4",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 5 log preservation",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 3 backup processes",
         "props": [
          {
           "name": "label",
@@ -446553,7 +446928,7 @@
        {
         "uuid": "a7359de2-a4eb-5b3c-9040-5ce45396c892",
         "control-id": "nerc_cip-nerc_cip.cip_009-5",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 plans documented",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 5 log preservation",
         "props": [
          {
           "name": "label",
@@ -446578,7 +446953,7 @@
        {
         "uuid": "bdd3742d-823c-5aac-b830-80eaa8d69104",
         "control-id": "nerc_cip-nerc_cip.cip_009-6",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 supporting network reconnection",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 plans documented",
         "props": [
          {
           "name": "label",
@@ -446603,7 +446978,7 @@
        {
         "uuid": "63664689-9b60-57c5-ada1-24df7a7f3739",
         "control-id": "nerc_cip-nerc_cip.cip_009-7",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R2 1 recovery tested",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R1 supporting network reconnection",
         "props": [
          {
           "name": "label",
@@ -446628,7 +447003,7 @@
        {
         "uuid": "7a0d39d5-6efa-5bad-9f8e-252be64fd0d7",
         "control-id": "nerc_cip-nerc_cip.cip_009-8",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R2 2 backup tested",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R2 1 recovery tested",
         "props": [
          {
           "name": "label",
@@ -446653,7 +447028,7 @@
        {
         "uuid": "64bb6fcd-49c4-5e48-8b18-dd1514419024",
         "control-id": "nerc_cip-nerc_cip.cip_009-9",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R2 supporting activation criteria tested",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R2 2 backup tested",
         "props": [
          {
           "name": "label",
@@ -446678,7 +447053,7 @@
        {
         "uuid": "64b43919-a1b8-5b38-b38c-4868d77b61a4",
         "control-id": "nerc_cip-nerc_cip.cip_009-10",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R3 1 plans communicated",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R2 supporting activation criteria tested",
         "props": [
          {
           "name": "label",
@@ -446703,7 +447078,7 @@
        {
         "uuid": "ae19beaf-d8a4-5ebb-ab80-7e42ca035aed",
         "control-id": "nerc_cip-nerc_cip.cip_009-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R3 1 post event updates",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R3 1 plans communicated",
         "props": [
          {
           "name": "label",
@@ -446728,11 +447103,36 @@
        {
         "uuid": "972d2c69-2e49-547a-b989-3c97f174a452",
         "control-id": "nerc_cip-nerc_cip.cip_009-12",
-        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R3 supporting plans current",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R3 1 post event updates",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_009#12"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_009"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "8234e9d5-42b2-5e5d-93b9-0c932707900b",
+        "control-id": "nerc_cip-nerc_cip.cip_009-13",
+        "description": "Evaluated by Rego package nerc_cip.cip_009 (frameworks/critical_infrastructure/nerc_cip/cip_009_recovery_plans.rego): R3 supporting plans current",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_009#13"
          },
          {
           "name": "rego-package",
@@ -446803,7 +447203,7 @@
        {
         "uuid": "50444f9e-7140-5191-ae51-9489247dcdf5",
         "control-id": "nerc_cip-nerc_cip.cip_010-1",
-        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R1 1 baselines established",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego (package nerc_cip.cip_010); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -446828,7 +447228,7 @@
        {
         "uuid": "0a680000-f4b5-50f7-aaaa-0ed72ddeb16e",
         "control-id": "nerc_cip-nerc_cip.cip_010-2",
-        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R1 2 changes authorized",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R1 1 baselines established",
         "props": [
          {
           "name": "label",
@@ -446853,7 +447253,7 @@
        {
         "uuid": "52d3faf5-06e1-5a8a-b502-7e406ff6798c",
         "control-id": "nerc_cip-nerc_cip.cip_010-3",
-        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R1 4 post change assessment",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R1 2 changes authorized",
         "props": [
          {
           "name": "label",
@@ -446878,7 +447278,7 @@
        {
         "uuid": "12941dfe-554a-5272-be1e-5b8d8fb13d5f",
         "control-id": "nerc_cip-nerc_cip.cip_010-4",
-        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R1 6 software integrity",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R1 4 post change assessment",
         "props": [
          {
           "name": "label",
@@ -446903,7 +447303,7 @@
        {
         "uuid": "c2c11a17-9763-5fab-aafd-6613aeb9aad1",
         "control-id": "nerc_cip-nerc_cip.cip_010-5",
-        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R1 change management process",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R1 6 software integrity",
         "props": [
          {
           "name": "label",
@@ -446928,7 +447328,7 @@
        {
         "uuid": "7ac6614c-0bea-54c5-bc68-ca0776bb8025",
         "control-id": "nerc_cip-nerc_cip.cip_010-6",
-        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R2 1 monitoring timely",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R1 change management process",
         "props": [
          {
           "name": "label",
@@ -446953,7 +447353,7 @@
        {
         "uuid": "170638f4-898c-5735-9036-e3f14692fd1d",
         "control-id": "nerc_cip-nerc_cip.cip_010-7",
-        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R2 1 unauthorized change monitoring",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R2 1 monitoring timely",
         "props": [
          {
           "name": "label",
@@ -446978,7 +447378,7 @@
        {
         "uuid": "0ba7ee7e-541e-5307-b281-9b0ee053992c",
         "control-id": "nerc_cip-nerc_cip.cip_010-8",
-        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R3 1 vulnerability assessments",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R2 1 unauthorized change monitoring",
         "props": [
          {
           "name": "label",
@@ -447003,7 +447403,7 @@
        {
         "uuid": "fc9e1918-1ef3-5074-86ca-83bfecc92aa4",
         "control-id": "nerc_cip-nerc_cip.cip_010-9",
-        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R3 advisory authenticated scanning",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R3 1 vulnerability assessments",
         "props": [
          {
           "name": "label",
@@ -447028,7 +447428,7 @@
        {
         "uuid": "09d6265f-2f14-5b34-a5e3-67629e50a4b9",
         "control-id": "nerc_cip-nerc_cip.cip_010-10",
-        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R3 supporting vulnerability monitoring",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R3 advisory authenticated scanning",
         "props": [
          {
           "name": "label",
@@ -447053,11 +447453,36 @@
        {
         "uuid": "1bb61917-e4d7-5729-88cb-6d40a0163d29",
         "control-id": "nerc_cip-nerc_cip.cip_010-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R4 transient asset config",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R3 supporting vulnerability monitoring",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_010#11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_010"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "4c4144c7-0943-5471-a31f-d9b0235f9495",
+        "control-id": "nerc_cip-nerc_cip.cip_010-12",
+        "description": "Evaluated by Rego package nerc_cip.cip_010 (frameworks/critical_infrastructure/nerc_cip/cip_010_configuration_management.rego): R4 transient asset config",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_010#12"
          },
          {
           "name": "rego-package",
@@ -447103,7 +447528,7 @@
        {
         "uuid": "98eb4de7-2fc5-54d0-bc26-69cebec711ad",
         "control-id": "nerc_cip-nerc_cip.cip_011-1",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 1 bcsi identified",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego (package nerc_cip.cip_011); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -447128,7 +447553,7 @@
        {
         "uuid": "edd14af3-c609-56a7-90e7-68bf59310019",
         "control-id": "nerc_cip-nerc_cip.cip_011-2",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 1 categories addressed",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 1 bcsi identified",
         "props": [
          {
           "name": "label",
@@ -447153,7 +447578,7 @@
        {
         "uuid": "626cf8fd-1b3f-50d5-bedc-3f767b7454b7",
         "control-id": "nerc_cip-nerc_cip.cip_011-3",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 access controls",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 1 categories addressed",
         "props": [
          {
           "name": "label",
@@ -447178,7 +447603,7 @@
        {
         "uuid": "f371600f-7502-5fe3-bf2b-d81ba3a26122",
         "control-id": "nerc_cip-nerc_cip.cip_011-4",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 access reviewed",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 access controls",
         "props": [
          {
           "name": "label",
@@ -447203,7 +447628,7 @@
        {
         "uuid": "c0bd0fbc-786d-5721-9279-2472eefeeaa5",
         "control-id": "nerc_cip-nerc_cip.cip_011-5",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 electronic access controlled",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 access reviewed",
         "props": [
          {
           "name": "label",
@@ -447228,7 +447653,7 @@
        {
         "uuid": "84608729-4fe9-5710-92b0-5d8962946a99",
         "control-id": "nerc_cip-nerc_cip.cip_011-6",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 need to know",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 electronic access controlled",
         "props": [
          {
           "name": "label",
@@ -447253,7 +447678,7 @@
        {
         "uuid": "2da1e457-1cf9-5867-be76-4897b1ebb9e1",
         "control-id": "nerc_cip-nerc_cip.cip_011-7",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 physical access controlled",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 need to know",
         "props": [
          {
           "name": "label",
@@ -447278,7 +447703,7 @@
        {
         "uuid": "e5447c1b-7cc7-53e4-84cb-b5bf971f2602",
         "control-id": "nerc_cip-nerc_cip.cip_011-8",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 protection program",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 physical access controlled",
         "props": [
          {
           "name": "label",
@@ -447303,7 +447728,7 @@
        {
         "uuid": "b2a4a11f-7d51-52e5-ba2e-dff738a84571",
         "control-id": "nerc_cip-nerc_cip.cip_011-9",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 storage protected",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 protection program",
         "props": [
          {
           "name": "label",
@@ -447328,7 +447753,7 @@
        {
         "uuid": "a86b9292-b278-534d-acbd-c2d73e148677",
         "control-id": "nerc_cip-nerc_cip.cip_011-10",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 third party agreements",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 storage protected",
         "props": [
          {
           "name": "label",
@@ -447353,7 +447778,7 @@
        {
         "uuid": "4e694dac-9c7f-5f22-8886-7d4f420b3c84",
         "control-id": "nerc_cip-nerc_cip.cip_011-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 transmission protected",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 third party agreements",
         "props": [
          {
           "name": "label",
@@ -447378,7 +447803,7 @@
        {
         "uuid": "8d6b5aa6-16d7-5f91-8906-12ffbe09caf4",
         "control-id": "nerc_cip-nerc_cip.cip_011-12",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R2 1 redeployment bcsi cleared",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R1 2 transmission protected",
         "props": [
          {
           "name": "label",
@@ -447403,7 +447828,7 @@
        {
         "uuid": "4c2a2fb6-587f-5760-bb89-84d5406738d5",
         "control-id": "nerc_cip-nerc_cip.cip_011-13",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R2 2 disposal procedures",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R2 1 redeployment bcsi cleared",
         "props": [
          {
           "name": "label",
@@ -447428,11 +447853,36 @@
        {
         "uuid": "4da01df9-0492-5c95-934e-1d8453536d0b",
         "control-id": "nerc_cip-nerc_cip.cip_011-14",
-        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R2 2 media sanitization",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R2 2 disposal procedures",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_011#14"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_011"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "eceac475-3bad-5cd0-8478-d51fc3d69857",
+        "control-id": "nerc_cip-nerc_cip.cip_011-15",
+        "description": "Evaluated by Rego package nerc_cip.cip_011 (frameworks/critical_infrastructure/nerc_cip/cip_011_information_protection.rego): R2 2 media sanitization",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_011#15"
          },
          {
           "name": "rego-package",
@@ -448028,7 +448478,7 @@
        {
         "uuid": "e6e37136-253a-5595-a75b-709c21503ca9",
         "control-id": "nerc_cip-nerc_cip.cip_013-1",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 1 vendor assessments comprehensive",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego (package nerc_cip.cip_013); see the rule body.",
         "props": [
          {
           "name": "label",
@@ -448053,7 +448503,7 @@
        {
         "uuid": "05b448cf-bca5-5bef-89ed-041c055d6674",
         "control-id": "nerc_cip-nerc_cip.cip_013-2",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 1 vendor risk assessments",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 1 vendor assessments comprehensive",
         "props": [
          {
           "name": "label",
@@ -448078,7 +448528,7 @@
        {
         "uuid": "161a9455-3294-58f0-a2f2-2f6c0ba69032",
         "control-id": "nerc_cip-nerc_cip.cip_013-3",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 1 incident notification",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 1 vendor risk assessments",
         "props": [
          {
           "name": "label",
@@ -448103,7 +448553,7 @@
        {
         "uuid": "b1f279ac-2168-5d23-8031-a4f793a958b7",
         "control-id": "nerc_cip-nerc_cip.cip_013-4",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 2 incident coordination",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 1 incident notification",
         "props": [
          {
           "name": "label",
@@ -448128,7 +448578,7 @@
        {
         "uuid": "e04bedc6-0acc-59fb-b68c-0232decf4098",
         "control-id": "nerc_cip-nerc_cip.cip_013-5",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 2 ir coordination",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 2 incident coordination",
         "props": [
          {
           "name": "label",
@@ -448153,7 +448603,7 @@
        {
         "uuid": "e124d60b-a38a-58dc-ba4d-d1b3f464dbad",
         "control-id": "nerc_cip-nerc_cip.cip_013-6",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 4 vuln notification",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 2 ir coordination",
         "props": [
          {
           "name": "label",
@@ -448178,7 +448628,7 @@
        {
         "uuid": "9689a051-bb3a-5172-88bf-befba0655e72",
         "control-id": "nerc_cip-nerc_cip.cip_013-7",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 5 software authenticity",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 4 vuln notification",
         "props": [
          {
           "name": "label",
@@ -448203,7 +448653,7 @@
        {
         "uuid": "b7ca562e-70e3-501e-99b5-db66bd166e9e",
         "control-id": "nerc_cip-nerc_cip.cip_013-8",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 6 vendor remote access",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 5 software authenticity",
         "props": [
          {
           "name": "label",
@@ -448228,7 +448678,7 @@
        {
         "uuid": "73543dd7-bfbe-544e-88dd-142b776ae314",
         "control-id": "nerc_cip-nerc_cip.cip_013-9",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 plan implemented",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 2 6 vendor remote access",
         "props": [
          {
           "name": "label",
@@ -448253,7 +448703,7 @@
        {
         "uuid": "73b54739-a3cf-5fcf-88a3-2ea274e777db",
         "control-id": "nerc_cip-nerc_cip.cip_013-10",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 supporting supply chain monitoring",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R1 plan implemented",
         "props": [
          {
           "name": "label",
@@ -448278,7 +448728,7 @@
        {
         "uuid": "2f511223-4698-57d3-9e09-42e542301410",
         "control-id": "nerc_cip-nerc_cip.cip_013-11",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 supporting vendor notification monitoring",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 supporting supply chain monitoring",
         "props": [
          {
           "name": "label",
@@ -448303,7 +448753,7 @@
        {
         "uuid": "1eeaaa56-a568-50dc-a923-f04704ff3189",
         "control-id": "nerc_cip-nerc_cip.cip_013-12",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 vendor contracts",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 supporting vendor notification monitoring",
         "props": [
          {
           "name": "label",
@@ -448328,11 +448778,36 @@
        {
         "uuid": "6b3743b6-d668-574d-8532-4caf23b5dd69",
         "control-id": "nerc_cip-nerc_cip.cip_013-13",
-        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R3 plan review current",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R2 vendor contracts",
         "props": [
          {
           "name": "label",
           "value": "nerc_cip.cip_013#13"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip.cip_013"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "35f4b391-e3da-5668-9156-7dad6bfb597a",
+        "control-id": "nerc_cip-nerc_cip.cip_013-14",
+        "description": "Evaluated by Rego package nerc_cip.cip_013 (frameworks/critical_infrastructure/nerc_cip/cip_013_supply_chain.rego): R3 plan review current",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip.cip_013#14"
          },
          {
           "name": "rego-package",
@@ -449076,6 +449551,231 @@
         ]
        },
        {
+        "uuid": "db4f2fbc-f273-5d49-bfca-4ce3c90dcf6f",
+        "control-id": "nerc_cip-nerc_cip_main-1",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "a6a3f7e2-7ba3-57d2-ae9c-71a77d935571",
+        "control-id": "nerc_cip-nerc_cip_main-2",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#2"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "dbb107cc-5455-50dd-b0a1-0fa114fc091f",
+        "control-id": "nerc_cip-nerc_cip_main-3",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#3"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "95857477-2c4e-539a-9116-6f9be506adbf",
+        "control-id": "nerc_cip-nerc_cip_main-4",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#4"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "12d9ae2f-90ee-514f-88c8-2350edef5dc5",
+        "control-id": "nerc_cip-nerc_cip_main-5",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#5"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "bb09a8e8-0052-5ecb-bb17-a207cadfe0d9",
+        "control-id": "nerc_cip-nerc_cip_main-6",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#6"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e5085917-6e68-580b-bb24-1c7130b3bb3f",
+        "control-id": "nerc_cip-nerc_cip_main-7",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#7"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "b266240c-c0d8-527b-b9d3-ac098d17656a",
+        "control-id": "nerc_cip-nerc_cip_main-8",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#8"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "d6a20fb9-5ea0-5e18-86ce-9dbe4522357e",
+        "control-id": "nerc_cip-nerc_cip_main-9",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#9"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "1285ee1d-00a1-5e11-b9b5-fd64c79f012b",
         "control-id": "nerc_cip-CIP-005",
         "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): EAP %v does not enforce deny-by-default",
@@ -449083,6 +449783,81 @@
          {
           "name": "label",
           "value": "CIP-005"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "fd3a4289-a4ec-55a5-9b9d-baf50662d1af",
+        "control-id": "nerc_cip-nerc_cip_main-10",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#10"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "9eba4b99-237b-5b00-8b04-76b75d427001",
+        "control-id": "nerc_cip-nerc_cip_main-11",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#11"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "nerc_cip_main"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "09d24a40-077c-58ef-b845-912b5bcbfc8e",
+        "control-id": "nerc_cip-nerc_cip_main-12",
+        "description": "Evaluated by Rego package nerc_cip_main (frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/nerc_cip/nerc_cip_main.rego (package nerc_cip_main); see the rule body.",
+        "props": [
+         {
+          "name": "label",
+          "value": "nerc_cip_main#12"
          },
          {
           "name": "rego-package",
@@ -685100,7 +685875,7 @@
      {
       "uuid": "4fd9ff56-8432-52db-953e-186e127b12af",
       "source": "https://github.com/ynotbhatc/rego_policy_libraries/raw/v2.8.0/converters/exports/oscal/dist/catalogs/tsa_pipeline.json",
-      "description": "Controls of tsa_pipeline evaluated by the Rego Policy Libraries (114 controls, 12 Rego modules).",
+      "description": "Controls of tsa_pipeline evaluated by the Rego Policy Libraries (120 controls, 12 Rego modules).",
       "props": [
        {
         "name": "framework",
@@ -685387,7 +686162,7 @@
        {
         "uuid": "ffeffc85-17e9-543c-b6bb-214af7358737",
         "control-id": "tsa_pipeline-tsa_pipeline.sd01_coordinator-1",
-        "description": "Evaluated by Rego package tsa_pipeline.sd01_coordinator (frameworks/critical_infrastructure/tsa_pipeline/sd01_cybersecurity_coordinator.rego): TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked",
+        "description": "Evaluated by Rego package tsa_pipeline.sd01_coordinator (frameworks/critical_infrastructure/tsa_pipeline/sd01_cybersecurity_coordinator.rego): TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked",
         "props": [
          {
           "name": "label",
@@ -685560,6 +686335,31 @@
         ]
        },
        {
+        "uuid": "6998283b-4741-5e9c-94e9-34d6288fa186",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd01_reporting-1",
+        "description": "Evaluated by Rego package tsa_pipeline.sd01_reporting (frameworks/critical_infrastructure/tsa_pipeline/sd01_incident_reporting.rego): TSA SD Pipeline-2021-01G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+        "props": [
+         {
+          "name": "label",
+          "value": "tsa_pipeline.sd01_reporting#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "tsa_pipeline.sd01_reporting"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/tsa_pipeline/sd01_incident_reporting.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "c6cfc13a-9fe0-5807-993d-7458a5a8fc5c",
         "control-id": "tsa_pipeline-TSA-SD-Pipeline-2021-01G-II.C",
         "description": "Evaluated by Rego package tsa_pipeline.sd01_reporting (frameworks/critical_infrastructure/tsa_pipeline/sd01_incident_reporting.rego): No documented procedure for reporting cybersecurity incidents to CISA for systems the Owner/Operator has responsibility to operate and/or maintain",
@@ -685585,13 +686385,13 @@
         ]
        },
        {
-        "uuid": "6998283b-4741-5e9c-94e9-34d6288fa186",
-        "control-id": "tsa_pipeline-tsa_pipeline.sd01_reporting-1",
+        "uuid": "df048246-8699-50cc-a82e-4a72ab1300c3",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd01_reporting-2",
         "description": "Evaluated by Rego package tsa_pipeline.sd01_reporting (frameworks/critical_infrastructure/tsa_pipeline/sd01_incident_reporting.rego): TSA SD Pipeline-2021-01G %s — this incident category is not covered by the Owner/Operator's CISA reporting procedure",
         "props": [
          {
           "name": "label",
-          "value": "tsa_pipeline.sd01_reporting#1"
+          "value": "tsa_pipeline.sd01_reporting#2"
          },
          {
           "name": "rego-package",
@@ -685660,13 +686460,13 @@
         ]
        },
        {
-        "uuid": "df048246-8699-50cc-a82e-4a72ab1300c3",
-        "control-id": "tsa_pipeline-tsa_pipeline.sd01_reporting-2",
+        "uuid": "9ce25d31-4926-5b57-b3f9-8835ffde7119",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd01_reporting-3",
         "description": "Evaluated by Rego package tsa_pipeline.sd01_reporting (frameworks/critical_infrastructure/tsa_pipeline/sd01_incident_reporting.rego): TSA SD Pipeline-2021-01G %s — this element is not included in the Owner/Operator's CISA report content",
         "props": [
          {
           "name": "label",
-          "value": "tsa_pipeline.sd01_reporting#2"
+          "value": "tsa_pipeline.sd01_reporting#3"
          },
          {
           "name": "rego-package",
@@ -685877,6 +686677,31 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "frameworks/critical_infrastructure/tsa_pipeline/sd01_vulnerability_assessment.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "e96c5847-36f2-5902-a00a-c75e28123e45",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd02_access_control-1",
+        "description": "Evaluated by Rego package tsa_pipeline.sd02_access_control (frameworks/critical_infrastructure/tsa_pipeline/sd02_access_control.rego): TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+        "props": [
+         {
+          "name": "label",
+          "value": "tsa_pipeline.sd02_access_control#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "tsa_pipeline.sd02_access_control"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/tsa_pipeline/sd02_access_control.rego"
          },
          {
           "name": "implementation-status",
@@ -686135,13 +686960,13 @@
         ]
        },
        {
-        "uuid": "e96c5847-36f2-5902-a00a-c75e28123e45",
-        "control-id": "tsa_pipeline-tsa_pipeline.sd02_access_control-1",
+        "uuid": "a4b3cfb0-0657-51e1-aa44-947a5595f964",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd02_access_control-2",
         "description": "Evaluated by Rego package tsa_pipeline.sd02_access_control (frameworks/critical_infrastructure/tsa_pipeline/sd02_access_control.rego): TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s",
         "props": [
          {
           "name": "label",
-          "value": "tsa_pipeline.sd02_access_control#1"
+          "value": "tsa_pipeline.sd02_access_control#2"
          },
          {
           "name": "rego-package",
@@ -686412,7 +687237,7 @@
        {
         "uuid": "1018d068-c5e7-5f88-a5f1-cdb009265034",
         "control-id": "tsa_pipeline-tsa_pipeline.sd02_assessment_plan-1",
-        "description": "Evaluated by Rego package tsa_pipeline.sd02_assessment_plan (frameworks/critical_infrastructure/tsa_pipeline/sd02_assessment_plan.rego): TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked",
+        "description": "Evaluated by Rego package tsa_pipeline.sd02_assessment_plan (frameworks/critical_infrastructure/tsa_pipeline/sd02_assessment_plan.rego): TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked",
         "props": [
          {
           "name": "label",
@@ -686585,6 +687410,31 @@
         ]
        },
        {
+        "uuid": "4d82b866-8afc-53c8-a834-2b81800acc75",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-1",
+        "description": "Evaluated by Rego package tsa_pipeline.sd02_critical_cyber_systems (frameworks/critical_infrastructure/tsa_pipeline/sd02_critical_cyber_systems.rego): TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+        "props": [
+         {
+          "name": "label",
+          "value": "tsa_pipeline.sd02_critical_cyber_systems#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "tsa_pipeline.sd02_critical_cyber_systems"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/tsa_pipeline/sd02_critical_cyber_systems.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
         "uuid": "6210f491-baff-5cd7-97bb-6dd4d7bd61a4",
         "control-id": "tsa_pipeline-TSA-SD-Pipeline-2021-02G-III.A",
         "description": "Evaluated by Rego package tsa_pipeline.sd02_critical_cyber_systems (frameworks/critical_infrastructure/tsa_pipeline/sd02_critical_cyber_systems.rego): Critical Cyber Systems have not been identified as defined in Section VII of the Security Directive",
@@ -686710,13 +687560,13 @@
         ]
        },
        {
-        "uuid": "4d82b866-8afc-53c8-a834-2b81800acc75",
-        "control-id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-1",
+        "uuid": "901b4850-377e-5679-9965-8d2546d210b7",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-2",
         "description": "Evaluated by Rego package tsa_pipeline.sd02_critical_cyber_systems (frameworks/critical_infrastructure/tsa_pipeline/sd02_critical_cyber_systems.rego): TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s",
         "props": [
          {
           "name": "label",
-          "value": "tsa_pipeline.sd02_critical_cyber_systems#1"
+          "value": "tsa_pipeline.sd02_critical_cyber_systems#2"
          },
          {
           "name": "rego-package",
@@ -686735,13 +687585,13 @@
         ]
        },
        {
-        "uuid": "901b4850-377e-5679-9965-8d2546d210b7",
-        "control-id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-2",
+        "uuid": "d7a1dd3e-4376-5ffe-97f5-0e7c044948ec",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd02_critical_cyber_systems-3",
         "description": "Evaluated by Rego package tsa_pipeline.sd02_critical_cyber_systems (frameworks/critical_infrastructure/tsa_pipeline/sd02_critical_cyber_systems.rego): Implemented by a Rego rule in frameworks/critical_infrastructure/tsa_pipeline/sd02_critical_cyber_systems.rego (package tsa_pipeline.sd02_critical_cyber_systems); see the rule body.",
         "props": [
          {
           "name": "label",
-          "value": "tsa_pipeline.sd02_critical_cyber_systems#2"
+          "value": "tsa_pipeline.sd02_critical_cyber_systems#3"
          },
          {
           "name": "rego-package",
@@ -686752,6 +687602,31 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "frameworks/critical_infrastructure/tsa_pipeline/sd02_critical_cyber_systems.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "62fe3418-2573-5e6b-96e3-dafa4e354ef4",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd02_implementation_plan-1",
+        "description": "Evaluated by Rego package tsa_pipeline.sd02_implementation_plan (frameworks/critical_infrastructure/tsa_pipeline/sd02_implementation_plan.rego): TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+        "props": [
+         {
+          "name": "label",
+          "value": "tsa_pipeline.sd02_implementation_plan#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "tsa_pipeline.sd02_implementation_plan"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/tsa_pipeline/sd02_implementation_plan.rego"
          },
          {
           "name": "implementation-status",
@@ -686960,13 +687835,13 @@
         ]
        },
        {
-        "uuid": "62fe3418-2573-5e6b-96e3-dafa4e354ef4",
-        "control-id": "tsa_pipeline-tsa_pipeline.sd02_implementation_plan-1",
+        "uuid": "f07984e9-9a33-527b-8b82-1910974ed25e",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd02_implementation_plan-2",
         "description": "Evaluated by Rego package tsa_pipeline.sd02_implementation_plan (frameworks/critical_infrastructure/tsa_pipeline/sd02_implementation_plan.rego): TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s",
         "props": [
          {
           "name": "label",
-          "value": "tsa_pipeline.sd02_implementation_plan#1"
+          "value": "tsa_pipeline.sd02_implementation_plan#2"
          },
          {
           "name": "rego-package",
@@ -687287,7 +688162,7 @@
        {
         "uuid": "121030c2-9b45-57f1-a577-d16f8861b4aa",
         "control-id": "tsa_pipeline-tsa_pipeline.sd02_incident_response_plan-1",
-        "description": "Evaluated by Rego package tsa_pipeline.sd02_incident_response_plan (frameworks/critical_infrastructure/tsa_pipeline/sd02_incident_response_plan.rego): TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked",
+        "description": "Evaluated by Rego package tsa_pipeline.sd02_incident_response_plan (frameworks/critical_infrastructure/tsa_pipeline/sd02_incident_response_plan.rego): TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked",
         "props": [
          {
           "name": "label",
@@ -687302,6 +688177,31 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "frameworks/critical_infrastructure/tsa_pipeline/sd02_incident_response_plan.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "07156cdd-513e-58ea-85fb-b991bfbfb40a",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd02_network_segmentation-1",
+        "description": "Evaluated by Rego package tsa_pipeline.sd02_network_segmentation (frameworks/critical_infrastructure/tsa_pipeline/sd02_network_segmentation.rego): TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+        "props": [
+         {
+          "name": "label",
+          "value": "tsa_pipeline.sd02_network_segmentation#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "tsa_pipeline.sd02_network_segmentation"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/tsa_pipeline/sd02_network_segmentation.rego"
          },
          {
           "name": "implementation-status",
@@ -687485,13 +688385,13 @@
         ]
        },
        {
-        "uuid": "07156cdd-513e-58ea-85fb-b991bfbfb40a",
-        "control-id": "tsa_pipeline-tsa_pipeline.sd02_network_segmentation-1",
+        "uuid": "c7f91c97-bd14-500c-b408-0cd6326b6fc5",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd02_network_segmentation-2",
         "description": "Evaluated by Rego package tsa_pipeline.sd02_network_segmentation (frameworks/critical_infrastructure/tsa_pipeline/sd02_network_segmentation.rego): TSA SD Pipeline-2021-02G %s: input.%s is not stated as true or false, so the requirement cannot be decided%s",
         "props": [
          {
           "name": "label",
-          "value": "tsa_pipeline.sd02_network_segmentation#1"
+          "value": "tsa_pipeline.sd02_network_segmentation#2"
          },
          {
           "name": "rego-package",
@@ -687502,6 +688402,31 @@
           "name": "rego-file",
           "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
           "value": "frameworks/critical_infrastructure/tsa_pipeline/sd02_network_segmentation.rego"
+         },
+         {
+          "name": "implementation-status",
+          "value": "implemented"
+         }
+        ]
+       },
+       {
+        "uuid": "7f86de75-2ec4-5dd1-a85b-45081354ed86",
+        "control-id": "tsa_pipeline-tsa_pipeline.sd02_patch_management-1",
+        "description": "Evaluated by Rego package tsa_pipeline.sd02_patch_management (frameworks/critical_infrastructure/tsa_pipeline/sd02_patch_management.rego): TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a list (got %s); send [] when there are none",
+        "props": [
+         {
+          "name": "label",
+          "value": "tsa_pipeline.sd02_patch_management#1"
+         },
+         {
+          "name": "rego-package",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "tsa_pipeline.sd02_patch_management"
+         },
+         {
+          "name": "rego-file",
+          "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+          "value": "frameworks/critical_infrastructure/tsa_pipeline/sd02_patch_management.rego"
          },
          {
           "name": "implementation-status",
@@ -687937,7 +688862,7 @@
        {
         "uuid": "a79e3f7c-9a27-53c0-9f35-273328d179ba",
         "control-id": "tsa_pipeline-tsa_pipeline.sd02_records-3",
-        "description": "Evaluated by Rego package tsa_pipeline.sd02_records (frameworks/critical_infrastructure/tsa_pipeline/sd02_records.rego): TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number (got %s), so the limit cannot be checked",
+        "description": "Evaluated by Rego package tsa_pipeline.sd02_records (frameworks/critical_infrastructure/tsa_pipeline/sd02_records.rego): TSA SD Pipeline-2021-02G %s: evidence missing - input.%s is not a number of 0 or more (got %s), so the limit cannot be checked",
         "props": [
          {
           "name": "label",

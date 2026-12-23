@@ -1082,7 +1082,7 @@
   "nerc_cip": {
    "derivation": "static-scan+fixture",
    "schema": "schemas/input/nerc_cip/schema.json",
-   "known_paths": 471,
+   "known_paths": 487,
    "required_paths": 0,
    "source": [
     "frameworks/critical_infrastructure/nerc_cip/"

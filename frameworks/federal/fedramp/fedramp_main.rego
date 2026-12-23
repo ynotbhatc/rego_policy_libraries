@@ -6,14 +6,14 @@
 #   source: fedramp
 #   domains: [us-federal, cloud]
 #   coverage:
-#     checks: 60
+#     checks: 61
 #     cited: 14
 #     density: orchestrator
 #     basis: role
 #     tested: true
 #     entrypoint: none
 #     guard: n/a
-#     as_of: v2.7.0
+#     as_of: v2.8.0
 package fedramp
 
 import rego.v1

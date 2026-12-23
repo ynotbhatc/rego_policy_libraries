@@ -2049,12 +2049,12 @@
        {
         "id": "cmmc-3.3.4_obj.1",
         "name": "assessment-objective",
-        "prose": "auditd space_left_action is set to 'ignore' — disk full events will not be alerted"
+        "prose": "auditd space_left_action is not collected or is set to 'ignore' — disk full events will not be alerted"
        },
        {
         "id": "cmmc-3.3.4_obj.2",
         "name": "assessment-objective",
-        "prose": "auditd admin_space_left_action is set to 'ignore' — critical disk events will not be alerted"
+        "prose": "auditd admin_space_left_action is not collected or is set to 'ignore' — critical disk events will not be alerted"
        },
        {
         "id": "cmmc-3.3.4_obj.3",
@@ -2140,7 +2140,7 @@
        {
         "id": "cmmc-3.3.6_obj.1",
         "name": "assessment-objective",
-        "prose": "No log analysis tool configured for on-demand audit reporting"
+        "prose": "No log analysis tool configured for on-demand audit reporting (input.audit.log_analysis_tool is not the name of a tool)"
        },
        {
         "id": "cmmc-3.3.6_obj.2",
@@ -3870,7 +3870,7 @@
      },
      {
       "id": "cmmc-3.5.10",
-      "title": "Passwords are not stored using cryptographic hashing",
+      "title": "evidence missing - input.identity.hash_algorithm does not name the password hash",
       "props": [
        {
         "name": "label",
@@ -3896,25 +3896,30 @@
        {
         "id": "cmmc-3.5.10_stmt",
         "name": "statement",
-        "prose": "Passwords are not stored using cryptographic hashing"
+        "prose": "evidence missing - input.identity.hash_algorithm does not name the password hash"
        },
        {
         "id": "cmmc-3.5.10_obj.1",
         "name": "assessment-objective",
-        "prose": "Passwords are hashed with MD5 — must use SHA-256 or stronger"
+        "prose": "Passwords are not stored using cryptographic hashing"
        },
        {
         "id": "cmmc-3.5.10_obj.2",
         "name": "assessment-objective",
-        "prose": "Passwords are hashed with SHA-1 — must use SHA-256 or stronger"
+        "prose": "Passwords are hashed with MD5 — must use SHA-256 or stronger"
        },
        {
         "id": "cmmc-3.5.10_obj.3",
         "name": "assessment-objective",
-        "prose": "Passwords are transmitted without encryption"
+        "prose": "Passwords are hashed with SHA-1 — must use SHA-256 or stronger"
        },
        {
         "id": "cmmc-3.5.10_obj.4",
+        "name": "assessment-objective",
+        "prose": "Passwords are transmitted without encryption"
+       },
+       {
+        "id": "cmmc-3.5.10_obj.5",
         "name": "assessment-objective",
         "prose": "evidence missing or requirement not met — all facts required by this practice must be present and passing"
        }

@@ -2481,7 +2481,7 @@
     "controls": [
      {
       "id": "corporate-environment_access",
-      "title": "the environment roles, segregation of duties, privileged access and temporary access of this user could not be judged (send an empty object for a user with no environment access)",
+      "title": "the environment roles, segregation of duties, privileged access and temporary access of this user could not be judged (the keys are development, qa and production; send an empty object for a user with",
       "props": [
        {
         "name": "label",
@@ -2507,7 +2507,7 @@
        {
         "id": "corporate-environment_access_stmt",
         "name": "statement",
-        "prose": "the environment roles, segregation of duties, privileged access and temporary access of this user could not be judged (send an empty object for a user with no environment access)"
+        "prose": "the environment roles, segregation of duties, privileged access and temporary access of this user could not be judged (the keys are development, qa and production; send an empty object for a user with no environment access)"
        }
       ],
       "class": "compliance"

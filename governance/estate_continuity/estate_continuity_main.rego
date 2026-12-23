@@ -6,14 +6,14 @@
 #   source: aac
 #   domains: [assurance, it-governance]
 #   coverage:
-#     checks: 7
+#     checks: 9
 #     cited: 0
 #     density: sparse
 #     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package estate_continuity.main
 
 import rego.v1

@@ -10,7 +10,7 @@
   "frameworks/critical_infrastructure/nerc_cip/"
  ],
  "x-generated-by": "scripts/gen_input_schemas.py",
- "x-fixture": "data.nerc_cip_main_parts_test.all_pass",
+ "x-fixture": "data.nerc_cip_main_all_pass_high_medium_test.all_pass_high_medium",
  "type": "object",
  "properties": {
   "applicable_transmission_stations": {
@@ -151,6 +151,20 @@
        ]
       }
      }
+    },
+    "S2": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     }
    }
   },
@@ -159,6 +173,20 @@
    "type": "object",
    "properties": {
     "S1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "S2": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
@@ -294,7 +322,7 @@
    }
   },
   "bes_cyber_systems": {
-   "description": "Read in cip_002_asset_identification.rego, cip_003_security_management.rego, cip_005_electronic_security.rego, cip_006_physical_security.rego and 5 more.",
+   "description": "Read in cip_002_asset_identification.rego, cip_003_security_management.rego, cip_004_personnel_training.rego, cip_005_electronic_security.rego and 9 more.",
    "type": "array",
    "x-type-source": "fixture",
    "items": {
@@ -431,7 +459,16 @@
    "x-variable-key": "<_>"
   },
   "configuration_monitoring": {
-   "description": "Read in cip_010_configuration_management.rego."
+   "description": "Read in cip_010_configuration_management.rego.",
+   "additionalProperties": {
+    "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+    "properties": {
+     "last_review_date": {
+      "description": "Read in cip_010_configuration_management.rego."
+     }
+    }
+   },
+   "x-variable-key": "<system.system_id>"
   },
   "control_center_communications": {
    "description": "Read in cip_012_communications.rego, nerc_cip_main.rego.",
@@ -1277,6 +1314,20 @@
       }
      }
     },
+    "S2": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "deployed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
     "alternate_controls_when_av_not_available": {
      "description": "Read in cip_007_systems_security.rego."
     },
@@ -1335,6 +1386,20 @@
    "type": "object",
    "properties": {
     "S1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "patches_applied_or_mitigated": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "S2": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
@@ -1514,6 +1579,28 @@
    "type": "object",
    "properties": {
     "S1": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "conditions_defined": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
+      "documented": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
+    },
+    "S2": {
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
@@ -2000,6 +2087,20 @@
        ]
       }
      }
+    },
+    "S2": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "authentication_required": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     }
    }
   },
@@ -2237,6 +2338,20 @@
        ]
       }
      }
+    },
+    "S2": {
+     "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+     "type": "object",
+     "properties": {
+      "performed": {
+       "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      }
+     }
     }
    }
   },
@@ -2287,9 +2402,13 @@
   "backup_procedures",
   "backup_procedures.S1",
   "backup_procedures.S1.documented",
+  "backup_procedures.S2",
+  "backup_procedures.S2.documented",
   "baseline_configurations",
   "baseline_configurations.S1",
   "baseline_configurations.S1.documented",
+  "baseline_configurations.S2",
+  "baseline_configurations.S2.documented",
   "bcsi_access",
   "bcsi_access.program_documented",
   "bcsi_access.provisioned",
@@ -2350,6 +2469,7 @@
   "configuration_change_management.testing_requirements_defined",
   "configuration_changes",
   "configuration_monitoring",
+  "configuration_monitoring[\"<system.system_id>\"].last_review_date",
   "control_center_communications",
   "control_center_communications.criticality_assessed",
   "control_center_communications.inventory_maintained",
@@ -2509,6 +2629,8 @@
   "malicious_code_protection",
   "malicious_code_protection.S1",
   "malicious_code_protection.S1.deployed",
+  "malicious_code_protection.S2",
+  "malicious_code_protection.S2.deployed",
   "malicious_code_protection.alternate_controls_when_av_not_available",
   "malicious_code_protection.mitigation_procedures_documented",
   "malicious_code_response",
@@ -2527,6 +2649,8 @@
   "patch_management",
   "patch_management.S1",
   "patch_management.S1.patches_applied_or_mitigated",
+  "patch_management.S2",
+  "patch_management.S2.patches_applied_or_mitigated",
   "patch_management.ics_cert_monitoring",
   "patch_management.tracking_process_documented",
   "patch_management.vendor_notifications_monitored",
@@ -2565,6 +2689,9 @@
   "recovery_plans.S1",
   "recovery_plans.S1.conditions_defined",
   "recovery_plans.S1.documented",
+  "recovery_plans.S2",
+  "recovery_plans.S2.conditions_defined",
+  "recovery_plans.S2.documented",
   "recovery_plans.activation_criteria_documented",
   "recovery_plans.activation_criteria_tested",
   "recovery_plans.decision_authority_identified",
@@ -2671,6 +2798,8 @@
   "system_access_controls",
   "system_access_controls.S1",
   "system_access_controls.S1.authentication_required",
+  "system_access_controls.S2",
+  "system_access_controls.S2.authentication_required",
   "system_configurations",
   "system_redeployments",
   "transient_cyber_assets",
@@ -2725,6 +2854,8 @@
   "vulnerability_assessments",
   "vulnerability_assessments.S1",
   "vulnerability_assessments.S1.performed",
+  "vulnerability_assessments.S2",
+  "vulnerability_assessments.S2.performed",
   "vulnerability_monitoring",
   "vulnerability_monitoring.ics_cert_monitoring",
   "vulnerability_monitoring.response_process_documented",

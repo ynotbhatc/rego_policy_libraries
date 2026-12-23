@@ -6,7 +6,7 @@
 #   source: iec
 #   domains: [ot, industrial]
 #   coverage:
-#     checks: 25
+#     checks: 27
 #     cited: 5
 #     density: sized
 #     basis: size

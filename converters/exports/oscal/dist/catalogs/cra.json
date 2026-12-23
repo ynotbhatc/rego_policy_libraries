@@ -4166,6 +4166,58 @@
       "class": "compliance"
      },
      {
+      "id": "cra-CRA-Annex-I-Part-II-1",
+      "title": "evidence invalid — sbom.components is not a list (got %s)",
+      "props": [
+       {
+        "name": "label",
+        "value": "CRA Annex I Part II (1)"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "CRA Annex I Part II (1)"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cra.supply_chain_evidence"
+       }
+      ],
+      "links": [
+       {
+        "href": "#ebc5e305-b80a-5a9e-b371-1c03ea915a98",
+        "rel": "implementation"
+       },
+       {
+        "href": "#7fcce57f-eb70-5e94-9a25-e3ed237f71e0",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cra-CRA-Annex-I-Part-II-1_stmt",
+        "name": "statement",
+        "prose": "evidence invalid — sbom.components is not a list (got %s)"
+       },
+       {
+        "id": "cra-CRA-Annex-I-Part-II-1_obj.1",
+        "name": "assessment-objective",
+        "prose": "software bill of materials (SBOM) not maintained for the product"
+       },
+       {
+        "id": "cra-CRA-Annex-I-Part-II-1_obj.2",
+        "name": "assessment-objective",
+        "prose": "SBOM not in a commonly used, machine-readable format (e.g., SPDX, CycloneDX)"
+       },
+       {
+        "id": "cra-CRA-Annex-I-Part-II-1_obj.3",
+        "name": "assessment-objective",
+        "prose": "SBOM does not cover at least the top-level dependencies of the product"
+       }
+      ],
+      "class": "compliance"
+     },
+     {
       "id": "cra-CRA-Annex-I-Part-I-2-f-via-SLSA",
       "title": "Artifact is not signed — integrity of distributed code cannot be cryptographically verified",
       "props": [
@@ -5208,49 +5260,6 @@
      }
     ],
     "controls": [
-     {
-      "id": "cra-CRA-Annex-I-Part-II-1",
-      "title": "software bill of materials (SBOM) not maintained for the product",
-      "props": [
-       {
-        "name": "label",
-        "value": "CRA Annex I Part II (1)"
-       },
-       {
-        "name": "alt-identifier",
-        "value": "CRA Annex I Part II (1)"
-       },
-       {
-        "name": "rego-package",
-        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
-        "value": "cra.vulnerability_handling"
-       }
-      ],
-      "links": [
-       {
-        "href": "#7fcce57f-eb70-5e94-9a25-e3ed237f71e0",
-        "rel": "implementation"
-       }
-      ],
-      "parts": [
-       {
-        "id": "cra-CRA-Annex-I-Part-II-1_stmt",
-        "name": "statement",
-        "prose": "software bill of materials (SBOM) not maintained for the product"
-       },
-       {
-        "id": "cra-CRA-Annex-I-Part-II-1_obj.1",
-        "name": "assessment-objective",
-        "prose": "SBOM not in a commonly used, machine-readable format (e.g., SPDX, CycloneDX)"
-       },
-       {
-        "id": "cra-CRA-Annex-I-Part-II-1_obj.2",
-        "name": "assessment-objective",
-        "prose": "SBOM does not cover at least the top-level dependencies of the product"
-       }
-      ],
-      "class": "compliance"
-     },
      {
       "id": "cra-CRA-Annex-I-Part-II-8",
       "title": "available security updates not disseminated without delay and free of charge (tailor-made products may agree otherwise with business users)",
