@@ -258,3 +258,16 @@ test_fail_7_2_2_cancellation_without_id_does_not_map_to_a_null_id if {
 test_empty_input_meets_no_requirement if {
 	count(observability_audit.met) == 0 with input as {}
 }
+
+test_fail_7_2_2_method_outside_notifications_namespace if {
+	every m in ["banana", "tools/call", "cancelled"] {
+		inp := json.patch(full_input, [{"op": "replace", "path": "/cis_mcp_server/observability_audit/evidence/notification_monitoring/notifications/0/method", "value": m}])
+		some v in observability_audit.violation with input as inp
+		contains(v, "is not an MCP notification method")
+	}
+}
+
+test_pass_7_2_2_other_mcp_notification_is_recorded if {
+	inp := json.patch(full_input, [{"op": "add", "path": "/cis_mcp_server/observability_audit/evidence/notification_monitoring/notifications/-", "value": {"method": "notifications/message", "server": "srv"}}])
+	"7.2.2" in observability_audit.met with input as inp
+}

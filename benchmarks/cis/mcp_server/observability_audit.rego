@@ -299,6 +299,14 @@ fail contains ["7.2.2", sprintf("notification %d does not name its method", [i])
 	not _nonempty_str(_get(n, "method"))
 }
 
+# an MCP notification method is a name in the notifications/ namespace (notifications/cancelled, notifications/progress,
+# notifications/message, ...); other text is not a notification, so it cannot show the record is one
+fail contains ["7.2.2", sprintf("notification %d method %v is not an MCP notification method", [i, n.method])] if {
+	some i, n in _nm.notifications
+	_nonempty_str(n.method)
+	not startswith(n.method, "notifications/")
+}
+
 fail contains ["7.2.2", sprintf("cancellation notification %d does not map to an originating request", [i])] if {
 	some i, n in _nm.notifications
 	n.method == "notifications/cancelled"

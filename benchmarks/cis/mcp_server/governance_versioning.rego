@@ -141,11 +141,13 @@ _evidence_key := {
 #   version_logged_on_every_request}
 _pv := object.get(_ev, "protocol_version", {})
 
+# a non-empty list of names; a blank entry names nothing (and would match a blank entry of the list it is compared with)
 _str_list(x) if {
 	is_array(x)
 	count(x) > 0
 	every v in x {
 		is_string(v)
+		trim_space(v) != ""
 	}
 }
 

@@ -190,3 +190,17 @@ test_fail_1_4_client_identity_absent if {
 	contains(v, "client identity")
 	not "1.4" in governance_versioning.met with input as inp
 }
+
+# a blank version names nothing: a blank advertised version does not match a blank approved one
+test_fail_1_1_blank_versions_do_not_match if {
+	inp := json.patch(full_input, [
+		{"op": "replace", "path": "/cis_mcp_server/governance_versioning/evidence/protocol_version/approved_versions/0", "value": ""},
+		{"op": "replace", "path": "/cis_mcp_server/governance_versioning/evidence/protocol_version/advertised_versions/0", "value": ""},
+	])
+	not "1.1" in governance_versioning.met with input as inp
+}
+
+test_fail_1_1_blank_approved_version if {
+	inp := json.patch(full_input, [{"op": "replace", "path": "/cis_mcp_server/governance_versioning/evidence/protocol_version/approved_versions/0", "value": " "}])
+	not "1.1" in governance_versioning.met with input as inp
+}
