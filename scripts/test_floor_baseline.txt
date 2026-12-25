@@ -611,10 +611,10 @@ digital_sovereignty.network_sovereignty 19
 digital_sovereignty.operational_sovereignty 8
 digital_sovereignty.software_sovereignty 36
 dora.crypto_inventory 40
-dora.main 48
+dora.main 54
 dora.rts_ict_risk 3
 dora.rts_subcontracting 3
-dora.rts_tlpt 9
+dora.rts_tlpt 3
 dpdp.main 14
 enforcement.terraform.plan 90
 ens.main 75
