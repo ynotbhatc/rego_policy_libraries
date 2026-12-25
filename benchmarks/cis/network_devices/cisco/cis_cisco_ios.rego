@@ -7,13 +7,13 @@
 #   domains: [network, cisco]
 #   coverage:
 #     checks: 47
-#     cited: 47
+#     cited: 44
 #     density: sized
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis_cisco_ios
 
 # CIS Cisco IOS Benchmark v4.1.0

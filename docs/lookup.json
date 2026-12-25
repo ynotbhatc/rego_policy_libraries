@@ -762,7 +762,7 @@
   },
   {
    "key": "cis_databases",
-   "title": "CIS Oracle Database 19c Benchmark - Complete Validation",
+   "title": "CIS Oracle Database 19c Benchmark - Complete Validation (deprecated: ids are not the benchmark's)",
    "internal": false,
    "standards": [
     {

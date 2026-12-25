@@ -7,13 +7,13 @@
 #   domains: [network]
 #   coverage:
 #     checks: 9
-#     cited: 9
+#     cited: 6
 #     density: sparse
 #     basis: size
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.4.2
+#     as_of: v2.8.0
 package cis_juniper_junos
 
 # CIS Juniper JunOS Benchmark v2.1.0

@@ -369,6 +369,14 @@
         true
        ]
       },
+      "stored_passwords_not_clear_or_reversible": {
+       "description": "Read in core.rego.",
+       "type": "boolean",
+       "x-type-source": "fixture",
+       "examples": [
+        true
+       ]
+      },
       "temporary_accounts_expire_within_72h": {
        "description": "Read in core.rego.",
        "type": "boolean",
@@ -520,14 +528,6 @@
      "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
      "type": "object",
      "properties": {
-      "admin_authentication_required": {
-       "description": "Read in core.rego.",
-       "type": "boolean",
-       "x-type-source": "fixture",
-       "examples": [
-        true
-       ]
-      },
       "extproc_configured": {
        "description": "Read in core.rego.",
        "type": "boolean",
@@ -542,6 +542,24 @@
        "x-type-source": "fixture",
        "examples": [
         true
+       ]
+      },
+      "security_modes": {
+       "description": "Read in core.rego.",
+       "type": "array",
+       "x-type-source": "fixture",
+       "items": {
+        "description": "From the all-pass test fixture; no direct input reference found by the static scan.",
+        "type": "string",
+        "x-type-source": "fixture",
+        "examples": [
+         "ON: Local OS Authentication"
+        ]
+       },
+       "examples": [
+        [
+         "ON: Local OS Authentication"
+        ]
        ]
       }
      }
@@ -1026,6 +1044,7 @@
   "oracle.attest.software_change_monitoring_in_place",
   "oracle.attest.software_directories_dedicated",
   "oracle.attest.software_library_access_restricted",
+  "oracle.attest.stored_passwords_not_clear_or_reversible",
   "oracle.attest.temporary_accounts_expire_within_72h",
   "oracle.attest.temporary_accounts_identified",
   "oracle.attest.temporary_password_procedures_documented",
@@ -1044,9 +1063,9 @@
   "oracle.grantable_privileges_non_dba",
   "oracle.instance_name",
   "oracle.listener",
-  "oracle.listener.admin_authentication_required",
   "oracle.listener.extproc_configured",
   "oracle.listener.rate_limit_configured",
+  "oracle.listener.security_modes",
   "oracle.log_mode",
   "oracle.network",
   "oracle.network.access_restriction_enforced",

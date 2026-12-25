@@ -45,14 +45,14 @@
     "type": "string",
     "x-type-source": "fixture",
     "examples": [
-     "-a always,exit -F arch=b64 -S execve -k exec"
+     "-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv"
     ]
    },
    "examples": [
     [
-     "-a always,exit -F arch=b64 -S execve -k exec",
-     "-a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -k perm_mod",
-     "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -k perm_mod"
+     "-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv",
+     "-a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -k execpriv",
+     "-a always,exit -F arch=b32 -S execve -C gid!=egid -F egid=0 -k execpriv"
     ]
    ]
   },

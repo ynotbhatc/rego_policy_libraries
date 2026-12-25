@@ -1887,7 +1887,7 @@
      },
      {
       "id": "cis_network_devices-UNMAPPED-CISCO-1.8",
-      "title": "enable secret must be explicitly configured",
+      "title": "an enable secret of hash type 5, 8 or 9 must be set",
       "props": [
        {
         "name": "label",
@@ -1913,7 +1913,7 @@
        {
         "id": "cis_network_devices-UNMAPPED-CISCO-1.8_stmt",
         "name": "statement",
-        "prose": "enable secret must be explicitly configured"
+        "prose": "an enable secret of hash type 5, 8 or 9 must be set"
        }
       ],
       "class": "security"
@@ -2052,7 +2052,7 @@
      },
      {
       "id": "cis_network_devices-UNMAPPED-CISCO-1.13",
-      "title": "checked condition — vty transport ssh only",
+      "title": "every vty line must accept SSH only (transport input ssh)",
       "props": [
        {
         "name": "label",
@@ -2078,7 +2078,7 @@
        {
         "id": "cis_network_devices-UNMAPPED-CISCO-1.13_stmt",
         "name": "statement",
-        "prose": "checked condition — vty transport ssh only"
+        "prose": "every vty line must accept SSH only (transport input ssh)"
        }
       ],
       "class": "security"
@@ -2118,7 +2118,7 @@
      },
      {
       "id": "cis_network_devices-UNMAPPED-CISCO-1.15",
-      "title": "vty logging synchronous must be explicitly configured",
+      "title": "logging synchronous must be configured on every vty line",
       "props": [
        {
         "name": "label",
@@ -2144,14 +2144,14 @@
        {
         "id": "cis_network_devices-UNMAPPED-CISCO-1.15_stmt",
         "name": "statement",
-        "prose": "vty logging synchronous must be explicitly configured"
+        "prose": "logging synchronous must be configured on every vty line"
        }
       ],
       "class": "security"
      },
      {
       "id": "cis_network_devices-UNMAPPED-CISCO-1.16",
-      "title": "vty access class must be explicitly configured",
+      "title": "an inbound access-class must be configured on every vty line",
       "props": [
        {
         "name": "label",
@@ -2177,7 +2177,7 @@
        {
         "id": "cis_network_devices-UNMAPPED-CISCO-1.16_stmt",
         "name": "statement",
-        "prose": "vty access class must be explicitly configured"
+        "prose": "an inbound access-class must be configured on every vty line"
        }
       ],
       "class": "security"
@@ -3140,16 +3140,16 @@
       "class": "security"
      },
      {
-      "id": "cis_network_devices-control_plane",
-      "title": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego (package cis_cisco_ios); see the rule body.",
+      "id": "cis_network_devices-cis_cisco_ios-1",
+      "title": "control plane",
       "props": [
        {
         "name": "label",
-        "value": "control_plane"
+        "value": "cis_cisco_ios#1"
        },
        {
         "name": "alt-identifier",
-        "value": "control_plane"
+        "value": "cis_cisco_ios#1"
        },
        {
         "name": "rego-package",
@@ -3161,46 +3161,28 @@
        {
         "href": "#a2f13b69-22fb-59e1-9534-a6f8374c2e80",
         "rel": "implementation"
-       },
-       {
-        "href": "#174359b5-ad59-5fc6-8353-c97fb6ab3651",
-        "rel": "implementation"
-       },
-       {
-        "href": "#08bf7f18-cded-5c81-a80e-dc4fcfa9b90d",
-        "rel": "implementation"
        }
       ],
       "parts": [
        {
-        "id": "cis_network_devices-control_plane_stmt",
+        "id": "cis_network_devices-cis_cisco_ios-1_stmt",
         "name": "statement",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego (package cis_cisco_ios); see the rule body."
-       },
-       {
-        "id": "cis_network_devices-control_plane_obj.1",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body."
-       },
-       {
-        "id": "cis_network_devices-control_plane_obj.2",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/juniper/cis_juniper_junos.rego (package cis_juniper_junos); see the rule body."
+        "prose": "control plane"
        }
       ],
       "class": "security"
      },
      {
-      "id": "cis_network_devices-data_plane",
-      "title": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego (package cis_cisco_ios); see the rule body.",
+      "id": "cis_network_devices-cis_cisco_ios-2",
+      "title": "data plane",
       "props": [
        {
         "name": "label",
-        "value": "data_plane"
+        "value": "cis_cisco_ios#2"
        },
        {
         "name": "alt-identifier",
-        "value": "data_plane"
+        "value": "cis_cisco_ios#2"
        },
        {
         "name": "rego-package",
@@ -3212,46 +3194,28 @@
        {
         "href": "#a2f13b69-22fb-59e1-9534-a6f8374c2e80",
         "rel": "implementation"
-       },
-       {
-        "href": "#174359b5-ad59-5fc6-8353-c97fb6ab3651",
-        "rel": "implementation"
-       },
-       {
-        "href": "#08bf7f18-cded-5c81-a80e-dc4fcfa9b90d",
-        "rel": "implementation"
        }
       ],
       "parts": [
        {
-        "id": "cis_network_devices-data_plane_stmt",
+        "id": "cis_network_devices-cis_cisco_ios-2_stmt",
         "name": "statement",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego (package cis_cisco_ios); see the rule body."
-       },
-       {
-        "id": "cis_network_devices-data_plane_obj.1",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body."
-       },
-       {
-        "id": "cis_network_devices-data_plane_obj.2",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/juniper/cis_juniper_junos.rego (package cis_juniper_junos); see the rule body."
+        "prose": "data plane"
        }
       ],
       "class": "security"
      },
      {
-      "id": "cis_network_devices-management_plane",
-      "title": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego (package cis_cisco_ios); see the rule body.",
+      "id": "cis_network_devices-cis_cisco_ios-3",
+      "title": "management plane",
       "props": [
        {
         "name": "label",
-        "value": "management_plane"
+        "value": "cis_cisco_ios#3"
        },
        {
         "name": "alt-identifier",
-        "value": "management_plane"
+        "value": "cis_cisco_ios#3"
        },
        {
         "name": "rego-package",
@@ -3263,31 +3227,13 @@
        {
         "href": "#a2f13b69-22fb-59e1-9534-a6f8374c2e80",
         "rel": "implementation"
-       },
-       {
-        "href": "#174359b5-ad59-5fc6-8353-c97fb6ab3651",
-        "rel": "implementation"
-       },
-       {
-        "href": "#08bf7f18-cded-5c81-a80e-dc4fcfa9b90d",
-        "rel": "implementation"
        }
       ],
       "parts": [
        {
-        "id": "cis_network_devices-management_plane_stmt",
+        "id": "cis_network_devices-cis_cisco_ios-3_stmt",
         "name": "statement",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco/cis_cisco_ios.rego (package cis_cisco_ios); see the rule body."
-       },
-       {
-        "id": "cis_network_devices-management_plane_obj.1",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body."
-       },
-       {
-        "id": "cis_network_devices-management_plane_obj.2",
-        "name": "assessment-objective",
-        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/juniper/cis_juniper_junos.rego (package cis_juniper_junos); see the rule body."
+        "prose": "management plane"
        }
       ],
       "class": "security"
@@ -5751,6 +5697,105 @@
        }
       ],
       "class": "security"
+     },
+     {
+      "id": "cis_network_devices-control_plane",
+      "title": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "control_plane"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "control_plane"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_cisco_ios_xe_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#174359b5-ad59-5fc6-8353-c97fb6ab3651",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_network_devices-control_plane_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_network_devices-data_plane",
+      "title": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "data_plane"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "data_plane"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_cisco_ios_xe_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#174359b5-ad59-5fc6-8353-c97fb6ab3651",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_network_devices-data_plane_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body."
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_network_devices-management_plane",
+      "title": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body.",
+      "props": [
+       {
+        "name": "label",
+        "value": "management_plane"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "management_plane"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_cisco_ios_xe_17"
+       }
+      ],
+      "links": [
+       {
+        "href": "#174359b5-ad59-5fc6-8353-c97fb6ab3651",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_network_devices-management_plane_stmt",
+        "name": "statement",
+        "prose": "Implemented by a Rego rule in benchmarks/cis/network_devices/cisco_ios_xe_17/cis_cisco_ios_xe_17.rego (package cis_cisco_ios_xe_17); see the rule body."
+       }
+      ],
+      "class": "security"
      }
     ]
    },
@@ -8067,6 +8112,105 @@
         "id": "cis_network_devices-UNMAPPED-JUNOS-3.3_stmt",
         "name": "statement",
         "prose": "spanning tree protection must be explicitly configured"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_network_devices-cis_juniper_junos-1",
+      "title": "control plane",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_juniper_junos#1"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_juniper_junos#1"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_juniper_junos"
+       }
+      ],
+      "links": [
+       {
+        "href": "#08bf7f18-cded-5c81-a80e-dc4fcfa9b90d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_network_devices-cis_juniper_junos-1_stmt",
+        "name": "statement",
+        "prose": "control plane"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_network_devices-cis_juniper_junos-2",
+      "title": "data plane",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_juniper_junos#2"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_juniper_junos#2"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_juniper_junos"
+       }
+      ],
+      "links": [
+       {
+        "href": "#08bf7f18-cded-5c81-a80e-dc4fcfa9b90d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_network_devices-cis_juniper_junos-2_stmt",
+        "name": "statement",
+        "prose": "data plane"
+       }
+      ],
+      "class": "security"
+     },
+     {
+      "id": "cis_network_devices-cis_juniper_junos-3",
+      "title": "management plane",
+      "props": [
+       {
+        "name": "label",
+        "value": "cis_juniper_junos#3"
+       },
+       {
+        "name": "alt-identifier",
+        "value": "cis_juniper_junos#3"
+       },
+       {
+        "name": "rego-package",
+        "ns": "https://github.com/ynotbhatc/rego_policy_libraries/ns/oscal",
+        "value": "cis_juniper_junos"
+       }
+      ],
+      "links": [
+       {
+        "href": "#08bf7f18-cded-5c81-a80e-dc4fcfa9b90d",
+        "rel": "implementation"
+       }
+      ],
+      "parts": [
+       {
+        "id": "cis_network_devices-cis_juniper_junos-3_stmt",
+        "name": "statement",
+        "prose": "management plane"
        }
       ],
       "class": "security"

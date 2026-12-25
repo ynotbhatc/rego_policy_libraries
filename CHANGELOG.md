@@ -10,6 +10,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed — CIS and STIG Medium findings of the validation (2026-12-25)
 
+**Stored scores will fall** for CIS Cisco IOS, Juniper JunOS and RHEL 10: their roll-ups no longer count checks nobody
+ran as passed (a Juniper device failing every check reported about 88%, now 0%).
+
 - **CIS Linux, sshd (RHEL 8/9, Rocky 8/9, Amazon Linux 2023, SUSE 16, Ubuntu 22.04/24.04/26.04, Debian 12/13):** in a
   raw `ssh.sshd_config_raw` the lines after the first `Match` belong to that block and are no longer read as the
   host's global settings (`sshd -T` output has no Match block and is read as before). sshd time values take the full
