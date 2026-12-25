@@ -173,3 +173,19 @@ test_evidence_report_defined_on_no_or_non_object_facts if {
 	empty := main.compliance_report with input as {}
 	empty.compliant == false
 }
+
+# Validation 2026-12-25: a blank name or date is not a signature.
+test_val_blank_signatory_is_not_signed if {
+	every sig in [{"type": "ceo", "name": "", "date": "2026-10-13"}, {"type": "designee", "name": "A. Officer", "date": "  "}] {
+		inp := {"cisa_ssdaf": {"scope": _in_scope, "attestations": _all, "signatory": sig}}
+		r := main.compliance_report with input as inp
+		r.compliant == false
+		some v in r.violations
+		contains(v, "III.signature")
+	}
+}
+
+test_val_named_signatory_still_signs if {
+	r := main.compliance_report with input as _full
+	r.compliant == true
+}

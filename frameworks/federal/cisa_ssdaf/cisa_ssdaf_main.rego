@@ -174,10 +174,13 @@ applicable[id] := c if {
 	some id, c in attestations
 }
 
+# A signature names someone and a date: blank or whitespace-only strings are not a signature.
 _signed if {
 	_in.signatory.type in {"ceo", "designee"}
 	is_string(_in.signatory.name)
+	trim_space(_in.signatory.name) != ""
 	is_string(_in.signatory.date)
+	trim_space(_in.signatory.date) != ""
 }
 
 _signed if {
