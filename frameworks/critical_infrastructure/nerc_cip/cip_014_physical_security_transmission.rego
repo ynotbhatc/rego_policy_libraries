@@ -214,6 +214,7 @@ transmission_operator_notified if {
 	cn.required == true
 	cn.transmission_operator_notified == true
 	days := days_between(input.transmission_risk_assessment.third_party_verification.last_verification_date, cn.notification_date)
+	is_number(days)
 	days >= 0
 	days <= 7
 }

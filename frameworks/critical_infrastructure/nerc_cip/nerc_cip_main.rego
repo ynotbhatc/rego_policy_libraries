@@ -575,8 +575,10 @@ nerc_cip_violations := all_violations
 nerc_cip_compliance_level := "COMPLIANT" if {
 	nerc_cip_compliant
 } else := "SUBSTANTIALLY_COMPLIANT" if {
+	is_number(nerc_cip_compliance_score)
 	nerc_cip_compliance_score >= 85
 } else := "PARTIALLY_COMPLIANT" if {
+	is_number(nerc_cip_compliance_score)
 	nerc_cip_compliance_score >= 70
 } else := "NON_COMPLIANT"
 

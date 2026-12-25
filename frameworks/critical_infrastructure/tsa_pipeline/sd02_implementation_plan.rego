@@ -225,6 +225,7 @@ violations contains msg if {
 	not object.get(c, "amendment_filed", null) == true
 	elapsed := object.get(c, "days_since_effective", null)
 	_measured(elapsed)
+	is_number(elapsed)
 	elapsed > 50
 	finding := sprintf("TSA SD Pipeline-2021-02G VI.C/VI.D: Change '%s' is intended to be in effect for %v days, making it a permanent change; the change took effect %v days ago and no Cybersecurity Implementation Plan amendment request has been filed (due no later than 50 calendar days after it took effect)", [object.get(c, "description", "unnamed"), duration, elapsed])
 	msg := concat("", [finding, _ev_item(c, "amendment_filed")])
@@ -238,6 +239,7 @@ violations contains msg if {
 	object.get(c, "amendment_filed", null) == true
 	days := object.get(c, "days_to_file", null)
 	_measured(days)
+	is_number(days)
 	days > 50
 	msg := sprintf("TSA SD Pipeline-2021-02G VI.D: The amendment request for permanent change '%s' was filed %v days after the change took effect — it must be filed with TSA no later than 50 calendar days (unless TSA allowed a longer period)", [object.get(c, "description", "unnamed"), days])
 }
