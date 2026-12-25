@@ -871,7 +871,7 @@ sox.application_controls 41
 sox.itgc 42
 sox.main 45
 sox.simplified 25
-stig.active_directory_domain 333
+stig.active_directory_domain 150
 stig.active_directory_domain.core 30
 stig.active_directory_forest 51
 stig.active_directory_forest.core 1
@@ -961,7 +961,7 @@ stig.microsoft_edge 11
 stig.microsoft_edge.rules 514
 stig.mongodb_enterprise_7 186
 stig.mongodb_enterprise_7.core 4
-stig.ms_sql_2016 9
+stig.ms_sql_2016 10
 stig.ms_sql_2016.core 4
 stig.ms_sql_2016.main 4
 stig.office_365_proplus 14
@@ -1017,7 +1017,7 @@ stig.rhel_10.pki_crypto 42
 stig.rhel_10.services 28
 stig.rhel_10.software_integrity 35
 stig.rhel_10.ssh_config 107
-stig.rhel_8 1
+stig.rhel_8 186
 stig.rhel_8.account_auth 36
 stig.rhel_8.audit_logging 8
 stig.rhel_8.configuration_management 24
@@ -1045,10 +1045,10 @@ stig.sles_15.core 4
 stig.sles_15.main 5
 stig.ubuntu_20_04 8
 stig.ubuntu_22_04 18
-stig.ubuntu_22_04.core 7
+stig.ubuntu_22_04.core 6
 stig.ubuntu_22_04.main 4
 stig.ubuntu_24_04 13
-stig.ubuntu_24_04.core 6
+stig.ubuntu_24_04.core 5
 stig.ubuntu_24_04.main 4
 stig.vmware_vsphere_8 10
 stig.vmware_vsphere_8.core 3

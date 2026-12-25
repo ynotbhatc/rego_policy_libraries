@@ -2,7 +2,7 @@
  "version": "2.8.0",
  "oscal-version": "1.2.3",
  "frameworks": 239,
- "controls": 28140,
+ "controls": 28142,
  "catalogs": [
   {
    "framework": "aca_155_260",
@@ -1491,7 +1491,7 @@
   {
    "framework": "stig_sles_15",
    "file": "catalogs/stig_sles_15.json",
-   "controls": 29,
+   "controls": 31,
    "modules": 2,
    "uuid": "1a20d6a2-1e14-598b-bef4-149679651a08"
   },
