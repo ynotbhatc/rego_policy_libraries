@@ -13,7 +13,7 @@
 #     tested: true
 #     entrypoint: none
 #     guard: self
-#     as_of: v2.5.0
+#     as_of: v2.8.0
 
 package cis_aws
 
@@ -1342,6 +1342,14 @@ trail_logs_s3(t, direction) if {
 
 trail_selectors_collected(t) if is_object(object.get(t, "event_selectors", null))
 
+# 4.8 / 4.9 are account-level: at least one multi-region trail logs every S3 object event of the direction.
+s3_logged_by_account(direction) if {
+	some t in input.cloudtrail_trails
+	is_true(object.get(t, "IsMultiRegionTrail", null))
+	trail_selectors_collected(t)
+	trail_logs_s3(t, direction)
+}
+
 bedrock_types_logged(t) := {ty |
 	some sel in advanced_selectors(t)
 	adv_field(sel, "eventCategory") == {"data"}
@@ -1383,7 +1391,12 @@ bedrock_regions := {r | some r in input.bedrock_regions}
 
 root_mfa_ok if input.account_summary.AccountMFAEnabled == 1
 
-root_mfa_ok if input.account_summary.AccountPasswordPresent == 0
+# A member account with no root password counts only when root access is managed centrally from the organization
+# (2.1.1 attested): otherwise the root password can be set again through a reset on the root e-mail address.
+root_mfa_ok if {
+	input.account_summary.AccountPasswordPresent == 0
+	input.attest.org_root_access_centralized == true
+}
 
 key_active(x, n) if truthy(x[sprintf("access_key_%s_active", [n])])
 
@@ -2395,7 +2408,7 @@ _messages contains "2.5: evidence missing — input.account_summary not collecte
 	not _ev_2_5
 }
 
-_messages contains "2.5: The root user is protected by MFA — the root user has no MFA device and still has a password, or the summary fields were not collected" if {
+_messages contains "2.5: The root user is protected by MFA — the root user has no MFA device, and it has a password or root access is not managed centrally (2.1.1), or the summary fields were not collected" if {
 	_in_scope("2.5")
 	_ev_2_5
 	not root_mfa_ok
@@ -3031,24 +3044,27 @@ _messages contains "4.8: CloudTrail records S3 object writes — no trail was co
 	count(input.cloudtrail_trails) == 0
 }
 
-_messages contains sprintf("4.8: CloudTrail records S3 object writes — trail %s is not a multi-region trail", [nm(x, "Name")]) if {
+_messages contains "4.8: CloudTrail records S3 object writes — no multi-region trail logs every S3 object write event" if {
 	_in_scope("4.8")
 	_ev_4_8
-	some x in input.cloudtrail_trails
-	not is_true(object.get(x, "IsMultiRegionTrail", null))
+	count(input.cloudtrail_trails) > 0
+	not s3_logged_by_account("write")
 }
 
-_messages contains sprintf("4.8: CloudTrail records S3 object writes — trail %s does not log every S3 object write event", [nm(x, "Name")]) if {
+_messages contains sprintf("4.8: CloudTrail records S3 object writes — trail %s logs S3 object write events but is not a multi-region trail", [nm(x, "Name")]) if {
 	_in_scope("4.8")
 	_ev_4_8
+	not s3_logged_by_account("write")
 	some x in input.cloudtrail_trails
 	trail_selectors_collected(x)
-	not trail_logs_s3(x, "write")
+	trail_logs_s3(x, "write")
+	not is_true(object.get(x, "IsMultiRegionTrail", null))
 }
 
 _messages contains sprintf("4.8: CloudTrail records S3 object writes — trail %s: event selectors not collected", [nm(x, "Name")]) if {
 	_in_scope("4.8")
 	_ev_4_8
+	not s3_logged_by_account("write")
 	some x in input.cloudtrail_trails
 	not trail_selectors_collected(x)
 }
@@ -3071,24 +3087,27 @@ _messages contains "4.9: CloudTrail records S3 object reads — no trail was col
 	count(input.cloudtrail_trails) == 0
 }
 
-_messages contains sprintf("4.9: CloudTrail records S3 object reads — trail %s is not a multi-region trail", [nm(x, "Name")]) if {
+_messages contains "4.9: CloudTrail records S3 object reads — no multi-region trail logs every S3 object read event" if {
 	_in_scope("4.9")
 	_ev_4_9
-	some x in input.cloudtrail_trails
-	not is_true(object.get(x, "IsMultiRegionTrail", null))
+	count(input.cloudtrail_trails) > 0
+	not s3_logged_by_account("read")
 }
 
-_messages contains sprintf("4.9: CloudTrail records S3 object reads — trail %s does not log every S3 object read event", [nm(x, "Name")]) if {
+_messages contains sprintf("4.9: CloudTrail records S3 object reads — trail %s logs S3 object read events but is not a multi-region trail", [nm(x, "Name")]) if {
 	_in_scope("4.9")
 	_ev_4_9
+	not s3_logged_by_account("read")
 	some x in input.cloudtrail_trails
 	trail_selectors_collected(x)
-	not trail_logs_s3(x, "read")
+	trail_logs_s3(x, "read")
+	not is_true(object.get(x, "IsMultiRegionTrail", null))
 }
 
 _messages contains sprintf("4.9: CloudTrail records S3 object reads — trail %s: event selectors not collected", [nm(x, "Name")]) if {
 	_in_scope("4.9")
 	_ev_4_9
+	not s3_logged_by_account("read")
 	some x in input.cloudtrail_trails
 	not trail_selectors_collected(x)
 }

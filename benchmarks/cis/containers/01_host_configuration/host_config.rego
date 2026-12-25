@@ -1,6 +1,8 @@
 # METADATA
-# title: "CIS Docker Benchmark"
+# title: "CIS Docker Benchmark (deprecated: ids are not the benchmark's)"
 # custom:
+#   deprecated: true
+#   superseded_by: cis_docker.main
 #   class: security
 #   framework: cis_containers
 #   source: cis
@@ -15,6 +17,11 @@
 #     guard: n/a
 #     as_of: v2.4.2
 package cis.docker.host
+
+# DEPRECATED (validation 2026-12-25, decision 3): the control ids and titles in this module are the module's own and
+# do not follow the published benchmark, so they cannot be matched to it. Kept, unchanged in its ids, so that
+# existing callers keep working. Replacement: benchmarks/cis/docker/ (CIS Docker Benchmark, generated from the workbook).
+# Still called from the compliance repo (examples, docs or deployment), so it stays in the OSCAL export for now.
 
 import rego.v1
 

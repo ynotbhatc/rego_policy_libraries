@@ -35,13 +35,10 @@
 #   source: kubernetes
 #   domains: [kubernetes, container]
 #   coverage:
-#     checks: 37
+#     checks: 38
 #     cited: 0
-#     expected: 18
-#     found: 37
-#     scope: module
-#     density: over
-#     basis: declared-total
+#     density: sized
+#     basis: size
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
@@ -535,13 +532,22 @@ pod_run_as_nonroot if {
 	object.get(pod_sc, "runAsNonRoot", false) == true
 }
 
-container_nonroot_ok(c) if {
-	_on(object.get(c, ["securityContext", "runAsNonRoot"], null))
-}
+# Only the boolean true counts; an unset container field (absent or null, as Kubernetes reads both) inherits the
+# pod-level value (validation 2026-12-25).
+container_nonroot_ok(c) if object.get(c, ["securityContext", "runAsNonRoot"], null) == true
 
 container_nonroot_ok(c) if {
-	object.get(c, ["securityContext", "runAsNonRoot"], "unset") == "unset"
+	is_null(object.get(c, ["securityContext", "runAsNonRoot"], null))
 	pod_run_as_nonroot
+}
+
+# The pod-level field is allowed only as true or unset: a pod-level false is rejected even when every container
+# sets true.
+restricted_violations contains msg if {
+	v := object.get(pod_sc, "runAsNonRoot", null)
+	not is_null(v)
+	v != true
+	msg := sprintf("PSS restricted (run-as-nonroot): pod securityContext.runAsNonRoot=%v is not allowed (only true, or unset)", [v])
 }
 
 restricted_violations contains msg if {
@@ -644,17 +650,25 @@ pod_name := object.get(input.pod, ["metadata", "name"], "unknown")
 # A control, not a finding: "PSS baseline (sysctls): ..." and "PSS restricted (seccomp): ..." name their control, and one
 # control can raise a finding for each offending container. A finding that names none (a manifest that cannot be
 # read) counts as its own.
-_control_key(msg) := m[0][1] if {
-	m := regex.find_all_string_submatch_n(`^PSS (?:baseline|restricted) \(([^)]+)\)`, msg, 1)
+# The key carries the profile: baseline and restricted both have a "capabilities" and a "seccomp" control, and they
+# are different controls (12 baseline + 6 restricted = 18).
+_control_key(msg) := sprintf("%s-%s", [m[0][1], m[0][2]]) if {
+	m := regex.find_all_string_submatch_n(`^PSS (baseline|restricted) \(([^)]+)\)`, msg, 1)
 	count(m) > 0
 }
 
 _control_key(msg) := msg if not regex.match(`^PSS (?:baseline|restricted) \(`, msg)
 
-# With no pod manifest nothing was assessed: every control is unassessed, not passed.
-failed_controls := 18 if not pod_present
+# The controls of the target profile: baseline 12; restricted 18 (the 12 baseline controls and 6 of its own). With
+# the baseline target the 6 restricted controls are not evaluated, so they are not counted as passed.
+total_controls := 12 if target_profile == "baseline"
 
-failed_controls := min([18, count({_control_key(m) | some m in effective_violations})]) if pod_present
+total_controls := 18 if target_profile == "restricted"
+
+# With no pod manifest nothing was assessed: every control is unassessed, not passed.
+failed_controls := total_controls if not pod_present
+
+failed_controls := min([total_controls, count({_control_key(m) | some m in effective_violations})]) if pod_present
 
 compliance_report := {
 	"framework": "Kubernetes Pod Security Standards",
@@ -664,11 +678,11 @@ compliance_report := {
 	"compliant": compliant,
 	"baseline_compliant": baseline_compliant,
 	"restricted_compliant": restricted_compliant,
-	"total_controls": 18,
+	"total_controls": total_controls,
 	"violations": effective_violations,
 	"violation_count": count(effective_violations),
 	"failed_controls": failed_controls,
-	"passed_controls": 18 - failed_controls,
+	"passed_controls": total_controls - failed_controls,
 	"baseline_violation_count": count(baseline_violations),
 	"restricted_additional_violation_count": count(restricted_violations),
 	"scope_note": "Evaluates one Pod manifest (input.pod) or workload pod template. 12 baseline controls + 6 restricted controls; a control may emit multiple findings (one per offending container/volume/field). Default target profile is restricted — pass pss_profile: baseline to opt down explicitly.",

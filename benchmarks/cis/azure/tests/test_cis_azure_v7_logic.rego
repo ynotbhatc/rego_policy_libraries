@@ -169,6 +169,19 @@ test_ddos_skips_nat_gateway_ip if {
 	_has_id(b.violations, "8.5") with input as inp
 }
 
+# 7.2.2: every predefined policy dated before AppGwSslPolicy20220101 allows TLS below 1.2 (20170401S: TLSv1_1).
+test_predefined_ssl_policy_before_2022_fails_7_2_2 if {
+	inp := json.patch(green, [{"op": "add", "path": "/application_gateways/0/sslProfiles/0/sslPolicy", "value": {"policyType": "Predefined", "policyName": "AppGwSslPolicy20170401S"}}])
+	_has_id(b.violations, "7.2.2") with input as inp
+	old := json.patch(green, [{"op": "add", "path": "/application_gateways/0/sslPolicy", "value": {"policyType": "Predefined", "policyName": "AppGwSslPolicy20150501"}}])
+	_has_id(b.violations, "7.2.2") with input as old
+}
+
+test_predefined_ssl_policy_2022_passes_7_2_2 if {
+	inp := json.patch(green, [{"op": "add", "path": "/application_gateways/0/sslProfiles/0/sslPolicy", "value": {"policyType": "Predefined", "policyName": "AppGwSslPolicy20220101S"}}])
+	not _has_id(b.violations, "7.2.2") with input as inp
+}
+
 test_flow_log_retention_zero_is_unlimited if {
 	inp := json.patch(green, [{"op": "add", "path": "/flow_logs/0/retentionPolicy/days", "value": 0}])
 	not _has_id(b.violations, "7.6") with input as inp

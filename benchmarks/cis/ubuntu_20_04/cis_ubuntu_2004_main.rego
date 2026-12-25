@@ -8,8 +8,11 @@
 #   coverage:
 #     checks: 0
 #     cited: 0
-#     density: orchestrator
-#     basis: role
+#     expected: 304
+#     found: 157
+#     scope: directory
+#     density: partial
+#     basis: declared-total
 #     tested: true
 #     entrypoint: compliance_report
 #     guard: self
@@ -142,8 +145,12 @@ _percentage := round((_passed * 100000) / _total_controls) / 1000 if _total_cont
 
 compliance_report := {
 	"framework": "cis_ubuntu_20_04",
-	"benchmark": "CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0",
+	"benchmark": "CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0 (module numbering)",
 	"version": "v3.0.0",
+	"numbering": "module",
+	"numbering_note": "The ids are an earlier layout of the benchmark, not v3.0.0 numbers: of the 163 numbers this policy set cites, 44 are v3.0.0 recommendation numbers and 119 are not (measured 2026-12-16). Do not match the ids to v3.0.0.",
+	"standard_total": 304,
+	"standard_total_source": "CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0, recommendations listed in the benchmark",
 	"total_controls": _total_controls,
 	"controls_basis": "distinct CIS control IDs evaluated by this policy set",
 	"passed_controls": _passed,

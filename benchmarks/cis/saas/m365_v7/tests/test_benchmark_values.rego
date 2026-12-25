@@ -275,6 +275,12 @@ ENTRA_CA_CASES := [
 	{"pkg": "entra", "id": "5.2.2.5", "expect": "fail", "patch": _ca(P_ADMINS, {"grant_controls": {"authenticationStrength": {"allowedCombinations": ["fido2", "password,sms"]}}})},
 	{"pkg": "entra", "id": "5.2.2.5", "expect": "fail", "patch": _ca(P_ADMINS, {"grant_controls": {"authenticationStrength": {"allowedCombinations": []}}})},
 	{"pkg": "entra", "id": "5.2.2.5", "expect": "fail", "remove": ["entra/conditional_access_policies/0/grant_controls/authenticationStrength/allowedCombinations"]},
+	# 5.2.2.2 / 5.2.2.6 / 5.2.2.7 (validation 2026-12-25): MFA OR another control is not MFA; AND is
+	{"pkg": "entra", "id": "5.2.2.2", "expect": "fail", "patch": _ca(P_ALL_MFA, _grant(["mfa", "compliantDevice"]))},
+	{"pkg": "entra", "id": "5.2.2.2", "expect": "pass", "patch": _ca(P_ALL_MFA, {"grant_controls": {"operator": "AND", "builtInControls": ["mfa", "compliantDevice"]}})},
+	{"pkg": "entra", "id": "5.2.2.2", "expect": "fail", "patch": _ca(P_ALL_MFA, {"grant_controls": {"operator": null, "builtInControls": ["mfa", "compliantDevice"]}})},
+	{"pkg": "entra", "id": "5.2.2.6", "expect": "fail", "patch": _ca(P_USER_RISK, {"grant_controls": {"operator": "OR"}})},
+	{"pkg": "entra", "id": "5.2.2.7", "expect": "fail", "patch": _ca(P_SIGNIN_RISK, object.union(_grant(["mfa", "compliantDevice"]), _sif("everyTime", null, null)))},
 	# 5.2.2.6: high user risk, password change and MFA, every time
 	{"pkg": "entra", "id": "5.2.2.6", "expect": "pass", "patch": _ca(P_USER_RISK, _cond({"userRiskLevels": ["high", "medium"]}))},
 	{"pkg": "entra", "id": "5.2.2.6", "expect": "fail", "patch": _ca(P_USER_RISK, _cond({"userRiskLevels": ["medium"]}))},
@@ -340,7 +346,7 @@ ENTRA_CA_CASES := [
 	{"pkg": "entra", "id": "5.2.2.15", "expect": "evidence_missing", "remove": ["entra/named_locations"]},
 ]
 
-# 79 cases in 14 slices (case index modulo 14), so that no test runs long on the oldest supported OPA
+# 84 cases in 14 slices (case index modulo 14), so that no test runs long on the oldest supported OPA
 test_entra_conditional_access_value_cases_slice_0 if _all_pass(ENTRA_CA_CASES, 0, 14)
 
 test_entra_conditional_access_value_cases_slice_1 if _all_pass(ENTRA_CA_CASES, 1, 14)

@@ -112,8 +112,13 @@ test_private_key_restrictive_modes_ok if {
 test_weak_cipher_exact_token_only if {
 	v := data.cis_ubuntu_20_04.ssh.crypto_violations with input as with_prefix("Ciphers aes128-cbc,aes256-gcm@openssh.com")
 	v == {"CIS 5.2.20: SSH configuration contains weak cipher: aes128-cbc"}
+
+	# hmac-sha1-etm@openssh.com is a SHA-1 MAC and is weak in its own right (validation 2026-12-25); matching
+	# stays exact-token: hmac-sha2-256-etm@openssh.com is not read as hmac-sha1 or anything else
 	v2 := data.cis_ubuntu_20_04.ssh.crypto_violations with input as with_prefix("MACs hmac-sha1-etm@openssh.com")
-	count(v2) == 0
+	count(v2) == 1
+	v2b := data.cis_ubuntu_20_04.ssh.crypto_violations with input as with_prefix("MACs hmac-sha2-256-etm@openssh.com")
+	count(v2b) == 0
 	v3 := data.cis_ubuntu_20_04.ssh.crypto_violations with input as with_prefix("MACs hmac-sha1,hmac-sha2-256")
 	count(v3) == 1
 }

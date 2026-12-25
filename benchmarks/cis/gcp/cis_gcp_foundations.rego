@@ -907,11 +907,13 @@ _audit_all_services if {
 	some c in audit_configs
 	c.service == "allServices"
 	types := {lc.logType | some lc in object.get(c, "auditLogConfigs", [])}
+	"ADMIN_READ" in types
 	"DATA_READ" in types
 	"DATA_WRITE" in types
 }
 
-findings contains ["2.1", "no allServices audit config logging DATA_READ and DATA_WRITE"] if {
+# 2.1 audit (v5.0.0): Admin Read, Data Write and Data Read enabled for all services, no exemptions.
+findings contains ["2.1", "no allServices audit config logging ADMIN_READ, DATA_READ and DATA_WRITE"] if {
 	not _audit_all_services
 }
 

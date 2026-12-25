@@ -72,6 +72,10 @@ KNOWN_GAPS = {
         "the bridge declares 312 controls (`_total_controls := 312`, the size of the draft benchmark) and its "
         "directory holds 25 checks (cis_rhel_10.rego). Not seen before 2026-11-24 because the total is a named "
         "constant, which the stamp did not read. Open: implement the benchmark, or declare what is evaluated",
+    "benchmarks/cis/ubuntu_20_04/cis_ubuntu_2004_main.rego":
+        "a real gap, stated since 2026-12-25 (validation): the report now carries standard_total 304, the number of "
+        "recommendations in CIS Ubuntu 20.04 v3.0.0, and the directory evaluates its own earlier layout (numbering: "
+        "module). Open: rebuild from the v3.0.0 workbook as ubuntu_22_04 and 24_04 were",
 }
 KEYS = ("checks", "cited", "expected", "found", "scope", "density", "basis", "tested", "entrypoint", "guard", "as_of")
 # modules that evaluate nothing of their own by design

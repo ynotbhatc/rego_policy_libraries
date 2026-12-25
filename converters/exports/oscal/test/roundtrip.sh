@@ -11,7 +11,9 @@ import sys, json, pathlib
 root, tmp = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 sys.path.insert(0, str(root / "scripts"))
 from inventory_controls import inventory
-inv = inventory(root)
+sys.path.insert(0, str(root / "converters" / "exports" / "oscal"))
+from build import excluded  # modules marked oscal_export: false are left out on purpose
+inv = [e for e in inventory(root) if not excluded(e)]
 want = {}
 for e in inv:
     for c in e["controls"]:

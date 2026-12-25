@@ -1,5 +1,5 @@
 # METADATA
-# title: "CIS PostgreSQL 13 Benchmark v1.3.0"
+# title: "CIS PostgreSQL 13 Benchmark v1.3.0 (module numbering)"
 # custom:
 #   class: security
 #   framework: cis_postgresql
@@ -21,7 +21,9 @@ package cis.postgresql_13
 
 import rego.v1
 
-# CIS PostgreSQL 13 Benchmark v1.3.0
+# CIS PostgreSQL 13 Benchmark v1.3.0 (module numbering)
+# Numbering (validation 2026-12-25): the ids and the section totals in this module are its own layout, not the
+# numbering of the benchmark named; no workbook for this version was used. The report says so (numbering: module).
 # This policy implements the CIS benchmarks for PostgreSQL 13 Database Server
 # Reference: https://www.cisecurity.org/benchmark/postgresql
 
@@ -49,7 +51,9 @@ violations := [v |
 
 # Generate compliance report
 compliance_report := {
-	"benchmark": "CIS PostgreSQL 13 Benchmark v1.3.0",
+	"benchmark": "CIS PostgreSQL 13 Benchmark v1.3.0 (module numbering)",
+	"numbering": "module",
+	"numbering_note": "The recommendation ids and the totals are this module's own layout, not the numbering of the CIS benchmark named; the PostgreSQL 16 to 18 modules are built from the CIS workbooks.",
 	"timestamp": time.now_ns(),
 	"total_controls": 164,
 	"compliant": compliant,
@@ -347,7 +351,7 @@ logging_violations := [v |
 		["3.3: the log file destination directory must match the approved value" | not log_directory_correct],
 		["3.4: the filename pattern for log files must match the approved value" | not log_filename_pattern_correct],
 		["3.5: the log file permissions must match the approved value" | not log_permissions_correct],
-		["3.6: log_truncate_on_rotation must be turned off" | not log_truncate_disabled],
+		["3.6: log_truncate_on_rotation must be turned on" | not log_truncate_enabled],
 		["3.7: the maximum log file lifetime must match the approved value" | not log_rotation_age_correct],
 		["3.8: the maximum log file size must match the approved value" | not log_rotation_size_correct],
 		["3.9: the appropriate syslog facility must be selected" | not syslog_facility_correct],
@@ -415,15 +419,21 @@ log_permissions_correct if {
 	log_perms == "0600"
 }
 
-log_truncate_disabled if {
-	input.postgresql.logging.log_truncate_on_rotation == "off"
+log_truncate_enabled if {
+	input.postgresql.logging.log_truncate_on_rotation == "on"
 }
 
 log_rotation_age_correct if {
-	rotation_age := input.postgresql.logging.log_rotation_age
-	rotation_age_hours := to_number(split(rotation_age, "h")[0])
-	rotation_age_hours <= 24
-	rotation_age_hours > 0
+	rotation_age_minutes := _duration_minutes(input.postgresql.logging.log_rotation_age)
+	rotation_age_minutes <= 1440 # 1 day
+	rotation_age_minutes > 0
+}
+
+# PostgreSQL time setting to minutes ("1d", "24h", "60min", "3600s"); a bare number is minutes (log_rotation_age's unit).
+_duration_minutes(raw) := m if {
+	parts := regex.find_all_string_submatch_n(`^\s*([0-9]+)\s*(ms|s|min|h|d)?\s*$`, sprintf("%v", [raw]), 1)[0]
+	mult := {"": 1, "ms": 1 / 60000, "s": 1 / 60, "min": 1, "h": 60, "d": 1440}[parts[2]]
+	m := to_number(parts[1]) * mult
 }
 
 log_rotation_size_correct if {
@@ -468,20 +478,26 @@ log_disconnections_enabled if {
 
 log_error_verbosity_correct if {
 	error_verbosity := input.postgresql.logging.log_error_verbosity
-	error_verbosity in ["default", "verbose"]
+	error_verbosity == "verbose"
 }
 
+# log_hostname off: no reverse DNS lookup on every connection; the client address is logged by %h instead.
 log_hostname_correct if {
-	input.postgresql.logging.log_hostname == "on"
+	input.postgresql.logging.log_hostname == "off"
 }
 
 log_line_prefix_correct if {
 	line_prefix := input.postgresql.logging.log_line_prefix
-	contains(line_prefix, "%t")
+	_prefix_has_timestamp(line_prefix)
 	contains(line_prefix, "%u")
 	contains(line_prefix, "%d")
 	contains(line_prefix, "%p")
 }
+
+# a time stamp, with (%m) or without (%t) milliseconds; the benchmark's example prefix uses %m.
+_prefix_has_timestamp(p) if contains(p, "%t")
+
+_prefix_has_timestamp(p) if contains(p, "%m")
 
 log_statement_correct if {
 	log_statement := input.postgresql.logging.log_statement

@@ -48,6 +48,9 @@ import rego.v1
 #   mysql.users[].password_lock_time       number of DAYS >= 1, or the string "UNBOUNDED"            (new)
 #   mysql.users[].password_lifetime        null (the account follows the global value) or number 1..365
 #   mysql.environment.mysql_pwd_set        boolean; only false passes
+#   mysql.config.binlog_expire_logs_seconds number of seconds, 1..2592000 (6.22; 0 = never expires, then
+#                                          expire_logs_days 1..30 is read instead)          (2026-12-25)
+#   mysql.config.old_passwords             absent on MySQL 8.0 (removed in 5.7.5); if sent, must be 0 (2026-12-25)
 #   mysql.file_permissions.<name>.mode     octal string ("640", "0640"); passes when it grants nothing
 #                                          beyond the limit of the rule
 
@@ -78,7 +81,7 @@ violations := [v |
 
 # Generate compliance report
 compliance_report := {
-	"benchmark": "CIS MySQL 8.0 Benchmark v1.2.0",
+	"benchmark": "CIS MySQL 8.0 Benchmark v1.2.0 (module numbering)",
 	"timestamp": time.now_ns(),
 	"total_controls": 156,
 	"compliant": compliant,
@@ -234,7 +237,7 @@ mysql_configuration_violations := [v |
 		["2.6: 'secure_file_priv' must be Not Empty" | not secure_file_priv_set],
 		["2.7: checked condition — 'sql_mode' Contains 'STRICT_TRANS_TABLES'" | not strict_trans_tables_enabled],
 		["2.8: checked condition — 'sql_mode' Contains 'ERROR_FOR_DIVISION_BY_ZERO'" | not error_for_division_by_zero],
-		["2.9: checked condition — 'sql_mode' Contains 'NO_AUTO_CREATE_USER'" | not no_auto_create_user],
+		["2.9: checked condition — GRANT cannot create users implicitly (MySQL 8.0 removed 'NO_AUTO_CREATE_USER'); 'sql_mode' must be readable" | not no_auto_create_user],
 		["2.10: checked condition — 'sql_mode' Contains 'NO_ENGINE_SUBSTITUTION'" | not no_engine_substitution],
 		["2.11: checked condition — 'sql_mode' Contains 'ONLY_FULL_GROUP_BY'" | not only_full_group_by],
 		["2.12: checked condition — 'sql_mode' Contains 'NO_AUTO_VALUE_ON_ZERO'" | not no_auto_value_on_zero],
@@ -283,10 +286,10 @@ error_for_division_by_zero if {
 	contains(sql_mode, "ERROR_FOR_DIVISION_BY_ZERO")
 }
 
-no_auto_create_user if {
-	sql_mode := input.mysql.config.sql_mode
-	contains(sql_mode, "NO_AUTO_CREATE_USER")
-}
+# 2.9: MySQL 8.0 removed NO_AUTO_CREATE_USER (8.0.11; a server whose sql_mode names it does not start) because
+# GRANT can no longer create an account; accounts are made only by CREATE USER. The intent is therefore met by every
+# 8.0 server. The rule still needs a readable sql_mode, so a host whose configuration was not read does not pass.
+no_auto_create_user if is_string(input.mysql.config.sql_mode)
 
 no_engine_substitution if {
 	sql_mode := input.mysql.config.sql_mode
@@ -449,9 +452,14 @@ mysql_test_db_removed if {
 	count(test_db) == 0
 }
 
+# 4.3: old_passwords was removed in MySQL 5.7.5, so an 8.0 server has no such variable and cannot use the old
+# hash. Met when the configuration was read and old_passwords is absent, or present and 0.
 old_passwords_disabled if {
-	input.mysql.config.old_passwords == 0
+	is_object(input.mysql.config)
+	not "old_passwords" in object.keys(input.mysql.config)
 }
+
+old_passwords_disabled if input.mysql.config.old_passwords == 0
 
 safe_user_create_enabled if {
 	input.mysql.config.safe_user_create == "ON"
@@ -735,7 +743,7 @@ auditing_logging_violations := [v |
 		["6.19: Binary Logging must be turned on" | not binary_logging_enabled],
 		["6.20: required value of 'binlog_format' is 'ROW'" | not binlog_format_row],
 		["6.21: required value of 'sync_binlog' is 1" | not sync_binlog_1],
-		["6.22: required value of 'expire_logs_days' is 30 or Less" | not expire_logs_days_30],
+		["6.22: required value of 'binlog_expire_logs_seconds' (or the deprecated 'expire_logs_days') is 30 days or Less" | not expire_logs_days_30],
 		["6.23: 'max_binlog_size' must be populated" | not max_binlog_size_set],
 		["6.24: audit plugin must be Active" | not audit_plugin_active],
 	]
@@ -863,11 +871,29 @@ sync_binlog_1 if {
 	input.mysql.config.sync_binlog == 1
 }
 
+# 6.22: binary-log retention of 30 days or less, and not unlimited. MySQL 8.0 sets it with binlog_expire_logs_seconds
+# (default 2592000 = 30 days); expire_logs_days is deprecated and is used only when binlog_expire_logs_seconds is 0
+# or not sent. A non-zero binlog_expire_logs_seconds wins over expire_logs_days, as in the server.
 expire_logs_days_30 if {
+	secs := input.mysql.config.binlog_expire_logs_seconds
+	is_number(secs)
+	secs > 0
+	secs <= 2592000
+}
+
+expire_logs_days_30 if {
+	_binlog_seconds_unset
 	is_number(input.mysql.config.expire_logs_days)
 	input.mysql.config.expire_logs_days <= 30
 	input.mysql.config.expire_logs_days > 0
 }
+
+_binlog_seconds_unset if {
+	is_object(input.mysql.config)
+	not "binlog_expire_logs_seconds" in object.keys(input.mysql.config)
+}
+
+_binlog_seconds_unset if input.mysql.config.binlog_expire_logs_seconds == 0
 
 max_binlog_size_set if {
 	is_number(input.mysql.config.max_binlog_size)
