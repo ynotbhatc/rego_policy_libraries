@@ -1143,7 +1143,7 @@ compliance_report := {
 	"passed_controls": passed_controls,
 	"failed_controls": failed_controls,
 	"not_applicable_controls": not_applicable_controls,
-	"assessed_controls": count(statements) - not_applicable_controls,
+	"assessed_controls": count(statements), # every statement is decided: passed, failed or not applicable by selection
 	"standard_total": 137, # leaf statements of the 103 active requirements (CPRT export, tested)
 	"scope": _scope,
 	"selected_requirements": _selected_list,

@@ -538,4 +538,5 @@ compliance_report := {
 	"advisory": compliance_details.advisory,
 	"advisory_checks": advisory_checks,
 	"advisory_checks_not_met": sort([name | some name, ok in advisory_checks; ok == false]),
+	"algorithm_basis": "A.8.24 is judged on the organisation's own approved-algorithm list (algorithm_compliance): an algorithm the organisation approves passes even when it is on the library's weak list. The weak list (MD5, SHA-1, DES/3DES, RC4, SSL, TLS 1.0/1.1) is the advisory check weak_algorithms_disabled; see advisory_checks_not_met.",
 }

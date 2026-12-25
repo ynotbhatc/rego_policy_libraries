@@ -35,7 +35,7 @@ test_nist_empty if {
 }
 
 test_nist_partial if {
-	inp := object.union(_nist_pass, {"sc_controls": object.union(_nist_pass.sc_controls, {"secure_dns": {"dnssec_enforced": false}})})
+	inp := object.union(_nist_pass, {"sc_controls": object.union(_nist_pass.sc_controls, {"secure_dns": {"authoritative_signed": false, "resolver_validates": false}})})
 	r := data.nist.sp800_53.main.compliance_report with input as inp
 	r.failed_controls == 2
 	r.passed_controls == 544

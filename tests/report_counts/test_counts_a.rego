@@ -235,7 +235,7 @@ test_cpg_two_findings_one_goal if {
 # Before: failed 34 of 34 as well, but from 35 findings clamped; now counted by goal.
 test_cpg_empty if {
 	r := _cpg({})
-	r.violation_count == 35
+	r.violation_count == 38
 	_empty(r, 34)
 }
 

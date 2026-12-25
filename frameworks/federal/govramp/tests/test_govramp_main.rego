@@ -300,7 +300,7 @@ test_missing_or_null_sections_are_findings if {
 
 test_real_a_failing_control_is_counted_and_not_clamped if {
 	# one 800-53 control with a finding (and the rest passing) is one failed control; the counts add up
-	inp := object.union(good_moderate_authorized, {"sc_controls": object.union(good_moderate_authorized.sc_controls, {"secure_dns": {"dnssec_enforced": false}})})
+	inp := object.union(good_moderate_authorized, {"sc_controls": object.union(good_moderate_authorized.sc_controls, {"secure_dns": {"authoritative_signed": false, "resolver_validates": false}})})
 	r := main.compliance_report with input as inp
 	r.compliant == false
 	r.failed_controls == count(r.failed_control_ids)

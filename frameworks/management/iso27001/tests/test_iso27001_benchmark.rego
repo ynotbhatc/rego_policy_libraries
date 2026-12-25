@@ -53,7 +53,8 @@ _report_keys := {
 	"controls_satisfied", "controls_fact_evaluated", "controls_attested", "themes_total", "themes_passing",
 	"themes", "annex_a", "iso27002", "isms_domains", "unmapped_fact_rules", "advisory_checks",
 	"advisory_checks_not_met", "advisory_evidence_findings", "advisory_evidence_finding_count",
-	"violation_count", "violations",
+	"violation_count", "violations", "annex_a_compliant", "compliant_for_assessed_controls", "scope_note",
+	"clauses_not_evaluated", "assessed_controls", "not_applicable_controls", "not_applicable",
 }
 
 test_without_benchmark_results_the_report_is_unchanged_with_the_crosswalk_loaded if {
@@ -67,7 +68,7 @@ test_without_benchmark_results_the_report_is_unchanged_with_the_crosswalk_loaded
 		with data.crosswalk.correlation.unmapped_rules as set()
 		with data.crosswalk.correlation.reports_without_facts as 0
 	plain == loaded
-	plain.compliant
+	plain.annex_a_compliant
 	{k | some k, _ in plain} == _report_keys
 	not "benchmark" in object.keys(plain.annex_a["A.8.5"])
 	a := iso27001.iso27001_assessment with input as _green
@@ -76,7 +77,7 @@ test_without_benchmark_results_the_report_is_unchanged_with_the_crosswalk_loaded
 
 test_a_gap_fails_a_fact_evaluated_control_despite_green_facts if {
 	r := _report(_gap, _sat)
-	not r.compliant
+	not r.annex_a_compliant
 	r.annex_a["A.8.5"].basis == "facts"
 	r.annex_a["A.8.5"].satisfied == false
 	r.annex_a["A.8.5"].benchmark.status == "gap"
@@ -96,7 +97,7 @@ test_a_gap_overrides_a_passing_attestation if {
 	r.annex_a["A.8.9"].attested == true
 	r.annex_a["A.8.9"].satisfied == false
 	r.annex_a["A.8.9"].benchmark.controls_not_evaluated == ["CM-2(3)"]
-	not r.compliant
+	not r.annex_a_compliant
 	r.benchmark_evidence.gap == ["A.8.9"]
 }
 
@@ -110,13 +111,13 @@ test_a_gap_makes_the_assessment_endpoint_non_compliant if {
 		with data.crosswalk.correlation.unmapped_rules as set()
 		with data.crosswalk.correlation.reports_without_facts as 0
 	iso27001.allow with input as _bench_input
-	a.compliant == false
+	a.technical_domains_compliant == false
 	a.benchmark_evidence.gap == ["A.8.5"]
 }
 
 test_satisfied_is_recorded_and_changes_nothing if {
 	r := _report(_sat, _sat)
-	r.compliant
+	r.annex_a_compliant
 	r.controls_satisfied == 93
 	r.annex_a["A.8.5"].benchmark.status == "satisfied"
 	r.benchmark_evidence.satisfied == ["A.8.5"]
@@ -139,7 +140,7 @@ test_satisfied_never_turns_a_failing_control_into_a_pass if {
 		with data.crosswalk.correlation.reports_without_facts as 0
 	r.annex_a["A.8.9"].benchmark.status == "satisfied"
 	r.annex_a["A.8.9"].satisfied == false
-	not r.compliant
+	not r.annex_a_compliant
 }
 
 test_a_control_no_rule_reaches_is_not_evaluated if {
@@ -161,7 +162,7 @@ test_a_clause_verdict_is_listed_never_a_finding_and_never_lands_on_the_27002_vie
 
 test_a_verdict_on_a_control_mapped_to_no_annex_a_control_is_listed_not_failed if {
 	r := _report(_sat, _sat)
-	r.compliant
+	r.annex_a_compliant
 	r.benchmark_evidence.controls_not_mapped_to_annex_a == ["SC-11"]
 	r.benchmark_evidence.gap_not_mapped_to_annex_a == ["SC-11"]
 }
@@ -175,14 +176,14 @@ test_the_key_entrypoint_carries_the_gap if {
 		with data.crosswalk.correlation.control_evidence as _correlation(_gap, _sat)
 		with data.crosswalk.correlation.unmapped_rules as set()
 		with data.crosswalk.correlation.reports_without_facts as 0
-	r.compliant == false
+	r.annex_a_compliant == false
 	r.benchmark_evidence.gap == ["A.8.5"]
 }
 
 test_results_without_the_crosswalk_fail_closed if {
 	r := iso27001.compliance_report with input as _bench_input
 		with data.crosswalk.correlation.spine_loaded as false
-	not r.compliant
+	not r.annex_a_compliant
 	r.benchmark_evidence.spine_loaded == false
 	contains(r.benchmark_evidence.mapping_caution, "relationship, not an equivalence")
 	some v in r.violations
@@ -198,7 +199,7 @@ test_results_with_no_readable_rule_fail_closed if {
 		with data.crosswalk.correlation.control_evidence as {}
 		with data.crosswalk.correlation.unmapped_rules as set()
 		with data.crosswalk.correlation.reports_without_facts as 0
-	not r.compliant
+	not r.annex_a_compliant
 	some v in r.violations
 	contains(v, "no rule row could be read")
 }
@@ -211,7 +212,7 @@ test_rule_ids_the_crosswalk_does_not_know_fail_closed if {
 		with data.crosswalk.correlation.control_evidence as {}
 		with data.crosswalk.correlation.unmapped_rules as {"X-1", "X-2", "X-3"}
 		with data.crosswalk.correlation.reports_without_facts as 0
-	not r.compliant
+	not r.annex_a_compliant
 	some v in r.violations
 	contains(v, "none of the 3 benchmark rule id(s) supplied is in the crosswalk")
 }
@@ -224,7 +225,7 @@ test_a_report_without_facts_is_named if {
 		with data.crosswalk.correlation.control_evidence as {"AC-7": _sat}
 		with data.crosswalk.correlation.unmapped_rules as set()
 		with data.crosswalk.correlation.reports_without_facts as 2
-	not r.compliant
+	not r.annex_a_compliant
 	some v in r.violations
 	contains(v, "2 benchmark report(s) had no facts supplied")
 }
@@ -232,7 +233,7 @@ test_a_report_without_facts_is_named if {
 test_fail_closed_results_make_the_assessment_endpoint_non_compliant if {
 	unloaded := iso27001.iso27001_assessment with input as _bench_input
 		with data.crosswalk.correlation.spine_loaded as false
-	unloaded.compliant == false
+	unloaded.technical_domains_compliant == false
 	unknown := iso27001.iso27001_assessment with input as _bench_input
 		with data.crosswalk.framework_overlay.control_evidence as _overlay(_sat, _sat)
 		with data.crosswalk.correlation.spine_loaded as true
@@ -240,7 +241,7 @@ test_fail_closed_results_make_the_assessment_endpoint_non_compliant if {
 		with data.crosswalk.correlation.control_evidence as {}
 		with data.crosswalk.correlation.unmapped_rules as {"X-1", "X-2", "X-3"}
 		with data.crosswalk.correlation.reports_without_facts as 0
-	unknown.compliant == false
+	unknown.technical_domains_compliant == false
 	satisfied := iso27001.iso27001_assessment with input as _bench_input
 		with data.crosswalk.framework_overlay.control_evidence as _overlay(_sat, _sat)
 		with data.crosswalk.framework_overlay.inherited_by as _inherited
@@ -249,5 +250,5 @@ test_fail_closed_results_make_the_assessment_endpoint_non_compliant if {
 		with data.crosswalk.correlation.control_evidence as _correlation(_sat, _sat)
 		with data.crosswalk.correlation.unmapped_rules as set()
 		with data.crosswalk.correlation.reports_without_facts as 0
-	satisfied.compliant == true
+	satisfied.technical_domains_compliant == true
 }

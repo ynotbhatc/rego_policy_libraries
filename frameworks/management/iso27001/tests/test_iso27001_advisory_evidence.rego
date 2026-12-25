@@ -50,7 +50,7 @@ test_green_fixture_carries_every_advisory_fact_with_its_type if {
 test_green_fixture_has_no_findings_and_passes if {
 	count(iso27001.advisory_evidence_findings) == 0 with input as green
 	r := data.iso27001.main.compliance_report with input as green
-	r.compliant == true
+	r.annex_a_compliant == true
 	r.advisory_evidence_findings == []
 	r.advisory_evidence_finding_count == 0
 }
@@ -151,7 +151,7 @@ test_removed_or_false_advisory_fact_is_not_a_finding if {
 test_all_advisory_facts_mistyped_verdict_unchanged_findings_listed if {
 	every bad in ["false", "true", "no", null] {
 		r := data.iso27001.main.compliance_report with input as _bulk(bad)
-		r.compliant == true
+		r.annex_a_compliant == true
 		r.violation_count == 0
 		r.controls_satisfied == 93
 		r.advisory_evidence_finding_count == 85
@@ -161,7 +161,7 @@ test_all_advisory_facts_mistyped_verdict_unchanged_findings_listed if {
 
 test_all_advisory_facts_false_verdict_unchanged_no_findings if {
 	r := data.iso27001.main.compliance_report with input as _bulk(false)
-	r.compliant == true
+	r.annex_a_compliant == true
 
 	# the two number facts are now booleans, which is a type finding; the 83 booleans are plain false
 	r.advisory_evidence_finding_count == 2
@@ -189,7 +189,7 @@ test_advisory_section_removed_is_not_a_finding if {
 test_empty_and_non_object_input_report_defined_and_failing if {
 	every bad in [{}, "true", null, 1, []] {
 		r := data.iso27001.main.compliance_report with input as bad
-		r.compliant == false
+		r.annex_a_compliant == false
 		r.advisory_evidence_finding_count == 0
 	}
 }
@@ -200,7 +200,7 @@ test_empty_and_non_object_input_report_defined_and_failing if {
 test_a514_attestation_does_not_decide_a_fact_evaluated_control if {
 	inp := json.remove(green, ["/iso27001/annex_a/A.5.14"])
 	r := data.iso27001.main.compliance_report with input as inp
-	r.compliant == true
+	r.annex_a_compliant == true
 	r.annex_a["A.5.14"].basis == "facts"
 	r.annex_a["A.5.14"].satisfied == true
 	bad := json.patch(green, [{"op": "replace", "path": "/iso27001/annex_a/A.5.14", "value": "true"}])
@@ -221,7 +221,7 @@ test_advisory_checks_cover_unmapped_fact_rules_and_are_true_on_green if {
 test_advisory_checks_are_all_false_and_defined_without_facts if {
 	every doc in [{}, {"hsm": null, "api": null, "cicd": null, "iso27001": null}] {
 		r := iso27001.compliance_report with input as doc
-		r.compliant == false
+		r.annex_a_compliant == false
 		count(r.advisory_checks) == count(iso27001.unmapped_fact_rules)
 		count(r.advisory_checks_not_met) == count(iso27001.unmapped_fact_rules)
 	}
@@ -243,7 +243,7 @@ _one_fact_per_check := {
 _bad_fact_moves_only_its_check(check, path) if {
 	every doc in array.concat([json.remove(green, [_ptr(path)])], [_set(path, v) | some v in [false, "false", "true", 1, null]]) {
 		r := iso27001.compliance_report with input as doc
-		r.compliant == true
+		r.annex_a_compliant == true
 		r.violation_count == 0
 		r.controls_satisfied == 93
 		r.advisory_checks_not_met == [check]
@@ -280,13 +280,13 @@ test_weak_algorithm_advisory_check_follows_the_librarys_list if {
 		{"op": "replace", "path": "/cryptography/approved_algorithms", "value": ["AES", "MD5"]},
 	])
 	r := iso27001.compliance_report with input as doc
-	r.compliant == true
+	r.annex_a_compliant == true
 	r.advisory_checks_not_met == ["cryptography.weak_algorithms_disabled"]
 }
 
 test_main_report_carries_the_advisory_checks if {
 	r := data.iso27001.main.compliance_report with input as _set("hsm.fips_140_2_level", 1)
-	r.compliant == true
+	r.annex_a_compliant == true
 	r.advisory_checks["cryptography.hsm_usage"] == false
 	r.advisory_checks_not_met == ["cryptography.hsm_usage"]
 }

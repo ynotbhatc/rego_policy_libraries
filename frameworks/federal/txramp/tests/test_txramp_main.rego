@@ -297,7 +297,7 @@ test_missing_null_or_string_sections_are_findings if {
 # --- the control results -------------------------------------------------------------------------------------------
 
 test_real_a_failing_control_is_counted_and_not_clamped if {
-	inp := object.union(good_level_1, {"sc_controls": object.union(good_level_1.sc_controls, {"secure_dns": {"dnssec_enforced": false}})})
+	inp := object.union(good_level_1, {"sc_controls": object.union(good_level_1.sc_controls, {"secure_dns": {"authoritative_signed": false, "resolver_validates": false}})})
 	r := main.compliance_report with input as inp
 	r.compliant == false
 	r.failed_controls == count(r.failed_control_ids)

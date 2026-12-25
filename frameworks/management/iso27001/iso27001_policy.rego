@@ -103,7 +103,17 @@
 #
 # ISMS clauses 4–10 are not evaluated by this module (it carried no clause checks before the 2022
 # re-key either); iso27001_assessment keeps its five domain rollups (the 2013 groups A.9, A.10, A.12,
-# A.13, A.14 the sub-modules are named after).
+# A.13, A.14 the sub-modules are named after). Because clauses 4-10 are mandatory requirements of the
+# standard, compliance_report.compliant is false (decision 1, validation 2026-12-25): the report carries
+# clauses_not_evaluated and scope_note, and annex_a_compliant / compliant_for_assessed_controls give the
+# Annex A verdict.
+#
+# Statement of Applicability (clause 6.1.3 d): input.iso27001.not_applicable is an optional object
+# {"A.x.y": "<justification for the exclusion>"}. A listed control with a non-empty justification is not
+# applicable: it is not a finding and is counted under not_applicable_controls. An entry that is not a known
+# 2022 Annex A id, has no justification, or is also attested true in annex_a is an input-contract finding and
+# is not applied. A benchmark gap on an excluded control still fails it (the evidence contradicts the
+# exclusion).
 #
 # Benchmark results (optional): input.reports / input.findings in the shapes data.crosswalk.correlation reads
 # (whole STIG compliance_report objects, or a list of {stig_id, status}). They are carried through the STIG ->
@@ -217,7 +227,11 @@ _assessment_compliant if {
 
 _assessment := {
 	"framework": "ISO/IEC 27001:2022",
-	"compliant": _assessment_compliant,
+	"compliant": false, # decision 1: clauses 4-10 and most of Annex A are not assessed here; see technical_domains_compliant
+	"technical_domains_compliant": _assessment_compliant,
+	"compliant_for_assessed_controls": _assessment_compliant,
+	"clauses_not_evaluated": clauses_not_evaluated,
+	"scope_note": "Five technical fact domains only (access control, cryptography, operations, communications, system acquisition). ISMS clauses 4 to 10 are not evaluated, so the endpoint is not compliant with the standard; technical_domains_compliant is the verdict of the five domains, and compliance_report holds the Annex A view.",
 	"score": round((100 * iso27001_domains_passing) / 5),
 	"domains_evaluated": 5,
 	"domains_passing": iso27001_domains_passing,
@@ -1261,6 +1275,56 @@ _supplied if _attestations
 
 _attested(id) if _attestations[id] == true
 
+# Statement of Applicability exclusions (see the header).
+_na_raw := object.get(_in, "not_applicable", null) if is_object(_in)
+
+else := null
+
+_na_reason_ok(r) if {
+	is_string(r)
+	trim_space(r) != ""
+}
+
+not_applicable_ids := {id |
+	is_object(_na_raw)
+	some id, r in _na_raw
+	annex_a[id]
+	_na_reason_ok(r)
+	not _attested(id)
+}
+
+_na(id) if id in not_applicable_ids
+
+violations contains msg if {
+	_na_raw != null
+	not is_object(_na_raw)
+	msg := sprintf("ISO/IEC 27001 Input Contract: input.iso27001.not_applicable must be an object {\"A.x.y\": \"<justification>\"} (got %v); no exclusion applied", [type_name(_na_raw)])
+}
+
+violations contains msg if {
+	is_object(_na_raw)
+	some id, _ in _na_raw
+	not annex_a[id]
+	msg := sprintf("ISO/IEC 27001 Input Contract: not_applicable names %v, which is not an ISO/IEC 27001:2022 Annex A control id", [id])
+}
+
+violations contains msg if {
+	is_object(_na_raw)
+	some id, r in _na_raw
+	annex_a[id]
+	not _na_reason_ok(r)
+	msg := sprintf("ISO/IEC 27001 Input Contract: not_applicable[%q] needs a non-empty justification string (got %v); the exclusion is not applied", [id, type_name(r)])
+}
+
+violations contains msg if {
+	is_object(_na_raw)
+	some id, r in _na_raw
+	annex_a[id]
+	_na_reason_ok(r)
+	_attested(id)
+	msg := sprintf("ISO/IEC 27001 Input Contract: %v is both attested in annex_a and excluded in not_applicable; a control is applicable or not, not both (the exclusion is not applied)", [id])
+}
+
 _fact_ok(c) if {
 	c.pkg == "access_control"
 	access_control[c.rule] == true
@@ -1536,6 +1600,7 @@ violations contains msg if {
 	some id, r in annex_a
 	not _fact_evaluated(id)
 	not _attested(id)
+	not _na(id)
 	msg := sprintf("ISO/IEC 27001:2022 %v %v (%v): not attested — input.iso27001.annex_a[\"%v\"] must be true%v", [id, r.title, r.theme, id, _attestation_problem(id)])
 }
 
@@ -1568,6 +1633,7 @@ violations contains msg if {
 
 violations contains msg if {
 	some id, failed in _failed_facts
+	not _na(id)
 	some c in failed
 	msg := sprintf("ISO/IEC 27001:2022 %v %v: fact check failed — data.iso27001.%v.%v%v", [id, annex_a[id].title, c.pkg, c.rule, _iso2013_note(c)])
 }
@@ -1756,6 +1822,7 @@ control_status[id] := s if {
 			"fact_checks_failed": [concat(".", [c.pkg, c.rule]) | some c in object.get(_failed_facts, id, [])],
 			"fact_check_evidence": {concat(".", [c.pkg, c.rule]): object.get(c, "evidence", "unclassified") | some c in object.get(fact_checks, id, [])},
 			"satisfied": _satisfied_bool(id),
+			"not_applicable": _na_bool(id),
 		},
 		_bench_part(id),
 	)
@@ -1778,6 +1845,10 @@ _satisfied_bool(id) if _satisfied(id)
 
 else := false
 
+_na_bool(id) if _na(id)
+
+else := false
+
 theme_reports[name] := r if {
 	some clause, name in themes
 	ids := {id | some id; q := annex_a[id]; q.theme == name}
@@ -1788,7 +1859,8 @@ theme_reports[name] := r if {
 		"satisfied": count(ok),
 		"fact_evaluated": count({id | some id in ids; _fact_evaluated(id)}),
 		"attested_basis": count({id | some id in ids; not _fact_evaluated(id)}),
-		"gaps": _in_order({id | some id in ids; not id in ok}),
+		"not_applicable": count({id | some id in ids; _na(id)}),
+		"gaps": _in_order({id | some id in ids; not id in ok; not _na(id)}),
 	}
 }
 
@@ -1799,12 +1871,24 @@ _n_satisfied := count({id | some id; _ = annex_a[id]; _satisfied(id)})
 
 compliance_report := object.union(_report, _bench_report_part)
 
+# Decision 1 (validation 2026-12-25): the report is compliant only when the whole standard is assessed. ISMS
+# clauses 4-10 are mandatory and not evaluated here, so `compliant` is false; the Annex A verdict is
+# annex_a_compliant (= compliant_for_assessed_controls).
+clauses_not_evaluated := ["4", "5", "6", "7", "8", "9", "10"]
+
 _report := {
 	"framework": "ISO/IEC 27001:2022",
 	"standard": "ISO/IEC 27001:2022 Annex A — information security controls (= ISO/IEC 27002:2022 clauses 5-8)",
 	"source": source,
-	"compliant": compliant,
-	"overall_compliant": compliant,
+	"compliant": false, # clauses 4-10 are not assessed (decision 1); see annex_a_compliant
+	"overall_compliant": false,
+	"annex_a_compliant": compliant,
+	"compliant_for_assessed_controls": compliant,
+	"scope_note": "Annex A (93 controls) only. The ISMS requirements of clauses 4 to 10, which a certification audit assesses, are not evaluated, so the report is not compliant with the standard; annex_a_compliant is the Annex A verdict. Controls excluded in input.iso27001.not_applicable (Statement of Applicability) are counted under not_applicable_controls.",
+	"clauses_not_evaluated": clauses_not_evaluated,
+	"assessed_controls": count(annex_a),
+	"not_applicable_controls": count(not_applicable_ids),
+	"not_applicable": {id: _na_raw[id] | some id in not_applicable_ids},
 	"total_controls": count(annex_a),
 	"standard_total": 93, # ISO/IEC 27001:2022 Annex A: 93 controls (37 organizational, 8 people, 14 physical, 34 technological)
 	"controls_satisfied": _n_satisfied,

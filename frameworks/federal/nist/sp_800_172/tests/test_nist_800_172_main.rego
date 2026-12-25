@@ -155,7 +155,8 @@ test_val_selected_set_met_is_compliant if {
 	r.compliant == true
 	r.scope == "selected"
 	r.selected_requirements == ["03.01.08E"]
-	r.assessed_controls == count(_sel_stmts)
+	r.assessed_controls == 137
+	r.standard_total == 137
 	r.not_applicable_controls == 137 - count(_sel_stmts)
 	(r.passed_controls + r.failed_controls) + r.not_applicable_controls == r.total_controls
 	r.failed_controls == 0
